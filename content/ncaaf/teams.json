@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "asOf": "2026-11-27",
+ "asOf": "2026-11-28",
  "teams": {
   "2": {
    "name": "Auburn Tigers",
@@ -30,13 +30,13 @@
    "name": "South Alabama Jaguars",
    "abbr": "USA",
    "conference": "Sun Belt Conference",
-   "overall": "6-5",
-   "conf": "4-3",
-   "home": "4-1",
+   "overall": "7-5",
+   "conf": "5-3",
+   "home": "5-1",
    "away": "2-4",
-   "streak": "W2",
-   "pf": "359",
-   "pa": "339"
+   "streak": "W3",
+   "pf": "379",
+   "pa": "352"
   },
   "8": {
    "name": "Arkansas Razorbacks",
@@ -102,13 +102,13 @@
    "name": "San José State Spartans",
    "abbr": "SJSU",
    "conference": "Mountain West Conference",
-   "overall": "5-7",
+   "overall": "5-8",
    "conf": "3-5",
-   "home": "2-4",
+   "home": "2-5",
    "away": "3-3",
-   "streak": "L2",
-   "pf": "234",
-   "pa": "268"
+   "streak": "L3",
+   "pf": "265",
+   "pa": "306"
   },
   "24": {
    "name": "Stanford Cardinal",
@@ -210,13 +210,13 @@
    "name": "Florida State Seminoles",
    "abbr": "FSU",
    "conference": "Atlantic Coast Conference",
-   "overall": "5-6",
+   "overall": "5-7",
    "conf": "3-5",
-   "home": "3-3",
+   "home": "3-4",
    "away": "2-3",
-   "streak": "L1",
-   "pf": "302",
-   "pa": "293"
+   "streak": "L2",
+   "pf": "312",
+   "pa": "319"
   },
   "55": {
    "name": "Jacksonville State Gamecocks",
@@ -234,13 +234,13 @@
    "name": "Florida Gators",
    "abbr": "FLA",
    "conference": "Southeastern Conference",
-   "overall": "7-4",
+   "overall": "8-4",
    "conf": "5-4",
    "home": "4-2",
-   "away": "3-1",
-   "streak": "W2",
-   "pf": "347",
-   "pa": "289"
+   "away": "4-1",
+   "streak": "W3",
+   "pf": "373",
+   "pa": "299"
   },
   "58": {
    "name": "South Florida Bulls",
@@ -462,13 +462,13 @@
    "name": "Minnesota Golden Gophers",
    "abbr": "MINN",
    "conference": "Big Ten Conference",
-   "overall": "6-5",
-   "conf": "4-4",
+   "overall": "6-6",
+   "conf": "4-5",
    "home": "5-2",
-   "away": "1-3",
-   "streak": "W1",
-   "pf": "256",
-   "pa": "257"
+   "away": "1-4",
+   "streak": "L1",
+   "pf": "261",
+   "pa": "285"
   },
   "142": {
    "name": "Missouri Tigers",
@@ -486,13 +486,13 @@
    "name": "Ole Miss Rebels",
    "abbr": "MISS",
    "conference": "Southeastern Conference",
-   "overall": "7-4",
-   "conf": "4-4",
-   "home": "5-1",
+   "overall": "8-4",
+   "conf": "5-4",
+   "home": "6-1",
    "away": "1-3",
-   "streak": "W1",
-   "pf": "380",
-   "pa": "275"
+   "streak": "W2",
+   "pf": "421",
+   "pa": "292"
   },
   "150": {
    "name": "Duke Blue Devils",
@@ -558,13 +558,13 @@
    "name": "Nebraska Cornhuskers",
    "abbr": "NEB",
    "conference": "Big Ten Conference",
-   "overall": "7-4",
-   "conf": "4-4",
+   "overall": "7-5",
+   "conf": "4-5",
    "home": "5-2",
-   "away": "2-2",
-   "streak": "W2",
-   "pf": "334",
-   "pa": "177"
+   "away": "2-3",
+   "streak": "L1",
+   "pf": "341",
+   "pa": "208"
   },
   "164": {
    "name": "Rutgers Scarlet Knights",
@@ -594,13 +594,13 @@
    "name": "New Mexico Lobos",
    "abbr": "UNM",
    "conference": "Mountain West Conference",
-   "overall": "9-2",
-   "conf": "6-1",
-   "home": "4-1",
+   "overall": "10-2",
+   "conf": "7-1",
+   "home": "5-1",
    "away": "5-1",
-   "streak": "W1",
-   "pf": "352",
-   "pa": "136"
+   "streak": "W2",
+   "pf": "394",
+   "pa": "155"
   },
   "183": {
    "name": "Syracuse Orange",
@@ -654,13 +654,13 @@
    "name": "Ohio Bobcats",
    "abbr": "OHIO",
    "conference": "Mid-American Conference",
-   "overall": "8-3",
-   "conf": "6-1",
-   "home": "5-0",
+   "overall": "8-4",
+   "conf": "6-2",
+   "home": "5-1",
    "away": "3-3",
-   "streak": "W1",
-   "pf": "317",
-   "pa": "257"
+   "streak": "L1",
+   "pf": "348",
+   "pa": "291"
   },
   "197": {
    "name": "Oklahoma State Cowboys",
@@ -690,13 +690,13 @@
    "name": "Tulsa Golden Hurricane",
    "abbr": "TLSA",
    "conference": "American Conference",
-   "overall": "7-4",
-   "conf": "4-3",
+   "overall": "7-5",
+   "conf": "4-4",
    "home": "4-2",
-   "away": "3-2",
-   "streak": "W3",
-   "pf": "378",
-   "pa": "240"
+   "away": "3-3",
+   "streak": "L1",
+   "pf": "400",
+   "pa": "268"
   },
   "204": {
    "name": "Oregon State Beavers",
@@ -726,13 +726,13 @@
    "name": "Temple Owls",
    "abbr": "TEM",
    "conference": "American Conference",
-   "overall": "2-9",
-   "conf": "1-6",
+   "overall": "3-9",
+   "conf": "2-6",
    "home": "1-6",
-   "away": "1-3",
-   "streak": "L6",
-   "pf": "261",
-   "pa": "322"
+   "away": "2-3",
+   "streak": "W1",
+   "pf": "296",
+   "pa": "353"
   },
   "221": {
    "name": "Pittsburgh Panthers",
@@ -762,13 +762,13 @@
    "name": "Memphis Tigers",
    "abbr": "MEM",
    "conference": "American Conference",
-   "overall": "8-3",
-   "conf": "5-2",
-   "home": "5-0",
+   "overall": "8-4",
+   "conf": "5-3",
+   "home": "5-1",
    "away": "3-3",
-   "streak": "L1",
-   "pf": "424",
-   "pa": "291"
+   "streak": "L2",
+   "pf": "455",
+   "pa": "326"
   },
   "238": {
    "name": "Vanderbilt Commodores",
@@ -810,13 +810,13 @@
    "name": "Texas A&M Aggies",
    "abbr": "TA&M",
    "conference": "Southeastern Conference",
-   "overall": "4-7",
-   "conf": "1-7",
-   "home": "4-2",
+   "overall": "4-8",
+   "conf": "1-8",
+   "home": "4-3",
    "away": "0-5",
-   "streak": "L4",
-   "pf": "249",
-   "pa": "218"
+   "streak": "L5",
+   "pf": "255",
+   "pa": "234"
   },
   "248": {
    "name": "Houston Cougars",
@@ -846,13 +846,13 @@
    "name": "Texas Longhorns",
    "abbr": "TEX",
    "conference": "Southeastern Conference",
-   "overall": "9-2",
-   "conf": "6-2",
+   "overall": "10-2",
+   "conf": "7-2",
    "home": "6-1",
-   "away": "3-0",
-   "streak": "W5",
-   "pf": "347",
-   "pa": "181"
+   "away": "4-0",
+   "streak": "W6",
+   "pf": "363",
+   "pa": "187"
   },
   "252": {
    "name": "BYU Cougars",
@@ -870,13 +870,13 @@
    "name": "Utah Utes",
    "abbr": "UTAH",
    "conference": "Big 12 Conference",
-   "overall": "11-0",
-   "conf": "8-0",
-   "home": "6-0",
+   "overall": "12-0",
+   "conf": "9-0",
+   "home": "7-0",
    "away": "5-0",
-   "streak": "W11",
-   "pf": "417",
-   "pa": "203"
+   "streak": "W12",
+   "pf": "469",
+   "pa": "231"
   },
   "256": {
    "name": "James Madison Dukes",
@@ -942,13 +942,13 @@
    "name": "Wisconsin Badgers",
    "abbr": "WIS",
    "conference": "Big Ten Conference",
-   "overall": "7-4",
-   "conf": "5-3",
-   "home": "5-0",
+   "overall": "8-4",
+   "conf": "6-3",
+   "home": "6-0",
    "away": "2-3",
-   "streak": "W1",
-   "pf": "283",
-   "pa": "181"
+   "streak": "W2",
+   "pf": "311",
+   "pa": "186"
   },
   "276": {
    "name": "Marshall Thundering Herd",
@@ -966,13 +966,13 @@
    "name": "West Virginia Mountaineers",
    "abbr": "WVU",
    "conference": "Big 12 Conference",
-   "overall": "5-6",
-   "conf": "2-6",
+   "overall": "5-7",
+   "conf": "2-7",
    "home": "3-4",
-   "away": "1-2",
-   "streak": "L3",
-   "pf": "380",
-   "pa": "382"
+   "away": "1-3",
+   "streak": "L4",
+   "pf": "408",
+   "pa": "434"
   },
   "278": {
    "name": "Fresno State Bulldogs",
@@ -1086,13 +1086,13 @@
    "name": "Mississippi State Bulldogs",
    "abbr": "MSST",
    "conference": "Southeastern Conference",
-   "overall": "5-6",
-   "conf": "2-6",
+   "overall": "5-7",
+   "conf": "2-7",
    "home": "3-4",
-   "away": "2-2",
-   "streak": "W1",
-   "pf": "279",
-   "pa": "307"
+   "away": "2-3",
+   "streak": "L1",
+   "pf": "296",
+   "pa": "348"
   },
   "349": {
    "name": "Army Black Knights",
@@ -1122,37 +1122,37 @@
    "name": "Air Force Falcons",
    "abbr": "AFA",
    "conference": "Mountain West Conference",
-   "overall": "9-2",
-   "conf": "5-2",
+   "overall": "9-3",
+   "conf": "5-3",
    "home": "6-1",
-   "away": "3-1",
-   "streak": "W4",
-   "pf": "334",
-   "pa": "199"
+   "away": "3-2",
+   "streak": "L1",
+   "pf": "353",
+   "pa": "241"
   },
   "2006": {
    "name": "Akron Zips",
    "abbr": "AKR",
    "conference": "Mid-American Conference",
-   "overall": "2-9",
-   "conf": "1-6",
-   "home": "1-4",
+   "overall": "2-10",
+   "conf": "1-7",
+   "home": "1-5",
    "away": "1-5",
-   "streak": "W1",
-   "pf": "220",
-   "pa": "365"
+   "streak": "L1",
+   "pf": "229",
+   "pa": "382"
   },
   "2026": {
    "name": "App State Mountaineers",
    "abbr": "APP",
    "conference": "Sun Belt Conference",
-   "overall": "7-4",
-   "conf": "4-3",
+   "overall": "7-5",
+   "conf": "4-4",
    "home": "4-2",
-   "away": "3-2",
-   "streak": "W2",
-   "pf": "274",
-   "pa": "252"
+   "away": "3-3",
+   "streak": "L1",
+   "pf": "287",
+   "pa": "272"
   },
   "2032": {
    "name": "Arkansas State Red Wolves",
@@ -1182,13 +1182,13 @@
    "name": "Buffalo Bulls",
    "abbr": "BUFF",
    "conference": "Mid-American Conference",
-   "overall": "8-3",
-   "conf": "6-1",
+   "overall": "9-3",
+   "conf": "7-1",
    "home": "5-1",
-   "away": "3-2",
-   "streak": "W6",
-   "pf": "283",
-   "pa": "262"
+   "away": "4-2",
+   "streak": "W7",
+   "pf": "300",
+   "pa": "271"
   },
   "2116": {
    "name": "UCF Knights",
@@ -1278,13 +1278,13 @@
    "name": "Iowa Hawkeyes",
    "abbr": "IOWA",
    "conference": "Big Ten Conference",
-   "overall": "9-2",
-   "conf": "6-2",
-   "home": "5-1",
+   "overall": "10-2",
+   "conf": "7-2",
+   "home": "6-1",
    "away": "4-1",
-   "streak": "W4",
-   "pf": "312",
-   "pa": "134"
+   "streak": "W5",
+   "pf": "343",
+   "pa": "141"
   },
   "2305": {
    "name": "Kansas Jayhawks",
@@ -1434,13 +1434,13 @@
    "name": "North Dakota State Bison",
    "abbr": "NDSU",
    "conference": "Mountain West Conference",
-   "overall": "9-2",
+   "overall": "10-2",
    "conf": "6-2",
    "home": "6-0",
-   "away": "3-2",
-   "streak": "W3",
-   "pf": "305",
-   "pa": "145"
+   "away": "4-2",
+   "streak": "W4",
+   "pf": "343",
+   "pa": "176"
   },
   "2459": {
    "name": "Northern Illinois Huskies",
@@ -1566,13 +1566,13 @@
    "name": "UTSA Roadrunners",
    "abbr": "UTSA",
    "conference": "American Conference",
-   "overall": "9-2",
-   "conf": "6-1",
-   "home": "5-0",
+   "overall": "10-2",
+   "conf": "7-1",
+   "home": "6-0",
    "away": "4-2",
-   "streak": "W2",
-   "pf": "351",
-   "pa": "301"
+   "streak": "W3",
+   "pf": "379",
+   "pa": "323"
   },
   "2638": {
    "name": "UTEP Miners",
@@ -1602,13 +1602,13 @@
    "name": "Toledo Rockets",
    "abbr": "TOL",
    "conference": "Mid-American Conference",
-   "overall": "9-2",
-   "conf": "6-1",
+   "overall": "10-2",
+   "conf": "7-1",
    "home": "6-1",
-   "away": "3-1",
-   "streak": "W5",
-   "pf": "362",
-   "pa": "220"
+   "away": "4-1",
+   "streak": "W6",
+   "pf": "396",
+   "pa": "251"
   },
   "2653": {
    "name": "Troy Trojans",
