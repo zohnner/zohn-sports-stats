@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-11-27",
-  "gamesCounted": 281,
+  "throughDate": "2026-11-28",
+  "gamesCounted": 286,
   "source": "balldontlie",
   "sections": [
     {
@@ -10,7 +10,7 @@
       "teams": [
         {
           "name": "Philadelphia 76ers",
-          "record": "16-4"
+          "record": "16-5"
         },
         {
           "name": "Boston Celtics",
@@ -26,7 +26,7 @@
         },
         {
           "name": "Brooklyn Nets",
-          "record": "4-14"
+          "record": "5-14"
         }
       ]
     },
@@ -43,15 +43,15 @@
         },
         {
           "name": "Chicago Bulls",
-          "record": "6-12"
+          "record": "7-12"
         },
         {
           "name": "Indiana Pacers",
-          "record": "6-13"
+          "record": "6-14"
         },
         {
           "name": "Milwaukee Bucks",
-          "record": "2-18"
+          "record": "3-18"
         }
       ]
     },
@@ -68,15 +68,15 @@
         },
         {
           "name": "Orlando Magic",
-          "record": "7-10"
+          "record": "8-10"
         },
         {
           "name": "Washington Wizards",
-          "record": "7-12"
+          "record": "7-13"
         },
         {
           "name": "Charlotte Hornets",
-          "record": "4-13"
+          "record": "4-14"
         }
       ]
     },
@@ -97,7 +97,7 @@
         },
         {
           "name": "Oklahoma City Thunder",
-          "record": "10-9"
+          "record": "10-10"
         },
         {
           "name": "Utah Jazz",
@@ -138,12 +138,12 @@
           "record": "16-4"
         },
         {
-          "name": "Memphis Grizzlies",
+          "name": "Houston Rockets",
           "record": "15-5"
         },
         {
-          "name": "Houston Rockets",
-          "record": "14-5"
+          "name": "Memphis Grizzlies",
+          "record": "15-5"
         },
         {
           "name": "Dallas Mavericks",
