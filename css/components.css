@@ -707,7 +707,7 @@
     gap: var(--space-1);
     letter-spacing: 0.3px;
 }
-.game-status--final { background: var(--color-win-subtle);  color: var(--color-win); }
+.game-status--final { background: var(--bg-interactive);    color: var(--text-muted); }
 .game-status--live  { background: var(--color-live-subtle); color: var(--color-live); }
 .game-status--sched { background: var(--bg-subtle);       color: var(--text-muted); }
 
@@ -1025,13 +1025,12 @@
     font-weight: 700;
     line-height: 1;
     color: var(--text-secondary);
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
     font-variant-numeric: tabular-nums;
-    letter-spacing: -0.02em;
     min-width: 2ch;
     text-align: center;
 }
-.game-score--win  { color: var(--color-win); }
+.game-score--win  { color: var(--text-primary); }
 .game-score--loss { color: var(--text-muted); }
 
 .game-scores-sep {

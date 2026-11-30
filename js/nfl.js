@@ -848,17 +848,17 @@ function _createNFLGameCard(game, isTopLeverage) {
         ${ghostHtml}
         <div class="game-card-header">
             <span class="game-date">${dateStr}${game.broadcast ? ` · ${_escHtml(game.broadcast)}` : ''}</span>
-            <span class="game-status ${statusCls}">${game.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(game.statusText || (game.isFinal ? 'Final' : 'Scheduled'))}</span>
+            <span class="game-status ${statusCls}">${game.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(_cardStatusLabel(game))}</span>
         </div>
         ${isTopLeverage ? `<div class="game-badge game-badge--leverage">Biggest moment right now</div>` : ''}
         <div class="game-matchup">
-            ${teamBlock(game.homeTeam, game.homeTeam.winner)}
+            ${teamBlock(game.awayTeam, game.awayTeam.winner)}
             <div class="game-scores">
-                <span class="game-score ${game.homeTeam.winner ? 'game-score--win' : hasScore && !game.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
-                <span class="game-scores-sep">:</span>
                 <span class="game-score ${game.awayTeam.winner ? 'game-score--win' : hasScore && !game.awayTeam.winner ? 'game-score--loss' : ''}">${hasScore ? as : '—'}</span>
+                <span class="game-scores-sep">:</span>
+                <span class="game-score ${game.homeTeam.winner ? 'game-score--win' : hasScore && !game.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
             </div>
-            ${teamBlock(game.awayTeam, game.awayTeam.winner, 'game-team--away')}
+            ${teamBlock(game.homeTeam, game.homeTeam.winner, 'game-team--home')}
         </div>
         ${game.isLive && game.situation ? `<div class="game-situation${game.situation.isRedZone ? ' game-situation--redzone' : ''}">${_escHtml(game.situation.text)}</div>` : ''}
         ${flowHtml}

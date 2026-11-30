@@ -83,6 +83,17 @@ function _normName(name) {
 }
 
 // Escape user-facing API text before inserting into innerHTML.
+// The status text on a football scores-grid card. A scheduled game shows
+// Scorebug's Eastern start time, the same label the shared card and ticker
+// use; ESPN's own text is kept only when it says the game is off schedule.
+function _cardStatusLabel(g) {
+    const t = String(g.statusText || '');
+    if (/postpon|cancel|suspend|delay|\bTBD\b/i.test(t)) return t;
+    if (g.isLive) return t || 'Live';
+    if (g.isFinal) return /^final/i.test(t) ? t : 'Final';
+    return (typeof Scorebug !== 'undefined' && g.date) ? Scorebug.startLabel(g.date) : (t || 'Scheduled');
+}
+
 function _escHtml(str) {
     if (str == null) return '';
     return String(str)

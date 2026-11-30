@@ -567,16 +567,16 @@ function _ncaafGameCard(g) {
         ${ghostHtml}
         <div class="game-card-header">
             <span class="game-date">${_escHtml(dateStr)}${g.broadcast ? ` · ${_escHtml(g.broadcast)}` : ''}</span>
-            <span class="game-status ${statusCls}">${g.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(g.statusText || (g.isFinal ? 'Final' : 'Scheduled'))}</span>
+            <span class="game-status ${statusCls}">${g.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(_cardStatusLabel(g))}</span>
         </div>
         <div class="game-matchup">
-            ${teamBlock(g.homeTeam, g.homeTeam.winner)}
+            ${teamBlock(g.awayTeam, g.awayTeam.winner)}
             <div class="game-scores">
-                <span class="game-score ${g.homeTeam.winner ? 'game-score--win' : hasScore && !g.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
-                <span class="game-scores-sep">:</span>
                 <span class="game-score ${g.awayTeam.winner ? 'game-score--win' : hasScore && !g.awayTeam.winner ? 'game-score--loss' : ''}">${hasScore ? as : '—'}</span>
+                <span class="game-scores-sep">:</span>
+                <span class="game-score ${g.homeTeam.winner ? 'game-score--win' : hasScore && !g.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
             </div>
-            ${teamBlock(g.awayTeam, g.awayTeam.winner, 'game-team--away')}
+            ${teamBlock(g.homeTeam, g.homeTeam.winner, 'game-team--home')}
         </div>
         ${flowHtml}
     </div>`;
