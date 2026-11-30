@@ -277,6 +277,7 @@ function _nclgRenderHeader(comp, home, away) {
           ${teamBlock(away, 'away')}
           <div class="nlg-center">
             <div class="nlg-status">${GameKit.statusLine(state, statusText)}</div>
+            ${state !== 'post' && typeof freshnessHtml === 'function' && typeof fetchedAt === 'function' ? `<div class="nlg-fresh">${freshnessHtml(fetchedAt('ncaaf/summary'), 60000)}</div>` : ''}
             <div class="nlg-vs">@</div>
           </div>
           ${teamBlock(home, 'home')}

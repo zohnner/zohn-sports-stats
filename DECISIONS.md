@@ -4197,6 +4197,8 @@ Tests: `tests/gameKit.test.js`.
 
 **Docs.** BRAND-KIT.md still named Space Grotesk and Barlow (retired with the orange identity); it now names Inter and JetBrains Mono, matching DESIGN.md's two-font rule.
 - Found in the final screenshot pass: MLB standings logos for dark-marked teams (TB, NYY, CLE, DET, KC) nearly vanished, because the light chip for `darkSafe` teams was only wired into score cards. Standings logos use it now, and KC joins the list. MLB standings also get `gk-std`, and on desktop (900px and up) every `gk-std` table uses a fixed layout, so PCT and GB sit at the same x in every division (measured: MLB PCT at 423px, NBA GB at 1215px, in all three tables checked).
+- Closed from the audit list: the NCAAF game-center header now carries the freshness receipt the NFL and basketball headers have (`fetchedAt('ncaaf/summary')`), and the boot splash fades out in 150ms instead of 450ms.
+
 
 
 ## D-219 — "All scores" follows the sport you're looking at; a sport page always wears its own nav (2026-11-30)

@@ -4823,6 +4823,6 @@ if (typeof window !== 'undefined') {
     if (!s) return;
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
         s.classList.add('boot-hide');
-        setTimeout(function(){ if (s && s.parentNode) s.parentNode.removeChild(s); }, 500);
+        setTimeout(function(){ if (s && s.parentNode) s.parentNode.removeChild(s); }, 200);
     }); });
 })();
