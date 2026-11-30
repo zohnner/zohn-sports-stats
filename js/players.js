@@ -95,7 +95,7 @@ async function loadPlayers() {
         updatePlayerCount();
 
     } catch (error) {
-        resultCount.textContent = 'Error loading players';
+        resultCount.textContent = "Couldn't load players";
         ErrorHandler.handle(grid, error, loadPlayers, { tag: 'PLAYERS', title: 'Failed to Load Players' });
     }
 }

@@ -372,7 +372,7 @@ function _pkLoadWeek(params) {
             _pkRender();
         });
     }).catch(err => {
-        _pkSetStatus('Failed to load: ' + err.message, true);
+        _pkSetStatus("Couldn't load: " + err.message, true);
         if (window.Logger) Logger.warn('pickem load failed', err, 'NFL');
     });
 }

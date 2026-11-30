@@ -3396,7 +3396,7 @@ async function showMLBGameDetail(gamePk, gameStub = null) {
                 <div class="arcade-back-row">
                     <button class="arcade-back-btn" onclick="loadMLBGames()">← Back to Scores</button>
                 </div>
-                <div class="arcade-error"><p>Could not load game detail. Try again later.</p></div>
+                <div class="arcade-error"><p>Couldn't load game detail. Try again later.</p></div>
             </div>
         `;
     }
@@ -5983,7 +5983,7 @@ async function displayMLBTransactions() {
     } catch (err) {
         Logger.error('Transactions fetch failed', err, 'MLB');
         const feed = document.getElementById('mlb-moves-feed');
-        if (feed) feed.innerHTML = '<p style="padding:2rem;color:var(--text-muted);text-align:center">Could not load recent transactions.</p>';
+        if (feed) feed.innerHTML = GameKit.empty({ error: true, title: "Couldn't load recent transactions", detail: "The MLB Stats API didn't answer. Transactions refresh when it does." });
     }
 }
 
@@ -6443,7 +6443,7 @@ async function _showMLBScoutReport(playerId, group) {
         try {
             await _fetchMLBLeaderSplits(MLB_SEASON);
         } catch (_) {
-            card.innerHTML = `<p style="padding:1rem;color:var(--color-loss)">Could not load league data for comparison.</p>`;
+            card.innerHTML = `<p style="padding:1rem;color:var(--color-loss)">Couldn't load league data for comparison.</p>`;
             return;
         }
     }
