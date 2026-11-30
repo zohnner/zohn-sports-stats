@@ -74,19 +74,6 @@
     to   { opacity: 0; transform: translateX(20px); }
 }
 
-/* ── Stat value count-up effect (CSS-only pulse) ── */
-@keyframes statPop {
-    0%   { transform: scale(1); }
-    40%  { transform: scale(1.08); }
-    100% { transform: scale(1); }
-}
-
-/* ── Glow pulse for live elements ── */
-@keyframes glowPulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 0, 110, 0.35); }
-    50%      { box-shadow: 0 0 0 6px rgba(255, 0, 110, 0); }
-}
-
 /* ── Stagger utility classes ── */
 /* Apply animation-delay as inline style, or use nth-child */
 

@@ -86,12 +86,15 @@ async function fetchNCAABScoreboard(opts = {}) {
             score:  parseInt(t?.score || '0', 10),
             rank:   t?.curatedRank?.current && t.curatedRank.current <= 25 ? t.curatedRank.current : null,
             winner: t?.winner === true,
+            record: typeof _espnRecordSummary === 'function' ? _espnRecordSummary(t) : '',
         });
         return {
             id: ev.id, name: ev.name, date: ev.date,
             homeTeam: mk(home), awayTeam: mk(away),
             isFinal, isLive,
             statusText: status?.type?.shortDetail || status?.type?.description || '',
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
+            period: status?.period || 0,
         };
     }).filter(Boolean);
 }

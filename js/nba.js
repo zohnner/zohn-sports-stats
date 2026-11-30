@@ -98,12 +98,14 @@ async function fetchNBAScoreboard(opts = {}) {
             logo:   t?.team?.logo || '',
             score:  parseInt(t?.score || '0', 10),
             winner: t?.winner === true,
+            record: typeof _espnRecordSummary === 'function' ? _espnRecordSummary(t) : '',
         });
         return {
             id: ev.id, name: ev.name, date: ev.date,
             homeTeam: mk(home), awayTeam: mk(away),
             isFinal, isLive,
             statusText: status?.type?.shortDetail || status?.type?.description || '',
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             statusName: status?.type?.name || '',
             clock: status?.displayClock || '',
             period: status?.period || 0,
@@ -179,22 +181,7 @@ function updateNBATicker(games) {
     if (!ticker) return;
     const scored = (games || []).filter(g => g.isFinal || g.isLive || g.homeTeam.score > 0 || g.awayTeam.score > 0);
     if (!scored.length) return; // only NBA's own Scores page owns its ticker moment; don't blank the shared ticker if another sport already populated it
-    const row = (t, cls) => `
-        <span class="ticker-team">${_escHtml(t.abbr)}</span>
-        <span class="ticker-score${cls}">${t.score ?? 0}</span>`;
-    const items = scored.map(g => {
-        const pillCls = g.isLive ? 'live' : g.isFinal ? 'final' : 'sched';
-        const pillLbl = g.isLive ? 'LIVE' : g.isFinal ? 'F' : 'SCH';
-        return `<div class="ticker__item${g.isLive ? ' ticker__item--live' : g.isFinal ? ' ticker__item--final' : ''}" data-game-id="${_escHtml(g.id)}" data-sport="nba" style="cursor:pointer">
-            <span class="ticker-glyph" aria-hidden="true">${_iconSvg('basketball')}</span>
-            ${g.homeTeam.logo ? `<img class="ticker-logo" src="${_escHtml(g.homeTeam.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
-            ${row(g.homeTeam, g.isFinal && g.homeTeam.winner ? ' ticker-score--win' : '')}
-            <span class="ticker-divider">–</span>
-            ${row(g.awayTeam, g.isFinal && g.awayTeam.winner ? ' ticker-score--win' : '')}
-            ${g.awayTeam.logo ? `<img class="ticker-logo" src="${_escHtml(g.awayTeam.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
-            <span class="ticker-status-pill ticker-status-pill--${pillCls}">${pillLbl}</span>
-        </div>`;
-    }).join('');
+    const items = scored.map(g => Scorebug.renderTickerItem(Scorebug.normalizeNBAGame(g))).join('');
     if (!items) return;
     Scorebug.fillTicker(ticker, items, ['nba']);
 }

@@ -2,7 +2,7 @@
    TONIGHT'S STAKES — home record-watch strip (.ts-* namespace)
    Section chrome reuses .home-zone / .home-section-hdr from
    main.css; cards mirror the .home-game-card anatomy (surface,
-   border, 3px team-color identity edge, color wash). All color
+   border, 3px team-color identity edge; flat, no wash, D-212). All color
    through variables.css tokens — the only literal allowed is
    the per-card --team-color value injected from data (team
    colors are data, DESIGN.md).
@@ -15,7 +15,7 @@
 }
 
 .ts-card {
-    --team-color: var(--accent);
+    --team-color: var(--border-strong);
     background: var(--bg-card);
     border: 1px solid var(--border-default);
     border-left: 3px solid var(--team-color);
@@ -24,17 +24,12 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    box-shadow: var(--shadow-card);
     position: relative;
-    overflow: hidden;
 }
-.ts-card::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: color-mix(in srgb, var(--team-color) 8%, transparent);
-    pointer-events: none;
-}
+.ts-card--go { cursor: pointer; transition: border-color var(--transition-fast), background var(--transition-fast); }
+.ts-card--go:hover { background: var(--bg-card-hover); }
+.ts-card--go:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ts-card--skel { gap: var(--space-3); }
 
 .ts-card-top {
     display: flex;
@@ -95,7 +90,16 @@
     color: var(--text-muted);
 }
 
+.ts-rule,
 .ts-source {
     font-size: var(--text-xs);
-    color: var(--text-subtle);
+    color: var(--text-muted);
+}
+.ts-source { color: var(--text-subtle); }
+
+.ts-empty {
+    margin: 0;
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    color: var(--text-muted);
 }

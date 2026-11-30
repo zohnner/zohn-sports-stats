@@ -3263,11 +3263,8 @@ function _createMLBGameCard(game) {
     if (isLive && game.linescore?.currentInning) {
         const half = game.linescore.isTopInning ? '▲' : '▼';
         statusLabel = `${half}${game.linescore.currentInning}`;
-    } else if (!isFinal && !isLive && game.gameDate) {
-        const d = new Date(game.gameDate);
-        const etH = (d.getUTCHours() - 4 + 24) % 24;
-        const etM = d.getUTCMinutes();
-        statusLabel = `${etH % 12 || 12}:${String(etM).padStart(2, '0')} ${etH >= 12 ? 'PM' : 'AM'} ET`;
+    } else if (!isFinal && !isLive && game.gameDate && typeof Scorebug !== 'undefined') {
+        statusLabel = Scorebug.startLabel(game.gameDate);
     }
 
     let dateStr = '';
@@ -3307,20 +3304,7 @@ function _createMLBGameCard(game) {
             <span class="game-status ${statusCls}">${isLive ? '<span class="live-dot"></span>' : ''}${statusLabel}</span>
         </div>
         <div class="game-matchup">
-            <div class="game-team ${homeWon ? 'game-team--winner' : ''}" data-team-id="${homeTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${homeTeam.name || homeAbbr}">
-                <div class="game-team-logo" style="background:${homeColors.primary}cc">
-                    ${homeLogo ? `<img class="game-logo-img" src="${homeLogo}" alt="${_escHtml(homeAbbr)}" loading="lazy" data-remove-on-error>` : ''}
-                    <span class="game-logo-text">${homeAbbr}</span>
-                </div>
-                <div class="game-team-abbr">${homeAbbr}</div>
-                <div class="game-team-name">${homeTeam.name || ''}</div>
-            </div>
-            <div class="game-scores">
-                <span class="game-score ${homeWon ? 'game-score--win' : hasScore && !homeWon ? 'game-score--loss' : ''}">${hasScore ? homeScore : '—'}</span>
-                <span class="game-scores-sep">:</span>
-                <span class="game-score ${awayWon ? 'game-score--win' : hasScore && !awayWon ? 'game-score--loss' : ''}">${hasScore ? awayScore : '—'}</span>
-            </div>
-            <div class="game-team game-team--away ${awayWon ? 'game-team--winner' : ''}" data-team-id="${awayTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${awayTeam.name || awayAbbr}">
+            <div class="game-team ${awayWon ? 'game-team--winner' : ''}" data-team-id="${awayTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${awayTeam.name || awayAbbr}">
                 <div class="game-team-logo" style="background:${awayColors.primary}cc">
                     ${awayLogo ? `<img class="game-logo-img" src="${awayLogo}" alt="${_escHtml(awayAbbr)}" loading="lazy" data-remove-on-error>` : ''}
                     <span class="game-logo-text">${awayAbbr}</span>
@@ -3328,7 +3312,21 @@ function _createMLBGameCard(game) {
                 <div class="game-team-abbr">${awayAbbr}</div>
                 <div class="game-team-name">${awayTeam.name || ''}</div>
             </div>
+            <div class="game-scores">
+                <span class="game-score ${awayWon ? 'game-score--win' : hasScore && !awayWon ? 'game-score--loss' : ''}">${hasScore ? awayScore : '—'}</span>
+                <span class="game-scores-sep">:</span>
+                <span class="game-score ${homeWon ? 'game-score--win' : hasScore && !homeWon ? 'game-score--loss' : ''}">${hasScore ? homeScore : '—'}</span>
+            </div>
+            <div class="game-team game-team--home ${homeWon ? 'game-team--winner' : ''}" data-team-id="${homeTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${homeTeam.name || homeAbbr}">
+                <div class="game-team-logo" style="background:${homeColors.primary}cc">
+                    ${homeLogo ? `<img class="game-logo-img" src="${homeLogo}" alt="${_escHtml(homeAbbr)}" loading="lazy" data-remove-on-error>` : ''}
+                    <span class="game-logo-text">${homeAbbr}</span>
+                </div>
+                <div class="game-team-abbr">${homeAbbr}</div>
+                <div class="game-team-name">${homeTeam.name || ''}</div>
+            </div>
         </div>
+        ${isLive && typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeMLBGame(game)) : ''}
         ${ppLine}
         ${scorecardBtn}
         <div class="game-weather" data-weather-team="${homeTeam.id}"></div>

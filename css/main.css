@@ -821,7 +821,6 @@ main {
 
 .player-card:hover::before { opacity: 1; }
 .player-card:hover {
-    transform: translateY(-2px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1110,7 +1109,6 @@ main {
     overflow: hidden;
 }
 .game-card:hover {
-    transform: translateY(-3px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1158,7 +1156,6 @@ main {
 }
 .builder-panel button { transition: all var(--transition-base); }
 .builder-panel button:hover {
-    transform: translateY(-2px);
     box-shadow: var(--shadow-md);
 }
 
@@ -1236,7 +1233,6 @@ main {
     background: var(--bg-interactive-hov);
     border-color: var(--accent-border);
     color: var(--accent-light);
-    transform: translateY(-1px);
 }
 .home-shortcut-icon {
     display: flex;
@@ -1337,7 +1333,6 @@ main {
 }
 
 .home-sport-card:not(.home-sport-card--soon):hover {
-    transform: translateY(-5px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1643,8 +1638,9 @@ main {
 
 .home-section-hdr {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--space-3);
+    gap: var(--space-1) var(--space-3);
     margin-bottom: var(--space-4);
 }
 .home-section-title {
@@ -1653,6 +1649,7 @@ main {
     font-weight: 700;
     color: var(--text-primary);
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 .home-section-date {
     font-size: var(--text-xs);
@@ -1704,17 +1701,10 @@ main {
 .home-game-card:hover {
     border-color: var(--hgc-team-color);
     box-shadow: var(--shadow-card-hov);
-    transform: translateY(-2px);
 }
 .home-game-card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-}
-/* Live state never claims the border — that channel belongs to team
-   identity (the Pirates' amber was indistinguishable from --color-live,
-   D-038 K2). State lives in the badge (pulse) + this glow only. */
-.home-game-card--live {
-    box-shadow: var(--shadow-live);
 }
 
 /* Home redesign pass (2026-08-19): "marquee" treatment for the top-ranked
@@ -1795,6 +1785,32 @@ main {
     text-align: right;
 }
 .hgc-score--win { color: var(--text-primary); }
+
+/* Live win probability row (D-216): away % · home-side trace · home %
+   with its change since the last reading, and the model's name. Mono
+   numerals; the trace is ice, the 50% line a hairline. State stays in the
+   LIVE pill, so nothing here is colored by who leads. */
+.hgc-wp {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-2xs);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.hgc-wp-trace { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.hgc-wp-trace .spark { max-width: 100%; }
+.hgc-wp-delta { margin-left: var(--space-1); color: var(--text-muted); }
+.hgc-wp-src {
+    color: var(--text-muted);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    padding: 0 var(--space-1);
+}
+.game-card .hgc-wp { margin: var(--space-2) 0 0; }
 
 .hgc-pitchers {
     font-size: var(--text-2xs);
@@ -1985,9 +2001,8 @@ main {
     cursor: pointer;
     transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.home-hero:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.home-hero:hover { border-color: var(--border-strong); }
 .home-hero:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.home-hero--live { box-shadow: var(--shadow-live); }
 /* [hidden] must win over the explicit display below (UA [hidden] is display:none) */
 .home-hero[hidden] { display: none; }
 .hero-main {
@@ -2155,49 +2170,6 @@ main {
     .hero-row-photo { width: 32px; height: 32px; }
 }
 
-/* Headlines + Insights rail (D-046 P3) — news + templated data bullets */
-.home-rail { margin-bottom: var(--space-1); }
-.rail-panel {
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-/* Inactive tab panel must stay hidden — explicit display above overrides UA [hidden] */
-.rail-insight {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border-bottom: 1px solid var(--border-default);
-    cursor: pointer;
-    transition: background 0.12s ease;
-}
-.rail-insight:last-of-type { border-bottom: none; }
-.rail-insight:hover, .rail-insight:focus-visible { background: var(--bg-interactive); }
-.rail-insight-dot {
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    margin-top: var(--space-1);
-    border-radius: 50%;
-    background: var(--c, var(--accent));
-}
-.rail-insight-text {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    line-height: 1.4;
-}
-.rail-panel .pct-caption { padding: var(--space-2) var(--space-3) var(--space-2); margin: 0; }
-/* Trending, last 7 days (ISSUES.md item 6, "Home — Remaining ChatGPT-brief
-   ideas") — appended after the season-leader bullets once AppState.mlbHotStats
-   is ready; the top border/margin is the only visual cue separating the two
-   timeframes, since both reuse the identical .rail-insight row anatomy on
-   purpose (one component, two data sources, not a new visual language). */
-.rail-trending { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--border-default); }
-
 /* Freshness signal (D-046 P4) */
 .home-updated {
     font-size: var(--text-xs);
@@ -2350,7 +2322,6 @@ main {
    no per-stat color glow (the tiles were the last multicolor home surface). */
 .home-hot-tile:hover {
     border-color: var(--hot-color);
-    transform: translateY(-2px);
     box-shadow: var(--shadow-card-hov);
 }
 .home-hot-avatar {
@@ -2602,7 +2573,6 @@ main {
 .home-feature-item:hover {
     border-color: var(--accent-border);
     box-shadow: var(--shadow-card-hov);
-    transform: translateY(-2px);
 }
 .home-feature-item:focus-visible {
     outline: 2px solid var(--accent);
@@ -3202,22 +3172,16 @@ main {
     border-radius: var(--radius-full);
     flex-shrink: 0;
 }
-.search-badge--nba {
-    background: var(--color-chip-bg);
-    color: var(--color-chip);
+/* One neutral chip for every sport (D-212: one accent for all sports; the
+   sport is content, not a color). */
+.search-badge { background: var(--bg-interactive); color: var(--text-secondary); }
+.search-result-mono {
+    margin-left: var(--space-2);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
 }
-.search-badge--mlb {
-    background: var(--accent-subtle);
-    color: var(--accent-light);
-}
-.search-badge--nfl {
-    background: rgba(52, 211, 153, 0.15);
-    color: #34d399;
-}
-.search-badge--ncaaf {
-    background: color-mix(in srgb, var(--color-stl) 15%, transparent);
-    color: var(--color-stl);
-}
+.search-result-mono--live { color: var(--color-live); }
 
 .search-modal-footer {
     display: flex;
@@ -3227,6 +3191,7 @@ main {
     font-size: var(--text-xs);
     color: var(--text-muted);
 }
+.search-modal-footer-end { margin-left: auto; }
 .search-modal-footer kbd {
     display: inline-block;
     background: var(--bg-interactive);
@@ -3445,6 +3410,7 @@ a:focus:not(:focus-visible),
     border-radius: var(--radius-full);
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 .home-live-badge::before {
     content: '';
@@ -4496,7 +4462,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
     color: var(--text-primary);
     transition: background 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out;
 }
-.sport-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); box-shadow: var(--shadow-card-hov); }
+.sport-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-card-hov); }
 .sport-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sport-card-icon { font-size: var(--text-2xl); line-height: 1; flex-shrink: 0; }
 /* 2026-09-07 emoji removal: these three icon wrappers used to hold a raw
@@ -4597,7 +4563,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 @media (max-width: 560px) { .sl-data { margin-top: var(--space-5); } }
 @media (max-width: 560px) { .sl-cards { grid-template-columns: 1fr; } }
 .sl-card { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-4); background: var(--bg-card); border: 1px solid var(--border-default); border-left: 3px solid var(--sport-accent, var(--accent)); border-radius: var(--radius); cursor: pointer; text-align: left; color: var(--text-primary); transition: background 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out; }
-.sl-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); box-shadow: var(--shadow-card-hov); }
+.sl-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-card-hov); }
 .sl-card:focus-visible { outline: 2px solid var(--sport-accent, var(--accent)); outline-offset: 2px; }
 .sl-card-icon { display: inline-flex; align-items: center; color: var(--text-secondary); line-height: 1; flex-shrink: 0; }
 .sl-card-body { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; flex: 1; }

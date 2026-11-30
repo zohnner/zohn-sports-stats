@@ -1,23 +1,5 @@
 /* NFL Live Game viewer (D-030) */
 .nlg-wrap { max-width: 1180px; margin: 0 auto; padding: var(--space-4) var(--space-4) var(--space-12); }
-/* Tension layer (2026-09-13, NFL follow-on to css/liveGame.css's MLB pass) --
-   ambient in-game leverage, same slow-pulse-not-fast-flash treatment and the
-   same --color-warn semantic channel (never --accent/team colors, per
-   DESIGN.md). Applied to the whole wrap so it reads on every tab, not just
-   Summary -- mirrors .lg-panel--high-leverage's own "visible everywhere"
-   choice exactly. */
-.nlg-wrap--high-leverage {
-    animation: nlgLeveragePulse 2.2s ease-in-out infinite;
-    border-radius: var(--radius);
-}
-@keyframes nlgLeveragePulse {
-    0%, 100% { box-shadow: 0 0 0 0 transparent; }
-    50%      { box-shadow: 0 0 0 3px var(--color-warn-border); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .nlg-wrap--high-leverage { animation: none; box-shadow: 0 0 0 2px var(--color-warn-border); }
-}
-
 /* D-157: full-page critical-moment overlay -- owner-directed departure from
    this file's usual restraint, scoped narrowly (a real, rare >=15-point
    win-probability swing gates this in JS, not every score) rather than
@@ -398,8 +380,6 @@
     .fv-fd-flash line, .fv-ball--turnover [data-fv="ball-fill"] { animation: none; }
 }
 @media (max-width: 640px) { .fv-field3d { height: 190px; } }
-/* Border = team identity, badge = state (D-038 K2) — live shows as glow + badge */
-.game-card--live { box-shadow: var(--shadow-live); }
 .nfl-gameday-head { grid-column: 1 / -1; display: flex; align-items: center; gap: var(--space-2); font-size: var(--text-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--color-live); margin: var(--space-1) 0 0; }
 .nfl-gameday-head--sub { color: var(--text-subtle); }
 @media (max-width: 640px) { .nlg-bx { grid-template-columns: 1fr; } .nlg-team img { width: 42px; height: 42px; } .nlg-team-score { font-size: var(--text-2xl); } }

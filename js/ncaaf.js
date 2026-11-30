@@ -244,6 +244,7 @@ async function fetchNCAAFScoreboard(opts = {}) {
             homeTeam: mk(home), awayTeam: mk(away),
             isFinal, isLive,
             statusText: status?.type?.shortDetail || status?.type?.description || '',
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             period: status?.period || 0,
             // D-043 3a: same shape as NFL's, verified live 2026-08-02.
             broadcast: comp.broadcasts?.[0]?.names?.[0] || '',
@@ -567,17 +568,18 @@ function _ncaafGameCard(g) {
         ${ghostHtml}
         <div class="game-card-header">
             <span class="game-date">${_escHtml(dateStr)}${g.broadcast ? ` · ${_escHtml(g.broadcast)}` : ''}</span>
-            <span class="game-status ${statusCls}">${g.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(g.statusText || (g.isFinal ? 'Final' : 'Scheduled'))}</span>
+            <span class="game-status ${statusCls}">${g.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(_cardStatusLabel(g))}</span>
         </div>
         <div class="game-matchup">
-            ${teamBlock(g.homeTeam, g.homeTeam.winner)}
+            ${teamBlock(g.awayTeam, g.awayTeam.winner)}
             <div class="game-scores">
-                <span class="game-score ${g.homeTeam.winner ? 'game-score--win' : hasScore && !g.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
-                <span class="game-scores-sep">:</span>
                 <span class="game-score ${g.awayTeam.winner ? 'game-score--win' : hasScore && !g.awayTeam.winner ? 'game-score--loss' : ''}">${hasScore ? as : '—'}</span>
+                <span class="game-scores-sep">:</span>
+                <span class="game-score ${g.homeTeam.winner ? 'game-score--win' : hasScore && !g.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
             </div>
-            ${teamBlock(g.awayTeam, g.awayTeam.winner, 'game-team--away')}
+            ${teamBlock(g.homeTeam, g.homeTeam.winner, 'game-team--home')}
         </div>
+        ${typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeNCAAFGame(g)) : ''}
         ${flowHtml}
     </div>`;
 }

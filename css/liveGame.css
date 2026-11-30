@@ -65,24 +65,6 @@
     .lg-panel { animation: none; }
 }
 
-/* High-leverage ambient state (tension-cue pass, 2026-09-10) — driven by
-   the same leverage estimate the win-prob bar shows a number for, applied
-   to the whole panel so it reads regardless of which tab is open. Sustained
-   for as long as leverage stays elevated (a bases-loaded jam that runs
-   several pitches), not a one-shot flash — a slow pulse, not a fast one,
-   so it reads as "this matters" rather than as an alert/error. --color-warn
-   (amber), not --accent or a team color: a distinct semantic channel, same
-   discipline as --color-live/--color-win/--color-loss elsewhere in this file. */
-.lg-panel--high-leverage {
-    animation: lgPanelOpen 180ms ease-out forwards, lgLeveragePulse 2.2s ease-in-out infinite;
-}
-@keyframes lgLeveragePulse {
-    0%, 100% { box-shadow: 0 0 0 0 transparent; }
-    50%      { box-shadow: 0 0 0 3px var(--color-warn-border); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .lg-panel--high-leverage { animation: none; box-shadow: 0 0 0 2px var(--color-warn-border); }
-}
 
 /* ── Header ───────────────────────────────────────────────── */
 
