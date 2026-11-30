@@ -1007,13 +1007,11 @@ main {
 }
 .leaderboard-panel--hot {
     border-color: var(--accent-border);
-    box-shadow: var(--shadow-card), 0 0 0 1px var(--accent-border);
 }
 
 .leaderboard-header {
     padding: var(--space-4) 1.25rem;
     border-bottom: 1px solid var(--border-default);
-    border-left: 4px solid;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1083,7 +1081,7 @@ main {
 .lb-player { flex: 1; min-width: 0; }
 .lb-name   { display: block; font-weight: 700; color: var(--text-primary); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lb-team   { font-size: var(--text-xs); color: var(--text-subtle); font-weight: 600; margin-top: var(--space-0-5); }
-.lb-value  { font-size: var(--text-md); font-weight: 700; flex-shrink: 0; font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.lb-value  { font-size: var(--text-md); font-weight: 700; flex-shrink: 0; font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--text-primary); }
 
 /* ── Games Grid ───────────────────────────────────────────── */
 .games-grid {

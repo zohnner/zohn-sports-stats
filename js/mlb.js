@@ -4741,7 +4741,6 @@ function _appendMLBHotStrip(fragment, hotStats, season) {
 
         const header = document.createElement('div');
         header.className = 'leaderboard-header';
-        header.style.borderLeftColor = cat.color;
         header.innerHTML = `
             <span class="leaderboard-title">${cat.label}</span>
             <span class="leaderboard-unit" style="color:${cat.color}">${sorted.length} qualifying</span>
@@ -4783,7 +4782,7 @@ function _appendMLBHotStrip(fragment, hotStats, season) {
                         <span class="lb-name">${_escHtml(split.player?.fullName || '—')}</span>
                         <span class="lb-team">${abbr}${_parkFactorBadge(abbr, 'dot')}</span>
                     </div>
-                    <span class="lb-value" style="color:${cat.color}">${valStr}</span>
+                    <span class="lb-value">${valStr}</span>
                 `;
                 list.appendChild(row);
             });
@@ -4976,7 +4975,6 @@ function displayMLBLeaderboards() {
 
         const header = document.createElement('div');
         header.className = 'leaderboard-header leaderboard-header--sortable';
-        header.style.borderLeftColor = cat.color;
         header.title = `Click to sort ${dir ? 'ascending' : 'descending'}`;
         header.innerHTML = `
             <span class="leaderboard-title">${cat.label}</span>
@@ -5046,7 +5044,7 @@ function displayMLBLeaderboards() {
                     <span class="lb-name">${_escHtml(split.player?.fullName || '—')}</span>
                     <span class="lb-team">${abbr}${split.position?.abbreviation ? ' · ' + split.position.abbreviation : ''}</span>
                 </div>
-                <span class="lb-value" style="color:${cat.color}">${valStr}</span>
+                <span class="lb-value">${valStr}</span>
                 <button class="shc-share-btn" aria-label="Share ${_escHtml(split.player?.fullName || 'player')}'s ${_escHtml(cat.label)} stat card" title="Share stat card">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
                 </button>
@@ -5140,7 +5138,6 @@ function displayMLBLeaderboards() {
 
             const header = document.createElement('div');
             header.className = 'leaderboard-header';
-            header.style.borderLeftColor = scat.color;
             const scatTip = (typeof StatGlossary !== 'undefined' && StatGlossary.MLB[scat.unit])
                 ? `<span class="stat-tip" data-tip="${StatGlossary.MLB[scat.unit].replace(/"/g,'&quot;')}" tabindex="0">${scat.unit}</span>`
                 : scat.unit;
@@ -5185,7 +5182,7 @@ function displayMLBLeaderboards() {
                         <span class="lb-name">${_escHtml(fullName)}</span>
                         <span class="lb-team">${_escHtml(abbr)}</span>
                     </div>
-                    <span class="lb-value" style="color:${scat.color}">${valStr}</span>
+                    <span class="lb-value">${valStr}</span>
                 `;
                 return row;
             };
@@ -5268,7 +5265,7 @@ function displayMLBLeaderboards() {
                         <span class="lb-name">${_escHtml(fullName)}</span>
                         <span class="lb-team">${_escHtml(abbr)}</span>
                     </div>
-                    <span class="lb-value" style="color:#10b981">${speed} ft/s</span>
+                    <span class="lb-value">${speed} ft/s</span>
                 `;
                 list.appendChild(row);
             });
@@ -5304,7 +5301,6 @@ function displayMLBLeaderboards() {
                 panel.className = 'leaderboard-panel';
                 const header = document.createElement('div');
                 header.className = 'leaderboard-header';
-                header.style.borderLeftColor = pcat.color;
                 const pcatTip = (typeof StatGlossary !== 'undefined' && StatGlossary.MLB[pcat.unit])
                     ? `<span class="stat-tip" data-tip="${StatGlossary.MLB[pcat.unit].replace(/"/g,'&quot;')}" tabindex="0">${pcat.unit}</span>`
                     : pcat.unit;
@@ -5346,7 +5342,7 @@ function displayMLBLeaderboards() {
                             <span class="lb-name">${_escHtml(fullName)}</span>
                             <span class="lb-team">${_escHtml(abbr)}</span>
                         </div>
-                        <span class="lb-value" style="color:${pcat.color}">${valStr}</span>
+                        <span class="lb-value">${valStr}</span>
                     `;
                     return row;
                 };

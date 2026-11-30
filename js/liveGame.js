@@ -431,13 +431,13 @@ function _buildSkeletonPanel(game) {
             <div class="skeleton-line" style="height:36px;margin:0.5rem 0"></div>
         </div>
         <div class="lg-tab-col">
-            <div class="mlb-group-toggle-row lg-tabs" role="tablist">
-                <button class="mlb-group-btn mlb-group-btn--active" role="tab" id="lg-tab-live"     aria-selected="true"  aria-controls="lg-tabpanel" data-lg-tab="live">Live</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-pbp"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="pbp">Play-by-Play</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-box"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="box">Box Score</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-matchup"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="matchup">Matchup</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-statcast" aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="statcast">Statcast</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-bullpen"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="bullpen">Bullpen</button>
+            <div class="gv-tabs lg-tabs" role="tablist">
+                <button class="gv-tab gv-tab--active" role="tab" id="lg-tab-live"     aria-selected="true"  aria-controls="lg-tabpanel" data-lg-tab="live">Live</button>
+                <button class="gv-tab" role="tab" id="lg-tab-pbp"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="pbp">Play-by-Play</button>
+                <button class="gv-tab" role="tab" id="lg-tab-box"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="box">Box Score</button>
+                <button class="gv-tab" role="tab" id="lg-tab-matchup"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="matchup">Matchup</button>
+                <button class="gv-tab" role="tab" id="lg-tab-statcast" aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="statcast">Statcast</button>
+                <button class="gv-tab" role="tab" id="lg-tab-bullpen"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="bullpen">Bullpen</button>
             </div>
             <div class="lg-tab-content" role="tabpanel" id="lg-tabpanel" aria-labelledby="lg-tab-live">
                 <div class="skeleton-line" style="height:14px;margin:0.4rem 0;width:90%"></div>
@@ -615,7 +615,7 @@ function _renderPanel(panel, feed, gamePk) {
         const activeTab = _lgTabMap.get(String(gamePk)) || 'live';
         panel.querySelectorAll('[data-lg-tab]').forEach(btn => {
             const isActive = btn.dataset.lgTab === activeTab;
-            btn.classList.toggle('mlb-group-btn--active', isActive);
+            btn.classList.toggle('gv-tab--active', isActive);
             btn.setAttribute('aria-selected', String(isActive));
         });
 
@@ -3170,7 +3170,7 @@ function _switchTab(panel, tabId, gamePk) {
     _lgTabMap.set(gamePk, tabId);
     panel.querySelectorAll('[data-lg-tab]').forEach(btn => {
         const active = btn.dataset.lgTab === tabId;
-        btn.classList.toggle('mlb-group-btn--active', active);
+        btn.classList.toggle('gv-tab--active', active);
         btn.setAttribute('aria-selected', String(active));
     });
     const tabpanel = panel.querySelector('.lg-tab-content');

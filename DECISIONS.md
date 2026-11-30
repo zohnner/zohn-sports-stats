@@ -4157,3 +4157,9 @@ The run book's own 36-hour rule wouldn't have flagged it. `tools/desk/RUNBOOK.md
 - Header treatment, CSS only: scores mono everywhere; the winner in text-primary and a final's loser muted (was green on MLB, ice on the others); logos in a neutral chip (DESIGN.md invariant #5). MLB's header gains team logos. TB joins the `darkSafe` light-chip list (its navy mark vanished on dark surfaces, cards included).
 
 Tests: `tests/gameKit.test.js`.
+
+**D-217, second slice (same day):**
+- MLB's game-center tabs use the shared `.gv-tab` underline recipe (were pill buttons, `.mlb-group-btn`).
+- Leader cards (NFL fallback, NCAAF, NCAAB, NBA, WNBA) and MLB leaderboards no longer color the number or put the category color in the card's left border; the value is primary text, tabular, and the small unit label keeps the category color ("category, never importance"). MLB's "hot" panel loses its glow ring. The Stat Builder's leaderboard drops the leading zero.
+- `GameKit.groupHeading(name, count)` is the one standings/teams group heading for NCAAF, NCAAB, NBA and WNBA: ESPN's "Eastern Conference — Atlantic Division" becomes an eyebrow plus the division title. The eight headings reused `.standings-team-name`, whose ellipsis cut every NBA division name to "Eastern Conference …".
+- Those sports' standings and rankings tables (`.gk-std`) give every stat column the same width, so numbers line up from one group's table to the next (OVERALL sat at four different x positions).

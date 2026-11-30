@@ -1454,7 +1454,7 @@ function displayNFLStatLeaders(data, cfg = {}) {
                     <div class="nfl-lrow-name">${_escHtml(l.name)}</div>
                     <div class="nfl-lrow-meta">${_escHtml(l.team)}${l.pos ? ' · ' + _escHtml(l.pos) : ''}</div>
                 </div>
-                <span class="nfl-lrow-val" style="color:${color}">${_escHtml(String(l.value))}</span>
+                <span class="nfl-lrow-val">${_escHtml(String(l.value))}</span>
             </div>`;
         }).join('');
         card.innerHTML = `

@@ -96,6 +96,18 @@
         </div>`;
     }
 
+    // The one standings / teams group heading. ESPN group names arrive as
+    // "Eastern Conference — Atlantic Division": the parent becomes the eyebrow
+    // and the part that tells groups apart is the title, never truncated.
+    // count: an optional team count shown after the title.
+    function groupHeading(name, count) {
+        const parts = String(name || '').split(' — ').map(x => x.trim()).filter(Boolean);
+        const title = parts.length ? parts[parts.length - 1] : '';
+        const parent = parts.slice(0, -1).join(' · ');
+        return `<h2 class="gk-group-hd">${parent ? `<span class="eyebrow gk-group-parent">${esc(parent)}</span>` : ''}`
+            + `<span class="gk-group-title">${esc(title)}${count != null ? `<span class="gk-group-count">${esc(count)}</span>` : ''}</span></h2>`;
+    }
+
     // The one loading layout for a game center: header (two teams and a
     // score), the tab row, then a main column and a sidebar, at the sizes
     // the real page uses, so nothing jumps when data lands.
@@ -125,5 +137,5 @@
             + `</div>`;
     }
 
-    global.GameKit = { statePill, statusLine, linescore, pct, wpCard, periodLabels, skeleton, empty };
+    global.GameKit = { statePill, statusLine, groupHeading, linescore, pct, wpCard, periodLabels, skeleton, empty };
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -2191,7 +2191,7 @@
 .nfl-lrow-main { flex: 1; min-width: 0; }
 .nfl-lrow-name { font-weight: 700; font-size: var(--text-sm); color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .nfl-lrow-meta { font-size: var(--text-2xs); color: var(--text-muted); }
-.nfl-lrow-val { font-weight: 900; font-size: var(--text-base); }
+.nfl-lrow-val { font-weight: 800; font-size: var(--text-base); font-variant-numeric: tabular-nums; color: var(--text-primary); }
 
 /* ── NFL Stats page (#nfl-leaders, js/nfl.js displayNFLStats) ── */
 .nst { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
@@ -4983,3 +4983,13 @@
 .gk-empty-action:hover { border-color: var(--accent-border); }
 .gk-empty-action:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .gk-wp-now { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-weight: 700; color: var(--text-primary); }
+
+/* One standings / teams group heading (GameKit.groupHeading). */
+.gk-group-hd { margin: 0 0 var(--space-2); display: flex; flex-direction: column; gap: var(--space-0-5); }
+.mlb-division-panel > .gk-group-hd { padding: var(--space-3) var(--space-3) 0; }
+.gk-group-parent { color: var(--text-muted); }
+.gk-group-title { font-size: var(--text-md); font-weight: 700; color: var(--text-primary); }
+.gk-group-count { margin-left: var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+/* ESPN sports' standings: every stat column the same width, so the numbers
+   line up from one group's table to the next (the team column takes the rest). */
+.gk-std .standings-num, .gk-std thead th:not(.standings-th-team) { width: 5.5rem; text-align: center; }
