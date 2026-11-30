@@ -424,20 +424,20 @@ function _buildSkeletonPanel(game) {
                 <span class="lg-half-badge">${half}${inning}</span>
             </div>
             <div class="lg-meta-row">
-                <span class="game-status game-status--live lg-status-badge"><span class="live-dot"></span>LIVE</span>
+                <span class="hgc-pill hgc-pill--live gk-pill lg-status-badge">Live</span>
             </div>
         </div>
         <div class="lg-linescore-wrap">
             <div class="skeleton-line" style="height:36px;margin:0.5rem 0"></div>
         </div>
         <div class="lg-tab-col">
-            <div class="mlb-group-toggle-row lg-tabs" role="tablist">
-                <button class="mlb-group-btn mlb-group-btn--active" role="tab" id="lg-tab-live"     aria-selected="true"  aria-controls="lg-tabpanel" data-lg-tab="live">Live</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-pbp"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="pbp">Play-by-Play</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-box"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="box">Box Score</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-matchup"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="matchup">Matchup</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-statcast" aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="statcast">Statcast</button>
-                <button class="mlb-group-btn"                        role="tab" id="lg-tab-bullpen"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="bullpen">Bullpen</button>
+            <div class="gv-tabs lg-tabs" role="tablist">
+                <button class="gv-tab gv-tab--active" role="tab" id="lg-tab-live"     aria-selected="true"  aria-controls="lg-tabpanel" data-lg-tab="live">Live</button>
+                <button class="gv-tab" role="tab" id="lg-tab-pbp"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="pbp">Play-by-Play</button>
+                <button class="gv-tab" role="tab" id="lg-tab-box"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="box">Box Score</button>
+                <button class="gv-tab" role="tab" id="lg-tab-matchup"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="matchup">Matchup</button>
+                <button class="gv-tab" role="tab" id="lg-tab-statcast" aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="statcast">Statcast</button>
+                <button class="gv-tab" role="tab" id="lg-tab-bullpen"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="bullpen">Bullpen</button>
             </div>
             <div class="lg-tab-content" role="tabpanel" id="lg-tabpanel" aria-labelledby="lg-tab-live">
                 <div class="skeleton-line" style="height:14px;margin:0.4rem 0;width:90%"></div>
@@ -520,15 +520,15 @@ function _renderPanel(panel, feed, gamePk) {
 
     let badgeHtml;
     if (isFinal) {
-        badgeHtml = `<span class="game-status game-status--final lg-status-badge">FINAL</span>`;
+        badgeHtml = `<span class="hgc-pill hgc-pill--final gk-pill lg-status-badge">Final</span>`;
     } else if (isPreview) {
         const dt = feed.gameData?.datetime;
         const fp = dt?.time ? `${dt.time} ${dt.ampm || ''}`.trim() : 'SCHEDULED';
-        badgeHtml = `<span class="game-status game-status--sched lg-status-badge">${_escHtml(fp)}</span>`;
+        badgeHtml = `<span class="hgc-pill hgc-pill--sched gk-pill lg-status-badge">${_escHtml(fp)}</span>`;
     } else if (isDelayed) {
-        badgeHtml = `<span class="game-status game-status--sched lg-status-badge">DELAYED</span>`;
+        badgeHtml = `<span class="hgc-pill hgc-pill--sched gk-pill lg-status-badge">Delayed</span>`;
     } else {
-        badgeHtml = `<span class="game-status game-status--live lg-status-badge"><span class="live-dot"></span>LIVE</span>`;
+        badgeHtml = `<span class="hgc-pill hgc-pill--live gk-pill lg-status-badge">Live</span>`;
     }
 
     const scorecardLink = isFinal
@@ -553,11 +553,13 @@ function _renderPanel(panel, feed, gamePk) {
     panel.querySelector('.lg-header').innerHTML = `
         <button class="lg-close-btn" aria-label="Collapse game view">×</button>
         <div class="lg-scoreline">
+            ${_lgLogoImg(away)}
             <span class="lg-abbr ${awayWon ? 'lg-winner' : ''}">${_escHtml(away.abbreviation || '???')}</span>
             <span class="lg-score ${awayWon ? 'lg-score--win' : isFinal && !awayWon ? 'lg-score--loss' : ''}" data-side="away">${awayScore}</span>
             <span class="lg-sep">:</span>
             <span class="lg-score ${homeWon ? 'lg-score--win' : isFinal && !homeWon ? 'lg-score--loss' : ''}" data-side="home">${homeScore}</span>
             <span class="lg-abbr ${homeWon ? 'lg-winner' : ''}">${_escHtml(home.abbreviation || '???')}</span>
+            ${_lgLogoImg(home)}
         </div>
         ${halfInningHtml}
         <div class="lg-meta-row">
@@ -613,7 +615,7 @@ function _renderPanel(panel, feed, gamePk) {
         const activeTab = _lgTabMap.get(String(gamePk)) || 'live';
         panel.querySelectorAll('[data-lg-tab]').forEach(btn => {
             const isActive = btn.dataset.lgTab === activeTab;
-            btn.classList.toggle('mlb-group-btn--active', isActive);
+            btn.classList.toggle('gv-tab--active', isActive);
             btn.setAttribute('aria-selected', String(isActive));
         });
 
@@ -649,38 +651,30 @@ function _renderPanel(panel, feed, gamePk) {
     }
 }
 
+// Team mark in the header, in the shared logo chip (DESIGN.md invariant #5).
+function _lgLogoImg(team) {
+    const url = team && team.id && typeof getMLBTeamLogoUrl === 'function' ? getMLBTeamLogoUrl(team.id) : '';
+    const dark = team && typeof getMLBTeamColors === 'function' && getMLBTeamColors(team.abbreviation).darkSafe;
+    return url ? `<img class="lg-logo${dark ? ' lg-logo--chip' : ''}" src="${_escHtml(url)}" alt="" data-hide-on-error>` : '';
+}
+
 function _buildLinescore(ls, awayAbbr, homeAbbr) {
-    const innings   = ls.innings || [];
-    const count     = Math.max(9, innings.length);
-    const curInning = ls.currentInning || 0;
-
-    let headerCells = `<div class="lg-linescore-cell lg-linescore-team"></div>`;
-    for (let i = 1; i <= count; i++) {
-        const active = i === curInning;
-        headerCells += `<div class="lg-linescore-cell lg-linescore-cell--header${active ? ' lg-linescore-cell--active' : ''}">${i}</div>`;
-    }
-    headerCells += `<div class="lg-linescore-cell lg-linescore-cell--header lg-linescore-cell--rhe">R</div><div class="lg-linescore-cell lg-linescore-cell--header lg-linescore-cell--rhe">H</div><div class="lg-linescore-cell lg-linescore-cell--header lg-linescore-cell--rhe">E</div>`;
-
-    const buildRow = (side, abbr) => {
-        let cells = `<div class="lg-linescore-cell lg-linescore-team">${_escHtml(abbr || '')}</div>`;
-        for (let i = 1; i <= count; i++) {
-            const inn  = innings.find(n => n.num === i);
-            const val  = inn?.[side]?.runs;
-            const active = i === curInning;
-            cells += `<div class="lg-linescore-cell${active ? ' lg-linescore-cell--active' : ''}">${val != null ? val : '—'}</div>`;
-        }
-        const totals = ls.teams?.[side];
-        cells += `<div class="lg-linescore-cell lg-linescore-cell--rhe">${totals?.runs ?? '—'}</div>`;
-        cells += `<div class="lg-linescore-cell lg-linescore-cell--rhe">${totals?.hits ?? '—'}</div>`;
-        cells += `<div class="lg-linescore-cell lg-linescore-cell--rhe">${totals?.errors ?? '—'}</div>`;
-        return cells;
+    const innings = ls.innings || [];
+    const count = Math.max(9, innings.length);
+    const labels = Array.from({ length: count }, (_, i) => String(i + 1));
+    const row = (side, abbr) => {
+        const t = ls.teams?.[side];
+        return {
+            abbr,
+            cells: labels.map((_, i) => innings.find(n => n.num === i + 1)?.[side]?.runs),
+            totals: [t?.runs, t?.hits, t?.errors],
+        };
     };
-
-    return `<div class="lg-linescore" style="--lg-innings:${count}">
-        ${headerCells}
-        ${buildRow('away', awayAbbr)}
-        ${buildRow('home', homeAbbr)}
-    </div>`;
+    return GameKit.linescore({
+        labels, totalLabels: ['R', 'H', 'E'], card: false,
+        active: ls.currentInning ? ls.currentInning - 1 : undefined,
+        rows: [row('away', awayAbbr || ''), row('home', homeAbbr || '')],
+    });
 }
 
 function _buildPbp(allPlays) {
@@ -3176,7 +3170,7 @@ function _switchTab(panel, tabId, gamePk) {
     _lgTabMap.set(gamePk, tabId);
     panel.querySelectorAll('[data-lg-tab]').forEach(btn => {
         const active = btn.dataset.lgTab === tabId;
-        btn.classList.toggle('mlb-group-btn--active', active);
+        btn.classList.toggle('gv-tab--active', active);
         btn.setAttribute('aria-selected', String(active));
     });
     const tabpanel = panel.querySelector('.lg-tab-content');
@@ -3191,14 +3185,14 @@ function _updateBadge(panel, state) {
     const badge = panel?.querySelector('.lg-status-badge');
     if (!badge) return;
     if (state === 'live') {
-        badge.className = 'game-status game-status--live lg-status-badge';
-        badge.innerHTML = '<span class="live-dot"></span>LIVE';
+        badge.className = 'hgc-pill hgc-pill--live gk-pill lg-status-badge';
+        badge.innerHTML = 'Live';
     } else if (state === 'reconnecting') {
-        badge.className = 'game-status game-status--sched lg-status-badge';
-        badge.textContent = 'RECONNECTING…';
+        badge.className = 'hgc-pill hgc-pill--sched gk-pill lg-status-badge';
+        badge.textContent = 'Reconnecting…';
     } else if (state === 'unavailable') {
-        badge.className = 'game-status game-status--sched lg-status-badge';
-        badge.textContent = 'DATA UNAVAILABLE';
+        badge.className = 'hgc-pill hgc-pill--sched gk-pill lg-status-badge';
+        badge.textContent = 'Data unavailable';
     }
 }
 

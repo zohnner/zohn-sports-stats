@@ -37,6 +37,10 @@ const NLG_POLL_MS = 20000;
 // changes between polls.
 const NLG_PREGAME_POLL_MS = 60000;
 
+// A leader's win probability as text, never 100 or 0 (GameKit.pct).
+const _nlgPct = v => (typeof GameKit !== 'undefined' ? GameKit.pct(v) : String(Math.round(v * 100)));
+const _nlgPctInt = n => (n >= 100 ? '>99' : n <= 0 ? '<1' : String(n));
+
 const _NLG_TABS = [
     { id: 'summary', label: 'Summary' },
     { id: 'pbp', label: 'Play-by-Play' },
@@ -97,7 +101,7 @@ async function showNFLGame(eventId, tab) {
     if (window.setBreadcrumb) setBreadcrumb('nfl-games', 'Game');
     if (isNewGame) {
         grid.className = 'player-detail-container'; grid.style.cssText = '';
-        grid.innerHTML = `<div class="nlg-loading"><div class="skeleton-line" style="height:48px;width:60%;margin:3rem auto"></div><p style="text-align:center;color:var(--text-muted)">Loading game…</p></div>`;
+        grid.innerHTML = `<div class="nlg-loading nlg-wrap">${GameKit.skeleton()}</div>`;
     }
     try {
         const data = await fetchNFLSummary(eventId);
@@ -122,7 +126,7 @@ async function showNFLGame(eventId, tab) {
         _nlgMaybePoll(data);
     } catch (err) {
         if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => showNFLGame(eventId), { tag: 'NFL', title: 'Failed to Load Game' });
-        else grid.innerHTML = `<div class="nlg-empty"><p>Couldn't load this game.</p><button class="md-btn" onclick="navigateTo('nfl-games')">Back to scores</button></div>`;
+        else grid.innerHTML = `<div class="nlg-wrap">${GameKit.empty({ error: true, title: "Couldn't load this game", detail: "The game feed didn't answer. Scores still update on the scores page; this page will load once the feed is back.", action: { label: 'Back to scores', onclick: "navigateTo('nfl-games')" } })}</div>`;
         if (window.Logger) Logger.warn('nfl summary failed', err, 'NFL');
     }
 }
@@ -342,7 +346,7 @@ function _nlgRenderHeader(comp, home, away) {
             <span class="nlg-team-abbr">${_escHtml(t.abbreviation || '')}</span>
             <span class="nlg-team-name">${_escHtml(t.shortDisplayName || t.name || '')}</span>
             ${rec ? `<span class="nlg-team-rec">${_escHtml(rec)}</span>` : ''}
-            <span class="nlg-team-score ${won ? 'nlg-team-score--win' : ''}">${c.score != null ? c.score : ''}</span>
+            <span class="nlg-team-score ${won ? 'nlg-team-score--win' : state === 'post' ? 'nlg-team-score--loss' : ''}">${c.score != null ? c.score : ''}</span>
         </button>`;
     };
 
@@ -439,7 +443,7 @@ function _nlgRenderHeader(comp, home, away) {
           <div class="nlg-score ${live ? 'nlg-score--live' : ''}${isBattle ? ' nlg-score--battle' : ''}">
             ${teamBlock(away, 'away')}
             <div class="nlg-center">
-              <div class="nlg-status ${live ? 'nlg-status--live' : ''}">${_escHtml(statusText)}${live ? ' <span class="nlg-livebadge">● LIVE</span>' : ''}</div>
+              <div class="nlg-status">${GameKit.statusLine(state, statusText)}</div>
               ${countdown ? `<div class="nlg-countdown">${_escHtml(countdown)}</div>` : ''}
               ${state !== 'post' && typeof freshnessHtml === 'function' ? `<div class="nlg-fresh">${freshnessHtml(fetchedAt('nfl/summary'), (live ? NLG_POLL_MS : NLG_PREGAME_POLL_MS) * 3)}</div>` : ''}
               <div class="nlg-vs">@</div>
@@ -1053,15 +1057,9 @@ function _nlgRenderSummaryTab(data, comp, home, away) {
 function _nlgLinescore(comp, home, away) {
     const ls = (c) => (c.linescores || []).map(l => (l.value != null ? l.value : (l.displayValue || 0)));
     const h = ls(home), a = ls(away);
-    const n = Math.max(h.length, a.length, 4);
     if (!h.length && !a.length) return '';
-    const qLabels = []; for (let i = 0; i < n; i++) qLabels.push(i < 4 ? 'Q' + (i + 1) : 'OT' + (i - 3));
-    const row = (c, arr) => `<tr><td class="nlg-ls-team">${_escHtml((c.team || {}).abbreviation || '')}</td>
-        ${qLabels.map((_, i) => `<td>${arr[i] != null ? arr[i] : '-'}</td>`).join('')}
-        <td class="nlg-ls-total">${c.score != null ? c.score : ''}</td></tr>`;
-    return `<div class="nlg-card"><table class="nlg-ls">
-        <thead><tr><th></th>${qLabels.map(q => `<th>${q}</th>`).join('')}<th>T</th></tr></thead>
-        <tbody>${row(away, a)}${row(home, h)}</tbody></table></div>`;
+    const row = (c, arr) => ({ abbr: (c.team || {}).abbreviation || '', cells: arr, totals: [c.score] });
+    return GameKit.linescore({ labels: GameKit.periodLabels(Math.max(h.length, a.length, 4), 4), rows: [row(away, a), row(home, h)] });
 }
 
 function _nlgScoringFeed(data) {
@@ -1775,8 +1773,8 @@ function _nlgCatchupHtml(home, away) {
         // reporting the home team's number regardless of which side it favors.
         const leaderIsHome = wpAfter >= 0.5;
         const abbr = ((leaderIsHome ? home : away).team || {}).abbreviation || (leaderIsHome ? 'Home' : 'Away');
-        const beforePct = Math.round((leaderIsHome ? wpBefore : 1 - wpBefore) * 100);
-        const afterPct = Math.round((leaderIsHome ? wpAfter : 1 - wpAfter) * 100);
+        const beforePct = _nlgPct(leaderIsHome ? wpBefore : 1 - wpBefore);
+        const afterPct = _nlgPct(leaderIsHome ? wpAfter : 1 - wpAfter);
         wpLine = `<p class="pct-caption">${_escHtml(abbr)} win probability: ${beforePct}% → ${afterPct}%</p>`;
     }
     const rows = plays.map(({ text, kind }) => `
@@ -2058,7 +2056,7 @@ function _nlgWpScrubShow(chart, i) {
     const swing = i > 0 && play && !_nlgIsAdminPlay(play) ? h - wp[i - 1].homeWinPercentage : 0;
     const when = play ? [_nlgPeriodLabel(play.period && play.period.number), play.clock && play.clock.displayValue].filter(Boolean).join(' ') : '';
     const out = chart.parentElement && chart.parentElement.querySelector('.nlg-wp-readout');
-    if (out) out.innerHTML = `${when ? `<span class="nlg-wp-readout-when">${_escHtml(when)}</span>` : ''}<span class="nlg-wp-readout-pct">${_escHtml(h >= 0.5 ? homeAbbr : awayAbbr)} ${Math.round((h >= 0.5 ? h : 1 - h) * 100)}%</span>${Math.abs(swing) >= 0.01 ? `<span class="nlg-wp-readout-swing">${_escHtml(swing > 0 ? homeAbbr : awayAbbr)} +${Math.round(Math.abs(swing) * 100)}</span>` : ''}${play && play.text ? `<span class="nlg-wp-readout-text">${_escHtml(play.text)}</span>` : ''}`;
+    if (out) out.innerHTML = `${when ? `<span class="nlg-wp-readout-when">${_escHtml(when)}</span>` : ''}<span class="nlg-wp-readout-pct">${_escHtml(h >= 0.5 ? homeAbbr : awayAbbr)} ${_nlgPct(h >= 0.5 ? h : 1 - h)}%</span>${Math.abs(swing) >= 0.01 ? `<span class="nlg-wp-readout-swing">${_escHtml(swing > 0 ? homeAbbr : awayAbbr)} +${Math.round(Math.abs(swing) * 100)}</span>` : ''}${play && play.text ? `<span class="nlg-wp-readout-text">${_escHtml(play.text)}</span>` : ''}`;
     _nlg.wpScrub = { size: chart.dataset.wpSize, i, kbd: document.activeElement === chart };
 }
 
@@ -2121,12 +2119,11 @@ function _nlgWinProbability(data, home, away) {
     const { home: hColor, away: aColor } = _nlgMatchupColors(homeAbbr, awayAbbr);
     const cur = wp[wp.length - 1].homeWinPercentage;
     const curAbbr = cur >= 0.5 ? homeAbbr : awayAbbr;
-    const curColor = cur >= 0.5 ? hColor : aColor;
-    const curVal = Math.round((cur >= 0.5 ? cur : 1 - cur) * 100);
+    const curVal = _nlgPct(cur >= 0.5 ? cur : 1 - cur);
     return `<div class="nlg-side-card"><h3 class="nlg-side-title">Win Probability</h3>
         ${_nlgWpChartSvg(data, home, away, { size: 'small' })}
         <div class="nlg-wp-legend">
-            <span style="color:${_escHtml(curColor)}">${_escHtml(curAbbr)} ${curVal}%</span>
+            <span class="gk-wp-now">${_escHtml(curAbbr)} ${curVal}%</span>
             <span class="pct-caption">Win probability</span>
         </div>
     </div>`;
@@ -2249,7 +2246,7 @@ function _nlgBreakCardHtml(info, data, home, away, tc) {
             const diff = info.wpAfterPct - info.wpBeforePct;
             const sign = diff > 0 ? '+' : diff < 0 ? '−' : '±';
             return `<div class="nlg-break-wp"><span>${_escHtml(info.leaderAbbr)} win probability</span>
-                <span class="nlg-break-wp-vals">${info.wpBeforePct}% → ${info.wpAfterPct}%</span>
+                <span class="nlg-break-wp-vals">${_nlgPctInt(info.wpBeforePct)}% → ${_nlgPctInt(info.wpAfterPct)}%</span>
                 <span class="nlg-break-wp-delta">${sign}${Math.abs(diff)}</span></div>`;
         })()
         : '';

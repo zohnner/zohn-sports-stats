@@ -14,9 +14,9 @@
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    font-weight: 900;
+    font-weight: 700;
     font-size: var(--text-xs);
-    letter-spacing: 0.8px;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     white-space: nowrap;
     flex-shrink: 0;
@@ -185,8 +185,8 @@
 /* Status pill */
 .ticker-status-pill {
     font-size: var(--text-2xs);
-    font-weight: 800;
-    letter-spacing: 0.4px;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-0-5) var(--space-1);
     border-radius: var(--radius);
     margin-left: var(--space-0-5);

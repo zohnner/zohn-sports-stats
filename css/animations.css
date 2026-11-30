@@ -91,7 +91,7 @@
 
 /* ── Streak loader (D-048 P6): data-bar motif for indeterminate loading ── */
 .ss-loading { display: flex; flex-direction: column; align-items: center; gap: var(--space-3); padding: var(--space-4) 0; }
-.ss-loading__label { font-family: var(--font-sans); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); }
+.ss-loading__label { font-family: var(--font-sans); font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); }
 .ss-loader { display: inline-flex; flex-direction: column; gap: var(--space-1); width: 56px; }
 .ss-loader i { height: 7px; border-radius: var(--radius); background: var(--accent); transform-origin: left center; animation: ssload 1.1s ease-in-out infinite; }
 .ss-loader i:nth-child(1) { width: 100%; animation-delay: 0s; }

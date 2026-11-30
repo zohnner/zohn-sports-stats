@@ -254,6 +254,12 @@
     --ease-in-out: cubic-bezier(0.45, 0, 0.55, 1);
     --ease-snap:   cubic-bezier(0.25, 0, 0, 1);
 
+    /* ── Label tracking (D-217): every uppercase label uses one of two. ──
+       --tracking-eyebrow belongs to the .eyebrow recipe (section kickers);
+       --tracking-label to every other uppercase label (column heads, chips). */
+    --tracking-eyebrow: 0.1em;
+    --tracking-label:   0.06em;
+
     /* ── Transitions ── */
     --transition-fast: 120ms var(--ease-snap);
     --transition-base: 150ms var(--ease-out);
