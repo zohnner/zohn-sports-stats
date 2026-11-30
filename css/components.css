@@ -5003,7 +5003,14 @@
 .gk-group-count { margin-left: var(--space-2); font-size: var(--text-sm); font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
 /* ESPN sports' standings: every stat column the same width, so the numbers
    line up from one group's table to the next (the team column takes the rest). */
-.gk-std .standings-num, .gk-std thead th:not(.standings-th-team) { width: 5.5rem; text-align: center; }
+.gk-std .standings-num, .gk-std thead th:not(.standings-th-team):not(.standings-th-rank) { width: 5.5rem; text-align: center; }
+/* Desktop: a fixed layout, so the team column takes what's left and every
+   division's columns land at the same x (D-218; auto layout let each
+   table size its team column to its own longest name). */
+@media (min-width: 900px) {
+    .gk-std { table-layout: fixed; }
+    .gk-std thead th.standings-th-rank { width: 3rem; }
+}
 
 /* Numeric voice (DESIGN.md invariant #2, D-218): every stat value, rank and
    count lines its digits up, wherever it renders. One list, not 40 rules. */

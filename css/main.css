@@ -1746,7 +1746,8 @@ main {
    fixed near-white regardless of theme, since it sits behind the logo itself,
    not the card; harmless on light theme's already-light background. */
 .hgc-team-logo--chip,
-.lg-logo.lg-logo--chip {
+.lg-logo.lg-logo--chip,
+.standings-logo.standings-logo--chip {
     background: #f2f7fc;
     border-radius: 50%;
     padding: var(--space-0-5);

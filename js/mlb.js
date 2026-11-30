@@ -75,7 +75,7 @@ const _MLB_COLORS_BASE = {
     'CWS': { primary: '#27251F', secondary: '#C4CED3' },
     'CLE': { primary: '#00385D', secondary: '#E50022', darkSafe: true },
     'DET': { primary: '#0C2C56', secondary: '#FA4616', darkSafe: true },
-    'KC':  { primary: '#004687', secondary: '#C09A5B' },
+    'KC':  { primary: '#004687', secondary: '#C09A5B', darkSafe: true },
     'MIN': { primary: '#002B5C', secondary: '#D31145' },
     // American League West
     'HOU': { primary: '#002D62', secondary: '#EB6E1F' },
@@ -5673,7 +5673,7 @@ function displayMLBStandings(divisions, league = 'AL') {
                     onkeydown="if(event.key==='Enter')this.click()">
                     <td class="standings-rank standings-rank-cell">${rank}</td>
                     <td class="standings-team-cell">
-                        ${logo ? `<img class="standings-logo" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
+                        ${logo ? `<img class="standings-logo${getMLBTeamColors(team.teamAbbr).darkSafe ? ' standings-logo--chip' : ''}" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
                         <span class="standings-team-name" title="${_escHtml(team.teamName)}">${team.teamName}</span>
                         ${clinchBadge}
                     </td>
@@ -5708,7 +5708,7 @@ function displayMLBStandings(divisions, league = 'AL') {
                     ${divShort}
                 </h3>
                 <div class="standings-table-wrap">
-                    <table class="standings-table">
+                    <table class="standings-table gk-std">
                         <thead>
                             <tr>
                                 <th class="standings-th-rank">#</th>
@@ -5815,7 +5815,7 @@ function displayMLBWildCard(divisions) {
                     onkeydown="if(event.key==='Enter')this.click()">
                     <td class="standings-rank">${rank}</td>
                     <td class="standings-team-cell">
-                        ${logo ? `<img class="standings-logo" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
+                        ${logo ? `<img class="standings-logo${getMLBTeamColors(team.teamAbbr).darkSafe ? ' standings-logo--chip' : ''}" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
                         <span class="standings-team-name" title="${_escHtml(team.teamName)}">${team.teamName}</span>
                         ${badge === 'wc' ? `<span class="wc-badge">WC</span>` : ''}
                     </td>
@@ -5842,7 +5842,7 @@ function displayMLBWildCard(divisions) {
             <div class="mlb-wc-section">
                 <h3 class="mlb-division-title">${leagueName}</h3>
                 <div class="standings-table-wrap">
-                    <table class="standings-table">
+                    <table class="standings-table gk-std">
                         <thead>
                             <tr>
                                 <th class="standings-th-rank">#</th>

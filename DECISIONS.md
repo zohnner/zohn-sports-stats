@@ -4196,6 +4196,8 @@ Tests: `tests/gameKit.test.js`.
 **Contrast.** `check-themes --strict`: 0 errors. The one warning stands and is the owner's call: the `nl-monarchs` tribute accent (#B41428) reads 2.88:1 on its own tint (minimum 3). Thinning the tint only reaches 2.92, because the red itself sits near 3:1 on black; the real fix is a lighter Monarchs red for label text, which changes that theme's identity color.
 
 **Docs.** BRAND-KIT.md still named Space Grotesk and Barlow (retired with the orange identity); it now names Inter and JetBrains Mono, matching DESIGN.md's two-font rule.
+- Found in the final screenshot pass: MLB standings logos for dark-marked teams (TB, NYY, CLE, DET, KC) nearly vanished, because the light chip for `darkSafe` teams was only wired into score cards. Standings logos use it now, and KC joins the list. MLB standings also get `gk-std`, and on desktop (900px and up) every `gk-std` table uses a fixed layout, so PCT and GB sit at the same x in every division (measured: MLB PCT at 423px, NBA GB at 1215px, in all three tables checked).
+
 
 ## D-219 — "All scores" follows the sport you're looking at; a sport page always wears its own nav (2026-11-30)
 
