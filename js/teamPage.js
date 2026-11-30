@@ -219,9 +219,16 @@ const TeamPage = (() => {
     // ── Formatting ──────────────────────────────────────────
     function fmtGames(g) { return g === 1 ? '1 game' : `${g % 1 ? g.toFixed(1) : g} games`; }
     function ordinal(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
-    function shortDate(d) { try { return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (_) { return ''; } }
-    function shortTime(d) {
-        try { const x = new Date(d); return `${x.toLocaleDateString('en-US', { weekday: 'short' })} ${x.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}`; } catch (_) { return ''; }
+    function shortDate(d) { try { return new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' }); } catch (_) { return ''; } }
+    // Start times in Eastern, the convention every score surface uses; a
+    // game whose time isn't set yet (tbd) says so instead of a placeholder.
+    const ET = 'America/New_York';
+    function shortTime(d, tbd) {
+        try {
+            const x = new Date(d);
+            const day = x.toLocaleDateString('en-US', { weekday: 'short', timeZone: ET });
+            return tbd ? `${day} · time TBD` : `${day} ${x.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: ET })} ET`;
+        } catch (_) { return ''; }
     }
     function record(r) { return r ? `${r.w}-${r.l}${r.t ? '-' + r.t : ''}` : ''; }
     function fmtStat(v, s) {
@@ -284,7 +291,8 @@ const TeamPage = (() => {
         let when = '';
         try {
             const d = new Date(n.date);
-            when = `${d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })} · ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' })}`;
+            const day = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: ET });
+            when = n.tbd ? `${day} · time TBD` : `${day} · ${d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: ET })} ET`;
         } catch (_) {}
         const e = n.edge;
         return `
@@ -352,7 +360,7 @@ const TeamPage = (() => {
             const right = res
                 ? `<span class="tp-tl__score">${esc(`${g.myScore}-${g.oppScore}`)}</span><span class="tp-tl__diff">${g.margin > 0 ? '+' : ''}${g.margin}</span>`
                 : g.live ? GameKit.statePill('live')
-                : `<span class="tp-muted">${esc(shortTime(g.date))}</span>`;
+                : `<span class="tp-muted">${esc(shortTime(g.date, g.tbd))}</span>`;
             return `<div class="roster-row roster-row--clickable tp-tl${res ? ` tp-tl--${res.toLowerCase()}` : ''}" role="button" tabindex="0" onclick="navigateTo('${esc(cfg.gameRoute(g.id))}')" onkeydown="if(event.key==='Enter')this.click()">
                 <span class="tp-tl__res">${res || ''}</span>
                 <span class="tp-tl__date">${esc(shortDate(g.date))}</span>

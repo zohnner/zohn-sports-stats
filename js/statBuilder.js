@@ -210,7 +210,7 @@ async function displayStatBuilder(mlbGroup) {
                 <div class="builder-panel">
                     <div class="error-state">
                         <div class="error-state-icon">${_iconSvg('warning', 36)}</div>
-                        <h3 class="error-state-title">Failed to Load MLB Stats</h3>
+                        <h3 class="error-state-title">Couldn't load MLB stats</h3>
                         <button class="retry-btn" onclick="displayStatBuilder()">Retry</button>
                     </div>
                 </div>

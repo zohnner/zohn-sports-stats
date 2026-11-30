@@ -1150,7 +1150,7 @@ async function loadMLBPlayers() {
         displayMLBPlayers(group);
 
     } catch (error) {
-        ErrorHandler.handle(grid, error, loadMLBPlayers, { tag: 'MLB', title: 'Failed to Load MLB Players' });
+        ErrorHandler.handle(grid, error, loadMLBPlayers, { tag: 'MLB', title: "Couldn't load MLB players" });
     }
 }
 
@@ -3141,7 +3141,7 @@ async function _loadMLBGamesForOffset(offset) {
         if (offset === 0) AppState.mlbGames = games;
         displayMLBGames(games, dateStr, offset);
     } catch (error) {
-        ErrorHandler.handle(grid, error, () => _loadMLBGamesForOffset(offset), { tag: 'MLB', title: 'Failed to Load MLB Games' });
+        ErrorHandler.handle(grid, error, () => _loadMLBGamesForOffset(offset), { tag: 'MLB', title: "Couldn't load MLB games" });
     }
 }
 
@@ -3677,7 +3677,7 @@ async function loadMLBTeams() {
         if (AppState.mlbTeams.length === 0) AppState.mlbTeams = teams;
         displayMLBTeams(AppState.mlbTeams, standings);
     } catch (error) {
-        ErrorHandler.handle(grid, error, loadMLBTeams, { tag: 'MLB', title: 'Failed to Load MLB Teams' });
+        ErrorHandler.handle(grid, error, loadMLBTeams, { tag: 'MLB', title: "Couldn't load MLB teams" });
     }
 }
 
@@ -4420,7 +4420,7 @@ async function loadMLBLeaderboards() {
         await Promise.all(promises);
         displayMLBLeaderboards();
     } catch (error) {
-        ErrorHandler.handle(grid, error, loadMLBLeaderboards, { tag: 'MLB', title: 'Failed to Load MLB Leaders' });
+        ErrorHandler.handle(grid, error, loadMLBLeaderboards, { tag: 'MLB', title: "Couldn't load MLB leaders" });
     }
 }
 
@@ -5588,7 +5588,7 @@ async function loadMLBStandings() {
             }).catch(() => {});
         }
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadMLBStandings, { tag: 'MLB', title: 'Failed to Load MLB Standings' });
+        ErrorHandler.handle(grid, err, loadMLBStandings, { tag: 'MLB', title: "Couldn't load MLB standings" });
     }
 }
 

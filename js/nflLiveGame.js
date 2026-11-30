@@ -125,7 +125,7 @@ async function showNFLGame(eventId, tab) {
         _nlgRender(data);
         _nlgMaybePoll(data);
     } catch (err) {
-        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => showNFLGame(eventId), { tag: 'NFL', title: 'Failed to Load Game' });
+        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => showNFLGame(eventId), { tag: 'NFL', title: "Couldn't load game" });
         else grid.innerHTML = `<div class="nlg-wrap">${GameKit.empty({ error: true, title: "Couldn't load this game", detail: "The game feed didn't answer. Scores still update on the scores page; this page will load once the feed is back.", action: { label: 'Back to scores', onclick: "navigateTo('nfl-games')" } })}</div>`;
         if (window.Logger) Logger.warn('nfl summary failed', err, 'NFL');
     }

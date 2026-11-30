@@ -132,7 +132,7 @@ async function loadNHLTeams() {
         }
         displayNHLTeams(AppState.nhlTeams);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNHLTeams, { tag: 'NHL', title: 'Failed to Load NHL Teams' });
+        ErrorHandler.handle(grid, err, loadNHLTeams, { tag: 'NHL', title: "Couldn't load NHL teams" });
     }
 }
 
@@ -192,7 +192,7 @@ async function loadNHLGames(date = null) {
         displayNHLGames(data);
         updateNHLTicker(data.games);
     } catch (err) {
-        ErrorHandler.handle(grid, err, () => loadNHLGames(date), { tag: 'NHL', title: 'Failed to Load NHL Scores' });
+        ErrorHandler.handle(grid, err, () => loadNHLGames(date), { tag: 'NHL', title: "Couldn't load NHL scores" });
     }
 }
 
@@ -318,7 +318,7 @@ async function loadNHLStandings() {
         }
         displayNHLStandings(AppState.nhlStandings);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNHLStandings, { tag: 'NHL', title: 'Failed to Load NHL Standings' });
+        ErrorHandler.handle(grid, err, loadNHLStandings, { tag: 'NHL', title: "Couldn't load NHL standings" });
     }
 }
 
@@ -422,7 +422,7 @@ async function loadNHLLeaderboards() {
         const data = await fetchNHLLeaders();
         displayNHLLeaderboards(data);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNHLLeaderboards, { tag: 'NHL', title: 'Failed to Load NHL Leaders' });
+        ErrorHandler.handle(grid, err, loadNHLLeaderboards, { tag: 'NHL', title: "Couldn't load NHL leaders" });
     }
 }
 

@@ -438,7 +438,7 @@ async function loadNFLTeams() {
         if (!AppState.nflTeams.length) AppState.nflTeams = await fetchNFLTeams();
         displayNFLTeams(AppState.nflTeams);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLTeams, { tag: 'NFL', title: 'Failed to Load NFL Teams' });
+        ErrorHandler.handle(grid, err, loadNFLTeams, { tag: 'NFL', title: "Couldn't load NFL teams" });
     }
 }
 
@@ -641,7 +641,7 @@ async function loadNFLGames() {
         // into the site-wide live ticker.
         if (!_nflScoresFilter) updateNFLTicker(games);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLGames, { tag: 'NFL', title: 'Failed to Load NFL Scores' });
+        ErrorHandler.handle(grid, err, loadNFLGames, { tag: 'NFL', title: "Couldn't load NFL scores" });
     }
 }
 
@@ -1060,7 +1060,7 @@ async function loadNFLLeaderboards() {
         ]);
         displayNFLTrending(adds, drops);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLLeaderboards, { tag: 'NFL', title: 'Failed to Load NFL Trending' });
+        ErrorHandler.handle(grid, err, loadNFLLeaderboards, { tag: 'NFL', title: "Couldn't load NFL trending" });
     }
 }
 
@@ -1146,7 +1146,7 @@ async function loadNFLInjuries() {
         await fetchNFLSleeperPool();
         displayNFLInjuries();
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLInjuries, { tag: 'NFL', title: 'Failed to Load Injury Report' });
+        ErrorHandler.handle(grid, err, loadNFLInjuries, { tag: 'NFL', title: "Couldn't load injury report" });
     }
 }
 
@@ -1249,7 +1249,7 @@ async function loadNFLWaivers() {
         const adds = await fetch('/api/sleeper?path=/v1/players/nfl/trending/add').then(r => r.json());
         displayNFLWaivers(adds);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLWaivers, { tag: 'NFL', title: 'Failed to Load Waiver Wire' });
+        ErrorHandler.handle(grid, err, loadNFLWaivers, { tag: 'NFL', title: "Couldn't load waiver wire" });
     }
 }
 
@@ -1405,7 +1405,7 @@ async function loadNFLStatLeaders(opts = {}) {
         try { await fetchNFLSleeperPool(); } catch (err) { Logger.warn('Sleeper pool fetch failed on leaders load', err, 'NFL'); }
         displayNFLStatLeaders(data, opts);
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLStatLeaders, { tag: 'NFL', title: 'Failed to Load NFL Leaders' });
+        ErrorHandler.handle(grid, err, loadNFLStatLeaders, { tag: 'NFL', title: "Couldn't load NFL leaders" });
     }
 }
 
@@ -1674,7 +1674,7 @@ async function showNFLPlayerDetail(id) {
     try {
         await fetchNFLSleeperPool();
     } catch (err) {
-        ErrorHandler.handle(grid, err, () => showNFLPlayerDetail(id), { tag: 'NFL', title: 'Failed to Load Player' });
+        ErrorHandler.handle(grid, err, () => showNFLPlayerDetail(id), { tag: 'NFL', title: "Couldn't load player" });
         return;
     }
     const p = _nflPoolMap && _nflPoolMap[id];
@@ -2191,6 +2191,9 @@ async function fetchNFLTeamSchedule(abbr) {
         return {
             id:        ev.id,
             date:      ev.date,
+            // ESPN parks an unscheduled kickoff at midnight Eastern with
+            // timeValid false; the page says TBD instead of "12:00 AM".
+            tbd:       comp.timeValid === false || ev.timeValid === false,
             isHome,
             completed: !!comp.status?.type?.completed,
             live:      comp.status?.type?.state === 'in',
@@ -2212,7 +2215,7 @@ async function showNFLTeamDetail(abbr) {
     try {
         if (!AppState.nflTeams.length) AppState.nflTeams = await fetchNFLTeams();
     } catch (err) {
-        ErrorHandler.handle(grid, err, () => showNFLTeamDetail(abbr), { tag: 'NFL', title: 'Failed to Load Team' });
+        ErrorHandler.handle(grid, err, () => showNFLTeamDetail(abbr), { tag: 'NFL', title: "Couldn't load team" });
         return;
     }
     // Every source below is optional: a failed one drops its module, never the page.
@@ -2557,7 +2560,7 @@ async function loadNFLRankings() {
         await fetchNFLSleeperPool();
         displayNFLRankings();
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLRankings, { tag: 'NFL', title: 'Failed to Load NFL Rankings' });
+        ErrorHandler.handle(grid, err, loadNFLRankings, { tag: 'NFL', title: "Couldn't load NFL rankings" });
     }
 }
 
@@ -2639,7 +2642,7 @@ async function loadNFLCompare() {
         await fetchNFLSleeperPool();
         _renderNFLCompareView();
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadNFLCompare, { tag: 'NFL', title: 'Failed to Load Compare' });
+        ErrorHandler.handle(grid, err, loadNFLCompare, { tag: 'NFL', title: "Couldn't load compare" });
     }
 }
 

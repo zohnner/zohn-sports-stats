@@ -95,7 +95,7 @@ async function showNCAAFGame(eventId) {
         _nclgMaybePoll(data);
     } catch (err) {
         if (window.ErrorHandler && ErrorHandler.handle) {
-            ErrorHandler.handle(grid, err, () => showNCAAFGame(eventId), { tag: 'NCAAF', title: 'Failed to Load Game' });
+            ErrorHandler.handle(grid, err, () => showNCAAFGame(eventId), { tag: 'NCAAF', title: "Couldn't load game" });
         } else {
             grid.innerHTML = `<div class="nlg-wrap">${GameKit.empty({ error: true, title: "Couldn't load this game", detail: "The game feed didn't answer. Scores still update on the scores page; this page will load once the feed is back.", action: { label: 'Back to scores', onclick: "navigateTo('ncaaf-scores')" } })}</div>`;
         }

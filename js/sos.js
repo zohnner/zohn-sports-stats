@@ -55,7 +55,7 @@ async function loadNFLSOS() {
         }
         _sosRender();
     } catch (err) {
-        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => loadNFLSOS(), { tag: 'SOS', title: 'Failed to Load Schedule Strength' });
+        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => loadNFLSOS(), { tag: 'SOS', title: "Couldn't load schedule strength" });
         else grid.innerHTML = `<div class="sos-empty"><p>Couldn't load strength of schedule.</p><button class="md-btn" onclick="loadNFLSOS()">Retry</button></div>`;
         if (window.Logger) Logger.warn('sos load failed', err, 'SOS');
     }

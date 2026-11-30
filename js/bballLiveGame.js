@@ -133,7 +133,7 @@ async function _blgShow(sport, eventId) {
         _blgMaybePoll(data);
         if (cfg.gameCenter) _bgcEnsureTicker();
     } catch (err) {
-        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => _blgShow(sport, eventId), { tag: cfg.label, title: 'Failed to Load Game' });
+        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => _blgShow(sport, eventId), { tag: cfg.label, title: "Couldn't load game" });
         else grid.innerHTML = `<div class="nlg-wrap">${GameKit.empty({ error: true, title: "Couldn't load this game", detail: "The game feed didn't answer. Scores still update on the scores page; this page will load once the feed is back.", action: { label: 'Back to scores', onclick: `navigateTo('${cfg.scoresView}')` } })}</div>`;
         if (window.Logger) Logger.warn(cfg.label + ' summary failed', err, cfg.label.toUpperCase());
     }

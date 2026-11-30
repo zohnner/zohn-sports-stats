@@ -1906,12 +1906,16 @@
     font-size: var(--text-xs);
 }
 
+/* Stays a table cell (D-218): display:flex on a <td> made it a flex box,
+   so its bottom border and height stopped matching the row and every
+   standings divider broke where the team column ended. */
 .standings-team-cell {
-    display: flex;
-    align-items: center;
-    gap: var(--space-2);
     text-align: left !important;
+    white-space: nowrap;
 }
+.standings-team-cell > * { vertical-align: middle; }
+.standings-team-cell .standings-logo { display: inline-block; margin-right: var(--space-2); }
+.standings-team-cell .wc-badge { margin-left: var(--space-2); }
 
 .standings-logo {
     width: 22px;
@@ -4875,6 +4879,14 @@
 .ss-story__dek { font-size: var(--text-lg); color: var(--text-secondary); }
 .ss-story__hook { font-size: var(--text-sm); color: var(--text-muted); }
 .ss-story__meta { font-size: var(--text-sm); color: var(--text-muted); border-bottom: 1px solid var(--border-default); padding-bottom: var(--space-4); }
+/* Story link lists (functions/_storyLinks.js storyListHtml): ruled rows,
+   the date as a mono receipt on the right, no browser bullets (D-218). */
+.ss-story-links { list-style: none; padding: 0; margin: 0 0 var(--space-4); border-top: 1px solid var(--border-default); }
+.ss-story-links li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-default); }
+.ss-prerender .ss-story-links a { color: var(--text-primary); text-decoration: none; font-weight: 600; }
+.ss-prerender .ss-story-links a:hover { color: var(--accent); text-decoration: underline; }
+.ss-story-links time { flex-shrink: 0; font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: var(--text-xs); color: var(--text-muted); }
+.ss-story__more { font-size: var(--text-sm); color: var(--text-muted); }
 .ss-story__disclosure { font-size: var(--text-sm); color: var(--text-muted); border-top: 1px solid var(--border-default); padding-top: var(--space-4); margin-top: var(--space-8); }
 .ss-stories__sports { margin: var(--space-2) 0 var(--space-4); font-size: var(--text-sm); color: var(--text-muted); }
 .ss-stories__sports strong { color: var(--text-primary); }

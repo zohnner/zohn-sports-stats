@@ -158,7 +158,7 @@ async function loadNFLStandings() {
         }
         displayNFLStandings(_nstd.bySeason[_nstd.season], _nstd.season);
     } catch (err) {
-        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, loadNFLStandings, { tag: 'NFL', title: 'Failed to Load Standings' });
+        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, loadNFLStandings, { tag: 'NFL', title: "Couldn't load standings" });
         else grid.innerHTML = `<div class="nstd-empty"><p>Couldn't load ${_nstd.season} standings.</p><button class="md-btn" onclick="loadNFLStandings()">Retry</button></div>`;
         if (window.Logger) Logger.warn('nfl standings failed', err, 'NFL');
     }
