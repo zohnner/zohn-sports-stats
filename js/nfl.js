@@ -2677,7 +2677,7 @@ async function _updateNFLCompare() {
     if (!pA || !pB) { results.style.display = 'none'; return; }
     history.replaceState(null, '', `#nfl-compare-${idA}-${idB}`);
     results.style.display = '';
-    results.innerHTML = `<div style="text-align:center;color:var(--text-muted);padding:1.5rem">Loading…</div>`;
+    results.innerHTML = `<div aria-busy="true" aria-label="Loading comparison">${Array.from({ length: 5 }, () => '<div class="skeleton-line" style="height:28px;margin-bottom:var(--space-2)"></div>').join('')}</div>`;
 
     const fetchStats = async p => {
         try { const r = await _espnFetch(`/api/nflplayer?name=${encodeURIComponent(p.full_name)}&team=${encodeURIComponent(p.team || '')}`); return r.ok ? await r.json() : null; }

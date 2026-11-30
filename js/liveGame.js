@@ -2271,9 +2271,9 @@ function _buildMatchupWithCount(feed) {
     const kStreakNote = kStreak >= 2 ? ` · ${kStreak} K streak` : '';
 
     const cachedLine = _lgSeasonStatCache[batterId];
-    const battingStatHtml = cachedLine === undefined ? 'Loading…'
+    const battingStatHtml = cachedLine === undefined ? '<span class="skeleton-line" style="display:inline-block;width:7rem;height:0.9em;margin:0;vertical-align:middle" aria-label="Loading season line"></span>'
         : cachedLine === null ? '—'
-        : `${cachedLine.avg ?? '—'} AVG · ${cachedLine.ops ?? '—'} OPS`;
+        : `${_escHtml(cachedLine.avg ?? '—')} AVG · ${_escHtml(cachedLine.ops ?? '—')} OPS`;
 
     // Motion gate: only a real batter change gets the entrance animation —
     // a poll that re-renders the same at-bat should never replay it
@@ -2314,7 +2314,7 @@ function _buildMatchupWithCount(feed) {
             <div class="lg-hero-body">
                 <div class="lg-hero-role">Batting</div>
                 <button type="button" class="lg-hero-name lg-player-name-trigger" data-player-id="${batterId}" data-player-side="${bSide}" data-player-role="batting">${_escHtml(batterName)}</button>
-                <div class="lg-hero-stat" data-hero-batter-stat>${_escHtml(battingStatHtml)}</div>
+                <div class="lg-hero-stat" data-hero-batter-stat>${battingStatHtml}</div>
                 ${countHtml}
             </div>
         </div>
