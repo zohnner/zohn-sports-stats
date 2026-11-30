@@ -109,7 +109,6 @@
 
 .arcade-game-card:not(.arcade-game-card--soon):hover {
     border-color: rgba(99, 102, 241, 0.35);
-    transform: translateY(-3px);
     box-shadow: 0 8px 24px rgba(0,0,0,0.25);
 }
 
@@ -1402,7 +1401,7 @@
     cursor: pointer;
     transition: background var(--transition-fast), transform var(--transition-fast);
 }
-.wam-submit-btn:hover:not(:disabled) { background: var(--accent-dark); transform: translateY(-1px); }
+.wam-submit-btn:hover:not(:disabled) { background: var(--accent-dark); }
 .wam-submit-btn--disabled,
 .wam-submit-btn:disabled {
     background: var(--bg-interactive);

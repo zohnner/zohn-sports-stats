@@ -821,7 +821,6 @@ main {
 
 .player-card:hover::before { opacity: 1; }
 .player-card:hover {
-    transform: translateY(-2px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1110,7 +1109,6 @@ main {
     overflow: hidden;
 }
 .game-card:hover {
-    transform: translateY(-3px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1158,7 +1156,6 @@ main {
 }
 .builder-panel button { transition: all var(--transition-base); }
 .builder-panel button:hover {
-    transform: translateY(-2px);
     box-shadow: var(--shadow-md);
 }
 
@@ -1236,7 +1233,6 @@ main {
     background: var(--bg-interactive-hov);
     border-color: var(--accent-border);
     color: var(--accent-light);
-    transform: translateY(-1px);
 }
 .home-shortcut-icon {
     display: flex;
@@ -1337,7 +1333,6 @@ main {
 }
 
 .home-sport-card:not(.home-sport-card--soon):hover {
-    transform: translateY(-5px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1704,17 +1699,10 @@ main {
 .home-game-card:hover {
     border-color: var(--hgc-team-color);
     box-shadow: var(--shadow-card-hov);
-    transform: translateY(-2px);
 }
 .home-game-card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-}
-/* Live state never claims the border — that channel belongs to team
-   identity (the Pirates' amber was indistinguishable from --color-live,
-   D-038 K2). State lives in the badge (pulse) + this glow only. */
-.home-game-card--live {
-    box-shadow: var(--shadow-live);
 }
 
 /* Home redesign pass (2026-08-19): "marquee" treatment for the top-ranked
@@ -1985,9 +1973,8 @@ main {
     cursor: pointer;
     transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.home-hero:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.home-hero:hover { border-color: var(--border-strong); }
 .home-hero:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.home-hero--live { box-shadow: var(--shadow-live); }
 /* [hidden] must win over the explicit display below (UA [hidden] is display:none) */
 .home-hero[hidden] { display: none; }
 .hero-main {
@@ -2350,7 +2337,6 @@ main {
    no per-stat color glow (the tiles were the last multicolor home surface). */
 .home-hot-tile:hover {
     border-color: var(--hot-color);
-    transform: translateY(-2px);
     box-shadow: var(--shadow-card-hov);
 }
 .home-hot-avatar {
@@ -2602,7 +2588,6 @@ main {
 .home-feature-item:hover {
     border-color: var(--accent-border);
     box-shadow: var(--shadow-card-hov);
-    transform: translateY(-2px);
 }
 .home-feature-item:focus-visible {
     outline: 2px solid var(--accent);
@@ -4496,7 +4481,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
     color: var(--text-primary);
     transition: background 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out;
 }
-.sport-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); box-shadow: var(--shadow-card-hov); }
+.sport-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-card-hov); }
 .sport-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sport-card-icon { font-size: var(--text-2xl); line-height: 1; flex-shrink: 0; }
 /* 2026-09-07 emoji removal: these three icon wrappers used to hold a raw
@@ -4597,7 +4582,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 @media (max-width: 560px) { .sl-data { margin-top: var(--space-5); } }
 @media (max-width: 560px) { .sl-cards { grid-template-columns: 1fr; } }
 .sl-card { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-4); background: var(--bg-card); border: 1px solid var(--border-default); border-left: 3px solid var(--sport-accent, var(--accent)); border-radius: var(--radius); cursor: pointer; text-align: left; color: var(--text-primary); transition: background 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out; }
-.sl-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); box-shadow: var(--shadow-card-hov); }
+.sl-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-card-hov); }
 .sl-card:focus-visible { outline: 2px solid var(--sport-accent, var(--accent)); outline-offset: 2px; }
 .sl-card-icon { display: inline-flex; align-items: center; color: var(--text-secondary); line-height: 1; flex-shrink: 0; }
 .sl-card-body { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; flex: 1; }

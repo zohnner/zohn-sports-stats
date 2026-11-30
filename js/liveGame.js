@@ -511,16 +511,6 @@ function _renderPanel(panel, feed, gamePk) {
     const hc = getMLBTeamColors(home.abbreviation);
     panel.style.setProperty('--lg-team-color', hc?.primary || 'var(--accent)');
 
-    // Tension cue #1 (2026-09-10, "watching a real game feels static" follow-
-    // up): the leverage estimate already computed for the win-prob bar
-    // drives an ambient state on the WHOLE panel, not just that one widget —
-    // a fan browsing Box Score during a bases-loaded 9th should still feel
-    // it. Applied every render regardless of active tab (unlike the
-    // situation-flash/battle-state cues below, which only make sense on the
-    // Live tab itself). Threshold matches the "notably above average"
-    // framing already used for the leverage line's own display gate.
-    const leverageNow = isLive ? _lgLeverageIndex(feed) : null;
-    panel.classList.toggle('lg-panel--high-leverage', leverageNow != null && leverageNow >= 2.5);
 
     // Page-mode breadcrumb refinement — see the best-effort set in
     // showMLBLiveGame; this corrects it once real abbreviations are in.

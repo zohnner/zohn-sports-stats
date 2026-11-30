@@ -4119,3 +4119,17 @@ The run book's own 36-hour rule wouldn't have flagged it. `tools/desk/RUNBOOK.md
 
 **Decision:** `tools/desk/RUNBOOK.md` step 1a. For each failed run, the desk run reads the failed job's log through `gh api` and writes the cause as one line in **Needs you**. For Contract Check, if the log can't be read, it runs `tools/contract-coverage.cjs`, which is offline and read-only. Log text is treated as data, at most three lines are quoted, and story slugs follow the run book's index rule. The run stays read-only: no re-runs, no fixes.
 
+
+## D-216 — Phase 1 of the UI/UX pass: one state language, the bolt-ons out, signature features in (2026-11-29)
+
+**Context:** the Phase 0 audit (`docs/ui-ux-audit-2026-11-29.md`, branch `audit/ui-ux-phase0`) found the cohesion test failing across sports, a homepage with no signature, and features that fight the posture DESIGN.md sets. The owner approved items 1, 5, 2, 3 and 4 of its ranked list.
+
+**Item 1 — one state language on every card and ticker.** The MLB/NFL/NCAAF grid cards read away-first, set scores in mono, mute Final and the losing score, and take scheduled times from `Scorebug.startLabel` through `_cardStatusLabel` (`js/config.js`); the MLB card's fixed UTC-4 is gone. The NBA/WNBA tickers render through `Scorebug.renderTickerItem`. NHL (preview) untouched.
+
+**Item 5 — subtraction.**
+- Removed the NFL game-center sound toggle and Web Audio tones (D-159) and the whole-page amber leverage pulse on the NFL and MLB game centers (2026-09-10/13 tension cues). Both put state somewhere DESIGN.md does not allow: sound is not part of a data terminal, and a pulsing outline is state in the border channel. The leverage numbers themselves still show where they did.
+- Removed the live outline ring (`--shadow-live` box-shadow) from home cards, the hero and NFL grid cards; the LIVE pill and its pulse dot carry the state. DESIGN.md's "badges and glows" line is amended to badges only, matching D-212's no-glow rule.
+- Motion tokens: `--transition-base` 220ms → 150ms, `--transition-slow` 380ms → 150ms, `--ease-spring` is now an alias of `--ease-out` (no overshoot). 17 hover lifts removed. Unused `statPop`/`glowPulse` keyframes deleted. DESIGN.md Motion amended.
+- Arcade leaves the home sub-nav and bottom bar (still in the mobile menu and MLB's Analytics menu). The home bottom bar's fifth slot opens Search instead. The first-visit banner no longer sells ("draft tools that give you an edge").
+
+**Not changed:** the D-157 full-page critical-moment overlay (owner-directed) is a candidate for the same review but was not in the approved scope.
