@@ -1023,7 +1023,7 @@ async function _restoreMLBPlayerDetail(playerId, group) {
             });
         } catch (err) {
             const g = document.getElementById('playersGrid');
-            if (g) ErrorHandler.handle(g, err, () => _restoreMLBPlayerDetail(playerId, group), { tag: 'MLB', title: 'Could not load player stats' });
+            if (g) ErrorHandler.handle(g, err, () => _restoreMLBPlayerDetail(playerId, group), { tag: 'MLB', title: "Couldn't load player stats" });
             return;
         }
     }

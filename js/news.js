@@ -67,7 +67,7 @@ async function loadNews(sport) {
         displayNews(data, sport);
     } catch (err) {
         if (window.ErrorHandler && ErrorHandler.handle) {
-            ErrorHandler.handle(grid, err, () => loadNews(sport), { tag: 'NEWS', title: 'Failed to Load News' });
+            ErrorHandler.handle(grid, err, () => loadNews(sport), { tag: 'NEWS', title: "Couldn't load news" });
         } else {
             grid.innerHTML = `<div class="news-empty">Couldn't load news right now.</div>`;
         }

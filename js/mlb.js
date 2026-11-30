@@ -75,7 +75,7 @@ const _MLB_COLORS_BASE = {
     'CWS': { primary: '#27251F', secondary: '#C4CED3' },
     'CLE': { primary: '#00385D', secondary: '#E50022', darkSafe: true },
     'DET': { primary: '#0C2C56', secondary: '#FA4616', darkSafe: true },
-    'KC':  { primary: '#004687', secondary: '#C09A5B' },
+    'KC':  { primary: '#004687', secondary: '#C09A5B', darkSafe: true },
     'MIN': { primary: '#002B5C', secondary: '#D31145' },
     // American League West
     'HOU': { primary: '#002D62', secondary: '#EB6E1F' },
@@ -668,10 +668,10 @@ function _renderSprayChartSVG(hits, mode = 'outcome') {
             <span class="spray-legend-item"><span class="spray-dot" style="background:${_sprayEvColor(79)}"></span>&lt;85 (${evBucket(0, 85)})</span>
         </div>` : `
         <div class="spray-legend">
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#4cc9f0"></span>HR (${count('home_run')})</span>
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#ffd200"></span>3B (${count('triple')})</span>
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#a78bfa"></span>2B (${count('double')})</span>
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#22d3a0"></span>1B (${count('single')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.home_run}"></span>HR (${count('home_run')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.triple}"></span>3B (${count('triple')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.double}"></span>2B (${count('double')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.single}"></span>1B (${count('single')})</span>
             <span class="spray-legend-item"><span class="spray-dot" style="background:rgba(255,255,255,0.2)"></span>Out (${outs})</span>
         </div>`;
 
@@ -1150,7 +1150,7 @@ async function loadMLBPlayers() {
         displayMLBPlayers(group);
 
     } catch (error) {
-        ErrorHandler.handle(grid, error, loadMLBPlayers, { tag: 'MLB', title: 'Failed to Load MLB Players' });
+        ErrorHandler.handle(grid, error, loadMLBPlayers, { tag: 'MLB', title: "Couldn't load MLB players" });
     }
 }
 
@@ -1458,7 +1458,7 @@ function displayMLBPlayersTable(group) {
                 }
                 if (col.label === 'Team')    return `<td><span class="tbl-team-badge">${player.teamAbbr || '—'}</span></td>`;
             }
-            if (!stats || stats[col.field] == null) return `<td class="${col.cls}" style="color:#334155">—</td>`;
+            if (!stats || stats[col.field] == null) return `<td class="${col.cls}" style="color:var(--text-subtle)">—</td>`;
             const raw = stats[col.field];
             const num = parseFloat(raw);
             const display = isNaN(num) ? raw :
@@ -1682,7 +1682,7 @@ function _computePitchingRates(s) {
 // Baseball rate stats (AVG/OBP/SLG) omit the leading zero: .315 not 0.315.
 // OPS can exceed 1.000, so we only strip when the result starts with "0.".
 function _fmtAvg(n) {
-    return n.toFixed(3).replace(/^0\./, '.');
+    return _fmtRate(n);
 }
 
 // ── MLB stat bar helpers ──────────────────────────────────────
@@ -2052,7 +2052,7 @@ function showMLBPlayerDetail(playerId, group = AppState.mlbStatsGroup) {
 
     // Fielding card — synchronous lookup from AppState populated by _fetchMLBLeaderSplits
     const _fs = AppState.mlbFieldingStats?.[playerId];
-    const _fmtFpct = v => { const n = parseFloat(v); return isNaN(n) ? '—' : n.toFixed(3).replace(/^0\./, '.'); };
+    const _fmtFpct = v => _fmtRate(v);
     const _fsi = (val, label) => val != null
         ? `<div class="stat-item"><div class="stat-value">${val}</div><div class="stat-label">${label}</div></div>`
         : '';
@@ -2932,7 +2932,7 @@ function _renderMLBSplits(splits) {
         if (Math.abs(diff) < 0.005) return '';
         const sign = diff > 0 ? '+' : '';
         const cls  = diff > 0 ? 'splits-delta--pos' : 'splits-delta--neg';
-        return `<span class="${cls}" title="vs estimated season avg">${sign}${diff.toFixed(3).replace(/^0\./, '.').replace(/^-0\./, '-.')} OPS</span>`;
+        return `<span class="${cls}" title="vs estimated season avg">${_fmtRate(diff, 3, { sign: true })} OPS</span>`;
     };
 
     const tabs = types.map(t => {
@@ -3141,7 +3141,7 @@ async function _loadMLBGamesForOffset(offset) {
         if (offset === 0) AppState.mlbGames = games;
         displayMLBGames(games, dateStr, offset);
     } catch (error) {
-        ErrorHandler.handle(grid, error, () => _loadMLBGamesForOffset(offset), { tag: 'MLB', title: 'Failed to Load MLB Games' });
+        ErrorHandler.handle(grid, error, () => _loadMLBGamesForOffset(offset), { tag: 'MLB', title: "Couldn't load MLB games" });
     }
 }
 
@@ -3396,7 +3396,7 @@ async function showMLBGameDetail(gamePk, gameStub = null) {
                 <div class="arcade-back-row">
                     <button class="arcade-back-btn" onclick="loadMLBGames()">← Back to Scores</button>
                 </div>
-                <div class="arcade-error"><p>Could not load game detail. Try again later.</p></div>
+                <div class="arcade-error"><p>Couldn't load game detail. Try again later.</p></div>
             </div>
         `;
     }
@@ -3677,7 +3677,7 @@ async function loadMLBTeams() {
         if (AppState.mlbTeams.length === 0) AppState.mlbTeams = teams;
         displayMLBTeams(AppState.mlbTeams, standings);
     } catch (error) {
-        ErrorHandler.handle(grid, error, loadMLBTeams, { tag: 'MLB', title: 'Failed to Load MLB Teams' });
+        ErrorHandler.handle(grid, error, loadMLBTeams, { tag: 'MLB', title: "Couldn't load MLB teams" });
     }
 }
 
@@ -3724,7 +3724,7 @@ function displayMLBTeams(teams, standings = {}) {
                     <div style="margin-top:0.375rem;display:flex;align-items:center;justify-content:center;gap:0.5rem">
                         <span style="font-weight:800;font-size:var(--text-md);color:#fff">${rec.wins}–${rec.losses}</span>
                         <span style="font-size:var(--text-xs);color:rgba(255,255,255,0.6)">${rec.pct}</span>
-                        ${rec.streak ? `<span style="font-size:var(--text-xs);color:${rec.streak.startsWith('W') ? '#34d399' : '#f87171'};font-weight:700">${rec.streak}</span>` : ''}
+                        ${rec.streak ? `<span style="font-size:var(--text-xs);color:${rec.streak.startsWith('W') ? 'var(--color-win)' : 'var(--color-loss)'};font-weight:700">${rec.streak}</span>` : ''}
                     </div>
                 ` : `<p style="color:rgba(255,255,255,0.55);font-size:var(--text-sm);margin-top:0.25rem">${team.locationName || ''}</p>`}
             </div>
@@ -3970,7 +3970,7 @@ async function _fetchMLBTeamUpcoming(teamId, daysForward = 7) {
 
 function _mlbTeamStatsCard(bat, pit, colors) {
     if (!bat && !pit) return '';
-    const _l = (v, d = 3) => v != null ? parseFloat(v).toFixed(d).replace(/^0\./, '.') : '—';
+    const _l = (v, d = 3) => _fmtRate(v, d);
     const _f = (v, d = 2) => v != null ? parseFloat(v).toFixed(d) : '—';
     const _n = v => v ?? '—';
     const ip  = parseFloat(pit?.inningsPitched || 0);
@@ -4101,7 +4101,7 @@ function _mlbTeamHeader(team, teamId, colors, rec) {
             <div class="player-bio-item"><span class="bio-label">PCT</span><span class="bio-value">${rec.pct}</span></div>
             <div class="player-bio-item"><span class="bio-label">GB</span><span class="bio-value">${rec.gb}</span></div>
             ${_octBio}
-            ${rec.streak ? `<div class="player-bio-item"><span class="bio-label">Streak</span><span class="bio-value" style="color:${rec.streak.startsWith('W') ? '#10b981' : '#f87171'};font-weight:700">${rec.streak}</span></div>` : ''}
+            ${rec.streak ? `<div class="player-bio-item"><span class="bio-label">Streak</span><span class="bio-value" style="color:${rec.streak.startsWith('W') ? 'var(--color-win)' : 'var(--color-loss)'};font-weight:700">${rec.streak}</span></div>` : ''}
             <div class="player-bio-item"><span class="bio-label">Last 10</span><span class="bio-value">${rec.l10}</span></div>
             <div class="player-bio-item"><span class="bio-label">Home</span><span class="bio-value">${rec.home}</span></div>
             <div class="player-bio-item"><span class="bio-label">Away</span><span class="bio-value">${rec.away}</span></div>
@@ -4187,7 +4187,7 @@ function _mlbRecentGamesCard(games, teamId) {
                 </div>
                 <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0">
                     <span style="font-weight:700;font-size:var(--text-base);color:${scoreClr}">${scoreStr}</span>
-                    ${clickable ? '<span style="font-size:var(--text-2xs);color:#334155">›</span>' : ''}
+                    ${clickable ? '<span style="font-size:var(--text-2xs);color:var(--text-subtle)">›</span>' : ''}
                 </div>
             </div>
         `;
@@ -4420,7 +4420,7 @@ async function loadMLBLeaderboards() {
         await Promise.all(promises);
         displayMLBLeaderboards();
     } catch (error) {
-        ErrorHandler.handle(grid, error, loadMLBLeaderboards, { tag: 'MLB', title: 'Failed to Load MLB Leaders' });
+        ErrorHandler.handle(grid, error, loadMLBLeaderboards, { tag: 'MLB', title: "Couldn't load MLB leaders" });
     }
 }
 
@@ -4545,7 +4545,7 @@ function _appendMLBByPositionGrid(fragment, splits, season) {
     const _fmtOps = v => {
         const n = parseFloat(v);
         if (isNaN(n)) return '—';
-        return n.toFixed(3).replace(/^0\./, '.');
+        return _fmtRate(n);
     };
     const _fmtEra = v => {
         const n = parseFloat(v);
@@ -4658,7 +4658,7 @@ function _appendMLBStreakPanel(fragment, splits, season) {
     header.style.borderLeftColor = '#f43f5e';
     header.innerHTML = `
         <span class="leaderboard-title">Consecutive Games with a Hit</span>
-        <span class="leaderboard-unit" style="color:#f43f5e">${streakers.length} active</span>
+        <span class="leaderboard-unit">${streakers.length} active</span>
     `;
 
     const list = document.createElement('div');
@@ -5234,7 +5234,7 @@ function displayMLBLeaderboards() {
             header.style.borderLeftColor = '#10b981';
             header.innerHTML = `
                 <span class="leaderboard-title">Sprint Speed</span>
-                <span class="leaderboard-unit" style="color:#10b981">${season} MLB · ft/sec · ${sorted.length} qualifying</span>
+                <span class="leaderboard-unit">${season} MLB · ft/sec · ${sorted.length} qualifying</span>
             `;
             const list = document.createElement('div');
             list.className = 'leaderboard-list';
@@ -5588,7 +5588,7 @@ async function loadMLBStandings() {
             }).catch(() => {});
         }
     } catch (err) {
-        ErrorHandler.handle(grid, err, loadMLBStandings, { tag: 'MLB', title: 'Failed to Load MLB Standings' });
+        ErrorHandler.handle(grid, err, loadMLBStandings, { tag: 'MLB', title: "Couldn't load MLB standings" });
     }
 }
 
@@ -5673,7 +5673,7 @@ function displayMLBStandings(divisions, league = 'AL') {
                     onkeydown="if(event.key==='Enter')this.click()">
                     <td class="standings-rank standings-rank-cell">${rank}</td>
                     <td class="standings-team-cell">
-                        ${logo ? `<img class="standings-logo" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
+                        ${logo ? `<img class="standings-logo${getMLBTeamColors(team.teamAbbr).darkSafe ? ' standings-logo--chip' : ''}" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
                         <span class="standings-team-name" title="${_escHtml(team.teamName)}">${team.teamName}</span>
                         ${clinchBadge}
                     </td>
@@ -5708,7 +5708,7 @@ function displayMLBStandings(divisions, league = 'AL') {
                     ${divShort}
                 </h3>
                 <div class="standings-table-wrap">
-                    <table class="standings-table">
+                    <table class="standings-table gk-std">
                         <thead>
                             <tr>
                                 <th class="standings-th-rank">#</th>
@@ -5804,7 +5804,7 @@ function displayMLBWildCard(divisions) {
         const _row = (team, rank, badge) => {
             const logo      = getMLBTeamLogoUrl(team.teamId);
             const gp        = team.wins + team.losses;
-            const pct       = gp > 0 ? (team.wins / gp).toFixed(3) : '.000';
+            const pct       = gp > 0 ? _fmtRate(team.wins / gp) : '.000';
             const streakWin = team.streak?.startsWith?.('W') ?? false;
             const streakCls = team.streak ? (streakWin ? 'standings-streak--win' : 'standings-streak--loss') : '';
             const divShort  = (team.division || '').replace('American League ', 'AL ').replace('National League ', 'NL ');
@@ -5815,7 +5815,7 @@ function displayMLBWildCard(divisions) {
                     onkeydown="if(event.key==='Enter')this.click()">
                     <td class="standings-rank">${rank}</td>
                     <td class="standings-team-cell">
-                        ${logo ? `<img class="standings-logo" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
+                        ${logo ? `<img class="standings-logo${getMLBTeamColors(team.teamAbbr).darkSafe ? ' standings-logo--chip' : ''}" src="${logo}" alt="" loading="lazy" data-hide-on-error>` : ''}
                         <span class="standings-team-name" title="${_escHtml(team.teamName)}">${team.teamName}</span>
                         ${badge === 'wc' ? `<span class="wc-badge">WC</span>` : ''}
                     </td>
@@ -5842,7 +5842,7 @@ function displayMLBWildCard(divisions) {
             <div class="mlb-wc-section">
                 <h3 class="mlb-division-title">${leagueName}</h3>
                 <div class="standings-table-wrap">
-                    <table class="standings-table">
+                    <table class="standings-table gk-std">
                         <thead>
                             <tr>
                                 <th class="standings-th-rank">#</th>
@@ -5916,7 +5916,7 @@ async function displayMLBPowerRankings(divisions) {
     const teamMeta = {};
     allTeams.forEach(t => {
         const gp = t.wins + t.losses;
-        const winPct = gp > 0 ? (t.wins / gp).toFixed(3) : '.000';
+        const winPct = gp > 0 ? _fmtRate(t.wins / gp) : '.000';
         teamMeta[t.teamAbbr] = {
             name: t.teamName,
             logo: getMLBTeamLogoUrl(t.teamId),
@@ -5983,7 +5983,7 @@ async function displayMLBTransactions() {
     } catch (err) {
         Logger.error('Transactions fetch failed', err, 'MLB');
         const feed = document.getElementById('mlb-moves-feed');
-        if (feed) feed.innerHTML = '<p style="padding:2rem;color:var(--text-muted);text-align:center">Could not load recent transactions.</p>';
+        if (feed) feed.innerHTML = GameKit.empty({ error: true, title: "Couldn't load recent transactions", detail: "The MLB Stats API didn't answer. Transactions refresh when it does." });
     }
 }
 
@@ -6437,13 +6437,13 @@ async function _showMLBScoutReport(playerId, group) {
     if (!card) return;
     card.style.display = '';
     card.innerHTML = `<div class="scout-loading">Generating report…<span class="scout-loading-dot"></span></div>`;
-    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    card.scrollIntoView({ behavior: _scrollBehavior(), block: 'nearest' });
 
     if (!AppState.mlbLeaderSplits) {
         try {
             await _fetchMLBLeaderSplits(MLB_SEASON);
         } catch (_) {
-            card.innerHTML = `<p style="padding:1rem;color:var(--color-loss)">Could not load league data for comparison.</p>`;
+            card.innerHTML = `<p style="padding:1rem;color:var(--color-loss)">Couldn't load league data for comparison.</p>`;
             return;
         }
     }
@@ -6776,7 +6776,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
     const homeHand = homePPInfo?.pitchHand?.code || (homePitcherId ? 'R' : null);
 
     const _fmt  = (v, d = 2) => v != null ? parseFloat(v).toFixed(d) : '—';
-    const _lead = v => v != null ? parseFloat(v).toFixed(3).replace(/^0\./, '.') : '—';
+    const _lead = v => _fmtRate(v);
 
     const _handSection = () => {
         if (!awayHand && !homeHand) return '';
@@ -6786,7 +6786,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
         const homeSplit  = homeHandSplits[homeFacing];
         const awayLabel  = homeHand ? `vs ${homeHand}HP` : '—';
         const homeLabel  = awayHand ? `vs ${awayHand}HP` : '—';
-        const _s = (split, key, d) => split?.[key] != null ? parseFloat(split[key]).toFixed(d).replace(/^0\./, '.') : '—';
+        const _s = (split, key, d) => _fmtRate(split?.[key], d);
         const row = (aw, lbl, hm) => `
             <div class="prep-cmp-row">
                 <span class="prep-cmp-val">${aw}</span>
@@ -6891,7 +6891,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
             const img = hs
                 ? `<img src="${hs}" alt="" class="prep-hitter-hs" loading="lazy" data-hide-on-error>`
                 : `<div class="prep-hitter-init">${_escHtml((p.fullName || '?')[0])}</div>`;
-            const iso = s.slg && s.avg ? (parseFloat(s.slg) - parseFloat(s.avg)).toFixed(3).replace(/^0\./, '.') : '—';
+            const iso = s.slg && s.avg ? _fmtRate(parseFloat(s.slg) - parseFloat(s.avg)) : '—';
             return `
                 <div class="prep-hitter-row" onclick="showMLBPlayerDetail(${p.id},'hitting')" role="button" tabindex="0">
                     ${img}
@@ -6989,7 +6989,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
                 ${_cmpRow(_lead(awayBat.obp),  'OBP',  _lead(homeBat.obp),  false)}
                 ${_cmpRow(_lead(awayBat.slg),  'SLG',  _lead(homeBat.slg),  false)}
                 ${_cmpRow(_lead(awayBat.ops),  'OPS',  _lead(homeBat.ops),  true)}
-                ${(()=>{ const ai=awayBat.slg&&awayBat.avg?(parseFloat(awayBat.slg)-parseFloat(awayBat.avg)).toFixed(3).replace(/^0\./,'.'):'—'; const hi=homeBat.slg&&homeBat.avg?(parseFloat(homeBat.slg)-parseFloat(homeBat.avg)).toFixed(3).replace(/^0\./,'.'):'—'; return _cmpRow(ai,'ISO',hi); })()}
+                ${(()=>{ const ai=awayBat.slg&&awayBat.avg?_fmtRate(parseFloat(awayBat.slg)-parseFloat(awayBat.avg)):'—'; const hi=homeBat.slg&&homeBat.avg?_fmtRate(parseFloat(homeBat.slg)-parseFloat(homeBat.avg)):'—'; return _cmpRow(ai,'ISO',hi); })()}
                 ${_cmpRow(awayBat.babip || '—',       'BABIP', homeBat.babip || '—')}
                 ${_cmpRow(awayBat.homeRuns ?? '—',    'HR',    homeBat.homeRuns ?? '—')}
                 ${_cmpRow(awayBat.runs ?? '—',        'R',     homeBat.runs ?? '—')}
@@ -7427,7 +7427,7 @@ if (typeof window !== 'undefined') {
         const avg = data.ab > 0 ? data.h / data.ab : null;
         const obpDen = data.ab + data.bb + data.hbp + data.sf;
         const obp = obpDen > 0 ? (data.h + data.bb + data.hbp) / obpDen : null;
-        const fmt3 = v => v != null ? v.toFixed(3).replace(/^0\./, '.') : '—';
+        const fmt3 = v => _fmtRate(v);
 
         const oppName = oppPlayer?.fullName || `Player ${oppId}`;
         const headshotUrl = getMLBPlayerHeadshotUrl(oppId);

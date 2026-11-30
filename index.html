@@ -56,7 +56,7 @@
       /* Boot splash (D-048) — branded loading overlay. Inline + critical so it paints
          before the deferred script chain; app.js fades it out on first render. */
       #bootSplash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;
-        align-items:center;justify-content:center;gap:22px;background:#070b16;transition:opacity .45s ease}
+        align-items:center;justify-content:center;gap:22px;background:#070b16;transition:opacity .15s ease-out}
       html[data-theme="light"] #bootSplash{background:#f2f7fc}
       #bootSplash.boot-hide{opacity:0;pointer-events:none}
       #bootSplash .bm{display:flex;flex-direction:column;gap:7px;width:72px}

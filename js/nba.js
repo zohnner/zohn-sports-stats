@@ -427,7 +427,7 @@ function _nbaTeamRecordChips(row) {
     const diff = (row.ppg != null && row.oppg != null) ? row.ppg - row.oppg : null;
     return [
         ['Record', row.overall || '—'],
-        ...(row.pct != null ? [['PCT', row.pct.toFixed(3).replace(/^0/, '')]] : []),
+        ...(row.pct != null ? [['PCT', _fmtRate(row.pct)]] : []),
         ...(row.home ? [['Home', row.home]] : []),
         ...(row.road ? [['Away', row.road]] : []),
         ...(row.l10 ? [['Last 10', row.l10]] : []),

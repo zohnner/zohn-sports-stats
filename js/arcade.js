@@ -408,7 +408,7 @@ async function startStatlineShuffle() {
                 </div>
                 <div class="arcade-error">
                     <p style="margin:0 0 0.5rem;display:flex;justify-content:center">${_iconSvg('baseball', 32)}</p>
-                    <p>Could not load today's puzzle.</p>
+                    <p>Couldn't load today's puzzle.</p>
                     <p style="font-size:var(--text-sm);color:var(--text-muted);margin-top:0.35rem">${err.message}</p>
                     <button class="arcade-play-btn" onclick="startStatlineShuffle()" style="margin-top:1rem">Retry</button>
                 </div>
@@ -739,7 +739,7 @@ async function startTradeTree(sessionOffset = 0) {
                     <button class="arcade-back-btn" onclick="loadArcade()">← Arcade</button>
                 </div>
                 <div class="arcade-error">
-                    <p>Failed to load today's trade puzzle.</p>
+                    <p>Couldn't load today's trade puzzle.</p>
                     <button class="arcade-play-btn" onclick="startTradeTree()" style="margin-top:1rem">Retry</button>
                 </div>
             </div>
@@ -957,7 +957,7 @@ async function startBallparkBlueprint(sessionOffset = 0) {
                     <button class="arcade-back-btn" onclick="loadArcade()">← Arcade</button>
                 </div>
                 <div class="arcade-error">
-                    <p>Failed to load today's ballpark puzzle.</p>
+                    <p>Couldn't load today's ballpark puzzle.</p>
                     <button class="arcade-play-btn" onclick="startBallparkBlueprint()" style="margin-top:1rem">Retry</button>
                 </div>
             </div>
@@ -1117,7 +1117,7 @@ async function startWhoAmI(sessionOffset = 0) {
             AppState.allPlayers = await fetchAllPlayers();
             await loadStatsForPlayers(AppState.allPlayers);
         } catch (e) {
-            grid.innerHTML = `<div class="arcade-loading"><p style="color:var(--color-error)">Failed to load players. Try again.</p><button class="arcade-play-btn" onclick="loadArcade()">← Back</button></div>`;
+            grid.innerHTML = `<div class="arcade-loading"><p style="color:var(--color-error)">Couldn't load players. Try again.</p><button class="arcade-play-btn" onclick="loadArcade()">← Back</button></div>`;
             return;
         }
     }
@@ -1330,7 +1330,7 @@ async function startStatdle(sessionOffset = 0) {
 
     if (!AppState.mlbPlayers?.hitting?.length) {
         try { await loadMLBPlayers(); } catch (_) {
-            grid.innerHTML = `<div class="arcade-loading"><p style="color:var(--color-error)">Failed to load MLB players. Visit the Players view first.</p><button class="arcade-play-btn" onclick="loadArcade()">← Back</button></div>`;
+            grid.innerHTML = `<div class="arcade-loading"><p style="color:var(--color-error)">Couldn't load MLB players. Visit the Players view first.</p><button class="arcade-play-btn" onclick="loadArcade()">← Back</button></div>`;
             return;
         }
     }
@@ -1380,7 +1380,7 @@ function _renderStatdle() {
         if (i >= st.revealed) {
             return `<div class="statdle-row statdle-row--locked"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span class="statdle-num">${i + 1}</span></div>`;
         }
-        const avg = g.atBats ? (g.hits / g.atBats).toFixed(3).replace(/^0\./, '.') : '.000';
+        const avg = g.atBats ? _fmtRate(g.hits / g.atBats) : '.000';
         return `<div class="statdle-row statdle-row--live"><span>${g.atBats}</span><span>${g.hits}</span><span>${g.homeRuns}</span><span>${g.rbi}</span><span>${avg}</span><span class="statdle-num">${i + 1}</span></div>`;
     }).join('');
 
@@ -1713,7 +1713,7 @@ function _buildQuestQualifiers(quest) {
         const init  = (p.fullName || '').split(' ').map(w => w[0] || '').slice(0, 2).join('');
         const key   = quest.group === 'hitting' ? 'ops' : 'era';
         const val   = parseFloat(s?.[key]);
-        const disp  = isNaN(val) ? '—' : (quest.group === 'hitting' ? val.toFixed(3).replace(/^0\./, '.') : val.toFixed(2));
+        const disp  = isNaN(val) ? '—' : (quest.group === 'hitting' ? _fmtRate(val) : val.toFixed(2));
         const unit  = quest.group === 'hitting' ? 'OPS' : 'ERA';
         return `
             <div class="quest-qual-row" onclick="showMLBPlayerDetail(${p.id},'${quest.group}')" role="button" tabindex="0"

@@ -405,7 +405,7 @@ function _wnbaPlayoffRow(t, rank, gbFrom8) {
             <span class="standings-team-name" title="${_escHtml(t.name)}">${_escHtml(t.name)}</span>
         </td>
         <td class="standings-num">${_escHtml(t.overall)}</td>
-        <td class="standings-num standings-split">${t.pct != null ? t.pct.toFixed(3).replace(/^0/, '') : '—'}</td>
+        <td class="standings-num standings-split">${_fmtRate(t.pct)}</td>
         <td class="standings-num standings-gb">${inField ? '—' : (gbFrom8 != null ? gbFrom8.toFixed(1) : '—')}</td>
         <td class="standings-num">${inField ? '<span class="standings-streak--win">IN</span>' : '<span class="standings-gb">chasing</span>'}</td>
     </tr>`;

@@ -128,7 +128,7 @@ async function displayMLBHighlightCard() {
         }
         _hcRenderStudio(container);
     } catch (err) {
-        ErrorHandler.handle(container, err, () => displayMLBHighlightCard(), { tag: 'MLB', title: 'Failed to load recent games' });
+        ErrorHandler.handle(container, err, () => displayMLBHighlightCard(), { tag: 'MLB', title: "Couldn't load recent games" });
     }
 }
 
@@ -302,7 +302,7 @@ async function _hcPickGame(gamePk) {
         _hcState.boxscore = bs;
         _hcRenderStudio(container);
     } catch (err) {
-        ErrorHandler.handle(container, err, () => _hcPickGame(gamePk), { tag: 'MLB', title: 'Failed to load boxscore' });
+        ErrorHandler.handle(container, err, () => _hcPickGame(gamePk), { tag: 'MLB', title: "Couldn't load boxscore" });
     }
 }
 
@@ -602,7 +602,7 @@ async function displayNFLHighlightCard() {
         Logger.info('NFL Highlight Card Studio opened', { gameCount: _hcNflState.games.length }, 'NFL');
         _hcNflRenderStudio(container);
     } catch (err) {
-        ErrorHandler.handle(container, err, () => displayNFLHighlightCard(), { tag: 'NFL', title: 'Failed to load recent games' });
+        ErrorHandler.handle(container, err, () => displayNFLHighlightCard(), { tag: 'NFL', title: "Couldn't load recent games" });
     }
 }
 
@@ -791,7 +791,7 @@ async function _hcNflPickGame(eventId, fromPreset) {
         _hcNflState.selectedStats = [];
         _hcNflRenderStudio(container);
     } catch (err) {
-        ErrorHandler.handle(container, err, () => _hcNflPickGame(eventId, fromPreset), { tag: 'NFL', title: 'Failed to load boxscore' });
+        ErrorHandler.handle(container, err, () => _hcNflPickGame(eventId, fromPreset), { tag: 'NFL', title: "Couldn't load boxscore" });
     }
 }
 

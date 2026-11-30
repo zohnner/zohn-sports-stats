@@ -4352,7 +4352,7 @@ async function renderDashboardView() {
     // Dashboard permanently stuck showing "Sign in..." (ISSUES.md, 2026-08-17 report).
     // Wait for the real answer first instead of guessing from an in-progress status.
     if (typeof AuthState !== 'undefined' && AuthState.status === 'loading' && AuthState.ready) {
-        main.innerHTML = '<div class="auth-account-page"><h1 class="auth-account-title">Your Dashboard</h1><div class="auth-account-loading" role="status">Loading…</div></div>';
+        main.innerHTML = '<div class="auth-account-page"><h1 class="auth-account-title">Your Dashboard</h1><div class="auth-account-loading" role="status" aria-label="Loading your dashboard"><div class="skeleton-line" style="height:120px;margin-bottom:var(--space-4)"></div><div class="skeleton-line" style="height:120px;margin-bottom:var(--space-4)"></div><div class="skeleton-line" style="height:120px"></div></div></div>';
         await AuthState.ready;
         if (typeof AppState !== 'undefined' && AppState.currentView !== 'dashboard') return;
     }
@@ -4823,6 +4823,6 @@ if (typeof window !== 'undefined') {
     if (!s) return;
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
         s.classList.add('boot-hide');
-        setTimeout(function(){ if (s && s.parentNode) s.parentNode.removeChild(s); }, 500);
+        setTimeout(function(){ if (s && s.parentNode) s.parentNode.removeChild(s); }, 200);
     }); });
 })();

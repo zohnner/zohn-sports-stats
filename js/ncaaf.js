@@ -412,7 +412,7 @@ function _ncaafOffseasonState() {
     return `<div class="nfl-offseason">
         ${glyph}
         <h2 class="nfl-offseason-title">College football is in the offseason</h2>
-        <p class="nfl-offseason-text">Live scores, conference standings, teams and the AP/CFP polls populate here when the ${NCAAF_SEASON} season kicks off in late August. This is a preview surface — full standings, teams and rankings are on the way.</p>
+        <p class="nfl-offseason-text">Live scores, conference standings, teams and the AP/CFP polls populate here when the ${NCAAF_SEASON} season kicks off in late August.</p>
         <div class="nfl-offseason-actions">
             <button class="nfl-offseason-btn" onclick="switchSport('mlb')">MLB is live now</button>
             <button class="nfl-offseason-btn nfl-offseason-btn--ghost" onclick="navigateTo('home')">Back to home</button>
@@ -899,7 +899,7 @@ async function displayNCAAFTeams() {
     // both address it; built both since they're cheap together and solve
     // slightly different real usage patterns (knowing the conference vs. not).
     const jumpPills = confs.map((c, i) =>
-        `<button type="button" class="ncaaf-conf-jump-pill" onclick="document.getElementById('ncaaf-conf-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${_escHtml(c.name)}</button>`
+        `<button type="button" class="ncaaf-conf-jump-pill" onclick="document.getElementById('ncaaf-conf-${i}').scrollIntoView({behavior:_scrollBehavior(),block:'start'})">${_escHtml(c.name)}</button>`
     ).join('');
 
     document.getElementById('ncaafTeamsBody').innerHTML =

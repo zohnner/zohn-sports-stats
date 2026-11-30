@@ -210,7 +210,7 @@ async function displayStatBuilder(mlbGroup) {
                 <div class="builder-panel">
                     <div class="error-state">
                         <div class="error-state-icon">${_iconSvg('warning', 36)}</div>
-                        <h3 class="error-state-title">Failed to Load MLB Stats</h3>
+                        <h3 class="error-state-title">Couldn't load MLB stats</h3>
                         <button class="retry-btn" onclick="displayStatBuilder()">Retry</button>
                     </div>
                 </div>
@@ -598,7 +598,7 @@ function _runFormula(formula, name, players, cfg) {
                     <span class="lb-name">${_escHtml(name)}</span>
                     <span class="lb-team">${_escHtml(abbr)}${pos ? ' · ' + _escHtml(pos) : ''}</span>
                 </div>
-                <span class="lb-value">${r.val.toFixed(3).replace(/^0\./, '.').replace(/^-0\./, '-.')}</span>
+                <span class="lb-value">${_fmtRate(r.val)}</span>
             </div>
         `;
     }).join('');
@@ -644,7 +644,7 @@ function _runFormula(formula, name, players, cfg) {
         _saveStat({
             name,
             formula,
-            result:     top.val.toFixed(3),
+            result:     _fmtRate(top.val),
             playerName: `${cfg.playerName(top.player)} (top)`,
             timestamp:  new Date().toISOString(),
         });

@@ -4165,6 +4165,42 @@ Tests: `tests/gameKit.test.js`.
 - Those sports' standings and rankings tables (`.gk-std`) give every stat column the same width, so numbers line up from one group's table to the next (OVERALL sat at four different x positions).
 - **One label recipe.** 146 uppercase label rules carried about 40 hand-tuned size/weight/tracking combinations (0.3px, 0.4px, 0.5px, 0.03em to 0.12em; weights 700 to 900). Section kickers keep the `.eyebrow` recipe (`--tracking-eyebrow`, 0.1em, 800); every other uppercase label (column heads, chips, badges) is weight 700 at `--tracking-label` (0.06em), at the two type sizes it already used. New tokens in `css/variables.css`; `tests/labelRecipe.test.js` fails on any uppercase rule off the two tokens or heavier than 700 outside the eyebrow (arcade and the share-card PNG exempt), with a planted hand-tuned rule it must catch.
 
+## D-218 — Phase 3 of the UI/UX pass: the craft sweep (2026-11-30)
+
+**Context:** the last of the owner's three build phases after the Phase 0 audit. Brief: tabular numerals, the rate-stat rules applied mechanically, focus states, reduced motion, contrast in both themes, and a final screenshot pass that closes every Phase 0 tell as fixed or explicitly accepted.
+
+**Numbers.**
+- `_fmtRate(v, digits, {sign})` in `js/config.js` is the one rate-stat format: no leading zero, signs kept, 1.000 whole, "—" for missing. About 20 hand-rolled `toFixed(3).replace(...)` copies route through it. Fixed along the way: MLB standings PCT and the team record line printed "0.625"/"0.519", the shared `pct` schema format had no strip at all, NHL save percentage printed "0.915" (a format fix on a preview sport, not feature work), and the Stat Builder's saved results kept the zero. Test sandboxes that load sport files without `config.js` get the real function from its source. Tests: `tests/fmtRate.test.js`.
+- One grouped `tabular-nums` rule covers 46 value, rank and count classes that rendered proportional figures outside tables (`css/components.css`).
+
+**Motion and focus.**
+- Every transition is now 150ms or less: eight bar-width and fade transitions ran 180-600ms (`css/components.css`, `css/liveGame.css`, `css/main.css`). Accepted exception: the NFL field viewer's ball glide (`--fv-glide`, 420ms), because the ball travelling between polls is the play itself, which is state.
+- Reduced motion: the global CSS kill switch (`css/animations.css`) already stopped animations and transitions, but four `scrollIntoView({ behavior: 'smooth' })` calls ignored it. `_scrollBehavior()` (`js/config.js`) returns `auto` under `prefers-reduced-motion`.
+- Focus: the global `:focus-visible` ring stands; all 11 rules that remove the outline on `:focus` already draw a border, shadow or background instead. Verified, not changed.
+- `tests/motionFocus.test.js` fails on any transition over 150ms (glide exempt) and on any `:focus` rule that removes the outline with no replacement, each with a planted case.
+
+**Loading, copy and color.**
+- Skeletons, not "Loading…": the dashboard, Pick'em, NFL compare and the MLB batter's season line. Arcade keeps its own loaders (game UI).
+- One failure voice: every user-facing "Failed to load", "Could not load" and "Error loading" reads "Couldn't load …", and `ErrorHandler.handle`'s specific title now reaches the page, not only the toast. NCAAF's offseason text no longer calls a live sport "a preview surface". MLB's matchup and Statcast empties say why and what to do.
+- **Bug found:** all nine Chart.js tooltips hard-coded a near-white title (`#f1f5f9`) and slate body. The light theme's tooltip background is white, so every chart tooltip title was effectively invisible in light mode. Both now come from `--text-primary`/`--text-secondary` through `StatsCharts`' theme reader.
+- Inline hex defects moved to tokens: missing-value dashes (`--text-subtle`), streak W/L colors (`--color-win`/`--color-loss`), two leaderboard unit labels, and the spray-chart legend (now reads the chart's own color map instead of a second copy). **Accepted as-is, by rule:** team colors and text on a team-color fill (team colors are data), position-chip colors, categorical chart palettes kept in one map per chart, and the mock-draft export card (a fixed PNG layout, the same exemption as `shareCard.css`).
+
+**Bugs closed from the Phase 0 audit.**
+- NFL team page showed "Sun 12:00 AM" for a game with no kickoff time: ESPN parks it at midnight Eastern with `timeValid: false`. The schedule mapper now carries a generic `tbd` flag and the team-page shell prints "time TBD". The shell also formatted dates and times in the viewer's zone while every score surface uses Eastern; it now uses Eastern with "ET" (a Pacific reader saw that placeholder game on the wrong day).
+- Standings row dividers broke where the team column ended: `.standings-team-cell` was `display: flex` on a `<td>`, which stops it being a table cell. It is a table cell again; the logo and badges space inline.
+- Story link lists (story pages, story indexes, team pages) rendered browser-default bullets and underlines; they are ruled rows with the date as a mono receipt.
+- About 25 `ErrorHandler.handle` titles were Title Case ("Failed to Load NFL Teams") and, since the title now reaches the page, visible; all read "Couldn't load …" in sentence case.
+
+**Mobile.** Real 390px device emulation (CDP `setDeviceMetricsOverride`) on home, the NFL/NBA/MLB game centers, NBA standings and an NFL team page: all fit except the MLB game center, which laid out at 556px, on production as well. The mobile grid override was `grid-template-columns: 1fr`, which resolves to the linescore's content width; it is `minmax(0, 1fr)` now, matching the desktop rule, so the linescore scrolls inside its card.
+
+**Contrast.** `check-themes --strict`: 0 errors. The one warning stands and is the owner's call: the `nl-monarchs` tribute accent (#B41428) reads 2.88:1 on its own tint (minimum 3). Thinning the tint only reaches 2.92, because the red itself sits near 3:1 on black; the real fix is a lighter Monarchs red for label text, which changes that theme's identity color.
+
+**Docs.** BRAND-KIT.md still named Space Grotesk and Barlow (retired with the orange identity); it now names Inter and JetBrains Mono, matching DESIGN.md's two-font rule.
+- Found in the final screenshot pass: MLB standings logos for dark-marked teams (TB, NYY, CLE, DET, KC) nearly vanished, because the light chip for `darkSafe` teams was only wired into score cards. Standings logos use it now, and KC joins the list. MLB standings also get `gk-std`, and on desktop (900px and up) every `gk-std` table uses a fixed layout, so PCT and GB sit at the same x in every division (measured: MLB PCT at 423px, NBA GB at 1215px, in all three tables checked).
+- Closed from the audit list: the NCAAF game-center header now carries the freshness receipt the NFL and basketball headers have (`fetchedAt('ncaaf/summary')`), and the boot splash fades out in 150ms instead of 450ms.
+
+
+
 ## D-219 — "All scores" follows the sport you're looking at; a sport page always wears its own nav (2026-11-30)
 
 **Found (owner report, twice):** Home's Today's Games → NFL tab → "All scores" opened MLB scores. The button was a hardcoded `navigateTo('mlb-games')` in `loadHome`'s template; the tab state was never read. The audit for the same bug class found two siblings: the ticker's SCORES button on Home routed by `AppState.currentSport` (the last sport visited, `'mlb'` on a fresh load) and was bound twice (its own handler plus the generic `.nav-tab` loop, which fired a second navigation to a stale `data-view`); and every link from Home into a sport page (Tonight's Stakes cards, Game Prep, the score cards after a return to Home) rendered the right view under Home's nav, because `navigateTo` never switched the sport chrome and the card handlers' `if (currentSport !== sp) switchSport(sp)` guard skips the case where the sport was visited earlier. The six sport landing pages' "All scores" links were already correct.

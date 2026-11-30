@@ -335,8 +335,8 @@ function _pkMoveGame(from, to) {
 
 function _pkLoadWeek(params) {
     const els = _pkEls();
-    _pkSetStatus('Loading…');
-    if (els.list) els.list.innerHTML = '';
+    _pkSetStatus('');
+    if (els.list) els.list.innerHTML = Array.from({ length: 6 }, () => '<div class="skeleton-line" style="height:56px;margin-bottom:var(--space-2)" aria-hidden="true"></div>').join('');
     if (els.summary) els.summary.hidden = true;
     _pkFetchScoreboard(params).then(data => {
         if (!data.events || !data.events.length) { _pkSetStatus('No games found for that week.', true); return null; }
@@ -372,7 +372,7 @@ function _pkLoadWeek(params) {
             _pkRender();
         });
     }).catch(err => {
-        _pkSetStatus('Failed to load: ' + err.message, true);
+        _pkSetStatus("Couldn't load: " + err.message, true);
         if (window.Logger) Logger.warn('pickem load failed', err, 'NFL');
     });
 }

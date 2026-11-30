@@ -719,7 +719,7 @@ async function loadMLBScorecard(gameId, gameStub, isLive = false) {
         Logger.error('Scorecard load failed', err, 'MLB');
         ErrorHandler.handle(grid, err, () => loadMLBScorecard(gameId, gameStub), {
             tag: 'MLB',
-            title: 'Could not load scorecard',
+            title: "Couldn't load scorecard",
         });
     }
 }
