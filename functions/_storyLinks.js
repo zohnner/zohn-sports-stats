@@ -38,6 +38,11 @@ export const RETIRED_STORIES = {
         // The team page's start-history module counts each team's first 8 games.
         '2026-11-10-vikings-6-2-fewest-points-scored': '/nfl/team/min/minnesota-vikings',
     },
+    nba: {
+        // #273: "first 3-game skid since April 2024" missed this season's own
+        // Nov 10-13 skid. The team page's game log lists every final in order.
+        '2026-11-26-thunder-lose-third-straight-first-since-2024': '/nba/team/okc/oklahoma-city-thunder',
+    },
 };
 
 export function retiredStoryTarget(sport, slug) {

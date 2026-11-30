@@ -163,6 +163,7 @@ test('an unpublished story is not served: a slug missing from the index is not p
 
 test('a retired story 301s to the page with the corrected numbers, and is never also published', () => {
     assert.equal(L.retiredStoryTarget('nfl', '2026-11-10-vikings-6-2-fewest-points-scored'), '/nfl/team/min/minnesota-vikings');
+    assert.equal(L.retiredStoryTarget('nba', '2026-11-26-thunder-lose-third-straight-first-since-2024'), '/nba/team/okc/oklahoma-city-thunder');
     assert.equal(L.retiredStoryTarget('nfl', '2026-11-09-a'), null);
     assert.equal(L.retiredStoryTarget('mlb', '2026-11-10-vikings-6-2-fewest-points-scored'), null);
     assert.equal(L.retiredStoryTarget('nfl', 'constructor'), null);
