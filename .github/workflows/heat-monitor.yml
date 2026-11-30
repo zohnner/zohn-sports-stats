@@ -1,0 +1,109 @@
+name: Heat Monitor
+
+# D-221: runs tools/heat/heat-monitor.cjs (D-220) every 10 minutes. Read-only
+# against the news sources; it never posts anywhere. New candidates are
+# appended to the `heat-feed` branch (candidates.jsonl, plus latest.json for the
+# newest run), which the clip pipeline can read without a token:
+#   https://raw.githubusercontent.com/zohnner/zohn-sports-stats/heat-feed/latest.json
+# Nothing here pushes to main.
+
+on:
+  schedule:
+    # Every 10 minutes, offset from :00. GitHub runs schedules best effort:
+    # mlb-bot.yml once started 4-8.5h late at a :00 slot, and busy periods can
+    # drop runs. Check the Actions tab before trusting the cadence.
+    - cron: '3-59/10 * * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Fetch and detect only: no state saved, nothing published'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+# One run at a time: two runs sharing the state file would both fire the same story.
+concurrency:
+  group: heat-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    # A healthy run is ~20 requests and well under a minute.
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # The monitor's memory (items seen, recent mentions, stories already fired).
+      # Without it every run would re-fire the last 30 minutes' stories.
+      - name: Restore state
+        uses: actions/cache/restore@v4
+        with:
+          path: .heat/state.json
+          key: heat-state-${{ github.run_id }}
+          restore-keys: heat-state-
+
+      - name: Run heat monitor
+        env:
+          # Optional (owner): a Reddit "script" app. Without them Reddit reports
+          # 403/429 in the run's health list and the other six sources carry on.
+          REDDIT_CLIENT_ID: ${{ secrets.REDDIT_CLIENT_ID }}
+          REDDIT_CLIENT_SECRET: ${{ secrets.REDDIT_CLIENT_SECRET }}
+        run: |
+          mkdir -p .heat
+          node tools/heat/heat-monitor.cjs \
+            --state .heat/state.json --out .heat/candidates.json \
+            ${{ inputs.dry_run && '--dry-run' || '' }} > .heat/report.json
+          node -e '
+            const r = require("./.heat/report.json");
+            const down = r.health.filter(h => !h.ok).map(h => `${h.id} (${h.status})`);
+            const lines = [`### Heat monitor, ${r.ranAt}`, "",
+              `${r.itemCount} items from ${r.health.length - down.length}/${r.health.length} sources, watching ${r.watching} names.`,
+              down.length ? `Sources down: ${down.join(", ")}` : "All sources answered.", ""];
+            if (!r.candidates.length) lines.push("No new candidates.");
+            for (const c of r.candidates) lines.push(`- **${c.entity.name}** (${c.event}${c.update ? ", update" : ""}): ${c.headline} [${c.sourceFamilies.join(", ")}]`);
+            require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
+          '
+
+      - name: Save state
+        if: ${{ !inputs.dry_run }}
+        uses: actions/cache/save@v4
+        with:
+          path: .heat/state.json
+          key: heat-state-${{ github.run_id }}
+
+      # Only when something fired, so the branch gets a commit per story, not per run.
+      - name: Publish candidates to heat-feed
+        if: ${{ !inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          n=$(node -e 'console.log(require("./.heat/report.json").candidates.length)')
+          if [ "$n" = "0" ]; then echo "No new candidates; nothing to publish."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          FEED="$RUNNER_TEMP/heat-feed"
+          if git ls-remote --exit-code --heads origin heat-feed >/dev/null; then
+            git fetch --depth=1 origin heat-feed
+            git worktree add --detach "$FEED" FETCH_HEAD
+          else
+            git worktree add --detach "$FEED"
+            git -C "$FEED" switch --orphan heat-feed-new
+            printf '%s\n' \
+              '# heat-feed' '' \
+              'Written by .github/workflows/heat-monitor.yml on main (D-221). Do not edit by hand.' '' \
+              '- `latest.json`: the newest run that fired (run time, source health, candidates).' \
+              '- `candidates.jsonl`: every candidate ever fired, one JSON object per line, oldest first.' '' \
+              'Shape: see tools/heat/README.md on main.' > "$FEED/README.md"
+          fi
+          cp .heat/candidates.json "$FEED/latest.json"
+          cat .heat/candidates.jsonl >> "$FEED/candidates.jsonl"
+          cd "$FEED"
+          git add -A
+          git commit -q -m "heat: $n candidate(s) at $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push origin HEAD:heat-feed

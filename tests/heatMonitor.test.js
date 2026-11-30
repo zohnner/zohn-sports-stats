@@ -156,3 +156,16 @@ test('show-tier registry: four Tier-2 shows, off by default, real channel ids', 
     assert.ok(re.test('The Pat McAfee Show Live from Tampa Bay | Monday November 30th 2026'));
     assert.ok(!re.test('Rich Eisen: The Browns are Better Off with Shedeur Sanders'));
 });
+
+test('scheduled workflow: every 10 min off :00, keeps state, publishes only to heat-feed', () => {
+    const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'heat-monitor.yml'), 'utf8');
+    assert.match(wf, /cron: '3-59\/10 \* \* \* \*'/);
+    assert.match(wf, /concurrency:\s*\n\s*group: heat-monitor/, 'one run at a time, or two runs re-fire the same story');
+    assert.match(wf, /actions\/cache\/restore@v4[\s\S]*path: \.heat\/state\.json/);
+    assert.match(wf, /actions\/cache\/save@v4[\s\S]*path: \.heat\/state\.json/);
+    assert.match(wf, /tools\/heat\/heat-monitor\.cjs[\s\S]*--state \.heat\/state\.json/);
+    assert.match(wf, /git push origin HEAD:heat-feed/);
+    const pushes = wf.split('\n').filter(l => /^\s*git push\b/.test(l));
+    assert.ok(pushes.length && pushes.every(l => /git push origin HEAD:heat-feed\s*$/.test(l)), 'every push goes to heat-feed, never main');
+    assert.match(wf, /if \[ "\$n" = "0" \]/, 'no commit when nothing fired');
+});

@@ -53,8 +53,12 @@ before full-show VODs.
 also adds that week's primetime NFL teams (Thursday, Sunday and Monday night kickoffs,
 Eastern) from ESPN's scoreboard; `--no-primetime` turns that off.
 
-**Cadence:** every 10 minutes is enough for a 30-minute window. ~20 requests a run.
-It needs only outbound HTTPS and Node 18+; no keys (Reddit optional).
+**Cadence:** scheduled every 10 minutes by `.github/workflows/heat-monitor.yml` (D-221): state kept in
+the Actions cache, a summary on each run's page, and new candidates appended to the `heat-feed` branch
+(`latest.json`, `candidates.jsonl`), readable without a token at
+`https://raw.githubusercontent.com/zohnner/zohn-sports-stats/heat-feed/latest.json`.
+Run it by hand from the Actions tab (Heat Monitor → Run workflow, optional dry run). ~20 requests a run;
+no keys needed (Reddit optional via repo secrets).
 
 First live run (2026-11-30, 401 items): fired on Deshaun Watson (injury: CBS +
 Google News), Sam Darnold (remarks: Google News + a Rich Eisen segment) and
