@@ -4243,3 +4243,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits:** GitHub schedules are best effort: runs can start late or be skipped under load, so the cadence is a target, not a guarantee. Cloudflare Pages builds a preview for every pushed branch, so `heat-feed` gets one per firing run unless the owner excludes it under Pages → Settings → Builds → Branch deployments. The clip pipeline still has to read the feed (its location is unknown).
 
 **Guard:** `tests/heatMonitor.test.js` (cadence, state cache, concurrency, publish only to `heat-feed`, no commit on a quiet run). The publish step was run end to end against a local bare repo: first run creates the branch, second appends, a quiet run commits nothing, main unchanged.
+
+## D-222 — A Cloudflare cron starts the heat monitor; GitHub's schedule runs ~8 hours late here (2026-11-30)
+
+**Found:** after D-221 merged (2026-11-30 20:16 UTC), its 20:23, 20:33 and 20:43 slots never ran. The repo's daily jobs on 2026-11-28 and 11-29 all started 7.9-8h after their cron time (Contract Check 11:00 → 18:57, NBA Standings 11:00 → 18:55, Route Crawl 13:30 → 21:25), and `mlb-bot.yml` had already recorded 4-8.5h. A monitor built to beat a 7-hour miss can't start 8 hours late, so D-221's trigger doesn't do its job here.
+
+**Decision:** `worker/heat-trigger.js` (`wrangler-heat-trigger.toml`), a Cloudflare cron every 10 minutes that calls GitHub's `workflow_dispatch` API for `heat-monitor.yml` on main. Dispatched runs are not queued behind schedules; Cloudflare crons fire on time (`push-game-alerts` already runs every 10 minutes this way). The Worker only asks GitHub to start a run, so everything D-221 tested (state cache, `heat-feed`, summaries) is unchanged. No bindings. Never throws; names a revoked token (401), missing permission (403/404) and a missing dispatch trigger (422) in its logs; never logs the token. `POST /__run` (secret-gated, `?dry=1` for a dry run) is the manual test. Rejected: moving the monitor itself into a Worker with KV state (a rewrite plus a KV namespace, for no gain while dispatch is fast).
+
+**Owner:** a fine-grained GitHub token (this repo only, Actions read/write) as `GITHUB_DISPATCH_TOKEN`, a random `HEAT_RUN_SECRET`, then `wrangler deploy --config worker/wrangler-heat-trigger.toml`. After the first dispatched runs appear, remove the workflow's `schedule:` (kept as a fallback until then).
+
+**Guard:** `tests/heatTrigger.test.js` (7): the dispatch request, the dry-run input matching the workflow's, no-token and error paths with the token never echoed, the cron handler's log line, the `/__run` gate, and the wrangler config.
