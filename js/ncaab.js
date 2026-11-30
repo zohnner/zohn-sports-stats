@@ -69,6 +69,7 @@ async function fetchNCAABScoreboard(opts = {}) {
     const params = { groups: 50 };
     if (opts.dates) params.dates = opts.dates;
     const data = await espnNCAABFetch('/scoreboard', params, ApiCache.TTL.SHORT, { fresh: !!opts.fresh, persist: opts.persist !== false });
+    if (!opts.dates && typeof _espnBoardIsStale === 'function' && _espnBoardIsStale(data)) return [];
     return (data.events || []).map(ev => {
         const comp = ev.competitions?.[0];
         if (!comp) return null;

@@ -323,6 +323,17 @@ function _freshText(ts, now = Date.now()) {
 // 'nba/scoreboard'). The sports' fetch wrappers record it; a cache hit records the
 // cache entry's own write time, so a receipt built from it reads the data's true age.
 const _fetchedAt = {};
+// An undated ESPN basketball /scoreboard serves the league's last game day
+// all offseason (WNBA on 2026-11-29: day.date 2026-10-31, one leftover
+// final). A board whose day is before yesterday (Eastern) is not today's.
+// Football boards carry no day and are never called stale.
+function _espnBoardIsStale(data, now = Date.now()) {
+    const day = data && data.day && data.day.date;
+    if (!day) return false;
+    const et = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+    return String(day).slice(0, 10) < et.format(new Date(now - 864e5));
+}
+
 function noteFetched(key, ts) { if (ts) _fetchedAt[key] = ts; }
 function fetchedAt(key) { return _fetchedAt[key] || 0; }
 
