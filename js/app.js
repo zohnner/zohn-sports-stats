@@ -877,8 +877,9 @@ async function _updateHomeTicker({ live = false } = {}) {
     (ncaafGames || []).forEach(g => {
         entries.push({ model: Scorebug.normalizeNCAAFGame(g), ts: g.date ? new Date(g.date).getTime() : 0, sport: 'ncaaf' });
     });
-    // Basketball scoreboard fetchers scope to "today" the same way football's
-    // do, so no extra date filtering here either.
+    // Basketball scoreboards are ESPN's undated board, which keeps the last
+    // game day all offseason; their fetchers return [] for a stale board
+    // (_espnBoardIsStale), so no extra date filtering here.
     (ncaabGames || []).forEach(g => {
         entries.push({ model: Scorebug.normalizeNCAABGame(g), ts: g.date ? new Date(g.date).getTime() : 0, sport: 'ncaab' });
     });

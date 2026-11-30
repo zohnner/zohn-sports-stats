@@ -65,6 +65,7 @@ async function espnWNBAFetch(path, params = {}, ttl = ApiCache.TTL.SHORT, { fres
 
 async function fetchWNBAScoreboard(opts = {}) {
     const data = await espnWNBAFetch('/scoreboard', {}, ApiCache.TTL.SHORT, { fresh: !!opts.fresh });
+    if (typeof _espnBoardIsStale === 'function' && _espnBoardIsStale(data)) return [];
     return (data.events || []).map(ev => {
         const comp = ev.competitions?.[0];
         if (!comp) return null;
