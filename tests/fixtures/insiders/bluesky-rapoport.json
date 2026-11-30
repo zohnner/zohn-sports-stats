@@ -1,0 +1,5 @@
+{"feed":[
+ {"post":{"uri":"at://did:plc:fixture/app.bsky.feed.post/3fixtureaaa","author":{"handle":"rapsheet.bsky.social"},"record":{"text":"The #Steelers are benching QB Aaron Rodgers, per me and Tom Pelissero.","createdAt":"2026-11-25T16:02:00.000Z"},"indexedAt":"2026-11-25T16:02:01.000Z"}},
+ {"post":{"uri":"at://did:plc:other/app.bsky.feed.post/3fixturebbb","author":{"handle":"someoneelse.bsky.social"},"record":{"text":"Reposted words","createdAt":"2026-11-25T15:00:00.000Z"}},"reason":{"$type":"app.bsky.feed.defs#reasonRepost"}},
+ {"post":{"uri":"at://did:plc:fixture/app.bsky.feed.post/3fixtureccc","author":{"handle":"rapsheet.bsky.social"},"record":{"text":"Earlier note.","createdAt":"2026-11-24T12:00:00.000Z"}}}
+]}

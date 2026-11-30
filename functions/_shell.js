@@ -73,6 +73,93 @@ export async function shell(env, url) {
     html = setCanonical(html, `https://sportstrata.cc${pathname}`);
     const route = failSafeRoute(pathname);
     if (route) html = html.replace('</head>', `<script>window.__SS_ROUTE=${JSON.stringify(route)};</script></head>`);
+    html = applyFailSafeHead(html, pathname);
     // Short TTL so the page returns to its full server render soon after the upstream recovers.
     return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=60' } });
+}
+
+const escAttr = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+// A team, game or player page served without its upstream data still names what
+// it is in a link preview, instead of the site tagline (D-220).
+export function applyFailSafeHead(html, pathname) {
+    const head = failSafeHead(pathname);
+    if (!head) return html;
+    const t = escAttr(head.title), d = escAttr(head.desc);
+    return setOgImage(html
+        .replace(/<title>[\s\S]*?<\/title>/, `<title>${t}</title>`)
+        .replace(/(<meta name="description" content=")[^"]*(">)/, `$1${d}$2`)
+        .replace(/(<meta id="ogTitle"\s*property="og:title"\s*content=")[^"]*(">)/, `$1${t}$2`)
+        .replace(/(<meta id="ogDescription"\s*property="og:description"\s*content=")[^"]*(">)/, `$1${d}$2`)
+        .replace(/(<meta id="twTitle" name="twitter:title" content=")[^"]*(">)/, `$1${t}$2`)
+        .replace(/(<meta id="twDescription" name="twitter:description" content=")[^"]*(">)/, `$1${d}$2`),
+    head.image, head.alt);
+}
+
+// ── Share cards (D-220) ──────────────────────────────────────
+// Found 2026-11-30 (share-card audit): story and MLB player pages carried a
+// per-entity /api/og card, but every team and game page shared the static
+// og-default.png, and a game or team page served by the fail-safe shell (ESPN
+// blocks Cloudflare, D-176) told a scraper only "SportStrata — Serious Stats
+// for Serious Fans". A TikTok or iMessage link preview showed nothing about the
+// page it pointed at.
+
+const SITE = 'https://sportstrata.cc';
+const HEX = /^#?[0-9a-f]{6}$/i;
+
+// Same caps as functions/api/og.js, so a long name is clipped here rather than
+// by the renderer.
+const MAX = { eyebrow: 60, title: 80, subtitle: 90, stat: 90 };
+
+export function ogCardUrl({ eyebrow, title, subtitle, stat, accent } = {}) {
+    if (!title) return `${SITE}/assets/og-default.png`;
+    // Built by hand, not with URLSearchParams: tests load this file into bare vm contexts.
+    const q = [];
+    const add = (k, v, max) => { if (v) q.push(`${k}=${encodeURIComponent(String(v).slice(0, max))}`); };
+    add('eyebrow', eyebrow, MAX.eyebrow);
+    add('title', title, MAX.title);
+    add('subtitle', subtitle, MAX.subtitle);
+    add('stat', stat, MAX.stat);
+    if (accent && HEX.test(accent)) q.push(`accent=${String(accent).replace('#', '').toLowerCase()}`);
+    return `${SITE}/api/og?${q.join('&')}`;
+}
+
+function escOg(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+    }[c]));
+}
+
+// Points og:image and twitter:image at `url` and gives both an alt text.
+export function setOgImage(html, url, alt) {
+    let out = html
+        .replace(/(<meta id="ogImage"\s*property="og:image"\s*content=")[^"]*(">)/, `$1${escOg(url)}$2`)
+        .replace(/(<meta id="twImage" name="twitter:image" content=")[^"]*(">)/, `$1${escOg(url)}$2`);
+    if (alt) {
+        out = out
+            .replace(/(<meta id="ogImageAlt" property="og:image:alt" content=")[^"]*(">)/, `$1${escOg(alt)}$2`)
+            .replace(/(<meta id="twImageAlt" name="twitter:image:alt" content=")[^"]*(">)/, `$1${escOg(alt)}$2`);
+    }
+    return out;
+}
+
+const SPORT_LABEL = { mlb: 'MLB', nfl: 'NFL', ncaaf: 'College Football', ncaab: 'College Basketball', nba: 'NBA', wnba: 'WNBA' };
+const KIND_LABEL = { game: 'Game Center', team: 'Team', player: 'Player' };
+
+// Head text for a fail-safe page, from its path alone: no upstream data, so it
+// says what kind of page this is instead of the site tagline.
+export function failSafeHead(pathname) {
+    const segs = String(pathname || '').split('/').filter(Boolean);
+    const sport = SPORT_LABEL[segs[0]];
+    const kind = KIND_LABEL[segs[1]];
+    if (!sport || !kind || segs.length < 3) return null;
+    const what = kind === 'Game Center' ? 'live score, box score and win probability'
+        : kind === 'Team' ? 'record, schedule, roster and stories'
+        : 'stats, game log and splits';
+    return {
+        title: `${sport} ${kind} — ${what[0].toUpperCase()}${what.slice(1)} | SportStrata`,
+        desc: `${sport} ${what} on SportStrata. Free, no login, no ads.`,
+        image: ogCardUrl({ eyebrow: `SportStrata · ${sport}`, title: `${sport} ${kind}`, stat: what }),
+        alt: `SportStrata ${sport} ${kind.toLowerCase()} card`,
+    };
 }

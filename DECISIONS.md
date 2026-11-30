@@ -4211,3 +4211,22 @@ Tests: `tests/gameKit.test.js`.
 - `_syncSportChrome(view)` (`js/navigation.js`), called by `navigateTo` before rendering: a sport-prefixed view switches `currentSport` and the nav to its sport when either disagrees. `_applySportUI` records what it drew in `AppState._sportUI`. Existing `switchSport()` callers are unaffected (the sync is then a no-op).
 
 **Guard:** `tests/scoresRoute.test.js` (15 tests): every tab → its scores view with a disagreeing `currentSport`, the click-time read, the All rule's three tiers, the ticker on and off Home, the double binding, no hardcoded sport view in the Today's Games header, the chrome sync, and every landing page's "All scores".
+
+## D-220 — TikTok growth machinery: heat monitor, show tier, insider watch, /follow, clips rail, share cards (2026-11-30)
+
+**Context:** @sportstrata had 168 followers against a 10,000 goal. Videos are made and posted outside this repo; this entry is the machinery around them. On 2026-11-25 the week's biggest NFL story (Rodgers on The Pat McAfee Show) was invisible to the clip scan for ~7 hours: the scan watched only official channels, and the X-syndication insider watch had failed 192 consecutive sweeps.
+
+**Decision — catch stories faster (read-only tools, `tools/heat/README.md`):**
+- `tools/heat/heat-monitor.cjs` + `heat-core.cjs`: polls Google News RSS (watch-list names), ESPN news JSON, Yahoo and CBS RSS, Google Trends RSS, the four shows' YouTube RSS and Reddit hot, and fires when a watched name and an event co-spike in 2+ source families within 30 minutes. Own state file, JSON candidates for the clip pipeline, `--dry-run`, `--fixtures`. Never posts. First live run fired on three real stories.
+- `tools/scan-registry/shows.json`: McAfee, Eisen, The Herd, Dan Patrick as Tier-2 shows, `enabled: false`, channel ids verified live, segment-over-VOD rule, guest-lineup note. The clip pipeline's own registry wasn't reachable, so the format is self-describing (owner to map or point the pipeline at it).
+- `tools/insiders/`: Threads (owner token required), Bluesky (no auth) and Google News fetchers in the watch's `{author, text, timestamp, url}` shape, with a run-time dormancy check. Verified: Rapoport and Pelissero active on Bluesky; Schefter dormant there since 2024-11; Dellenger has zero posts; Garafolo and Thamel have no account. Threads can't be verified without the API.
+
+**Decision — convert attention into follows:**
+- `/follow` (`functions/follow.js`): link-in-bio page for TikTok's in-app browser. Standalone (no SPA script chain, no web fonts), tokens only, follow buttons for @sportstrata and @checkthetape_, latest clips linking out, site links tagged `utm_source=tiktok`, the D-214 email signup (new source bucket `follow`), and a visit beacon (`follow`, `follow-out:*`).
+- `content/clips.json` + `tools/clips/` (validator, `add-clip.cjs`): the registry of posted clips. Only `https://www.tiktok.com/@<our account>/video/<id>` URLs pass; nothing embeds a player or hotlinks a video or thumbnail.
+- "Latest clips" rail: home (`#homeClips`, `js/clips.js`) and story pages (server-rendered in `functions/_stories.js`: the story's own clip, then clips about its teams). Empty registry = no rail, no placeholder.
+- Share cards: team pages (NFL, MLB, NBA, NCAAF) and game pages (NFL, NCAAF, MLB) now carry a per-page `/api/og` card and image alt text instead of the shared default; a fail-safe team/game/player page (ESPN blocked, D-176) names its kind in title and card instead of the site tagline. Helpers live in `functions/_shell.js` (`ogCardUrl`, `setOgImage`, `failSafeHead`), which stays import-free for its tests.
+
+**Guard:** `tests/heatMonitor.test.js` (a replay of the Rodgers spike from fixture feeds), `tests/insiders.test.js`, `tests/clips.test.js`, `tests/shareCards.test.js`.
+
+**Owner:** Threads needs an approved Meta app token (`THREADS_ACCESS_TOKEN`); Reddit needs a free script app (`REDDIT_CLIENT_ID`/`SECRET`); a pitch line for @checkthetape_ in `content/clips.json`; where the heat monitor runs (cron host) and how the clip pipeline reads its candidates.

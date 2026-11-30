@@ -1,0 +1,7 @@
+{
+  "accounts": [
+    { "handle": "sportstrata", "label": "SportStrata", "pitch": "Presser and locker-room clips, then what the data says." },
+    { "handle": "checkthetape_", "label": "Check the Tape", "pitch": "" }
+  ],
+  "clips": []
+}

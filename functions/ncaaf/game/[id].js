@@ -10,7 +10,7 @@
 // resolves on a fresh load instead of falling through to home.
 // Same HTML for humans and bots; any error falls back to the untouched app.
 
-import { shell, rawShell } from '../../_shell.js';
+import { shell, rawShell, ogCardUrl, setOgImage } from '../../_shell.js';
 import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../../_espnSource.js';
 
 function esc(s) {
@@ -95,6 +95,7 @@ export async function onRequest(context) {
             .replace('<div id="playersGrid" class="players-grid"></div>', `<div id="playersGrid" class="players-grid">${snapshot}</div>`);
         html = html.replace(/\b(href|src)="(?!https?:|\/\/|\/|#|data:|mailto:|tel:)/g, '$1="/');
 
+        html = setOgImage(html, ogCardUrl({ eyebrow: `SportStrata · College Football${dateStr ? ' · ' + dateStr : ''}`, title: `${aName} @ ${hName}`, stat: statusLabel }), `${aName} at ${hName}, ${statusLabel}`);
         return new Response(html, {
             headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': pageCacheControl(src, 120) }
         });

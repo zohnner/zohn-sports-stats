@@ -997,6 +997,9 @@ function loadHome() {
                 <div class="home-stories home-zone" id="homeStories"></div>
 
                 <!-- Weekly email signup (D-214), filled by js/newsletter.js. -->
+                <!-- Latest clips (D-220): our newest TikTok posts, links out; empty = nothing. -->
+                <div class="home-zone" id="homeClips" data-clips-host="home"></div>
+
                 <div class="home-zone" id="homeNewsletter" data-newsletter-source="home"></div>
 
             </div>
@@ -1021,6 +1024,7 @@ function loadHome() {
     _wireHomeSportTabs();
     _renderHomeStories();
     if (typeof mountNewsletterForms === 'function') mountNewsletterForms();
+    if (typeof Clips !== 'undefined') Clips.mount();
     if (typeof TonightsStakes !== 'undefined') TonightsStakes.refresh();
 }
 
