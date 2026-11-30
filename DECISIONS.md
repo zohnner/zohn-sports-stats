@@ -4230,3 +4230,16 @@ Tests: `tests/gameKit.test.js`.
 **Guard:** `tests/heatMonitor.test.js` (a replay of the Rodgers spike from fixture feeds), `tests/insiders.test.js`, `tests/clips.test.js`, `tests/shareCards.test.js`.
 
 **Owner:** Threads needs an approved Meta app token (`THREADS_ACCESS_TOKEN`); Reddit needs a free script app (`REDDIT_CLIENT_ID`/`SECRET`); a pitch line for @checkthetape_ in `content/clips.json`; where the heat monitor runs (cron host) and how the clip pipeline reads its candidates.
+
+## D-221 — The heat monitor runs every 10 minutes on GitHub Actions; candidates land on the `heat-feed` branch (2026-11-30)
+
+**Context:** D-220 built the heat monitor as a tool nobody ran. The owner asked for it on a 10-minute schedule.
+
+**Decision:** `.github/workflows/heat-monitor.yml`, cron `3-59/10` (off :00, the slot where GitHub's queue once started `mlb-bot` 4-8.5h late). GitHub Actions rather than the owner's Mac (must be awake) or a scheduled Claude task (an agent run per tick costs far more than a 20-request script). Free for a public repo.
+- State (items seen, recent mentions, stories fired) persists between runs in the Actions cache (`actions/cache` restore/save with a per-run key, the `mlb-bot` pattern); runs never overlap (`concurrency: heat-monitor`).
+- Each run writes a summary to the run page. When something fires, it appends to `candidates.jsonl` and replaces `latest.json` on the orphan `heat-feed` branch, readable without a token at `raw.githubusercontent.com/zohnner/zohn-sports-stats/heat-feed/latest.json`. One commit per firing run, none otherwise; nothing touches main.
+- Optional `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` repo secrets switch Reddit on.
+
+**Limits:** GitHub schedules are best effort: runs can start late or be skipped under load, so the cadence is a target, not a guarantee. Cloudflare Pages builds a preview for every pushed branch, so `heat-feed` gets one per firing run unless the owner excludes it under Pages → Settings → Builds → Branch deployments. The clip pipeline still has to read the feed (its location is unknown).
+
+**Guard:** `tests/heatMonitor.test.js` (cadence, state cache, concurrency, publish only to `heat-feed`, no commit on a quiet run). The publish step was run end to end against a local bare repo: first run creates the branch, second appends, a quiet run commits nothing, main unchanged.
