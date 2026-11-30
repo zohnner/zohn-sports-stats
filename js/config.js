@@ -124,6 +124,14 @@ function _sparkSvg(values, opts) {
         + `<polyline class="spark-line" points="${pts}"/><circle class="spark-dot" cx="${x(last)}" cy="${y(vals[last])}" r="1.75"/></svg>`;
 }
 
+// A competitor's overall W-L from an ESPN scoreboard ("10-9"), or ''.
+function _espnRecordSummary(competitor) {
+    const recs = competitor && competitor.records;
+    if (!Array.isArray(recs) || !recs.length) return '';
+    const total = recs.find(r => r.type === 'total') || recs.find(r => r.name === 'overall') || recs[0];
+    return (total && total.summary) || '';
+}
+
 function _escHtml(str) {
     if (str == null) return '';
     return String(str)

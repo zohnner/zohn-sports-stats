@@ -244,7 +244,7 @@ async function fetchNCAAFScoreboard(opts = {}) {
             homeTeam: mk(home), awayTeam: mk(away),
             isFinal, isLive,
             statusText: status?.type?.shortDetail || status?.type?.description || '',
-            winProb: isLive ? _espnWinProb(comp) : null,
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             period: status?.period || 0,
             // D-043 3a: same shape as NFL's, verified live 2026-08-02.
             broadcast: comp.broadcasts?.[0]?.names?.[0] || '',

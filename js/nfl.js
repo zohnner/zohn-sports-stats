@@ -291,7 +291,7 @@ async function fetchNFLScoreboard(opts = {}) {
                 away: _nflLinescores(away),
             },
             statusText: status?.type?.shortDetail || status?.type?.description || '',
-            winProb: isLive ? _espnWinProb(comp) : null,
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             period: status?.period || 0,
             clock:  status?.displayClock || '',
             // D-043 3a: national network, when ESPN has one (verified live 2026-08-02 —

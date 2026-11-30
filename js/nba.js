@@ -98,13 +98,14 @@ async function fetchNBAScoreboard(opts = {}) {
             logo:   t?.team?.logo || '',
             score:  parseInt(t?.score || '0', 10),
             winner: t?.winner === true,
+            record: typeof _espnRecordSummary === 'function' ? _espnRecordSummary(t) : '',
         });
         return {
             id: ev.id, name: ev.name, date: ev.date,
             homeTeam: mk(home), awayTeam: mk(away),
             isFinal, isLive,
             statusText: status?.type?.shortDetail || status?.type?.description || '',
-            winProb: isLive ? _espnWinProb(comp) : null,
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             statusName: status?.type?.name || '',
             clock: status?.displayClock || '',
             period: status?.period || 0,
