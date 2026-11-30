@@ -85,6 +85,21 @@ function openGlobalSearch() {
             if (_searchOpen && box && box.value.trim()) _renderResults(box.value.trim().toLowerCase());
         }).catch(() => {});
     }
+    // NBA teams (one cached standings read) and the story indexes: both
+    // warmed only when the palette opens, never on page load.
+    const rerender = () => {
+        const box = document.getElementById('searchModalInput');
+        if (_searchOpen && box && box.value.trim()) _renderResults(box.value.trim().toLowerCase());
+    };
+    if (typeof fetchNBAStandings === 'function' && !AppState._cmdNBATeams && typeof _nba !== 'undefined' && _nba.season) {
+        fetchNBAStandings(_nba.season).then(confs => {
+            AppState._cmdNBATeams = (confs || []).flatMap(c => c.teams || []).filter(t => t.abbr);
+            rerender();
+        }).catch(() => {});
+    }
+    if (typeof fetchAllStories === 'function' && !AppState._cmdStories) {
+        fetchAllStories().then(list => { AppState._cmdStories = list || []; rerender(); }).catch(() => {});
+    }
     _renderResults('');
     // Delay so backdrop paint doesn't steal the focus event
     requestAnimationFrame(() => input.focus());
@@ -150,27 +165,176 @@ function _doSearch(q) {
     _renderResults(q);
 }
 
+// ── Ranking (command palette, D-216) ───────────────────────────
+// One score for every kind of result so teams, players, games and pages
+// rank against each other on the same scale. Exact > prefix > the initials
+// of a multi-word name ("lac" → Los Angeles Clippers) > a word prefix >
+// a substring > the query's letters in order. 0 means no match.
+const CmdRank = {
+    score(q, text) {
+        q = String(q || '').trim().toLowerCase();
+        const t = String(text || '').toLowerCase();
+        if (!q || !t) return 0;
+        if (t === q) return 100;
+        // Several words: each must match on its own (no scattered letters),
+        // so "nba st" finds NBA Standings, not any long name with n, b, a, s, t.
+        const parts = q.split(/\s+/).filter(Boolean);
+        if (parts.length > 1) {
+            if (t.startsWith(q)) return 90;
+            const each = parts.map(p => { const sc = CmdRank.score(p, t); return sc >= 45 ? sc : 0; });
+            return each.every(Boolean) ? Math.round(each.reduce((a, b) => a + b, 0) / each.length) - 5 : 0;
+        }
+        if (t.startsWith(q)) return 85;
+        const words = t.split(/[\s\-·.,'/()]+/).filter(Boolean);
+        if (words.length > 1 && q.length > 1 && words.map(w => w[0]).join('').startsWith(q)) return 72;
+        if (words.some(w => w.startsWith(q))) return 64;
+        if (t.includes(q)) return 45;
+        if (q.length < 3) return 0;
+        let i = 0;
+        for (const ch of t) if (ch === q[i]) i++;
+        return i === q.length ? 12 + Math.round(20 * q.length / t.length) : 0;
+    },
+    best(q, fields) { return Math.max(0, ...fields.map(f => CmdRank.score(q, f))); },
+    top(q, items, fieldsOf, n) {
+        return items.map(x => ({ x, sc: CmdRank.best(q, fieldsOf(x)) }))
+            .filter(r => r.sc > 0)
+            .sort((a, b) => b.sc - a.sc)
+            .slice(0, n);
+    },
+};
+
+// Leave the palette for a view, switching the sport's header and nav first.
+function _cmdGo(sport, view) {
+    closeGlobalSearch();
+    if (sport && sport !== AppState.currentSport && typeof switchSport === 'function') switchSport(sport, view);
+    else navigateTo(view);
+}
+
+const _CMD_SPORT_LABEL = { mlb: 'MLB', nfl: 'NFL', ncaaf: 'NCAAF', ncaab: 'NCAAB', wnba: 'WNBA', nba: 'NBA' };
+const _CMD_GAME_VIEW = { nfl: 'nfl-game-', ncaaf: 'ncaaf-game-', nba: 'nba-game-', ncaab: 'ncaab-game-', wnba: 'wnba-game-' };
+const _CMD_NORMALIZE = {
+    mlb: 'normalizeMLBGame', nfl: 'normalizeNFLGame', ncaaf: 'normalizeNCAAFGame',
+    nba: 'normalizeNBAGame', ncaab: 'normalizeNCAABGame', wnba: 'normalizeWNBAGame',
+};
+
+// Today's games across every sport, from what the page already fetched
+// (home, ticker, a scores page). The palette never fetches a scoreboard.
+function _cmdTodayGames() {
+    if (typeof Scorebug === 'undefined' || typeof _homeLoadedGames !== 'function') return [];
+    const out = [];
+    for (const sport of Object.keys(_CMD_NORMALIZE)) {
+        let games = [];
+        try { games = _homeLoadedGames(sport) || []; } catch (_) {}
+        for (const g of games) {
+            try { out.push({ sport, raw: g, m: Scorebug[_CMD_NORMALIZE[sport]](g) }); } catch (_) {}
+        }
+    }
+    return out;
+}
+
+// The one-line score a result carries, in the mono numeric voice.
+function _cmdScoreLine(m) {
+    if (!m) return '';
+    return m.hasScore
+        ? `${m.away.abbr} ${m.away.score ?? 0}–${m.home.score ?? 0} ${m.home.abbr} · ${m.pillLabel}`
+        : `${m.away.abbr} @ ${m.home.abbr} · ${m.pillLabel}`;
+}
+
+function _cmdGameAction(sport, g, m) {
+    return () => {
+        if (sport === 'mlb') {
+            closeGlobalSearch();
+            if (AppState.currentSport !== 'mlb' && typeof switchSport === 'function') switchSport('mlb', 'mlb-games');
+            if (typeof openMLBGame === 'function') openMLBGame(g.gamePk, m.status === 'live');
+            return;
+        }
+        _cmdGo(sport, _CMD_GAME_VIEW[sport] + m.id);
+    };
+}
+
+// Every destination in the per-sport nav tables, plus the shared pages.
+function _cmdPages() {
+    const out = [
+        { name: 'Today', sub: 'Live scores across every sport', run: () => _cmdGo(null, 'home') },
+        { name: 'Stories', sub: 'SportStrata Stories', run: () => { closeGlobalSearch(); location.assign('/stories'); } },
+        { name: 'About & methodology', sub: 'Sources and how every model works', run: () => { closeGlobalSearch(); location.assign('/about'); } },
+        { name: 'Toggle light / dark theme', sub: 'Command', run: () => { closeGlobalSearch(); if (typeof _applyTheme === 'function') _applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); } },
+    ];
+    if (typeof SUB_NAV_TABS === 'undefined' || typeof SPORTS === 'undefined') return out;
+    const walk = (sport, items) => (items || []).forEach(t => {
+        if (t.v && !t.v.startsWith(sport + '-')) return;
+        if (t.v) out.push({ name: `${_CMD_SPORT_LABEL[sport]} ${t.l}`, sub: 'Page', sport, run: () => _cmdGo(sport, t.v) });
+        else if (t.href) out.push({ name: `${_CMD_SPORT_LABEL[sport]} ${t.l}`, sub: 'Page', sport, run: () => { closeGlobalSearch(); location.assign(t.href); } });
+        if (t.children) walk(sport, t.children);
+        if (t.cols) t.cols.forEach(c => walk(sport, c.items));
+        if (t.items) walk(sport, t.items);
+    });
+    // SPORTS holds the SPORTS_META entries themselves, in switcher order.
+    for (const entry of SPORTS) {
+        const sport = typeof entry === 'string' ? entry : entry && entry.id;
+        if (!sport || !SUB_NAV_TABS[sport]) continue;
+        const meta = (typeof SPORTS_META !== 'undefined' && SPORTS_META[sport]) || null;
+        if (meta && meta.defaultView) out.push({ name: `${_CMD_SPORT_LABEL[sport]}`, sub: 'Sport home', sport, run: () => _cmdGo(sport, meta.defaultView) });
+        walk(sport, SUB_NAV_TABS[sport]);
+    }
+    return out;
+}
+
+// Today's game for a team, if one is loaded, as a mono score line.
+function _cmdTeamToday(games, sport, abbr) {
+    if (!abbr) return '';
+    const hit = games.find(x => x.sport === sport && (x.m.away.abbr === abbr || x.m.home.abbr === abbr));
+    return hit ? _cmdScoreLine(hit.m) : '';
+}
+
 function _buildGroups(q) {
     const groups = [];
+    const games = _cmdTodayGames();
 
-    // NBA Players search removed here (D-161 follow-up, 2026-09-14) — this
-    // block filtered AppState.allPlayers, which nothing populates any more
-    // now that NBA's old bare-name 'players' view is dead code (js/nba.js's
-    // real views never call loadPlayers()), so it always matched zero
-    // results. Not ported to real ESPN data: NBA has no bulk player pool the
-    // way MLB/NFL do, and NCAAF's own real player-detail feature deliberately
-    // has no search surface either (see the NCAAF teams comment below) —
-    // adding one here would be new scope, not a bug fix, and would
-    // misrepresent coverage the same way that NCAAF comment already warns
-    // against.
+    // ── Today's games (live first, then by match) ──
+    const gameHits = CmdRank.top(q, games, x => [
+        x.m.away.abbr, x.m.home.abbr, x.m.away.name, x.m.home.name,
+        `${x.m.away.abbr} ${x.m.home.abbr}`, `${x.m.away.name} ${x.m.home.name}`,
+    ], 12).sort((a, b) => (b.sc >= 45) - (a.sc >= 45) || (b.x.m.status === 'live') - (a.x.m.status === 'live') || b.sc - a.sc).slice(0, 5)
+        .map(({ x, sc }) => ({
+            id: x.m.key, sc, sport: x.sport, type: 'game',
+            name: `${x.m.away.name} at ${x.m.home.name}`,
+            mono: _cmdScoreLine(x.m), live: x.m.status === 'live',
+            badge: _CMD_SPORT_LABEL[x.sport],
+            action: _cmdGameAction(x.sport, x.raw, x.m),
+        }));
+    if (gameHits.length) groups.push({ label: 'Games today', items: gameHits });
 
-    // ── MLB Players (deduplicate hitting vs pitching by id) ──
-    const mlbSeen = new Set();
+    // ── Teams, every sport with a team page ──
+    const teamPool = [
+        ...(AppState.mlbTeams || []).map(t => {
+            const abbr = t.abbrev || t.abbreviation || '';
+            return { sport: 'mlb', id: t.id, name: t.name, abbr,
+                avatarUrl: typeof getMLBTeamLogoByAbbr === 'function' ? getMLBTeamLogoByAbbr(abbr) : '',
+                teamColor: typeof getMLBTeamColors === 'function' ? getMLBTeamColors(abbr)?.primary : '',
+                run: () => { closeGlobalSearch(); if (AppState.currentSport !== 'mlb') switchSport('mlb'); showMLBTeamDetail(t.id); } };
+        }),
+        ...(AppState.nflTeams || []).map(t => ({ sport: 'nfl', id: t.abbr, name: t.name, abbr: t.abbr,
+            avatarUrl: t.logo || (typeof getNFLTeamLogoUrl === 'function' ? getNFLTeamLogoUrl(t.abbr) : ''), teamColor: t.color,
+            run: () => _cmdGo('nfl', 'nfl-team-' + t.abbr) })),
+        ...(AppState.ncaafTeams || []).map(t => ({ sport: 'ncaaf', id: t.id, name: t.name, abbr: t.abbr, avatarUrl: t.logo || '',
+            run: () => _cmdGo('ncaaf', 'ncaaf-team-' + t.id) })),
+        ...(AppState._cmdNBATeams || []).map(t => ({ sport: 'nba', id: t.abbr, name: t.name, abbr: t.abbr, avatarUrl: t.logo || '',
+            run: () => _cmdGo('nba', 'nba-team-' + t.abbr) })),
+    ];
+    const teamHits = CmdRank.top(q, teamPool, t => [t.name, t.abbr], 6).map(({ x: t, sc }) => ({
+        id: t.id, sc, sport: t.sport, type: 'team', name: t.name,
+        sub: `${_CMD_SPORT_LABEL[t.sport]} · ${t.abbr || ''}`,
+        mono: _cmdTeamToday(games, t.sport, t.abbr),
+        badge: _CMD_SPORT_LABEL[t.sport], avatarUrl: t.avatarUrl, teamColor: t.teamColor,
+        action: t.run,
+    }));
+    if (teamHits.length) groups.push({ label: 'Teams', items: teamHits });
+
+    // ── MLB players (deduplicated across hitting and pitching) ──
     let mlbPool = [...(AppState.mlbPlayers?.hitting || []), ...(AppState.mlbPlayers?.pitching || [])];
-    // Cold sessions: the Players view hasn't populated the pools yet, so MLB
-    // name search found NOBODY until the user visited Players (D-038-class
-    // gap, surfaced by the Ask Bar verification). The leader splits are
-    // warmed on overlay open (D-039) — search names from them instead.
+    // Cold sessions: the leader splits are warmed on open (D-039), so name
+    // search reads them when the Players view hasn't filled the pools.
     if (!mlbPool.length && AppState.mlbLeaderSplits) {
         mlbPool = ['hitting', 'pitching'].flatMap(g => (AppState.mlbLeaderSplits[g] || []).map(s => ({
             id: s.player?.id, fullName: s.player?.fullName || '',
@@ -178,50 +342,29 @@ function _buildGroups(q) {
             position: s.position?.abbreviation || '', _qGroup: g,
         })));
     }
-    const mlbHits = mlbPool.filter(p => {
-        if (mlbSeen.has(p.id)) return false;
-        mlbSeen.add(p.id);
-        return (p.fullName || '').toLowerCase().includes(q)
-            || (p.teamName || '').toLowerCase().includes(q)
-            || (p.teamAbbr || '').toLowerCase().startsWith(q);
-    }).slice(0, 6).map(p => {
+    const mlbSeen = new Set();
+    mlbPool = mlbPool.filter(p => p && p.id != null && !mlbSeen.has(p.id) && mlbSeen.add(p.id));
+    const mlbHits = CmdRank.top(q, mlbPool, p => [p.fullName, p.teamAbbr], 6).map(({ x: p, sc }) => {
         const hitStats = AppState.mlbPlayerStats?.hitting?.[p.id];
         const pitStats = AppState.mlbPlayerStats?.pitching?.[p.id];
-        let statHint = '';
-        if (hitStats?.avg)      statHint = `AVG ${hitStats.avg}`;
-        else if (pitStats?.era) statHint = `ERA ${parseFloat(pitStats.era).toFixed(2)}`;
-        const sub = statHint
-            ? `${p.teamAbbr || '—'} · ${p.position || '—'} · ${statHint}`
-            : `${p.teamAbbr || '—'} · ${p.position || '—'}`;
-        const avatarUrl = typeof getMLBPlayerHeadshotUrl === 'function' ? getMLBPlayerHeadshotUrl(p.id) : '';
-        const teamColor = typeof getMLBTeamColors === 'function' ? getMLBTeamColors(p.teamAbbr)?.primary : '';
+        const rate = v => String(v).replace(/^0\./, '.');
+        const stat = hitStats?.avg ? `AVG ${rate(hitStats.avg)}` : pitStats?.era ? `ERA ${parseFloat(pitStats.era).toFixed(2)}` : '';
         return {
-            id:     p.id,
-            sport:  'mlb',
-            type:   'player',
-            name:   p.fullName || `Player ${p.id}`,
-            sub,
-            badge:  'MLB',
-            avatarUrl,
-            teamColor,
+            id: p.id, sc, sport: 'mlb', type: 'player', name: p.fullName || `Player ${p.id}`,
+            sub: `${p.teamAbbr || '—'} · ${p.position || '—'}`, mono: stat, badge: 'MLB',
+            avatarUrl: typeof getMLBPlayerHeadshotUrl === 'function' ? getMLBPlayerHeadshotUrl(p.id) : '',
+            teamColor: typeof getMLBTeamColors === 'function' ? getMLBTeamColors(p.teamAbbr)?.primary : '',
             action: () => { closeGlobalSearch(); showMLBPlayerDetail(p.id, p._qGroup); },
         };
     });
     if (mlbHits.length) groups.push({ label: 'MLB Players', items: mlbHits });
 
-    // ── NFL Players (Sleeper pool; warmed lazily on overlay open) ──
+    // ── NFL players (Sleeper pool, warmed on open) ──
     const nflPool = (typeof _nflPool !== 'undefined' && _nflPool) ? _nflPool : [];
-    const nflHits = nflPool.filter(p => {
-        const name = (p.full_name || '').toLowerCase();
-        return name.includes(q) || (p.team || '').toLowerCase().startsWith(q)
-            || (p.position || '').toLowerCase() === q;
-    }).slice(0, 6).map(p => ({
-        id:     p.player_id,
-        sport:  'nfl',
-        type:   'player',
-        name:   p.full_name,
-        sub:    `${p.team || 'FA'} · ${p.position || '—'}${p.number != null && p.number !== '' ? ` · #${p.number}` : ''}${p._adp ? ` · ADP ${p._adp}` : ''}`,
-        badge:  'NFL',
+    const nflHits = CmdRank.top(q, nflPool, p => [p.full_name], 6).map(({ x: p, sc }) => ({
+        id: p.player_id, sc, sport: 'nfl', type: 'player', name: p.full_name,
+        sub: `${p.team || 'FA'} · ${p.position || '—'}${p.number != null && p.number !== '' ? ` · #${p.number}` : ''}`,
+        mono: p._adp ? `ADP ${p._adp}` : '', badge: 'NFL',
         avatarUrl: typeof getNFLSleeperHeadshot === 'function' ? getNFLSleeperHeadshot(p.player_id) : '',
         action: () => {
             closeGlobalSearch();
@@ -231,66 +374,24 @@ function _buildGroups(q) {
     }));
     if (nflHits.length) groups.push({ label: 'NFL Players', items: nflHits });
 
-    // ── Teams ────────────────────────────────────────────────
-    // NBA Teams search removed here (D-161 follow-up, 2026-09-14) — same root
-    // cause as NBA Players above (filtered AppState.allTeams, which nothing
-    // populates any more) plus a second reason: NBA has no team-detail route
-    // to click through to (matches NCAAB/WNBA, neither of which is indexed
-    // here either) — a team-search result with nowhere real to go would be
-    // worse than no result.
-    const teamHits = [
-        ...(AppState.mlbTeams || []).filter(t => {
-            const n = (t.name || '').toLowerCase();
-            return n.includes(q) || (t.abbrev || t.abbreviation || '').toLowerCase().startsWith(q);
-        }).slice(0, 3).map(t => {
-            const abbr = t.abbrev || t.abbreviation || '';
-            const logoUrl = typeof getMLBTeamLogoByAbbr === 'function' ? getMLBTeamLogoByAbbr(abbr) : '';
-            const teamColor = typeof getMLBTeamColors === 'function' ? getMLBTeamColors(abbr)?.primary : '';
-            return {
-                id:     t.id,
-                sport:  'mlb',
-                type:   'team',
-                name:   t.name,
-                sub:    `MLB · ${abbr}`,
-                badge:  'MLB',
-                avatarUrl: logoUrl,
-                teamColor,
-                action: () => { closeGlobalSearch(); if (AppState.currentSport !== 'mlb') switchSport('mlb'); showMLBTeamDetail(t.id); },
-            };
-        }),
-        ...(AppState.nflTeams || []).filter(t => {
-            const n = (t.name || t.shortName || '').toLowerCase();
-            return n.includes(q) || (t.abbr || '').toLowerCase().startsWith(q);
-        }).slice(0, 3).map(t => ({
-            id:     t.abbr,
-            sport:  'nfl',
-            type:   'team',
-            name:   t.name,
-            sub:    `NFL · ${t.abbr || ''}`,
-            badge:  'NFL',
-            avatarUrl: t.logo || (typeof getNFLTeamLogoUrl === 'function' ? getNFLTeamLogoUrl(t.abbr) : ''),
-            teamColor: t.color,
-            action: () => { closeGlobalSearch(); if (AppState.currentSport !== 'nfl') { AppState.currentSport = 'nfl'; if (typeof _applySportUI === 'function') _applySportUI('nfl'); } navigateTo('nfl-team-' + t.abbr); },
-        })),
-        // NCAAF teams only — no player search surface (D-042/Relay hard limit,
-        // D-043 3c). Pool is a flattened conference tree, warmed on overlay open.
-        ...(AppState.ncaafTeams || []).filter(t => {
-            const n = (t.name || '').toLowerCase();
-            return n.includes(q) || (t.abbr || '').toLowerCase().startsWith(q);
-        }).slice(0, 3).map(t => ({
-            id:     t.id,
-            sport:  'ncaaf',
-            type:   'team',
-            name:   t.name,
-            sub:    `NCAAF · ${t.abbr || t.conf || ''}`,
-            badge:  'NCAAF',
-            avatarUrl: t.logo || '',
-            action: () => { closeGlobalSearch(); if (AppState.currentSport !== 'ncaaf') { AppState.currentSport = 'ncaaf'; if (typeof _applySportUI === 'function') _applySportUI('ncaaf'); } navigateTo('ncaaf-team-' + t.id); },
-        })),
-    ];
-    if (teamHits.length) groups.push({ label: 'Teams', items: teamHits });
+    // ── Stories (index files, fetched once per session on open) ──
+    const storyHits = CmdRank.top(q, AppState._cmdStories || [], st => [st.title, ...(st.teams || [])], 4).map(({ x: st, sc }) => ({
+        id: st.url, sc, sport: st.sport, type: 'story', name: st.title,
+        sub: `${_CMD_SPORT_LABEL[st.sport] || ''} story · ${st.date || ''}`, badge: _CMD_SPORT_LABEL[st.sport] || 'Story',
+        action: () => { closeGlobalSearch(); location.assign(st.url); },
+    }));
+    if (storyHits.length) groups.push({ label: 'Stories', items: storyHits });
 
-    return groups;
+    // ── Pages and commands ──
+    const pageHits = CmdRank.top(q, _cmdPages(), pg => [pg.name], 5).map(({ x: pg, sc }) => ({
+        id: pg.name, sc, sport: pg.sport || '', type: 'page', name: pg.name, sub: pg.sub,
+        badge: pg.sport ? _CMD_SPORT_LABEL[pg.sport] : 'Go', action: pg.run,
+    }));
+    if (pageHits.length) groups.push({ label: 'Go to', items: pageHits });
+
+    // The group holding the strongest hit leads; ties keep the order above.
+    const best = g => Math.max(...g.items.map(i => i.sc || 0));
+    return groups.map((g, i) => ({ g, i })).sort((a, b) => best(b.g) - best(a.g) || a.i - b.i).map(x => x.g);
 }
 
 // ── Render ────────────────────────────────────────────────────
@@ -305,7 +406,7 @@ function _renderResults(q) {
         const recents = _loadRecents();
         const teach = (typeof qaTeachHtml === 'function') ? qaTeachHtml() : '';
         if (!recents.length) {
-            container.innerHTML = teach + `<div class="search-empty">Start typing to search players &amp; teams</div>`;
+            container.innerHTML = teach + `<div class="search-empty">Type a team, player, game or page. Today's live scores show inline.</div>`;
             return;
         }
         // Rebuild action closures (they're stripped on JSON serialisation)
@@ -387,17 +488,20 @@ function _itemHtml(item, idx) {
                  style="width:100%;height:100%;border-radius:50%;${imgStyle}">
             <span class="search-avatar-fallback">${_esc(initials)}</span>
         </span>`;
+    } else if (item.type === 'game' || item.type === 'page' || item.type === 'story') {
+        const key = item.type === 'story' ? 'film' : item.type === 'page' ? 'arrowRight' : ({ mlb: 'baseball', nfl: 'football', ncaaf: 'football' }[item.sport] || 'basketball');
+        avatar = `<span class="search-result-avatar search-result-avatar--team">${typeof _iconSvg === 'function' ? _iconSvg(key, 16) : ''}</span>`;
     } else if (isTeam) {
         const iconKey = item.sport === 'nba' ? 'basketball' : (item.sport === 'nfl' || item.sport === 'ncaaf') ? 'football' : 'baseball';
         avatar = `<span class="search-result-avatar search-result-avatar--team">${_iconSvg(iconKey, 18)}</span>`;
     } else {
         avatar = `<span class="search-result-avatar" style="${bgStyle}">${_esc(initials)}</span>`;
     }
-    const bc = item.sport === 'nba' ? 'search-badge--nba' : item.sport === 'nfl' ? 'search-badge--nfl' : item.sport === 'ncaaf' ? 'search-badge--ncaaf' : 'search-badge--mlb';
+    const bc = 'search-badge--' + (['mlb', 'nfl', 'ncaaf', 'ncaab', 'wnba', 'nba'].includes(item.sport) ? item.sport : 'go');
     return `<button class="search-result-item" data-idx="${idx}">
         ${avatar}
         <span class="search-result-name">${_esc(item.name)}</span>
-        <span class="search-result-sub">${_esc(item.sub)}</span>
+        <span class="search-result-sub">${_esc(item.sub || '')}${item.mono ? `<span class="search-result-mono${item.live ? ' search-result-mono--live' : ''}">${_esc(item.mono)}</span>` : ''}</span>
         <span class="search-badge ${bc}">${_esc(item.badge)}</span>
     </button>`;
 }
@@ -477,6 +581,12 @@ function initGlobalSearch() {
 
     // Global shortcut Cmd/Ctrl+K
     document.addEventListener('keydown', e => {
+        const typing = e.target && (e.target.isContentEditable || /^(input|textarea|select)$/i.test(e.target.tagName));
+        if (e.key === '/' && !typing && !_searchOpen && !e.metaKey && !e.ctrlKey && !e.altKey) {
+            e.preventDefault();
+            openGlobalSearch();
+            return;
+        }
         if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
             e.preventDefault();
             _searchOpen ? closeGlobalSearch() : openGlobalSearch();
@@ -491,4 +601,5 @@ if (typeof window !== 'undefined') {
     window.closeGlobalSearch = closeGlobalSearch;
     window.addRecent         = addRecent;
     window.initGlobalSearch  = initGlobalSearch;
+    window.CmdRank           = CmdRank;
 }

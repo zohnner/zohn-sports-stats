@@ -139,7 +139,7 @@
             </div>
 
             <!-- Global search button (⌘K) — expands on desktop -->
-            <button class="search-global-btn" id="globalSearchBtn" data-label="Search players, teams, stats…" title="Search (⌘K)" aria-label="Search players and teams">
+            <button class="search-global-btn" id="globalSearchBtn" data-label="Search players, teams, stats…" title="Search (⌘K or /)" aria-label="Search teams, players, games and pages">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
                     <circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/>
                     <line x1="10" y1="10" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
@@ -334,7 +334,7 @@
 
 
     <!-- Global search overlay — opened by ⌘K or the search button -->
-    <div class="search-overlay" id="searchOverlay" hidden role="dialog" aria-modal="true" aria-label="Search players and teams">
+    <div class="search-overlay" id="searchOverlay" hidden role="dialog" aria-modal="true" aria-label="Search and jump">
         <div class="search-modal">
             <div class="search-modal-bar">
                 <svg class="search-modal-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
@@ -342,7 +342,7 @@
                     <line x1="10" y1="10" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
                 </svg>
                 <input class="search-modal-input" id="searchModalInput"
-                       type="text" placeholder="Search players and teams…"
+                       type="text" placeholder="Jump to a team, player, game or page…"
                        autocomplete="off" spellcheck="false" aria-label="Search">
                 <button class="search-modal-close" id="searchModalClose" aria-label="Close search"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7"/></svg></button>
             </div>
@@ -351,6 +351,7 @@
                 <span><kbd>↑↓</kbd> navigate</span>
                 <span><kbd>↵</kbd> open</span>
                 <span><kbd>Esc</kbd> close</span>
+                <span class="search-modal-footer-end"><kbd>⌘K</kbd> or <kbd>/</kbd> from anywhere</span>
             </div>
         </div>
     </div>

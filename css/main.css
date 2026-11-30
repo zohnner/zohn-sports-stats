@@ -3187,22 +3187,16 @@ main {
     border-radius: var(--radius-full);
     flex-shrink: 0;
 }
-.search-badge--nba {
-    background: var(--color-chip-bg);
-    color: var(--color-chip);
+/* One neutral chip for every sport (D-212: one accent for all sports; the
+   sport is content, not a color). */
+.search-badge { background: var(--bg-interactive); color: var(--text-secondary); }
+.search-result-mono {
+    margin-left: var(--space-2);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
 }
-.search-badge--mlb {
-    background: var(--accent-subtle);
-    color: var(--accent-light);
-}
-.search-badge--nfl {
-    background: rgba(52, 211, 153, 0.15);
-    color: #34d399;
-}
-.search-badge--ncaaf {
-    background: color-mix(in srgb, var(--color-stl) 15%, transparent);
-    color: var(--color-stl);
-}
+.search-result-mono--live { color: var(--color-live); }
 
 .search-modal-footer {
     display: flex;
@@ -3212,6 +3206,7 @@ main {
     font-size: var(--text-xs);
     color: var(--text-muted);
 }
+.search-modal-footer-end { margin-left: auto; }
 .search-modal-footer kbd {
     display: inline-block;
     background: var(--bg-interactive);

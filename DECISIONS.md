@@ -4132,4 +4132,6 @@ The run book's own 36-hour rule wouldn't have flagged it. `tools/desk/RUNBOOK.md
 - Motion tokens: `--transition-base` 220ms → 150ms, `--transition-slow` 380ms → 150ms, `--ease-spring` is now an alias of `--ease-out` (no overshoot). 17 hover lifts removed. Unused `statPop`/`glowPulse` keyframes deleted. DESIGN.md Motion amended.
 - Arcade leaves the home sub-nav and bottom bar (still in the mobile menu and MLB's Analytics menu). The home bottom bar's fifth slot opens Search instead. The first-visit banner no longer sells ("draft tools that give you an edge").
 
+**Item 2 — the ⌘K search becomes a command palette.** One ranking (`CmdRank`) across today's games (live score in mono, read from the scoreboards the page already holds), teams for every sport with a team page (with today's game inline), MLB/NFL players, Stories and every nav destination (`_cmdPages` walks `SUB_NAV_TABS`). `/` opens it outside a text field; the footer shows both shortcuts. Sport badges are one neutral chip (they had a per-sport color each, one a hex literal). Requests: NBA standings (cached) and the five story indexes load only when the palette opens. Tests: `tests/cmdPalette.test.js`.
+
 **Not changed:** the D-157 full-page critical-moment overlay (owner-directed) is a candidate for the same review but was not in the approved scope.
