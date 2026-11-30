@@ -899,7 +899,7 @@ async function displayNCAAFTeams() {
     // both address it; built both since they're cheap together and solve
     // slightly different real usage patterns (knowing the conference vs. not).
     const jumpPills = confs.map((c, i) =>
-        `<button type="button" class="ncaaf-conf-jump-pill" onclick="document.getElementById('ncaaf-conf-${i}').scrollIntoView({behavior:'smooth',block:'start'})">${_escHtml(c.name)}</button>`
+        `<button type="button" class="ncaaf-conf-jump-pill" onclick="document.getElementById('ncaaf-conf-${i}').scrollIntoView({behavior:_scrollBehavior(),block:'start'})">${_escHtml(c.name)}</button>`
     ).join('');
 
     document.getElementById('ncaafTeamsBody').innerHTML =

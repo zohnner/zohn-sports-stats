@@ -3261,7 +3261,7 @@ main {
     opacity: 0;
     pointer-events: none;
     transform: translateY(8px);
-    transition: opacity 0.2s, transform 0.2s, background var(--transition-fast);
+    transition: opacity var(--transition-base), transform var(--transition-base), background var(--transition-fast);
 }
 .back-to-top:hover { background: var(--bg-interactive-hov); color: var(--accent-light); }
 .back-to-top.visible {

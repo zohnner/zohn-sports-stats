@@ -960,7 +960,7 @@ function _bgcJumpToNewest() {
     _blg.pbpSeen = null;
     _blgRenderActiveTabBody(true);
     const panel = document.querySelector('.gv-tabpanel');
-    if (panel) panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (panel) panel.scrollIntoView({ block: 'start', behavior: _scrollBehavior() });
 }
 
 // Before a poll re-renders Play-by-Play, remember the first play row on

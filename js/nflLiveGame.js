@@ -1673,7 +1673,7 @@ function _nlgKeyPlaySwings(data) {
 function _nlgFocusKeyPlay(rank) {
     const row = document.getElementById('nlg-kp-' + rank);
     if (!row) return;
-    row.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    row.scrollIntoView({ block: 'nearest', behavior: _scrollBehavior() });
     row.classList.remove('nlg-keyplay-row--focus');
     void row.offsetWidth;
     row.classList.add('nlg-keyplay-row--focus');

@@ -144,6 +144,14 @@ function _fmtRate(v, digits, opts) {
     return (neg ? '-' : (opts && opts.sign && n > 0 ? '+' : '')) + s;
 }
 
+// Smooth scrolling for scrollIntoView, or 'auto' when the reader asked for
+// reduced motion. CSS scroll-behavior (css/animations.css) can't reach a
+// behavior passed in JS, so every JS scroll goes through this.
+function _scrollBehavior() {
+    try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'; }
+    catch (_) { return 'auto'; }
+}
+
 function _escHtml(str) {
     if (str == null) return '';
     return String(str)

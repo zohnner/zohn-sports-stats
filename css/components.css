@@ -664,7 +664,7 @@
     height: 6px;
     border-radius: var(--radius);
     background: var(--bg-subtle);
-    transition: width 0.45s var(--ease-out);
+    transition: width var(--transition-base);
 }
 .cmp-bar--a { margin-left: auto; background: var(--color-cmp-a); }
 .cmp-bar--b { background: var(--color-cmp-b); }
@@ -1130,7 +1130,7 @@
 .lb-bar-fill {
     height: 100%;
     border-radius: var(--radius);
-    transition: width 0.4s var(--ease-out);
+    transition: width var(--transition-base);
 }
 
 /* ── Stat Builder — redesigned ────────────────────────────── */
@@ -1806,7 +1806,7 @@
     font-family: inherit;
     font-weight: 600;
     cursor: pointer;
-    transition: border-color 0.18s, color 0.18s;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
 }
 .mlb-date-nav-btn:not(:disabled):hover {
     border-color: var(--color-chip);
@@ -2961,7 +2961,7 @@
 .sc-bar-fill {
     height: 100%;
     border-radius: var(--radius);
-    transition: width 0.5s var(--ease-out);
+    transition: width var(--transition-base);
 }
 
 .sc-pct {
@@ -3043,7 +3043,7 @@
     height: 100%;
     background: var(--accent);
     border-radius: var(--radius);
-    transition: width 0.6s var(--ease-out);
+    transition: width var(--transition-base);
 }
 
 .pwr-record {
@@ -3202,7 +3202,7 @@
     top: 0;
     bottom: 0;
     border-radius: var(--radius);
-    transition: width 0.35s ease;
+    transition: width var(--transition-base);
 }
 .cmp-bar-fill--a { left: 0; transform-origin: left; }
 .cmp-bar-fill--b { right: 0; transform-origin: right; }
@@ -4101,7 +4101,7 @@
 }
 .arsenal-name { font-size: var(--text-sm); color: var(--text-secondary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .arsenal-bar-wrap { height: 6px; background: var(--bg-raised); border-radius: var(--radius-full); overflow: hidden; }
-.arsenal-bar { height: 100%; border-radius: var(--radius-full); transition: width 0.4s ease; }
+.arsenal-bar { height: 100%; border-radius: var(--radius-full); transition: width var(--transition-base); }
 .arsenal-pct,
 .arsenal-velo,
 .arsenal-spin,

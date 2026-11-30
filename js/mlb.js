@@ -6437,7 +6437,7 @@ async function _showMLBScoutReport(playerId, group) {
     if (!card) return;
     card.style.display = '';
     card.innerHTML = `<div class="scout-loading">Generating report…<span class="scout-loading-dot"></span></div>`;
-    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    card.scrollIntoView({ behavior: _scrollBehavior(), block: 'nearest' });
 
     if (!AppState.mlbLeaderSplits) {
         try {
