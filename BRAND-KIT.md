@@ -38,17 +38,16 @@ Contrast: ice on ink is 10.2:1, text on ink 18.2:1, muted on ink 7.6:1. The ligh
 
 ## Typography
 
+Two fonts, no third (D-212). Space Grotesk and Barlow Semi Condensed were retired with the orange identity; anything still using them predates Ink + Ice.
+
 | Font | Role | Where it's used |
 |---|---|---|
-| **Space Grotesk** (weight 700) | Brand/display headlines — the wordmark, big titles | "SportStrata," episode titles |
-| **Barlow Semi Condensed** (weight 500–600) | Numbers and eyebrow/kicker labels — anything where a number is the point | Scores, stat values, small caps labels above a headline |
-| **JetBrains Mono** | Tabular data, aligned columns | Odds, stat tables — rarely needed in an intro/outro |
-| **Inter** | Interface/body voice | Supporting text, captions |
+| **Inter** (400–800) | Everything you read: the wordmark, headlines, labels, body, stat values | "SPORTSTRATA", episode titles, captions, small uppercase kickers |
+| **JetBrains Mono** (400/600) | Live scores and aligned numbers, where digit alignment is meaning | Scores, odds, any column of figures |
 
-Vendored font files (no CDN dependency) already exist at:
-`videocreation/tokens/fonts/` — `space-grotesk-700.woff2`, `barlow-semi-condensed-600.woff2`, `inter-400.woff2` through `900.woff2`, `jetbrains-mono-400/600.woff2`.
+Vendored files: `assets/fonts/Inter-*.ttf` (the OG renderer's source, D-212) and `videocreation/tokens/fonts/` (`inter-400.woff2` through `900.woff2`, `jetbrains-mono-400/600.woff2`; the Space Grotesk and Barlow files there are retired).
 
-**Rule for prompts:** if the AI tool can take a font reference, name Space Grotesk for the wordmark and Barlow Semi Condensed for numerals/labels. If it can't use real fonts (most video-gen tools can't), describe the look instead: "a tight, geometric grotesque sans for the headline, semi-condensed for any numbers — nothing rounded or playful."
+**Rule for prompts:** if the AI tool can take a font reference, name Inter for the wordmark and headlines and JetBrains Mono for any score or number column. If it can't use real fonts (most video-gen tools can't), describe the look instead: "a clean, neutral grotesque sans for the headline, a monospaced face for any numbers, nothing rounded or playful."
 
 ---
 
@@ -73,7 +72,7 @@ The mark is five stacked bars forming a digital S: ice bars with the middle one 
 
 *(Orange-era, superseded by D-212: recolor before reuse.)* There's already a native title-card and outro built (in the paused Draft Instincts pipeline, `videocreation/scenes/templates/title-card.html` and `outro.html`) — useful as a visual reference even if you're generating new ones with AI:
 
-- **Intro:** near-black background with a soft radial orange glow centered behind the text (`radial-gradient` from `--accent-subtle` fading to transparent). Small tracked-out kicker label up top, then the big Space Grotesk wordmark, then an episode badge + subtitle row, then a thin orange rule line that draws in left-to-right. Bottom-right corner: a small "● sportstrata.cc" watermark, dot in accent orange.
+- **Intro:** near-black background with a soft radial orange glow centered behind the text (`radial-gradient` from `--accent-subtle` fading to transparent). Small tracked-out kicker label up top, then the big wordmark (Space Grotesk then; Inter now), then an episode badge + subtitle row, then a thin orange rule line that draws in left-to-right. Bottom-right corner: a small "● sportstrata.cc" watermark, dot in accent orange.
 - **Outro:** same near-black background, centered "SportStrata" wordmark (orange only on the "Strata" half, per the theme's tribute styling — most renders keep the whole wordmark neutral per the rule above), a CTA line, a "Subscribe" badge, and the URL in monospace with the `.cc` in orange.
 - **Motion:** everything fades/slides up gently (120–150ms-class easing, nothing bouncy or flashy) — elements arrive staggered, not all at once. No spinning logos, no lens flares, no particle effects.
 
