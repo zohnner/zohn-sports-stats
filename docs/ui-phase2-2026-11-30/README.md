@@ -1,6 +1,6 @@
 # UI/UX Phase 2: the cohesion pass
 
-Branch `ui/phase2-cohesion`, **stacked on `ui/phase1-signature`**. Merge Phase 1 first, or retarget this PR to `main` once it lands. DECISIONS.md entry: **D-217**. Three commits, each revertable on its own.
+Branch `ui/phase2-cohesion`, built on Phase 1 (merged as #278), so it targets `main`. DECISIONS.md entry: **D-217**. Three code commits, each revertable on its own.
 
 ## Needs the owner
 
