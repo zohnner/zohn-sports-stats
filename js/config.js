@@ -132,6 +132,18 @@ function _espnRecordSummary(competitor) {
     return (total && total.summary) || '';
 }
 
+// The one rate-stat format (DESIGN.md: rate stats drop the leading zero,
+// ".338", never "0.338"). Signed values keep their sign ("-.012", "+.045"
+// with opts.sign); 1 and above print whole ("1.000"); null/NaN print "—".
+function _fmtRate(v, digits, opts) {
+    const n = typeof v === 'string' ? parseFloat(v) : v;
+    if (n == null || !Number.isFinite(n)) return '—';
+    const d = digits == null ? 3 : digits;
+    const s = Math.abs(n).toFixed(d).replace(/^0\./, '.');
+    const neg = n < 0 && Number(s) !== 0;
+    return (neg ? '-' : (opts && opts.sign && n > 0 ? '+' : '')) + s;
+}
+
 function _escHtml(str) {
     if (str == null) return '';
     return String(str)

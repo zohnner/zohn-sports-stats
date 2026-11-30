@@ -1682,7 +1682,7 @@ function _computePitchingRates(s) {
 // Baseball rate stats (AVG/OBP/SLG) omit the leading zero: .315 not 0.315.
 // OPS can exceed 1.000, so we only strip when the result starts with "0.".
 function _fmtAvg(n) {
-    return n.toFixed(3).replace(/^0\./, '.');
+    return _fmtRate(n);
 }
 
 // ── MLB stat bar helpers ──────────────────────────────────────
@@ -2052,7 +2052,7 @@ function showMLBPlayerDetail(playerId, group = AppState.mlbStatsGroup) {
 
     // Fielding card — synchronous lookup from AppState populated by _fetchMLBLeaderSplits
     const _fs = AppState.mlbFieldingStats?.[playerId];
-    const _fmtFpct = v => { const n = parseFloat(v); return isNaN(n) ? '—' : n.toFixed(3).replace(/^0\./, '.'); };
+    const _fmtFpct = v => _fmtRate(v);
     const _fsi = (val, label) => val != null
         ? `<div class="stat-item"><div class="stat-value">${val}</div><div class="stat-label">${label}</div></div>`
         : '';
@@ -2932,7 +2932,7 @@ function _renderMLBSplits(splits) {
         if (Math.abs(diff) < 0.005) return '';
         const sign = diff > 0 ? '+' : '';
         const cls  = diff > 0 ? 'splits-delta--pos' : 'splits-delta--neg';
-        return `<span class="${cls}" title="vs estimated season avg">${sign}${diff.toFixed(3).replace(/^0\./, '.').replace(/^-0\./, '-.')} OPS</span>`;
+        return `<span class="${cls}" title="vs estimated season avg">${_fmtRate(diff, 3, { sign: true })} OPS</span>`;
     };
 
     const tabs = types.map(t => {
@@ -3970,7 +3970,7 @@ async function _fetchMLBTeamUpcoming(teamId, daysForward = 7) {
 
 function _mlbTeamStatsCard(bat, pit, colors) {
     if (!bat && !pit) return '';
-    const _l = (v, d = 3) => v != null ? parseFloat(v).toFixed(d).replace(/^0\./, '.') : '—';
+    const _l = (v, d = 3) => _fmtRate(v, d);
     const _f = (v, d = 2) => v != null ? parseFloat(v).toFixed(d) : '—';
     const _n = v => v ?? '—';
     const ip  = parseFloat(pit?.inningsPitched || 0);
@@ -4545,7 +4545,7 @@ function _appendMLBByPositionGrid(fragment, splits, season) {
     const _fmtOps = v => {
         const n = parseFloat(v);
         if (isNaN(n)) return '—';
-        return n.toFixed(3).replace(/^0\./, '.');
+        return _fmtRate(n);
     };
     const _fmtEra = v => {
         const n = parseFloat(v);
@@ -5804,7 +5804,7 @@ function displayMLBWildCard(divisions) {
         const _row = (team, rank, badge) => {
             const logo      = getMLBTeamLogoUrl(team.teamId);
             const gp        = team.wins + team.losses;
-            const pct       = gp > 0 ? (team.wins / gp).toFixed(3) : '.000';
+            const pct       = gp > 0 ? _fmtRate(team.wins / gp) : '.000';
             const streakWin = team.streak?.startsWith?.('W') ?? false;
             const streakCls = team.streak ? (streakWin ? 'standings-streak--win' : 'standings-streak--loss') : '';
             const divShort  = (team.division || '').replace('American League ', 'AL ').replace('National League ', 'NL ');
@@ -5916,7 +5916,7 @@ async function displayMLBPowerRankings(divisions) {
     const teamMeta = {};
     allTeams.forEach(t => {
         const gp = t.wins + t.losses;
-        const winPct = gp > 0 ? (t.wins / gp).toFixed(3) : '.000';
+        const winPct = gp > 0 ? _fmtRate(t.wins / gp) : '.000';
         teamMeta[t.teamAbbr] = {
             name: t.teamName,
             logo: getMLBTeamLogoUrl(t.teamId),
@@ -6776,7 +6776,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
     const homeHand = homePPInfo?.pitchHand?.code || (homePitcherId ? 'R' : null);
 
     const _fmt  = (v, d = 2) => v != null ? parseFloat(v).toFixed(d) : '—';
-    const _lead = v => v != null ? parseFloat(v).toFixed(3).replace(/^0\./, '.') : '—';
+    const _lead = v => _fmtRate(v);
 
     const _handSection = () => {
         if (!awayHand && !homeHand) return '';
@@ -6786,7 +6786,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
         const homeSplit  = homeHandSplits[homeFacing];
         const awayLabel  = homeHand ? `vs ${homeHand}HP` : '—';
         const homeLabel  = awayHand ? `vs ${awayHand}HP` : '—';
-        const _s = (split, key, d) => split?.[key] != null ? parseFloat(split[key]).toFixed(d).replace(/^0\./, '.') : '—';
+        const _s = (split, key, d) => _fmtRate(split?.[key], d);
         const row = (aw, lbl, hm) => `
             <div class="prep-cmp-row">
                 <span class="prep-cmp-val">${aw}</span>
@@ -6891,7 +6891,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
             const img = hs
                 ? `<img src="${hs}" alt="" class="prep-hitter-hs" loading="lazy" data-hide-on-error>`
                 : `<div class="prep-hitter-init">${_escHtml((p.fullName || '?')[0])}</div>`;
-            const iso = s.slg && s.avg ? (parseFloat(s.slg) - parseFloat(s.avg)).toFixed(3).replace(/^0\./, '.') : '—';
+            const iso = s.slg && s.avg ? _fmtRate(parseFloat(s.slg) - parseFloat(s.avg)) : '—';
             return `
                 <div class="prep-hitter-row" onclick="showMLBPlayerDetail(${p.id},'hitting')" role="button" tabindex="0">
                     ${img}
@@ -6989,7 +6989,7 @@ async function _openGamePrepSheet(gamePk, awayTeamId, homeTeamId, awayPitcherId,
                 ${_cmpRow(_lead(awayBat.obp),  'OBP',  _lead(homeBat.obp),  false)}
                 ${_cmpRow(_lead(awayBat.slg),  'SLG',  _lead(homeBat.slg),  false)}
                 ${_cmpRow(_lead(awayBat.ops),  'OPS',  _lead(homeBat.ops),  true)}
-                ${(()=>{ const ai=awayBat.slg&&awayBat.avg?(parseFloat(awayBat.slg)-parseFloat(awayBat.avg)).toFixed(3).replace(/^0\./,'.'):'—'; const hi=homeBat.slg&&homeBat.avg?(parseFloat(homeBat.slg)-parseFloat(homeBat.avg)).toFixed(3).replace(/^0\./,'.'):'—'; return _cmpRow(ai,'ISO',hi); })()}
+                ${(()=>{ const ai=awayBat.slg&&awayBat.avg?_fmtRate(parseFloat(awayBat.slg)-parseFloat(awayBat.avg)):'—'; const hi=homeBat.slg&&homeBat.avg?_fmtRate(parseFloat(homeBat.slg)-parseFloat(homeBat.avg)):'—'; return _cmpRow(ai,'ISO',hi); })()}
                 ${_cmpRow(awayBat.babip || '—',       'BABIP', homeBat.babip || '—')}
                 ${_cmpRow(awayBat.homeRuns ?? '—',    'HR',    homeBat.homeRuns ?? '—')}
                 ${_cmpRow(awayBat.runs ?? '—',        'R',     homeBat.runs ?? '—')}
@@ -7427,7 +7427,7 @@ if (typeof window !== 'undefined') {
         const avg = data.ab > 0 ? data.h / data.ab : null;
         const obpDen = data.ab + data.bb + data.hbp + data.sf;
         const obp = obpDen > 0 ? (data.h + data.bb + data.hbp) / obpDen : null;
-        const fmt3 = v => v != null ? v.toFixed(3).replace(/^0\./, '.') : '—';
+        const fmt3 = v => _fmtRate(v);
 
         const oppName = oppPlayer?.fullName || `Player ${oppId}`;
         const headshotUrl = getMLBPlayerHeadshotUrl(oppId);

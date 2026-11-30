@@ -598,7 +598,7 @@ function _runFormula(formula, name, players, cfg) {
                     <span class="lb-name">${_escHtml(name)}</span>
                     <span class="lb-team">${_escHtml(abbr)}${pos ? ' · ' + _escHtml(pos) : ''}</span>
                 </div>
-                <span class="lb-value">${r.val.toFixed(3).replace(/^0\./, '.').replace(/^-0\./, '-.')}</span>
+                <span class="lb-value">${_fmtRate(r.val)}</span>
             </div>
         `;
     }).join('');
@@ -644,7 +644,7 @@ function _runFormula(formula, name, players, cfg) {
         _saveStat({
             name,
             formula,
-            result:     top.val.toFixed(3),
+            result:     _fmtRate(top.val),
             playerName: `${cfg.playerName(top.player)} (top)`,
             timestamp:  new Date().toISOString(),
         });

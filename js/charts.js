@@ -1181,7 +1181,7 @@ class StatsCharts {
     static downloadShareCard(player, stats, group, colors) {
         const canvas = document.createElement('canvas');
 
-        const lead = v => v != null ? parseFloat(v).toFixed(3).replace(/^0\./, '.') : '—';
+        const lead = v => _fmtRate(v);
         const f1   = v => v != null ? parseFloat(v).toFixed(1) : '—';
         const f2   = v => v != null ? parseFloat(v).toFixed(2) : '—';
         const pct  = v => v != null ? (parseFloat(v) * 100).toFixed(1) + '%' : '—';

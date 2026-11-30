@@ -1380,7 +1380,7 @@ function _renderStatdle() {
         if (i >= st.revealed) {
             return `<div class="statdle-row statdle-row--locked"><span>?</span><span>?</span><span>?</span><span>?</span><span>?</span><span class="statdle-num">${i + 1}</span></div>`;
         }
-        const avg = g.atBats ? (g.hits / g.atBats).toFixed(3).replace(/^0\./, '.') : '.000';
+        const avg = g.atBats ? _fmtRate(g.hits / g.atBats) : '.000';
         return `<div class="statdle-row statdle-row--live"><span>${g.atBats}</span><span>${g.hits}</span><span>${g.homeRuns}</span><span>${g.rbi}</span><span>${avg}</span><span class="statdle-num">${i + 1}</span></div>`;
     }).join('');
 
@@ -1713,7 +1713,7 @@ function _buildQuestQualifiers(quest) {
         const init  = (p.fullName || '').split(' ').map(w => w[0] || '').slice(0, 2).join('');
         const key   = quest.group === 'hitting' ? 'ops' : 'era';
         const val   = parseFloat(s?.[key]);
-        const disp  = isNaN(val) ? '—' : (quest.group === 'hitting' ? val.toFixed(3).replace(/^0\./, '.') : val.toFixed(2));
+        const disp  = isNaN(val) ? '—' : (quest.group === 'hitting' ? _fmtRate(val) : val.toFixed(2));
         const unit  = quest.group === 'hitting' ? 'OPS' : 'ERA';
         return `
             <div class="quest-qual-row" onclick="showMLBPlayerDetail(${p.id},'${quest.group}')" role="button" tabindex="0"

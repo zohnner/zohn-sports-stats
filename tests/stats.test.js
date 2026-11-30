@@ -40,6 +40,7 @@ function loadMlb(overrides = {}) {
     ctx.globalThis = ctx;
     ctx.window = ctx;
     vm.createContext(ctx);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'config.js'), 'utf8').match(/^function _fmtRate\([\s\S]*?^}/m)[0], ctx);
     vm.runInContext(MLB_SRC, ctx, { filename: 'mlb.js' });
     const evalIn = expr => vm.runInContext(expr, ctx);
     return { ctx, evalIn };

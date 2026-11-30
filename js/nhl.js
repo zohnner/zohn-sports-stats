@@ -489,7 +489,7 @@ function displayNHLLeaderboards({ skaters, goalies }) {
     };
 
     const goaliesFmt = (key, val) => {
-        if (key === 'savePctg')        return parseFloat(val).toFixed(3);
+        if (key === 'savePctg')        return _fmtRate(val);
         if (key === 'goalsAgainstAvg') return parseFloat(val).toFixed(2);
         return val;
     };
