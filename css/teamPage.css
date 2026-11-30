@@ -81,7 +81,7 @@
 .tp-me { background: var(--accent-subtle); box-shadow: inset 3px 0 0 var(--accent); }
 .tp-me .tp-st__team { color: var(--accent); }
 .tp-cut td { padding: 0; border-bottom: 1px dashed var(--border-strong); }
-.tp-cut span { display: inline-block; transform: translateY(50%); padding: 0 var(--space-2); margin-left: var(--space-2); background: var(--bg-card); color: var(--text-muted); font-size: var(--text-2xs); letter-spacing: 0.06em; text-transform: uppercase; }
+.tp-cut span { display: inline-block; transform: translateY(50%); padding: 0 var(--space-2); margin-left: var(--space-2); background: var(--bg-card); color: var(--text-muted); font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; }
 
 /* Roster */
 .tp-group { font-size: var(--text-base); margin-top: var(--space-4); }

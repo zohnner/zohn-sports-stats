@@ -366,7 +366,7 @@
     font-weight: 700;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-1) var(--space-2) var(--space-1);
     background: var(--bg-raised);
     border-bottom: 1px solid var(--border-default);
@@ -447,7 +447,7 @@
     font-weight: 700;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-2) 0 var(--space-1);
 }
 
@@ -465,7 +465,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-1) var(--space-2);
     border-bottom: 1px solid var(--border-default);
     text-align: right;
@@ -638,7 +638,7 @@
     font-weight: 700;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
 }
 
 /* ── Pitch zone view toggle (Dots / Heat) ──────────────────── */
@@ -854,7 +854,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-0-5) var(--space-2);
     border-radius: var(--radius-full);
     border: 1px solid transparent;
@@ -956,7 +956,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-subtle);
 }
 
@@ -974,7 +974,7 @@
     min-width: 2.4rem;
     font-size: var(--text-2xs);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-muted);
 }
 .lg-pregame-pp-stats b {
@@ -1184,7 +1184,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-subtle);
 }
 
@@ -1417,7 +1417,7 @@
     color: var(--text-subtle);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     font-size: var(--text-2xs);
 }
 
@@ -1469,9 +1469,9 @@
 }
 .lg-lastplay-label {
     font-size: var(--text-2xs);
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-subtle);
     margin-bottom: var(--space-0-5);
 }
@@ -1569,7 +1569,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     border-bottom: 1px solid var(--border-default);
 }
 .lg-statcast-bb-row {

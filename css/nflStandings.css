@@ -2,7 +2,7 @@
 
 .nstd-wrap { max-width: 1080px; margin: 0 auto; padding: var(--space-4) var(--space-4) var(--space-12); }
 .nstd-head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
-.nstd-season { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-muted); }
+.nstd-season { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); }
 .nstd-season select { background: var(--bg-raised); color: var(--text-primary); border: 1px solid var(--border-default); border-radius: var(--radius); padding: var(--space-2) var(--space-2); font-size: var(--text-base); font-weight: 700; cursor: pointer; }
 
 .nstd-controls { display: flex; gap: var(--space-4); align-items: center; margin-bottom: var(--space-4); }
@@ -11,12 +11,12 @@
 .nstd-seg--on { background: var(--accent); color: #1a1205; }
 
 .nstd-conf { margin-bottom: var(--space-6); }
-.nstd-conf-title { font-size: var(--text-md); font-weight: 900; letter-spacing: 1px; text-transform: uppercase; color: var(--accent); margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--border-mid); }
+.nstd-conf-title { font-size: var(--text-md); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); margin: 0 0 var(--space-3); padding-bottom: var(--space-2); border-bottom: 2px solid var(--border-mid); }
 
 /* Division view */
 .nstd-div-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4); }
 .nstd-div-card { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius); overflow: hidden; }
-.nstd-div-head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); background: var(--bg-raised); border-bottom: 1px solid var(--border-default); font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-subtle); }
+.nstd-div-head { display: flex; align-items: center; justify-content: space-between; padding: var(--space-2) var(--space-3); background: var(--bg-raised); border-bottom: 1px solid var(--border-default); font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-subtle); }
 .nstd-div-head__cols { display: flex; gap: var(--space-4); }
 .nstd-div-head__cols span { width: 2.4rem; text-align: right; }
 .nstd-row { display: grid; grid-template-columns: 20px 1fr 2.9rem 2.6rem 4.7rem; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); cursor: pointer; border-bottom: 1px solid var(--border-subtle); transition: background 0.12s; }
@@ -43,7 +43,7 @@
 .nstd-conf-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
 .nstd-tablewrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius); }
 .nstd-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.nstd-table thead th { position: sticky; top: 0; background: var(--bg-surface); color: var(--text-muted); font-weight: 700; font-size: var(--text-2xs); letter-spacing: 0.04em; text-transform: uppercase; padding: var(--space-2) var(--space-2); text-align: center; border-bottom: 1px solid var(--border-default); }
+.nstd-table thead th { position: sticky; top: 0; background: var(--bg-surface); color: var(--text-muted); font-weight: 700; font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; padding: var(--space-2) var(--space-2); text-align: center; border-bottom: 1px solid var(--border-default); }
 .nstd-table td { padding: var(--space-2) var(--space-2); text-align: center; font-variant-numeric: tabular-nums; color: var(--text-secondary); border-bottom: 1px solid var(--border-subtle); }
 .nstd-trow { cursor: pointer; transition: background 0.12s; }
 .nstd-trow:hover { background: var(--bg-card-hover); }
@@ -56,17 +56,17 @@
 .nstd-pos { color: var(--color-win) !important; font-weight: 700; }
 .nstd-neg { color: var(--color-loss) !important; }
 .nstd-dim { color: var(--text-muted) !important; font-size: var(--text-xs); }
-.nstd-cutrow td { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-light); font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; text-align: center; padding: var(--space-1); border-top: 2px dashed var(--accent-border); border-bottom: 2px dashed var(--accent-border); }
+.nstd-cutrow td { background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent-light); font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; text-align: center; padding: var(--space-1); border-top: 2px dashed var(--accent-border); border-bottom: 2px dashed var(--accent-border); }
 
 /* Bracket */
 .nstd-bracket { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius); margin-bottom: var(--space-6); }
-.nstd-bracket__sum { cursor: pointer; padding: var(--space-3) var(--space-4); font-weight: 800; font-size: var(--text-sm); letter-spacing: 0.04em; text-transform: uppercase; color: var(--text-primary); list-style: none; }
+.nstd-bracket__sum { cursor: pointer; padding: var(--space-3) var(--space-4); font-weight: 700; font-size: var(--text-sm); letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-primary); list-style: none; }
 .nstd-bracket__sum::-webkit-details-marker { display: none; }
 .nstd-bracket__hint { color: var(--text-subtle); font-weight: 500; text-transform: none; letter-spacing: 0; margin-left: var(--space-2); }
 .nstd-bracket__body { display: grid; grid-template-columns: 1fr auto 1fr; gap: var(--space-4); padding: 0 var(--space-4) var(--space-4); align-items: start; }
 .nstd-bk-col { display: flex; flex-direction: column; gap: var(--space-2); }
 .nstd-bk-conf { font-size: var(--text-xs); font-weight: 900; letter-spacing: 0.06em; color: var(--accent); margin: 0 0 var(--space-1); }
-.nstd-bk-wc-label { font-size: var(--text-2xs); font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-subtle); margin-top: var(--space-1); }
+.nstd-bk-wc-label { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-subtle); margin-top: var(--space-1); }
 .nstd-bk-game, .nstd-bk-bye { display: flex; align-items: center; gap: var(--space-2); background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: var(--radius); padding: var(--space-1) var(--space-2); }
 .nstd-bk-team { display: inline-flex; align-items: center; gap: var(--space-1); background: none; border: none; cursor: pointer; padding: 0; color: var(--text-primary); font: inherit; }
 .nstd-bk-seed { font-size: var(--text-2xs); font-weight: 800; color: var(--text-subtle); min-width: 0.8rem; }
@@ -75,7 +75,7 @@
 .nstd-bk-vs { font-size: var(--text-2xs); color: var(--text-subtle); }
 .nstd-bk-tag { margin-left: auto; font-size: var(--text-2xs); font-weight: 800; color: var(--accent-light); letter-spacing: 0.06em; }
 .nstd-bk-sb { align-self: center; text-align: center; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: var(--space-3) var(--space-4); min-width: 120px; }
-.nstd-bk-sb-title { font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.nstd-bk-sb-title { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); }
 .nstd-bk-champ { display: flex; flex-direction: column; align-items: center; gap: var(--space-1); margin-top: var(--space-2); font-weight: 800; font-size: var(--text-sm); color: var(--text-primary); }
 .nstd-bk-champ img { width: 30px; height: 30px; object-fit: contain; }
 .nstd-bk-trophy { font-size: var(--text-md); }
@@ -95,7 +95,7 @@
 .nstd-bkr-body { display: flex; gap: var(--space-2); min-width: max-content; padding: 0 var(--space-4) var(--space-4); align-items: flex-start; }
 .nstd-bkr-col { display: flex; flex-direction: column; gap: var(--space-2); min-width: 122px; }
 .nstd-bkr-col--sb { align-self: center; justify-content: center; background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid var(--accent-border); border-radius: var(--radius); padding: var(--space-2); min-width: 146px; }
-.nstd-bkr-rnd { font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.05em; text-transform: uppercase; color: var(--text-subtle); }
+.nstd-bkr-rnd { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-subtle); }
 .nstd-bkr-rnd--sb { color: var(--accent); text-align: center; }
 .nstd-bkr-game { background: var(--bg-raised); border: 1px solid var(--border-subtle); border-radius: var(--radius); overflow: hidden; }
 .nstd-bkr-game--sb { background: transparent; border-color: var(--accent-border); }
