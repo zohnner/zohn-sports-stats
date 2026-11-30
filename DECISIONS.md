@@ -4191,6 +4191,12 @@ Tests: `tests/gameKit.test.js`.
 - Story link lists (story pages, story indexes, team pages) rendered browser-default bullets and underlines; they are ruled rows with the date as a mono receipt.
 - About 25 `ErrorHandler.handle` titles were Title Case ("Failed to Load NFL Teams") and, since the title now reaches the page, visible; all read "Couldn't load …" in sentence case.
 
+**Mobile.** Real 390px device emulation (CDP `setDeviceMetricsOverride`) on home, the NFL/NBA/MLB game centers, NBA standings and an NFL team page: all fit except the MLB game center, which laid out at 556px, on production as well. The mobile grid override was `grid-template-columns: 1fr`, which resolves to the linescore's content width; it is `minmax(0, 1fr)` now, matching the desktop rule, so the linescore scrolls inside its card.
+
+**Contrast.** `check-themes --strict`: 0 errors. The one warning stands and is the owner's call: the `nl-monarchs` tribute accent (#B41428) reads 2.88:1 on its own tint (minimum 3). Thinning the tint only reaches 2.92, because the red itself sits near 3:1 on black; the real fix is a lighter Monarchs red for label text, which changes that theme's identity color.
+
+**Docs.** BRAND-KIT.md still named Space Grotesk and Barlow (retired with the orange identity); it now names Inter and JetBrains Mono, matching DESIGN.md's two-font rule.
+
 ## D-219 — "All scores" follows the sport you're looking at; a sport page always wears its own nav (2026-11-30)
 
 **Found (owner report, twice):** Home's Today's Games → NFL tab → "All scores" opened MLB scores. The button was a hardcoded `navigateTo('mlb-games')` in `loadHome`'s template; the tab state was never read. The audit for the same bug class found two siblings: the ticker's SCORES button on Home routed by `AppState.currentSport` (the last sport visited, `'mlb'` on a fresh load) and was bound twice (its own handler plus the generic `.nav-tab` loop, which fired a second navigation to a stale `data-view`); and every link from Home into a sport page (Tonight's Stakes cards, Game Prep, the score cards after a return to Home) rendered the right view under Home's nav, because `navigateTo` never switched the sport chrome and the card handlers' `if (currentSport !== sp) switchSport(sp)` guard skips the case where the sport was visited earlier. The six sport landing pages' "All scores" links were already correct.
