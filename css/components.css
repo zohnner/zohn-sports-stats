@@ -4936,3 +4936,9 @@
 .newsletter-status { flex-basis: 100%; margin: 0; font-size: var(--text-sm); color: var(--text-secondary); }
 .newsletter-status:empty { display: none; }
 .newsletter-status--error { color: var(--color-error); }
+
+/* ── House sparkline (D-216, _sparkSvg in js/config.js) ── */
+.spark { display: block; overflow: visible; }
+.spark-line { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.spark-mid { stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 2 2; }
+.spark-dot { fill: var(--accent); }

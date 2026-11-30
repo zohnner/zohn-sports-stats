@@ -1784,6 +1784,32 @@ main {
 }
 .hgc-score--win { color: var(--text-primary); }
 
+/* Live win probability row (D-216): away % · home-side trace · home %
+   with its change since the last reading, and the model's name. Mono
+   numerals; the trace is ice, the 50% line a hairline. State stays in the
+   LIVE pill, so nothing here is colored by who leads. */
+.hgc-wp {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-2xs);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.hgc-wp-trace { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.hgc-wp-trace .spark { max-width: 100%; }
+.hgc-wp-delta { margin-left: var(--space-1); color: var(--text-muted); }
+.hgc-wp-src {
+    color: var(--text-muted);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    padding: 0 var(--space-1);
+}
+.game-card .hgc-wp { margin: var(--space-2) 0 0; }
+
 .hgc-pitchers {
     font-size: var(--text-2xs);
     color: var(--text-muted);

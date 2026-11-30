@@ -291,6 +291,7 @@ async function fetchNFLScoreboard(opts = {}) {
                 away: _nflLinescores(away),
             },
             statusText: status?.type?.shortDetail || status?.type?.description || '',
+            winProb: isLive ? _espnWinProb(comp) : null,
             period: status?.period || 0,
             clock:  status?.displayClock || '',
             // D-043 3a: national network, when ESPN has one (verified live 2026-08-02 —
@@ -860,6 +861,7 @@ function _createNFLGameCard(game, isTopLeverage) {
             </div>
             ${teamBlock(game.homeTeam, game.homeTeam.winner, 'game-team--home')}
         </div>
+        ${typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeNFLGame(game)) : ''}
         ${game.isLive && game.situation ? `<div class="game-situation${game.situation.isRedZone ? ' game-situation--redzone' : ''}">${_escHtml(game.situation.text)}</div>` : ''}
         ${flowHtml}
         ${game.leaders?.length ? `<div class="game-leaders">${game.leaders.map(l =>

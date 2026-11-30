@@ -87,6 +87,7 @@ async function fetchWNBAScoreboard(opts = {}) {
             homeTeam: mk(home), awayTeam: mk(away),
             isFinal, isLive,
             statusText: status?.type?.shortDetail || status?.type?.description || '',
+            winProb: isLive ? _espnWinProb(comp) : null,
         };
     }).filter(Boolean);
 }

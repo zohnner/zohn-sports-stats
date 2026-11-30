@@ -3326,6 +3326,7 @@ function _createMLBGameCard(game) {
                 <div class="game-team-name">${homeTeam.name || ''}</div>
             </div>
         </div>
+        ${isLive && typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeMLBGame(game)) : ''}
         ${ppLine}
         ${scorecardBtn}
         <div class="game-weather" data-weather-team="${homeTeam.id}"></div>

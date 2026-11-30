@@ -117,8 +117,16 @@
             : (!isFinal && !isLive && (awayPP || homePP)
                 ? `<div class="hgc-pitchers">${esc(lastName(awayPP))} vs ${esc(lastName(homePP))}</div>` : '');
 
+        // Win expectancy from the MLB live game's own table (LG_WE_TABLE,
+        // js/liveGame.js) on the linescore this card already has.
+        const wp = (activeHalf && ls && typeof _lgWinProbFromRawState === 'function')
+            ? _lgWinProbFromRawState(ls.isTopInning ? 0 : 1, ls.currentInning, outs,
+                (off.first ? 1 : 0) + (off.second ? 2 : 0) + (off.third ? 4 : 0),
+                (t.home?.score ?? 0) - (t.away?.score ?? 0))
+            : null;
+
         return {
-            sport: 'mlb', key: `mlb-${g.gamePk}`, id: g.gamePk,
+            sport: 'mlb', key: `mlb-${g.gamePk}`, id: g.gamePk, wp, wpSrc: 'WE table',
             status: st, pillCls: isFinal ? 'final' : isLive ? 'live' : 'sched', pillLabel, startShort,
             hasScore, away, home, liveHtml, matchHtml,
             ariaExtra: activeHalf ? `, ${inningTag || 'live'}, ${outs} out${outs === 1 ? '' : 's'}` : '',
@@ -155,6 +163,7 @@
         const up = (isLive || isFinal) ? { startShort: '' } : upcomingLabels(g.date, g.statusText);
         return {
             sport, key: `${sport}-${g.id}`, id: g.id,
+            wp: isLive && Number.isFinite(g.winProb) ? g.winProb : null, wpSrc: 'ESPN model',
             status: isLive ? 'live' : isFinal ? 'final' : 'upcoming',
             pillCls: isFinal ? 'final' : isLive ? 'live' : 'sched',
             pillLabel: isLive ? _footballLivePill(g) : isFinal ? 'Final' : up.pillLabel,
@@ -189,6 +198,7 @@
         const up = (isLive || isFinal) ? { startShort: '' } : upcomingLabels(g.date, g.statusText);
         return {
             sport, key: `${sport}-${g.id}`, id: g.id,
+            wp: isLive && Number.isFinite(g.winProb) ? g.winProb : null, wpSrc: 'ESPN model',
             status: isLive ? 'live' : isFinal ? 'final' : 'upcoming',
             pillCls: isFinal ? 'final' : isLive ? 'live' : 'sched',
             // Live, g.statusText is ESPN's own clock/period text ("12:04 - 2nd").
@@ -216,6 +226,39 @@
         if (sport === 'nfl' || sport === 'ncaaf') return 'football';
         if (sport === 'nba' || sport === 'ncaab' || sport === 'wnba') return 'basketball';
         return '';
+    }
+
+    // ── Live win probability (D-216) ──
+    // Every reading a page sees, per game, for this session only: the trace
+    // starts when the page opens (backfilling would cost a /summary request
+    // per game). A reading is kept only when it changes.
+    const _wpHist = new Map();
+    function recordWP(key, v) {
+        if (!Number.isFinite(v)) return [];
+        const h = _wpHist.get(key) || [];
+        if (h[h.length - 1] !== v) { h.push(v); if (h.length > 120) h.shift(); }
+        _wpHist.set(key, h);
+        return h;
+    }
+    const pct = v => Math.round(v * 100);
+    // DESIGN.md: an estimate never claims certainty, so 0 and 100 read <1 and >99.
+    const pctText = v => { const n = v * 100; return n > 99.5 ? '>99' : n < 0.5 ? '<1' : String(Math.round(n)); };
+    // One row for every live card: away %, the home-side trace, home %, and
+    // the home side's change since the previous reading. The source names
+    // itself (receipts rule): ESPN's model, or the MLB win-expectancy table.
+    function wpRow(m) {
+        if (!m || m.status !== 'live' || !Number.isFinite(m.wp)) return '';
+        const h = recordWP(m.key, m.wp);
+        const d = h.length > 1 ? pct(h[h.length - 1]) - pct(h[h.length - 2]) : 0;
+        const delta = d ? `<span class="hgc-wp-delta">${d > 0 ? '▲' : '▼'}${Math.abs(d)}</span>` : '';
+        const label = `Win probability: ${m.away.abbr} ${pctText(1 - m.wp)}%, ${m.home.abbr} ${pctText(m.wp)}%${d ? `, ${m.home.abbr} ${d > 0 ? 'up' : 'down'} ${Math.abs(d)} since the last update` : ''}. Source: ${m.wpSrc}.`;
+        const spark = typeof _sparkSvg === 'function' ? _sparkSvg(h, { min: 0, max: 1, mid: 0.5, w: 88, h: 22 }) : '';
+        return `<div class="hgc-wp" role="img" aria-label="${esc(label)}" title="${esc(label)}">`
+            + `<span class="hgc-wp-side">${esc(m.away.abbr)} ${pctText(1 - m.wp)}</span>`
+            + `<span class="hgc-wp-trace">${spark}</span>`
+            + `<span class="hgc-wp-side">${pctText(m.wp)} ${esc(m.home.abbr)}${delta}</span>`
+            + `<span class="hgc-wp-src">${esc(m.wpSrc === 'ESPN model' ? 'ESPN' : 'WE')}</span>`
+            + `</div>`;
     }
 
     // ── Builder: grid/landing score card (reproduces the .home-game-card anatomy) ──
@@ -251,6 +294,7 @@
                 ${row(m.away)}
                 ${row(m.home)}
                 ${m.liveHtml}
+                ${wpRow(m)}
                 ${m.matchHtml}
                 <div class="hgc-card-footer">
                     ${glyph ? `<span class="hgc-glyph" aria-hidden="true">${_iconSvg(glyph)}</span>` : ''}
@@ -324,6 +368,6 @@
     global.Scorebug = {
         normalizeMLBGame, normalizeNFLGame, normalizeNCAAFGame,
         normalizeNBAGame, normalizeNCAABGame, normalizeWNBAGame,
-        renderScoreCard, renderTickerItem, fillTicker, startLabel,
+        renderScoreCard, renderTickerItem, fillTicker, startLabel, wpRow,
     };
 })(typeof window !== 'undefined' ? window : globalThis);

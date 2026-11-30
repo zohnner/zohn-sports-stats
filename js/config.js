@@ -94,6 +94,36 @@ function _cardStatusLabel(g) {
     return (typeof Scorebug !== 'undefined' && g.date) ? Scorebug.startLabel(g.date) : (t || 'Scheduled');
 }
 
+// The home team's live win probability from an ESPN scoreboard competition
+// (situation.lastPlay.probability, live-verified 2026-11-29 on NFL and NBA),
+// or null. ESPN's own model; the card that shows it says so.
+function _espnWinProb(comp) {
+    const p = comp && comp.situation && comp.situation.lastPlay && comp.situation.lastPlay.probability;
+    const h = p ? Number(p.homeWinPercentage) : NaN;
+    return Number.isFinite(h) && h >= 0 && h <= 1 ? h : null;
+}
+
+// The house sparkline (D-216): one inline SVG, no chart library, colors from
+// tokens through classes (.spark-line, .spark-mid, .spark-dot). values are
+// numbers in [min, max]; mid draws a reference line (0.5 for a win
+// probability). Fewer than two points draws nothing.
+function _sparkSvg(values, opts) {
+    const o = opts || {};
+    const w = o.w || 64, h = o.h || 16, pad = 2;
+    const vals = (values || []).filter(v => Number.isFinite(v));
+    if (vals.length < 2) return '';
+    const min = o.min != null ? o.min : Math.min(...vals);
+    const max = o.max != null ? o.max : Math.max(...vals);
+    const span = (max - min) || 1;
+    const x = i => (pad + i * (w - 2 * pad) / (vals.length - 1)).toFixed(1);
+    const y = v => (h - pad - (Math.min(max, Math.max(min, v)) - min) * (h - 2 * pad) / span).toFixed(1);
+    const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const mid = o.mid != null ? `<line class="spark-mid" x1="0" x2="${w}" y1="${y(o.mid)}" y2="${y(o.mid)}"/>` : '';
+    const last = vals.length - 1;
+    return `<svg class="spark${o.cls ? ' ' + o.cls : ''}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${mid}`
+        + `<polyline class="spark-line" points="${pts}"/><circle class="spark-dot" cx="${x(last)}" cy="${y(vals[last])}" r="1.75"/></svg>`;
+}
+
 function _escHtml(str) {
     if (str == null) return '';
     return String(str)
