@@ -1682,12 +1682,20 @@ function _nlgFocusKeyPlay(rank) {
 function _nlgKeyPlays(data) {
     const top = _nlgKeyPlaySwings(data);
     if (!top.length) return '';
-    const rows = top.map(({ delta, play, rank }) => `
+    // Each row leads with when it happened and the swing, mono, then the play
+    // text clamped to three lines (full text on hover): the sidebar is too
+    // narrow for raw play-by-play prose (D-218).
+    const rows = top.map(({ delta, play, rank }) => {
+        const when = [_nlgPeriodLabel(play.period && play.period.number), play.clock && play.clock.displayValue].filter(Boolean).join(' ');
+        return `
         <div class="nlg-keyplay-row" id="nlg-kp-${rank}">
             <span class="nlg-keyplay-rank">${rank}</span>
-            <span class="nlg-keyplay-text">${_escHtml(play.text)}</span>
-            <span class="nlg-keyplay-wp">${Math.round(delta * 100)}<span class="nlg-keyplay-wp-unit">% WP</span></span>
-        </div>`).join('');
+            <span class="nlg-keyplay-body">
+                <span class="nlg-keyplay-meta"><span class="nlg-keyplay-when">${_escHtml(when)}</span><span class="nlg-keyplay-wp">+${Math.round(Math.abs(delta) * 100)}<span class="nlg-keyplay-wp-unit">WP pts</span></span></span>
+                <span class="nlg-keyplay-text" title="${_escHtml(play.text)}">${_escHtml(play.text)}</span>
+            </span>
+        </div>`;
+    }).join('');
 
     return `<div class="nlg-side-card"><h3 class="nlg-side-title">Key Plays</h3>
         <div class="nlg-keyplay-list">${rows}</div>
