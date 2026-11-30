@@ -668,10 +668,10 @@ function _renderSprayChartSVG(hits, mode = 'outcome') {
             <span class="spray-legend-item"><span class="spray-dot" style="background:${_sprayEvColor(79)}"></span>&lt;85 (${evBucket(0, 85)})</span>
         </div>` : `
         <div class="spray-legend">
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#4cc9f0"></span>HR (${count('home_run')})</span>
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#ffd200"></span>3B (${count('triple')})</span>
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#a78bfa"></span>2B (${count('double')})</span>
-            <span class="spray-legend-item"><span class="spray-dot" style="background:#22d3a0"></span>1B (${count('single')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.home_run}"></span>HR (${count('home_run')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.triple}"></span>3B (${count('triple')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.double}"></span>2B (${count('double')})</span>
+            <span class="spray-legend-item"><span class="spray-dot" style="background:${COLOR.single}"></span>1B (${count('single')})</span>
             <span class="spray-legend-item"><span class="spray-dot" style="background:rgba(255,255,255,0.2)"></span>Out (${outs})</span>
         </div>`;
 
@@ -1458,7 +1458,7 @@ function displayMLBPlayersTable(group) {
                 }
                 if (col.label === 'Team')    return `<td><span class="tbl-team-badge">${player.teamAbbr || '—'}</span></td>`;
             }
-            if (!stats || stats[col.field] == null) return `<td class="${col.cls}" style="color:#334155">—</td>`;
+            if (!stats || stats[col.field] == null) return `<td class="${col.cls}" style="color:var(--text-subtle)">—</td>`;
             const raw = stats[col.field];
             const num = parseFloat(raw);
             const display = isNaN(num) ? raw :
@@ -3724,7 +3724,7 @@ function displayMLBTeams(teams, standings = {}) {
                     <div style="margin-top:0.375rem;display:flex;align-items:center;justify-content:center;gap:0.5rem">
                         <span style="font-weight:800;font-size:var(--text-md);color:#fff">${rec.wins}–${rec.losses}</span>
                         <span style="font-size:var(--text-xs);color:rgba(255,255,255,0.6)">${rec.pct}</span>
-                        ${rec.streak ? `<span style="font-size:var(--text-xs);color:${rec.streak.startsWith('W') ? '#34d399' : '#f87171'};font-weight:700">${rec.streak}</span>` : ''}
+                        ${rec.streak ? `<span style="font-size:var(--text-xs);color:${rec.streak.startsWith('W') ? 'var(--color-win)' : 'var(--color-loss)'};font-weight:700">${rec.streak}</span>` : ''}
                     </div>
                 ` : `<p style="color:rgba(255,255,255,0.55);font-size:var(--text-sm);margin-top:0.25rem">${team.locationName || ''}</p>`}
             </div>
@@ -4101,7 +4101,7 @@ function _mlbTeamHeader(team, teamId, colors, rec) {
             <div class="player-bio-item"><span class="bio-label">PCT</span><span class="bio-value">${rec.pct}</span></div>
             <div class="player-bio-item"><span class="bio-label">GB</span><span class="bio-value">${rec.gb}</span></div>
             ${_octBio}
-            ${rec.streak ? `<div class="player-bio-item"><span class="bio-label">Streak</span><span class="bio-value" style="color:${rec.streak.startsWith('W') ? '#10b981' : '#f87171'};font-weight:700">${rec.streak}</span></div>` : ''}
+            ${rec.streak ? `<div class="player-bio-item"><span class="bio-label">Streak</span><span class="bio-value" style="color:${rec.streak.startsWith('W') ? 'var(--color-win)' : 'var(--color-loss)'};font-weight:700">${rec.streak}</span></div>` : ''}
             <div class="player-bio-item"><span class="bio-label">Last 10</span><span class="bio-value">${rec.l10}</span></div>
             <div class="player-bio-item"><span class="bio-label">Home</span><span class="bio-value">${rec.home}</span></div>
             <div class="player-bio-item"><span class="bio-label">Away</span><span class="bio-value">${rec.away}</span></div>
@@ -4187,7 +4187,7 @@ function _mlbRecentGamesCard(games, teamId) {
                 </div>
                 <div style="display:flex;align-items:center;gap:0.5rem;flex-shrink:0">
                     <span style="font-weight:700;font-size:var(--text-base);color:${scoreClr}">${scoreStr}</span>
-                    ${clickable ? '<span style="font-size:var(--text-2xs);color:#334155">›</span>' : ''}
+                    ${clickable ? '<span style="font-size:var(--text-2xs);color:var(--text-subtle)">›</span>' : ''}
                 </div>
             </div>
         `;
@@ -4658,7 +4658,7 @@ function _appendMLBStreakPanel(fragment, splits, season) {
     header.style.borderLeftColor = '#f43f5e';
     header.innerHTML = `
         <span class="leaderboard-title">Consecutive Games with a Hit</span>
-        <span class="leaderboard-unit" style="color:#f43f5e">${streakers.length} active</span>
+        <span class="leaderboard-unit">${streakers.length} active</span>
     `;
 
     const list = document.createElement('div');
@@ -5234,7 +5234,7 @@ function displayMLBLeaderboards() {
             header.style.borderLeftColor = '#10b981';
             header.innerHTML = `
                 <span class="leaderboard-title">Sprint Speed</span>
-                <span class="leaderboard-unit" style="color:#10b981">${season} MLB · ft/sec · ${sorted.length} qualifying</span>
+                <span class="leaderboard-unit">${season} MLB · ft/sec · ${sorted.length} qualifying</span>
             `;
             const list = document.createElement('div');
             list.className = 'leaderboard-list';

@@ -37,6 +37,8 @@ class StatsCharts {
             tooltipBorder:get('--chart-tooltip-border')|| 'rgba(255,255,255,0.1)',
             font:         get('--font-sans')           || 'Inter, sans-serif',
             accent:       get('--accent')              || '#4cc9f0',
+            tooltipTitle: get('--text-primary')        || '#f2f7fc',
+            tooltipBody:  get('--text-secondary')      || '#8fa3bf',
         };
     }
 
@@ -162,8 +164,8 @@ class StatsCharts {
                         backgroundColor: t.tooltipBg,
                         borderColor: t.tooltipBorder,
                         borderWidth: 1,
-                        titleColor: '#f1f5f9',
-                        bodyColor: '#94a3b8',
+                        titleColor: t.tooltipTitle,
+                        bodyColor: t.tooltipBody,
                         padding: 10,
                         callbacks: {
                             label: ctx => {
@@ -225,7 +227,7 @@ class StatsCharts {
                     },
                     y: {
                         ticks: {
-                            color: '#94a3b8',
+                            color: t.tick,
                             font: { family: t.font, size: 12, weight: '700' },
                         },
                         grid: { display: false },
@@ -237,8 +239,8 @@ class StatsCharts {
                         backgroundColor: t.tooltipBg,
                         borderColor: t.tooltipBorder,
                         borderWidth: 1,
-                        titleColor: '#f1f5f9',
-                        bodyColor: '#94a3b8',
+                        titleColor: t.tooltipTitle,
+                        bodyColor: t.tooltipBody,
                         padding: 10,
                         callbacks: { label: ctx => ` ${ctx.parsed.x.toFixed(1)}%` },
                     },
@@ -387,8 +389,8 @@ class StatsCharts {
                         backgroundColor: t.tooltipBg,
                         borderColor: t.tooltipBorder,
                         borderWidth: 1,
-                        titleColor: '#f1f5f9',
-                        bodyColor: '#94a3b8',
+                        titleColor: t.tooltipTitle,
+                        bodyColor: t.tooltipBody,
                         padding: 10,
                         callbacks: {
                             label: ctx => {
@@ -482,8 +484,8 @@ class StatsCharts {
                         backgroundColor: t.tooltipBg,
                         borderColor: t.tooltipBorder,
                         borderWidth: 1,
-                        titleColor: '#f1f5f9',
-                        bodyColor: '#94a3b8',
+                        titleColor: t.tooltipTitle,
+                        bodyColor: t.tooltipBody,
                         padding: 10,
                         callbacks: {
                             label: ctx => {
@@ -633,8 +635,8 @@ class StatsCharts {
                             backgroundColor: t.tooltipBg,
                             borderColor: t.tooltipBorder,
                             borderWidth: 1,
-                            titleColor: '#f1f5f9',
-                            bodyColor: '#94a3b8',
+                            titleColor: t.tooltipTitle,
+                            bodyColor: t.tooltipBody,
                             padding: 10,
                             callbacks: {
                                 label: ctx => {
@@ -746,8 +748,8 @@ class StatsCharts {
                             backgroundColor: t.tooltipBg,
                             borderColor: t.tooltipBorder,
                             borderWidth: 1,
-                            titleColor: '#f1f5f9',
-                            bodyColor: '#94a3b8',
+                            titleColor: t.tooltipTitle,
+                            bodyColor: t.tooltipBody,
                             padding: 10,
                         },
                     },
@@ -835,8 +837,8 @@ class StatsCharts {
                         backgroundColor: t.tooltipBg,
                         borderColor: t.tooltipBorder,
                         borderWidth: 1,
-                        titleColor: '#f1f5f9',
-                        bodyColor: '#94a3b8',
+                        titleColor: t.tooltipTitle,
+                        bodyColor: t.tooltipBody,
                         padding: 12,
                     },
                 },
@@ -924,8 +926,8 @@ class StatsCharts {
                         backgroundColor: t.tooltipBg,
                         borderColor: t.tooltipBorder,
                         borderWidth: 1,
-                        titleColor: '#f1f5f9',
-                        bodyColor: '#94a3b8',
+                        titleColor: t.tooltipTitle,
+                        bodyColor: t.tooltipBody,
                         padding: 10,
                         callbacks: {
                             label: ctx => {
@@ -1005,8 +1007,8 @@ class StatsCharts {
                         backgroundColor: t.tooltipBg,
                         borderColor: t.tooltipBorder,
                         borderWidth: 1,
-                        titleColor: '#f1f5f9',
-                        bodyColor: '#94a3b8',
+                        titleColor: t.tooltipTitle,
+                        bodyColor: t.tooltipBody,
                         padding: 10,
                         callbacks: {
                             label: ctx => {
