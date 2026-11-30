@@ -949,7 +949,7 @@ async function _mlLookupAndLink(username) {
         }
     } catch (e) {
         if (typeof Logger !== 'undefined') Logger.warn('Sleeper lookup failed', e, 'NFL');
-        _mlRenderLinkForm('Something went wrong looking that up. Try again.');
+        _mlRenderLinkForm("Sleeper didn't answer that lookup. Check the username and try again.");
     }
 }
 

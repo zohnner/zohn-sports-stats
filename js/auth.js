@@ -304,7 +304,7 @@ function _showAuthSheetState(state, detail) {
         const err = document.getElementById('authSheetError');
         if (err) {
             err.hidden = false;
-            err.textContent = detail || 'Something went wrong — try again.';
+            err.textContent = detail || "Sign-in didn't go through. Try again, or pick another sign-in option.";
         }
     }
 }

@@ -706,7 +706,7 @@ function displayNFLGames(games) {
     if (liveCount) {
         const h = document.createElement('div');
         h.className = 'nfl-gameday-head';
-        h.innerHTML = `<span class="nlg-livebadge">● LIVE NOW</span> ${liveCount} game${liveCount > 1 ? 's' : ''} in progress`;
+        h.innerHTML = `${GameKit.statePill('live', 'Live now')} ${liveCount} game${liveCount > 1 ? 's' : ''} in progress`;
         fragment.appendChild(h);
     }
     if (hasToday && hasRest) {
@@ -757,7 +757,6 @@ function _createNFLGameCard(game, isTopLeverage) {
     const as = game.awayTeam.score;
     const hasScore = game.isFinal || game.isLive || hs > 0 || as > 0;
 
-    const statusCls = game.isFinal ? 'game-status--final' : game.isLive ? 'game-status--live' : 'game-status--sched';
 
     let dateStr = '';
     if (game.date) {
@@ -849,7 +848,7 @@ function _createNFLGameCard(game, isTopLeverage) {
         ${ghostHtml}
         <div class="game-card-header">
             <span class="game-date">${dateStr}${game.broadcast ? ` · ${_escHtml(game.broadcast)}` : ''}</span>
-            <span class="game-status ${statusCls}">${game.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(_cardStatusLabel(game))}</span>
+            ${GameKit.statePill(game.isLive ? 'live' : game.isFinal ? 'final' : 'sched', _cardStatusLabel(game))}
         </div>
         ${isTopLeverage ? `<div class="game-badge game-badge--leverage">Biggest moment right now</div>` : ''}
         <div class="game-matchup">

@@ -36,6 +36,7 @@ const STATIC_ASSETS = [
     '/js/math.min.js',
     '/js/config.js',
     '/js/detailFrame.js',
+    '/js/gameKit.js',
     '/js/teamPage.js',
     '/js/achievements.js',
     '/js/schema.js',

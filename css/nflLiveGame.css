@@ -81,8 +81,6 @@
 @media (prefers-reduced-motion: reduce) {
     .nlg-critical, .nlg-critical-body { animation: none; }
 }
-.nlg-livebadge { color: var(--color-live); font-weight: 800; font-size: var(--text-xs); letter-spacing: 0.08em; animation: nlgpulse 1.4s ease-in-out infinite; }
-@keyframes nlgpulse { 50% { opacity: 0.35; } }
 /* D-118 Idea 1 -- sticky score header. Same sticky offset expression
    .nlg-side already uses (css/nflLiveGame.css, verified before reuse, not
    guessed) -- pinned directly under the site's own sticky header stack.
@@ -116,20 +114,20 @@
    true, not an animation. */
 .nlg-score--battle { border-color: var(--color-warn-border); background: var(--color-warn-subtle); }
 .nlg-team { display: flex; flex-direction: column; align-items: center; gap: var(--space-0-5); background: none; border: none; border-top: 3px solid var(--tc); cursor: pointer; color: var(--text-primary); border-radius: var(--radius); padding: var(--space-2) var(--space-1); }
-.nlg-team img { width: 52px; height: 52px; object-fit: contain; }
+/* Logos are never naked on a surface (DESIGN.md invariant #5): one neutral chip. */
+.nlg-team img { width: 52px; height: 52px; object-fit: contain; box-sizing: border-box; padding: var(--space-2); border-radius: 50%; background: var(--bg-subtle); }
 .nlg-team-abbr { font-weight: 800; font-size: var(--text-base); }
 .nlg-team-name { font-size: var(--text-xs); color: var(--text-muted); }
 .nlg-team-rec { font-size: var(--text-2xs); color: var(--text-subtle); }
-.nlg-team-score { font-size: var(--text-3xl); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.nlg-team-score--win { color: var(--accent); }
+.nlg-team-score { font-family: var(--font-mono); font-size: var(--text-3xl); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; color: var(--text-primary); }
+.nlg-team-score--loss { color: var(--text-muted); }
 .nlg-center { text-align: center; }
 .nlg-status { font-size: var(--text-sm); font-weight: 700; color: var(--text-secondary); }
-.nlg-status--live { color: var(--color-live); }
 .nlg-vs { font-size: var(--text-xs); color: var(--text-subtle); margin-top: var(--space-1); }
 /* Kickoff countdown (2026-09-09) -- accent color so it reads as the one
    live-ish, anticipatory number on an otherwise static pregame header,
    without borrowing --color-live (that's reserved for an actually-live
-   game's own badge, .nlg-status--live/.nlg-livebadge just above). */
+   game's own state pill, GameKit.statePill). */
 .nlg-countdown { font-size: var(--text-xs); font-weight: 700; color: var(--accent); margin-top: var(--space-0-5); }
 .nlg-situation { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); justify-content: center; background: color-mix(in srgb, var(--color-live) 8%, transparent); border: 1px solid color-mix(in srgb, var(--color-live) 30%, transparent); border-radius: var(--radius); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-4); font-size: var(--text-sm); }
 /* Tension cue -- situation flash: fires once per genuine down/distance/
@@ -165,11 +163,6 @@
    started and ended. */
 .nlg-drive-bar { flex-basis: 100%; position: relative; height: 4px; margin-top: var(--space-2); background: var(--border-default); border-radius: var(--radius-full); cursor: default; }
 .nlg-drive-bar-fill { position: absolute; top: 0; bottom: 0; border-radius: var(--radius-full); opacity: 0.85; }
-.nlg-ls { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.nlg-ls th, .nlg-ls td { text-align: center; padding: var(--space-2) var(--space-2); font-variant-numeric: tabular-nums; }
-.nlg-ls thead th { color: var(--text-muted); font-size: var(--text-2xs); text-transform: uppercase; border-bottom: 1px solid var(--border-default); }
-.nlg-ls-team { text-align: left !important; font-weight: 700; color: var(--text-primary); }
-.nlg-ls-total { font-weight: 800; color: var(--text-primary); }
 .nlg-plays { padding: 0 var(--space-2) var(--space-2); display: flex; flex-direction: column; gap: var(--space-1); }
 .nlg-play { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) var(--space-2); border-radius: var(--radius); background: var(--bg-raised); font-size: var(--text-sm); }
 .nlg-play img { width: 18px; height: 18px; object-fit: contain; }
@@ -200,7 +193,8 @@
 .nlg-bx-head span:not(:first-child), .nlg-bx-row span:not(.nlg-bx-name) { flex: 1 1 0; min-width: 0; text-align: right; }
 .nlg-bx-name { color: var(--text-primary); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: left; }
 @media (min-width: 640px) { .nlg-bx-head span:first-child, .nlg-bx-name { flex-basis: 112px; } }
-.nlg-loading, .nlg-empty { text-align: center; padding: var(--space-12) var(--space-4); color: var(--text-muted); }
+.nlg-loading { padding-top: var(--space-4); }
+.nlg-empty { text-align: center; padding: var(--space-12) var(--space-4); color: var(--text-muted); }
 
 /* Basketball box score (js/bballLiveGame.js) has ~14 flat stat columns in one
    table, wider than any single NFL stat group (passing/rushing/receiving max
@@ -388,7 +382,6 @@
 /* -- D-080 Phase 1: topbar, always-visible header, tabs, sidebar, game flow -- */
 .nlg-topbar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; }
 .nlg-header { margin: var(--space-2) 0 var(--space-4); }
-.nlg-livebadge { margin-left: var(--space-2); }
 
 .nlg-layout { display: grid; grid-template-columns: 1fr 300px; gap: var(--space-4); align-items: start; }
 .nlg-main { min-width: 0; }

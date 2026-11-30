@@ -507,7 +507,6 @@ function _renderNCAAFScoresNav() {
 function _ncaafGameCard(g) {
     const hs = g.homeTeam.score, as = g.awayTeam.score;
     const hasScore = g.isFinal || g.isLive || hs > 0 || as > 0;
-    const statusCls = g.isFinal ? 'game-status--final' : g.isLive ? 'game-status--live' : 'game-status--sched';
 
     let dateStr = '';
     if (g.date) {
@@ -568,7 +567,7 @@ function _ncaafGameCard(g) {
         ${ghostHtml}
         <div class="game-card-header">
             <span class="game-date">${_escHtml(dateStr)}${g.broadcast ? ` · ${_escHtml(g.broadcast)}` : ''}</span>
-            <span class="game-status ${statusCls}">${g.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(_cardStatusLabel(g))}</span>
+            ${GameKit.statePill(g.isLive ? 'live' : g.isFinal ? 'final' : 'sched', _cardStatusLabel(g))}
         </div>
         <div class="game-matchup">
             ${teamBlock(g.awayTeam, g.awayTeam.winner)}
@@ -614,7 +613,7 @@ async function displayNCAAFScores(opts = {}) {
 
         const liveCount = games.filter(g => g.isLive).length;
         const liveHead = liveCount
-            ? `<div class="nfl-gameday-head" style="grid-column:1/-1"><span class="nlg-livebadge">● LIVE NOW</span> ${liveCount} game${liveCount > 1 ? 's' : ''} in progress</div>`
+            ? `<div class="nfl-gameday-head" style="grid-column:1/-1">${GameKit.statePill('live', 'Live now')} ${liveCount} game${liveCount > 1 ? 's' : ''} in progress</div>`
             : '';
         const rank = (game) => game.isLive ? 0 : (!game.isFinal ? 1 : 2);
         const ordered = games.slice().sort((a, b) => rank(a) - rank(b));

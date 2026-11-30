@@ -4141,3 +4141,19 @@ The run book's own 36-hour rule wouldn't have flagged it. `tools/desk/RUNBOOK.md
 **Also fixed: home section headers overflowed at phone width.** Measured with real 390px device emulation (CDP `setDeviceMetricsOverride`, not a window resize, so this is not the 2026-09-08 tooling false positive): with games live, the Today's Games header's "N LIVE" badge pushed the page to 425px. `.home-section-hdr` now wraps; the title and badge don't break mid-word. Same check on this branch: 390/390.
 
 **Not changed:** the D-157 full-page critical-moment overlay (owner-directed) is a candidate for the same review but was not in the approved scope.
+
+## D-217 — Phase 2 of the UI/UX pass: one game-center kit, the drift subtracted (2026-11-30)
+
+**Context:** the Phase 0 audit found the four game-center viewers drawing the same things four ways: three live badges, three winning-score colors, scores in sans, bare 52px logos, a text-only MLB header, three copy-pasted linescores plus MLB's own grid, copy-pasted win-probability charts, "Loading game…" placeholders that looked nothing like the page, and error copy that said only "Couldn't load". The owner asked for a cohesion pass ("subtraction: fewer, better components").
+
+**Scope call (flagged to the owner):** not a TeamPage-style registration shell. Rewriting four viewers (NFL alone is 2,500 lines with field, break-card and fantasy logic no other sport has) with MLB in its offseason and no live MLB game to verify against would ship regressions. Instead the parts a reader compares across sports moved into one kit; each viewer keeps its own data logic. A full shell remains a recommended follow-up.
+
+**Decision — `js/gameKit.js` (`GameKit`, loads after `detailFrame.js`, names no sport):**
+- `statePill(state, label)` / `statusLine(espnState, text)`: the score card's `.hgc-pill` recipe is the one state badge. Moved onto it: the NFL/NCAAF/basketball header "● LIVE" glyph, the MLB game-center badge (and its poll-time updates), the MLB/NFL/NCAAF grid-card `.game-status` badges, the team page's solid-pink `.tp-live`, the scorecard's live badge and the NFL/NCAAF "LIVE NOW" scores headers. NHL (preview) untouched.
+- `linescore({labels, rows, totalLabels, active})`: one mono table for all five sports (MLB keeps R/H/E and the active inning). The NFL/NCAAF/basketball copies and MLB's div grid and their CSS are deleted. An unplayed period reads an en dash everywhere.
+- `wpCard({series, ...})`: one renderer for the viewers that only have ESPN's series (NCAAF, basic basketball); the two copies are gone. The current value is mono text, not a team color, and names its source. `pct(v)` renders >99/<1, now also used by every NFL WP readout ("LV 100%" was on screen).
+- `skeleton()`: one game-center loading layout (header, tabs, main, sidebar) replacing the three single-bar "Loading game…" placeholders.
+- `empty({title, detail, action, error})`: one empty/error voice. `ErrorHandler.renderErrorState` (the shared "Something went wrong" title, which also wrote the error message unescaped) and `renderEmptyState` now render through it, as do the three viewer load failures, the MLB team-detail failure, Game Prep and the three MLB "No data available" leaderboard states (now "No qualified players yet" with the threshold and the way out). The last two "Something went wrong" strings (sign-in, Sleeper lookup) say what failed.
+- Header treatment, CSS only: scores mono everywhere; the winner in text-primary and a final's loser muted (was green on MLB, ice on the others); logos in a neutral chip (DESIGN.md invariant #5). MLB's header gains team logos. TB joins the `darkSafe` light-chip list (its navy mark vanished on dark surfaces, cards included).
+
+Tests: `tests/gameKit.test.js`.

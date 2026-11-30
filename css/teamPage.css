@@ -24,7 +24,6 @@
 .tp-logo--md { width: 52px; height: 52px; }
 .tp-logo--sm { width: 22px; height: 22px; border-radius: 50%; }
 
-.tp-live { display: inline-block; padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-full); background: var(--color-live); color: var(--text-primary); font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; }
 
 /* Next Game hero */
 .tp-hero { cursor: pointer; transition: border-color 140ms ease-out; }

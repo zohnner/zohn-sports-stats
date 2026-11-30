@@ -155,19 +155,13 @@ class ErrorHandler {
      */
     static renderErrorState(container, error, retryFn = null) {
         const message = error instanceof Error ? error.message : String(error);
-
-        container.innerHTML = `
-            <div class="error-state">
-                <div class="error-state-icon">${_iconSvg('warning', 36)}</div>
-                <h3 class="error-state-title">Something went wrong</h3>
-                <p class="error-state-message">${message}</p>
-                ${retryFn ? '<button class="retry-btn">↺ Try Again</button>' : ''}
-            </div>
-        `;
-
-        if (retryFn) {
-            container.querySelector('.retry-btn').addEventListener('click', retryFn);
-        }
+        container.innerHTML = GameKit.empty({
+            error: true,
+            title: "Couldn't load this view",
+            detail: message ? `The request failed: ${message}.` : 'The request failed.',
+            action: retryFn ? { label: 'Try again' } : null,
+        });
+        if (retryFn) container.querySelector('.gk-empty-action').addEventListener('click', retryFn);
     }
 
     /**
@@ -176,17 +170,8 @@ class ErrorHandler {
      * @param {string} title
      * @param {string} icon
      */
-    // Neutral glyph for all empty states — emoji reads as template residue
-    // on a broadcast-grade surface (Kael, de-AI pass round 2).
-    static EMPTY_GLYPH = '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true" style="opacity:0.5"><circle cx="12" cy="12" r="9"/><path d="M6.5 5.5c2 1.8 3.2 4 3.2 6.5s-1.2 4.7-3.2 6.5M17.5 5.5c-2 1.8-3.2 4-3.2 6.5s1.2 4.7 3.2 6.5"/></svg>';
-
     static renderEmptyState(container, title = 'No results found', icon = null) {
-        container.innerHTML = `
-            <div class="empty-state">
-                <div class="empty-state-icon">${icon && String(icon).startsWith('<') ? icon : ErrorHandler.EMPTY_GLYPH}</div>
-                <p class="empty-state-title">${title}</p>
-            </div>
-        `;
+        container.innerHTML = GameKit.empty({ title });
     }
 
     /**

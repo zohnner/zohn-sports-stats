@@ -69,7 +69,7 @@ const _MLB_COLORS_BASE = {
     'BAL': { primary: '#DF4601', secondary: '#000000' },
     'BOS': { primary: '#BD3039', secondary: '#0C2340' },
     'NYY': { primary: '#132448', secondary: '#C4CED3', darkSafe: true },
-    'TB':  { primary: '#092C5C', secondary: '#8FBCE6' },
+    'TB':  { primary: '#092C5C', secondary: '#8FBCE6', darkSafe: true },
     'TOR': { primary: '#134A8E', secondary: '#E8291C' },
     // American League Central
     'CWS': { primary: '#27251F', secondary: '#C4CED3' },
@@ -3199,7 +3199,7 @@ function displayMLBGames(games, dateStr, offset) {
     gamesWrap.style.cssText = 'max-width:900px;margin:0 auto;';
 
     if (!games || games.length === 0) {
-        gamesWrap.innerHTML = `<div class="empty-state"><div class="empty-state-icon">${ErrorHandler.EMPTY_GLYPH}</div><p class="empty-state-title">No MLB games scheduled for ${label}</p></div>`;
+        gamesWrap.innerHTML = GameKit.empty({ title: `No MLB games scheduled for ${label}`, detail: 'Pick another date above. In the offseason the schedule stays empty until spring training.' });
     } else {
         games.forEach(game => gamesWrap.appendChild(_createMLBGameCard(game)));
     }
@@ -3256,7 +3256,6 @@ function _createMLBGameCard(game) {
     const status    = game.status?.detailedState || 'Scheduled';
     const isFinal   = status === 'Final';
     const isLive    = game.status?.abstractGameState === 'Live';
-    const statusCls = isFinal ? 'game-status--final' : isLive ? 'game-status--live' : 'game-status--sched';
 
     // Enrich status label: inning for live, ET time for scheduled
     let statusLabel = status;
@@ -3301,7 +3300,7 @@ function _createMLBGameCard(game) {
     card.innerHTML = `
         <div class="game-card-header">
             <span class="game-date">${dateStr}</span>
-            <span class="game-status ${statusCls}">${isLive ? '<span class="live-dot"></span>' : ''}${statusLabel}</span>
+            ${GameKit.statePill(isLive ? 'live' : isFinal ? 'final' : 'sched', statusLabel)}
         </div>
         <div class="game-matchup">
             <div class="game-team ${awayWon ? 'game-team--winner' : ''}" data-team-id="${awayTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${awayTeam.name || awayAbbr}">
@@ -3932,14 +3931,12 @@ async function showMLBTeamDetail(teamId, push = true) {
         }
     } catch (err) {
         Logger.error('Failed to load MLB team detail', err, 'MLB');
-        grid.innerHTML = `
-            <div class="error-state">
-                <div class="error-state-icon">!</div>
-                <h3 class="error-state-title">Failed to Load Team</h3>
-                <p class="error-state-message">${err.message}</p>
-                <button class="retry-btn" onclick="backToMLBTeams()">← Back to Teams</button>
-            </div>
-        `;
+        grid.innerHTML = GameKit.empty({
+            error: true,
+            title: "Couldn't load this team",
+            detail: `The MLB Stats API request failed: ${err.message}.`,
+            action: { label: 'Back to teams', onclick: 'backToMLBTeams()' },
+        });
     }
 }
 
@@ -5078,7 +5075,7 @@ function displayMLBLeaderboards() {
         }
 
         if (sorted.length === 0) {
-            list.innerHTML = `<p style="color:var(--color-text-muted);padding:1.5rem;text-align:center;font-size:var(--text-sm)">No data available</p>`;
+            list.innerHTML = GameKit.empty({ title: 'No qualified players yet', detail: 'Nobody meets the qualifying minimum for this stat. Lower the minimum-games filter above, or check back as the season builds.' });
         } else {
             sorted.slice(0, MLB_LB_INIT).forEach((split, i) => {
                 list.appendChild(_buildMLBLeaderboardRow(split, i));
@@ -5194,7 +5191,7 @@ function displayMLBLeaderboards() {
             };
 
             if (sorted.length === 0) {
-                list.innerHTML = `<p style="color:var(--color-text-muted);padding:1.5rem;text-align:center;font-size:var(--text-sm)">No data available</p>`;
+                list.innerHTML = GameKit.empty({ title: 'No qualified players yet', detail: 'Nobody meets the qualifying minimum for this stat. Lower the minimum-games filter above, or check back as the season builds.' });
             } else {
                 sorted.slice(0, MLB_LB_INIT).forEach((r, i) => list.appendChild(_buildSavantRow(r, i)));
                 const extra = sorted.slice(MLB_LB_INIT);
@@ -5355,7 +5352,7 @@ function displayMLBLeaderboards() {
                 };
 
                 if (sorted.length === 0) {
-                    list.innerHTML = `<p style="color:var(--text-muted);padding:1.5rem;text-align:center;font-size:var(--text-sm)">No data available</p>`;
+                    list.innerHTML = GameKit.empty({ title: 'No qualified players yet', detail: 'Nobody meets the qualifying minimum for this stat. Lower the minimum-games filter above, or check back as the season builds.' });
                 } else {
                     sorted.slice(0, 10).forEach((r, i) => list.appendChild(_buildPitcherSavantRow(r, i)));
                 }
@@ -6636,12 +6633,12 @@ async function displayGamePrep() {
         games = (data.dates || []).flatMap(d => d.games || []);
     } catch (err) {
         Logger.warn('Game prep schedule fetch failed', err, 'MLB');
-        grid.innerHTML = `<div class="empty-state"><div class="empty-state-icon">${ErrorHandler.EMPTY_GLYPH}</div><p class="empty-state-title">Could not load today's schedule</p><button class="btn-ghost" style="margin-top:0.75rem" onclick="displayGamePrep()">Try again</button></div>`;
+        grid.innerHTML = GameKit.empty({ error: true, title: "Couldn't load today's schedule", detail: "The MLB Stats API didn't answer. Game Prep needs today's schedule to build matchups.", action: { label: 'Try again', onclick: 'displayGamePrep()' } });
         return;
     }
 
     if (!games.length) {
-        grid.innerHTML = `<div class="prep-page-wrap"><h1 class="prep-page-title">Game Prep</h1><div class="empty-state"><div class="empty-state-icon">${ErrorHandler.EMPTY_GLYPH}</div><p class="empty-state-title">No games scheduled today</p><p style="color:var(--text-muted);font-size:var(--text-sm)">${todayStr}</p></div></div>`;
+        grid.innerHTML = `<div class="prep-page-wrap"><h1 class="prep-page-title">Game Prep</h1>${GameKit.empty({ title: 'No MLB games scheduled today', detail: `${todayStr}. Game Prep builds matchups from the day's probable pitchers once there is a slate.` })}</div>`;
         return;
     }
 

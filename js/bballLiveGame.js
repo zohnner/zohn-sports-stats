@@ -124,7 +124,7 @@ async function _blgShow(sport, eventId) {
     if (window.setBreadcrumb) setBreadcrumb(cfg.scoresView, 'Game');
     if (isNewGame) {
         grid.className = 'player-detail-container'; grid.style.cssText = '';
-        grid.innerHTML = `<div class="nlg-loading"><div class="skeleton-line" style="height:48px;width:60%;margin:3rem auto"></div><p style="text-align:center;color:var(--text-muted)">Loading game…</p></div>`;
+        grid.innerHTML = `<div class="nlg-loading nlg-wrap">${GameKit.skeleton()}</div>`;
     }
     try {
         const data = await cfg.fetchSummary(eventId);
@@ -134,7 +134,7 @@ async function _blgShow(sport, eventId) {
         if (cfg.gameCenter) _bgcEnsureTicker();
     } catch (err) {
         if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, () => _blgShow(sport, eventId), { tag: cfg.label, title: 'Failed to Load Game' });
-        else grid.innerHTML = `<div class="nlg-empty"><p>Couldn't load this game.</p><button class="md-btn" onclick="navigateTo('${cfg.scoresView}')">Back to scores</button></div>`;
+        else grid.innerHTML = `<div class="nlg-wrap">${GameKit.empty({ error: true, title: "Couldn't load this game", detail: "The game feed didn't answer. Scores still update on the scores page; this page will load once the feed is back.", action: { label: 'Back to scores', onclick: `navigateTo('${cfg.scoresView}')` } })}</div>`;
         if (window.Logger) Logger.warn(cfg.label + ' summary failed', err, cfg.label.toUpperCase());
     }
 }
@@ -273,7 +273,7 @@ function _blgRenderHeader(comp, home, away) {
             <span class="nlg-team-abbr">${c.rank ? `#${_escHtml(String(c.rank))} ` : ''}${_escHtml(t.abbreviation || '')}</span>
             <span class="nlg-team-name">${_escHtml(t.shortDisplayName || t.name || t.displayName || '')}</span>
             ${rec ? `<span class="nlg-team-rec">${_escHtml(rec)}</span>` : ''}
-            <span class="nlg-team-score ${won ? 'nlg-team-score--win' : ''}">${c.score != null ? c.score : ''}</span>
+            <span class="nlg-team-score ${won ? 'nlg-team-score--win' : state === 'post' ? 'nlg-team-score--loss' : ''}">${c.score != null ? c.score : ''}</span>
         </div>`;
     };
 
@@ -281,7 +281,7 @@ function _blgRenderHeader(comp, home, away) {
         <div class="nlg-score ${live ? 'nlg-score--live' : ''}">
           ${teamBlock(away, 'away', true)}
           <div class="nlg-center">
-            <div class="nlg-status ${live ? 'nlg-status--live' : ''}">${_escHtml(statusText)}${live ? ' <span class="nlg-livebadge">● LIVE</span>' : ''}</div>
+            <div class="nlg-status">${GameKit.statusLine(state, statusText)}</div>
             <div class="nlg-vs">@</div>
           </div>
           ${teamBlock(home, 'home', false)}
@@ -435,13 +435,8 @@ function _blgLinescore(data, comp, home, away) {
     const h = ls(home), a = ls(away);
     const n = Math.max(h.length, a.length);
     if (!n) return '';
-    const labels = _blgPeriodLabels(data, n);
-    const row = (c, arr) => `<tr><td class="nlg-ls-team">${_escHtml((c.team || {}).abbreviation || '')}</td>
-        ${labels.map((_, i) => `<td>${arr[i] != null ? arr[i] : '-'}</td>`).join('')}
-        <td class="nlg-ls-total">${c.score != null ? c.score : ''}</td></tr>`;
-    return `<div class="nlg-card"><table class="nlg-ls">
-        <thead><tr><th></th>${labels.map(q => `<th>${q}</th>`).join('')}<th>T</th></tr></thead>
-        <tbody>${row(away, a)}${row(home, h)}</tbody></table></div>`;
+    const row = (c, arr) => ({ abbr: (c.team || {}).abbreviation || '', cells: arr, totals: [c.score] });
+    return GameKit.linescore({ labels: _blgPeriodLabels(data, n), rows: [row(away, a), row(home, h)] });
 }
 
 // Injuries[] confirmed present+populated on WNBA (ESPN's own league-wide feed)
@@ -625,36 +620,13 @@ function _blgSidebarHtml(data, comp, home, away) {
 // = {homeWinPercentage, tiePercentage, playId}, live-verified present and
 // populated (395/412 entries) on both basketball sports' /summary.
 function _blgWinProbability(data, home, away) {
-    const wp = (data.winprobability || []).filter(w => typeof w.homeWinPercentage === 'number');
-    if (wp.length < 2) return '';
-    const homeAbbr = (home.team || {}).abbreviation || '';
-    const awayAbbr = (away.team || {}).abbreviation || '';
-    const { home: hColor, away: aColor } = _blgMatchupColors(home.team, away.team);
-    const n = wp.length;
-    const w = 220, hgt = 56, pad = 4;
-    const midY = hgt / 2;
-    const xFor = (i) => pad + (i / (n - 1)) * (w - pad * 2);
-    const yFor = (pct) => pad + (1 - pct) * (hgt - pad * 2);
-    const pts = wp.map((p, i) => `${xFor(i).toFixed(1)},${yFor(p.homeWinPercentage).toFixed(1)}`).join(' ');
-    const cur = wp[n - 1].homeWinPercentage;
-    const curAbbr = cur >= 0.5 ? homeAbbr : awayAbbr;
-    const curColor = cur >= 0.5 ? hColor : aColor;
-    const curVal = Math.round((cur >= 0.5 ? cur : 1 - cur) * 100);
-    return `<div class="nlg-side-card"><h3 class="nlg-side-title">Win Probability</h3>
-        <svg class="nlg-wp-svg" viewBox="0 0 ${w} ${hgt}" preserveAspectRatio="none">
-            <defs>
-                <clipPath id="blg-wp-clip-above"><rect x="0" y="0" width="${w}" height="${midY}"/></clipPath>
-                <clipPath id="blg-wp-clip-below"><rect x="0" y="${midY}" width="${w}" height="${hgt - midY}"/></clipPath>
-            </defs>
-            <line x1="${pad}" y1="${midY}" x2="${w - pad}" y2="${midY}" stroke="var(--border-subtle)" stroke-width="1" stroke-dasharray="3,3"/>
-            <polyline points="${_escHtml(pts)}" fill="none" stroke="${_escHtml(hColor)}" stroke-width="2" clip-path="url(#blg-wp-clip-above)"/>
-            <polyline points="${_escHtml(pts)}" fill="none" stroke="${_escHtml(aColor)}" stroke-width="2" clip-path="url(#blg-wp-clip-below)"/>
-        </svg>
-        <div class="nlg-wp-legend">
-            <span style="color:${_escHtml(curColor)}">${_escHtml(curAbbr)} ${curVal}%</span>
-            <span class="pct-caption">Win probability</span>
-        </div>
-    </div>`;
+    const { home: homeColor, away: awayColor } = _blgMatchupColors(home.team, away.team);
+    return GameKit.wpCard({
+        id: 'blg-wp',
+        series: (data.winprobability || []).map(w => w.homeWinPercentage),
+        homeAbbr: (home.team || {}).abbreviation || '', awayAbbr: (away.team || {}).abbreviation || '',
+        homeColor, awayColor,
+    });
 }
 
 // Same guard as NFL's _nlgSidebarLeaders (D-105/D-134): a team block is
