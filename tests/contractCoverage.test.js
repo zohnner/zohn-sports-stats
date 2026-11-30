@@ -145,6 +145,46 @@ test('planted fault: a game row is one stat short (every later column reads off 
     assert.match(r.failures.join('\n'), /event 401909971 has 13 stats for 14 labels/);
 });
 
+test('an NCAAB story citing an athlete game log is under contract', () => {
+    const ncaab = sports.find(s => s.sport === 'ncaab').contracts;
+    const c = cov.classify('https://site.web.api.espn.com/apis/common/v3/sports/basketball/mens-college-basketball/athletes/5103630/gamelog?season=2027', ncaab);
+    assert.deepEqual(c, { state: 'covered', contract: 'ncaab-athlete-gamelog' });
+});
+
+// ESPN labels NCAAB's season type "2026-27 Season", not "Regular Season".
+const ncaabGamelog = () => ({ ...gamelog(), seasonTypes: [{ ...gamelog().seasonTypes[0], displayName: '2026-27 Season' }] });
+
+test('NCAAB game log: the real shape passes', async () => {
+    assert.equal((await run('ncaab-athlete-gamelog', ncaabGamelog())).status, 'pass');
+});
+
+test('planted fault: an NCAAB game row with no dated event', async () => {
+    const g = ncaabGamelog();
+    delete g.events[401909971].gameDate;
+    const r = await run('ncaab-athlete-gamelog', g);
+    assert.equal(r.status, 'fail');
+    assert.match(r.failures.join('\n'), /event 401909971 has no date/);
+});
+
+// Two games: the newest (a 38-point game) is the one season totals may not count yet.
+const twoGames = () => {
+    const g = gamelog();
+    g.events[401910054] = { gameDate: '2026-11-29T21:00:00.000+00:00', opponent: { abbreviation: 'MEM' } };
+    g.seasonTypes[0].categories[0].events.push({ eventId: '401910054', stats: ['36', '12-24', '50.0', '4-10', '40.0', '10-12', '83.3', '6', '7', '0', '1', '3', '4', '38'] });
+    return g;
+};
+
+test('NBA game log: season totals one finished game behind still pass', async () => {
+    assert.equal((await run('nba-athlete-gamelog', twoGames())).status, 'pass');
+    assert.equal((await run('nba-athlete-gamelog', twoGames(), { ...CTX, core: { games: 2, points: 70, doubleDoubles: 0 } })).status, 'pass');
+});
+
+test('planted fault: NBA game-log totals that disagree beyond the newest game', async () => {
+    const r = await run('nba-athlete-gamelog', twoGames(), { ...CTX, core: { games: 1, points: 30, doubleDoubles: 0 } });
+    assert.equal(r.status, 'fail');
+    assert.match(r.failures.join('\n'), /points: game log gives 70, season totals say 30/);
+});
+
 test('planted fault: an NBA box score whose keys no longer start minutes, points', async () => {
     const keys = ['minutes', 'points', 'rebounds', 'assists'];
     const side = k => ({ statistics: [{ keys: k, athletes: [{ athlete: { id: '1', displayName: 'A' }, stats: k.map(() => '1') }] }] });

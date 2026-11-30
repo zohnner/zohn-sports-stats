@@ -258,13 +258,21 @@ module.exports = {
                 // (js/bballGameMath.js, the code readers run) against ESPN's season
                 // totals for the same player. Minutes are left out: ESPN rounds
                 // them per game in one feed and per season in the other.
+                // ESPN's season totals can trail the game log by the game that
+                // just finished (2026-11-29: the log had a final the totals did
+                // not count yet), so totals that match once the newest game is
+                // set aside pass. Any other difference still fails.
                 L.predicate('the site game-log totals match ESPN season totals', (data, ctx) => {
                     if (!ctx.core) return 'no season totals to compare against';
-                    const s = siteMath().gameLogSummary(siteMath().gameLog(data));
+                    const rows = siteMath().gameLog(data);
+                    const s = siteMath().gameLogSummary(rows);
                     if (!s) return 'the site math found no regular-season games';
-                    const bad = ['games', 'points', 'doubleDoubles'].filter(k => s[k] !== ctx.core[k])
-                        .map(k => `${k}: game log gives ${s[k]}, season totals say ${ctx.core[k]}`);
-                    return bad.length ? bad.join('; ') : null;
+                    const diff = sum => ['games', 'points', 'doubleDoubles'].filter(k => !sum || sum[k] !== ctx.core[k]);
+                    const bad = diff(s);
+                    if (!bad.length) return null;
+                    const newest = rows.reduce((a, r) => (r.date > a.date ? r : a), rows[0]);
+                    if (!diff(siteMath().gameLogSummary(rows.filter(r => r !== newest))).length) return null;
+                    return bad.map(k => `${k}: game log gives ${s[k]}, season totals say ${ctx.core[k]}`).join('; ');
                 }),
             ],
         },
