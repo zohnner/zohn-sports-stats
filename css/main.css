@@ -1638,8 +1638,9 @@ main {
 
 .home-section-hdr {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--space-3);
+    gap: var(--space-1) var(--space-3);
     margin-bottom: var(--space-4);
 }
 .home-section-title {
@@ -1648,6 +1649,7 @@ main {
     font-weight: 700;
     color: var(--text-primary);
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 .home-section-date {
     font-size: var(--text-xs);
@@ -3408,6 +3410,7 @@ a:focus:not(:focus-visible),
     border-radius: var(--radius-full);
     letter-spacing: 0.04em;
     text-transform: uppercase;
+    white-space: nowrap;
 }
 .home-live-badge::before {
     content: '';
