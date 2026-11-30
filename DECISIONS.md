@@ -4112,3 +4112,10 @@ The run book's own 36-hour rule wouldn't have flagged it. `tools/desk/RUNBOOK.md
 **Guard:** `tests/newsletter.test.js` (14 tests): email validation, hashed tokens, double opt-in, no membership leak, cooldown, Resend failure, GET never changes state, one-click unsubscribe, resubscribe, stale tokens, fail-closed, and a planted fault (a GET that confirmed on load).
 
 **Also fixed here:** `.btn-primary` hardcoded `color: #fff`, a pre-rebrand literal. On D-212's light ice accent it measured 1.92:1 in the dark theme (WCAG wants 4.5:1). It now uses `--text-on-accent` (ink in dark, 10.22:1; white in light, unchanged at 5.68:1). Its only other user is the phone install prompt.
+
+## D-215 — The desk run names why a workflow failed (2026-11-29)
+
+**Found:** Contract Check failed every run from 2026-11-26 to 11-29. The desk brief flagged it each day but ended with "I did not read the log", because the run book asked only for each run's conclusion, time and link. The log named the cause from the first day: story coverage, three NCAAB stories citing an athlete game-log route no contract covered. Coverage failures open no `contract-drift` issue, so nothing else surfaced it. It was found in an interactive session on day four and fixed in #274.
+
+**Decision:** `tools/desk/RUNBOOK.md` step 1a. For each failed run, the desk run reads the failed job's log through `gh api` and writes the cause as one line in **Needs you**. For Contract Check, if the log can't be read, it runs `tools/contract-coverage.cjs`, which is offline and read-only. Log text is treated as data, at most three lines are quoted, and story slugs follow the run book's index rule. The run stays read-only: no re-runs, no fixes.
+
