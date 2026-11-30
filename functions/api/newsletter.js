@@ -13,7 +13,7 @@
 // who is on the list.
 import { verifyTurnstile } from './auth/_turnstile.js';
 
-export const SOURCES = new Set(['home', 'story', 'hub', 'about']);
+export const SOURCES = new Set(['home', 'story', 'hub', 'about', 'follow']);
 export const RESEND_COOLDOWN_MS = 10 * 60 * 1000;
 const SITE = 'https://sportstrata.cc';
 const EMAIL_RE = /^[^\s@<>()[\]",;:\\]{1,64}@[a-z0-9-]+(\.[a-z0-9-]+)*\.[a-z]{2,24}$/;

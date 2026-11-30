@@ -8,6 +8,7 @@
 // Unknown slug → the shell with HTTP 404. Any other error → the plain shell.
 import core from '../tools/stories/story-core.cjs';
 import { shell, rawShell } from './_shell.js';
+import clipsCore from '../tools/clips/clips-core.cjs';
 import { readStories, readAllStories, isPublished, retiredStoryTarget, siblingStories, storyListHtml, STORY_SPORT_IDS } from './_storyLinks.js';
 
 function esc(s) {
@@ -18,6 +19,21 @@ function esc(s) {
 function setAttr(html, re, value) {
     return html.replace(re, (_, open, close) => `${open}${value}${close}`);
 }
+// content/clips.json (D-220), or null: a missing or bad file costs the page its
+// clips rail, nothing else.
+async function readClips(env, url) {
+    try {
+        const r = await env.ASSETS.fetch(new URL('/content/clips.json', url));
+        return r.ok ? await r.json() : null;
+    } catch (_) { return null; }
+}
+
+// The story's own clip first, then clips about its teams; '' when none.
+export function storyClipsHtml(reg, sport, slug, teams) {
+    const picked = clipsCore.pickClips(reg, { story: `${sport}/${slug}`, teams: Array.isArray(teams) ? teams : [], sport, limit: 3 });
+    return clipsCore.clipsRailHtml(picked, { heading: 'Clips on TikTok', utm: 'story' });
+}
+
 async function notFound(env, url) {
     const html = await (await rawShell(env, url)).text();
     return new Response(html, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
@@ -121,6 +137,7 @@ export async function renderStoryPage(context, sport) {
             storyListHtml(siblings, `More ${label} stories`, { sport, more: false }) +
             `<p class="ss-story__more">More stories: ${sportLinks(everySport, null).reverse().join(' · ')} · <a href="/${sport}">${label} Home</a></p>` +
             `</article>` +
+            storyClipsHtml(await readClips(env, request.url), sport, slug, meta.teams) +
             `<div class="newsletter-card" data-newsletter-source="story"></div>`;
 
         const html = await (await rawShell(env, request.url)).text();

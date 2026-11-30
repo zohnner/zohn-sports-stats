@@ -1,0 +1,5 @@
+{"events":[
+ {"date":"2026-11-27T01:15Z","competitions":[{"competitors":[{"team":{"displayName":"Pittsburgh Steelers","shortDisplayName":"Steelers","abbreviation":"PIT"}},{"team":{"displayName":"Baltimore Ravens","shortDisplayName":"Ravens","abbreviation":"BAL"}}]}]},
+ {"date":"2026-11-29T18:00Z","competitions":[{"competitors":[{"team":{"displayName":"Detroit Lions","shortDisplayName":"Lions","abbreviation":"DET"}},{"team":{"displayName":"Chicago Bears","shortDisplayName":"Bears","abbreviation":"CHI"}}]}]},
+ {"date":"2026-12-01T01:20Z","competitions":[{"competitors":[{"team":{"displayName":"Kansas City Chiefs","shortDisplayName":"Chiefs","abbreviation":"KC"}},{"team":{"displayName":"Buffalo Bills","shortDisplayName":"Bills","abbreviation":"BUF"}}]}]}
+]}

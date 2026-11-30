@@ -1,0 +1,81 @@
+{
+  "_doc": "Tier-2 'show' sources for the clip scan (D-220). Not wired into the clip pipeline: that pipeline's own registry was not reachable from this repo or machine on 2026-11-30, so this file is self-describing and README.md maps each field. Flip `enabled` to switch a show on once the pipeline reads this file (or its fields are copied into the pipeline's registry). Channel ids verified live 2026-11-30 against each channel's YouTube RSS (all four had uploads that day). The heat monitor reads these feeds regardless of `enabled`, as a signal only.",
+  "tier": 2,
+  "kind": "show",
+  "updated": "2026-11-30",
+  "preference": "segment-uploads-over-full-vods",
+  "fullShowTitlePattern": "(?i)\\b(live from|full (show|episode)|hour \\d|(mon|tues|wednes|thurs|fri|satur|sun)day,? (january|february|march|april|may|june|july|august|september|october|november|december) \\d)",
+  "sources": [
+    {
+      "id": "pat-mcafee-show",
+      "name": "The Pat McAfee Show",
+      "tier": 2,
+      "kind": "show",
+      "enabled": false,
+      "sports": [
+        "nfl",
+        "ncaaf"
+      ],
+      "youtube": {
+        "handle": "@ThePatMcAfeeShow",
+        "channelId": "UCxcTeAKWJca6XyJ37_ZoKIQ",
+        "rss": "https://www.youtube.com/feeds/videos.xml?channel_id=UCxcTeAKWJca6XyJ37_ZoKIQ"
+      },
+      "guestWatch": "Big guests are announced ahead of the show. A star appearing the morning after a benching or firing is the predictable spike (the 2026-11-25 Rodgers segment is the case this exists for).",
+      "uploadPattern": "The full live stream posts as 'The Pat McAfee Show Live from …' (a full-show VOD); segments are separate uploads."
+    },
+    {
+      "id": "rich-eisen-show",
+      "name": "The Rich Eisen Show",
+      "tier": 2,
+      "kind": "show",
+      "enabled": false,
+      "sports": [
+        "nfl"
+      ],
+      "youtube": {
+        "handle": "@RichEisenShow",
+        "channelId": "UCqMtxjKnR7ySbEZSs2N-v0Q",
+        "rss": "https://www.youtube.com/feeds/videos.xml?channel_id=UCqMtxjKnR7ySbEZSs2N-v0Q"
+      },
+      "guestWatch": "Guest names lead the segment title ('ESPN's Marcus Spears: …'), so a watched name in a new upload title is a direct hit.",
+      "uploadPattern": "Mostly single segments, guest name first in the title."
+    },
+    {
+      "id": "the-herd",
+      "name": "The Herd with Colin Cowherd",
+      "tier": 2,
+      "kind": "show",
+      "enabled": false,
+      "sports": [
+        "nfl",
+        "ncaaf"
+      ],
+      "youtube": {
+        "handle": "@TheHerdwithColinCowherd",
+        "channelId": "UCFDidMd82mpDkKijLUqHp7A",
+        "rss": "https://www.youtube.com/feeds/videos.xml?channel_id=UCFDidMd82mpDkKijLUqHp7A"
+      },
+      "guestWatch": "Mostly monologue segments; guest interviews are titled with the guest.",
+      "_note": "Not @TheHerd: that handle is an unrelated gaming channel (checked 2026-11-30)."
+    },
+    {
+      "id": "dan-patrick-show",
+      "name": "The Dan Patrick Show",
+      "tier": 2,
+      "kind": "show",
+      "enabled": false,
+      "sports": [
+        "nfl",
+        "ncaaf"
+      ],
+      "youtube": {
+        "handle": "@TheDanPatrickShow",
+        "channelId": "UCORy0Yqzd8bVj2Gb4xyq6HA",
+        "rss": "https://www.youtube.com/feeds/videos.xml?channel_id=UCORy0Yqzd8bVj2Gb4xyq6HA"
+      },
+      "guestWatch": "Morning slot: the first show to air the day after a Sunday or Monday story.",
+      "_note": "Not @DanPatrickShow: that handle is a dead channel whose last upload is from 2011 (checked 2026-11-30)."
+    }
+  ]
+}

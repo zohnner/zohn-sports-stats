@@ -10,7 +10,7 @@
 // zero extra cost) — team pages previously had zero outbound links, so a crawler
 // that reached one had no way to discover any other page on the site.
 
-import { shell, rawShell } from '../../_shell.js';
+import { shell, rawShell, ogCardUrl, setOgImage } from '../../_shell.js';
 import { readStories, storiesForTeam, storyListHtml } from '../../_storyLinks.js';
 
 function esc(s) {
@@ -85,6 +85,7 @@ export async function onRequest(context) {
         // resolve from root at a deep path like /mlb/team/nyy — otherwise CSS/JS 404.
         html = html.replace(/\b(href|src)="(?!https?:|\/\/|\/|#|data:|mailto:|tel:)/g, '$1="/');
 
+        html = setOgImage(html, ogCardUrl({ eyebrow: `SportStrata · MLB${div ? ' · ' + div : ''}`, title: name, stat: 'Team stats, standings and playoff odds' }), `${name} on SportStrata`);
         return new Response(html, {
             headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'public, max-age=300' }
         });

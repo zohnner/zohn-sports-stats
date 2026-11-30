@@ -1,0 +1,20 @@
+{
+  "_doc": "Free public signals the heat monitor polls. Each entry is one fetch. family groups outlets: two Google News queries are one family. Verified live 2026-11-30 unless noted. See tools/heat/README.md.",
+  "googleNews": {
+    "family": "google_news",
+    "urlTemplate": "https://news.google.com/rss/search?q={query}%20when:1h&hl=en-US&gl=US&ceid=US:en",
+    "namesPerQuery": 6
+  },
+  "feeds": [
+    { "id": "espn-nfl", "family": "espn", "format": "espn-json", "url": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/news?limit=50" },
+    { "id": "espn-cfb", "family": "espn", "format": "espn-json", "url": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/news?limit=50" },
+    { "id": "yahoo-nfl", "family": "yahoo", "format": "rss", "url": "https://sports.yahoo.com/nfl/rss/" },
+    { "id": "yahoo-cfb", "family": "yahoo", "format": "rss", "url": "https://sports.yahoo.com/college-football/rss/" },
+    { "id": "cbs-nfl", "family": "cbs", "format": "rss", "url": "https://www.cbssports.com/rss/headlines/nfl/" },
+    { "id": "cbs-cfb", "family": "cbs", "format": "rss", "url": "https://www.cbssports.com/rss/headlines/college-football/" },
+    { "id": "trends-us", "family": "trends", "format": "trends", "url": "https://trends.google.com/trending/rss?geo=US" },
+    { "id": "reddit-nfl", "family": "reddit", "format": "reddit", "url": "https://www.reddit.com/r/nfl/hot.json?limit=50", "oauthUrl": "https://oauth.reddit.com/r/nfl/hot?limit=50", "_note": "Unauthenticated reads return 403/429 from this machine (2026-11-30). Works when REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET (a free Reddit script app, owner-created) are set." },
+    { "id": "reddit-cfb", "family": "reddit", "format": "reddit", "url": "https://www.reddit.com/r/CFB/hot.json?limit=50", "oauthUrl": "https://oauth.reddit.com/r/CFB/hot?limit=50" }
+  ],
+  "_espnRss": "https://www.espn.com/espn/rss/nfl/news answers 202 with an HTML bot challenge (2026-11-30); the site API JSON above carries the same headlines."
+}
