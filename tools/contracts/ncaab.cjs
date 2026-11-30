@@ -1,6 +1,8 @@
 'use strict';
 const L = require('../contract-lib.cjs');
 
+const SITE = 'https://site.web.api.espn.com/apis';
+
 // groups=50 is Division I. Without it ESPN returns a ranked-leaning subset
 // (17 games instead of 132 on a real Saturday), the same class as D-135.
 const scoreboard = d => `/api/ncaab?path=/scoreboard&groups=50&limit=400&dates=${d.yyyymmdd}`;
@@ -84,6 +86,40 @@ module.exports = {
             invariants: [
                 L.hasNames('leaders.categories', ['pointsPerGame', 'reboundsPerGame', 'assistsPerGame', 'stealsPerGame', 'blocksPerGame', '3PointsMadePerGame']),
                 L.eachNonEmpty('leaders.categories[].leaders'),
+            ],
+        },
+        {
+            id: 'ncaab-athlete-gamelog',
+            mirrors: 'story source: ESPN common/v3 athlete game log',
+            sources: [/sports\/basketball\/mens-college-basketball\/athletes\/\d+\/gamelog/],
+            needs: 'probe',
+            // The scoring leader, so the route is checked against a player
+            // certain to have games this season.
+            resolve: async (c, fetchJson) => {
+                const res = await fetchJson(`${SITE}/site/v3/sports/basketball/mens-college-basketball/leaders?season=${c.season}&seasontype=2&limit=5`);
+                const cat = (res.json?.leaders?.categories || []).find(x => x.name === 'pointsPerGame');
+                const id = cat?.leaders?.[0]?.athlete?.id;
+                return id ? { athleteId: id } : null;
+            },
+            route: c => `${SITE}/common/v3/sports/basketball/mens-college-basketball/athletes/${c.athleteId}/gamelog?season=${c.season}`,
+            paths: ['labels', 'names', 'seasonTypes[].displayName', 'seasonTypes[].categories[].events[].eventId', 'seasonTypes[].categories[].events[].stats'],
+            invariants: [
+                L.hasNames('labels', ['MIN', 'PTS', 'REB', 'AST']),
+                L.hasNames('names', ['minutes', 'points', 'totalRebounds', 'assists']),
+                L.predicate('every game row has one stat per label and a dated event', data => {
+                    const width = (data?.labels || []).length;
+                    let rows = 0;
+                    for (const st of data?.seasonTypes || []) {
+                        for (const cat of st.categories || []) {
+                            for (const ev of cat.events || []) {
+                                rows++;
+                                if (!Array.isArray(ev.stats) || ev.stats.length !== width) return `event ${ev.eventId} has ${ev.stats?.length} stats for ${width} labels`;
+                                if (!data.events?.[ev.eventId]?.gameDate) return `event ${ev.eventId} has no date`;
+                            }
+                        }
+                    }
+                    return rows ? null : 'no game rows for the scoring leader';
+                }),
             ],
         },
         {
