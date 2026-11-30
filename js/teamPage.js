@@ -290,7 +290,7 @@ const TeamPage = (() => {
         return `
         <section class="stats-card tp-hero" style="grid-column:1/-1" role="button" tabindex="0" onclick="navigateTo('${esc(cfg.gameRoute(n.id))}')" onkeydown="if(event.key==='Enter')this.click()">
             <div class="tp-hero__top">
-                ${n.live ? '<span class="tp-live">Live</span>' : '<span class="eyebrow">Next game</span>'}
+                ${n.live ? GameKit.statePill('live') : '<span class="eyebrow">Next game</span>'}
                 <span class="tp-muted">${esc(when)}${n.venue ? ` · ${esc(n.venue)}` : ''}</span>
             </div>
             <div class="tp-hero__match">
@@ -351,7 +351,7 @@ const TeamPage = (() => {
             const res = g.result;
             const right = res
                 ? `<span class="tp-tl__score">${esc(`${g.myScore}-${g.oppScore}`)}</span><span class="tp-tl__diff">${g.margin > 0 ? '+' : ''}${g.margin}</span>`
-                : g.live ? '<span class="tp-live">Live</span>'
+                : g.live ? GameKit.statePill('live')
                 : `<span class="tp-muted">${esc(shortTime(g.date))}</span>`;
             return `<div class="roster-row roster-row--clickable tp-tl${res ? ` tp-tl--${res.toLowerCase()}` : ''}" role="button" tabindex="0" onclick="navigateTo('${esc(cfg.gameRoute(g.id))}')" onkeydown="if(event.key==='Enter')this.click()">
                 <span class="tp-tl__res">${res || ''}</span>

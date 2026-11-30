@@ -14,9 +14,9 @@
     display: flex;
     align-items: center;
     gap: var(--space-1);
-    font-weight: 900;
+    font-weight: 700;
     font-size: var(--text-xs);
-    letter-spacing: 0.8px;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     white-space: nowrap;
     flex-shrink: 0;
@@ -135,7 +135,7 @@
     min-width: 1.4ch;
     text-align: center;
 }
-.ticker-score--win { color: var(--color-win); }
+.ticker-score--win { color: var(--text-primary); }
 
 /* Away/home grouping (Scorebug's renderTickerItem — MLB/NFL/NCAAF/NCAAB and
    the home cross-sport ticker): team+score kept together as one unit either
@@ -165,6 +165,9 @@
 .ticker__item--final .ticker-score {
     color: var(--text-muted);
 }
+.ticker__item--final .ticker-score--win {
+    color: var(--text-primary);
+}
 .ticker__item--final .ticker-team {
     color: var(--text-muted);
 }
@@ -182,8 +185,8 @@
 /* Status pill */
 .ticker-status-pill {
     font-size: var(--text-2xs);
-    font-weight: 800;
-    letter-spacing: 0.4px;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-0-5) var(--space-1);
     border-radius: var(--radius);
     margin-left: var(--space-0-5);
@@ -191,9 +194,9 @@
     text-transform: uppercase;
 }
 .ticker-status-pill--final {
-    background: rgba(34,211,160,0.10);
-    color: var(--color-win);
-    border: 1px solid rgba(34,211,160,0.25);
+    background: var(--bg-interactive);
+    color: var(--text-muted);
+    border: 1px solid var(--border-default);
 }
 .ticker-status-pill--live {
     background: var(--color-live-subtle);

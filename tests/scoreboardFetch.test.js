@@ -95,3 +95,75 @@ for (const [file, fn] of SPORTS) {
         assert.doesNotMatch(net.urls[0], /fresh/);
     });
 }
+
+// ── Offseason leftovers (2026-11-29) ─────────────────────────
+// Out of season, ESPN's undated basketball /scoreboard keeps serving the
+// league's last game day: the WNBA board read day 2026-10-31 with one
+// final (Atlanta 63, Golden State 68) a month later, and home showed it.
+
+function realStaleCheck() {
+    const noop = () => {};
+    const inert = new Proxy(function () {}, { get: () => inert, apply: () => inert });
+    const ctx = {
+        URL, URLSearchParams, Intl, Date, setTimeout, clearTimeout, console,
+        location: { origin: 'https://sportstrata.test', href: 'https://sportstrata.test/' },
+        Logger: { warn: noop, info: noop, debug: noop, error: noop },
+        document: inert, navigator: {}, localStorage: { getItem: () => null, setItem: noop },
+    };
+    ctx.window = ctx; ctx.globalThis = ctx;
+    vm.createContext(ctx);
+    vm.runInContext(`${fs.readFileSync(path.join(__dirname, '..', 'js', 'config.js'), 'utf8')}\n;globalThis.__stale = _espnBoardIsStale;`, ctx, { filename: 'config.js' });
+    return ctx.__stale;
+}
+
+const etDay = (offsetDays = 0) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+    .format(new Date(Date.now() + offsetDays * 864e5));
+
+const leftoverBoard = day => ({
+    day: { date: day }, season: { type: 3, year: 2026 },
+    events: [{
+        id: '401820999', name: 'Atlanta Dream at Golden State Valkyries', date: '2026-11-01T00:00Z',
+        competitions: [{
+            status: { type: { name: 'STATUS_FINAL', state: 'post', shortDetail: 'Final' } },
+            competitors: [
+                { homeAway: 'home', score: '68', winner: true, team: { abbreviation: 'GS', displayName: 'Golden State Valkyries' } },
+                { homeAway: 'away', score: '63', winner: false, team: { abbreviation: 'ATL', displayName: 'Atlanta Dream' } },
+            ],
+        }],
+    }],
+});
+
+function loadWithBoard(file, board) {
+    const { ctx, net } = load(file);
+    ctx._espnBoardIsStale = realStaleCheck();
+    ctx.fetch = async (u) => { net.calls++; net.urls.push(String(u)); return { ok: true, json: async () => board }; };
+    return { ctx, net };
+}
+
+test('_espnBoardIsStale: today and yesterday (Eastern) are current, older is stale, no day is never stale', () => {
+    const stale = realStaleCheck();
+    const at = Date.parse('2026-11-29T15:00:00Z');
+    assert.equal(stale({ day: { date: '2026-11-29' } }, at), false);
+    assert.equal(stale({ day: { date: '2026-11-28' } }, at), false);
+    assert.equal(stale({ day: { date: '2026-10-31' } }, at), true);
+    assert.equal(stale({ week: { number: 12 } }, at), false, 'football boards carry no day');
+    // 03:30 UTC Nov 30 is still Nov 29 in New York: last night's board is current.
+    assert.equal(stale({ day: { date: '2026-11-28' } }, Date.parse('2026-11-30T03:30:00Z')), false);
+});
+
+for (const [file, fn] of SPORTS.filter(([f]) => ['wnba', 'nba', 'ncaab'].includes(f))) {
+    test(`planted fault: ${file} offseason board with a month-old final shows no games`, async () => {
+        const { ctx } = loadWithBoard(file, leftoverBoard('2026-10-31'));
+        assert.equal((await ctx[fn]()).length, 0);
+    });
+
+    test(`${file}: today's board still returns its games`, async () => {
+        const { ctx } = loadWithBoard(file, leftoverBoard(etDay(0)));
+        assert.equal((await ctx[fn]()).length, 1);
+    });
+}
+
+test('ncaab: an explicit date is a past day asked for on purpose, never filtered', async () => {
+    const { ctx } = loadWithBoard('ncaab', leftoverBoard('2026-03-15'));
+    assert.equal((await ctx.fetchNCAABScoreboard({ dates: '20260315' })).length, 1);
+});

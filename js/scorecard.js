@@ -348,7 +348,7 @@ function _renderScorecardHTML(data) {
             </div>
             <div class="sc-header-center">
                 ${meta.isLive
-                    ? `<span class="game-status game-status--live sc-status-live"><span class="live-dot"></span>LIVE</span>`
+                    ? `<span class="hgc-pill hgc-pill--live gk-pill sc-status-live">Live</span>`
                     : `<div class="sc-header-status">${_escHtml(meta.status)}</div>`}
                 ${dateStr ? `<div class="sc-header-date">${_escHtml(dateStr)}</div>` : ''}
             </div>

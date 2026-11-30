@@ -143,9 +143,9 @@ header {
 
 .brand-name {
     font-size: var(--text-md);
-    font-weight: 800;
+    font-weight: 700;
     color: var(--text-primary);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
 }
 
@@ -153,7 +153,7 @@ header {
     font-size: var(--text-xs);
     font-weight: 600;
     color: var(--text-muted);
-    letter-spacing: 0.5px;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     margin-top: var(--space-0-5);
 }
@@ -315,7 +315,7 @@ a.nav-tab { text-decoration: none; }
     margin: 0 0 var(--space-2);
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-subtle);
 }
@@ -342,7 +342,7 @@ a.nav-tab { text-decoration: none; }
 .fr-label {
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-subtle);
     white-space: nowrap;
@@ -760,7 +760,7 @@ main {
     padding: var(--space-1) var(--space-3);
     transition: all var(--transition-fast);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
 }
 .breadcrumb-link:hover {
     background: var(--bg-interactive-hov);
@@ -821,7 +821,6 @@ main {
 
 .player-card:hover::before { opacity: 1; }
 .player-card:hover {
-    transform: translateY(-2px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -929,7 +928,7 @@ main {
     font-size: var(--text-xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--tracking-label);
     cursor: default;
     user-select: none;
 }
@@ -1008,13 +1007,11 @@ main {
 }
 .leaderboard-panel--hot {
     border-color: var(--accent-border);
-    box-shadow: var(--shadow-card), 0 0 0 1px var(--accent-border);
 }
 
 .leaderboard-header {
     padding: var(--space-4) 1.25rem;
     border-bottom: 1px solid var(--border-default);
-    border-left: 4px solid;
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -1027,7 +1024,7 @@ main {
     font-weight: 700;
     color: var(--text-primary);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: var(--tracking-label);
 }
 
 .leaderboard-unit {
@@ -1084,7 +1081,7 @@ main {
 .lb-player { flex: 1; min-width: 0; }
 .lb-name   { display: block; font-weight: 700; color: var(--text-primary); font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .lb-team   { font-size: var(--text-xs); color: var(--text-subtle); font-weight: 600; margin-top: var(--space-0-5); }
-.lb-value  { font-size: var(--text-md); font-weight: 700; flex-shrink: 0; font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.lb-value  { font-size: var(--text-md); font-weight: 700; flex-shrink: 0; font-family: var(--font-sans); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; color: var(--text-primary); }
 
 /* ── Games Grid ───────────────────────────────────────────── */
 .games-grid {
@@ -1110,7 +1107,6 @@ main {
     overflow: hidden;
 }
 .game-card:hover {
-    transform: translateY(-3px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1158,7 +1154,6 @@ main {
 }
 .builder-panel button { transition: all var(--transition-base); }
 .builder-panel button:hover {
-    transform: translateY(-2px);
     box-shadow: var(--shadow-md);
 }
 
@@ -1236,7 +1231,6 @@ main {
     background: var(--bg-interactive-hov);
     border-color: var(--accent-border);
     color: var(--accent-light);
-    transform: translateY(-1px);
 }
 .home-shortcut-icon {
     display: flex;
@@ -1267,7 +1261,7 @@ main {
     font-size: var(--text-xs);
     font-weight: 700;
     color: var(--text-muted);
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     margin-bottom: var(--space-2);
 }
@@ -1337,7 +1331,6 @@ main {
 }
 
 .home-sport-card:not(.home-sport-card--soon):hover {
-    transform: translateY(-5px);
     border-color: var(--border-accent);
     box-shadow: var(--shadow-card-hov);
 }
@@ -1379,11 +1372,11 @@ main {
     border: 1px solid var(--border-default);
     color: var(--text-subtle);
     font-size: var(--text-2xs);
-    font-weight: 800;
+    font-weight: 700;
     padding: var(--space-1) var(--space-3);
     border-radius: var(--radius-full);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--tracking-label);
 }
 
 /* Recently viewed section */
@@ -1502,7 +1495,7 @@ main {
 .otd-prompt {
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-muted);
     margin: 0;
@@ -1592,7 +1585,7 @@ main {
     border: none;
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--accent);
     cursor: pointer;
@@ -1643,8 +1636,9 @@ main {
 
 .home-section-hdr {
     display: flex;
+    flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--space-3);
+    gap: var(--space-1) var(--space-3);
     margin-bottom: var(--space-4);
 }
 .home-section-title {
@@ -1653,6 +1647,7 @@ main {
     font-weight: 700;
     color: var(--text-primary);
     letter-spacing: 0.01em;
+    white-space: nowrap;
 }
 .home-section-date {
     font-size: var(--text-xs);
@@ -1704,17 +1699,10 @@ main {
 .home-game-card:hover {
     border-color: var(--hgc-team-color);
     box-shadow: var(--shadow-card-hov);
-    transform: translateY(-2px);
 }
 .home-game-card:focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 2px;
-}
-/* Live state never claims the border — that channel belongs to team
-   identity (the Pirates' amber was indistinguishable from --color-live,
-   D-038 K2). State lives in the badge (pulse) + this glow only. */
-.home-game-card--live {
-    box-shadow: var(--shadow-live);
 }
 
 /* Home redesign pass (2026-08-19): "marquee" treatment for the top-ranked
@@ -1757,7 +1745,8 @@ main {
    near-black card surface (D-048 P1). A small neutral chip restores it —
    fixed near-white regardless of theme, since it sits behind the logo itself,
    not the card; harmless on light theme's already-light background. */
-.hgc-team-logo--chip {
+.hgc-team-logo--chip,
+.lg-logo.lg-logo--chip {
     background: #f2f7fc;
     border-radius: 50%;
     padding: var(--space-0-5);
@@ -1795,6 +1784,32 @@ main {
     text-align: right;
 }
 .hgc-score--win { color: var(--text-primary); }
+
+/* Live win probability row (D-216): away % · home-side trace · home %
+   with its change since the last reading, and the model's name. Mono
+   numerals; the trace is ice, the 50% line a hairline. State stays in the
+   LIVE pill, so nothing here is colored by who leads. */
+.hgc-wp {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    font-size: var(--text-2xs);
+    color: var(--text-secondary);
+    white-space: nowrap;
+}
+.hgc-wp-trace { flex: 1; display: flex; justify-content: center; min-width: 0; }
+.hgc-wp-trace .spark { max-width: 100%; }
+.hgc-wp-delta { margin-left: var(--space-1); color: var(--text-muted); }
+.hgc-wp-src {
+    color: var(--text-muted);
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-full);
+    padding: 0 var(--space-1);
+}
+.game-card .hgc-wp { margin: var(--space-2) 0 0; }
 
 .hgc-pitchers {
     font-size: var(--text-2xs);
@@ -1848,8 +1863,8 @@ main {
 
 .hgc-pill {
     font-size: var(--text-2xs);
-    font-weight: 800;
-    letter-spacing: 0.04em;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     padding: var(--space-0-5) var(--space-2);
     border-radius: var(--radius-full);
@@ -1985,9 +2000,8 @@ main {
     cursor: pointer;
     transition: border-color 0.15s ease, transform 0.15s ease;
 }
-.home-hero:hover { border-color: var(--border-strong); transform: translateY(-1px); }
+.home-hero:hover { border-color: var(--border-strong); }
 .home-hero:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.home-hero--live { box-shadow: var(--shadow-live); }
 /* [hidden] must win over the explicit display below (UA [hidden] is display:none) */
 .home-hero[hidden] { display: none; }
 .hero-main {
@@ -2007,7 +2021,7 @@ main {
 .eyebrow, .hero-kicker, .settings-subsection-label {
     font-size: var(--text-xs);
     font-weight: 800;
-    letter-spacing: 0.1em;
+    letter-spacing: var(--tracking-eyebrow);
     text-transform: uppercase;
 }
 .eyebrow { color: var(--text-muted); }
@@ -2155,49 +2169,6 @@ main {
     .hero-row-photo { width: 32px; height: 32px; }
 }
 
-/* Headlines + Insights rail (D-046 P3) — news + templated data bullets */
-.home-rail { margin-bottom: var(--space-1); }
-.rail-panel {
-    display: flex;
-    flex-direction: column;
-    background: var(--bg-surface);
-    border: 1px solid var(--border-default);
-    border-radius: var(--radius);
-    overflow: hidden;
-}
-/* Inactive tab panel must stay hidden — explicit display above overrides UA [hidden] */
-.rail-insight {
-    display: flex;
-    align-items: flex-start;
-    gap: var(--space-2);
-    padding: var(--space-2) var(--space-3);
-    border-bottom: 1px solid var(--border-default);
-    cursor: pointer;
-    transition: background 0.12s ease;
-}
-.rail-insight:last-of-type { border-bottom: none; }
-.rail-insight:hover, .rail-insight:focus-visible { background: var(--bg-interactive); }
-.rail-insight-dot {
-    flex-shrink: 0;
-    width: 8px;
-    height: 8px;
-    margin-top: var(--space-1);
-    border-radius: 50%;
-    background: var(--c, var(--accent));
-}
-.rail-insight-text {
-    font-size: var(--text-sm);
-    color: var(--text-secondary);
-    line-height: 1.4;
-}
-.rail-panel .pct-caption { padding: var(--space-2) var(--space-3) var(--space-2); margin: 0; }
-/* Trending, last 7 days (ISSUES.md item 6, "Home — Remaining ChatGPT-brief
-   ideas") — appended after the season-leader bullets once AppState.mlbHotStats
-   is ready; the top border/margin is the only visual cue separating the two
-   timeframes, since both reuse the identical .rail-insight row anatomy on
-   purpose (one component, two data sources, not a new visual language). */
-.rail-trending { margin-top: var(--space-2); padding-top: var(--space-2); border-top: 1px solid var(--border-default); }
-
 /* Freshness signal (D-046 P4) */
 .home-updated {
     font-size: var(--text-xs);
@@ -2275,7 +2246,7 @@ main {
     font-weight: 700;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: var(--tracking-label);
 }
 .pr-gap {
     font-size: var(--text-xs);
@@ -2350,7 +2321,6 @@ main {
    no per-stat color glow (the tiles were the last multicolor home surface). */
 .home-hot-tile:hover {
     border-color: var(--hot-color);
-    transform: translateY(-2px);
     box-shadow: var(--shadow-card-hov);
 }
 .home-hot-avatar {
@@ -2391,7 +2361,7 @@ main {
     font-weight: 700;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--tracking-label);
 }
 .home-hot-name {
     font-size: var(--text-sm);
@@ -2421,7 +2391,7 @@ main {
 .home-hot-unit {
     font-size: var(--text-2xs);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-muted);
     margin-top: var(--space-1);
@@ -2463,7 +2433,7 @@ main {
     font-weight: 700;
     color: var(--text-muted);
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: var(--tracking-label);
 }
 .sp-time {
     font-size: var(--text-2xs);
@@ -2602,7 +2572,6 @@ main {
 .home-feature-item:hover {
     border-color: var(--accent-border);
     box-shadow: var(--shadow-card-hov);
-    transform: translateY(-2px);
 }
 .home-feature-item:focus-visible {
     outline: 2px solid var(--accent);
@@ -2747,8 +2716,8 @@ main {
     padding: 0 var(--space-1) var(--space-2);
     border-bottom: 1px solid var(--border-default);
     font-size: var(--text-2xs);
-    font-weight: 800;
-    letter-spacing: 0.5px;
+    font-weight: 700;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-subtle);
     margin-bottom: var(--space-1);
@@ -2914,7 +2883,7 @@ main {
     color: var(--text-muted);
     font-size: var(--text-xs);
     text-transform: uppercase;
-    letter-spacing: 0.5px;
+    letter-spacing: var(--tracking-label);
     font-weight: 600;
 }
 
@@ -2997,7 +2966,7 @@ main {
         border-radius: 0;
         border: none;
         font-size: var(--text-2xs);
-        letter-spacing: 0.15px;
+        letter-spacing: var(--tracking-label);
         text-transform: uppercase;
         font-weight: 700;
         color: var(--text-muted);
@@ -3128,7 +3097,7 @@ main {
     padding: var(--space-2) var(--space-4) var(--space-1);
     font-size: var(--text-2xs);
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-muted);
 }
@@ -3202,22 +3171,16 @@ main {
     border-radius: var(--radius-full);
     flex-shrink: 0;
 }
-.search-badge--nba {
-    background: var(--color-chip-bg);
-    color: var(--color-chip);
+/* One neutral chip for every sport (D-212: one accent for all sports; the
+   sport is content, not a color). */
+.search-badge { background: var(--bg-interactive); color: var(--text-secondary); }
+.search-result-mono {
+    margin-left: var(--space-2);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
 }
-.search-badge--mlb {
-    background: var(--accent-subtle);
-    color: var(--accent-light);
-}
-.search-badge--nfl {
-    background: rgba(52, 211, 153, 0.15);
-    color: #34d399;
-}
-.search-badge--ncaaf {
-    background: color-mix(in srgb, var(--color-stl) 15%, transparent);
-    color: var(--color-stl);
-}
+.search-result-mono--live { color: var(--color-live); }
 
 .search-modal-footer {
     display: flex;
@@ -3227,6 +3190,7 @@ main {
     font-size: var(--text-xs);
     color: var(--text-muted);
 }
+.search-modal-footer-end { margin-left: auto; }
 .search-modal-footer kbd {
     display: inline-block;
     background: var(--bg-interactive);
@@ -3440,11 +3404,12 @@ a:focus:not(:focus-visible),
     border: 1px solid var(--color-live-border);
     color: var(--color-live);
     font-size: var(--text-2xs);
-    font-weight: 800;
+    font-weight: 700;
     padding: var(--space-0-5) var(--space-2);
     border-radius: var(--radius-full);
-    letter-spacing: 0.04em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
+    white-space: nowrap;
 }
 .home-live-badge::before {
     content: '';
@@ -3721,7 +3686,7 @@ a:focus:not(:focus-visible),
 .settings-section-label {
     font-size: var(--text-xs);
     font-weight: 700;
-    letter-spacing: 0.08em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-muted);
     margin: 0 0 var(--space-3);
@@ -4186,7 +4151,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 .md-title { font-family: var(--font-sans); font-size: var(--text-3xl); color: var(--text-primary); margin: 0; }
 .md-sub { color: var(--text-secondary); margin: 0; }
 .md-setup-row { display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center; }
-.md-setup-row label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.md-setup-row label { display: flex; flex-direction: column; gap: var(--space-1); font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 .md-setup-row select { font-size: var(--text-base); padding: var(--space-2) var(--space-2); border-radius: var(--radius); border: 1px solid var(--border-mid); background: var(--bg-raised); color: var(--text-primary); }
 .md-btn { font-size: var(--text-sm); font-weight: 700; padding: var(--space-2) var(--space-5); border-radius: var(--radius); border: 1px solid var(--border-mid); background: var(--bg-raised); color: var(--text-primary); cursor: pointer; }
 .md-btn--primary { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); align-self: center; }
@@ -4201,7 +4166,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 /* "Since your last pick" recap (Vera, 2026-07-31) — subordinate to the recommended-pick
    banner: no accent border, this isn't the primary CTA, just a scannable catch-up strip. */
 .md-recap { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius); padding: var(--space-2) var(--space-3); margin-bottom: var(--space-2); }
-.md-recap-title { font-size: var(--text-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-subtle); margin-bottom: var(--space-1); }
+.md-recap-title { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--text-subtle); margin-bottom: var(--space-1); }
 .md-recap-list { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
 .md-recap-item { font-size: var(--text-sm); color: var(--text-secondary); white-space: nowrap; }
 .md-recap-team { color: var(--text-subtle); font-size: var(--text-xs); }
@@ -4249,7 +4214,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 .dk-row { display: grid; grid-template-columns: 34px 38px 1fr 40px 46px 50px 52px 46px; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); border-bottom: 1px solid var(--border-default); font-size: var(--text-sm); cursor: pointer; }
 .dk-row:last-child { border-bottom: none; }
 .dk-row:hover:not(.dk-row--head) { background: var(--bg-card-hover); }
-.dk-row--head { font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-subtle); cursor: default; background: var(--bg-raised); }
+.dk-row--head { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-subtle); cursor: default; background: var(--bg-raised); }
 .dk-c-rk { color: var(--text-subtle); font-variant-numeric: tabular-nums; }
 .dk-c-pos { font-weight: 800; font-size: var(--text-xs); }
 .dk-c-name { font-weight: 600; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -4352,7 +4317,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 
 .md-rec { display: flex; align-items: center; gap: var(--space-3); margin: 0 0 var(--space-4); padding: var(--space-3) var(--space-4); background: color-mix(in srgb, var(--accent) 14%, var(--bg-card)); border: 1px solid var(--accent-border); border-radius: var(--radius); cursor: pointer; }
 .md-rec:hover { background: color-mix(in srgb, var(--accent) 20%, var(--bg-card)); }
-.md-rec-tag { font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.5px; text-transform: uppercase; color: var(--accent); white-space: nowrap; }
+.md-rec-tag { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--accent); white-space: nowrap; }
 .md-rec-body { flex: 1; min-width: 0; font-size: var(--text-base); color: var(--text-primary); }
 .md-rec-pos { font-weight: 800; font-size: var(--text-xs); margin-right: var(--space-1); }
 .md-rec-why { display: block; font-size: var(--text-xs); color: var(--text-secondary); margin-top: var(--space-0-5); }
@@ -4382,7 +4347,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 .md-an-prow { display: flex; justify-content: space-between; font-size: var(--text-sm); font-weight: 700; }
 .md-an-rank { font-variant-numeric: tabular-nums; color: var(--text-secondary); }
 .md-an-line { font-size: var(--text-sm); color: var(--text-secondary); margin: var(--space-1) 0; line-height: 1.4; }
-.md-an-tag { font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.4px; text-transform: uppercase; padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-full); margin-right: var(--space-2); }
+.md-an-tag { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-full); margin-right: var(--space-2); }
 .md-an-tag--good { color: var(--color-win); background: var(--color-win-subtle, color-mix(in srgb, var(--color-win) 14%, transparent)); }
 .md-an-tag--bad { color: var(--color-loss); background: var(--color-loss-subtle, color-mix(in srgb, var(--color-loss) 14%, transparent)); }
 @media (max-width: 560px) { .md-analysis { grid-template-columns: 1fr; } }
@@ -4393,7 +4358,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
     align-self: center;
     font-size: var(--text-2xs);
     font-weight: 700;
-    letter-spacing: 0.09em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-subtle);
     padding: 0 var(--space-2) 0 var(--space-3);
@@ -4411,7 +4376,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
     grid-column: 1 / -1;
     font-size: var(--text-2xs);
     font-weight: 700;
-    letter-spacing: 0.09em;
+    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     color: var(--text-subtle);
     padding: var(--space-2) var(--space-1) var(--space-0-5);
@@ -4435,7 +4400,7 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 .sos-legend__split { margin-left: auto; font-weight: 600; color: var(--text-secondary); }
 .sos-tablewrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius); -webkit-overflow-scrolling: touch; }
 .sos-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
-.sos-table thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-surface); color: var(--text-muted); font-weight: 700; font-size: var(--text-xs); letter-spacing: .04em; text-transform: uppercase; padding: var(--space-2) var(--space-2); text-align: center; border-bottom: 1px solid var(--border-default); }
+.sos-table thead th { position: sticky; top: 0; z-index: 2; background: var(--bg-surface); color: var(--text-muted); font-weight: 700; font-size: var(--text-xs); letter-spacing: var(--tracking-label); text-transform: uppercase; padding: var(--space-2) var(--space-2); text-align: center; border-bottom: 1px solid var(--border-default); }
 .sos-table th.sos-team { text-align: left; padding-left: var(--space-3); }
 .sos-colh { cursor: pointer; user-select: none; }
 .sos-colh--on { color: var(--accent); }
@@ -4496,7 +4461,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
     color: var(--text-primary);
     transition: background 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out;
 }
-.sport-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); box-shadow: var(--shadow-card-hov); }
+.sport-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-card-hov); }
 .sport-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .sport-card-icon { font-size: var(--text-2xl); line-height: 1; flex-shrink: 0; }
 /* 2026-09-07 emoji removal: these three icon wrappers used to hold a raw
@@ -4548,7 +4513,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 .sl-hero-icon { font-size: var(--text-5xl); line-height: 1; }
 .sl-hero-title { font-family: var(--font-sans); font-size: var(--text-4xl); font-weight: 800; margin: var(--space-2) 0 var(--space-1); letter-spacing: -0.01em; }
 .sl-hero-tag { color: var(--text-secondary); font-size: var(--text-md); line-height: 1.5; max-width: 30rem; margin: 0 auto; }
-.sl-hero-status { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.sl-hero-status { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-4); font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 .sl-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--text-disabled); }
 .sl-hero-status--active .sl-status-dot { background: var(--color-win); }
 .sl-hero-status--live .sl-status-dot { background: var(--color-live); }
@@ -4597,7 +4562,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 @media (max-width: 560px) { .sl-data { margin-top: var(--space-5); } }
 @media (max-width: 560px) { .sl-cards { grid-template-columns: 1fr; } }
 .sl-card { display: flex; align-items: center; gap: var(--space-3); padding: var(--space-4) var(--space-4); background: var(--bg-card); border: 1px solid var(--border-default); border-left: 3px solid var(--sport-accent, var(--accent)); border-radius: var(--radius); cursor: pointer; text-align: left; color: var(--text-primary); transition: background 150ms ease-out, transform 150ms ease-out, box-shadow 150ms ease-out; }
-.sl-card:hover { background: var(--bg-card-hover); transform: translateY(-1px); box-shadow: var(--shadow-card-hov); }
+.sl-card:hover { background: var(--bg-card-hover); box-shadow: var(--shadow-card-hov); }
 .sl-card:focus-visible { outline: 2px solid var(--sport-accent, var(--accent)); outline-offset: 2px; }
 .sl-card-icon { display: inline-flex; align-items: center; color: var(--text-secondary); line-height: 1; flex-shrink: 0; }
 .sl-card-body { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; flex: 1; }
@@ -4621,13 +4586,13 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
    brand orange; the digit doesn't also need to, and per "a number is never
    colored to shout" (category-color discipline) it shouldn't. */
 .sl-countdown-num { font-family: var(--font-sans); font-size: var(--text-4xl); font-weight: 800; color: var(--text-primary); line-height: 1; font-variant-numeric: tabular-nums; }
-.sl-countdown-label { font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.sl-countdown-label { font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 .sl-countdown-cta { margin-top: var(--space-2); background: none; border: none; cursor: pointer; font-size: var(--text-sm); font-weight: 700; color: var(--accent); padding: 0; }
 /* Playoff-picture teaser -- follows the existing .sl-leader card template
    (bg-card/border-default, border-strong on hover), badge=state via the shared
    .nstd-badge classes from nflStandings.js rather than a new badge language. */
 .sl-playoff-confs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
-.sl-playoff-conf-title { font-size: var(--text-xs); font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); margin: 0 0 var(--space-2); }
+.sl-playoff-conf-title { font-size: var(--text-xs); font-weight: 700; text-transform: uppercase; letter-spacing: var(--tracking-label); color: var(--text-muted); margin: 0 0 var(--space-2); }
 /* DESIGN.md addition: each row is one team (unlike the section it sits in,
    which is a real multi-team aggregate and correctly stays neutral) -- reuses
    the same --tc custom-property idiom .home-game-card/.hero-row already use
@@ -4706,7 +4671,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 .sl-hero-strip { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) 0; border-bottom: 1px solid var(--border-default); }
 .sl-hero-strip-icon { font-size: var(--text-lg); line-height: 1; }
 .sl-hero-strip-title { font-family: var(--font-sans); font-size: var(--text-md); font-weight: 800; letter-spacing: -0.01em; }
-.sl-hero-strip-status { display: inline-flex; align-items: center; gap: var(--space-1); margin-left: auto; font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.sl-hero-strip-status { display: inline-flex; align-items: center; gap: var(--space-1); margin-left: auto; font-size: var(--text-xs); font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 
 /* 4: hero enlarged, de-carded, real player photography. */
 .sport-landing--editorial .sl-spotlight .home-hero { border-radius: var(--radius); box-shadow: none; padding: var(--space-6); }
@@ -4808,7 +4773,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 .editorial-headline-row:last-child { border-bottom: none; }
 .editorial-headline-row:hover .editorial-headline-row__text { color: var(--accent); }
 .editorial-headline-row__text { font-size: var(--text-sm); font-weight: 700; line-height: 1.3; transition: color 0.12s ease; }
-.editorial-meta { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.editorial-meta { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: var(--tracking-label); }
 @media (max-width: 640px) { .editorial-grid { grid-template-columns: 1fr; } }
 
 /* Skip-to-content link (F7): visually hidden until focused, then a pill top-left.

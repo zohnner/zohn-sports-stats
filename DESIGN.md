@@ -37,7 +37,7 @@ All color through `css/variables.css` tokens — a hex literal in a style attrib
 - **Accent** (`--accent`, ice) means *data, state, wayfinding*: primary actions, active nav, links, the one focal series in a chart. Never a headline color, never a wash. Scarcity is what makes it audible. Text-bearing uses clear 4.5:1 in both themes (`tools/check-themes.cjs`); light theme uses the deepened ice `#0B6F91`.
 - **Stat-category colors** mark *category, never importance* (2026-05-17 rule). A number is never colored to shout.
 - **Semantic trio:** `--color-win` green, `--color-loss` red, `--color-live` hot pink/magenta (`#ff006e`) — states, nowhere else. (Corrected 2026-08-08 — this line said "amber" for weeks after the token itself was fixed 2026-08-02 during N-17's injury-badge work; CLAUDE.md had the right value, this page didn't. Per this page's own enforcement rule, the correction belongs here in the same pass it's noticed, not deferred.) Thresholded values (odds ≥75%, streaks) may borrow win/loss; decoration may not.
-- **Border = identity, badge = state** (D-038 K2). Card borders belong to teams; liveness/status lives in badges and glows. Never encode state in the border channel.
+- **Border = identity, badge = state** (D-038 K2). Card borders belong to teams; liveness/status lives in badges: the LIVE pill and its pulse dot. Never encode state in the border channel, and no outline ring or glow stands in for one (D-216: a 1px live ring read as a border, and D-212 already bans glows).
 - **Team colors are data**, injected inline at render — the one sanctioned inline-style use.
 
 ## Typography does the heavy lifting
@@ -72,7 +72,7 @@ No pictographic/colorful emoji anywhere in the product — icons are hand-drawn 
 
 ## Motion
 
-Motion communicates state — loading, transition, liveness — never decorates. Standard: **120–150ms ease-out** for state changes; CSS only; the ticker scrolls and the live dot pulses because those ARE state. A component that animates for delight must justify itself in review.
+Motion communicates state — loading, transition, liveness — never decorates. Standard: **120–150ms ease-out** for state changes, no overshoot (`--transition-base` and `--transition-slow` are both 150ms; `--ease-spring` is an alias of `--ease-out`, D-216); no hover lifts; CSS only; the ticker scrolls and the live dot pulses because those ARE state. A component that animates for delight must justify itself in review.
 
 ## Density and space
 

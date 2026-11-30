@@ -858,6 +858,7 @@ async function _updateHomeTicker({ live = false } = {}) {
         if (prev !== sig) {
             if (AppState._homeSportTab === 'all' || AppState._homeSportTab === undefined) _loadHomeTodayGames();
             _renderMyTeams('homeMyTeams');
+            if (typeof TonightsStakes !== 'undefined') TonightsStakes.refresh();
         }
     }
 
@@ -877,8 +878,9 @@ async function _updateHomeTicker({ live = false } = {}) {
     (ncaafGames || []).forEach(g => {
         entries.push({ model: Scorebug.normalizeNCAAFGame(g), ts: g.date ? new Date(g.date).getTime() : 0, sport: 'ncaaf' });
     });
-    // Basketball scoreboard fetchers scope to "today" the same way football's
-    // do, so no extra date filtering here either.
+    // Basketball scoreboards are ESPN's undated board, which keeps the last
+    // game day all offseason; their fetchers return [] for a stale board
+    // (_espnBoardIsStale), so no extra date filtering here.
     (ncaabGames || []).forEach(g => {
         entries.push({ model: Scorebug.normalizeNCAABGame(g), ts: g.date ? new Date(g.date).getTime() : 0, sport: 'ncaab' });
     });
@@ -953,7 +955,7 @@ function loadHome() {
         ${isFirstVisit ? `
         <div class="home-welcome">
             <strong class="home-welcome-headline">Serious stats for serious fans — no login, ever.</strong>
-            <span class="home-welcome-sub">Broadcast-grade analytics across MLB, NFL, NBA, WNBA and college football and basketball — the receipt on every number, plus no-login NFL draft tools that give you an edge. Free, no account, no ads.</span>
+            <span class="home-welcome-sub">Live scores and stats for MLB, NFL, NBA, WNBA and college football and basketball. Every number we compute shows how we got it. Free, no account.</span>
         </div>` : ''}
         <div class="sl-layout home-hub-layout">
             <div class="sl-primary">
@@ -994,17 +996,6 @@ function loadHome() {
                 <!-- Weekly email signup (D-214), filled by js/newsletter.js. -->
                 <div class="home-zone" id="homeNewsletter" data-newsletter-source="home"></div>
 
-                <!-- Computed stat lines (D-046 P3): the site's own numbers. The wire
-                     headlines that shared this box as a second tab sent readers off
-                     the site and live on each sport's News page instead. -->
-                <div class="home-rail home-zone" id="homeRail">
-                    <div class="home-section-hdr">
-                        <span class="home-section-title">By the Numbers</span>
-                    </div>
-                    <div class="rail-panel" id="railInsights">
-                        ${[0,1,2].map(() => `<div class="skeleton-line" style="height:34px;border-radius:var(--radius);margin-bottom:6px"></div>`).join('')}
-                    </div>
-                </div>
             </div>
             <div class="sl-rail">
                 <!-- Sport-picker band (D-042) — interim; retired once the
@@ -1027,17 +1018,7 @@ function loadHome() {
     _wireHomeSportTabs();
     _renderHomeStories();
     if (typeof mountNewsletterForms === 'function') mountNewsletterForms();
-    _renderHomeInsights();
-
-    // Background-load leaderboard data for the Insights rail if not yet cached
-    if (!AppState.mlbLeaderSplits && typeof _fetchMLBLeaderSplits === 'function') {
-        _fetchMLBLeaderSplits(MLB_SEASON)
-            .then(() => {
-                _renderHomeInsights();
-            }).catch(err => {
-                Logger.warn('Leader splits failed', err, 'APP');
-            });
-    }
+    if (typeof TonightsStakes !== 'undefined') TonightsStakes.refresh();
 }
 
 // Home redesign Phase 0 (2026-09-07): dropped the `r.sport === 'mlb'` filter
@@ -2689,275 +2670,9 @@ async function _renderHomeStories() {
     host.innerHTML = storiesBlockHtml(stories.filter(s => s.url !== lead).slice(0, 4), 'Latest SportStrata Stories');
 }
 
-// ── Cross-sport stat-moment Insights engine (home redesign Phase 1) ────────
-// Replaces the old MLB-only _renderHomeInsights with a candidate-gathering
-// pass across all 5 sports, each candidate hand-scored on a common ~0-100
-// "notability" scale using the same pragmatic hand-calibration approach the
-// cross-sport hero already uses for its leverage/marquee scoring (D-100) --
-// not a statistical/percentile model, since there's no real distribution to
-// build one from, and it's not how this codebase solves cross-sport
-// comparison anywhere else. This is the page's actual differentiation play
-// (real computed depth ESPN/CBS/Yahoo's wire-copy headlines can't show),
-// so it's promoted ahead of Headlines rather than living as its secondary tab.
-function _notabilityFromMargin(gap, weight, base = 30, cap = 95) {
-    if (gap == null || isNaN(gap) || gap <= 0) return base;
-    return Math.min(cap, base + gap * weight);
-}
-function _notabilityFromTightness(gamesBack, cap = 90, floor = 20, decay = 15) {
-    if (gamesBack == null || isNaN(gamesBack)) return floor;
-    return Math.max(floor, cap - gamesBack * decay);
-}
-function _notabilityFromRankJump(jump, base = 20, weight = 8, cap = 95) {
-    if (jump == null || isNaN(jump)) return base;
-    return Math.min(cap, base + Math.abs(jump) * weight);
-}
-
-// MLB season-leader margin bullets -- same computation _renderHomeInsights
-// used to do inline, now one candidate source among several sports'.
-function _mlbLeaderStatMoments() {
-    const out = [];
-    // Season leaders are news only while the season is being played.
-    if (MLBSeason.phase() !== 'regular') return out;
-    const hitting  = AppState.mlbLeaderSplits?.hitting  || [];
-    const pitching = AppState.mlbLeaderSplits?.pitching || [];
-    if (!hitting.length && !pitching.length) return out;
-    const _top2 = (arr, key, desc = true) => {
-        const s = arr.filter(x => x.stat?.[key] != null && !isNaN(parseFloat(x.stat[key])))
-            .sort((a, b) => { const av = parseFloat(a.stat[key]), bv = parseFloat(b.stat[key]); return desc ? bv - av : av - bv; });
-        return [s[0], s[1]];
-    };
-    const teamG = Math.max(0, ...hitting.map(s => parseInt(s.stat?.gamesPlayed, 10) || 0));
-    const qPit  = (() => { const q = pitching.filter(s => (parseFloat(s.stat?.inningsPitched) || 0) >= teamG); return q.length ? q : pitching; })();
-
-    const counting = (arr, key, word, weight) => {
-        const [a, b] = _top2(arr, key);
-        if (!a) return;
-        const lv = parseInt(a.stat[key], 10);
-        if (!isFinite(lv) || lv <= 0) return;
-        const nm = a.player?.fullName || '—', tm = a.team?.abbreviation || '';
-        const gap = b ? lv - parseInt(b.stat[key], 10) : 0;
-        const tail = gap > 0 ? ` — ${gap} clear of the field` : '';
-        out.push({ sport: 'mlb', score: _notabilityFromMargin(gap, weight), view: 'mlb-leaders',
-            text: `${nm} (${tm}) leads MLB with ${lv} ${word}${tail}` });
-    };
-    counting(pitching, 'strikeOuts', 'strikeouts', 2);
-    counting(hitting, 'rbi', 'RBI', 1.5);
-    counting(hitting, 'stolenBases', 'steals', 3);
-    const [wa] = _top2(qPit, 'whip', false);
-    if (wa && parseFloat(wa.stat.whip) > 0) {
-        out.push({ sport: 'mlb', score: 45, view: 'mlb-leaders',
-            text: `${wa.player?.fullName || '—'} (${wa.team?.abbreviation || ''}) owns the lowest WHIP among qualified starters at ${parseFloat(wa.stat.whip).toFixed(2)}` });
-    }
-    return out;
-}
-
-// Pennant Races' tightest-gap signal, folded in as an MLB candidate instead
-// of a standalone always-shown widget (the old #homeMoment card). Same
-// AppState.mlbStandings/mlbOdds this used to compute inline in
-// _renderHomeMoment -- lifted, not re-derived.
-async function _mlbPennantStatMoment() {
-    if (MLBSeason.phase() !== 'regular') return null;
-    try {
-        // Phase 4 perf pass (2026-09-08): same _homeInflightFetch treatment
-        // as _mlbTrendingStatMoment above -- the AppState.mlbStandings check
-        // alone doesn't stop two concurrent _statMomentCandidates() calls
-        // from both missing it before either's fetch resolves.
-        if (!AppState.mlbStandings) AppState.mlbStandings = await _homeInflightFetch('mlbStandingsFull', fetchMLBStandingsFull);
-    } catch (_) { return null; }
-    const best = HomeLive.tightestRace(AppState.mlbStandings);
-    if (!best) return null;
-    const r = { ...best, lead: best.leader };
-    const tail = r.gb === 0
-        ? `are tied atop the ${r.div}`
-        : `lead the ${r.div} by ${r.gb === 1 ? '1 game' : r.gb + ' games'} over ${r.second.teamName}`;
-    return { sport: 'mlb', score: _notabilityFromTightness(r.gb), view: 'mlb-standings',
-        text: `${r.lead.teamName} ${tail}` };
-}
-
-// Last-7-days hot bat, folded in as an MLB candidate (was a separate always-
-// appended _renderHomeTrending block). AppState.mlbHotStats is the exact
-// last7Days split the Leaderboards page's Hot tab already fetches (mlb.js).
-async function _mlbTrendingStatMoment() {
-    const season = AppState.mlbLeaderSeason || MLB_SEASON;
-    if (!AppState.mlbHotStats || AppState._mlbHotStatsSeason !== season) {
-        if (typeof fetchMLBLeagueStats !== 'function') return null;
-        try {
-            // Phase 4 perf pass (2026-09-08): the AppState.mlbHotStats check
-            // above guards against re-fetching once it's set, but not against
-            // two _statMomentCandidates() calls (loadHome() runs this fn
-            // twice) both landing before either's fetch has set it --
-            // _homeInflightFetch makes the second call await the first's
-            // already-started work instead of starting a duplicate pair of
-            // byDateRange requests.
-            await _homeInflightFetch(`mlbHotStats:${season}`, async () => {
-                const [hotHit, hotPit] = await Promise.all([
-                    fetchMLBLeagueStats('hitting',  season, 600, 'last7Days'),
-                    fetchMLBLeagueStats('pitching', season, 400, 'last7Days'),
-                ]);
-                hotHit.forEach(s => { if (s.stat && typeof _computeBattingRates === 'function') Object.assign(s.stat, _computeBattingRates(s.stat)); });
-                hotPit.forEach(s => { if (s.stat && typeof _computePitchingRates === 'function') Object.assign(s.stat, _computePitchingRates(s.stat)); });
-                if (typeof _enrichMLBTeamAbbr === 'function') await Promise.all([_enrichMLBTeamAbbr(hotHit, season), _enrichMLBTeamAbbr(hotPit, season)]);
-                AppState.mlbHotStats = { hitting: hotHit, pitching: hotPit };
-                AppState._mlbHotStatsSeason = season;
-            });
-        } catch (_) { return null; }
-    }
-    const hot = AppState.mlbHotStats || {};
-    const hitPool = (hot.hitting || []).filter(s => (parseInt(s.stat?.atBats, 10) || 0) >= 15);
-    const _top1 = (arr, key, desc = true) => {
-        const s = (arr || []).filter(x => x.stat?.[key] != null && !isNaN(parseFloat(x.stat[key])))
-            .sort((a, b) => { const av = parseFloat(a.stat[key]), bv = parseFloat(b.stat[key]); return desc ? bv - av : av - bv; });
-        return s[0];
-    };
-    const avgTop = _top1(hitPool, 'avg');
-    if (!avgTop) return null;
-    const avgVal = parseFloat(avgTop.stat.avg);
-    const avgStr = avgVal.toFixed(3).replace(/^0\./, '.');
-    // .400+ over a week is a real hot streak; .260 barely clears the qualifying floor.
-    const score = Math.min(85, 20 + Math.max(0, avgVal - 0.25) * 300);
-    return { sport: 'mlb', score, view: 'mlb-leaders',
-        text: `${avgTop.player?.fullName || '—'} (${avgTop.team?.abbreviation || ''}) is hitting ${avgStr} over the last 7 days` };
-}
-
-// NFL: SRS rating (js/powerRankings.js) margin between #1 and #2.
-async function _nflStatMoment() {
-    if (typeof fetchNFLSeasonGames !== 'function' || typeof fetchNFLPowerTeamMeta !== 'function' || typeof computeSRS !== 'function') return null;
-    try {
-        const [games, teamMeta] = await Promise.all([
-            _homeInflightFetch('nflSeasonGames', fetchNFLSeasonGames),
-            _homeInflightFetch('nflPowerTeamMeta', fetchNFLPowerTeamMeta),
-        ]);
-        const scored = computeSRS(games, Object.keys(teamMeta), {
-            marginCap: _PWR_SPORTS.nfl.marginCap,
-            homeAdvantage: _PWR_SPORTS.nfl.homeAdvantage,
-            recencyHalfLifeDays: _PWR_SPORTS.nfl.recencyHalfLifeDays,
-        }).filter(s => s.gamesPlayed > 0);
-        const [top, second] = scored;
-        if (!top) return null;
-        const meta = teamMeta[top.team] || {};
-        const margin = second ? top.rating - second.rating : 0;
-        return { sport: 'nfl', score: _notabilityFromMargin(margin, 6, 35, 90), view: 'nfl-powerrankings',
-            text: `${meta.name || top.team} lead the NFL Power Rankings at ${meta.record || ''}` };
-    } catch (_) { return null; }
-}
-
-// NCAAF/NCAAB: shared, since fetchNCAAFRankings/fetchNCAABRankings return the
-// identical poll shape ({name, ranks:[{current, previous, ...}]}) -- one
-// function parameterized by which fetch/view to use rather than two clones.
-async function _pollJumpStatMoment(fetchFn, sport, view) {
-    if (typeof fetchFn !== 'function') return null;
-    try {
-        // Phase 4 perf pass (2026-09-08): same _homeInflightFetch treatment as
-        // _wnbaStatMoments just below -- _statMomentCandidates() (the caller
-        // of this function) runs twice per home load, and a live network
-        // trace showed this exact race hit the rankings endpoints too (just
-        // less consistently than WNBA's, since it depends on how fast the
-        // upstream poll response lands relative to the second call).
-        const polls = await _homeInflightFetch(`${sport}:rankings`, fetchFn);
-        const ap = (polls || []).find(p => /\bAP\b/i.test(p.name)) || (polls || [])[0];
-        if (!ap || !ap.ranks || !ap.ranks.length) return null;
-        let best = null;
-        ap.ranks.forEach(t => {
-            if (t.previous == null || t.current == null) return;
-            const jump = t.previous === 0 ? 5 : t.previous - t.current; // NEW entries count as a moderate jump
-            if (!best || jump > best.jump) best = { ...t, jump };
-        });
-        if (!best || best.jump <= 0) return null;
-        const label = best.previous === 0 ? `enters the poll at #${best.current}` : `jumped ${best.jump} spot${best.jump === 1 ? '' : 's'} to #${best.current}`;
-        return { sport, score: _notabilityFromRankJump(best.jump), view,
-            text: `${best.name} ${label} in the ${ap.name}` };
-    } catch (_) { return null; }
-}
-
-// WNBA: player leader margin (mirrors MLB's leader-plus-margin bullets --
-// same shape, different endpoint) and playoff-cutline tightness (mirrors
-// MLB's pennant-gap candidate via the shared _notabilityFromTightness scale).
-async function _wnbaStatMoments() {
-    const out = [];
-    // A finished season's leader is not today's number (it read "A'ja Wilson
-    // leads the WNBA" on home in mid-November).
-    if (typeof _wnbaIsOffseason === 'function' && _wnbaIsOffseason()) return out;
-    const season = (typeof _wnba !== 'undefined') ? _wnba.season : undefined;
-    try {
-        // Phase 4 perf pass (2026-09-08): this used to be a bare, uncached
-        // fetch -- unlike every other per-sport stats call in the codebase,
-        // it never went through ApiCache at all, so it re-fetched on every
-        // single call, not just loadHome()'s own two _renderHomeInsights()
-        // passes. Added the same ApiCache.get/set pattern fetchWNBAStandings
-        // already uses just below, plus _homeInflightFetch so two calls
-        // landing before either resolves don't both hit the network.
-        const cacheKey = `wnba:stats:${season}`;
-        let data = ApiCache.get(cacheKey);
-        if (!data) {
-            data = await _homeInflightFetch(cacheKey, async () => {
-                const res = await _espnFetch(`/api/wnbastats?season=${season}`);
-                if (!res.ok) throw new Error(`wnbastats ${res.status}`);
-                const d = await res.json();
-                ApiCache.set(cacheKey, d, ApiCache.TTL.SHORT);
-                return d;
-            });
-        }
-        const cats = (data && data.categories) || [];
-        const cat = cats.find(c => (c.unit || '').toUpperCase() === 'PPG') || cats[0];
-        const [a, b] = (cat && cat.leaders) || [];
-        if (a && a.value != null) {
-            const gap = b && b.value != null ? a.value - b.value : 0;
-            out.push({ sport: 'wnba', score: _notabilityFromMargin(gap, 8), view: 'wnba-leaders',
-                text: `${a.name} (${a.team}) leads the WNBA with ${a.value} ${cat.unit}${gap > 0 ? ` — ${gap.toFixed(1)} clear of the field` : ''}` });
-        }
-    } catch (_) { /* honest absence, not a retry loop */ }
-    try {
-        if (typeof fetchWNBAStandings === 'function' && typeof _wnbaComputePlayoffField === 'function') {
-            const confs = await _homeInflightFetch(`wnbaStandings:${season}`, () => fetchWNBAStandings(season));
-            const all = _wnbaComputePlayoffField(confs);
-            if (all.length > 8) {
-                const eighth = all[7], ninth = all[8];
-                if (eighth?.w != null && ninth?.w != null) {
-                    const gb = ((eighth.w - eighth.l) - (ninth.w - ninth.l)) / 2;
-                    out.push({ sport: 'wnba', score: _notabilityFromTightness(gb), view: 'wnba-playoffs',
-                        text: `${ninth.name} trails the 8th playoff seed by ${gb.toFixed(1)} game${gb === 1 ? '' : 's'}` });
-                }
-            }
-        }
-    } catch (_) { /* honest absence */ }
-    return out;
-}
-
-async function _statMomentCandidates() {
-    const results = await Promise.all([
-        Promise.resolve(_mlbLeaderStatMoments()),
-        _mlbPennantStatMoment(),
-        _mlbTrendingStatMoment(),
-        _nflStatMoment(),
-        _pollJumpStatMoment(typeof fetchNCAAFRankings === 'function' ? fetchNCAAFRankings : null, 'ncaaf', 'ncaaf-rankings'),
-        _pollJumpStatMoment(typeof fetchNCAABRankings === 'function' ? fetchNCAABRankings : null, 'ncaab', 'ncaab-rankings'),
-        _wnbaStatMoments(),
-    ]);
-    return results.flat().filter(Boolean);
-}
-
-async function _renderHomeInsights() {
-    const host = document.getElementById('railInsights');
-    if (!host) return;
-    let candidates = [];
-    try {
-        candidates = await _statMomentCandidates();
-    } catch (err) {
-        Logger.warn('stat-moment engine failed', err && err.message, 'APP');
-    }
-    if (!host.isConnected) return;
-    if (!candidates.length) return; // keep skeleton until at least one sport has data
-    candidates.sort((a, b) => b.score - a.score);
-    const top = candidates.slice(0, 4);
-    host.innerHTML = top.map(c => {
-        const meta = (typeof SPORTS_META !== 'undefined' && SPORTS_META[c.sport]) || {};
-        const color = meta.accent || 'var(--accent)';
-        return `<div class="rail-insight" role="button" tabindex="0" onclick="navigateTo('${c.view}')" onkeydown="if(event.key==='Enter')navigateTo('${c.view}')">
-            <span class="rail-insight-dot" style="--c:${color}"></span>
-            <span class="rail-insight-text">${_escHtml(c.text)}</span>
-        </div>`;
-    }).join('') + `<p class="pct-caption">Today's sharpest numbers across every sport in season</p>`;
-}
+// By the Numbers (D-046 P3) was removed in D-216: Tonight's Stakes
+// (js/tonightsStakes.js) is the home page's computed module now, and it
+// names a rule and a source for every card.
 
 // ── Freshness signals (D-046 P4) — "Updated Nm ago" from real fetch time ──
 // The shared receipt (freshnessHtml in config.js) ticks the text from data-fresh-ts.

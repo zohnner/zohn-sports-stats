@@ -65,6 +65,7 @@ async function espnWNBAFetch(path, params = {}, ttl = ApiCache.TTL.SHORT, { fres
 
 async function fetchWNBAScoreboard(opts = {}) {
     const data = await espnWNBAFetch('/scoreboard', {}, ApiCache.TTL.SHORT, { fresh: !!opts.fresh });
+    if (typeof _espnBoardIsStale === 'function' && _espnBoardIsStale(data)) return [];
     return (data.events || []).map(ev => {
         const comp = ev.competitions?.[0];
         if (!comp) return null;
@@ -80,12 +81,15 @@ async function fetchWNBAScoreboard(opts = {}) {
             logo:   t?.team?.logo || '',
             score:  parseInt(t?.score || '0', 10),
             winner: t?.winner === true,
+            record: typeof _espnRecordSummary === 'function' ? _espnRecordSummary(t) : '',
         });
         return {
             id: ev.id, name: ev.name, date: ev.date,
             homeTeam: mk(home), awayTeam: mk(away),
             isFinal, isLive,
             statusText: status?.type?.shortDetail || status?.type?.description || '',
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
+            period: status?.period || 0,
         };
     }).filter(Boolean);
 }
@@ -151,22 +155,7 @@ function updateWNBATicker(games) {
     if (!ticker) return;
     const scored = (games || []).filter(g => g.isFinal || g.isLive || g.homeTeam.score > 0 || g.awayTeam.score > 0);
     if (!scored.length) return; // only WNBA's own Scores page owns its ticker moment; don't blank the shared ticker if another sport already populated it
-    const row = (t, cls) => `
-        <span class="ticker-team">${_escHtml(t.abbr)}</span>
-        <span class="ticker-score${cls}">${t.score ?? 0}</span>`;
-    const items = scored.map(g => {
-        const pillCls = g.isLive ? 'live' : g.isFinal ? 'final' : 'sched';
-        const pillLbl = g.isLive ? 'LIVE' : g.isFinal ? 'F' : 'SCH';
-        return `<div class="ticker__item${g.isLive ? ' ticker__item--live' : g.isFinal ? ' ticker__item--final' : ''}" data-game-id="${_escHtml(g.id)}" data-sport="wnba" style="cursor:pointer">
-            <span class="ticker-glyph" aria-hidden="true">${_iconSvg('basketball')}</span>
-            ${g.homeTeam.logo ? `<img class="ticker-logo" src="${_escHtml(g.homeTeam.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
-            ${row(g.homeTeam, g.isFinal && g.homeTeam.winner ? ' ticker-score--win' : '')}
-            <span class="ticker-divider">–</span>
-            ${row(g.awayTeam, g.isFinal && g.awayTeam.winner ? ' ticker-score--win' : '')}
-            ${g.awayTeam.logo ? `<img class="ticker-logo" src="${_escHtml(g.awayTeam.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
-            <span class="ticker-status-pill ticker-status-pill--${pillCls}">${pillLbl}</span>
-        </div>`;
-    }).join('');
+    const items = scored.map(g => Scorebug.renderTickerItem(Scorebug.normalizeWNBAGame(g))).join('');
     if (!items) return;
     Scorebug.fillTicker(ticker, items, ['wnba']);
 }
@@ -338,9 +327,9 @@ async function displayWNBAStandings() {
     }
     document.getElementById('wnbaStdBody').innerHTML = confs.map(c => `
         <section class="mlb-division-panel" style="margin-bottom:var(--space-4)">
-            <h2 class="standings-team-name" style="font-family:var(--font-sans);font-size:var(--text-md);margin:0 0 0.5rem">${_escHtml(c.name)}</h2>
+            ${GameKit.groupHeading(c.name)}
             <div class="standings-table-wrap">
-                <table class="standings-table">
+                <table class="standings-table gk-std">
                     <thead><tr><th class="standings-th-team">Team</th><th>Overall</th><th>GB</th><th>Streak</th></tr></thead>
                     <tbody>${c.teams.map(t => `<tr class="standings-row">
                         <td class="standings-team-cell">
@@ -382,7 +371,7 @@ async function displayWNBATeams() {
     // links into a view that doesn't exist.
     document.getElementById('wnbaTeamsBody').innerHTML = confs.map(c => `
         <section style="margin-bottom:var(--space-4)">
-            <h2 class="standings-team-name" style="font-family:var(--font-sans);font-size:var(--text-md);margin:0 0 0.6rem">${_escHtml(c.name)} <span class="standings-gb" style="font-size:var(--text-sm)">· ${c.teams.length}</span></h2>
+            ${GameKit.groupHeading(c.name, c.teams.length)}
             <div class="ncaaf-team-grid">${c.teams.map(t => `<div class="ncaaf-team-chip">
                 ${t.logo ? `<img class="standings-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : '<span class="standings-logo"></span>'}
                 <span class="ncaaf-team-chip-name">${_escHtml(t.name)}</span>
@@ -471,7 +460,7 @@ async function displayWNBAPlayoffPicture() {
 
     document.getElementById('wnbaPlayoffBody').innerHTML = `
         <div class="standings-table-wrap">
-            <table class="standings-table">
+            <table class="standings-table gk-std">
                 <thead><tr>
                     <th class="standings-th-rank">#</th><th class="standings-th-team">Team</th>
                     <th>Overall</th><th>PCT</th><th>GB of 8</th><th>Status</th>
@@ -526,9 +515,9 @@ async function displayWNBALeaders() {
                     <div class="nfl-lrow-name">${_escHtml(l.name)}</div>
                     <div class="nfl-lrow-meta">${_escHtml(l.team)}${l.pos ? ' · ' + _escHtml(l.pos) : ''}</div>
                 </div>
-                <span class="nfl-lrow-val" style="color:${color}">${_escHtml(String(l.value))}</span>
+                <span class="nfl-lrow-val">${_escHtml(String(l.value))}</span>
             </div>`).join('');
-        return `<div class="card" style="padding:0;overflow:hidden;border-left:3px solid ${color}">
+        return `<div class="card" style="padding:0;overflow:hidden">
             <div class="nfl-card-head" style="justify-content:space-between">
                 <span>${_escHtml(cat.label)}</span><span style="color:${color};font-size:var(--text-2xs)">${_escHtml(cat.unit)}</span>
             </div>${rows}</div>`;

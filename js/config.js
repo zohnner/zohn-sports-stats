@@ -83,6 +83,55 @@ function _normName(name) {
 }
 
 // Escape user-facing API text before inserting into innerHTML.
+// The status text on a football scores-grid card. A scheduled game shows
+// Scorebug's Eastern start time, the same label the shared card and ticker
+// use; ESPN's own text is kept only when it says the game is off schedule.
+function _cardStatusLabel(g) {
+    const t = String(g.statusText || '');
+    if (/postpon|cancel|suspend|delay|\bTBD\b/i.test(t)) return t;
+    if (g.isLive) return t || 'Live';
+    if (g.isFinal) return /^final/i.test(t) ? t : 'Final';
+    return (typeof Scorebug !== 'undefined' && g.date) ? Scorebug.startLabel(g.date) : (t || 'Scheduled');
+}
+
+// The home team's live win probability from an ESPN scoreboard competition
+// (situation.lastPlay.probability, live-verified 2026-11-29 on NFL and NBA),
+// or null. ESPN's own model; the card that shows it says so.
+function _espnWinProb(comp) {
+    const p = comp && comp.situation && comp.situation.lastPlay && comp.situation.lastPlay.probability;
+    const h = p ? Number(p.homeWinPercentage) : NaN;
+    return Number.isFinite(h) && h >= 0 && h <= 1 ? h : null;
+}
+
+// The house sparkline (D-216): one inline SVG, no chart library, colors from
+// tokens through classes (.spark-line, .spark-mid, .spark-dot). values are
+// numbers in [min, max]; mid draws a reference line (0.5 for a win
+// probability). Fewer than two points draws nothing.
+function _sparkSvg(values, opts) {
+    const o = opts || {};
+    const w = o.w || 64, h = o.h || 16, pad = 2;
+    const vals = (values || []).filter(v => Number.isFinite(v));
+    if (vals.length < 2) return '';
+    const min = o.min != null ? o.min : Math.min(...vals);
+    const max = o.max != null ? o.max : Math.max(...vals);
+    const span = (max - min) || 1;
+    const x = i => (pad + i * (w - 2 * pad) / (vals.length - 1)).toFixed(1);
+    const y = v => (h - pad - (Math.min(max, Math.max(min, v)) - min) * (h - 2 * pad) / span).toFixed(1);
+    const pts = vals.map((v, i) => `${x(i)},${y(v)}`).join(' ');
+    const mid = o.mid != null ? `<line class="spark-mid" x1="0" x2="${w}" y1="${y(o.mid)}" y2="${y(o.mid)}"/>` : '';
+    const last = vals.length - 1;
+    return `<svg class="spark${o.cls ? ' ' + o.cls : ''}" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${mid}`
+        + `<polyline class="spark-line" points="${pts}"/><circle class="spark-dot" cx="${x(last)}" cy="${y(vals[last])}" r="1.75"/></svg>`;
+}
+
+// A competitor's overall W-L from an ESPN scoreboard ("10-9"), or ''.
+function _espnRecordSummary(competitor) {
+    const recs = competitor && competitor.records;
+    if (!Array.isArray(recs) || !recs.length) return '';
+    const total = recs.find(r => r.type === 'total') || recs.find(r => r.name === 'overall') || recs[0];
+    return (total && total.summary) || '';
+}
+
 function _escHtml(str) {
     if (str == null) return '';
     return String(str)
@@ -272,8 +321,6 @@ const _ICON = {
     checkCircle:   '<circle cx="8" cy="8" r="6"/><path d="M5.5 8.2 7.2 10 10.8 6"/>',
     info:          '<circle cx="8" cy="8" r="6"/><path d="M8 7.5v4M8 5.2h.01"/>',
     bell:          '<path d="M4 11V7a4 4 0 0 1 8 0v4l1.2 1.5H2.8L4 11z"/><path d="M6.5 13.5a1.5 1.5 0 0 0 3 0"/>',
-    speakerOn:     '<path d="M2 6h2.5l4-3.5v11l-4-3.5H2V6z"/><path d="M11 5.5a4 4 0 0 1 0 5M13 3.5a7 7 0 0 1 0 9"/>',
-    speakerOff:    '<path d="M2 6h2.5l4-3.5v11l-4-3.5H2V6z"/><path d="M11 5.5 15 10.5M15 5.5 11 10.5"/>',
     net:           '<path d="M2 3h12v10l-4-2v-8M2 3l4 2v8M6 5h4M4 8h8M4 11h8"/>',
     star:          '<path d="M8 2 9.9 6.2 14.5 6.7 11 9.7 12 14.3 8 11.9 4 14.3 5 9.7 1.5 6.7 6.1 6.2 8 2z"/>',
     shield:        '<path d="M8 2 13.5 4v4.3c0 3.4-2.3 5.9-5.5 7.2-3.2-1.3-5.5-3.8-5.5-7.2V4L8 2z"/>',
@@ -323,6 +370,17 @@ function _freshText(ts, now = Date.now()) {
 // 'nba/scoreboard'). The sports' fetch wrappers record it; a cache hit records the
 // cache entry's own write time, so a receipt built from it reads the data's true age.
 const _fetchedAt = {};
+// An undated ESPN basketball /scoreboard serves the league's last game day
+// all offseason (WNBA on 2026-11-29: day.date 2026-10-31, one leftover
+// final). A board whose day is before yesterday (Eastern) is not today's.
+// Football boards carry no day and are never called stale.
+function _espnBoardIsStale(data, now = Date.now()) {
+    const day = data && data.day && data.day.date;
+    if (!day) return false;
+    const et = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+    return String(day).slice(0, 10) < et.format(new Date(now - 864e5));
+}
+
 function noteFetched(key, ts) { if (ts) _fetchedAt[key] = ts; }
 function fetchedAt(key) { return _fetchedAt[key] || 0; }
 

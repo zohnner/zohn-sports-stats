@@ -4,7 +4,7 @@
 // Offline: navigation requests fall back to /offline.html
 // ============================================================
 
-const CACHE_NAME    = 'sportstrata-v375';
+const CACHE_NAME    = 'sportstrata-v376';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -36,6 +36,7 @@ const STATIC_ASSETS = [
     '/js/math.min.js',
     '/js/config.js',
     '/js/detailFrame.js',
+    '/js/gameKit.js',
     '/js/teamPage.js',
     '/js/achievements.js',
     '/js/schema.js',

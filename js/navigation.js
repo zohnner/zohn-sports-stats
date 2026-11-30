@@ -1300,7 +1300,6 @@ const SUB_NAV_TABS = {
     home: [
         { v: 'home', l: 'Today' },
         { href: '/stories', l: 'Stories' },
-        { v: 'arcade', l: 'Arcade' },
         { href: '/about', l: 'About' },
     ],
     mlb: [
@@ -1454,6 +1453,7 @@ function _toggleSubNavMenu(parent) {
 }
 
 const _NAV_ICONS = {
+    search:    '<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg>',
     players:   '<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="5" r="2.5"/><path d="M3 14c0-2.8 2.2-5 5-5s5 2.2 5 5"/></svg>',
     leaders:   '<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h6v4a3 3 0 01-6 0V2z"/><path d="M5 5H3a2 2 0 002 2"/><path d="M11 5h2a2 2 0 01-2 2"/><path d="M8 9v2.5M6 13h4"/></svg>',
     scores:    '<svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3.5" width="12" height="10.5" rx="1.5"/><path d="M2 7.5h12M5.5 1.5v4M10.5 1.5v4"/></svg>',
@@ -1557,7 +1557,7 @@ function _renderMenuPanel(sport) {
 const BOTTOM_NAV_TABS = {
     home: [
         { v: 'home', l: 'Today', i: 'scores' }, { href: '/stories', l: 'Stories', i: 'trending' },
-        { v: 'arcade', l: 'Arcade', i: 'arcade' }, { href: '/about', l: 'About', i: 'leaders' },
+        { search: true, l: 'Search', i: 'search' }, { href: '/about', l: 'About', i: 'leaders' },
         { more: true, l: 'More', i: 'extra' },
     ],
     mlb: [
@@ -1598,6 +1598,8 @@ function _renderBottomNav(sport) {
     const tabs = BOTTOM_NAV_TABS[sport] || BOTTOM_NAV_TABS.mlb;
     nav.innerHTML = tabs.map(t => t.more
         ? `<button class="nav-tab bottom-more" type="button" aria-label="More options"><span class="nav-icon">${_NAV_ICONS[t.i] || ''}</span><span class="bottom-nav-label">${t.l}</span></button>`
+        : t.search
+            ? `<button class="nav-tab" type="button" aria-label="Search (Ctrl K)" onclick="if(typeof openGlobalSearch==='function')openGlobalSearch()"><span class="nav-icon">${_NAV_ICONS[t.i] || ''}</span><span class="bottom-nav-label">${t.l}</span></button>`
         : t.href
             ? `<a class="nav-tab${_navLinkCurrent(t.href) ? ' active' : ''}" href="${t.href}"><span class="nav-icon">${_NAV_ICONS[t.i] || ''}</span><span class="bottom-nav-label">${t.l}</span></a>`
         : `<button class="nav-tab" data-view="${t.v}"><span class="nav-icon">${_NAV_ICONS[t.i] || ''}</span><span class="bottom-nav-label">${t.l}</span></button>`

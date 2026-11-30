@@ -69,7 +69,7 @@ const _MLB_COLORS_BASE = {
     'BAL': { primary: '#DF4601', secondary: '#000000' },
     'BOS': { primary: '#BD3039', secondary: '#0C2340' },
     'NYY': { primary: '#132448', secondary: '#C4CED3', darkSafe: true },
-    'TB':  { primary: '#092C5C', secondary: '#8FBCE6' },
+    'TB':  { primary: '#092C5C', secondary: '#8FBCE6', darkSafe: true },
     'TOR': { primary: '#134A8E', secondary: '#E8291C' },
     // American League Central
     'CWS': { primary: '#27251F', secondary: '#C4CED3' },
@@ -3199,7 +3199,7 @@ function displayMLBGames(games, dateStr, offset) {
     gamesWrap.style.cssText = 'max-width:900px;margin:0 auto;';
 
     if (!games || games.length === 0) {
-        gamesWrap.innerHTML = `<div class="empty-state"><div class="empty-state-icon">${ErrorHandler.EMPTY_GLYPH}</div><p class="empty-state-title">No MLB games scheduled for ${label}</p></div>`;
+        gamesWrap.innerHTML = GameKit.empty({ title: `No MLB games scheduled for ${label}`, detail: 'Pick another date above. In the offseason the schedule stays empty until spring training.' });
     } else {
         games.forEach(game => gamesWrap.appendChild(_createMLBGameCard(game)));
     }
@@ -3256,18 +3256,14 @@ function _createMLBGameCard(game) {
     const status    = game.status?.detailedState || 'Scheduled';
     const isFinal   = status === 'Final';
     const isLive    = game.status?.abstractGameState === 'Live';
-    const statusCls = isFinal ? 'game-status--final' : isLive ? 'game-status--live' : 'game-status--sched';
 
     // Enrich status label: inning for live, ET time for scheduled
     let statusLabel = status;
     if (isLive && game.linescore?.currentInning) {
         const half = game.linescore.isTopInning ? '▲' : '▼';
         statusLabel = `${half}${game.linescore.currentInning}`;
-    } else if (!isFinal && !isLive && game.gameDate) {
-        const d = new Date(game.gameDate);
-        const etH = (d.getUTCHours() - 4 + 24) % 24;
-        const etM = d.getUTCMinutes();
-        statusLabel = `${etH % 12 || 12}:${String(etM).padStart(2, '0')} ${etH >= 12 ? 'PM' : 'AM'} ET`;
+    } else if (!isFinal && !isLive && game.gameDate && typeof Scorebug !== 'undefined') {
+        statusLabel = Scorebug.startLabel(game.gameDate);
     }
 
     let dateStr = '';
@@ -3304,23 +3300,10 @@ function _createMLBGameCard(game) {
     card.innerHTML = `
         <div class="game-card-header">
             <span class="game-date">${dateStr}</span>
-            <span class="game-status ${statusCls}">${isLive ? '<span class="live-dot"></span>' : ''}${statusLabel}</span>
+            ${GameKit.statePill(isLive ? 'live' : isFinal ? 'final' : 'sched', statusLabel)}
         </div>
         <div class="game-matchup">
-            <div class="game-team ${homeWon ? 'game-team--winner' : ''}" data-team-id="${homeTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${homeTeam.name || homeAbbr}">
-                <div class="game-team-logo" style="background:${homeColors.primary}cc">
-                    ${homeLogo ? `<img class="game-logo-img" src="${homeLogo}" alt="${_escHtml(homeAbbr)}" loading="lazy" data-remove-on-error>` : ''}
-                    <span class="game-logo-text">${homeAbbr}</span>
-                </div>
-                <div class="game-team-abbr">${homeAbbr}</div>
-                <div class="game-team-name">${homeTeam.name || ''}</div>
-            </div>
-            <div class="game-scores">
-                <span class="game-score ${homeWon ? 'game-score--win' : hasScore && !homeWon ? 'game-score--loss' : ''}">${hasScore ? homeScore : '—'}</span>
-                <span class="game-scores-sep">:</span>
-                <span class="game-score ${awayWon ? 'game-score--win' : hasScore && !awayWon ? 'game-score--loss' : ''}">${hasScore ? awayScore : '—'}</span>
-            </div>
-            <div class="game-team game-team--away ${awayWon ? 'game-team--winner' : ''}" data-team-id="${awayTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${awayTeam.name || awayAbbr}">
+            <div class="game-team ${awayWon ? 'game-team--winner' : ''}" data-team-id="${awayTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${awayTeam.name || awayAbbr}">
                 <div class="game-team-logo" style="background:${awayColors.primary}cc">
                     ${awayLogo ? `<img class="game-logo-img" src="${awayLogo}" alt="${_escHtml(awayAbbr)}" loading="lazy" data-remove-on-error>` : ''}
                     <span class="game-logo-text">${awayAbbr}</span>
@@ -3328,7 +3311,21 @@ function _createMLBGameCard(game) {
                 <div class="game-team-abbr">${awayAbbr}</div>
                 <div class="game-team-name">${awayTeam.name || ''}</div>
             </div>
+            <div class="game-scores">
+                <span class="game-score ${awayWon ? 'game-score--win' : hasScore && !awayWon ? 'game-score--loss' : ''}">${hasScore ? awayScore : '—'}</span>
+                <span class="game-scores-sep">:</span>
+                <span class="game-score ${homeWon ? 'game-score--win' : hasScore && !homeWon ? 'game-score--loss' : ''}">${hasScore ? homeScore : '—'}</span>
+            </div>
+            <div class="game-team game-team--home ${homeWon ? 'game-team--winner' : ''}" data-team-id="${homeTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${homeTeam.name || homeAbbr}">
+                <div class="game-team-logo" style="background:${homeColors.primary}cc">
+                    ${homeLogo ? `<img class="game-logo-img" src="${homeLogo}" alt="${_escHtml(homeAbbr)}" loading="lazy" data-remove-on-error>` : ''}
+                    <span class="game-logo-text">${homeAbbr}</span>
+                </div>
+                <div class="game-team-abbr">${homeAbbr}</div>
+                <div class="game-team-name">${homeTeam.name || ''}</div>
+            </div>
         </div>
+        ${isLive && typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeMLBGame(game)) : ''}
         ${ppLine}
         ${scorecardBtn}
         <div class="game-weather" data-weather-team="${homeTeam.id}"></div>
@@ -3934,14 +3931,12 @@ async function showMLBTeamDetail(teamId, push = true) {
         }
     } catch (err) {
         Logger.error('Failed to load MLB team detail', err, 'MLB');
-        grid.innerHTML = `
-            <div class="error-state">
-                <div class="error-state-icon">!</div>
-                <h3 class="error-state-title">Failed to Load Team</h3>
-                <p class="error-state-message">${err.message}</p>
-                <button class="retry-btn" onclick="backToMLBTeams()">← Back to Teams</button>
-            </div>
-        `;
+        grid.innerHTML = GameKit.empty({
+            error: true,
+            title: "Couldn't load this team",
+            detail: `The MLB Stats API request failed: ${err.message}.`,
+            action: { label: 'Back to teams', onclick: 'backToMLBTeams()' },
+        });
     }
 }
 
@@ -4746,7 +4741,6 @@ function _appendMLBHotStrip(fragment, hotStats, season) {
 
         const header = document.createElement('div');
         header.className = 'leaderboard-header';
-        header.style.borderLeftColor = cat.color;
         header.innerHTML = `
             <span class="leaderboard-title">${cat.label}</span>
             <span class="leaderboard-unit" style="color:${cat.color}">${sorted.length} qualifying</span>
@@ -4788,7 +4782,7 @@ function _appendMLBHotStrip(fragment, hotStats, season) {
                         <span class="lb-name">${_escHtml(split.player?.fullName || '—')}</span>
                         <span class="lb-team">${abbr}${_parkFactorBadge(abbr, 'dot')}</span>
                     </div>
-                    <span class="lb-value" style="color:${cat.color}">${valStr}</span>
+                    <span class="lb-value">${valStr}</span>
                 `;
                 list.appendChild(row);
             });
@@ -4981,7 +4975,6 @@ function displayMLBLeaderboards() {
 
         const header = document.createElement('div');
         header.className = 'leaderboard-header leaderboard-header--sortable';
-        header.style.borderLeftColor = cat.color;
         header.title = `Click to sort ${dir ? 'ascending' : 'descending'}`;
         header.innerHTML = `
             <span class="leaderboard-title">${cat.label}</span>
@@ -5051,7 +5044,7 @@ function displayMLBLeaderboards() {
                     <span class="lb-name">${_escHtml(split.player?.fullName || '—')}</span>
                     <span class="lb-team">${abbr}${split.position?.abbreviation ? ' · ' + split.position.abbreviation : ''}</span>
                 </div>
-                <span class="lb-value" style="color:${cat.color}">${valStr}</span>
+                <span class="lb-value">${valStr}</span>
                 <button class="shc-share-btn" aria-label="Share ${_escHtml(split.player?.fullName || 'player')}'s ${_escHtml(cat.label)} stat card" title="Share stat card">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"/><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"/></svg>
                 </button>
@@ -5080,7 +5073,7 @@ function displayMLBLeaderboards() {
         }
 
         if (sorted.length === 0) {
-            list.innerHTML = `<p style="color:var(--color-text-muted);padding:1.5rem;text-align:center;font-size:var(--text-sm)">No data available</p>`;
+            list.innerHTML = GameKit.empty({ title: 'No qualified players yet', detail: 'Nobody meets the qualifying minimum for this stat. Lower the minimum-games filter above, or check back as the season builds.' });
         } else {
             sorted.slice(0, MLB_LB_INIT).forEach((split, i) => {
                 list.appendChild(_buildMLBLeaderboardRow(split, i));
@@ -5145,7 +5138,6 @@ function displayMLBLeaderboards() {
 
             const header = document.createElement('div');
             header.className = 'leaderboard-header';
-            header.style.borderLeftColor = scat.color;
             const scatTip = (typeof StatGlossary !== 'undefined' && StatGlossary.MLB[scat.unit])
                 ? `<span class="stat-tip" data-tip="${StatGlossary.MLB[scat.unit].replace(/"/g,'&quot;')}" tabindex="0">${scat.unit}</span>`
                 : scat.unit;
@@ -5190,13 +5182,13 @@ function displayMLBLeaderboards() {
                         <span class="lb-name">${_escHtml(fullName)}</span>
                         <span class="lb-team">${_escHtml(abbr)}</span>
                     </div>
-                    <span class="lb-value" style="color:${scat.color}">${valStr}</span>
+                    <span class="lb-value">${valStr}</span>
                 `;
                 return row;
             };
 
             if (sorted.length === 0) {
-                list.innerHTML = `<p style="color:var(--color-text-muted);padding:1.5rem;text-align:center;font-size:var(--text-sm)">No data available</p>`;
+                list.innerHTML = GameKit.empty({ title: 'No qualified players yet', detail: 'Nobody meets the qualifying minimum for this stat. Lower the minimum-games filter above, or check back as the season builds.' });
             } else {
                 sorted.slice(0, MLB_LB_INIT).forEach((r, i) => list.appendChild(_buildSavantRow(r, i)));
                 const extra = sorted.slice(MLB_LB_INIT);
@@ -5273,7 +5265,7 @@ function displayMLBLeaderboards() {
                         <span class="lb-name">${_escHtml(fullName)}</span>
                         <span class="lb-team">${_escHtml(abbr)}</span>
                     </div>
-                    <span class="lb-value" style="color:#10b981">${speed} ft/s</span>
+                    <span class="lb-value">${speed} ft/s</span>
                 `;
                 list.appendChild(row);
             });
@@ -5309,7 +5301,6 @@ function displayMLBLeaderboards() {
                 panel.className = 'leaderboard-panel';
                 const header = document.createElement('div');
                 header.className = 'leaderboard-header';
-                header.style.borderLeftColor = pcat.color;
                 const pcatTip = (typeof StatGlossary !== 'undefined' && StatGlossary.MLB[pcat.unit])
                     ? `<span class="stat-tip" data-tip="${StatGlossary.MLB[pcat.unit].replace(/"/g,'&quot;')}" tabindex="0">${pcat.unit}</span>`
                     : pcat.unit;
@@ -5351,13 +5342,13 @@ function displayMLBLeaderboards() {
                             <span class="lb-name">${_escHtml(fullName)}</span>
                             <span class="lb-team">${_escHtml(abbr)}</span>
                         </div>
-                        <span class="lb-value" style="color:${pcat.color}">${valStr}</span>
+                        <span class="lb-value">${valStr}</span>
                     `;
                     return row;
                 };
 
                 if (sorted.length === 0) {
-                    list.innerHTML = `<p style="color:var(--text-muted);padding:1.5rem;text-align:center;font-size:var(--text-sm)">No data available</p>`;
+                    list.innerHTML = GameKit.empty({ title: 'No qualified players yet', detail: 'Nobody meets the qualifying minimum for this stat. Lower the minimum-games filter above, or check back as the season builds.' });
                 } else {
                     sorted.slice(0, 10).forEach((r, i) => list.appendChild(_buildPitcherSavantRow(r, i)));
                 }
@@ -6638,12 +6629,12 @@ async function displayGamePrep() {
         games = (data.dates || []).flatMap(d => d.games || []);
     } catch (err) {
         Logger.warn('Game prep schedule fetch failed', err, 'MLB');
-        grid.innerHTML = `<div class="empty-state"><div class="empty-state-icon">${ErrorHandler.EMPTY_GLYPH}</div><p class="empty-state-title">Could not load today's schedule</p><button class="btn-ghost" style="margin-top:0.75rem" onclick="displayGamePrep()">Try again</button></div>`;
+        grid.innerHTML = GameKit.empty({ error: true, title: "Couldn't load today's schedule", detail: "The MLB Stats API didn't answer. Game Prep needs today's schedule to build matchups.", action: { label: 'Try again', onclick: 'displayGamePrep()' } });
         return;
     }
 
     if (!games.length) {
-        grid.innerHTML = `<div class="prep-page-wrap"><h1 class="prep-page-title">Game Prep</h1><div class="empty-state"><div class="empty-state-icon">${ErrorHandler.EMPTY_GLYPH}</div><p class="empty-state-title">No games scheduled today</p><p style="color:var(--text-muted);font-size:var(--text-sm)">${todayStr}</p></div></div>`;
+        grid.innerHTML = `<div class="prep-page-wrap"><h1 class="prep-page-title">Game Prep</h1>${GameKit.empty({ title: 'No MLB games scheduled today', detail: `${todayStr}. Game Prep builds matchups from the day's probable pitchers once there is a slate.` })}</div>`;
         return;
     }
 

@@ -598,7 +598,7 @@ function _runFormula(formula, name, players, cfg) {
                     <span class="lb-name">${_escHtml(name)}</span>
                     <span class="lb-team">${_escHtml(abbr)}${pos ? ' · ' + _escHtml(pos) : ''}</span>
                 </div>
-                <span class="lb-value" style="color:var(--color-accent-light)">${r.val.toFixed(3)}</span>
+                <span class="lb-value">${r.val.toFixed(3).replace(/^0\./, '.').replace(/^-0\./, '-.')}</span>
             </div>
         `;
     }).join('');

@@ -65,24 +65,6 @@
     .lg-panel { animation: none; }
 }
 
-/* High-leverage ambient state (tension-cue pass, 2026-09-10) — driven by
-   the same leverage estimate the win-prob bar shows a number for, applied
-   to the whole panel so it reads regardless of which tab is open. Sustained
-   for as long as leverage stays elevated (a bases-loaded jam that runs
-   several pitches), not a one-shot flash — a slow pulse, not a fast one,
-   so it reads as "this matters" rather than as an alert/error. --color-warn
-   (amber), not --accent or a team color: a distinct semantic channel, same
-   discipline as --color-live/--color-win/--color-loss elsewhere in this file. */
-.lg-panel--high-leverage {
-    animation: lgPanelOpen 180ms ease-out forwards, lgLeveragePulse 2.2s ease-in-out infinite;
-}
-@keyframes lgLeveragePulse {
-    0%, 100% { box-shadow: 0 0 0 0 transparent; }
-    50%      { box-shadow: 0 0 0 3px var(--color-warn-border); }
-}
-@media (prefers-reduced-motion: reduce) {
-    .lg-panel--high-leverage { animation: none; box-shadow: 0 0 0 2px var(--color-warn-border); }
-}
 
 /* ── Header ───────────────────────────────────────────────── */
 
@@ -125,7 +107,8 @@
 .lg-abbr.lg-winner { color: var(--text-primary); }
 
 .lg-score {
-    font-family: var(--font-sans);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
     font-size: var(--text-4xl);
     font-weight: 800;
     color: var(--text-primary);
@@ -133,8 +116,9 @@
     text-align: center;
     transition: background var(--transition-fast);
 }
-.lg-score--win  { color: var(--color-win); }
-.lg-score--loss { color: var(--text-subtle); }
+.lg-score--win  { color: var(--text-primary); }
+.lg-score--loss { color: var(--text-muted); }
+.lg-logo { width: 32px; height: 32px; object-fit: contain; box-sizing: border-box; padding: var(--space-1); border-radius: 50%; background: var(--bg-subtle); flex-shrink: 0; }
 
 .lg-sep {
     font-size: var(--text-lg);
@@ -216,10 +200,6 @@
     .lg-situation--flash { animation: none; }
 }
 
-.lg-status-badge {
-    font-size: var(--text-xs);
-}
-
 .lg-scorecard-link {
     font-size: var(--text-xs);
     color: var(--accent);
@@ -247,55 +227,6 @@
     margin: var(--space-3) 0;
 }
 .lg-linescore-wrap::-webkit-scrollbar { display: none; }
-
-/* Grid tracks are rem, not px — a fixed-px column (was 24px for R/H/E)
-   can't grow to fit a two-digit stat like "10" once large-text/accessibility
-   font scaling grows the digits themselves, since px doesn't scale with rem.
-   The old fixed-px track let a real hit total ("10") visually collide with
-   its neighboring column at scaled font sizes (found live, 2026-09-10).
-   rem tracks a keep pace with .lg-linescore's own rem font-size. */
-.lg-linescore {
-    display: grid;
-    grid-template-columns: 3rem repeat(var(--lg-innings, 9), minmax(1.75rem, 1fr)) minmax(1.5rem, auto) minmax(1.5rem, auto) minmax(1.5rem, auto);
-    min-width: max-content;
-    font-family: var(--font-mono);
-    font-variant-numeric: tabular-nums;
-    font-size: var(--text-xs);
-}
-
-.lg-linescore-cell {
-    text-align: center;
-    padding: var(--space-1) var(--space-0-5);
-    color: var(--text-secondary);
-}
-
-.lg-linescore-cell--header {
-    color: var(--text-subtle);
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.3px;
-    border-bottom: 1px solid var(--border-default);
-}
-
-.lg-linescore-cell--active {
-    background: var(--accent-subtle);
-    color: var(--accent);
-    border-radius: var(--radius);
-}
-
-.lg-linescore-cell--rhe {
-    font-weight: 800;
-    color: var(--text-primary);
-    border-left: 1px solid var(--border-default);
-}
-
-.lg-linescore-team {
-    font-size: var(--text-xs);
-    font-weight: 700;
-    color: var(--text-muted);
-    text-align: left;
-    padding-left: var(--space-1);
-}
 
 /* ── Win probability bar (D-117 Phase 6) ──────────────────────
    Sits between the linescore and the hero, same "primary content, not a
@@ -435,7 +366,7 @@
     font-weight: 700;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-1) var(--space-2) var(--space-1);
     background: var(--bg-raised);
     border-bottom: 1px solid var(--border-default);
@@ -516,7 +447,7 @@
     font-weight: 700;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-2) 0 var(--space-1);
 }
 
@@ -534,7 +465,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-1) var(--space-2);
     border-bottom: 1px solid var(--border-default);
     text-align: right;
@@ -707,7 +638,7 @@
     font-weight: 700;
     color: var(--text-subtle);
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
 }
 
 /* ── Pitch zone view toggle (Dots / Heat) ──────────────────── */
@@ -923,7 +854,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     padding: var(--space-0-5) var(--space-2);
     border-radius: var(--radius-full);
     border: 1px solid transparent;
@@ -1025,7 +956,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-subtle);
 }
 
@@ -1043,7 +974,7 @@
     min-width: 2.4rem;
     font-size: var(--text-2xs);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-muted);
 }
 .lg-pregame-pp-stats b {
@@ -1253,7 +1184,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-subtle);
 }
 
@@ -1486,7 +1417,7 @@
     color: var(--text-subtle);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     font-size: var(--text-2xs);
 }
 
@@ -1538,9 +1469,9 @@
 }
 .lg-lastplay-label {
     font-size: var(--text-2xs);
-    font-weight: 800;
+    font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
+    letter-spacing: var(--tracking-label);
     color: var(--text-subtle);
     margin-bottom: var(--space-0-5);
 }
@@ -1638,7 +1569,7 @@
     font-size: var(--text-2xs);
     font-weight: 700;
     text-transform: uppercase;
-    letter-spacing: 0.3px;
+    letter-spacing: var(--tracking-label);
     border-bottom: 1px solid var(--border-default);
 }
 .lg-statcast-bb-row {

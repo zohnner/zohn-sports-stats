@@ -291,6 +291,7 @@ async function fetchNFLScoreboard(opts = {}) {
                 away: _nflLinescores(away),
             },
             statusText: status?.type?.shortDetail || status?.type?.description || '',
+            winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             period: status?.period || 0,
             clock:  status?.displayClock || '',
             // D-043 3a: national network, when ESPN has one (verified live 2026-08-02 —
@@ -705,7 +706,7 @@ function displayNFLGames(games) {
     if (liveCount) {
         const h = document.createElement('div');
         h.className = 'nfl-gameday-head';
-        h.innerHTML = `<span class="nlg-livebadge">● LIVE NOW</span> ${liveCount} game${liveCount > 1 ? 's' : ''} in progress`;
+        h.innerHTML = `${GameKit.statePill('live', 'Live now')} ${liveCount} game${liveCount > 1 ? 's' : ''} in progress`;
         fragment.appendChild(h);
     }
     if (hasToday && hasRest) {
@@ -756,7 +757,6 @@ function _createNFLGameCard(game, isTopLeverage) {
     const as = game.awayTeam.score;
     const hasScore = game.isFinal || game.isLive || hs > 0 || as > 0;
 
-    const statusCls = game.isFinal ? 'game-status--final' : game.isLive ? 'game-status--live' : 'game-status--sched';
 
     let dateStr = '';
     if (game.date) {
@@ -848,18 +848,19 @@ function _createNFLGameCard(game, isTopLeverage) {
         ${ghostHtml}
         <div class="game-card-header">
             <span class="game-date">${dateStr}${game.broadcast ? ` · ${_escHtml(game.broadcast)}` : ''}</span>
-            <span class="game-status ${statusCls}">${game.isLive ? '<span class="live-dot"></span>' : ''}${_escHtml(game.statusText || (game.isFinal ? 'Final' : 'Scheduled'))}</span>
+            ${GameKit.statePill(game.isLive ? 'live' : game.isFinal ? 'final' : 'sched', _cardStatusLabel(game))}
         </div>
         ${isTopLeverage ? `<div class="game-badge game-badge--leverage">Biggest moment right now</div>` : ''}
         <div class="game-matchup">
-            ${teamBlock(game.homeTeam, game.homeTeam.winner)}
+            ${teamBlock(game.awayTeam, game.awayTeam.winner)}
             <div class="game-scores">
-                <span class="game-score ${game.homeTeam.winner ? 'game-score--win' : hasScore && !game.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
-                <span class="game-scores-sep">:</span>
                 <span class="game-score ${game.awayTeam.winner ? 'game-score--win' : hasScore && !game.awayTeam.winner ? 'game-score--loss' : ''}">${hasScore ? as : '—'}</span>
+                <span class="game-scores-sep">:</span>
+                <span class="game-score ${game.homeTeam.winner ? 'game-score--win' : hasScore && !game.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
             </div>
-            ${teamBlock(game.awayTeam, game.awayTeam.winner, 'game-team--away')}
+            ${teamBlock(game.homeTeam, game.homeTeam.winner, 'game-team--home')}
         </div>
+        ${typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeNFLGame(game)) : ''}
         ${game.isLive && game.situation ? `<div class="game-situation${game.situation.isRedZone ? ' game-situation--redzone' : ''}">${_escHtml(game.situation.text)}</div>` : ''}
         ${flowHtml}
         ${game.leaders?.length ? `<div class="game-leaders">${game.leaders.map(l =>
@@ -1453,7 +1454,7 @@ function displayNFLStatLeaders(data, cfg = {}) {
                     <div class="nfl-lrow-name">${_escHtml(l.name)}</div>
                     <div class="nfl-lrow-meta">${_escHtml(l.team)}${l.pos ? ' · ' + _escHtml(l.pos) : ''}</div>
                 </div>
-                <span class="nfl-lrow-val" style="color:${color}">${_escHtml(String(l.value))}</span>
+                <span class="nfl-lrow-val">${_escHtml(String(l.value))}</span>
             </div>`;
         }).join('');
         card.innerHTML = `
