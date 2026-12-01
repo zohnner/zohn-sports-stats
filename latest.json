@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T14:20:57.118Z",
+  "ranAt": "2026-12-01T15:21:01.276Z",
   "dryRun": false,
-  "itemCount": 449,
+  "itemCount": 452,
   "watching": 36,
   "health": [
     {
@@ -121,129 +121,99 @@
   ],
   "candidates": [
     {
-      "id": "daniel-jones|signed|2026-12-01",
-      "firedAt": "2026-12-01T14:20:57.118Z",
+      "id": "deshaun-watson|signed|2026-12-01",
+      "firedAt": "2026-12-01T15:21:01.276Z",
       "update": false,
       "entity": {
-        "name": "Daniel Jones",
+        "name": "Deshaun Watson",
         "kind": "qb",
         "sport": "nfl",
         "team": null
       },
       "event": "signed",
-      "headline": "Panthers deliver knockout blow to NFC South rival Buccaneers; grading first-year college football coaches",
+      "headline": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T13:56:19.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-01T15:00:03.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Panthers deliver knockout blow to NFC South rival Buccaneers; grading first-year college football coaches",
-          "url": "https://www.cbssports.com/nfl/news/panthers-deliver-knockout-blow-to-nfc-south-rival-buccaneers-grading-first-year-college-football-coaches/",
-          "at": "2026-12-01T13:56:19.000Z"
+          "family": "google_news",
+          "title": "Browns Could Explore Rookie QB Option Following Deshaun Watson Injury - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWUUyYVg2ZWoxQmlmUXhDZ2NOMV9oc1ctamRjaXVLc0o2eUxKRUdPcGVhS2JPRlpLUlRNNmhPN2RmWEdXNjNZSFlLVDVZb0JxcnZCWk9SRlBjM1FjM1k4ckZHZ0pCaktEOE83SG5Sd1RfZ1VhQWh6U25Oa082dlBwVlpMZ1gwMngxVHVqWS1rT0hfcnM3Q1ZrV3JxakgzYi1ERHN6bnNDc3hUVVAtbVNTbkVnX1FqZXVC?oc=5",
+          "at": "2026-12-01T15:00:03.000Z"
         },
         {
           "family": "google_news",
-          "title": "Signing Daniel Jones won't stop Falcons from taking a QB in the 2027 Draft - Blogging Dirty",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOZ3BDbm91S2pOYUo4TkV0cFduZm1NY2ZhUjRic1FvTkJoa0lvRGYxQUsyMFAxS1hyc3VHWnNJVWluQ0dsUjlQbkEyX1RnMmpKNkd2X0tLTnhtbmlYZmNzU3ZYNWhiOE1rUk1MNllrNERtbFF3X20zd3BfUDRKZ1JRMnc5eWlCNlg5cHZjaThiUzVmSU1uTzF1ckFpVjA4LUNRbUpFUlVYcVdPeHdqdGU4VDh0cw?oc=5",
-          "at": "2026-12-01T14:00:01.000Z"
+          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZGFYNk1CNkk4ZkxyaVViRUdOM3p4MFktUGhzQnJOd1dxVlJ4ODZQOEVPWVZJWkhzVjFRVVdXLV9GbURPUGFJSVMtZi15OGNnSnBtVVRtOFJlcGYtUGVXUktLem8wdXdSejdlWGhBUDZBaXk2ZkZod0xRZy0tbncxeGZoRDRIZGVKeGJWQXVicTQwTXdSamdDUk9Xd3BOU0tQYVNHT29hU2ZuV2pWOW9xQg?oc=5",
+          "at": "2026-12-01T15:00:08.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract",
+          "url": "https://sports.yahoo.com/nfl/articles/browns-salary-cap-space-just-150008744.html",
+          "at": "2026-12-01T15:00:08.000Z"
         }
       ],
       "searchHints": [
-        "Daniel Jones press conference",
-        "Daniel Jones signed",
-        "Daniel Jones locker room"
+        "Deshaun Watson press conference",
+        "Deshaun Watson signed",
+        "Deshaun Watson locker room"
       ]
     },
     {
-      "id": "tampa-bay-buccaneers|signed|2026-12-01",
-      "firedAt": "2026-12-01T14:20:57.118Z",
+      "id": "cleveland-browns|signed|2026-12-01",
+      "firedAt": "2026-12-01T15:21:01.276Z",
       "update": false,
       "entity": {
-        "name": "Tampa Bay Buccaneers",
+        "name": "Cleveland Browns",
         "kind": "team",
         "sport": "nfl",
-        "team": "TB"
+        "team": "CLE"
       },
       "event": "signed",
-      "headline": "Panthers deliver knockout blow to NFC South rival Buccaneers; grading first-year college football coaches",
+      "headline": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T13:56:19.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-01T15:00:03.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Panthers deliver knockout blow to NFC South rival Buccaneers; grading first-year college football coaches",
-          "url": "https://www.cbssports.com/nfl/news/panthers-deliver-knockout-blow-to-nfc-south-rival-buccaneers-grading-first-year-college-football-coaches/",
-          "at": "2026-12-01T13:56:19.000Z"
+          "family": "google_news",
+          "title": "Browns Could Explore Rookie QB Option Following Deshaun Watson Injury - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWUUyYVg2ZWoxQmlmUXhDZ2NOMV9oc1ctamRjaXVLc0o2eUxKRUdPcGVhS2JPRlpLUlRNNmhPN2RmWEdXNjNZSFlLVDVZb0JxcnZCWk9SRlBjM1FjM1k4ckZHZ0pCaktEOE83SG5Sd1RfZ1VhQWh6U25Oa082dlBwVlpMZ1gwMngxVHVqWS1rT0hfcnM3Q1ZrV3JxakgzYi1ERHN6bnNDc3hUVVAtbVNTbkVnX1FqZXVC?oc=5",
+          "at": "2026-12-01T15:00:03.000Z"
         },
         {
           "family": "google_news",
-          "title": "George Edwards on Putting Pressure on Panthers | Press Conference - Tampa Bay Buccaneers",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSWwwQVoyMmNmcVo0c3F5aG1jVm85OTRDckRwSmFsNWVaMFN1cFJpYXZBWTlmeE9COEpndkpDb0duUUhJS0RhUHZBcEJSRnVPZ1NLNGstRWhWTklOb0lGVjV1ckFwVXg0MmZIR1J4ZWp2UzRuR0luUUlmd3drVnpOX2wxaFlYSHFjcVU2a0p2TzZ2bjZ0dVF2R184Tm4?oc=5",
-          "at": "2026-12-01T14:05:28.000Z"
-        }
-      ],
-      "searchHints": [
-        "Tampa Bay Buccaneers press conference",
-        "Tampa Bay Buccaneers signed",
-        "Tampa Bay Buccaneers locker room"
-      ]
-    },
-    {
-      "id": "carolina-panthers|signed|2026-12-01",
-      "firedAt": "2026-12-01T14:20:57.118Z",
-      "update": false,
-      "entity": {
-        "name": "Carolina Panthers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "CAR"
-      },
-      "event": "signed",
-      "headline": "Panthers deliver knockout blow to NFC South rival Buccaneers; grading first-year college football coaches",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T13:56:19.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "cbs",
-          "title": "Panthers deliver knockout blow to NFC South rival Buccaneers; grading first-year college football coaches",
-          "url": "https://www.cbssports.com/nfl/news/panthers-deliver-knockout-blow-to-nfc-south-rival-buccaneers-grading-first-year-college-football-coaches/",
-          "at": "2026-12-01T13:56:19.000Z"
+          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZGFYNk1CNkk4ZkxyaVViRUdOM3p4MFktUGhzQnJOd1dxVlJ4ODZQOEVPWVZJWkhzVjFRVVdXLV9GbURPUGFJSVMtZi15OGNnSnBtVVRtOFJlcGYtUGVXUktLem8wdXdSejdlWGhBUDZBaXk2ZkZod0xRZy0tbncxeGZoRDRIZGVKeGJWQXVicTQwTXdSamdDUk9Xd3BOU0tQYVNHT29hU2ZuV2pWOW9xQg?oc=5",
+          "at": "2026-12-01T15:00:08.000Z"
         },
         {
-          "family": "google_news",
-          "title": "George Edwards on Putting Pressure on Panthers | Press Conference - Tampa Bay Buccaneers",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQSWwwQVoyMmNmcVo0c3F5aG1jVm85OTRDckRwSmFsNWVaMFN1cFJpYXZBWTlmeE9COEpndkpDb0duUUhJS0RhUHZBcEJSRnVPZ1NLNGstRWhWTklOb0lGVjV1ckFwVXg0MmZIR1J4ZWp2UzRuR0luUUlmd3drVnpOX2wxaFlYSHFjcVU2a0p2TzZ2bjZ0dVF2R184Tm4?oc=5",
-          "at": "2026-12-01T14:05:28.000Z"
+          "family": "yahoo",
+          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract",
+          "url": "https://sports.yahoo.com/nfl/articles/browns-salary-cap-space-just-150008744.html",
+          "at": "2026-12-01T15:00:08.000Z"
         }
       ],
       "searchHints": [
-        "Carolina Panthers press conference",
-        "Carolina Panthers signed",
-        "Carolina Panthers locker room"
+        "Cleveland Browns press conference",
+        "Cleveland Browns signed",
+        "Cleveland Browns locker room"
       ]
     }
   ]
