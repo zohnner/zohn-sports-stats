@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T21:00:57.877Z",
+  "ranAt": "2026-12-01T22:10:55.761Z",
   "dryRun": false,
-  "itemCount": 421,
+  "itemCount": 447,
   "watching": 36,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -121,75 +121,52 @@
   ],
   "candidates": [
     {
-      "id": "deshaun-watson|injury|2026-12-01",
-      "firedAt": "2026-12-01T21:00:57.877Z",
+      "id": "drake-maye|injury|2026-12-01",
+      "firedAt": "2026-12-01T22:10:55.761Z",
       "update": false,
       "entity": {
-        "name": "Deshaun Watson",
+        "name": "Drake Maye",
         "kind": "qb",
         "sport": "nfl",
         "team": null
       },
       "event": "injury",
-      "headline": "Analyst Expects Browns to Draft a QB in 2027 After Deshaun Watson's Season-Ending Injury - Yardbarker",
+      "headline": "Drake Maye Gets Major Update On His Injury Return Timeline That Changes Everything For The Patriots - TotalProSports",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 7,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T20:35:35.000Z",
-      "score": 27,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-01T21:45:31.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "NFL Insider Ian Rapoport on Daniel Jones to ATL & Lamar/Maye Return Timelines | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=3L7oP7t8HUM",
+          "fullShow": false
+        }
+      ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Analyst Expects Browns to Draft a QB in 2027 After Deshaun Watson's Season-Ending Injury - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVDNwb0V0QUs5U09abndveGt6MWpVeWV6RTRHMzNqTFZIM1NRS1Q2X3MwV253QlF5azVHMTVOd3BNenFnNk1xQzIzWGRZU051SEF0Yk5PQUphMEJRUTVqMEh3UFJKYlJsa2xYNGlRREpNTDhMb0hYNnV4Ty1sNkpIX2FaNDdqQk9SZnpLb2hMdWxOSFFtTTcxWXMybEdQZWRSMDdmTXNaZkhaVnFKZXlvRUFLQjRkU0ZlNFdpSnh0OFViYmo2UVlIbXFfMGVRY1FZUE0tMnoxMkJ4NHpReWc?oc=5",
-          "at": "2026-12-01T20:35:35.000Z"
+          "family": "shows",
+          "title": "NFL Insider Ian Rapoport on Daniel Jones to ATL & Lamar/Maye Return Timelines | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=3L7oP7t8HUM",
+          "at": "2026-12-01T21:45:31.000Z"
         },
         {
           "family": "google_news",
-          "title": "Browns place QB Deshaun Watson on injured reserve - Big News Network.com",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQX2lnYk1LSklrbXNvclliQ3V6MklTaFE0eGZxenlJWXVQTlZlMnJKQkNFcHVmVldHb0VRNnduYmQyZm5HaUstZ0xxUlFtUE5Vc1VEZE1XYjJUVEU0cEszMS1XTUtscXRhT0hpMFFNeGhYdlMxMWZ2SjRlN3R4SUdUSWZLNlNRd3FBOHlyZ21HdzNyajU0VTFQRmlraw?oc=5",
-          "at": "2026-12-01T20:37:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Browns place QB Deshaun Watson on injured reserve - Cleveland Browns",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRWhfd2N5clBiRl9jZHRyYmVCSGVDbE1Pc0VTRDVrM2I1b3gtcVJRTWpBSUE5cGF3ckdzZ1cwam96clQ4T04wcUI0UDFoNjUwdGdBUndjSV9VTXNwS0hPSHlVeS1lMExqMGdYWk5HVjlVeW04OUpsQ1RMNDFlRXotRXdlMFZpMFEtYTMtUGJXUQ?oc=5",
-          "at": "2026-12-01T20:41:15.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Deshaun Watson (knee) placed on IR - FantasyPros",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdTlCLVh3VWQ4SXNVdmVhV1ZwVmZjZ3FLeEFWUE5fc01aQWhOckE1dEhRemFPT2N0LWFhQWZFTzIycFM1QW5MREg4TUlmLXBlM0VmWW50LWFSQ29CLWwxRll5QmtQN3FqT0k2czlnNEUxRTBtV2xIazI5YUtzN1lJNEZNU1JqVHPSAYwBQVVfeXFMTVZ5QXVOaXBZM1pQOFBGZmpCZmZnWFBKWXFuRHR2TUJnYWVTblA2blRTVFJ4bGd1bXAyajNjSzczRTdjbUxqbkhGUmx5R3RHM0pVZWg5R01rejlYcTM1UW9tYXRuSm1qNlR2d0QwazNHbDh3bmR1U01iRW9ONjdrTGoyTWJFbGJfV1ctMEg?oc=5",
-          "at": "2026-12-01T20:42:14.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Browns put Deshaun Watson on injured reserve",
-          "url": "https://sports.yahoo.com/nfl/articles/browns-put-deshaun-watson-injured-204535850.html",
-          "at": "2026-12-01T20:45:35.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Browns Officially Place Deshaun Watson On IR - NFLTradeRumors.co",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE95UEwwQ3hTRDJtNy1pSlQ0SXJpS3NFdC1Zc05VNXFlUTVaYjFUSGJEOWppY1UxMjNERFVaLXRXejVJMUVQQXE3SUZVb1V2SFhxVlRHNThhRXNLSHk2bXFkRHA4aU0xUGZTb1NpQkgyZldLUlBHQktzTHhKdw?oc=5",
-          "at": "2026-12-01T20:45:45.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Browns put Deshaun Watson on injured reserve - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLVNRV2hVRWg5eWI5TWt3MEJLalVkakhZdXJqMmdsWDZQVGFiOHl6WHFUNlJ1aXJwV3F6YVQzTUFMSmQ5YmpxM2ptb2N5YXM1UTRfSlpYanYyYkJHcEpVZHc4NlR3LWJ4aFRoQ2Y2MjI2QTB3OHlIbGNrWmVGWHdBVk8xandEb0w4LVlQaWlQdHVHd2YzVndMa2JwN2dUWGVvaWRON0pwbDZfQQ?oc=5",
-          "at": "2026-12-01T20:47:59.000Z"
+          "title": "Drake Maye Gets Major Update On His Injury Return Timeline That Changes Everything For The Patriots - TotalProSports",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbEZVcVBKSm9GUVdHNkZUcUkyZWNtZ3UtMlJpb2I1Vk5JYjY5a0dlbnNELWZ6dTRTalZzUGxNeDRaT0E3QVFWVGFUN24tNmtGaVU5ZUxaWmtTVVhaTTI1enlVLXhQUDNmc054cjFQWVNOXzhkbjEwZm9MNVU1XzczSDFvSXlPRWM1TndrLVBqWUZqQkZJTUtQLWUyaUFWQQ?oc=5",
+          "at": "2026-12-01T22:05:13.000Z"
         }
       ],
       "searchHints": [
-        "Deshaun Watson press conference",
-        "Deshaun Watson injury",
-        "Deshaun Watson locker room"
+        "Drake Maye press conference",
+        "Drake Maye injury",
+        "Drake Maye locker room"
       ]
     }
   ]
