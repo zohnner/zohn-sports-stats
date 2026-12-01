@@ -9,9 +9,10 @@ name: Heat Monitor
 
 on:
   schedule:
-    # Every 10 minutes, offset from :00. GitHub runs schedules best effort:
-    # mlb-bot.yml once started 4-8.5h late at a :00 slot, and busy periods can
-    # drop runs. Check the Actions tab before trusting the cadence.
+    # Fallback only. On this repo GitHub starts scheduled runs ~8h late (D-222),
+    # so the real 10-minute cadence comes from worker/heat-trigger.js, a
+    # Cloudflare cron that starts this workflow through workflow_dispatch.
+    # Remove this schedule once that Worker is deployed and its runs show up.
     - cron: '3-59/10 * * * *'
   workflow_dispatch:
     inputs:

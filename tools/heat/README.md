@@ -53,7 +53,9 @@ before full-show VODs.
 also adds that week's primetime NFL teams (Thursday, Sunday and Monday night kickoffs,
 Eastern) from ESPN's scoreboard; `--no-primetime` turns that off.
 
-**Cadence:** scheduled every 10 minutes by `.github/workflows/heat-monitor.yml` (D-221): state kept in
+**Cadence:** every 10 minutes. `worker/heat-trigger.js` (D-222), a Cloudflare cron, starts
+`.github/workflows/heat-monitor.yml` through `workflow_dispatch`, because GitHub's own schedule runs
+~8 hours late on this repo (the workflow's `schedule:` is only a fallback). The workflow (D-221) keeps state in
 the Actions cache, a summary on each run's page, and new candidates appended to the `heat-feed` branch
 (`latest.json`, `candidates.jsonl`), readable without a token at
 `https://raw.githubusercontent.com/zohnner/zohn-sports-stats/heat-feed/latest.json`.
