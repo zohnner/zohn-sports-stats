@@ -1,44 +1,44 @@
 {
-  "ranAt": "2026-12-01T12:00:56.071Z",
+  "ranAt": "2026-12-01T12:21:01.126Z",
   "dryRun": false,
-  "itemCount": 420,
+  "itemCount": 342,
   "watching": 36,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "espn-nfl",
@@ -121,45 +121,51 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|remarks|2026-12-01",
-      "firedAt": "2026-12-01T12:00:56.071Z",
+      "id": "aaron-rodgers|released|2026-12-01",
+      "firedAt": "2026-12-01T12:21:01.126Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
+        "name": "Aaron Rodgers",
         "kind": "qb",
         "sport": "nfl",
         "team": null
       },
-      "event": "remarks",
-      "headline": "Patrick Mahomes Draws Strong Statement From Sean McVay - Gridiron Heroics",
+      "event": "released",
+      "headline": "Aaron Rodgers may have only one real NFL option after shocking Steelers release | See link below ⬇️ 📸 Eric Hartline, IMAGN IMAGES via Reuters Connect - Facebook",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T11:39:33.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-01T11:55:47.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Patrick Mahomes Draws Strong Statement From Sean McVay - Gridiron Heroics",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVWUdBYl80ODd2cjVEM19FM0o0OEFiWHpBNXhYdWdZN0txTUU0WFJUTUp6T0dNNmV4cjNmOTE3Q2dCTmtpTEQ3eEJQQjRMVXFoTlM1dldmLWk3MGdqdWN1cEpmYTFWaHR2aWQxb2gzajdkT0kwdmszZGpPVHM?oc=5",
-          "at": "2026-12-01T11:39:33.000Z"
+          "title": "Aaron Rodgers may have only one real NFL option after shocking Steelers release | See link below ⬇️ 📸 Eric Hartline, IMAGN IMAGES via Reuters Connect - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQU1V6alFISGRPaDdQUXlPSVQzZWhjZUZWZjhIV0J3MDBMdzd5MmFyU3A4ZDR0ZE5ldGtJSnFzX2F3aldQQlhPWHh1bVFYcW45S3p1eFZya2xualpaZlE1M2JXU2VrYXZXZlZTTlJMWlhEM005THZDTmx2bUQ5a0dQbl83Njkza1Z2bG1EeXVmaWZyd1A1X3VuUFl6MHRJYXhyOURtazR4S1RZRV9DVm15WHJ0M202UGFhcUlaelNUbXRid2JLcHJHQVMwWGJBODg3U29JUWRocHE?oc=5",
+          "at": "2026-12-01T11:55:47.000Z"
         },
         {
-          "family": "trends",
-          "title": "brittany mahomes",
-          "url": "https://www.eonline.com/news/1438500/patrick-mahomes-brittany-mahomes-reveal-son-bronzes-4th-birthday-party",
-          "at": "2026-12-01T11:40:00.000Z"
+          "family": "yahoo",
+          "title": "Aaron Rodgers to the Cardinals? Pros and cons",
+          "url": "https://sports.yahoo.com/nfl/articles/aaron-rodgers-cardinals-pros-cons-120000258.html",
+          "at": "2026-12-01T12:00:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Release Four-time MVP Aaron Rodgers after Stunning Interview - The Boar",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVmdGbm1MS2Jtd3hYU1NDM3RkT2M0MGxwOU90VXlIdWlkY2NaSDJMeUxTQ3BjYjVYNktIa2pkRWQwcnRCUC13ZlFTOUtJeUM3OVJJRjlwTlpDU1RCV3NpR1QtWUhNZHdKMExBTU5hVFJYdk1VX2ptSkViQUFYQkZId21mV2RaeG9sMXlnWnFwMnJlTHBPWVlYcEluOFFBSk0?oc=5",
+          "at": "2026-12-01T12:03:02.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes remarks",
-        "Patrick Mahomes locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers released",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
