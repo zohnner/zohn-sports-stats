@@ -64,6 +64,11 @@ the Actions cache, a summary on each run's page, and new candidates appended to 
 push within minutes of a story breaking. One comment per run: player, event, headline, sources, show
 segments and search hints (`tools/heat/heat-alert.cjs`; feed text is escaped and can't mention anyone).
 Dry runs never alert. Close the issue to start a fresh one; unsubscribe from it to stop the pushes.
+**Live-game noise (D-224):** during a team's own game (15 min before kickoff to 4 h after, from ESPN's
+NFL scoreboard) mentions of the team name don't count, and a show's alternate-broadcast highlight
+(`#PMSMNFonESPN2`, ManningCast, "on ESPN2") is never a show segment. Player names still count, so an
+in-game injury still fires.
+
 Run it by hand from the Actions tab (Heat Monitor → Run workflow, optional dry run). ~20 requests a run;
 no keys needed (Reddit optional via repo secrets).
 

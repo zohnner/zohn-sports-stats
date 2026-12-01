@@ -170,3 +170,59 @@ test('workflow: dispatch-only (the Worker starts it), keeps state, publishes onl
     assert.ok(pushes.length && pushes.every(l => /git push origin HEAD:heat-feed\s*$/.test(l)), 'every push goes to heat-feed, never main');
     assert.match(wf, /if \[ "\$n" = "0" \]/, 'no commit when nothing fired');
 });
+
+// D-224: replays the first live alert (2026-11-30, Monday Night Football, TB):
+// a McAfee alt-broadcast Short of a touchdown plus a Google Trends spike for a
+// different Buccaneer co-spiked on the team name and fired mid-game.
+const BUCS = { name: 'Tampa Bay Buccaneers', aliases: ['Buccaneers'], kind: 'team', sport: 'nfl', team: 'TB' };
+const MNF = { events: [{ date: '2026-12-01T01:15Z', competitions: [{ competitors: [{ team: { abbreviation: 'TB' } }, { team: { abbreviation: 'LAR' } }] }] }] };
+const NOW = Date.parse('2026-12-01T03:30:00Z');
+function bucsItems(showTitle) {
+    return [
+        { family: 'shows', show: 'The Pat McAfee Show', title: showTitle, url: 'https://www.youtube.com/shorts/Obp8hbsjWKg', text: '', publishedAt: Date.parse('2026-12-01T03:07:00Z') },
+        { family: 'trends', title: 'anzalone', text: 'Alex Anzalone maximizing role in Bucs 2026 defense | Tampa Bay Buccaneers', url: 'https://www.buccaneers.com/news/x', publishedAt: Date.parse('2026-12-01T03:20:00Z') },
+    ];
+}
+const fired = (items, cfg) => core.detect(items, null, NOW, { watchlist: [BUCS], ...cfg }).candidates.map(c => c.entity.name);
+
+test('planted fault: without the D-224 rules, the Buccaneers replay fires (the test can see the bug)', () => {
+    assert.deepEqual(fired(bucsItems('Bucky Irving breaks free for the Buccaneers'), {}), ['Tampa Bay Buccaneers']);
+});
+
+test('D-224: the real alert no longer fires', () => {
+    const title = 'BUCKY IRVING TO THE CRIB. WHAT A START TO THE 2ND HALF FOR THE BUCCANEERS #PMSMNFonESPN2';
+    assert.deepEqual(fired(bucsItems(title), { liveWindows: core.liveWindows(MNF) }), []);
+});
+
+test('D-224 rule 1: an alt-broadcast highlight is not a show segment, even with no scoreboard', () => {
+    assert.deepEqual(fired(bucsItems('WHAT A START FOR THE BUCCANEERS #PMSMNFonESPN2'), {}), []);
+    for (const t of ['Huge catch #ManningCast', 'Buccaneers score on ESPN2', 'TD! #MNF', 'Pick six #SNFonNBC']) assert.ok(core.isLiveBroadcast(t), t);
+    for (const t of ['Rich Eisen: the Bucs defense is real', 'Tom Brady joins the show', 'MNF preview: what to watch']) assert.ok(!core.isLiveBroadcast(t), t);
+});
+
+test('D-224 rule 2: team mentions inside the team\'s game window are ignored; outside it they count', () => {
+    const plain = bucsItems('Bucky Irving breaks free for the Buccaneers');
+    assert.deepEqual(fired(plain, { liveWindows: core.liveWindows(MNF) }), [], 'mid-game: ignored');
+    const otherGame = core.liveWindows({ events: [{ date: '2026-12-01T01:15Z', competitions: [{ competitors: [{ team: { abbreviation: 'KC' } }] }] }] });
+    assert.deepEqual(fired(plain, { liveWindows: otherGame }), ['Tampa Bay Buccaneers'], 'another team\'s game does not mute TB');
+    const nextDay = core.liveWindows({ events: [{ date: '2026-11-29T18:00Z', competitions: [{ competitors: [{ team: { abbreviation: 'TB' } }] }] }] });
+    assert.deepEqual(fired(plain, { liveWindows: nextDay }), ['Tampa Bay Buccaneers'], 'a finished game\'s window has closed');
+});
+
+test('D-224: a player story during his own game still fires (only team-level matches are muted)', () => {
+    const irving = { name: 'Bucky Irving', kind: 'person', sport: 'nfl', team: 'TB' };
+    const items = [
+        { family: 'espn', title: 'Bucky Irving carted off with knee injury', url: 'https://espn.com/1', text: '', publishedAt: Date.parse('2026-12-01T03:12:00Z') },
+        { family: 'google_news', title: 'Bucky Irving injury update: carted off vs Rams', url: 'https://news.google.com/1', text: '', publishedAt: Date.parse('2026-12-01T03:18:00Z') },
+    ];
+    const out = core.detect(items, null, NOW, { watchlist: [irving], liveWindows: core.liveWindows(MNF) }).candidates;
+    assert.equal(out.length, 1);
+    assert.equal(out[0].event, 'injury');
+});
+
+test('liveWindows: one window per team, 15 min before kickoff to 4 h after', () => {
+    const w = core.liveWindows(MNF);
+    assert.deepEqual(w.map(x => x.team), ['TB', 'LAR']);
+    assert.equal(w[0].until - w[0].from, 4.25 * 3600 * 1000);
+    assert.deepEqual(core.liveWindows({}), []);
+});
