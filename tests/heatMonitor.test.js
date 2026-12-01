@@ -157,9 +157,10 @@ test('show-tier registry: four Tier-2 shows, off by default, real channel ids', 
     assert.ok(!re.test('Rich Eisen: The Browns are Better Off with Shedeur Sanders'));
 });
 
-test('scheduled workflow: every 10 min off :00, keeps state, publishes only to heat-feed', () => {
+test('workflow: dispatch-only (the Worker starts it), keeps state, publishes only to heat-feed', () => {
     const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'heat-monitor.yml'), 'utf8');
-    assert.match(wf, /cron: '3-59\/10 \* \* \* \*'/);
+    assert.doesNotMatch(wf, /^\s*schedule:/m, 'GitHub schedules run ~8h late here; worker/heat-trigger.js starts it (D-222)');
+    assert.match(wf, /^\s*workflow_dispatch:/m);
     assert.match(wf, /concurrency:\s*\n\s*group: heat-monitor/, 'one run at a time, or two runs re-fire the same story');
     assert.match(wf, /actions\/cache\/restore@v4[\s\S]*path: \.heat\/state\.json/);
     assert.match(wf, /actions\/cache\/save@v4[\s\S]*path: \.heat\/state\.json/);

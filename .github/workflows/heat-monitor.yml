@@ -8,12 +8,8 @@ name: Heat Monitor
 # Nothing here pushes to main.
 
 on:
-  schedule:
-    # Fallback only. On this repo GitHub starts scheduled runs ~8h late (D-222),
-    # so the real 10-minute cadence comes from worker/heat-trigger.js, a
-    # Cloudflare cron that starts this workflow through workflow_dispatch.
-    # Remove this schedule once that Worker is deployed and its runs show up.
-    - cron: '3-59/10 * * * *'
+  # Started every 10 minutes by worker/heat-trigger.js (D-222). No `schedule:`:
+  # GitHub starts scheduled runs on this repo ~8h late.
   workflow_dispatch:
     inputs:
       dry_run:
