@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T06:20:55.490Z",
+  "ranAt": "2026-12-01T11:41:00.517Z",
   "dryRun": false,
-  "itemCount": 397,
+  "itemCount": 422,
   "watching": 36,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -121,45 +121,51 @@
   ],
   "candidates": [
     {
-      "id": "tampa-bay-buccaneers|injury|2026-12-01",
-      "firedAt": "2026-12-01T06:20:55.490Z",
+      "id": "cleveland-browns|injury|2026-12-01",
+      "firedAt": "2026-12-01T11:41:00.517Z",
       "update": false,
       "entity": {
-        "name": "Tampa Bay Buccaneers",
+        "name": "Cleveland Browns",
         "kind": "team",
         "sport": "nfl",
-        "team": "TB"
+        "team": "CLE"
       },
       "event": "injury",
-      "headline": "Buccaneers lose again, but Mayfield's struggles 'not injury-related at all'",
+      "headline": "Shedeur Sanders Gets Golden Browns Opportunity After Deshaun Watson Injury - 247Sports",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T05:58:05.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-01T11:20:00.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Buccaneers lose again, but Mayfield's struggles 'not injury-related at all'",
-          "url": "https://www.espn.com/nfl/story/_/id/50650999/mayfield-refuses-blame-injuries-buccaneers-loss",
-          "at": "2026-12-01T05:58:05.000Z"
+          "family": "trends",
+          "title": "jaleel mclaughlin",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/chargers-claim-rb-jaleel-mclaughlin-off-waivers-suspend-cb-isas-waxter",
+          "at": "2026-12-01T11:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Todd Bowles on Player Availability For Monday Night | Press Conference - Tampa Bay Buccaneers",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOOUZXUllnQzZrSXpUUUpMemZDSGVKdjQ1RTctbFRhUXlhQWZzcGJxQ3NFTXVYbmRmRnhNRGNGaU9aaDl0eHhHaHFJcnktR3I0TGhOU09NSEVNLVBSSzlZVlpIaEYxSVdQcGpveUlzeXhfWmZBLUJ4ZGxjZnh3cGgtaV9IMGdtbEhISjk0M2dGWWlCZE1QVzQ1Tnln?oc=5",
-          "at": "2026-12-01T06:16:15.000Z"
+          "title": "Shedeur Sanders Gets Golden Browns Opportunity After Deshaun Watson Injury - 247Sports",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRXlWQlBTTkxGbXFYNDRtd0tZT1pncWRDT01TWl93cFF5Q1RSa29BWUVOYlQzVTZlbzFVQjhIZE9kdTlEQWF2U3d0MnFjNWluaW9oV0lwbEhMVHVFdzJqSHJ1MVhOb1hPcjlPeU55YlY5R3BNbE9ac3E0OVgwcTUyMlhUeFY3TlVNN3AtYzF0VXp1cWlNaG1sLVh3U2oyY293dVlMQUZHdmpvaUFoT0phS3E1LWZlVzRZTVdUbF9DdVBzZ1E?oc=5",
+          "at": "2026-12-01T11:28:40.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Bengals vs. Browns Prediction, Odds, Spread, Injuries, Trends for NFL Week 13 - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVTczS2xfcDFIUmdNNmdyYjVkR0xhUl83aHd1LWpRTmVOcWRTNkdjQ2pMTmMxNm5LU2xBZF9IaEp1REtzOUQ2TGdQbWc1VFVkbURKdzJXSEpLOW9GSzFiUnpyd2I1TTdDUGk1NkVQUTVhcnhEdENUN2tSdGhOQmZHSTZxaXBPbjR3WnYwWXYwRVd1M1NQZmdNRXI2MndhZVNEZmdEaEs5Y1F6SzlNLU5HUjZn?oc=5",
+          "at": "2026-12-01T11:30:00.000Z"
         }
       ],
       "searchHints": [
-        "Tampa Bay Buccaneers press conference",
-        "Tampa Bay Buccaneers injury",
-        "Tampa Bay Buccaneers locker room"
+        "Cleveland Browns press conference",
+        "Cleveland Browns injury",
+        "Cleveland Browns locker room"
       ]
     }
   ]
