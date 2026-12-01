@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T15:21:01.276Z",
+  "ranAt": "2026-12-01T16:20:55.880Z",
   "dryRun": false,
-  "itemCount": 452,
+  "itemCount": 446,
   "watching": 36,
   "health": [
     {
@@ -121,99 +121,52 @@
   ],
   "candidates": [
     {
-      "id": "deshaun-watson|signed|2026-12-01",
-      "firedAt": "2026-12-01T15:21:01.276Z",
+      "id": "sam-darnold|benched|2026-12-01",
+      "firedAt": "2026-12-01T16:20:55.880Z",
       "update": false,
       "entity": {
-        "name": "Deshaun Watson",
+        "name": "Sam Darnold",
         "kind": "qb",
         "sport": "nfl",
         "team": null
       },
-      "event": "signed",
-      "headline": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
+      "event": "benched",
+      "headline": "Seahawks stick with principles in staying with Sam Darnold as starting quarterback - KOMO",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T15:00:03.000Z",
-      "score": 23,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-01T15:59:15.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Is Joe Milton Coming For the Eagles QB1 Job??",
+          "url": "https://www.youtube.com/shorts/bIGXopT1RqA",
+          "fullShow": false
+        }
+      ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Browns Could Explore Rookie QB Option Following Deshaun Watson Injury - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWUUyYVg2ZWoxQmlmUXhDZ2NOMV9oc1ctamRjaXVLc0o2eUxKRUdPcGVhS2JPRlpLUlRNNmhPN2RmWEdXNjNZSFlLVDVZb0JxcnZCWk9SRlBjM1FjM1k4ckZHZ0pCaktEOE83SG5Sd1RfZ1VhQWh6U25Oa082dlBwVlpMZ1gwMngxVHVqWS1rT0hfcnM3Q1ZrV3JxakgzYi1ERHN6bnNDc3hUVVAtbVNTbkVnX1FqZXVC?oc=5",
-          "at": "2026-12-01T15:00:03.000Z"
+          "family": "shows",
+          "title": "Is Joe Milton Coming For the Eagles QB1 Job??",
+          "url": "https://www.youtube.com/shorts/bIGXopT1RqA",
+          "at": "2026-12-01T15:59:15.000Z"
         },
         {
           "family": "google_news",
-          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZGFYNk1CNkk4ZkxyaVViRUdOM3p4MFktUGhzQnJOd1dxVlJ4ODZQOEVPWVZJWkhzVjFRVVdXLV9GbURPUGFJSVMtZi15OGNnSnBtVVRtOFJlcGYtUGVXUktLem8wdXdSejdlWGhBUDZBaXk2ZkZod0xRZy0tbncxeGZoRDRIZGVKeGJWQXVicTQwTXdSamdDUk9Xd3BOU0tQYVNHT29hU2ZuV2pWOW9xQg?oc=5",
-          "at": "2026-12-01T15:00:08.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract",
-          "url": "https://sports.yahoo.com/nfl/articles/browns-salary-cap-space-just-150008744.html",
-          "at": "2026-12-01T15:00:08.000Z"
+          "title": "Seahawks stick with principles in staying with Sam Darnold as starting quarterback - KOMO",
+          "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNTVhzU0czRXpYUVBzRko4SHVtLUxDWXBDRkVYMEVIZ0ppXzhrUlJOdGVVZEozb2RpVjBxeTFxRmlXR0FqYmt6dzVGbGdQelBqUVd3RWw3RUZPMFEyUmFWeHVQYkdtTHlPSkNjWFJJVUhCM3JRZ19yUElnejUxRlA4V3NUOGJtVmRPSFFvSXZwTWlJdEdweVpjMThQa245dk5IemxVbllyeVFySkxNRU5PdTB6RFI3VW5hR0loMG1PQ0pNalJUMXFPWjhPd1B5OUVLNmtLcXphSE5nWGJqbWZqaUxGQWUxSF8tRktqLUZjTHNSejlUY1k2QmRUc1F2MkNvMllvZ2tYUW9sUjhfZk5NdXAydG9KSFF5YW5UUUY0WGlXNEwwNXd4ZnJMR0E?oc=5",
+          "at": "2026-12-01T16:08:19.000Z"
         }
       ],
       "searchHints": [
-        "Deshaun Watson press conference",
-        "Deshaun Watson signed",
-        "Deshaun Watson locker room"
-      ]
-    },
-    {
-      "id": "cleveland-browns|signed|2026-12-01",
-      "firedAt": "2026-12-01T15:21:01.276Z",
-      "update": false,
-      "entity": {
-        "name": "Cleveland Browns",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "CLE"
-      },
-      "event": "signed",
-      "headline": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T15:00:03.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Browns Could Explore Rookie QB Option Following Deshaun Watson Injury - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPWUUyYVg2ZWoxQmlmUXhDZ2NOMV9oc1ctamRjaXVLc0o2eUxKRUdPcGVhS2JPRlpLUlRNNmhPN2RmWEdXNjNZSFlLVDVZb0JxcnZCWk9SRlBjM1FjM1k4ckZHZ0pCaktEOE83SG5Sd1RfZ1VhQWh6U25Oa082dlBwVlpMZ1gwMngxVHVqWS1rT0hfcnM3Q1ZrV3JxakgzYi1ERHN6bnNDc3hUVVAtbVNTbkVnX1FqZXVC?oc=5",
-          "at": "2026-12-01T15:00:03.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract - Dawgs By Nature",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQZGFYNk1CNkk4ZkxyaVViRUdOM3p4MFktUGhzQnJOd1dxVlJ4ODZQOEVPWVZJWkhzVjFRVVdXLV9GbURPUGFJSVMtZi15OGNnSnBtVVRtOFJlcGYtUGVXUktLem8wdXdSejdlWGhBUDZBaXk2ZkZod0xRZy0tbncxeGZoRDRIZGVKeGJWQXVicTQwTXdSamdDUk9Xd3BOU0tQYVNHT29hU2ZuV2pWOW9xQg?oc=5",
-          "at": "2026-12-01T15:00:08.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Browns salary cap space just outside the Top 10 heading into 2027 despite Deshaun Watson’s contract",
-          "url": "https://sports.yahoo.com/nfl/articles/browns-salary-cap-space-just-150008744.html",
-          "at": "2026-12-01T15:00:08.000Z"
-        }
-      ],
-      "searchHints": [
-        "Cleveland Browns press conference",
-        "Cleveland Browns signed",
-        "Cleveland Browns locker room"
+        "Sam Darnold press conference",
+        "Sam Darnold benched",
+        "Sam Darnold locker room"
       ]
     }
   ]
