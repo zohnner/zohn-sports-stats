@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T20:10:54.391Z",
+  "ranAt": "2026-12-01T20:50:54.508Z",
   "dryRun": false,
-  "itemCount": 455,
+  "itemCount": 445,
   "watching": 36,
   "health": [
     {
@@ -121,8 +121,8 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|injury|2026-12-01",
-      "firedAt": "2026-12-01T20:10:54.391Z",
+      "id": "kansas-city-chiefs|remarks|2026-12-01",
+      "firedAt": "2026-12-01T20:50:54.508Z",
       "update": false,
       "entity": {
         "name": "Kansas City Chiefs",
@@ -130,35 +130,47 @@
         "sport": "nfl",
         "team": "KC"
       },
-      "event": "injury",
-      "headline": "Chiefs RB Kenneth Walker III on track to play Thursday vs. Rams after groin injury sidelined him for 3 games",
+      "event": "remarks",
+      "headline": "Andy Reid: 'Our Guys Have Had a Good Week of Practice' | Press Conference 12/1 - Kansas City Chiefs",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T19:42:52.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-01T20:30:00.000Z",
+      "score": 19,
       "showUploads": [],
       "sources": [
         {
           "family": "yahoo",
-          "title": "Chiefs RB Kenneth Walker III on track to play Thursday vs. Rams after groin injury sidelined him for 3 games",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/chiefs-rb-kenneth-walker-iii-on-track-to-play-thursday-vs-rams-after-groin-injury-sidelined-him-for-3-games-194252177.html",
-          "at": "2026-12-01T19:42:52.000Z"
+          "title": "Chiefs-Rams Week 13 Tuesday Injury Report: Trey Smith trending towards out",
+          "url": "https://sports.yahoo.com/nfl/articles/chiefs-rams-week-13-tuesday-203000565.html",
+          "at": "2026-12-01T20:30:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Chiefs Rookie Calls Out Trent McDuffie Ahead of Reunion - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNUFBKYWlONjRiRDc3RkFRMHRsVzJBb2VmbXM4c2dQMnNETThtSkhBaVQ0OVptZ0FVWFZ5X1kzbmNqanR1YUwwVWUyNkJxYW9vR2dLQWNHRHJpUXFTWWFIOS0yemJ0Tmk1dlVwUWlWZXBGNjFIc1VzN1hPdTBGc2JBYnowWnhtQW53Mi1B?oc=5",
-          "at": "2026-12-01T19:44:38.000Z"
+          "title": "Andy Reid: 'Our Guys Have Had a Good Week of Practice' | Press Conference 12/1 - Kansas City Chiefs",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ0w0b2xET0RZam5Oc2hHNkw2Z3Q5TEtia0RfMlNyeXh2bFowRWJiM2d1QVpZVWpZWUlqT1R6Z0d4dlJWZnp0ZWZQeEloeHpuZkNtNXhaTjN6VFk2aW1oSy1CTWhkU1lLZVFqUmtlZGJvT09tSW5mSGp2aF9RZnBrUk5DZ1JabE5WaU1kcFZHUTdOQXpPLTQyVlA0a1F1NU8xUWtCQQ?oc=5",
+          "at": "2026-12-01T20:34:07.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Drue Tranquil: 'Matt's [Stafford] a Hall of Fame Quarterback ... He Has His Own Challenges That He Presents' | Press Conference 12/1 - Kansas City Chiefs",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcjRqQmJSMXRNZGZjNDZZdzJYOEhWcWh3X19CamM0Y3ozUWx5eElyNWowQTFyeUNPZkxTaEhZU1d2NFY3LTloeGw4azNJTDZ3Z29jZWp1R29NYzZsc2V4Wkl1Q1RaQU5iS1hxazhfVnp2M19pNkNGWVZyQ0NZLVpucDhjT1VpS1pnT3RmaW10Vm5mZTBXRkZ1SVltVVAtUFBPc2F1ektTWUxxVG1LcEIyN1FSd28yYjByRW9MLXIyUDZsMEp1RlpMZVpKdU9hMmV5U1hJV1ducWJ5Q2Y4VkRhN1pFUlg?oc=5",
+          "at": "2026-12-01T20:40:04.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Alohi Gilman: 'It Takes All Eleven of Us ... It's a Team Effort' | Press Conference 12/1 - Kansas City Chiefs",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZVFpS3RSSUVEdDlNS1hHMnFtWVlSR29hUm9WZVRidzVZenhMbk1YM05Dekw3Y2h2Y1NCRjFNRGtLdi1UUFo0eVloTGYxOTlwMGVtdXV2QXVlbUU3TmRfNGJ3WTZJVWRqdHdqOFM4S3VDRnlTT094SmpKQXZzbTRpejhqVmNCMDRGWWdFcU52ZVk3UU5icUhiS0ZlOTBGX05FZlBScFNaWW1vTEVj?oc=5",
+          "at": "2026-12-01T20:46:24.000Z"
         }
       ],
       "searchHints": [
         "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
+        "Kansas City Chiefs remarks",
         "Kansas City Chiefs locker room"
       ]
     }
