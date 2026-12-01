@@ -124,7 +124,7 @@ function _bgcScoreLine(ctx, away, home) {
     return `${ctx.abbr.away} ${away} – ${ctx.abbr.home} ${home}`;
 }
 function _bgcPct(v, digits = 1) { return v == null ? '—' : (v * 100).toFixed(digits) + '%'; }
-function _bgcRate(v) { return v == null ? '—' : v.toFixed(3).replace(/^0/, ''); }
+function _bgcRate(v) { return _fmtRate(v); }
 function _bgcEst() { return '<span class="bgc-est" title="Estimated from box-score totals, not tracked possession data">est</span>'; }
 function _bgcTeamDot(ctx, side) { return `<span class="bgc-dot" style="background:${_escHtml(ctx.colors[side])}"></span>`; }
 function _bgcEmpty(title, sub) {
@@ -960,7 +960,7 @@ function _bgcJumpToNewest() {
     _blg.pbpSeen = null;
     _blgRenderActiveTabBody(true);
     const panel = document.querySelector('.gv-tabpanel');
-    if (panel) panel.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    if (panel) panel.scrollIntoView({ block: 'start', behavior: _scrollBehavior() });
 }
 
 // Before a poll re-renders Play-by-Play, remember the first play row on

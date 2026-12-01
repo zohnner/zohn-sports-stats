@@ -153,11 +153,11 @@ class ErrorHandler {
      * @param {Error|string} error
      * @param {Function|null} retryFn   called when user clicks "Try Again"
      */
-    static renderErrorState(container, error, retryFn = null) {
+    static renderErrorState(container, error, retryFn = null, title = "Couldn't load this view") {
         const message = error instanceof Error ? error.message : String(error);
         container.innerHTML = GameKit.empty({
             error: true,
-            title: "Couldn't load this view",
+            title,
             detail: message ? `The request failed: ${message}.` : 'The request failed.',
             action: retryFn ? { label: 'Try again' } : null,
         });
@@ -181,9 +181,9 @@ class ErrorHandler {
      * @param {Function} retryFn
      * @param {{ tag?: string, title?: string }} opts
      */
-    static handle(container, error, retryFn, { tag = 'APP', title = 'Failed to Load' } = {}) {
+    static handle(container, error, retryFn, { tag = 'APP', title = "Couldn't load this view" } = {}) {
         Logger.error(title, error, tag);
-        this.renderErrorState(container, error, retryFn);
+        this.renderErrorState(container, error, retryFn, title);
         this.toast(error.message, 'error', { title });
     }
 

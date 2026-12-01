@@ -4164,3 +4164,108 @@ Tests: `tests/gameKit.test.js`.
 - `GameKit.groupHeading(name, count)` is the one standings/teams group heading for NCAAF, NCAAB, NBA and WNBA: ESPN's "Eastern Conference — Atlantic Division" becomes an eyebrow plus the division title. The eight headings reused `.standings-team-name`, whose ellipsis cut every NBA division name to "Eastern Conference …".
 - Those sports' standings and rankings tables (`.gk-std`) give every stat column the same width, so numbers line up from one group's table to the next (OVERALL sat at four different x positions).
 - **One label recipe.** 146 uppercase label rules carried about 40 hand-tuned size/weight/tracking combinations (0.3px, 0.4px, 0.5px, 0.03em to 0.12em; weights 700 to 900). Section kickers keep the `.eyebrow` recipe (`--tracking-eyebrow`, 0.1em, 800); every other uppercase label (column heads, chips, badges) is weight 700 at `--tracking-label` (0.06em), at the two type sizes it already used. New tokens in `css/variables.css`; `tests/labelRecipe.test.js` fails on any uppercase rule off the two tokens or heavier than 700 outside the eyebrow (arcade and the share-card PNG exempt), with a planted hand-tuned rule it must catch.
+
+## D-218 — Phase 3 of the UI/UX pass: the craft sweep (2026-11-30)
+
+**Context:** the last of the owner's three build phases after the Phase 0 audit. Brief: tabular numerals, the rate-stat rules applied mechanically, focus states, reduced motion, contrast in both themes, and a final screenshot pass that closes every Phase 0 tell as fixed or explicitly accepted.
+
+**Numbers.**
+- `_fmtRate(v, digits, {sign})` in `js/config.js` is the one rate-stat format: no leading zero, signs kept, 1.000 whole, "—" for missing. About 20 hand-rolled `toFixed(3).replace(...)` copies route through it. Fixed along the way: MLB standings PCT and the team record line printed "0.625"/"0.519", the shared `pct` schema format had no strip at all, NHL save percentage printed "0.915" (a format fix on a preview sport, not feature work), and the Stat Builder's saved results kept the zero. Test sandboxes that load sport files without `config.js` get the real function from its source. Tests: `tests/fmtRate.test.js`.
+- One grouped `tabular-nums` rule covers 46 value, rank and count classes that rendered proportional figures outside tables (`css/components.css`).
+
+**Motion and focus.**
+- Every transition is now 150ms or less: eight bar-width and fade transitions ran 180-600ms (`css/components.css`, `css/liveGame.css`, `css/main.css`). Accepted exception: the NFL field viewer's ball glide (`--fv-glide`, 420ms), because the ball travelling between polls is the play itself, which is state.
+- Reduced motion: the global CSS kill switch (`css/animations.css`) already stopped animations and transitions, but four `scrollIntoView({ behavior: 'smooth' })` calls ignored it. `_scrollBehavior()` (`js/config.js`) returns `auto` under `prefers-reduced-motion`.
+- Focus: the global `:focus-visible` ring stands; all 11 rules that remove the outline on `:focus` already draw a border, shadow or background instead. Verified, not changed.
+- `tests/motionFocus.test.js` fails on any transition over 150ms (glide exempt) and on any `:focus` rule that removes the outline with no replacement, each with a planted case.
+
+**Loading, copy and color.**
+- Skeletons, not "Loading…": the dashboard, Pick'em, NFL compare and the MLB batter's season line. Arcade keeps its own loaders (game UI).
+- One failure voice: every user-facing "Failed to load", "Could not load" and "Error loading" reads "Couldn't load …", and `ErrorHandler.handle`'s specific title now reaches the page, not only the toast. NCAAF's offseason text no longer calls a live sport "a preview surface". MLB's matchup and Statcast empties say why and what to do.
+- **Bug found:** all nine Chart.js tooltips hard-coded a near-white title (`#f1f5f9`) and slate body. The light theme's tooltip background is white, so every chart tooltip title was effectively invisible in light mode. Both now come from `--text-primary`/`--text-secondary` through `StatsCharts`' theme reader.
+- Inline hex defects moved to tokens: missing-value dashes (`--text-subtle`), streak W/L colors (`--color-win`/`--color-loss`), two leaderboard unit labels, and the spray-chart legend (now reads the chart's own color map instead of a second copy). **Accepted as-is, by rule:** team colors and text on a team-color fill (team colors are data), position-chip colors, categorical chart palettes kept in one map per chart, and the mock-draft export card (a fixed PNG layout, the same exemption as `shareCard.css`).
+
+**Bugs closed from the Phase 0 audit.**
+- NFL team page showed "Sun 12:00 AM" for a game with no kickoff time: ESPN parks it at midnight Eastern with `timeValid: false`. The schedule mapper now carries a generic `tbd` flag and the team-page shell prints "time TBD". The shell also formatted dates and times in the viewer's zone while every score surface uses Eastern; it now uses Eastern with "ET" (a Pacific reader saw that placeholder game on the wrong day).
+- Standings row dividers broke where the team column ended: `.standings-team-cell` was `display: flex` on a `<td>`, which stops it being a table cell. It is a table cell again; the logo and badges space inline.
+- Story link lists (story pages, story indexes, team pages) rendered browser-default bullets and underlines; they are ruled rows with the date as a mono receipt.
+- About 25 `ErrorHandler.handle` titles were Title Case ("Failed to Load NFL Teams") and, since the title now reaches the page, visible; all read "Couldn't load …" in sentence case.
+
+**Mobile.** Real 390px device emulation (CDP `setDeviceMetricsOverride`) on home, the NFL/NBA/MLB game centers, NBA standings and an NFL team page: all fit except the MLB game center, which laid out at 556px, on production as well. The mobile grid override was `grid-template-columns: 1fr`, which resolves to the linescore's content width; it is `minmax(0, 1fr)` now, matching the desktop rule, so the linescore scrolls inside its card.
+
+**Contrast.** `check-themes --strict`: 0 errors. The one warning stands and is the owner's call: the `nl-monarchs` tribute accent (#B41428) reads 2.88:1 on its own tint (minimum 3). Thinning the tint only reaches 2.92, because the red itself sits near 3:1 on black; the real fix is a lighter Monarchs red for label text, which changes that theme's identity color.
+
+**Docs.** BRAND-KIT.md still named Space Grotesk and Barlow (retired with the orange identity); it now names Inter and JetBrains Mono, matching DESIGN.md's two-font rule.
+- Found in the final screenshot pass: MLB standings logos for dark-marked teams (TB, NYY, CLE, DET, KC) nearly vanished, because the light chip for `darkSafe` teams was only wired into score cards. Standings logos use it now, and KC joins the list. MLB standings also get `gk-std`, and on desktop (900px and up) every `gk-std` table uses a fixed layout, so PCT and GB sit at the same x in every division (measured: MLB PCT at 423px, NBA GB at 1215px, in all three tables checked).
+- Closed from the audit list: the NCAAF game-center header now carries the freshness receipt the NFL and basketball headers have (`fetchedAt('ncaaf/summary')`), and the boot splash fades out in 150ms instead of 450ms.
+
+
+
+## D-219 — "All scores" follows the sport you're looking at; a sport page always wears its own nav (2026-11-30)
+
+**Found (owner report, twice):** Home's Today's Games → NFL tab → "All scores" opened MLB scores. The button was a hardcoded `navigateTo('mlb-games')` in `loadHome`'s template; the tab state was never read. The audit for the same bug class found two siblings: the ticker's SCORES button on Home routed by `AppState.currentSport` (the last sport visited, `'mlb'` on a fresh load) and was bound twice (its own handler plus the generic `.nav-tab` loop, which fired a second navigation to a stale `data-view`); and every link from Home into a sport page (Tonight's Stakes cards, Game Prep, the score cards after a return to Home) rendered the right view under Home's nav, because `navigateTo` never switched the sport chrome and the card handlers' `if (currentSport !== sp) switchSport(sp)` guard skips the case where the sport was visited earlier. The six sport landing pages' "All scores" links were already correct.
+
+**Decision:**
+- `_homeScoresSport(tab)` (`js/app.js`): a sport tab opens that sport's scores (`_SPORT_SCORES_VIEW`), read at click time. **All** opens the sport with the most live games, then the most games still to play today (ET), then the first in-season sport in tab order; never an offseason MLB page on a November night. The link names its target ("All NFL scores →").
+- The ticker's SCORES button uses the same rule on Home and is excluded from the generic `.nav-tab` binding.
+- `_syncSportChrome(view)` (`js/navigation.js`), called by `navigateTo` before rendering: a sport-prefixed view switches `currentSport` and the nav to its sport when either disagrees. `_applySportUI` records what it drew in `AppState._sportUI`. Existing `switchSport()` callers are unaffected (the sync is then a no-op).
+
+**Guard:** `tests/scoresRoute.test.js` (15 tests): every tab → its scores view with a disagreeing `currentSport`, the click-time read, the All rule's three tiers, the ticker on and off Home, the double binding, no hardcoded sport view in the Today's Games header, the chrome sync, and every landing page's "All scores".
+
+## D-220 — TikTok growth machinery: heat monitor, show tier, insider watch, /follow, clips rail, share cards (2026-11-30)
+
+**Context:** @sportstrata had 168 followers against a 10,000 goal. Videos are made and posted outside this repo; this entry is the machinery around them. On 2026-11-25 the week's biggest NFL story (Rodgers on The Pat McAfee Show) was invisible to the clip scan for ~7 hours: the scan watched only official channels, and the X-syndication insider watch had failed 192 consecutive sweeps.
+
+**Decision — catch stories faster (read-only tools, `tools/heat/README.md`):**
+- `tools/heat/heat-monitor.cjs` + `heat-core.cjs`: polls Google News RSS (watch-list names), ESPN news JSON, Yahoo and CBS RSS, Google Trends RSS, the four shows' YouTube RSS and Reddit hot, and fires when a watched name and an event co-spike in 2+ source families within 30 minutes. Own state file, JSON candidates for the clip pipeline, `--dry-run`, `--fixtures`. Never posts. First live run fired on three real stories.
+- `tools/scan-registry/shows.json`: McAfee, Eisen, The Herd, Dan Patrick as Tier-2 shows, `enabled: false`, channel ids verified live, segment-over-VOD rule, guest-lineup note. The clip pipeline's own registry wasn't reachable, so the format is self-describing (owner to map or point the pipeline at it).
+- `tools/insiders/`: Threads (owner token required), Bluesky (no auth) and Google News fetchers in the watch's `{author, text, timestamp, url}` shape, with a run-time dormancy check. Verified: Rapoport and Pelissero active on Bluesky; Schefter dormant there since 2024-11; Dellenger has zero posts; Garafolo and Thamel have no account. Threads can't be verified without the API.
+
+**Decision — convert attention into follows:**
+- `/follow` (`functions/follow.js`): link-in-bio page for TikTok's in-app browser. Standalone (no SPA script chain, no web fonts), tokens only, follow buttons for @sportstrata and @checkthetape_, latest clips linking out, site links tagged `utm_source=tiktok`, the D-214 email signup (new source bucket `follow`), and a visit beacon (`follow`, `follow-out:*`).
+- `content/clips.json` + `tools/clips/` (validator, `add-clip.cjs`): the registry of posted clips. Only `https://www.tiktok.com/@<our account>/video/<id>` URLs pass; nothing embeds a player or hotlinks a video or thumbnail.
+- "Latest clips" rail: home (`#homeClips`, `js/clips.js`) and story pages (server-rendered in `functions/_stories.js`: the story's own clip, then clips about its teams). Empty registry = no rail, no placeholder.
+- Share cards: team pages (NFL, MLB, NBA, NCAAF) and game pages (NFL, NCAAF, MLB) now carry a per-page `/api/og` card and image alt text instead of the shared default; a fail-safe team/game/player page (ESPN blocked, D-176) names its kind in title and card instead of the site tagline. Helpers live in `functions/_shell.js` (`ogCardUrl`, `setOgImage`, `failSafeHead`), which stays import-free for its tests.
+
+**Guard:** `tests/heatMonitor.test.js` (a replay of the Rodgers spike from fixture feeds), `tests/insiders.test.js`, `tests/clips.test.js`, `tests/shareCards.test.js`.
+
+**Owner:** Threads needs an approved Meta app token (`THREADS_ACCESS_TOKEN`); Reddit needs a free script app (`REDDIT_CLIENT_ID`/`SECRET`); a pitch line for @checkthetape_ in `content/clips.json`; where the heat monitor runs (cron host) and how the clip pipeline reads its candidates.
+
+## D-221 — The heat monitor runs every 10 minutes on GitHub Actions; candidates land on the `heat-feed` branch (2026-11-30)
+
+**Context:** D-220 built the heat monitor as a tool nobody ran. The owner asked for it on a 10-minute schedule.
+
+**Decision:** `.github/workflows/heat-monitor.yml`, cron `3-59/10` (off :00, the slot where GitHub's queue once started `mlb-bot` 4-8.5h late). GitHub Actions rather than the owner's Mac (must be awake) or a scheduled Claude task (an agent run per tick costs far more than a 20-request script). Free for a public repo.
+- State (items seen, recent mentions, stories fired) persists between runs in the Actions cache (`actions/cache` restore/save with a per-run key, the `mlb-bot` pattern); runs never overlap (`concurrency: heat-monitor`).
+- Each run writes a summary to the run page. When something fires, it appends to `candidates.jsonl` and replaces `latest.json` on the orphan `heat-feed` branch, readable without a token at `raw.githubusercontent.com/zohnner/zohn-sports-stats/heat-feed/latest.json`. One commit per firing run, none otherwise; nothing touches main.
+- Optional `REDDIT_CLIENT_ID`/`REDDIT_CLIENT_SECRET` repo secrets switch Reddit on.
+
+**Limits:** GitHub schedules are best effort: runs can start late or be skipped under load, so the cadence is a target, not a guarantee. Cloudflare Pages builds a preview for every pushed branch, so `heat-feed` gets one per firing run unless the owner excludes it under Pages → Settings → Builds → Branch deployments. The clip pipeline still has to read the feed (its location is unknown).
+
+**Guard:** `tests/heatMonitor.test.js` (cadence, state cache, concurrency, publish only to `heat-feed`, no commit on a quiet run). The publish step was run end to end against a local bare repo: first run creates the branch, second appends, a quiet run commits nothing, main unchanged.
+
+## D-222 — A Cloudflare cron starts the heat monitor; GitHub's schedule runs ~8 hours late here (2026-11-30)
+
+**Found:** after D-221 merged (2026-11-30 20:16 UTC), its 20:23, 20:33 and 20:43 slots never ran. The repo's daily jobs on 2026-11-28 and 11-29 all started 7.9-8h after their cron time (Contract Check 11:00 → 18:57, NBA Standings 11:00 → 18:55, Route Crawl 13:30 → 21:25), and `mlb-bot.yml` had already recorded 4-8.5h. A monitor built to beat a 7-hour miss can't start 8 hours late, so D-221's trigger doesn't do its job here.
+
+**Decision:** `worker/heat-trigger.js` (`wrangler-heat-trigger.toml`), a Cloudflare cron every 10 minutes that calls GitHub's `workflow_dispatch` API for `heat-monitor.yml` on main. Dispatched runs are not queued behind schedules; Cloudflare crons fire on time (`push-game-alerts` already runs every 10 minutes this way). The Worker only asks GitHub to start a run, so everything D-221 tested (state cache, `heat-feed`, summaries) is unchanged. No bindings. Never throws; names a revoked token (401), missing permission (403/404) and a missing dispatch trigger (422) in its logs; never logs the token. `POST /__run` (secret-gated, `?dry=1` for a dry run) is the manual test. Rejected: moving the monitor itself into a Worker with KV state (a rewrite plus a KV namespace, for no gain while dispatch is fast).
+
+**Owner:** a fine-grained GitHub token (this repo only, Actions read/write) as `GITHUB_DISPATCH_TOKEN`, a random `HEAT_RUN_SECRET`, then `wrangler deploy --config worker/wrangler-heat-trigger.toml`. After the first dispatched runs appear, remove the workflow's `schedule:` (kept as a fallback until then).
+
+**Guard:** `tests/heatTrigger.test.js` (7): the dispatch request, the dry-run input matching the workflow's, no-token and error paths with the token never echoed, the cron handler's log line, the `/__run` gate, and the wrangler config.
+
+## D-223 — Heat alerts: each run that fires comments on one GitHub issue and pings the owner (2026-11-30)
+
+**Why:** the clip pipeline runs through Muse, which reads the stories playbook once a day at 08:00 ET and is having problems. Wiring `heat-feed` into Muse would edit the stories pipeline (off limits) and would still deliver a 9 PM story the next morning. The owner wanted the flagged stories now.
+
+**Decision:** a last step in `heat-monitor.yml`. When a run fires, `tools/heat/heat-alert.cjs` turns its report into one comment (player, event, headline, source families, mention count and window, first-seen time in ET, show segments, up to four source links, search hints) and the workflow posts it on the open issue labelled `heat-alert`, creating the label and a "🔥 Heat alerts" issue the first time. The comment mentions `github.repository_owner`, so GitHub sends a push to the owner's phone. The workflow gains only `issues: write`; it uses the run's own token, so no secret. Dry runs and runs that fire nothing post nothing; already-fired stories never return (D-221's state), so nothing alerts twice. Feed text is data: one line per field, `@` defused so no stranger is mentioned, markdown link and HTML syntax escaped, non-http(s) links dropped. Muse is untouched; reading `heat-feed` from the playbook stays a separate decision.
+
+**Guard:** `tests/heatAlert.test.js` (6): empty report posts nothing; one and several candidates render; a planted hostile headline can't mention, link, add a heading or inject HTML; URL handling; the workflow step's order, dry-run gate, empty-output gate and permission.
+
+## D-224 — Heat monitor ignores a team's own live game and alt-broadcast highlights (2026-11-30)
+
+**Found:** the first D-223 alert (issue #287, 10:30 PM ET) was "Tampa Bay Buccaneers: appearance", built from a McAfee Short of a Bucky Irving touchdown from the Monday Night Football ESPN2 alternate broadcast (`#PMSMNFonESPN2`) plus a Google Trends spike for "anzalone", a different Buccaneer whose linked article mentioned the team. Two families within 30 minutes, so it fired, mid-game, on nothing. Every big play in a primetime game makes a show clip and a search spike for someone on that team.
+
+**Decision:** two rules in `tools/heat/heat-core.cjs`. (1) `isLiveBroadcast(title)`: a show upload tagged as an alternate-broadcast highlight (`#…MNF/SNF/TNF…`, `#…onESPN2`, ManningCast, "on ESPN2") is not a mention. (2) `liveWindows(scoreboard)`: every game on ESPN's NFL scoreboard gives each team a window from 15 minutes before kickoff to 4 hours after; inside it, mentions of a `kind: 'team'` watch entry don't count. Player entries are unaffected, so an in-game injury or ejection still fires. The monitor now reads the scoreboard every run (it already did unless `--no-primetime`) and passes the windows to `detect`.
+
+**Guard:** `tests/heatMonitor.test.js`: a replay of the #287 inputs that fires without the rules (planted fault) and doesn't with them; each rule alone; another team's game and a finished game don't mute TB; a player injury mid-game still fires; window bounds.

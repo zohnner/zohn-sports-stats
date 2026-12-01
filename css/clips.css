@@ -1,0 +1,17 @@
+/* Latest clips rail (D-220): links out to our TikTok posts. Text and links only;
+   no embedded player, no hotlinked video or thumbnail. Used by the home rail,
+   story pages and /follow. Tokens only. */
+.clips-rail { margin: var(--space-6) 0; }
+.clip-list { list-style: none; margin: var(--space-2) 0 0; padding: 0; border-top: 1px solid var(--border-default); }
+.clip-row { border-bottom: 1px solid var(--border-default); }
+.clip-link {
+    display: grid; gap: var(--space-1); padding: var(--space-3) 0; min-height: 48px;
+    color: var(--text-primary); text-decoration: none;
+}
+.clip-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius); }
+.clip-meta { font-size: var(--text-xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.clip-title { font-size: var(--text-base); font-weight: 600; line-height: 1.35; }
+.clip-go { font-size: var(--text-sm); color: var(--accent); }
+.clip-link:hover .clip-title { text-decoration: underline; text-decoration-color: var(--border-mid); }
+.clip-follow { margin: var(--space-3) 0 0; font-size: var(--text-sm); }
+.clip-follow a { color: var(--accent); }

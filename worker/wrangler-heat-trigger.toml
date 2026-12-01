@@ -1,0 +1,28 @@
+name                = "sportstrata-heat-trigger"
+main                = "heat-trigger.js"
+compatibility_date  = "2024-09-23"
+
+# D-222: starts .github/workflows/heat-monitor.yml every 10 minutes through
+# GitHub's workflow_dispatch API, because GitHub's own schedule runs ~8h late
+# on this repo. No bindings: it holds no state, it only asks GitHub to start a run.
+
+# ── Secrets (set via CLI, never commit values) ────────────────
+#   wrangler secret put GITHUB_DISPATCH_TOKEN --config worker/wrangler-heat-trigger.toml
+#   A fine-grained personal access token: Resource owner zohnner, Repository access
+#   "Only select repositories" -> zohn-sports-stats, Repository permissions ->
+#   Actions: Read and write (nothing else). Set an expiry and a calendar reminder:
+#   an expired token shows as "401: token rejected" in this Worker's logs.
+#   wrangler secret put HEAT_RUN_SECRET --config worker/wrangler-heat-trigger.toml
+#   (any random string; gates the manual /__run test endpoint)
+
+# Every 10 minutes. Cloudflare cron triggers run in UTC and fire on time.
+[triggers]
+crons = ["*/10 * * * *"]
+
+[observability]
+enabled = true
+
+# Deploy: wrangler deploy --config worker/wrangler-heat-trigger.toml
+# Manual test after deploy (dry run: fetches and detects, saves and publishes nothing):
+#   curl -X POST -H "X-Heat-Secret: <HEAT_RUN_SECRET>" "https://<worker>.workers.dev/__run?dry=1"
+# -> {"ok":true,"status":204,...}; the run appears under Actions -> Heat Monitor within seconds.

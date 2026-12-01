@@ -8,7 +8,7 @@
 // through readSource, then the daily Ball Don't Lie standings file (D-181), and
 // is left out when neither answers. The long forms of ESPN's six non-standard
 // abbreviations (sas, gsw, nyk, nop, uta, was) 301 to ESPN's (owner decision on #87).
-import { shell, rawShell } from '../../../_shell.js';
+import { shell, rawShell, ogCardUrl, setOgImage } from '../../../_shell.js';
 import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../../../_espnSource.js';
 import { readStories, storyListHtml } from '../../../_storyLinks.js';
 import { NBA_TEAMS, NBA_TEAM_ALIASES, findNBATeam, nbaTeamPath, nbaStandingFromTree, nbaStandingFromFallback, nbaStoriesFor } from '../../../_nbaTeams.js';
@@ -92,6 +92,7 @@ export async function onRequest(context) {
             .replace('</head>', `<script type="application/ld+json">${jsonld.replace(/</g, "\\u003c")}</script><script>window.__SS_ROUTE=${JSON.stringify(route)};</script></head>`)
             .replace('<div id="playersGrid" class="players-grid"></div>', `<div id="playersGrid" class="players-grid">${snapshot}</div>`)
             .replace(/\b(href|src)="(?!https?:|\/\/|\/|#|data:|mailto:|tel:)/g, '$1="/');
+        html = setOgImage(html, ogCardUrl({ eyebrow: 'SportStrata · NBA', title: name, stat: row ? `${row.record}${row.pct ? ' · ' + row.pct : ''}` : 'Record, schedule and roster' }), `${name} on SportStrata`);
         return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': pageCacheControl(src, 300) } });
     } catch (e) {
         try { return await shell(env, request.url); }

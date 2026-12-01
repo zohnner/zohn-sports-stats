@@ -18,6 +18,9 @@ function setupNavigation() {
     // regeneration). Binding regenerated buttons directly would leave them dead.
     document.querySelectorAll('.nav-tab').forEach(tab => {
         if (tab.closest('#subNav') || tab.closest('#bottomNav') || tab.closest('#menuPanel')) return;
+        // The ticker's SCORES button has its own handler (setupTickerNav, js/app.js);
+        // binding it here too navigated twice, the second time to a stale data-view.
+        if (tab.id === 'tickerScoresBtn') return;
         tab.addEventListener('click', () => navigateTo(tab.dataset.view));
     });
     document.getElementById('subNav')?.addEventListener('click', e => {
@@ -313,6 +316,7 @@ function navigateTo(view, push = true) {
         if (isMLBPlayers || isNBAPlayers) searchBox.value = '';
     }
 
+    _syncSportChrome(view);
     setBreadcrumb(view, null);
 
     if (push) history.pushState({ view }, '', `#${view}`);
@@ -325,6 +329,28 @@ function navigateTo(view, push = true) {
         _grid.classList.remove('view-enter');
         requestAnimationFrame(() => _grid.classList.add('view-enter'));
     }
+}
+
+// The sport a view belongs to ('nfl' for 'nfl-games', 'nfl-game-401'), or null
+// for a shared view (home, news, account).
+function _sportOfView(view) {
+    const m = /^(mlb|nfl|nhl|ncaaf|ncaab|wnba|nba)-/.exec(String(view || ''));
+    return m ? m[1] : null;
+}
+
+// A sport view always renders under its own sport's chrome. Callers used to
+// have to call switchSport() first, and most links from Home didn't: Home's
+// "All scores" and Tonight's Stakes cards opened a sport page under Home's nav,
+// with AppState.currentSport still naming whatever sport was visited last.
+// AppState._sportUI is what _applySportUI last drew; on Home it is 'home' even
+// while currentSport keeps its old value, so both are checked.
+function _syncSportChrome(view) {
+    const sp = _sportOfView(view);
+    if (!sp || (AppState.currentSport === sp && AppState._sportUI === sp)) return;
+    const changed = AppState.currentSport !== sp;
+    AppState.currentSport = sp;
+    if (typeof _applySportUI === 'function') _applySportUI(sp);
+    if (changed && typeof _seedSportTicker === 'function') _seedSportTicker(sp);
 }
 
 // ── Sport switching ───────────────────────────────────────────
@@ -997,7 +1023,7 @@ async function _restoreMLBPlayerDetail(playerId, group) {
             });
         } catch (err) {
             const g = document.getElementById('playersGrid');
-            if (g) ErrorHandler.handle(g, err, () => _restoreMLBPlayerDetail(playerId, group), { tag: 'MLB', title: 'Could not load player stats' });
+            if (g) ErrorHandler.handle(g, err, () => _restoreMLBPlayerDetail(playerId, group), { tag: 'MLB', title: "Couldn't load player stats" });
             return;
         }
     }
@@ -1890,6 +1916,7 @@ function _applySportSearchPlaceholder() {
 }
 
 function _applySportUI(sport) {
+    AppState._sportUI = sport;
     const brandIcon = document.getElementById('brandIcon');
     const brandSub  = document.getElementById('brandSub');
     // Home is the sport-agnostic front door (D-042): neutral brand, no sport forced

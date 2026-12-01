@@ -158,7 +158,7 @@ async function loadNFLStandings() {
         }
         displayNFLStandings(_nstd.bySeason[_nstd.season], _nstd.season);
     } catch (err) {
-        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, loadNFLStandings, { tag: 'NFL', title: 'Failed to Load Standings' });
+        if (window.ErrorHandler && ErrorHandler.handle) ErrorHandler.handle(grid, err, loadNFLStandings, { tag: 'NFL', title: "Couldn't load standings" });
         else grid.innerHTML = `<div class="nstd-empty"><p>Couldn't load ${_nstd.season} standings.</p><button class="md-btn" onclick="loadNFLStandings()">Retry</button></div>`;
         if (window.Logger) Logger.warn('nfl standings failed', err, 'NFL');
     }
@@ -257,7 +257,7 @@ function _nstdDivisionView(confs, confOrder, season, maxAbs) {
                     <span class="nstd-row__logo"><img src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error></span>
                     <span class="nstd-row__name">${_escHtml(t.shortName)}${_nstdBadges(t, season)}</span>
                     <span class="nstd-row__rec">${t.wins}-${t.losses}${t.ties ? '-' + t.ties : ''}</span>
-                    <span class="nstd-row__pct">${t.pct.toFixed(3).replace(/^0/, '')}</span>
+                    <span class="nstd-row__pct">${_fmtRate(t.pct)}</span>
                     <span class="nstd-row__diff">${t.diff > 0 ? '+' : ''}${t.diff}${_nstdDiffBar(t.diff, maxAbs)}</span>
                 </div>`).join('');
             return `<div class="nstd-div-card">
@@ -283,7 +283,7 @@ function _nstdConferenceView(confs, confOrder, season, maxAbs) {
                 <td class="nstd-seedcell">${_nstdBadges(t, season) || t.seed}</td>
                 <td class="nstd-teamcell"><img src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error><span>${_escHtml(t.shortName)}</span></td>
                 <td>${t.wins}</td><td>${t.losses}</td><td>${t.ties}</td>
-                <td class="nstd-strong">${t.pct.toFixed(3).replace(/^0/, '')}</td>
+                <td class="nstd-strong">${_fmtRate(t.pct)}</td>
                 <td>${t.pf}</td><td>${t.pa}</td>
                 <td class="${t.diff >= 0 ? 'nstd-pos' : 'nstd-neg'}">${t.diff > 0 ? '+' : ''}${t.diff}</td>
                 <td class="nstd-dim">${_escHtml(t.divRec || '—')}</td>

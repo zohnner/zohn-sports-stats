@@ -36,6 +36,7 @@ function load(files, extra = {}) {
     };
     ctx.globalThis = ctx; ctx.window = ctx;
     vm.createContext(ctx);
+    vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', 'config.js'), 'utf8').match(/^function _fmtRate\([\s\S]*?^}/m)[0], ctx);
     for (const f of files) vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'js', f), 'utf8'), ctx, { filename: f });
     return { ctx, els };
 }

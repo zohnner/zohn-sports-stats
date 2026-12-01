@@ -113,12 +113,12 @@ test('page: ESPN live renders as before, with no snapshot record block', async (
 test('page: a team missing from the snapshot still falls back to the routed shell', async () => {
     const { res, html } = await render('99999');
     assert.equal(res.status, 200);
-    assert.match(html, /<title>SportStrata — Serious Stats for Serious Fans<\/title>/);
+    assert.match(html, /<title>College Football Team — [^<]*<\/title>/); // the fail-safe head (D-220), not a team's own
     assert.match(html, /window\.__SS_ROUTE="ncaaf-team-99999"/);
 });
 
 test('planted fault: with no snapshot file the page is the empty shell this fix exists to replace', async () => {
     const { html } = await render('309', { snapshot: null });
     assert.doesNotMatch(html, /Louisiana Ragin/);
-    assert.match(html, /<title>SportStrata — Serious Stats for Serious Fans<\/title>/);
+    assert.match(html, /<title>College Football Team — [^<]*<\/title>/); // the fail-safe head (D-220), not a team's own
 });

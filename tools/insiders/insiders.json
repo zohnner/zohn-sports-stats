@@ -1,0 +1,25 @@
+{
+  "_doc": "Insider-watch sources replacing X syndication (D-220). Order per insider: Threads, then Bluesky, then Google News (the floor, always on). A platform entry is wired only when `active` is true; statuses were checked 2026-11-30 (see README.md). Each fetcher also re-checks at run time and reports an account whose newest post is older than `dormantAfterDays` as dormant instead of returning stale posts.",
+  "checked": "2026-11-30",
+  "dormantAfterDays": 21,
+  "insiders": [
+    { "id": "schefter", "name": "Adam Schefter", "sport": "nfl",
+      "threads": { "username": "adamschefter", "active": null, "note": "Unverifiable without the Threads API: threads.com serves a login wall to anonymous readers. Press coverage reports an account with ~1M followers (undated)." },
+      "bluesky": { "handle": "adamschefter.bsky.social", "active": false, "note": "Last post 2024-11-20. Dormant; not wired." } },
+    { "id": "rapoport", "name": "Ian Rapoport", "sport": "nfl",
+      "threads": { "username": "rapsheet", "active": null, "note": "Unverifiable without the Threads API." },
+      "bluesky": { "handle": "rapsheet.bsky.social", "active": true, "note": "Posted 2026-11-30 04:48 UTC (Shedeur Sanders starts). Active, breaking-news posts." } },
+    { "id": "pelissero", "name": "Tom Pelissero", "sport": "nfl",
+      "threads": { "username": "tompelissero", "active": null, "note": "Unverifiable without the Threads API." },
+      "bluesky": { "handle": "tompelissero.bsky.social", "active": true, "note": "Low volume: last posts 2026-11-20 (Colts release Daniel Jones) and 2026-10-19. Wired; the dormancy check covers a quiet spell." } },
+    { "id": "garafolo", "name": "Mike Garafolo", "sport": "nfl",
+      "threads": { "username": "mikegarafolo", "active": null, "note": "Unverifiable without the Threads API." },
+      "bluesky": { "handle": null, "active": false, "note": "No own account found; only a defunct mirror with an invalid handle." } },
+    { "id": "thamel", "name": "Pete Thamel", "sport": "ncaaf",
+      "threads": { "username": "petethamel", "active": null, "note": "Unverifiable without the Threads API; listed among sports accounts that joined Threads (undated coverage)." },
+      "bluesky": { "handle": null, "active": false, "note": "No own account found; only a defunct mirror with an invalid handle." } },
+    { "id": "dellenger", "name": "Ross Dellenger", "sport": "ncaaf",
+      "threads": { "username": "rossdellenger", "active": null, "note": "Unverifiable without the Threads API." },
+      "bluesky": { "handle": "rossdellenger.bsky.social", "active": false, "note": "Account exists (Yahoo Sports bio) with zero posts. Not wired." } }
+  ]
+}

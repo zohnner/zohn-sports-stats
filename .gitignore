@@ -57,3 +57,7 @@ __pycache__/
 
 # NFL home fields — gallery data index (generated, not committed)
 tools/fields/gallery-data.json
+
+# Heat monitor runtime state and output (D-220)
+tools/heat/*.local.json
+tools/heat/*.local.jsonl

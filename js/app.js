@@ -11,9 +11,12 @@ Logger.info('Initializing SportStrata…', undefined, 'APP');
 // drift again.
 (function setupTickerNav() {
     document.getElementById('tickerScoresBtn')?.addEventListener('click', () => {
-        const view = (typeof _SPORT_SCORES_VIEW !== 'undefined' && _SPORT_SCORES_VIEW[AppState.currentSport])
-            || 'mlb-games';
-        navigateTo(view);
+        // On Home the ticker is cross-sport and currentSport is whatever was
+        // visited last, so Home's own rule (the active Today's Games tab) decides.
+        const sport = AppState.currentView === 'home' && typeof _homeScoresSport === 'function'
+            ? _homeScoresSport(AppState._homeSportTab)
+            : AppState.currentSport;
+        navigateTo((typeof _SPORT_SCORES_VIEW !== 'undefined' && _SPORT_SCORES_VIEW[sport]) || 'mlb-games');
     });
 })();
 
@@ -974,7 +977,7 @@ function loadHome() {
                         <span class="home-section-title">Today's Games</span>
                         <span class="home-section-date">${dateStr}</span>
                         <span class="home-updated" id="homeUpdatedAt"></span>
-                        <button class="home-section-link" onclick="navigateTo('mlb-games')">All scores →</button>
+                        <button class="home-section-link" id="homeAllScores" onclick="_homeGoScores()">All scores →</button>
                     </div>
                     <!-- D-043 3a: sport tabs, .standings-tabs vocabulary (Kael) -->
                     <div class="standings-tabs" id="homeSportTabs" role="tablist" aria-label="Filter today's games by sport">
@@ -994,6 +997,9 @@ function loadHome() {
                 <div class="home-stories home-zone" id="homeStories"></div>
 
                 <!-- Weekly email signup (D-214), filled by js/newsletter.js. -->
+                <!-- Latest clips (D-220): our newest TikTok posts, links out; empty = nothing. -->
+                <div class="home-zone" id="homeClips" data-clips-host="home"></div>
+
                 <div class="home-zone" id="homeNewsletter" data-newsletter-source="home"></div>
 
             </div>
@@ -1018,6 +1024,7 @@ function loadHome() {
     _wireHomeSportTabs();
     _renderHomeStories();
     if (typeof mountNewsletterForms === 'function') mountNewsletterForms();
+    if (typeof Clips !== 'undefined') Clips.mount();
     if (typeof TonightsStakes !== 'undefined') TonightsStakes.refresh();
 }
 
@@ -1687,6 +1694,7 @@ function _syncHomeSportTabUI() {
         t.classList.toggle('active', on);
         t.setAttribute('aria-selected', on ? 'true' : 'false');
     });
+    _syncHomeScoresLink();
 }
 
 function _wireHomeSportTabs() {
@@ -1756,6 +1764,54 @@ function _homeSportTabCfg(sport) {
         nba:   { label: 'NBA',   fetch: fn('fetchNBAScoreboard'),   normalize: Scorebug.normalizeNBAGame,   isOff: off('_nbaIsOffseason'),   offHtml: () => `<p class="home-no-games">The NBA is in its offseason.</p>` },
         wnba:  { label: 'WNBA',  fetch: fn('fetchWNBAScoreboard'),  normalize: Scorebug.normalizeWNBAGame,  isOff: off('_wnbaIsOffseason'),  offHtml: () => `<p class="home-no-games">The WNBA is in its offseason.</p>` },
     }[sport];
+}
+
+// Where Home's "All scores" (and the ticker's SCORES button on Home) goes.
+// A sport tab goes to that sport's scores, read at click time. It was a
+// hardcoded navigateTo('mlb-games'), so NFL -> All scores landed on MLB.
+// All goes where today's games are: the sport with the most live games, then
+// the most still to play today (ET), then the first in-season sport in tab order.
+const _HOME_TAB_SPORTS = ['mlb', 'nfl', 'ncaaf', 'ncaab', 'nba', 'wnba'];
+function _homeScoresSport(tab) {
+    if (_HOME_TAB_SPORTS.includes(tab)) return tab;
+    const today = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
+    const etDay = g => g.officialDate || (g.date || g.gameDate
+        ? new Date(new Date(g.date || g.gameDate).getTime() - 5 * 3600 * 1000).toISOString().slice(0, 10) : '');
+    let best = null;
+    for (const sp of _HOME_TAB_SPORTS) {
+        const norm = sp === 'mlb' ? Scorebug.normalizeMLBGame : _homeSportTabCfg(sp)?.normalize;
+        let live = 0, ahead = 0;
+        for (const g of _homeLoadedGames(sp)) {
+            let st;
+            try { st = norm(g).status; } catch (_) { continue; }
+            if (st === 'live') live++;
+            else if (st === 'upcoming' && etDay(g) === today) ahead++;
+        }
+        if ((live || ahead) && (!best || live > best.live || (live === best.live && ahead > best.ahead))) best = { sp, live, ahead };
+    }
+    if (best) return best.sp;
+    return _HOME_TAB_SPORTS.find(sp => !_homeSportIsOff(sp)) || 'mlb';
+}
+
+function _homeSportIsOff(sp) {
+    try {
+        if (sp === 'mlb') return typeof MLBSeason !== 'undefined' && MLBSeason.phase() === 'offseason';
+        return !!_homeSportTabCfg(sp)?.isOff();
+    } catch (_) { return false; }
+}
+
+const _HOME_SPORT_LABEL = { mlb: 'MLB', nfl: 'NFL', ncaaf: 'NCAAF', ncaab: 'NCAAB', nba: 'NBA', wnba: 'WNBA' };
+// The link names where it goes, so All's pick is never a surprise.
+function _syncHomeScoresLink() {
+    const btn = document.getElementById('homeAllScores');
+    if (!btn) return;
+    const sp = _homeScoresSport(AppState._homeSportTab || 'all');
+    btn.textContent = `All ${_HOME_SPORT_LABEL[sp]} scores →`;
+    btn.dataset.view = _SPORT_SCORES_VIEW[sp];
+}
+
+function _homeGoScores() {
+    navigateTo(_SPORT_SCORES_VIEW[_homeScoresSport(AppState._homeSportTab || 'all')]);
 }
 
 // Any one sport's games already loaded this page (the home ticker's fetch, or
@@ -1876,6 +1932,8 @@ async function _loadHomeTodayGames() {
                 if (i < 3) card.classList.add('home-game-card--marquee');
             });
         }
+
+        _syncHomeScoresLink();
 
         // Update section header with live count badge + filter pills (idempotent)
         const liveCount = guestLive + (mlbResult ? mlbResult.filter(g => g.status?.abstractGameState === 'Live'
@@ -4298,7 +4356,7 @@ async function renderDashboardView() {
     // Dashboard permanently stuck showing "Sign in..." (ISSUES.md, 2026-08-17 report).
     // Wait for the real answer first instead of guessing from an in-progress status.
     if (typeof AuthState !== 'undefined' && AuthState.status === 'loading' && AuthState.ready) {
-        main.innerHTML = '<div class="auth-account-page"><h1 class="auth-account-title">Your Dashboard</h1><div class="auth-account-loading" role="status">Loading…</div></div>';
+        main.innerHTML = '<div class="auth-account-page"><h1 class="auth-account-title">Your Dashboard</h1><div class="auth-account-loading" role="status" aria-label="Loading your dashboard"><div class="skeleton-line" style="height:120px;margin-bottom:var(--space-4)"></div><div class="skeleton-line" style="height:120px;margin-bottom:var(--space-4)"></div><div class="skeleton-line" style="height:120px"></div></div></div>';
         await AuthState.ready;
         if (typeof AppState !== 'undefined' && AppState.currentView !== 'dashboard') return;
     }
@@ -4769,6 +4827,6 @@ if (typeof window !== 'undefined') {
     if (!s) return;
     requestAnimationFrame(function(){ requestAnimationFrame(function(){
         s.classList.add('boot-hide');
-        setTimeout(function(){ if (s && s.parentNode) s.parentNode.removeChild(s); }, 500);
+        setTimeout(function(){ if (s && s.parentNode) s.parentNode.removeChild(s); }, 200);
     }); });
 })();

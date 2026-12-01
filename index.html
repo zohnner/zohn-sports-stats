@@ -34,10 +34,12 @@
     <meta id="ogImage" property="og:image" content="https://sportstrata.cc/assets/og-default.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
+    <meta id="ogImageAlt" property="og:image:alt" content="SportStrata: serious stats for serious fans">
     <meta name="twitter:card" content="summary_large_image">
     <meta id="twTitle" name="twitter:title" content="SportStrata — Serious Stats for Serious Fans">
     <meta id="twDescription" name="twitter:description" content="Real-time MLB, NFL, NCAA Football, NCAA Basketball, WNBA and NBA scores, standings, stat leaders and live games.">
     <meta id="twImage" name="twitter:image" content="https://sportstrata.cc/assets/og-default.png">
+    <meta id="twImageAlt" name="twitter:image:alt" content="SportStrata: serious stats for serious fans">
     <!-- Anti-FOWT: set data-theme before first paint so CSS variables are correct immediately -->
     <script>
         (function(){
@@ -56,7 +58,7 @@
       /* Boot splash (D-048) — branded loading overlay. Inline + critical so it paints
          before the deferred script chain; app.js fades it out on first render. */
       #bootSplash{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;
-        align-items:center;justify-content:center;gap:22px;background:#070b16;transition:opacity .45s ease}
+        align-items:center;justify-content:center;gap:22px;background:#070b16;transition:opacity .15s ease-out}
       html[data-theme="light"] #bootSplash{background:#f2f7fc}
       #bootSplash.boot-hide{opacity:0;pointer-events:none}
       #bootSplash .bm{display:flex;flex-direction:column;gap:7px;width:72px}
@@ -86,6 +88,7 @@
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/ticker.css">
+    <link rel="stylesheet" href="css/clips.css">
     <link rel="stylesheet" href="css/arcade.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/scorecard.css" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/liveGame.css" media="print" onload="this.media='all'">
@@ -480,6 +483,7 @@
     <script defer src="js/auth.js"></script>
     <script defer src="js/news.js"></script>
     <script defer src="js/newsletter.js"></script>
+    <script defer src="js/clips.js"></script>
     <script defer src="js/scorebug.js"></script>
     <script defer src="js/homeLive.js"></script>
     <script defer src="js/app.js"></script>

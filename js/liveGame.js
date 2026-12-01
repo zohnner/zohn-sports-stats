@@ -2271,9 +2271,9 @@ function _buildMatchupWithCount(feed) {
     const kStreakNote = kStreak >= 2 ? ` · ${kStreak} K streak` : '';
 
     const cachedLine = _lgSeasonStatCache[batterId];
-    const battingStatHtml = cachedLine === undefined ? 'Loading…'
+    const battingStatHtml = cachedLine === undefined ? '<span class="skeleton-line" style="display:inline-block;width:7rem;height:0.9em;margin:0;vertical-align:middle" aria-label="Loading season line"></span>'
         : cachedLine === null ? '—'
-        : `${cachedLine.avg ?? '—'} AVG · ${cachedLine.ops ?? '—'} OPS`;
+        : `${_escHtml(cachedLine.avg ?? '—')} AVG · ${_escHtml(cachedLine.ops ?? '—')} OPS`;
 
     // Motion gate: only a real batter change gets the entrance animation —
     // a poll that re-renders the same at-bat should never replay it
@@ -2314,7 +2314,7 @@ function _buildMatchupWithCount(feed) {
             <div class="lg-hero-body">
                 <div class="lg-hero-role">Batting</div>
                 <button type="button" class="lg-hero-name lg-player-name-trigger" data-player-id="${batterId}" data-player-side="${bSide}" data-player-role="batting">${_escHtml(batterName)}</button>
-                <div class="lg-hero-stat" data-hero-batter-stat>${_escHtml(battingStatHtml)}</div>
+                <div class="lg-hero-stat" data-hero-batter-stat>${battingStatHtml}</div>
                 ${countHtml}
             </div>
         </div>
@@ -3039,7 +3039,7 @@ async function _lgFetchStatcastSeasonContext(feed, gamePk) {
     const pitcherHtml = pitcherData ? `<div class="lg-box-section-title">${_escHtml(pitcherName || 'Pitcher')} — Season Percentiles</div>${_renderStatcastCard(pitcherData, 'pitching')}` : '';
     const html = (batterHtml || pitcherHtml)
         ? `<div class="lg-statcast-season-caption">Season percentiles — not live, updated daily</div>${batterHtml}${pitcherHtml}`
-        : '<div class="lg-matchup-empty">No season Statcast data available.</div>';
+        : '<div class="lg-matchup-empty">No Statcast season data for this matchup yet. Baseball Savant publishes it once both players have tracked pitches this season.</div>';
     _lgStatcastSeasonCache[key] = html;
 
     if (_lgFeedCache !== feed || _lgTabMap.get(String(gamePk)) !== 'statcast') return;
@@ -3139,7 +3139,7 @@ function _renderActiveLgTab(panel, feed, gamePk) {
             if (_lgFeedCache === feed && _lgTabMap.get(String(gamePk)) === 'matchup') tabpanel.innerHTML = html;
         }).catch(err => {
             Logger.warn('Matchup content failed', err, 'LIVE');
-            if (_lgFeedCache === feed && _lgTabMap.get(String(gamePk)) === 'matchup') tabpanel.innerHTML = '<div class="lg-matchup-empty">Matchup data unavailable.</div>';
+            if (_lgFeedCache === feed && _lgTabMap.get(String(gamePk)) === 'matchup') tabpanel.innerHTML = '<div class="lg-matchup-empty">Couldn\'t load the matchup. The MLB Stats API didn\'t answer; switching tabs tries again.</div>';
         });
     } else if (activeTab === 'statcast') {
         tabpanel.innerHTML = _buildStatcastTab(feed);

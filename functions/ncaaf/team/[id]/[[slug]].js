@@ -11,7 +11,7 @@
 // else in functions/api/*.js, so every NCAAF team page silently fell back to the
 // plain shell. site.web.api.espn.com serves the identical response shape (live-
 // verified against this exact college-football/teams/:id path before switching).
-import { shell, rawShell } from '../../../_shell.js';
+import { shell, rawShell, ogCardUrl, setOgImage } from '../../../_shell.js';
 import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../../../_espnSource.js';
 import { readStories, storiesForTeam, storyListHtml } from '../../../_storyLinks.js';
 
@@ -90,6 +90,7 @@ export async function onRequest(context) {
             .replace('</head>', `<script type="application/ld+json">${jsonld.replace(/</g, "\\u003c")}</script><script>window.__SS_ROUTE=${JSON.stringify(route)};</script></head>`)
             .replace('<div id="playersGrid" class="players-grid"></div>', `<div id="playersGrid" class="players-grid">${snapshot}</div>`)
             .replace(/\b(href|src)="(?!https?:|\/\/|\/|#|data:|mailto:|tel:)/g, '$1="/');
+        html = setOgImage(html, ogCardUrl({ eyebrow: 'SportStrata · College Football', title: name, stat: summary || 'Team stats, leaders and standing', accent: team.color }), `${name} on SportStrata`);
         return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': pageCacheControl(src, 300) } });
     } catch (e) {
         try { return await shell(env, request.url); }

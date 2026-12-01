@@ -85,7 +85,7 @@ const STANDINGS_SCHEMA = {
     rank:          { label: 'Conf Rank',     category: 'record',   betterWhen: 'lower',  format: v => `#${v}`,           desc: 'Playoff seeding rank in conference' },
     wins:          { label: 'W',             category: 'record',   betterWhen: 'higher', format: v => v,                  desc: 'Total wins this season' },
     losses:        { label: 'L',             category: 'record',   betterWhen: 'lower',  format: v => v,                  desc: 'Total losses this season' },
-    pct:           { label: 'PCT',           category: 'record',   betterWhen: 'higher', format: v => v?.toFixed(3),       desc: 'Win percentage' },
+    pct:           { label: 'PCT',           category: 'record',   betterWhen: 'higher', format: v => _fmtRate(v),       desc: 'Win percentage' },
     gb:            { label: 'GB',            category: 'record',   betterWhen: 'lower',  format: v => (!v || v === 0) ? '—' : v, desc: 'Games behind the conference leader' },
 
     // Splits
