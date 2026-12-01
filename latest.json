@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T02:10:55.259Z",
+  "ranAt": "2026-12-01T03:30:54.134Z",
   "dryRun": false,
-  "itemCount": 448,
+  "itemCount": 407,
   "watching": 36,
   "health": [
     {
@@ -121,45 +121,52 @@
   ],
   "candidates": [
     {
-      "id": "buffalo-bills|signed|2026-11-30",
-      "firedAt": "2026-12-01T02:10:55.259Z",
+      "id": "tampa-bay-buccaneers|appearance|2026-11-30",
+      "firedAt": "2026-12-01T03:30:54.134Z",
       "update": false,
       "entity": {
-        "name": "Buffalo Bills",
+        "name": "Tampa Bay Buccaneers",
         "kind": "team",
         "sport": "nfl",
-        "team": "BUF"
+        "team": "TB"
       },
-      "event": "signed",
-      "headline": "Clayton Tune joins practice squad of Buffalo Bills",
+      "event": "appearance",
+      "headline": "BUCKY IRVING TO THE CRIB. WHAT A START TO THE 2ND HALF FOR THE BUCCANEERS #PMSMNFonESPN2",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "shows",
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T01:55:40.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-01T03:07:15.000Z",
+      "score": 31,
+      "showUploads": [
+        {
+          "show": "The Pat McAfee Show",
+          "title": "BUCKY IRVING TO THE CRIB. WHAT A START TO THE 2ND HALF FOR THE BUCCANEERS #PMSMNFonESPN2",
+          "url": "https://www.youtube.com/shorts/Obp8hbsjWKg",
+          "fullShow": false
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Clayton Tune joins practice squad of Buffalo Bills",
-          "url": "https://sports.yahoo.com/nfl/articles/clayton-tune-joins-practice-squad-015540517.html",
-          "at": "2026-12-01T01:55:40.000Z"
+          "family": "shows",
+          "title": "BUCKY IRVING TO THE CRIB. WHAT A START TO THE 2ND HALF FOR THE BUCCANEERS #PMSMNFonESPN2",
+          "url": "https://www.youtube.com/shorts/Obp8hbsjWKg",
+          "at": "2026-12-01T03:07:15.000Z"
         },
         {
-          "family": "google_news",
-          "title": "‘Bills Fans Will Not Like This Image’ ‘Fraud Alert’ – NFL Fans React to ‘Crazy’ Josh Allen-Cam Ward Stat Comparison - Gridiron Heroics",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNX1VSWGs4MXR2UFFwT0ZaZDhTZjJWazBsVVIyb0hYNENwTWFkV3JTWU5iT2lEb3dKeUJHMDI5TTlRdzItUnN6MzhhbDhCUTBlZHZPU3dHTkFCUDkxdjdRSW9QZEtmSkNpMGVkNXFfNWRXOGllNzZpUXF0SldtbTJJZ0V3QWZTNTQ5VlV1a2lVWGZIclRJby0xN2lzVHY2WUhyU1VCTlZjckw5VlEtVUdod0RPOFZrOHpOOG15S25peVEyY18zSHpoekw1Q3pLd0hEZkE?oc=5",
-          "at": "2026-12-01T01:57:25.000Z"
+          "family": "trends",
+          "title": "anzalone",
+          "url": "https://www.buccaneers.com/news/alex-anzalone-maximizing-role-in-bucs-2026-defense",
+          "at": "2026-12-01T03:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills signed",
-        "Buffalo Bills locker room"
+        "Tampa Bay Buccaneers press conference",
+        "Tampa Bay Buccaneers interview",
+        "Tampa Bay Buccaneers locker room"
       ]
     }
   ]
