@@ -129,8 +129,10 @@ async function main() {
         : (id, json, url, headers) => get(url, { json, headers });
 
     let watchlist = wl.names.slice();
+    let liveWindows = [];
+    const sb = await read('espn-nfl-scoreboard', true, 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
+    if (sb.ok) liveWindows = core.liveWindows(sb.body);
     if (!o['no-primetime']) {
-        const sb = await read('espn-nfl-scoreboard', true, 'https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard');
         if (sb.ok) {
             const have = new Set(watchlist.map(w => w.name));
             for (const t of core.primetimeTeams(sb.body)) if (!have.has(t.name)) { watchlist.push(t); have.add(t.name); }
@@ -139,7 +141,7 @@ async function main() {
 
     const { items, health } = await collect(cfg, watchlist, read);
     const prev = readJson(statePath, core.emptyState());
-    const { candidates, state } = core.detect(items, prev, now, { watchlist, minFamilies: Number(o['min-families']) || 2 });
+    const { candidates, state } = core.detect(items, prev, now, { watchlist, liveWindows, minFamilies: Number(o['min-families']) || 2 });
     const report = {
         ranAt: new Date(now).toISOString(), dryRun: !!o['dry-run'], itemCount: items.length,
         watching: watchlist.length, health, candidates,

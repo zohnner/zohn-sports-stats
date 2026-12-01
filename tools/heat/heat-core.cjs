@@ -90,6 +90,13 @@ function parseYouTube(xml, show) {
     }).filter(i => i.title);
 }
 
+// A show's in-game highlight from its alternate broadcast ("#PMSMNFonESPN2",
+// ManningCast) is a play, not news: on 2026-11-30 a McAfee Short of a Bucky Irving
+// touchdown fired a Buccaneers alert mid-game (D-224).
+function isLiveBroadcast(title) {
+    return /#\w*(mnf|snf|tnf)\w*|#\w*onespn2\b|manningcast|\bon espn ?2\b/i.test(String(title || ''));
+}
+
 // The clip pipeline wants a segment upload, not a three-hour VOD.
 function isFullShow(title) {
     return /\b(live from|full (show|episode)|hour \d|(mon|tues|wednes|thurs|fri|satur|sun)day,? (january|february|march|april|may|june|july|august|september|october|november|december) \d)/i.test(String(title || ''));
@@ -138,16 +145,22 @@ function itemId(it) {
 
 // Every (entity, item) mention in this batch, with the time it counts at:
 // the item's own publish time when it has a sane one, else first seen.
-function mentions(items, watch, now, seen) {
+// liveWindows: [{ team, from, until }] from liveWindows(scoreboard). A team's
+// own game makes every big play a search spike and a show clip, so team-level
+// mentions inside its game window don't count (D-224). Player names still do.
+function mentions(items, watch, now, seen, liveWindows = []) {
     const out = [];
+    const inGame = (team, at) => liveWindows.some(w => w.team === team && at >= w.from && at <= w.until);
     for (const it of items) {
         if (!FAMILIES.includes(it.family)) continue;
+        if (it.family === 'shows' && isLiveBroadcast(it.title)) continue;
         const id = itemId(it);
         const first = seen[id] != null ? seen[id] : now;
         const at = it.publishedAt != null && it.publishedAt <= now + FUTURE_SLACK_MS ? it.publishedAt : first;
         const hay = `${it.title} ${it.text || ''}`;
         for (const e of watch) {
             if (!e.re.test(it.title) && !(it.family !== 'reddit' && e.re.test(it.text || ''))) continue;
+            if (e.kind === 'team' && e.team && inGame(e.team, at)) continue;
             const event = classifyEvent(hay);
             if (!event && !SELF_SPIKING.has(it.family)) continue;
             out.push({
@@ -179,14 +192,14 @@ function emptyState() {
 }
 
 // One run: fold this batch into state, return new or escalated candidates.
-// cfg: { watchlist, minFamilies = 2, windowMs = WINDOW_MS }
+// cfg: { watchlist, minFamilies = 2, windowMs = WINDOW_MS, liveWindows = [] }
 function detect(items, prevState, now, cfg) {
     const state = prevState && prevState.version === 1 ? JSON.parse(JSON.stringify(prevState)) : emptyState();
     const minFamilies = cfg.minFamilies || 2;
     const windowMs = cfg.windowMs || WINDOW_MS;
     const watch = compileWatchlist(cfg.watchlist);
 
-    const fresh = mentions(items, watch, now, state.seen);
+    const fresh = mentions(items, watch, now, state.seen, cfg.liveWindows || []);
     for (const it of items) if (state.seen[itemId(it)] == null) state.seen[itemId(it)] = now;
 
     const known = new Set(state.mentions.map(m => `${m.entity}|${m.id}`));
@@ -263,7 +276,25 @@ function primetimeTeams(scoreboard) {
     return out;
 }
 
+// Every game on an ESPN scoreboard as one window per team: 15 minutes before
+// kickoff to 4 hours after, long enough for overtime and the postgame clips.
+const GAME_BEFORE_MS = 15 * 60 * 1000;
+const GAME_AFTER_MS = 4 * 3600 * 1000;
+function liveWindows(scoreboard) {
+    const out = [];
+    for (const ev of (scoreboard && scoreboard.events) || []) {
+        const t = Date.parse(ev.date);
+        if (!Number.isFinite(t)) continue;
+        const comps = (ev.competitions && ev.competitions[0] && ev.competitions[0].competitors) || [];
+        for (const c of comps) {
+            const abbr = c.team && c.team.abbreviation;
+            if (abbr) out.push({ team: abbr, from: t - GAME_BEFORE_MS, until: t + GAME_AFTER_MS });
+        }
+    }
+    return out;
+}
+
 module.exports = {
     WINDOW_MS, FAMILIES, EVENTS, parseRss, parseTrends, parseYouTube, parseEspnNews, parseReddit,
-    isFullShow, compileWatchlist, classifyEvent, mentions, detect, emptyState, primetimeTeams, decodeEntities,
+    isFullShow, isLiveBroadcast, liveWindows, compileWatchlist, classifyEvent, mentions, detect, emptyState, primetimeTeams, decodeEntities,
 };
