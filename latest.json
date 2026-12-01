@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T16:20:55.880Z",
+  "ranAt": "2026-12-01T17:20:55.915Z",
   "dryRun": false,
-  "itemCount": 446,
+  "itemCount": 433,
   "watching": 36,
   "health": [
     {
@@ -121,52 +121,45 @@
   ],
   "candidates": [
     {
-      "id": "sam-darnold|benched|2026-12-01",
-      "firedAt": "2026-12-01T16:20:55.880Z",
+      "id": "aaron-rodgers|remarks|2026-12-01",
+      "firedAt": "2026-12-01T17:20:55.915Z",
       "update": false,
       "entity": {
-        "name": "Sam Darnold",
+        "name": "Aaron Rodgers",
         "kind": "qb",
         "sport": "nfl",
         "team": null
       },
-      "event": "benched",
-      "headline": "Seahawks stick with principles in staying with Sam Darnold as starting quarterback - KOMO",
+      "event": "remarks",
+      "headline": "Troy Aikman becomes latest NFL legend to criticize Aaron Rodgers, says drama should have stayed 'in house'",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T15:59:15.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Is Joe Milton Coming For the Eagles QB1 Job??",
-          "url": "https://www.youtube.com/shorts/bIGXopT1RqA",
-          "fullShow": false
-        }
-      ],
+      "firstSeenAt": "2026-12-01T17:00:34.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Is Joe Milton Coming For the Eagles QB1 Job??",
-          "url": "https://www.youtube.com/shorts/bIGXopT1RqA",
-          "at": "2026-12-01T15:59:15.000Z"
+          "family": "yahoo",
+          "title": "Troy Aikman becomes latest NFL legend to criticize Aaron Rodgers, says drama should have stayed 'in house'",
+          "url": "https://sports.yahoo.com/nfl/article/troy-aikman-becomes-latest-nfl-legend-to-criticize-aaron-rodgers-says-drama-should-have-stayed-in-house-170034024.html",
+          "at": "2026-12-01T17:00:34.000Z"
         },
         {
           "family": "google_news",
-          "title": "Seahawks stick with principles in staying with Sam Darnold as starting quarterback - KOMO",
-          "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNTVhzU0czRXpYUVBzRko4SHVtLUxDWXBDRkVYMEVIZ0ppXzhrUlJOdGVVZEozb2RpVjBxeTFxRmlXR0FqYmt6dzVGbGdQelBqUVd3RWw3RUZPMFEyUmFWeHVQYkdtTHlPSkNjWFJJVUhCM3JRZ19yUElnejUxRlA4V3NUOGJtVmRPSFFvSXZwTWlJdEdweVpjMThQa245dk5IemxVbllyeVFySkxNRU5PdTB6RFI3VW5hR0loMG1PQ0pNalJUMXFPWjhPd1B5OUVLNmtLcXphSE5nWGJqbWZqaUxGQWUxSF8tRktqLUZjTHNSejlUY1k2QmRUc1F2MkNvMllvZ2tYUW9sUjhfZk5NdXAydG9KSFF5YW5UUUY0WGlXNEwwNXd4ZnJMR0E?oc=5",
-          "at": "2026-12-01T16:08:19.000Z"
+          "title": "Troy Aikman becomes latest NFL legend to criticize Aaron Rodgers, says drama should have stayed 'in house' - AOL.co.uk",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZFEtd2JsRUNvQ0xLUUg3Y1czeEZ0M2s0a0EtdnNpUXo0Q3UwQzlJS1B4NjdtSHMwdjRFS1gtQ19QWXJDcHQ1RWhfZ2lDa0ZMS1ZRRVQ2WlAtWkpXTUxmVVJuQ2dHMjljQlpkVloxTHpBellxUlkzTldYd2N4WkdmdUJn?oc=5",
+          "at": "2026-12-01T17:00:34.000Z"
         }
       ],
       "searchHints": [
-        "Sam Darnold press conference",
-        "Sam Darnold benched",
-        "Sam Darnold locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers remarks",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
