@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T22:10:55.761Z",
+  "ranAt": "2026-12-01T22:20:55.933Z",
   "dryRun": false,
-  "itemCount": 447,
+  "itemCount": 439,
   "watching": 36,
   "health": [
     {
@@ -121,52 +121,51 @@
   ],
   "candidates": [
     {
-      "id": "drake-maye|injury|2026-12-01",
-      "firedAt": "2026-12-01T22:10:55.761Z",
+      "id": "sam-darnold|injury|2026-12-01",
+      "firedAt": "2026-12-01T22:20:55.933Z",
       "update": false,
       "entity": {
-        "name": "Drake Maye",
+        "name": "Sam Darnold",
         "kind": "qb",
         "sport": "nfl",
         "team": null
       },
       "event": "injury",
-      "headline": "Drake Maye Gets Major Update On His Injury Return Timeline That Changes Everything For The Patriots - TotalProSports",
+      "headline": "Drew Lock Injury Update Explains Why Seahawks Are Starting Sam Darnold - Sports Illustrated",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T21:45:31.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "NFL Insider Ian Rapoport on Daniel Jones to ATL & Lamar/Maye Return Timelines | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=3L7oP7t8HUM",
-          "fullShow": false
-        }
-      ],
+      "firstSeenAt": "2026-12-01T22:04:22.000Z",
+      "score": 23,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "NFL Insider Ian Rapoport on Daniel Jones to ATL & Lamar/Maye Return Timelines | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=3L7oP7t8HUM",
-          "at": "2026-12-01T21:45:31.000Z"
+          "family": "google_news",
+          "title": "Drew Lock Injury Update Explains Why Seahawks Are Starting Sam Darnold - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOVjdLSzg0a0hucW0zV0I3RnZnMTBsR0NsUk5Qc1oteDZOYnVFclVfS3k1STdzSXZQQWNmTWNnbFpLVGpJT21EVTFRemtwR1hMdUQ2RzUxNDNodEVkaVhhYzZ5Umg5LUswUTFGc3loQjR3VDV0SHRFdWplNVZFSVR2d21ock9TRjdC?oc=5",
+          "at": "2026-12-01T22:04:22.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Seahawks silence calls for Drew Lock to start",
+          "url": "https://sports.yahoo.com/nfl/articles/seahawks-silence-calls-drew-lock-221216867.html",
+          "at": "2026-12-01T22:12:16.000Z"
         },
         {
           "family": "google_news",
-          "title": "Drake Maye Gets Major Update On His Injury Return Timeline That Changes Everything For The Patriots - TotalProSports",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPbEZVcVBKSm9GUVdHNkZUcUkyZWNtZ3UtMlJpb2I1Vk5JYjY5a0dlbnNELWZ6dTRTalZzUGxNeDRaT0E3QVFWVGFUN24tNmtGaVU5ZUxaWmtTVVhaTTI1enlVLXhQUDNmc054cjFQWVNOXzhkbjEwZm9MNVU1XzczSDFvSXlPRWM1TndrLVBqWUZqQkZJTUtQLWUyaUFWQQ?oc=5",
-          "at": "2026-12-01T22:05:13.000Z"
+          "title": "Mike Macdonald hinted at Drew Lock's IR move while defending Sam Darnold - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNSEl2RWlDU2RNVkxTYlBaMUJVRVdsNDlSTXRGWnFYZ1d6cUdfUHhmakVQMWxfVHZEOHNIX2FUSHZjcXVhMVNnT2ZSaVZiVXJ0NzBBUXR6SnNsTk54R2J6c3Z4UEQ1UjJSX2xTM2R3RDhFQkl2OWxQaWNzbzVyazhsMExNcVRQY2xkNDVUdnVEVlU3QkxQRlRQVkNmZ0w4eHpsMlVzTW5tbE9RQzdLLUQ1aEpKY2dmMmZYWWtrOHlGZFBIMnJFX1RSMzdCY2xpVjQ?oc=5",
+          "at": "2026-12-01T22:16:00.000Z"
         }
       ],
       "searchHints": [
-        "Drake Maye press conference",
-        "Drake Maye injury",
-        "Drake Maye locker room"
+        "Sam Darnold press conference",
+        "Sam Darnold injury",
+        "Sam Darnold locker room"
       ]
     }
   ]
