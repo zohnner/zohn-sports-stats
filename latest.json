@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T17:20:55.915Z",
+  "ranAt": "2026-12-01T19:20:59.115Z",
   "dryRun": false,
-  "itemCount": 433,
+  "itemCount": 461,
   "watching": 36,
   "health": [
     {
@@ -121,45 +121,131 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|remarks|2026-12-01",
-      "firedAt": "2026-12-01T17:20:55.915Z",
+      "id": "carolina-panthers|injury|2026-12-01",
+      "firedAt": "2026-12-01T19:20:59.115Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
+        "name": "Carolina Panthers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "CAR"
+      },
+      "event": "injury",
+      "headline": "Panthers news: Carolina RB depth behind Chuba Hubbard improves with latest IR move - ClutchPoints",
+      "sourceFamilies": [
+        "espn",
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 3,
+      "mentionCount": 4,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-01T19:00:07.000Z",
+      "score": 35,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Rich Eisen on Todd Bowles’ Future after Buccaneers Fall to 3-8 with MNF Loss to the Panthers",
+          "url": "https://www.youtube.com/watch?v=uZ3KSTEEyNk",
+          "fullShow": false
+        }
+      ],
+      "sources": [
+        {
+          "family": "shows",
+          "title": "Rich Eisen on Todd Bowles’ Future after Buccaneers Fall to 3-8 with MNF Loss to the Panthers",
+          "url": "https://www.youtube.com/watch?v=uZ3KSTEEyNk",
+          "at": "2026-12-01T19:00:07.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Panthers news: Carolina RB depth behind Chuba Hubbard improves with latest IR move - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQR0RobXE4cFdEZHY4U19seEI4VVNnSkZfNm9QVExxcllYbnNqYnZaZnRsQi1VT056S2hCdVNSZkpYVHFKZmhQVTNDbjF2YVA3TThzZGZ1MTYweHNrOTc1SURVN3ZOMFBKOEw0bTljTS1TTTQ3YkkyenpvUDNuWGZYREJDMzRFU2NGUzhwYVRGVnVfSE5SZ1paMDNiSGdleG1ZNkl3Z29xenRYN3FzYVpPQlAwYjVoeE55NzZ3RWt4Q28?oc=5",
+          "at": "2026-12-01T19:02:54.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Panthers get encouraging injury news from Dave Canales as two more key reinforcements near returns for the final stretch - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxOUW5tTVVUUWZjNGtVTGN5b3NUNzhuMy1WUThvanJ5NVNiWl92REhpeWpiMVJYb2NWVU85YlJkNzVVUWNoUlE5YTFDUHA2NDVaUkNyVFhQdmhxblluZFJacVpmMDdZQ1Y5VmtPWHhpTnZDcGhDRFVsdjhtR3dKVDZXMUtrcWhlVVdWS0FvM2JGSm9oeERXTENCUDVvR080TU5oczZJd18tQXF2WHVFb1Zwajk0SHBkWGh3bTdHc3RvSm91VVltOWxXdlk0TGFiZ202RzltNXRn?oc=5",
+          "at": "2026-12-01T19:04:07.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Panthers planning to activate RB Jonathon Brooks (groin) from injured reserve",
+          "url": "https://www.espn.com/nfl/story/_/id/50656072/panthers-plan-activate-rb-jonathon-brooks-groin-ir",
+          "at": "2026-12-01T19:18:59.000Z"
+        }
+      ],
+      "searchHints": [
+        "Carolina Panthers press conference",
+        "Carolina Panthers injury",
+        "Carolina Panthers locker room"
+      ]
+    },
+    {
+      "id": "mike-mccarthy|remarks|2026-12-01",
+      "firedAt": "2026-12-01T19:20:59.115Z",
+      "update": false,
+      "entity": {
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
         "team": null
       },
       "event": "remarks",
-      "headline": "Troy Aikman becomes latest NFL legend to criticize Aaron Rodgers, says drama should have stayed 'in house'",
+      "headline": "Aaron Rodgers Must Withstand Mike McCarthy Backlash After Going Public, Domonique Foxworth Says - Pro Football Network",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T17:00:34.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-01T18:52:10.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Troy Aikman becomes latest NFL legend to criticize Aaron Rodgers, says drama should have stayed 'in house'",
-          "url": "https://sports.yahoo.com/nfl/article/troy-aikman-becomes-latest-nfl-legend-to-criticize-aaron-rodgers-says-drama-should-have-stayed-in-house-170034024.html",
-          "at": "2026-12-01T17:00:34.000Z"
+          "family": "google_news",
+          "title": "Aaron Rodgers Must Withstand Mike McCarthy Backlash After Going Public, Domonique Foxworth Says - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQdUNaTFVvWUp0N2E2YlhmVHFCbVBFLThGOWlaVzR2ak92TmQ5bmNhVHRlb1YxQU9BSlhoR1Z4TXd2R0liMWF6YUszUGtDZFF2czh3SEsybDAzTTRpdzlhZzlQMkt3eXZSODF4Ni1QcEoxOE9OV1JqOEpVZXZXSFVBNGhNSVhvVFhmSWdkYzVsWG1tRXlGMU5KcEpocTcxQi1QU1BiR3pNYl9tZ0tnaTVrcklhOTNqZw?oc=5",
+          "at": "2026-12-01T18:52:10.000Z"
         },
         {
           "family": "google_news",
-          "title": "Troy Aikman becomes latest NFL legend to criticize Aaron Rodgers, says drama should have stayed 'in house' - AOL.co.uk",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZFEtd2JsRUNvQ0xLUUg3Y1czeEZ0M2s0a0EtdnNpUXo0Q3UwQzlJS1B4NjdtSHMwdjRFS1gtQ19QWXJDcHQ1RWhfZ2lDa0ZMS1ZRRVQ2WlAtWkpXTUxmVVJuQ2dHMjljQlpkVloxTHpBellxUlkzTldYd2N4WkdmdUJn?oc=5",
-          "at": "2026-12-01T17:00:34.000Z"
+          "title": "Troy Aikman rips Aaron Rodgers for not keeping Mike McCarthy drama ‘in-house’ - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPUlpVS1ZEYWV3elBGSWRwWTBZNlhmSjlDSS1ZOXA0N1RDeDRpa05wSTVCWXE0ejZzMlNRQ3AzcnlTcWVPRTdlQlo3YWxRVTBMWGNZR3k3QVhjR21zdkptN3FycGR6QW1tRldPYngzZV9hUWlldC1hbHJpUF83ZzBmeF9nbWRYVl9UaFRIZmZXRGUwZXVaNE5nWVNlYTBnMkVVNHNWSzdaTU56VTNfeEVNd0VZSQ?oc=5",
+          "at": "2026-12-01T19:02:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Troy Aikman rips Aaron Rodgers for not keeping Mike McCarthy drama ‘in-house’",
+          "url": "https://sports.yahoo.com/nfl/articles/troy-aikman-rips-aaron-rodgers-190210248.html",
+          "at": "2026-12-01T19:02:10.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Jason Garrett says Aaron Rodgers should've kept McCarthy criticism in-house",
+          "url": "https://sports.yahoo.com/nfl/articles/jason-garrett-says-aaron-rodgers-190907752.html",
+          "at": "2026-12-01T19:09:07.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Former Packers star AJ Hawk reveals why he didn't 'interrupt' Aaron Rodgers during Mike McCarthy rant - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPYktGenpGci1SSVZZMHFhSW5oMkRMdURKZ3h2VFRHenZ6QS05SllkZDhwM2xEanV4U1B5aEZ6UVRvQTh4anY4THlYYmR3bXl2bnYyY2NKRzNMeE0zbldnYWdBZW1PNGpnU3BiSGM3SjA2SFU0aGhRMGpxeTRQLXA3Umh2T1F3aDZFNjUxSGUya3RHSkxKUlpWVlptT3N3U1lqVHU5a1JPTFNOcWpjQVF6a0dKdkFuODgzLWc?oc=5",
+          "at": "2026-12-01T19:12:54.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Pat McAfee Makes Admission About Steelers’ Aaron Rodgers-Mike McCarthy Fallout - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNYVNBSFc1c3Mtck1MYzYyMFZCWWE2YVV2Ml9yS2k2emc1YlAwRDBJYWU2dV9LbGlDRXdwMG1PRjl6ZjA0LWRFcXQwYU9ZdGZrSmprc1NUNmVsRHlzZHp3b2lZS3lraDA0aGF2d0ZQQWlGUmFUMFJ5SW94OENPRGhNUUJ6NWFSUmZFcTRxcHI3UFJ0aFBPU3ZDUHRrNVdGNVhlUlZCZlluWk51aE9TVjI4?oc=5",
+          "at": "2026-12-01T19:14:37.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers remarks",
-        "Aaron Rodgers locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy remarks",
+        "Mike McCarthy locker room"
       ]
     }
   ]
