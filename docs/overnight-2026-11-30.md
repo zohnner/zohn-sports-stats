@@ -2,23 +2,36 @@
 
 **Base commit:** `e2210bd1fa17eed8ea722093092c38d418c20b9d` (origin/main, "Merge pull request #279"). Each job branched from it in a fresh worktree.
 
+## Status at end of day (updated 2026-11-30, ~11 PM ET)
+
+All three overnight jobs merged (#281, #280, #282), and the evening added the heat monitor's schedule, trigger, alerts and a noise fix (#283–#288, below). No code PRs are open; this report is the only unmerged branch.
+
 ## Needs you first
 
-1. **Open two PRs by hand.** There's no `gh` on this Mac, and you said auth was yours to handle, so I didn't try another route. Both branches are pushed. The PR text is at the bottom of this doc.
-   - Job 1: https://github.com/zohnner/zohn-sports-stats/compare/main...fix/all-scores-route?expand=1
-   - Job 3: https://github.com/zohnner/zohn-sports-stats/compare/main...growth/tiktok-funnel?expand=1
-   - Job 2 (Phase 3) is already **PR #280**: merge state clean, CI green, but the **description is empty**. Paste in `docs/ui-phase3-2026-11-30/README.md` from that branch. It holds the write-up, the closed audit ledger and the before/after screenshots in both themes.
-2. **Merge order and the one conflict.** All three PRs add a section to the end of `DECISIONS.md` (D-218 Phase 3, D-219 Job 1, D-220 Job 3). Nothing else conflicts; I checked every pair with `git merge-tree`. Merge any one first. For the other two, GitHub's conflict editor needs "keep both sections". My suggested order is #280, then Job 1, then Job 3.
-3. **I couldn't drive a browser against a branch.** The permission classifier refused a local server (`python3 -m http.server`) and a detached Chrome, both as "undermining oversight". So Job 1 is proven by tests, not clicks, and I didn't take on new visual work for Job 2 (see Job 2). To allow it next time, add a permission rule for the local server and Chrome. Foreground headless screenshots of live production and of local files still worked, and that's how `/follow` was checked.
-4. **Tokens and accounts (Job 3):**
-   - **Threads:** reading another account's public posts needs an approved Meta app with `threads_basic` and `threads_profile_discovery`. The token goes in `THREADS_ACCESS_TOKEN`. Until then the Threads fetcher reports `skipped`.
-   - **Reddit:** unauthenticated `r/nfl` and `r/CFB` reads return 403/429 from here. A free Reddit "script" app supplies `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET`, and the heat monitor then reads `oauth.reddit.com`. The other six source families work without it.
-5. **Decisions for you (Job 3):**
-   - I couldn't find the clip pipeline's scan registry or its insider watch. They're not in this repo, on this machine or in the scheduled tasks. So `tools/scan-registry/shows.json` uses its own self-describing format. Either point the pipeline at it, or tell me where the registry lives and I'll write it in that format.
-   - Where the heat monitor runs on a schedule (every ~10 min), and how the pipeline picks up `candidates.local.json`.
-   - A one-line pitch for @checkthetape_ in `content/clips.json` (I didn't want to describe an account I don't know).
-   - Clips: `content/clips.json` ships empty, so the rail stays hidden until a clip is added: `node tools/clips/add-clip.cjs --url https://www.tiktok.com/@sportstrata/video/<id> --title "…" --sport nfl --teams PIT [--story nfl/<slug>]`.
-6. **Still-open owner calls carried from the UI pass:** the nl-monarchs tribute red (2.88:1, the one `check-themes` warning), Pick'em built on DraftKings lines, and the D-157 full-page critical-moment overlay.
+1. **Renew the GitHub token before it expires.** The Heat Monitor is started by the Cloudflare Worker `sportstrata-heat-trigger` using the fine-grained token you created tonight (`GITHUB_DISPATCH_TOKEN`, this repo only, Actions read/write). When it expires the monitor stops silently on the GitHub side; the Worker's logs say `401: token rejected`. Put the expiry date on your calendar.
+2. **Check that alerts reach your phone.** The first alert posted on issue #287 at 10:30 PM ET. If no push arrived, turn on push for mentions in the GitHub app's notification settings.
+3. **Tokens and accounts (unchanged from the overnight run):**
+   - **Threads:** reading another account's public posts needs an approved Meta app with `threads_basic` and `threads_profile_discovery`, token in `THREADS_ACCESS_TOKEN`. Until then the Threads fetcher reports `skipped`, and Schefter and Thamel are only reachable second-hand through Google News.
+   - **Reddit:** unauthenticated `r/nfl` and `r/CFB` reads return 403/429. A free Reddit "script" app supplies `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` (repo secrets; the workflow already passes them). The other six source families work without it.
+4. **Muse and the heat feed: your call once Muse is healthy.** The clip pipeline runs through Muse, which reads `tools/stories/PLAYBOOK.md` once a day at 08:00 ET. Having Muse read `heat-feed/latest.json` means editing that playbook, which the run rules put off limits, so I didn't. The heat alerts (D-223) cover the gap for now. If you want Muse wired in, say so and it's a one-section playbook PR.
+5. **Small content calls:** a one-line pitch for @checkthetape_ in `content/clips.json`, and the first clips (`content/clips.json` ships empty, so the rail stays hidden until one is added with `node tools/clips/add-clip.cjs`).
+6. **Cloudflare preview builds for `heat-feed`.** Each run that fires pushes a commit to the orphan `heat-feed` branch. If Pages builds previews for every branch, exclude `heat-feed` in Pages → Settings → Builds → Branch control.
+7. **Still-open owner calls carried from the UI pass:** the nl-monarchs tribute red (2.88:1, the one `check-themes` warning), Pick'em built on DraftKings lines, and the D-157 full-page critical-moment overlay.
+8. **Browser access for next time.** The permission classifier refused a local server and a detached Chrome, so branch UI work was verified by tests and production screenshots only. A permission rule for both would allow real before/after screenshots on a branch.
+
+## Evening: the heat monitor goes live
+
+| PR | Decision | What it did | Verified |
+|---|---|---|---|
+| #283 | D-221 | `heat-monitor.yml`: runs `tools/heat/heat-monitor.cjs`, keeps state in the Actions cache, appends candidates to the orphan `heat-feed` branch (`latest.json`, `candidates.jsonl`) | Its scheduled 20:23/20:33/20:43 UTC slots never ran (see #284) |
+| #284 | D-222 | `worker/heat-trigger.js`: a Cloudflare cron that starts the workflow every 10 minutes through `workflow_dispatch`, because this repo's GitHub schedules start ~8 hours late (every daily job on Nov 28–29 did) | You deployed it from the dashboard; `/__run?dry=1` returned `ok: true`; cron runs at 02:00 and 02:10 UTC, then every 10 minutes, all succeeded |
+| #285 | D-222 | Removed the workflow's late `schedule:`; the Worker is now the only trigger | Dispatched runs continued on the 10-minute mark |
+| #286 | D-223 | Heat alerts: each run that fires comments on the "🔥 Heat alerts" issue and mentions you, so the GitHub app pushes it. Feed text is escaped and can't mention anyone else. Workflow gained only `issues: write` | Issue #287 opened with its first alert at 10:30 PM ET |
+| #288 | D-224 | Noise fix after that first alert, which was a McAfee `#PMSMNFonESPN2` touchdown Short plus a Trends spike for a different Buccaneer, co-spiking on the team name mid-game. Alt-broadcast highlights no longer count as show segments, and team-name mentions inside the team's own game window (15 min before kickoff to 4 h after, from ESPN's NFL scoreboard) don't count. Player names still do, so an in-game injury still alerts | A replay of the #287 inputs fires without the rules and doesn't with them |
+
+**What the pipeline has now:** a breaking story reaches your phone within about 10 minutes, with the player, the event, the sources, any show segment and search terms for footage. The machine-readable copy is at `https://raw.githubusercontent.com/zohnner/zohn-sports-stats/heat-feed/latest.json`. Nothing turns a story into a video automatically; that step is you, or Muse once item 4 is decided.
+
+**Known limits:** live-game windows come only from the NFL scoreboard (the monitor only adds NFL teams, so that's enough for now). The alt-broadcast check matches McAfee's current hashtag style; if that changes, the game-window rule still covers team-name matches. Test suite on main after #288: 819 tests, 816 pass, 0 fail, 3 skipped.
 
 ## Job 1: "All scores" follows the active tab (`fix/all-scores-route`, D-219)
 
@@ -124,30 +137,4 @@ What this means: Bluesky gives real-time coverage of two of the six. For the oth
 
 ---
 
-## PR text: Job 1 (paste into the compare page)
-
-**fix(home): "All scores" follows the active tab; sport pages get their own nav (D-219)**
-
-Home → Today's Games → NFL tab → "All scores" opened MLB scores. The button was a hardcoded `navigateTo('mlb-games')`.
-
-- "All scores" reads the active tab at click time, and the link names its target. "All" goes to the sport with the most live games, then the most still to play today, then the first in-season sport. It never goes to an offseason MLB page.
-- The ticker SCORES button on Home uses the same rule. It's no longer bound twice.
-- `navigateTo` switches the nav to the view's sport (`_syncSportChrome`). Before, Home links into a sport page (Tonight's Stakes, Game Prep, score cards) kept Home's nav and a stale `currentSport`.
-
-Route table: see `docs/overnight-2026-11-30.md` on `docs/overnight-2026-11-30`. Test: `tests/scoresRoute.test.js` (15, fails on main). Suite: 754 pass, 0 fail.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
-
-## PR text: Job 3
-
-**feat(growth): heat monitor, show tier, insider watch, /follow, clips rail, share cards (D-220)**
-
-- `tools/heat`: a read-only co-spike monitor across 7 free source families. It emits JSON candidates for the clip pipeline.
-- `tools/scan-registry/shows.json`: McAfee, Eisen, The Herd and Dan Patrick as Tier-2 shows, off by default, with verified channel ids.
-- `tools/insiders`: Threads, Bluesky and Google News fetchers in the watch's `{author, text, timestamp, url}` shape, with a dormancy check.
-- `/follow`: the link-in-bio page for TikTok's in-app browser. `content/clips.json` and the "Latest clips" rail on Home and story pages link out to TikTok only.
-- Share cards: per-page cards on team and game pages. Fail-safe entity pages name their kind.
-
-Needs the owner: a Threads token, Reddit app credentials, the pipeline's registry location, and the @checkthetape_ pitch. Tests: heatMonitor, insiders, clips, shareCards. Suite: 775 pass, 0 fail.
-
-🤖 Generated with [Claude Code](https://claude.com/claude-code)
+The PR text that used to sit here was pasted into #281 and #282; both are merged.
