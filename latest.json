@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T11:41:00.517Z",
+  "ranAt": "2026-12-01T12:00:56.071Z",
   "dryRun": false,
-  "itemCount": 422,
+  "itemCount": 420,
   "watching": 36,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -121,51 +121,45 @@
   ],
   "candidates": [
     {
-      "id": "cleveland-browns|injury|2026-12-01",
-      "firedAt": "2026-12-01T11:41:00.517Z",
+      "id": "patrick-mahomes|remarks|2026-12-01",
+      "firedAt": "2026-12-01T12:00:56.071Z",
       "update": false,
       "entity": {
-        "name": "Cleveland Browns",
-        "kind": "team",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "CLE"
+        "team": null
       },
-      "event": "injury",
-      "headline": "Shedeur Sanders Gets Golden Browns Opportunity After Deshaun Watson Injury - 247Sports",
+      "event": "remarks",
+      "headline": "Patrick Mahomes Draws Strong Statement From Sean McVay - Gridiron Heroics",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T11:20:00.000Z",
-      "score": 26,
+      "firstSeenAt": "2026-12-01T11:39:33.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Patrick Mahomes Draws Strong Statement From Sean McVay - Gridiron Heroics",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTFBVWUdBYl80ODd2cjVEM19FM0o0OEFiWHpBNXhYdWdZN0txTUU0WFJUTUp6T0dNNmV4cjNmOTE3Q2dCTmtpTEQ3eEJQQjRMVXFoTlM1dldmLWk3MGdqdWN1cEpmYTFWaHR2aWQxb2gzajdkT0kwdmszZGpPVHM?oc=5",
+          "at": "2026-12-01T11:39:33.000Z"
+        },
+        {
           "family": "trends",
-          "title": "jaleel mclaughlin",
-          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/chargers-claim-rb-jaleel-mclaughlin-off-waivers-suspend-cb-isas-waxter",
-          "at": "2026-12-01T11:20:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Shedeur Sanders Gets Golden Browns Opportunity After Deshaun Watson Injury - 247Sports",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPRXlWQlBTTkxGbXFYNDRtd0tZT1pncWRDT01TWl93cFF5Q1RSa29BWUVOYlQzVTZlbzFVQjhIZE9kdTlEQWF2U3d0MnFjNWluaW9oV0lwbEhMVHVFdzJqSHJ1MVhOb1hPcjlPeU55YlY5R3BNbE9ac3E0OVgwcTUyMlhUeFY3TlVNN3AtYzF0VXp1cWlNaG1sLVh3U2oyY293dVlMQUZHdmpvaUFoT0phS3E1LWZlVzRZTVdUbF9DdVBzZ1E?oc=5",
-          "at": "2026-12-01T11:28:40.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Bengals vs. Browns Prediction, Odds, Spread, Injuries, Trends for NFL Week 13 - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVTczS2xfcDFIUmdNNmdyYjVkR0xhUl83aHd1LWpRTmVOcWRTNkdjQ2pMTmMxNm5LU2xBZF9IaEp1REtzOUQ2TGdQbWc1VFVkbURKdzJXSEpLOW9GSzFiUnpyd2I1TTdDUGk1NkVQUTVhcnhEdENUN2tSdGhOQmZHSTZxaXBPbjR3WnYwWXYwRVd1M1NQZmdNRXI2MndhZVNEZmdEaEs5Y1F6SzlNLU5HUjZn?oc=5",
-          "at": "2026-12-01T11:30:00.000Z"
+          "title": "brittany mahomes",
+          "url": "https://www.eonline.com/news/1438500/patrick-mahomes-brittany-mahomes-reveal-son-bronzes-4th-birthday-party",
+          "at": "2026-12-01T11:40:00.000Z"
         }
       ],
       "searchHints": [
-        "Cleveland Browns press conference",
-        "Cleveland Browns injury",
-        "Cleveland Browns locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes remarks",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
