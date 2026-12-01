@@ -4253,3 +4253,11 @@ Tests: `tests/gameKit.test.js`.
 **Owner:** a fine-grained GitHub token (this repo only, Actions read/write) as `GITHUB_DISPATCH_TOKEN`, a random `HEAT_RUN_SECRET`, then `wrangler deploy --config worker/wrangler-heat-trigger.toml`. After the first dispatched runs appear, remove the workflow's `schedule:` (kept as a fallback until then).
 
 **Guard:** `tests/heatTrigger.test.js` (7): the dispatch request, the dry-run input matching the workflow's, no-token and error paths with the token never echoed, the cron handler's log line, the `/__run` gate, and the wrangler config.
+
+## D-223 — Heat alerts: each run that fires comments on one GitHub issue and pings the owner (2026-11-30)
+
+**Why:** the clip pipeline runs through Muse, which reads the stories playbook once a day at 08:00 ET and is having problems. Wiring `heat-feed` into Muse would edit the stories pipeline (off limits) and would still deliver a 9 PM story the next morning. The owner wanted the flagged stories now.
+
+**Decision:** a last step in `heat-monitor.yml`. When a run fires, `tools/heat/heat-alert.cjs` turns its report into one comment (player, event, headline, source families, mention count and window, first-seen time in ET, show segments, up to four source links, search hints) and the workflow posts it on the open issue labelled `heat-alert`, creating the label and a "🔥 Heat alerts" issue the first time. The comment mentions `github.repository_owner`, so GitHub sends a push to the owner's phone. The workflow gains only `issues: write`; it uses the run's own token, so no secret. Dry runs and runs that fire nothing post nothing; already-fired stories never return (D-221's state), so nothing alerts twice. Feed text is data: one line per field, `@` defused so no stranger is mentioned, markdown link and HTML syntax escaped, non-http(s) links dropped. Muse is untouched; reading `heat-feed` from the playbook stays a separate decision.
+
+**Guard:** `tests/heatAlert.test.js` (6): empty report posts nothing; one and several candidates render; a planted hostile headline can't mention, link, add a heading or inject HTML; URL handling; the workflow step's order, dry-run gate, empty-output gate and permission.

@@ -59,6 +59,11 @@ Eastern) from ESPN's scoreboard; `--no-primetime` turns that off.
 the Actions cache, a summary on each run's page, and new candidates appended to the `heat-feed` branch
 (`latest.json`, `candidates.jsonl`), readable without a token at
 `https://raw.githubusercontent.com/zohnner/zohn-sports-stats/heat-feed/latest.json`.
+**Alerts (D-223):** each run that fires also comments on the open issue labelled `heat-alert`
+("🔥 Heat alerts", created on first use) and mentions the repo owner, so the GitHub app sends a phone
+push within minutes of a story breaking. One comment per run: player, event, headline, sources, show
+segments and search hints (`tools/heat/heat-alert.cjs`; feed text is escaped and can't mention anyone).
+Dry runs never alert. Close the issue to start a fresh one; unsubscribe from it to stop the pushes.
 Run it by hand from the Actions tab (Heat Monitor → Run workflow, optional dry run). ~20 requests a run;
 no keys needed (Reddit optional via repo secrets).
 
