@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-01T20:50:54.508Z",
+  "ranAt": "2026-12-01T21:00:57.877Z",
   "dryRun": false,
-  "itemCount": 445,
+  "itemCount": 421,
   "watching": 36,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -121,57 +121,75 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|remarks|2026-12-01",
-      "firedAt": "2026-12-01T20:50:54.508Z",
+      "id": "deshaun-watson|injury|2026-12-01",
+      "firedAt": "2026-12-01T21:00:57.877Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
+        "name": "Deshaun Watson",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "KC"
+        "team": null
       },
-      "event": "remarks",
-      "headline": "Andy Reid: 'Our Guys Have Had a Good Week of Practice' | Press Conference 12/1 - Kansas City Chiefs",
+      "event": "injury",
+      "headline": "Analyst Expects Browns to Draft a QB in 2027 After Deshaun Watson's Season-Ending Injury - Yardbarker",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 7,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-01T20:30:00.000Z",
-      "score": 19,
+      "firstSeenAt": "2026-12-01T20:35:35.000Z",
+      "score": 27,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Analyst Expects Browns to Draft a QB in 2027 After Deshaun Watson's Season-Ending Injury - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNVDNwb0V0QUs5U09abndveGt6MWpVeWV6RTRHMzNqTFZIM1NRS1Q2X3MwV253QlF5azVHMTVOd3BNenFnNk1xQzIzWGRZU051SEF0Yk5PQUphMEJRUTVqMEh3UFJKYlJsa2xYNGlRREpNTDhMb0hYNnV4Ty1sNkpIX2FaNDdqQk9SZnpLb2hMdWxOSFFtTTcxWXMybEdQZWRSMDdmTXNaZkhaVnFKZXlvRUFLQjRkU0ZlNFdpSnh0OFViYmo2UVlIbXFfMGVRY1FZUE0tMnoxMkJ4NHpReWc?oc=5",
+          "at": "2026-12-01T20:35:35.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Browns place QB Deshaun Watson on injured reserve - Big News Network.com",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQX2lnYk1LSklrbXNvclliQ3V6MklTaFE0eGZxenlJWXVQTlZlMnJKQkNFcHVmVldHb0VRNnduYmQyZm5HaUstZ0xxUlFtUE5Vc1VEZE1XYjJUVEU0cEszMS1XTUtscXRhT0hpMFFNeGhYdlMxMWZ2SjRlN3R4SUdUSWZLNlNRd3FBOHlyZ21HdzNyajU0VTFQRmlraw?oc=5",
+          "at": "2026-12-01T20:37:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Browns place QB Deshaun Watson on injured reserve - Cleveland Browns",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRWhfd2N5clBiRl9jZHRyYmVCSGVDbE1Pc0VTRDVrM2I1b3gtcVJRTWpBSUE5cGF3ckdzZ1cwam96clQ4T04wcUI0UDFoNjUwdGdBUndjSV9VTXNwS0hPSHlVeS1lMExqMGdYWk5HVjlVeW04OUpsQ1RMNDFlRXotRXdlMFZpMFEtYTMtUGJXUQ?oc=5",
+          "at": "2026-12-01T20:41:15.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Deshaun Watson (knee) placed on IR - FantasyPros",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNdTlCLVh3VWQ4SXNVdmVhV1ZwVmZjZ3FLeEFWUE5fc01aQWhOckE1dEhRemFPT2N0LWFhQWZFTzIycFM1QW5MREg4TUlmLXBlM0VmWW50LWFSQ29CLWwxRll5QmtQN3FqT0k2czlnNEUxRTBtV2xIazI5YUtzN1lJNEZNU1JqVHPSAYwBQVVfeXFMTVZ5QXVOaXBZM1pQOFBGZmpCZmZnWFBKWXFuRHR2TUJnYWVTblA2blRTVFJ4bGd1bXAyajNjSzczRTdjbUxqbkhGUmx5R3RHM0pVZWg5R01rejlYcTM1UW9tYXRuSm1qNlR2d0QwazNHbDh3bmR1U01iRW9ONjdrTGoyTWJFbGJfV1ctMEg?oc=5",
+          "at": "2026-12-01T20:42:14.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Chiefs-Rams Week 13 Tuesday Injury Report: Trey Smith trending towards out",
-          "url": "https://sports.yahoo.com/nfl/articles/chiefs-rams-week-13-tuesday-203000565.html",
-          "at": "2026-12-01T20:30:00.000Z"
+          "title": "Browns put Deshaun Watson on injured reserve",
+          "url": "https://sports.yahoo.com/nfl/articles/browns-put-deshaun-watson-injured-204535850.html",
+          "at": "2026-12-01T20:45:35.000Z"
         },
         {
           "family": "google_news",
-          "title": "Andy Reid: 'Our Guys Have Had a Good Week of Practice' | Press Conference 12/1 - Kansas City Chiefs",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNQ0w0b2xET0RZam5Oc2hHNkw2Z3Q5TEtia0RfMlNyeXh2bFowRWJiM2d1QVpZVWpZWUlqT1R6Z0d4dlJWZnp0ZWZQeEloeHpuZkNtNXhaTjN6VFk2aW1oSy1CTWhkU1lLZVFqUmtlZGJvT09tSW5mSGp2aF9RZnBrUk5DZ1JabE5WaU1kcFZHUTdOQXpPLTQyVlA0a1F1NU8xUWtCQQ?oc=5",
-          "at": "2026-12-01T20:34:07.000Z"
+          "title": "Browns Officially Place Deshaun Watson On IR - NFLTradeRumors.co",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE95UEwwQ3hTRDJtNy1pSlQ0SXJpS3NFdC1Zc05VNXFlUTVaYjFUSGJEOWppY1UxMjNERFVaLXRXejVJMUVQQXE3SUZVb1V2SFhxVlRHNThhRXNLSHk2bXFkRHA4aU0xUGZTb1NpQkgyZldLUlBHQktzTHhKdw?oc=5",
+          "at": "2026-12-01T20:45:45.000Z"
         },
         {
           "family": "google_news",
-          "title": "Drue Tranquil: 'Matt's [Stafford] a Hall of Fame Quarterback ... He Has His Own Challenges That He Presents' | Press Conference 12/1 - Kansas City Chiefs",
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOcjRqQmJSMXRNZGZjNDZZdzJYOEhWcWh3X19CamM0Y3ozUWx5eElyNWowQTFyeUNPZkxTaEhZU1d2NFY3LTloeGw4azNJTDZ3Z29jZWp1R29NYzZsc2V4Wkl1Q1RaQU5iS1hxazhfVnp2M19pNkNGWVZyQ0NZLVpucDhjT1VpS1pnT3RmaW10Vm5mZTBXRkZ1SVltVVAtUFBPc2F1ektTWUxxVG1LcEIyN1FSd28yYjByRW9MLXIyUDZsMEp1RlpMZVpKdU9hMmV5U1hJV1ducWJ5Q2Y4VkRhN1pFUlg?oc=5",
-          "at": "2026-12-01T20:40:04.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Alohi Gilman: 'It Takes All Eleven of Us ... It's a Team Effort' | Press Conference 12/1 - Kansas City Chiefs",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZVFpS3RSSUVEdDlNS1hHMnFtWVlSR29hUm9WZVRidzVZenhMbk1YM05Dekw3Y2h2Y1NCRjFNRGtLdi1UUFo0eVloTGYxOTlwMGVtdXV2QXVlbUU3TmRfNGJ3WTZJVWRqdHdqOFM4S3VDRnlTT094SmpKQXZzbTRpejhqVmNCMDRGWWdFcU52ZVk3UU5icUhiS0ZlOTBGX05FZlBScFNaWW1vTEVj?oc=5",
-          "at": "2026-12-01T20:46:24.000Z"
+          "title": "Browns put Deshaun Watson on injured reserve - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQLVNRV2hVRWg5eWI5TWt3MEJLalVkakhZdXJqMmdsWDZQVGFiOHl6WHFUNlJ1aXJwV3F6YVQzTUFMSmQ5YmpxM2ptb2N5YXM1UTRfSlpYanYyYkJHcEpVZHc4NlR3LWJ4aFRoQ2Y2MjI2QTB3OHlIbGNrWmVGWHdBVk8xandEb0w4LVlQaWlQdHVHd2YzVndMa2JwN2dUWGVvaWRON0pwbDZfQQ?oc=5",
+          "at": "2026-12-01T20:47:59.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs remarks",
-        "Kansas City Chiefs locker room"
+        "Deshaun Watson press conference",
+        "Deshaun Watson injury",
+        "Deshaun Watson locker room"
       ]
     }
   ]
