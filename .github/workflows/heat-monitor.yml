@@ -19,6 +19,8 @@ on:
 
 permissions:
   contents: write
+  # D-223: comment on the pinned "Heat alerts" issue.
+  issues: write
 
 # One run at a time: two runs sharing the state file would both fire the same story.
 concurrency:
@@ -104,3 +106,24 @@ jobs:
           git add -A
           git commit -q -m "heat: $n candidate(s) at $(date -u +%Y-%m-%dT%H:%MZ)"
           git push origin HEAD:heat-feed
+
+      # D-223: one comment per run that fired, on one open issue labelled
+      # heat-alert, mentioning the owner so GitHub sends a phone push. Already-fired
+      # stories never come back (the state file), so nothing alerts twice.
+      - name: Alert the owner
+        if: ${{ !inputs.dry_run }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          set -euo pipefail
+          node tools/heat/heat-alert.cjs .heat/report.json --mention "$OWNER" > .heat/alert.md
+          if [ ! -s .heat/alert.md ]; then echo "Nothing fired; no alert."; exit 0; fi
+          gh label create heat-alert --description "Heat monitor alerts (D-223)" 2>/dev/null || true
+          n=$(gh issue list --label heat-alert --state open --limit 1 --json number --jq '.[0].number // empty')
+          if [ -z "$n" ]; then
+            url=$(gh issue create --title "🔥 Heat alerts" --label heat-alert \
+              --body "Each comment here is a story the heat monitor (D-220) flagged as breaking. Written by .github/workflows/heat-monitor.yml. Unsubscribe from this issue to stop the pushes; close it and the next alert opens a new one.")
+            n="${url##*/}"
+          fi
+          gh issue comment "$n" --body-file .heat/alert.md
