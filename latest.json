@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T15:10:55.192Z",
+  "ranAt": "2026-12-02T15:31:00.045Z",
   "dryRun": false,
-  "itemCount": 450,
+  "itemCount": 465,
   "watching": 36,
   "health": [
     {
@@ -121,46 +121,103 @@
   ],
   "candidates": [
     {
-      "id": "sam-darnold|signed|2026-12-02",
-      "firedAt": "2026-12-02T15:10:55.192Z",
+      "id": "jerry-jones|remarks|2026-12-02",
+      "firedAt": "2026-12-02T15:31:00.045Z",
       "update": false,
       "entity": {
-        "name": "Sam Darnold",
-        "kind": "qb",
+        "name": "Jerry Jones",
+        "kind": "owner",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "signed",
-      "headline": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+      "event": "remarks",
+      "headline": "Jerry Jones: Cutting Von Miller was tough, but we need Malachi Lawrence on the field",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "cbs",
+        "google_news",
+        "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T14:48:05.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-02T15:25:06.000Z",
+      "score": 33,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Skip Bayless says he’s ‘ecstatic’ after hearing news about Sam Darnold - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNNlNRLTZuenVuNC0zcl96cWVrMEFZd3U4cE9TVXQ4SGlLZk9jbzhTVi1zaUJ1aU52RlU2NkVHZmJ4YWlfWE9MckxZYk5iRlhpd3hVcFBjN09heUZyV05hWmxvSkZyaGVvQUtpZHVlOE10T3UtbmhrajAyWmNWYlJ2QTBhelR1Zm9yRHc?oc=5",
-          "at": "2026-12-02T14:48:05.000Z"
+          "family": "yahoo",
+          "title": "Jerry Jones: Cutting Von Miller was tough, but we need Malachi Lawrence on the field",
+          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-cutting-von-miller-152506694.html",
+          "at": "2026-12-02T15:25:06.000Z"
         },
         {
-          "family": "espn",
-          "title": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
-          "url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
-          "at": "2026-12-02T15:08:57.000Z"
+          "family": "google_news",
+          "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZFM3ZkNyU21XOVZvenFuRzFXWHFHalZPTzd5U1JfZXQ4NDZNcGRNald4TmpPMXpseXhIWE96SThraHhiRWZjR1lPbjVsU3doRWlmU0hvVmVpSlUzaGMyVXIyTkFSVXdXUHNJSkZ6UG1JMW9DTzNoWVpZQWVZQTAzdTUzNG1wZ2dRZUVVdWNOUzV1WVU3?oc=5",
+          "at": "2026-12-02T15:26:32.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return",
+          "url": "https://www.cbssports.com/nfl/news/cowboys-jerry-jones-brian-schottenheimer-hot-seat-2026/",
+          "at": "2026-12-02T15:26:32.000Z"
         }
       ],
       "searchHints": [
-        "Sam Darnold press conference",
-        "Sam Darnold signed",
-        "Sam Darnold locker room"
+        "Jerry Jones press conference",
+        "Jerry Jones remarks",
+        "Jerry Jones locker room"
+      ]
+    },
+    {
+      "id": "dallas-cowboys|remarks|2026-12-02",
+      "firedAt": "2026-12-02T15:31:00.045Z",
+      "update": false,
+      "entity": {
+        "name": "Dallas Cowboys",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Jerry Jones: Cutting Von Miller was tough, but we need Malachi Lawrence on the field",
+      "sourceFamilies": [
+        "cbs",
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 3,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-02T15:25:06.000Z",
+      "score": 28,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Jerry Jones: Cutting Von Miller was tough, but we need Malachi Lawrence on the field",
+          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-cutting-von-miller-152506694.html",
+          "at": "2026-12-02T15:25:06.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOZFM3ZkNyU21XOVZvenFuRzFXWHFHalZPTzd5U1JfZXQ4NDZNcGRNald4TmpPMXpseXhIWE96SThraHhiRWZjR1lPbjVsU3doRWlmU0hvVmVpSlUzaGMyVXIyTkFSVXdXUHNJSkZ6UG1JMW9DTzNoWVpZQWVZQTAzdTUzNG1wZ2dRZUVVdWNOUzV1WVU3?oc=5",
+          "at": "2026-12-02T15:26:32.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Cowboys' Jerry Jones says Brian Schottenheimer will finish season, won't guarantee 2027 return",
+          "url": "https://www.cbssports.com/nfl/news/cowboys-jerry-jones-brian-schottenheimer-hot-seat-2026/",
+          "at": "2026-12-02T15:26:32.000Z"
+        }
+      ],
+      "searchHints": [
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys remarks",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
