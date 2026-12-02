@@ -1,0 +1,18 @@
+{
+  "story": "nfl/2026-12-02-hubbard-198-yards-3-touchdowns-panthers",
+  "team": "CAR",
+  "teamName": "Carolina Panthers",
+  "caption": "Chuba Hubbard just had a game the NFL sees less than once a season.",
+  "beats": [
+    { "type": "hook", "text": "Chuba Hubbard just had the best game of his *career*." },
+    { "type": "stat", "kicker": "Hubbard at Tampa Bay", "value": "198", "label": "rushing yards and 3 touchdowns" },
+    { "type": "columns", "title": "Hubbard rushing yards by week", "hi": 10, "points": [
+      { "label": "W1", "value": 49 }, { "label": "W2", "value": 53 }, { "label": "W3", "value": 82 },
+      { "label": "W4", "value": 122 }, { "label": "W6", "value": 120 }, { "label": "W7", "value": 33 },
+      { "label": "W8", "value": 81 }, { "label": "W9", "value": 79 }, { "label": "W10", "value": 92 },
+      { "label": "W11", "value": 120 }, { "label": "W12", "value": 198 }
+    ] },
+    { "type": "text", "text": "Since 1999, only *25* regular-season games have hit 198 yards and 3 scores." },
+    { "type": "text", "text": "Panthers win *38-20*." }
+  ]
+}

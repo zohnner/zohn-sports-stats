@@ -2,55 +2,48 @@
 // TikTok's in-app browser, so it is a standalone page, not the SPA shell: no
 // script chain, no web fonts, one small stylesheet plus tokens, everything
 // readable before any script runs. It shows the follow buttons, our latest
-// clips (links out to TikTok, never an embedded player or a hotlinked video
-// or thumbnail), a way into the site, and the weekly email (D-214's
+// videos (D-233: each card opens its story through the video's short link,
+// /v/<code>?from=bio, which counts the tap), a way into the site, and the weekly email (D-214's
 // /api/newsletter, source "follow").
 //
 // TikTok links open in the same tab: TikTok's in-app browser hands a
 // tiktok.com URL back to the app, and a new-tab request there can be ignored.
-import clipsCore from '../tools/clips/clips-core.cjs';
+import rail from '../tools/videos/rail.cjs';
+import { publicVideos } from './_videos.js';
 
-const esc = clipsCore.esc;
+const esc = rail.esc;
 const TITLE = 'Follow SportStrata — TikTok clips, the data behind them | SportStrata';
 const DESC = 'Presser and locker-room clips, then what the data says. Follow @sportstrata on TikTok, catch the latest clips, and get the week\'s numbers by email.';
 const OG_IMAGE = 'https://sportstrata.cc/api/og?eyebrow=SportStrata%20on%20TikTok&title=The%20clip%2C%20then%20what%20the%20data%20says&stat=%40sportstrata';
 // Same key the site's sign-in uses (js/auth.js AUTH_TURNSTILE_SITE_KEY).
 const TURNSTILE_SITE_KEY = '0x4AAAAAAEFqnc_4a6Cujlsq';
 
-async function readRegistry(env, url) {
-    try {
-        const r = await env.ASSETS.fetch(new URL('/content/clips.json', url));
-        return r.ok ? await r.json() : null;
-    } catch (_) { return null; }
+async function readVideos(env) {
+    try { return rail.publicList(await publicVideos(env)); } catch (_) { return []; }
 }
 
 function profileUrl(handle) {
     return `https://www.tiktok.com/@${handle}`;
 }
 
-export function followButtonsHtml(accounts) {
-    const list = (accounts || []).filter(a => a && clipsCore.ACCOUNTS.includes(a.handle));
-    return list.map((a, i) =>
+export function followButtonsHtml(accounts = rail.ACCOUNTS) {
+    return accounts.map((a, i) =>
         `<a class="fl-follow${i === 0 ? ' fl-follow--primary' : ''}" href="${esc(profileUrl(a.handle))}" data-out="follow:${esc(a.handle)}">` +
         `<span class="fl-follow-cta">Follow @${esc(a.handle)} on TikTok</span>` +
         (a.pitch ? `<span class="fl-follow-pitch">${esc(a.pitch)}</span>` : '') +
         `</a>`).join('');
 }
 
-export function clipsSectionHtml(reg) {
-    const clips = clipsCore.cleanClips(reg).slice(0, 6);
-    if (!clips.length) {
-        return `<section class="fl-section"><p class="fl-eyebrow">Latest clips</p>` +
-            `<p class="fl-empty">The newest clips live on the profile. Tap Follow above to see them there.</p></section>`;
+export function videosSectionHtml(videos) {
+    const list = (videos || []).slice(0, 6);
+    if (!list.length) {
+        return `<section class="fl-section"><p class="fl-eyebrow">Latest videos</p>` +
+            `<p class="fl-empty">The newest videos live on the profile. Tap Follow above to see them there.</p></section>`;
     }
-    return clipsCore.clipsRailHtml(clips, { heading: 'Latest clips', utm: 'follow' })
-        .replace(/ target="_blank" rel="noopener"/g, ' data-out="clip"')
-        .replace(/<p class="clip-follow">[\s\S]*?<\/p>/, '');
+    return rail.railHtml(list, { heading: 'Latest videos', tiktok: true, footer: false });
 }
 
-export function renderFollowPage(reg) {
-    const accounts = (reg && Array.isArray(reg.accounts) && reg.accounts.length)
-        ? reg.accounts : [{ handle: 'sportstrata', label: 'SportStrata', pitch: '' }];
+export function renderFollowPage(videos) {
     return `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -94,7 +87,7 @@ h1{font-size:var(--text-2xl);line-height:1.2;font-weight:700;margin:var(--space-
 .fl-follow-pitch{font-size:var(--text-sm);opacity:.85}
 .fl-section{margin:var(--space-8) 0 0}
 .fl-eyebrow,.eyebrow{font-size:var(--text-xs);font-weight:800;letter-spacing:var(--tracking-eyebrow);text-transform:uppercase;color:var(--text-muted)}
-.clips-rail{margin:var(--space-8) 0 0}
+.vrail{margin:var(--space-8) 0 0}
 .fl-empty{color:var(--text-secondary);font-size:var(--text-sm);margin-top:var(--space-2)}
 .fl-links{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:var(--space-2);margin-top:var(--space-3)}
 .fl-links a{display:flex;align-items:center;min-height:48px;padding:0 var(--space-3);border:1px solid var(--border-default);border-radius:var(--radius);background:var(--bg-surface);color:var(--text-primary);text-decoration:none;font-weight:600;font-size:var(--text-sm)}
@@ -115,14 +108,16 @@ footer{margin-top:var(--space-10);font-size:var(--text-xs);color:var(--text-mute
 <a class="fl-brand" href="/?utm_source=tiktok&amp;utm_medium=bio"><img src="/assets/icon.svg" alt="" width="32" height="32">SportStrata</a>
 <h1>The clip, then what the data says.</h1>
 <p class="fl-dek">Short presser and locker-room clips, then the numbers behind the story. The full data lives here on SportStrata.</p>
-${followButtonsHtml(accounts)}
-${clipsSectionHtml(reg)}
+${followButtonsHtml()}
+${videosSectionHtml(videos)}
 <section class="fl-section"><p class="fl-eyebrow">On SportStrata</p>
 <ul class="fl-links">
 <li><a href="/?utm_source=tiktok&amp;utm_medium=bio">Live scores</a></li>
 <li><a href="/stories?utm_source=tiktok&amp;utm_medium=bio">Data stories</a></li>
+<li><a href="/videos?utm_source=tiktok&amp;utm_medium=bio">All videos</a></li>
 <li><a href="/nfl?utm_source=tiktok&amp;utm_medium=bio">NFL</a></li>
 <li><a href="/ncaaf?utm_source=tiktok&amp;utm_medium=bio">College football</a></li>
+<li><a href="/nba?utm_source=tiktok&amp;utm_medium=bio">NBA</a></li>
 </ul></section>
 <section class="fl-section" data-newsletter-source="follow"><p class="fl-eyebrow">Weekly email</p>
 <noscript><p class="fl-empty">The email signup needs JavaScript. Everything else on this page works without it.</p></noscript></section>
@@ -173,9 +168,9 @@ export async function onRequestGet(context) {
     const { request, env } = context;
     let html;
     try {
-        html = renderFollowPage(env && env.ASSETS ? await readRegistry(env, request.url) : null);
+        html = renderFollowPage(await readVideos(env));
     } catch (_) {
-        html = renderFollowPage(null);
+        html = renderFollowPage([]);
     }
     return new Response(html, {
         headers: {

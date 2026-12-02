@@ -1,0 +1,107 @@
+# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229)
+
+| | Data video | Footage clip |
+|---|---|---|
+| What | Vertical 1080x1920, 15-30s, rendered from a published story | A cut of someone else's video (presser, show segment) |
+| Made by | `render-story.cjs`, automatically for every new story | `cut-clip.cjs`, from a source file you have |
+| Numbers | Only the story's own, which passed the story number checker | None added |
+| Stored | Workers KV, on the free plan | Your computer only. Never uploaded |
+| On sportstrata.cc | `/videos`, `/videos/<id>`, the top of its story, and the "Latest videos" rail (home, sport and team pages, stories, `/follow`) | Never |
+| In the dashboard | Yes: download, captions, mark posted | No |
+
+## Why KV on the free plan
+
+It can't bill you. Workers KV's free plan has hard daily limits, and going over one makes the call fail; there's no overage charge. So the worst case is videos not loading until the limits reset (daily at 00:00 UTC), not a surprise bill. No payment method is needed.
+
+The limits that matter, and what the code does about each:
+
+| Free-plan limit | How the studio stays inside it |
+|---|---|
+| 1 GB stored | Uploads stop at 900 MB (`507 storage is full`). Posted videos older than 60 days are deleted by the render job. A data video is ~3-8 MB, so that's 100+ videos at once |
+| 25 MiB per file | Videos are encoded with a 6 Mbit/s ceiling (~17 MB at most for 22s). Uploads over 24 MiB are refused |
+| 100,000 reads a day | Public reads go through Cloudflare's edge cache, so a video is read from KV about once per data center per day, however many times it's played or seeked |
+| 1,000 writes a day | Each new video takes ~5 writes, so about 200 uploads a day would be needed to reach it |
+| 1,000 list calls a day | Never used: one `index` entry holds every video's details |
+
+**This only holds on the Workers Free plan.** On Workers Paid ($5/month), KV overages are billed. Check under Workers & Pages → Plans; if it says Paid, stop and ask before going further.
+
+## Owner setup (once)
+
+1. **Confirm the plan.** Cloudflare dashboard → Workers & Pages → Plans (or Compute → Workers plans). It should say **Free**.
+2. **Create the KV namespace.** Storage & Databases → KV (older dashboards: Workers & Pages → KV) → Create a namespace → name it `sportstrata-videos`. No payment step.
+3. **Bind it to the site.** Workers & Pages → the SportStrata Pages project → Settings → Bindings → Add → **KV namespace**. Variable name `VIDEOS`, namespace `sportstrata-videos`. Add it under **Production** (and Preview if you want preview builds to work). If you already created an R2 bucket for this, delete it under R2; nothing uses it.
+4. **Set the admin key.** Same project → Settings → Variables and Secrets → Add → type **Secret**, name `ADMIN_KEY`, value a long random string. To make one, run `openssl rand -base64 32` in Terminal. Keep it in your password manager; it's the dashboard login.
+5. **Give GitHub the same key.** GitHub → zohnner/zohn-sports-stats → Settings → Secrets and variables → Actions → New repository secret → name `ADMIN_KEY`, same value.
+6. **Redeploy.** Bindings and secrets take effect on the next deployment: Deployments → latest production deployment → ⋯ → Retry deployment (or merge any PR).
+7. **Check it.** Open `https://sportstrata.cc/admin/videos` and paste the key. "0 videos" and a storage line means it works. "VIDEOS KV namespace not bound" or "ADMIN_KEY not configured" names the missing step.
+8. **First videos.** GitHub → Actions → SportStrata Video Render → Run workflow (days `30` the first time). Each run renders up to 6; run it again for more.
+
+## Daily use
+
+- **Post from the queue (D-234):** every video the render job uploads goes on the week's **🎬 Video post queue** issue (label `video-queue`) as a comment: poster, a **Download the video** link (saves `sportstrata-<id>.mp4` in one tap on a phone, the same file as the dashboard's), the caption and hashtags in a copy block, and the story. A re-render you haven't posted yet comes back marked **New cut**. Post it, then **Mark posted** below. A new week's queue closes the old one.
+- **Or download in bulk:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption. Captions and videos carry no link (D-233): TikTok holds back posts with links. The end card says "Link in bio"; on `/follow` each video's card opens its story through `/v/<code>?from=bio`, so `/api/stats` counts the readers each video brought.
+- **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the video is deleted 60 days after its date (download it first if you want to keep a copy).
+- **Sound:** data videos have a silent track on purpose. Add a sound from TikTok's library when posting; it's licensed there.
+- **On the site:** a new video shows on its story page and in the rails within about 5 minutes of upload, with nothing to do. Google finds it through `/videos/sitemap.xml`.
+- **Hide or drop:** **Hide from site** keeps a video in the dashboard but off `/videos`. **Archive** takes it off the to-post list and the site. **Delete** removes it. The render job re-makes a deleted video while its story is under 10 days old, so archive instead if you want it gone.
+
+## Video scripts
+
+Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName` and `caption` are optional):
+
+```json
+{
+  "story": "nfl/2026-10-13-titans-fewest-points-scored",
+  "team": "TEN",
+  "teamName": "Tennessee Titans",
+  "caption": "The Titans' offense is scoring at half the league rate. The defense? Top 10.",
+  "beats": [
+    { "type": "hook", "text": "Every NFL team has scored more points than *this one*." },
+    { "type": "stat", "kicker": "Tennessee Titans, through Week 5", "value": "58", "label": "points in 5 games" },
+    { "type": "bars", "title": "Points per game", "rows": [
+      { "label": "League avg", "value": 23.3 },
+      { "label": "Titans", "value": 11.6, "hi": true }
+    ] },
+    { "type": "text", "text": "The defense isn't the problem." },
+    { "type": "rank", "rank": 10, "of": 32, "label": "Fewest points allowed (tied)" }
+  ]
+}
+```
+
+Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds; an outro with the story link is added.
+
+Muse writes a script with every story it drafts, in the same PR, and auto-merge publishes the pair together (D-229; the rules Muse follows are in `tools/stories/PLAYBOOK.md`, *Video scripts*). A script added or changed later re-renders its video on the next render run, as long as the video isn't posted or archived yet; your visibility and notes carry over.
+
+Every number in a script, chart values and ranks included, must be in the story's `.facts.json`, the same rule the story itself passed. Check with `node tools/videos/check-scripts.cjs`; a PR touching `content/videos/` runs it and renders the scripted stories as `sample-videos`.
+
+## Footage clips
+
+These stay on your computer. Cut one from a file you downloaded:
+
+```
+node tools/videos/cut-clip.cjs ~/Downloads/presser.mp4 --start 1:12 --end 1:40 \
+  --title "Rodgers on the Steelers' offense" --sport nfl \
+  --source-url https://www.youtube.com/watch?v=... --out ~/Movies/SportStrata
+```
+
+It fits the source into 1080x1920 over a blurred fill and burns the title in at the top; `notes.json` keeps the source link for your records. There's no downloader: YouTube's terms forbid pulling video, and automated pull-and-repost is the pattern most likely behind the YouTube termination (D-137).
+
+## Commands
+
+```
+node tools/videos/render-story.cjs content/nfl/stories/<slug>.md      # -> tools/videos/out/<id>/
+ADMIN_KEY=... node tools/videos/upload.cjs tools/videos/out/<id>
+ADMIN_KEY=... node tools/videos/render-missing.cjs --days 10 --max 6 [--dry-run]
+```
+
+Rendering needs ffmpeg and Playwright's Chromium:
+`npm i --no-save --no-package-lock playwright@1 && npx playwright install chromium`.
+`tools/videos/out/` is git-ignored.
+
+## How the render job runs
+
+`.github/workflows/video-render.yml` is started by the stories auto-merge right after a story or script PR merges (2026-12-02: its old trigger, Share Links finishing, never fired for auto-merged stories, because a workflow another workflow dispatched fires no follow-on run), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past 60 days, then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer or a script, a smoke job checks every script and renders what the PR changed: its new or edited scripts, or, when the renderer itself changed, the Titans and Corum scripts plus one unscripted chart story. It checks format and size and attaches them as the `sample-videos` artifact.
+
+## Admin API
+
+All calls need `X-Admin-Key`. `GET /api/admin/videos` (list + storage use), `GET|PUT|PATCH|DELETE /api/admin/videos/:id` (meta), `PUT|GET /api/admin/videos/:id/file` (mp4; GET is an attachment), `PUT|GET /api/admin/videos/:id/poster` (jpeg). Rules live in `tools/videos/video-core.cjs`. `tests/videos.test.js` covers them, including a planted fault that writes public footage straight into the index and checks that nothing serves it.

@@ -8,7 +8,8 @@
 // Unknown slug → the shell with HTTP 404. Any other error → the plain shell.
 import core from '../tools/stories/story-core.cjs';
 import { shell, rawShell } from './_shell.js';
-import clipsCore from '../tools/clips/clips-core.cjs';
+import rail from '../tools/videos/rail.cjs';
+import { publicVideos } from './_videos.js';
 import { readStories, readAllStories, isPublished, retiredStoryTarget, siblingStories, storyListHtml, STORY_SPORT_IDS } from './_storyLinks.js';
 
 function esc(s) {
@@ -19,19 +20,19 @@ function esc(s) {
 function setAttr(html, re, value) {
     return html.replace(re, (_, open, close) => `${open}${value}${close}`);
 }
-// content/clips.json (D-220), or null: a missing or bad file costs the page its
-// clips rail, nothing else.
-async function readClips(env, url) {
-    try {
-        const r = await env.ASSETS.fetch(new URL('/content/clips.json', url));
-        return r.ok ? await r.json() : null;
-    } catch (_) { return null; }
+// The public video list (D-228), or [] when the KV namespace is unbound or
+// fails: a story page never breaks for want of a video.
+async function readVideos(env) {
+    try { return rail.publicList(await publicVideos(env)); } catch (_) { return []; }
 }
 
-// The story's own clip first, then clips about its teams; '' when none.
-export function storyClipsHtml(reg, sport, slug, teams) {
-    const picked = clipsCore.pickClips(reg, { story: `${sport}/${slug}`, teams: Array.isArray(teams) ? teams : [], sport, limit: 3 });
-    return clipsCore.clipsRailHtml(picked, { heading: 'Clips on TikTok', utm: 'story' });
+// This story's video, if it has one, and the rail under the story: videos
+// about its teams, then the newest in its sport. '' when there are none.
+export function storyVideoParts(videos, sport, slug, teams) {
+    const story = `${sport}/${slug}`;
+    const own = videos.find(v => v.story === story) || null;
+    const more = rail.pickVideos(videos, { teams: Array.isArray(teams) ? teams : [], sport, exclude: own && own.id, limit: 4 });
+    return { player: rail.storyPlayerHtml(own), railHtml: rail.railHtml(more, { heading: own ? 'More videos' : 'Latest videos' }) };
 }
 
 async function notFound(env, url) {
@@ -125,6 +126,7 @@ export async function renderStoryPage(context, sport) {
             author: { '@type': 'Organization', name: core.BYLINE, url: `https://sportstrata.cc/${sport}/stories` },
             publisher: { '@type': 'Organization', name: 'SportStrata', url: 'https://sportstrata.cc' },
         });
+        const videoParts = storyVideoParts(await readVideos(env), sport, slug, meta.teams);
         const snapshot =
             `<article class="ss-prerender ss-story">` +
             `<p class="ss-story__eyebrow"><a href="/${sport}/stories">SportStrata Stories</a> · ${esc(eyebrow)}</p>` +
@@ -132,12 +134,13 @@ export async function renderStoryPage(context, sport) {
             `<p class="ss-story__dek">${esc(meta.dek)}</p>` +
             (meta.hook ? `<p class="ss-story__hook">The news: <a href="${esc(meta.hook_url)}" rel="noopener">${esc(meta.hook)}</a></p>` : '') +
             `<p class="ss-story__meta">By ${esc(core.BYLINE)} · <time datetime="${esc(meta.date)}">${esc(prettyDate(meta.date))}</time></p>` +
+            videoParts.player +
             `<div class="ss-story__body">${core.renderBody(body)}</div>` +
             `<p class="ss-story__disclosure">${esc(core.DISCLOSURE)} <a href="/content/${sport}/stories/${esc(slug)}.facts.json">See the data behind this story</a>.</p>` +
             storyListHtml(siblings, `More ${label} stories`, { sport, more: false }) +
+            videoParts.railHtml +
             `<p class="ss-story__more">More stories: ${sportLinks(everySport, null).reverse().join(' · ')} · <a href="/${sport}">${label} Home</a></p>` +
             `</article>` +
-            storyClipsHtml(await readClips(env, request.url), sport, slug, meta.teams) +
             `<div class="newsletter-card" data-newsletter-source="story"></div>`;
 
         const html = await (await rawShell(env, request.url)).text();

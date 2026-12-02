@@ -4,18 +4,22 @@
 # week opens that week's issue and closes any older queue: a story more than a
 # week old isn't worth posting. Needs GH_TOKEN with issues:write.
 # Usage: share-queue.sh <share.md>   (TODAY=YYYY-MM-DD overrides the date, for tests)
+# D-234: the video post queue reuses this with QUEUE_LABEL, QUEUE_NAME,
+# QUEUE_COLOR, QUEUE_DESC and QUEUE_INTRO; unset, it is the stories queue.
 set -euo pipefail
 
 body_file="$1"
 today="${TODAY:-$(date -u +%F)}"
 dow=$(date -u -d "$today" +%u)
 monday=$(date -u -d "$today -$((dow - 1)) days" +%F)
-title="📣 Share queue — week of $monday"
+label="${QUEUE_LABEL:-share-queue}"
+title="${QUEUE_NAME:-📣 Share queue} — week of $monday"
+intro_text="${QUEUE_INTRO:-Stories published this week, ready to post. Each comment below is one batch, with a **Post to X** link and the Reddit text.}"
 
-gh label create share-queue --color FBCA04 \
-  --description "Weekly queue of stories to post (D-200)" >/dev/null 2>&1 || true
+gh label create "$label" --color "${QUEUE_COLOR:-FBCA04}" \
+  --description "${QUEUE_DESC:-Weekly queue of stories to post (D-200)}" >/dev/null 2>&1 || true
 
-open=$(gh issue list --label share-queue --state open --limit 50 --json number,title \
+open=$(gh issue list --label "$label" --state open --limit 50 --json number,title \
   --jq '.[] | "\(.number)\t\(.title)"')
 
 num=""
@@ -31,9 +35,9 @@ done <<< "$open"
 if [ -z "$num" ]; then
   intro=$(mktemp)
   printf '%s\n\n%s\n' \
-    "Stories published this week, ready to post. Each comment below is one batch, with a **Post to X** link and the Reddit text." \
+    "$intro_text" \
     "Tick off a batch by reacting 👍 once it's posted. This issue closes itself when next week's queue opens." > "$intro"
-  url=$(gh issue create --title "$title" --label share-queue --body-file "$intro")
+  url=$(gh issue create --title "$title" --label "$label" --body-file "$intro")
   num="${url##*/}"
 fi
 

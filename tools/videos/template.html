@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Vertical data-video template (D-225, beats D-227). render-story.cjs calls
+     setup(plan) once, then seek(t) per frame and screenshots. No CSS
+     animations or timers: every frame is a pure function of t.
+     Safe zone: text inside x 80-920, y 300-1400. TikTok's caption, buttons and
+     progress bar cover the bottom ~480px and the right ~150px. -->
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(../../assets/fonts/Inter-Regular.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../assets/fonts/Inter-SemiBold.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(../../assets/fonts/Inter-Bold.ttf)}
+:root{--ink:#070b16;--ink2:#0f182a;--text:#f2f6fc;--muted:#93a3bf;--slate:#24324d;--accent:#4cc9f0;--on-accent:#070b16}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-settings:"tnum" 1}
+#glow{position:absolute;width:1500px;height:1500px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--accent) 34%,transparent),transparent);left:-200px;top:-500px}
+#wash{position:absolute;inset:0;background:linear-gradient(180deg,color-mix(in srgb,var(--accent) 16%,transparent) 0%,transparent 38%)}
+#bands{position:absolute;inset:0;overflow:hidden}
+.band{position:absolute;left:-10%;width:120%;height:2px;background:var(--slate);opacity:.5}
+#mark{position:absolute;right:-60px;bottom:330px;font-weight:700;font-size:440px;letter-spacing:-.04em;line-height:1;color:var(--accent);opacity:.07;white-space:nowrap}
+#rail{position:absolute;left:0;top:0;width:14px;height:1920px;background:var(--accent);transform-origin:top}
+#progress{position:absolute;left:80px;right:80px;top:84px;display:flex;gap:10px}
+#progress i{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 18%,transparent);overflow:hidden;position:relative}
+#progress i b{position:absolute;left:0;top:0;bottom:0;background:var(--text);width:0}
+#brand{position:absolute;left:80px;top:136px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:32px;letter-spacing:.08em}
+#brand img{height:54px;width:auto}
+#eyebrow{position:absolute;left:80px;top:212px;font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+#source{position:absolute;left:80px;right:160px;top:1372px;font-size:26px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+.beat{position:absolute;left:80px;right:160px;top:300px;height:1040px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform-origin:30% 50%}
+.say{font-weight:700;letter-spacing:-.02em;line-height:1.06}
+.say span{display:inline-block;margin-right:.22em;position:relative}
+.say span.hl{color:var(--accent)}
+.say span.hl::after{content:"";position:absolute;left:0;right:0;bottom:-.06em;height:.08em;background:var(--accent);transform:scaleX(var(--u,0));transform-origin:left}
+.kicker{font-size:40px;font-weight:600;color:var(--muted);line-height:1.2;margin-bottom:10px;max-width:840px}
+.num{font-weight:700;letter-spacing:-.04em;line-height:.92;color:var(--accent);white-space:nowrap}
+.label{font-size:58px;font-weight:600;line-height:1.15;margin-top:26px;max-width:840px}
+.title{font-size:44px;font-weight:700;line-height:1.15;margin-bottom:40px}
+.dots{display:grid;gap:18px;margin:10px 0 34px}
+.dots i{display:block;aspect-ratio:1;border-radius:50%;background:var(--slate)}
+.dots i.me{background:var(--accent)}
+.readout{display:flex;align-items:baseline;gap:22px}
+.readout .big{font-size:200px;font-weight:700;letter-spacing:-.04em;line-height:.9;color:var(--accent)}
+.readout .of{font-size:52px;font-weight:600;color:var(--muted)}
+.row{display:grid;grid-template-columns:230px 1fr 150px;align-items:center;gap:20px;height:96px;font-size:38px;font-weight:600}
+.row .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.row .trk{position:relative;height:52px}
+.row .trk i{position:absolute;top:0;bottom:0;left:0;background:var(--slate);border-radius:6px;width:0}
+.row .val{text-align:right;opacity:0}
+.row.hi .lab,.row.hi .val{color:var(--text)}
+.row.hi .trk i{background:var(--accent)}
+.cols{display:flex;align-items:flex-end;gap:12px;height:560px;border-bottom:2px solid var(--slate)}
+.col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.col i{display:block;width:100%;background:var(--slate);border-radius:6px 6px 0 0;height:0}
+.col.hi i{background:var(--accent)}
+.col em{position:absolute;font-style:normal;font-size:44px;font-weight:700;color:var(--accent);opacity:0;white-space:nowrap}
+.collabs{display:flex;gap:12px;margin-top:14px}
+.collabs span{flex:1;text-align:center;font-size:24px;font-weight:600;color:var(--muted)}
+.outro .k{font-size:42px;font-weight:600;color:var(--muted)}
+.outro .u{font-size:56px;font-weight:700;color:var(--accent);margin-top:16px;word-break:break-all;line-height:1.15}
+.outro .h{display:inline-block;margin-top:70px;padding:22px 34px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-size:46px;font-weight:700;align-self:flex-start}
+</style>
+</head>
+<body>
+<div id="glow"></div><div id="wash"></div><div id="bands"></div><div id="mark"></div><div id="rail"></div>
+<div id="progress"></div>
+<div id="brand"><img src="../../assets/brand/strata-s.svg" alt="">SPORTSTRATA</div>
+<div id="eyebrow"></div>
+<div id="stage"></div>
+<div id="source"></div>
+<script>
+var P = null, NODES = [];
+var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+var ease = function (x) { x = clamp(x); return 1 - Math.pow(1 - x, 3); };
+var punch = function (x) { x = clamp(x); return 1 + Math.sin(x * Math.PI) * 0.06; };
+function $(s, r) { return (r || document).querySelector(s); }
+function mk(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+
+// "Every team scored *more*" -> word spans, *starred* words highlighted.
+function sayEl(text, size) {
+  var h = mk('div', 'say'); h.style.fontSize = size + 'px';
+  String(text).split(/(\*[^*]+\*)/).forEach(function (part) {
+    var hl = /^\*.*\*$/.test(part); part = part.replace(/\*/g, '');
+    part.split(/\s+/).filter(Boolean).forEach(function (w) { h.appendChild(mk('span', hl ? 'hl' : '', w)); });
+  });
+  return h;
+}
+function sayFont(text, base) {
+  var n = String(text).replace(/\*/g, '').length;
+  return n <= 40 ? base : n <= 70 ? base * 0.82 : n <= 100 ? base * 0.7 : base * 0.6;
+}
+function numFont(text) { var n = String(text).length; return n <= 3 ? 340 : n <= 5 ? 280 : n <= 7 ? 210 : 160; }
+
+var BUILD = {
+  hook: function (b, el) { el.appendChild(sayEl(b.text, sayFont(b.text, 104))); },
+  text: function (b, el) { el.appendChild(sayEl(b.text, sayFont(b.text, 84))); },
+  stat: function (b, el) {
+    if (b.kicker) el.appendChild(mk('div', 'kicker', b.kicker));
+    var n = mk('div', 'num', b.display.text); n.style.fontSize = numFont(b.display.text) + 'px'; el.appendChild(n);
+    if (b.label) el.appendChild(mk('div', 'label', b.label));
+  },
+  rank: function (b, el) {
+    el.appendChild(mk('div', 'title', b.label));
+    var cols = b.of <= 32 ? 8 : 10;
+    var g = mk('div', 'dots'); g.style.gridTemplateColumns = 'repeat(' + cols + ',1fr)'; g.style.width = (cols * 78) + 'px';
+    for (var i = 1; i <= b.of; i++) g.appendChild(mk('i', i === b.rank ? 'me' : ''));
+    el.appendChild(g);
+    var r = mk('div', 'readout'); r.appendChild(mk('span', 'big', '#' + b.rank)); r.appendChild(mk('span', 'of', 'of ' + b.of)); el.appendChild(r);
+  },
+  bars: function (b, el) {
+    el.appendChild(mk('div', 'title', b.title));
+    var max = Math.max.apply(null, b.rows.map(function (r) { return Math.abs(r.value); })) || 1;
+    b.rows.forEach(function (r) {
+      var row = mk('div', 'row' + (r.hi ? ' hi' : ''));
+      row.appendChild(mk('span', 'lab', r.label));
+      var t = mk('span', 'trk'), bar = mk('i'); bar.dataset.w = Math.abs(r.value) / max * 100; t.appendChild(bar); row.appendChild(t);
+      row.appendChild(mk('span', 'val', r.display));
+      el.appendChild(row);
+    });
+  },
+  columns: function (b, el) {
+    el.appendChild(mk('div', 'title', b.title));
+    var max = Math.max.apply(null, b.points.map(function (p) { return p.value; })) || 1;
+    var c = mk('div', 'cols'), labs = mk('div', 'collabs');
+    b.points.forEach(function (p, i) {
+      var col = mk('div', 'col' + (i === b.hi ? ' hi' : ''));
+      var bar = mk('i'); bar.dataset.h = Math.max(0, p.value) / max * 100; col.appendChild(bar);
+      if (i === b.hi) col.appendChild(mk('em', null, String(p.value)));
+      c.appendChild(col); labs.appendChild(mk('span', null, p.label));
+    });
+    el.appendChild(c); el.appendChild(labs);
+  },
+  outro: function (b, el) {
+    el.className += ' outro';
+    el.appendChild(mk('div', 'k', 'The full breakdown'));
+    el.appendChild(mk('div', 'u', P.cta));
+    el.appendChild(mk('div', 'h', 'Follow @sportstrata'));
+  },
+};
+
+function setup(plan) {
+  P = plan;
+  var root = document.documentElement.style;
+  root.setProperty('--accent', plan.accent); root.setProperty('--on-accent', plan.onAccent);
+  $('#eyebrow').textContent = plan.eyebrow;
+  $('#source').textContent = plan.source;
+  $('#mark').textContent = plan.team || '';
+  var bands = $('#bands'); for (var i = 0; i < 15; i++) { var b = mk('div', 'band'); b.style.top = (110 + i * 128) + 'px'; bands.appendChild(b); }
+  var prog = $('#progress'), stage = $('#stage');
+  plan.beats.forEach(function (b) {
+    var seg = mk('i'); seg.appendChild(mk('b')); prog.appendChild(seg);
+    var el = mk('section', 'beat beat--' + b.type);
+    BUILD[b.type](b, el); stage.appendChild(el); NODES.push(el);
+  });
+}
+
+function fmt(d, x) {
+  var s = Math.abs(x).toFixed(d.decimals);
+  if (d.grouped) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (x < 0 ? '-' : d.plus ? '+' : '') + s + d.suffix;
+}
+
+function animSay(b, el, l) {
+  var ws = el.querySelectorAll('.say span');
+  for (var i = 0; i < ws.length; i++) {
+    var p = ease((l - 0.1 - i * 0.07) / 0.32);
+    ws[i].style.opacity = p; ws[i].style.transform = 'translateY(' + (1 - p) * 28 + 'px)';
+    if (ws[i].classList.contains('hl')) ws[i].style.setProperty('--u', ease((l - 0.35 - ws.length * 0.07) / 0.35));
+  }
+}
+
+var ANIM = {
+  hook: animSay, text: animSay,
+  stat: function (b, el, l) {
+    var k = $('.kicker', el), n = $('.num', el), lab = $('.label', el);
+    if (k) k.style.opacity = ease(l / 0.35);
+    var c = ease((l - 0.25) / 1.1);
+    n.style.transformOrigin = 'left bottom';
+    if (b.display.count != null) {
+      n.textContent = fmt(b.display, c >= 1 ? b.display.count : b.display.count * c);
+      n.style.transform = 'scale(' + punch((l - 1.35) / 0.3) + ')';
+    } else {
+      n.style.opacity = ease((l - 0.2) / 0.3);
+      n.style.transform = 'scale(' + (0.85 + 0.15 * ease((l - 0.2) / 0.4)) + ')';
+    }
+    if (lab) { var p = ease((l - 1.4) / 0.4); lab.style.opacity = p; lab.style.transform = 'translateY(' + (1 - p) * 30 + 'px)'; }
+  },
+  rank: function (b, el, l) {
+    var dots = el.querySelectorAll('.dots i'), n = dots.length;
+    for (var i = 0; i < n; i++) dots[i].style.transform = 'scale(' + ease((l - 0.3 - i * (0.9 / n)) / 0.25) + ')';
+    var me = $('.dots i.me', el), g = ease((l - 1.4) / 0.4);
+    if (l > 1.4) me.style.transform = 'scale(' + (1 + 0.35 * g) + ')';
+    me.style.boxShadow = '0 0 0 ' + (g * 14) + 'px color-mix(in srgb, var(--accent) ' + (40 * g) + '%, transparent)';
+    var r = $('.readout', el), q = ease((l - 1.6) / 0.4); r.style.opacity = q; r.style.transform = 'translateY(' + (1 - q) * 30 + 'px)';
+  },
+  bars: function (b, el, l) {
+    el.querySelectorAll('.row').forEach(function (row, i) {
+      var g = ease((l - 0.4 - i * 0.22) / 0.6), bar = $('.trk i', row);
+      bar.style.width = (bar.dataset.w * g) + '%';
+      $('.val', row).style.opacity = ease((l - 0.8 - i * 0.22) / 0.3);
+    });
+  },
+  columns: function (b, el, l) {
+    var cols = el.querySelectorAll('.col');
+    cols.forEach(function (col, i) {
+      var g = ease((l - 0.4 - i * 0.07) / 0.45), bar = $('i', col);
+      bar.style.height = (bar.dataset.h * g) + '%';
+      var em = $('em', col);
+      if (em) { em.style.opacity = ease((l - 0.6 - cols.length * 0.07) / 0.3); em.style.bottom = 'calc(' + bar.dataset.h + '% + 12px)'; }
+    });
+  },
+  outro: function (b, el, l) {
+    var kids = el.children;
+    for (var i = 0; i < kids.length; i++) { var p = ease((l - 0.1 - i * 0.25) / 0.4); kids[i].style.opacity = p; kids[i].style.transform = 'translateY(' + (1 - p) * 30 + 'px)'; }
+  },
+};
+
+function seek(t) {
+  var beats = P.beats, last = beats[beats.length - 1];
+  $('#rail').style.transform = 'scaleY(' + ease(t / 0.7) + ')';
+  $('#brand').style.opacity = ease(t / 0.4);
+  $('#eyebrow').style.opacity = ease((t - 0.15) / 0.4);
+  $('#source').style.opacity = ease((t - 0.6) / 0.6);
+  $('#mark').style.transform = 'translateX(' + (-t * 6) + 'px)';
+  var bands = document.querySelectorAll('.band');
+  for (var i = 0; i < bands.length; i++) bands[i].style.transform = 'translateX(' + (Math.sin(t * 0.4 + i * 0.9) * 46) + 'px)';
+  // The glow moves to a new spot on every beat, so the frame never sits still.
+  var idx = 0; for (var j = 0; j < beats.length; j++) if (t >= beats[j].start) idx = j;
+  var f = idx ? ease((t - beats[idx].start) / 0.9) : 1, spots = [[-200, -500], [120, -380], [-320, -260], [60, -560]];
+  var a = spots[(idx + spots.length - 1) % spots.length], c = spots[idx % spots.length];
+  $('#glow').style.left = (a[0] + (c[0] - a[0]) * f) + 'px';
+  $('#glow').style.top = (a[1] + (c[1] - a[1]) * f) + 'px';
+  var segs = document.querySelectorAll('#progress i b');
+  beats.forEach(function (b, k) {
+    segs[k].style.width = (clamp((t - b.start) / (b.end - b.start)) * 100) + '%';
+    var el = NODES[k], l = t - b.start, isLast = b === last;
+    var on = t >= b.start && (t < b.end || isLast);
+    if (!on) { el.style.opacity = 0; return; }
+    var inn = ease(l / 0.3), out = isLast ? 1 : clamp((b.end - t) / 0.22);
+    el.style.opacity = Math.min(inn, out);
+    el.style.transform = 'translateY(' + (1 - inn) * 36 + 'px) scale(' + (1 + 0.025 * clamp(l / (b.end - b.start))) + ')';
+    ANIM[b.type](b, el, l);
+  });
+}
+
+window.setup = setup;
+window.seek = seek;
+</script>
+</body>
+</html>

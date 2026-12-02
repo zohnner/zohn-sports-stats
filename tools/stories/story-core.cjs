@@ -359,5 +359,5 @@ function checkStory(story, factsDoc, socialText, sport = 'nfl') {
 module.exports = {
     StoryError, SLUG_RE, BYLINE, DISCLOSURE, STORY_SPORTS,
     parseStory, validateMeta, renderBody, storyUrl, storyEyebrow, indexEntry, sportFromPath, checkStory,
-    firstBarChart, barColumns,
+    firstBarChart, barColumns, parseChart, chartBlocks,
 };

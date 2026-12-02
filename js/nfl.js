@@ -2351,6 +2351,7 @@ function _renderTeamPage(m) {
 async function _loadTeamStories(sport, abbr, norm) {
     const host = document.getElementById('nflTeamStories');
     if (!host || typeof fetchStoriesIndex !== 'function') return;
+    if (typeof Clips !== 'undefined') Clips.place(host, { sport, teams: [abbr], norm });
     const stories = storiesAboutTeam(await fetchStoriesIndex(sport), abbr, norm).slice(0, 3);
     if (!host.isConnected) return;
     if (!stories.length) { host.remove(); return; }

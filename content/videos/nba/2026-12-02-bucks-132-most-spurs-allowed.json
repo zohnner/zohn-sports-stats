@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-02-bucks-132-most-spurs-allowed",
+  "team": "MIL",
+  "teamName": "Milwaukee Bucks",
+  "caption": "One of the NBA's worst teams just did what nobody else has done to the Spurs this season.",
+  "beats": [
+    { "type": "hook", "text": "Nobody had scored like this on the Spurs this season. Then the *Bucks* did." },
+    { "type": "stat", "kicker": "Bucks vs. Spurs", "value": "132", "label": "most San Antonio has allowed" },
+    { "type": "bars", "title": "Most points allowed by the Spurs", "rows": [
+      { "label": "Bucks", "value": 132, "hi": true },
+      { "label": "Bulls", "value": 119 },
+      { "label": "Thunder", "value": 116 },
+      { "label": "Trail Blazers", "value": 116 },
+      { "label": "Rockets", "value": 114 }
+    ] },
+    { "type": "text", "text": "Milwaukee won the paint *52-34*." },
+    { "type": "text", "text": "The Bucks are 4-18. The Spurs are 17-5." }
+  ]
+}

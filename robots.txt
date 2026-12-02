@@ -5,5 +5,7 @@ Disallow: /worker/
 Disallow: /bot/
 Disallow: /functions/
 Disallow: /api/
+Disallow: /v/
 
 Sitemap: https://sportstrata.cc/sitemap.xml
+Sitemap: https://sportstrata.cc/videos/sitemap.xml

@@ -4222,14 +4222,14 @@ Tests: `tests/gameKit.test.js`.
 - `tools/insiders/`: Threads (owner token required), Bluesky (no auth) and Google News fetchers in the watch's `{author, text, timestamp, url}` shape, with a run-time dormancy check. Verified: Rapoport and Pelissero active on Bluesky; Schefter dormant there since 2024-11; Dellenger has zero posts; Garafolo and Thamel have no account. Threads can't be verified without the API.
 
 **Decision — convert attention into follows:**
-- `/follow` (`functions/follow.js`): link-in-bio page for TikTok's in-app browser. Standalone (no SPA script chain, no web fonts), tokens only, follow buttons for @sportstrata and @checkthetape_, latest clips linking out, site links tagged `utm_source=tiktok`, the D-214 email signup (new source bucket `follow`), and a visit beacon (`follow`, `follow-out:*`).
+- `/follow` (`functions/follow.js`): link-in-bio page for TikTok's in-app browser. Standalone (no SPA script chain, no web fonts), tokens only, follow buttons for @sportstrata (a second account, @checkthetape_, was removed 2026-12-02: it is the owner's separate project, never part of SportStrata), latest clips linking out, site links tagged `utm_source=tiktok`, the D-214 email signup (new source bucket `follow`), and a visit beacon (`follow`, `follow-out:*`).
 - `content/clips.json` + `tools/clips/` (validator, `add-clip.cjs`): the registry of posted clips. Only `https://www.tiktok.com/@<our account>/video/<id>` URLs pass; nothing embeds a player or hotlinks a video or thumbnail.
 - "Latest clips" rail: home (`#homeClips`, `js/clips.js`) and story pages (server-rendered in `functions/_stories.js`: the story's own clip, then clips about its teams). Empty registry = no rail, no placeholder.
 - Share cards: team pages (NFL, MLB, NBA, NCAAF) and game pages (NFL, NCAAF, MLB) now carry a per-page `/api/og` card and image alt text instead of the shared default; a fail-safe team/game/player page (ESPN blocked, D-176) names its kind in title and card instead of the site tagline. Helpers live in `functions/_shell.js` (`ogCardUrl`, `setOgImage`, `failSafeHead`), which stays import-free for its tests.
 
 **Guard:** `tests/heatMonitor.test.js` (a replay of the Rodgers spike from fixture feeds), `tests/insiders.test.js`, `tests/clips.test.js`, `tests/shareCards.test.js`.
 
-**Owner:** Threads needs an approved Meta app token (`THREADS_ACCESS_TOKEN`); Reddit needs a free script app (`REDDIT_CLIENT_ID`/`SECRET`); a pitch line for @checkthetape_ in `content/clips.json`; where the heat monitor runs (cron host) and how the clip pipeline reads its candidates.
+**Owner:** Threads needs an approved Meta app token (`THREADS_ACCESS_TOKEN`); Reddit needs a free script app (`REDDIT_CLIENT_ID`/`SECRET`); where the heat monitor runs (cron host) and how the clip pipeline reads its candidates.
 
 ## D-221 — The heat monitor runs every 10 minutes on GitHub Actions; candidates land on the `heat-feed` branch (2026-11-30)
 
@@ -4269,3 +4269,165 @@ Tests: `tests/gameKit.test.js`.
 **Decision:** two rules in `tools/heat/heat-core.cjs`. (1) `isLiveBroadcast(title)`: a show upload tagged as an alternate-broadcast highlight (`#…MNF/SNF/TNF…`, `#…onESPN2`, ManningCast, "on ESPN2") is not a mention. (2) `liveWindows(scoreboard)`: every game on ESPN's NFL scoreboard gives each team a window from 15 minutes before kickoff to 4 hours after; inside it, mentions of a `kind: 'team'` watch entry don't count. Player entries are unaffected, so an in-game injury or ejection still fires. The monitor now reads the scoreboard every run (it already did unless `--no-primetime`) and passes the windows to `detect`.
 
 **Guard:** `tests/heatMonitor.test.js`: a replay of the #287 inputs that fires without the rules (planted fault) and doesn't with them; each rule alone; another team's game and a finished game don't mute TB; a player injury mid-game still fires; window bounds.
+
+## D-225 — Video studio: data videos rendered from stories go public on sportstrata.cc; footage clips stay private for download (2026-12-01)
+
+**Context:** the owner moved clip making from Muse to Claude and asked for the videos on sportstrata.cc plus an admin dashboard to download chosen videos for social. The clips posted so far are presser, locker-room and show-segment footage (D-220's `/follow` pitch). Owner decision when asked (2026-12-01): "Both, kept separate": original data videos on public pages, footage in the dashboard only.
+
+**Why footage never goes public:** the footage belongs to teams, leagues and shows. Serving it from sportstrata.cc makes the site the host, so takedown notices land on the domain's Cloudflare account, and the YouTube channel was terminated in September for a reason that was most likely game footage (D-137). Footage is stored for the owner to download and post; the owner carries that risk on TikTok, not the site.
+
+**Decision:**
+- One R2 bucket bound as `VIDEOS` (`meta/<id>.json`, `videos/<id>.mp4`, `posters/<id>.jpg`). Git and Pages assets are wrong for video (25 MiB file cap, repo bloat).
+- `tools/videos/video-core.cjs`: `validateMeta` refuses footage marked public; `isPublic` requires `kind: data` separately, and `/media/<id>.(mp4|jpg)` (`functions/media/[[path]].js`) checks `isPublic` before streaming, so footage written public by hand still 404s. Byte-range (206) support so players can seek.
+- Key-gated admin API `functions/api/admin/videos/[[route]].js` (`ADMIN_KEY`, timing-safe, the `/api/stats` pattern): list, meta CRUD, upload, download as an attachment with the original bytes, named `sportstrata-<id>.mp4`.
+- `/admin/videos` (`functions/admin/videos.js`): standalone noindex page; the key lives in sessionStorage and goes out only as a header. Filter, multi-select download, copy captions, mark posted with the TikTok link, show/hide on site (data only), archive, delete, upload a clip.
+- Public `/videos` (ItemList) and `/videos/<id>` (VideoObject JSON-LD, link to the source story, TikTok link once posted). `/videos` is in the sitemap.
+- Data videos: `tools/videos/render-story.cjs` + `template.html`. A story's title, hero stat (count-up), first bars chart (8 rows max, highlight kept), dek and URL become a 15-22s vertical video, frame by frame in headless Chromium, encoded by ffmpeg (H.264 High, yuv420p, faststart, silent AAC so the owner adds a TikTok-library sound). Text only from the story, so every number already passed the story number checker. Inside TikTok's safe zone.
+- `.github/workflows/video-render.yml` runs `render-missing.cjs` after the share-links workflow (story is live), on demand, and daily as a fallback; it uploads through the admin API, so GitHub needs only `ADMIN_KEY`, no Cloudflare token.
+- Footage: `tools/videos/cut-clip.cjs` cuts a source file the owner has (vertical fit over a blurred fill, title burned in) and uploads it private. No downloader: pulling video from YouTube breaks its terms and is the pattern behind D-137.
+
+**Rejected:** D1 for the metadata (a second store for a few hundred rows R2 lists fine); Playwright's built-in screen recording (variable frame timing, webm); signed public URLs for footage (still public hosting).
+
+**Guard:** `tests/videos.test.js`: meta rules, every published story plans and puts no number on screen that isn't in its file, the admin API round trip (attachment, original bytes, 401/503/409/415/422), footage can't be made public by PUT or PATCH, media ranges and 404s, a planted fault (public footage written straight into the bucket is still never served or listed), page escaping, the admin page's noindex and textContent-only rendering, routes.
+
+**Owner:** create the bucket, bind `VIDEOS`, set `ADMIN_KEY` on Pages and as a GitHub Actions secret, redeploy (`tools/videos/RUNBOOK.md`).
+
+## D-226 — Video studio storage moves to Workers KV on the free plan; footage stays on the owner's computer (2026-12-01)
+
+**Context:** setting up D-225's R2 bucket, the owner asked for options that can't produce a charge by accident. R2 needs a card on file and bills past its free tier. As far as we know it has no spending cap. And `/media` sits outside the `/api/*` rate limiter, so a flood of requests could run up Class B reads. Owner chose (2026-12-01) "options 1 and 2": KV on the free plan, and no footage in the cloud.
+
+**Decision:**
+- `VIDEOS` is now a KV namespace. On the Workers Free plan an exceeded limit fails the call; nothing is billed and no card is needed. Worst case is videos not loading until the daily reset.
+- Footage is never uploaded: `validateMeta` accepts `kind: data` only, the dashboard lost its upload form, and `cut-clip.cjs` writes to a local folder with a `notes.json`. The owner cuts footage, so a cloud copy was only a duplicate.
+- Free-plan limits designed around: one `index` key holds all meta (KV lists are 1,000/day, so `/videos` never lists); public reads go through the edge Cache API (`caches.default`), and every byte range is cut from one cached copy (100,000 reads/day); uploads stop at 900 MB (`507`) of the 1 GB; files are capped at 24 MiB with a 6 Mbit/s encoder ceiling (KV value limit 25 MiB; the smoke job checks size); the render job deletes posted videos older than 60 days (`expired`); the upload client spaces writes and retries 429/5xx except 507 (KV allows one write per second to a key, and each call rewrites `index`).
+- Unchanged from D-225: the pages, the admin routes, the render pipeline, `isPublic` checked again in `/media`.
+
+**Limit:** this holds only on the Workers Free plan; on Workers Paid, KV overages bill. The run book's first setup step is checking the plan. Edge cache entries are per data center and dropped on writes only where the write ran, so an edit can take up to 60s (index) to show elsewhere, and a re-uploaded file under the same id up to a day; ids are per story, so in practice files never change.
+
+**Guard:** `tests/videos.test.js` (26) against a fake KV that throws on any `list` call: footage refused by PUT and PATCH, the 507 storage stop, the 413 size stop, retention, upload retry and spacing, no upload path in the dashboard or the cutter, and the planted fault now writes public footage straight into `index`.
+
+## D-227 — Data videos get scripts, team colors and motion; every scripted number passes the story checker (2026-12-01)
+
+**Context:** the first D-225 renders read as a slideshow of the story's own text. They had one ice accent for every team, an empty lower half, and a hero line that split NBA records ("7-1" became a big "7" over "-1 ..."). The owner asked for an ESPN-content-team pass and approved two items: fix the template, and add per-story video scripts whose numbers are checked like a story's.
+
+**Decision:**
+- `tools/videos/video-plan.cjs` builds the beat plan, and `video-core.cjs` keeps only meta rules. A script at `content/videos/<sport>/<slug>.json` (`hook`, `text`, `stat`, `rank`, `bars`, `columns` beats, max 6, max 30s, first beat a hook, `*word*` highlights) replaces the story-derived beats. Without a script the plan comes from the story as before: title, hero stat, first `bars` chart, dek.
+- `checkScript` runs `story-core.checkStory` over every string and number in the script, chart values and ranks included, against the story's `.facts.json`, so a hook can't carry a number the story couldn't. `tools/videos/check-scripts.cjs` is the CLI. A script whose story was unpublished is skipped, not failed.
+- Scripts live outside `content/<sport>/stories/**` so the stories automerge fence and Muse's lane are untouched.
+- Team color comes from the site's own fenced team-color tables (NFL, NBA, MLB), lifted until it reads at 4:1 on ink (tint the primary before falling back to the secondary, so the 76ers stay blue). There is a team watermark, a moving glow, counting numbers, growing bars and columns, a rank dot grid, a source line ("Data: ESPN · every number sourced") and a follow outro.
+- The hero split now matches a record or score as one unit before any lone number.
+- The smoke job checks every script and renders each scripted story plus one unscripted chart story.
+
+**Guard:** `tests/videos.test.js` covers the record split regression, the contrast of every team accent, an on-screen-number check for every unscripted published story, every committed script, script shape rules, and a planted fault: a script hook saying "31", a changed chart value or a changed rank is each refused.
+
+## D-228 — Videos go on the site: story-page player, a "Latest videos" rail fed by the video index, a video sitemap (2026-12-01)
+
+**Context:** after D-225-D-227 the data videos were live at `/videos`, but nothing linked there. The "Latest clips" rail (D-220) read a hand-kept `content/clips.json` that was still empty, so it showed nothing. The owner approved items 1-4 of the follow-up plan on 2026-12-01.
+
+**Decision:**
+- A story's own video plays near the top of its page, between the byline and the body. It plays only when tapped (`preload="none"`, no autoplay), so a reader who skips it downloads only the poster.
+- One rail, `tools/videos/rail.cjs` (mirrored in `js/clips.js`), fed by the public entries of the KV index. It runs on home, every sport landing, every team page (that team's videos first, then the newest in the sport) and under every story. `/follow` uses the same list, with posted videos linking to their TikTok post. Hiding, archiving or deleting a video in `/admin/videos` takes it off every surface, and marking it posted turns its `/follow` card into a TikTok link.
+- `content/clips.json`, `tools/clips/` and `add-clip.cjs` are removed: there was nothing in them to migrate.
+- Rail cards link to our own watch page, not TikTok, except on `/follow`. This changes the plan as first described to the owner: a reader on the site who taps a poster expects to watch it there, and the watch page carries the TikTok link.
+- `/media/videos.json` is the browser's list: page-safe fields only, never caption or notes, cached 5 minutes. `/media/` is network-only in the service worker, so an mp4 never lands in its cache.
+- `/videos/sitemap.xml` is a Google video sitemap of the watch pages only, where the video is the main content, and is listed in `robots.txt`. Story pages are not listed as video pages.
+- "Videos" is added to the home nav, the mobile menu and the footer.
+
+**Guard:** `tests/videoRail.test.js` (18 tests) covers the field allowlist, picking order and NBA alias matching, a browser/edge render match, the story player (never autoplays, sits before the body), and `/follow`. The planted fault puts hidden, archived and footage entries in the index and checks that none reaches the rail, the sitemap or the JSON list.
+
+## D-229 — Muse writes a video script with every story; scripts auto-merge beside their story, and a changed script re-renders (2026-12-02)
+
+**Context:** D-227 made scripted videos much better than ones built from the story text, but only Claude wrote scripts, by hand, a few a week, while Muse publishes 15-20 stories a week. The owner approved item 5 of the D-228 follow-up plan on 2026-12-02: have Muse write a script with each story.
+
+**Decision:**
+- `tools/stories/PLAYBOOK.md` gains *Video scripts*: one per story at `content/videos/<sport>/<slug>.json`, in the same PR, with the beat types and limits, how to write a hook, and a "Video hook" line in the PR body. Muse's standing authorization widens to exactly those files.
+- The auto-merge gate (`automerge-check.cjs`) accepts a script only when its story (same sport and slug) is added, changed or removed in the same PR. A script on its own, for another story, renamed, or under a non-story sport waits for the owner. An unpublish PR may delete the script beside the story.
+- CI runs `node tools/videos/check-scripts.cjs`. A script with a number outside the story's facts, or an off-limits topic, fails CI and so blocks the whole PR, story included. The playbook says so: if the best video can't be built from the story's facts, ship the story without a script.
+- `render-missing.cjs` re-renders a video that is still `ready` when its script was committed after the video's `uploadedAt`, by git log date; the render job now checks out full history. Posted videos are never redone, because the TikTok post already shows the old cut, and archived ones were dropped on purpose. The owner's visibility and notes carry over. A script merged on its own triggers the render job on push.
+- No change to the order of events: auto-merge → Share Links → Video Render, so a script that lands with its story is there for the first render.
+
+**Guard:** `tests/storyAutomerge.test.js` (a script beside its story merges; a planted fault puts a script alone, for another story, renamed, or outside the fence, and each waits; unpublish may delete a script; CI runs the checker). `tests/videos.test.js` covers `pickStale` (only a ready video older than its script), `keepOwnerFields`, and a planted fault where a script naming an off-limits topic is refused.
+
+## D-230 — A Claude Code story desk drafts stories and video scripts when Muse doesn't (2026-12-02)
+
+**Context:** on 2026-12-02 the owner reported that Muse is changing its limits and can no longer be counted on to run consistently. Muse was the only source of stories, and under D-229 the only writer of video scripts. Asked whether the replacement should write scripts only or also draft stories, the owner chose both ("yes build it, and have it draft stories too").
+
+**Decision:**
+- A scheduled Claude Code routine runs daily at 10:00 ET, after Muse's 08:00 window. Its run book is `tools/stories/DESK.md`, and `PLAYBOOK.md` applies to it in full.
+- For each in-season sport Muse didn't cover that day, it drafts stories with their scripts. A sport counts as covered if a `stories/` PR was opened today for it, or `main` has a story in it dated today. It also writes scripts for stories published in the last 3 days that have none, in one scripts-only PR.
+- Muse's work always wins, and the desk never touches a Muse or owner PR. Every runner posts as the same GitHub account, so everything the desk writes is signed `**Story desk**`, and Muse's playbook now leaves PRs with that signature alone.
+- The auto-merge gate accepts a script whose story is published on `main` (in its `index.json` at the PR head) and dated within 7 days, as well as a script beside its story in the same PR. A script for an unpublished or older story, or a script deleted without its story, waits for the owner. After a scripts-only merge the workflow dispatches Video Render itself, because a GITHUB_TOKEN merge fires no push workflow.
+- The story desk is now the most likely daily source of stories. The owner audits after publish exactly as before; unpublishing is still a PR deleting the story.
+
+**Guard:** `tests/storyAutomerge.test.js` covers a scripts-only PR for published, recent stories (it merges and reports its script count). A planted fault checks that a script for an old or unpublished story, or a script deleted on its own, waits. A third test checks that the workflow dispatches the render after a scripts-only merge.
+
+## D-231 — A video opens as a full-screen swipe feed (2026-12-02)
+
+**Context:** Every video surface (the rail, the story-page player's "Video page" link, the `/videos` grid) opened `/videos/<id>`: one video beside its title, then a dead end. The owner wants it to feel like YouTube Shorts or TikTok, scrolling video to video.
+
+**Decision:** `/videos/<id>` renders a full-screen vertical feed (`functions/_videoFeed.js`):
+- The clicked video comes first, then the rest of its sport newest first, then every other sport (`rail.feedOrder`, 30 at most), then a "You're caught up" card linking to the stories.
+- Scroll snapping on the page, one video per screen. Whichever slide is 60% on screen plays, muted, looping. "Tap for sound" turns sound on for the rest of the feed. A tap on the video pauses it. Desktop gets up/down buttons and arrow/j/k/space/m keys.
+- Only the visible video and the next two load; the rest download nothing until reached.
+- The address bar, title and canonical follow the visible video (`history.replaceState`), so a shared link opens that video.
+- With `prefers-reduced-motion`, nothing starts until tapped.
+- Search engines still see one page per video: the server sends that video's title, canonical, `og:video` and `VideoObject` JSON-LD, its slide carries the only `h1`, and it plays with native controls before the script runs.
+- The script is plain ES5, inline, for TikTok's and Instagram's in-app browsers. The feed is always dark (text on video), so it skips the theme switch.
+
+**Guard:** `tests/videoRail.test.js` (feed order; the requested video is the h1 and the only one with a `src`; later ones are `data-src`; no autoplay attribute; the script parses and is ES5 only); `tests/videos.test.js` (a hostile title is escaped).
+
+## D-232 — The desk brief opens with an automation watchdog; the story desk leaves a run log (2026-12-02)
+
+**Context:** the story desk, the story auto-merge and Video Render now run with nobody watching, and one already failed without a sound: auto-merged stories never got a video until #301, because a workflow dispatched with GITHUB_TOKEN fires no `workflow_run`. The owner asked (2026-12-02) for the daily desk brief to check three things every morning and lead with the gaps: did the story desk run yesterday, does every story published in the last 2 days have a public video, and is any `stories/*` PR stuck open with green CI.
+
+**Decision:**
+- `tools/desk/watchdog.cjs` answers the three, one line each (✅ / ❌ / ⚠️ for "couldn't tell"). The desk run (`tools/desk/RUNBOOK.md`, new step 0) runs it first and copies its lines into a **Watchdog** section above **Needs you**; every ❌ is repeated under Needs you. All three lines always print, so a check that couldn't run reads ⚠️, never as a pass.
+- **Story desk:** a zero-story run left nothing on GitHub, so "quiet day" and "never started" looked the same. `tools/stories/DESK.md` now posts one signed comment every run, even an empty or failed one, on a monthly `[story-desk] Run log — YYYY-MM` issue (label `story-desk`). The watchdog looks for yesterday's entry, or failing that a PR signed that day. Until any run-log issue exists, silence is ⚠️.
+- **Videos:** published = in the sport's `index.json`, timed by when the `.md` reached `main` (`git log --first-parent --diff-filter=A`); window 48 hours; a story merged under 3 hours ago is still rendering (Share Links waits for the page to go live). Compared against the public `/media/videos.json`, since the desk run has no `ADMIN_KEY`, so a video the owner hid reads as "missing or hidden". A shallow clone falls back to story dates.
+- **Stuck PRs:** open, not a draft, on a `stories/` branch, its latest `SportStrata CI` run on the head commit succeeded over an hour ago, and no "Not auto-published" comment since that run. A refusal after the green run means the gate answered: listed as waiting for the owner. A refusal from before it was about an older commit and doesn't excuse the PR.
+- GitHub reads go through `gh api` and fall back to unauthenticated REST (the repo is public); no credential is looked for.
+
+**Guard:** `tests/deskWatchdog.test.js` (15, in the integrity audit's planted-fault set): ET dates, both ways the desk run counts, signatures quoted mid-body don't count; planted faults for a missed desk run, a story with no public video, and a green PR the gate never answered; the 3-hour grace, the 48-hour window and the shallow-clone fallback; refusal timing both ways; red, running, draft, non-story and fresh PRs skipped; unknown never renders as a pass; the run books carry the step, the section order and the run log.
+
+## D-233 — Per-video taps on /follow; no link anywhere in a TikTok post; /api/stats and the Monday brief rank videos and stories (2026-12-02)
+
+**Context:** the owner asked which videos bring people to the site, by giving each video's link back its own id (`utm_content` or similar), recording it, and ranking videos and stories weekly so the desks can favor the angles that work. The link back was the story's full URL on the end card and in the caption. A TikTok caption is not a link, and the owner added (same day) that links in TikTok posts don't work and get the post held back from distribution. So no post carries a link, and the bio page, `/follow`, is the one way in.
+
+**Decision:**
+- **No link in a post.** Captions are the hook (or title) plus hashtags; the end card says "Link in bio" above "Follow @sportstrata". `checkScript` refuses a script with a URL or web address anywhere, caption included, and `PLAYBOOK.md` says so. A still-`ready` video whose caption carries a URL is re-rendered once without it; posted ones are never redone.
+- **Per-video attribution on `/follow`.** Each card there opens its story through `/v/<code>?from=bio`. The code is 6 base-36 characters, FNV-1a of the video id (`video-core.linkCode`), computed and never stored. This reverses D-228's "posted videos link to their TikTok post" on that page: a visitor there just came from TikTok, and sending them back counted nothing.
+- `/v/<code>` (`functions/v/[code].js`) logs one `page_views` row, view `vlink:<code>:bio` (plain `vlink:<code>` for any other arrival), sport the video's, seq NULL, then 302s to the story with `utm_source=tiktok&utm_medium=bio|video&utm_content=<code>`. Server-side, so no migration and no new beacon field. `no-store`, `noindex`, disallowed in `robots.txt`; known bots and previews are forwarded but not logged. A hidden video still forwards (its story is public); an unknown code goes to `/videos`.
+- `/api/track` refuses `vlink:` views, so only the route writes them. `bySport` and `daily` exclude them; the entry queries already do (seq NULL).
+- `/api/stats` adds `videos` (per video: taps, bio vs other, posted or not, its story's views, entries and TikTok entries; ranked by taps, then TikTok entries; only codes a video in the KV index owns), `storiesByEntries`, and per-story `tiktokEntries` (story-page entries with channel `tiktok`, read from the `story:<slug>` view because `entry_path` is cut at 64 characters).
+- The Monday desk brief's "For Muse" line becomes a **For the desks** section from `?days=7`: top videos, top stories, and the angle ranking, ranks only. `PLAYBOOK.md` (so Muse and the story desk both) reads it when choosing between angles that both hold up, never to rescue a weak one.
+
+**Limit:** this counts people who come in through the bio page and tap a video's card. Someone who searches for SportStrata or opens the site directly after watching still reads as direct or search, and TikTok's own per-post numbers stay in TikTok's app.
+
+**Guard:** `tests/videoLinks.test.js` (code shape, no collision across published stories; no caption or beat of any published story carries a link and the end card reads "Link in bio"; a tap is logged once and forwarded with the right tags, bio told apart, hidden videos still forward; planted faults: a script with a link in its caption or a beat is refused, an unknown or malformed code logs nothing, a bot is never counted). `tests/statsRoute.test.js` (taps never count as views or entries, ranking order and the bio split; planted fault: a tap for a code no video owns names nothing; the track route refuses `vlink:`). `tests/videos.test.js` (a ready video with a URL in its caption is redone once, a posted one never). Both new-check files joined the integrity audit's planted-fault set.
+
+## D-234 — A weekly video post queue; no TikTok API posting (2026-12-02)
+
+**Context:** posting was the owner's last manual step: download from `/admin/videos`, copy the caption, post by hand. The owner asked for a queue following the Stories share queue (D-179/D-200), and for a plain answer on whether TikTok's Content Posting API makes direct posting realistic, without building it.
+
+**Decision:**
+- Video Render's render job writes what it uploaded (`render-missing.cjs --queue`, a re-render marked `rerender`). `tools/videos/post-queue.cjs` turns the public, still-`ready` ones into one comment: poster, a **Download the video** link, the caption and hashtags in a fenced copy block (no link, D-233), the story link, and the mark-posted step. `tools/stories/share-queue.sh` files it on the week's **🎬 Video post queue** issue (label `video-queue`) through new `QUEUE_*` overrides; unset, it is still the stories queue. As with stories, a new week's queue closes last week's. The step runs even when one render failed, so whatever uploaded is still queued.
+- `/media/<id>.mp4?download=1` adds `Content-Disposition: attachment` with the dashboard's file name, so a phone saves the file in one tap. It is the same public file the site already serves; `isPublic` is still checked first. The repo is public, so the queue carries only what the site already shows publicly.
+- **No API posting.** TikTok's Content Posting API (docs read 2026-12-02, updated 2026-11-25/30): content from an unaudited client is `SELF_ONLY`, and the posting account must itself be private. The audit is what lifts that. The Content Sharing Guidelines list "a utility tool to help upload contents to the account(s) you or your team manages" as not acceptable intended use, require a preview, express consent, a privacy choice the user makes with no default, and editable captions before each post, and say integrations should not add branding, a watermark, a link or promotional text to shared content. Our videos carry the SportStrata brand by design. An app that posts only to @sportstrata is the excluded case, so the audit is not a realistic path, and private-only posting is useless for reach. Posting stays manual.
+
+**Guard:** `tests/videoPostQueue.test.js` (the batch carries the download link, poster, caption block, story and mark-posted step; a re-render is marked a new cut; planted fault: a private, posted, archived or non-data video is never queued; backticks can't break the copy block; the CLI and the workflow wiring; the queue script files under `video-queue` and closes an older week). `tests/videos.test.js` (`?download=1` sets the attachment header for a public video and still 404s a private one).
+
+## D-235 — Each strong heat candidate gets a clip brief with a sourced stat line (2026-12-02)
+
+**Context:** the owner's @sportstrata pitch is presser and locker-room clips plus what the data says. The heat monitor (D-220/D-221) already finds moments that are spreading and alerts the owner's phone (D-223), with the headline, source families and show uploads. The owner asked for each strong candidate to become a short brief: what happened, why it's spreading, where the footage is (show and segment), and the matching stat line from our data with its source. The footage stays the owner's to cut locally; nothing downloads or rips video.
+
+**Decision:**
+- `tools/heat/clip-brief.cjs` runs in the heat workflow after detection and before the alert, and writes `brief` into each strong candidate. **Strong:** 3+ independent source families, or a show segment is already uploaded (the footage exists).
+- **Why it's spreading:** the families in plain words, the window, a Google Trends spike, the show that aired it, the mention count.
+- **Footage:** the show's own upload, segment uploads first; a full-show VOD is flagged "find the moment in it"; with none, the search hints. Links only. The brief closes with "cut it from your own copy; never download or re-upload". No transcript, timestamp scraping or download of any kind.
+- **Stat line:** NFL and NCAAF players resolve through ESPN search to exactly one athlete with that exact name in the league; two or none gives no stat line and says why (no game log is read for an ambiguous name). The regular-season game log (`common/v3 … athletes/{id}/gamelog`) gives games, counting stats summed from the per-game rows (never a rate) and the last game's line. Teams get their ESPN record; a coach gets its team's record only when its watch-list entry carries `team`. Every line cites its ESPN route. Checked live 2026-12-02: Aaron Rodgers' summed line (220/361, 2,241 yds, 16 TD, 6 INT) matched ESPN's own regular-season totals exactly.
+- ESPN is read directly from the GitHub runner (ESPN answers GitHub, D-213), not through `js/config.js` in a VM: the parsing is a few lines and the step has a 3-minute budget inside a 10-minute cadence. The summed season line is labeled as summed. NFL player pages are keyed by Sleeper id, so the brief links ESPN's route, not a SportStrata page.
+- The alert shows the brief in place of the bare show list. `heat-feed` gets `briefs.jsonl`. The step is `continue-on-error`: a brief that can't be built never stops the alert.
+
+**Guard:** `tests/clipBrief.test.js` (strong rule; the spreading line; footage order and full-show flag; game-log sums leave out preseason and rates and read comma numbers; a sourced player line; planted fault: two same-name NFL athletes, none, or a near-name gives no stat line and reads no game log; a failing source is a reason, never a throw; team and coach records; season boundaries in ET; only strong candidates get a brief, and the alert links footage and never offers a download; feed text stays defused; the workflow builds briefs before the alert and can't fail on them). In the integrity audit's planted-fault set.
+
+**Addendum (2026-12-02):** the watch list's coaches got their teams, each confirmed against ESPN's 2026 coach assignments for all NFL and college teams (core API `seasons/2026/teams/{id}/coaches`), not news copy: McCarthy PIT, Monken CLE, Steichen IND, Belichick UNC, Sanders COLO, Kiffin LSU, Franklin VT, Day OSU, Smart UGA. Brian Kelly holds no head-coaching job in ESPN's 2026 records and keeps no team. College records are read by ESPN team id (`teamId`), because college abbreviations collide (`teams/OSU` answers as Ohio State Newark), and a record is refused when the abbreviation ESPN returns doesn't match the entry's. `heat-core` carries `teamId` through to the candidate. Guard: `tests/clipBrief.test.js` (college by id, no lookup by a bare college abbreviation, a planted fault where an id answers as another team, and every college coach with a team carries an id).

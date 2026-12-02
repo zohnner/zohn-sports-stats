@@ -77,6 +77,20 @@ Google News), Sam Darnold (remarks: Google News + a Rich Eisen segment) and
 Daniel Jones (signed: CBS + Google News). Rapoport's Bluesky had the Jones signing
 the same hour.
 
+**Clip briefs (D-235):** `tools/heat/clip-brief.cjs` gives each strong candidate (3+ source
+families, or a show segment already uploaded) a `brief`: what happened, why it's spreading (the
+families in plain words, the pace, any show that aired it), where the footage is (segment uploads
+first, a full-show VOD flagged "find the moment", else search hints), and a stat line. Players
+(NFL, NCAAF) resolve by exact name to exactly one ESPN athlete in the league, then the regular-season
+game log gives games, counting stats summed from the per-game rows and the last game's line; teams
+get their record; a coach gets its team's record only when the watch-list entry has `team`, and a
+college one also `teamId` (ESPN's id: college abbreviations collide, `OSU` answers as Ohio State
+Newark), checked against the abbreviation ESPN returns. Every
+stat line names its ESPN route. An ambiguous name, a missing source or a timeout gives "none" and
+the reason, never a guess. The alert renders the brief in place of the bare show list; the
+`heat-feed` branch gets `briefs.jsonl`. The step is `continue-on-error`, so the alert goes out even
+when ESPN doesn't answer. Footage is only ever linked: cut it from your own copy.
+
 ## 2. Show tier — `tools/scan-registry/shows.json`
 
 The Pat McAfee Show, The Rich Eisen Show, The Herd with Colin Cowherd and The Dan

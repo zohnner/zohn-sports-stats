@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-02-hubbard-198-yards-3-touchdowns-panthers",
+      "title": "Chuba Hubbard ran for 198 yards and 3 TDs, both career highs, in a 38-20 win",
+      "dek": "Only 25 regular-season games since 1999 have had at least 198 rushing yards and 3 rushing touchdowns, and 2 of them came in Week 12.",
+      "date": "2026-12-02",
+      "season": 2026,
+      "week": 12,
+      "teams": [
+        "CAR",
+        "TB"
+      ],
+      "players": [],
+      "hero_stat": "198 rushing yards and 3 TDs, the 25th such regular-season game since 1999",
+      "url": "/nfl/stories/2026-12-02-hubbard-198-yards-3-touchdowns-panthers",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-11-26-corum-184-rams-fifth-straight-win",
       "title": "Blake Corum ran for 184 yards as the Rams won a 5th straight, 26-13",
       "dek": "Corum's 184 yards are the 2nd-most by any player in a game this season, and the Rams ran for a season-high 241 while Matthew Stafford threw for a season-low 140.",

@@ -70,6 +70,15 @@ jobs:
             require("fs").appendFileSync(process.env.GITHUB_STEP_SUMMARY, lines.join("\n") + "\n");
           '
 
+      # D-235: a clip brief (why it's spreading, footage, stat line) for each
+      # strong candidate, written into the report the alert reads. Never fails
+      # the run: a brief that can't be built leaves the alert as it was.
+      - name: Add clip briefs
+        if: ${{ !inputs.dry_run }}
+        continue-on-error: true
+        timeout-minutes: 3
+        run: node tools/heat/clip-brief.cjs .heat/report.json --out .heat/briefs.jsonl
+
       - name: Save state
         if: ${{ !inputs.dry_run }}
         uses: actions/cache/save@v4
@@ -102,6 +111,7 @@ jobs:
           fi
           cp .heat/candidates.json "$FEED/latest.json"
           cat .heat/candidates.jsonl >> "$FEED/candidates.jsonl"
+          if [ -s .heat/briefs.jsonl ]; then cat .heat/briefs.jsonl >> "$FEED/briefs.jsonl"; fi
           cd "$FEED"
           git add -A
           git commit -q -m "heat: $n candidate(s) at $(date -u +%Y-%m-%dT%H:%MZ)"

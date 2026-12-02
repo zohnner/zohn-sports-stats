@@ -1,0 +1,17 @@
+{
+  "story": "nfl/2026-11-26-corum-184-rams-fifth-straight-win",
+  "team": "LAR",
+  "teamName": "Los Angeles Rams",
+  "caption": "Blake Corum nearly doubled his season high. The Rams ran for 241.",
+  "beats": [
+    { "type": "hook", "text": "Blake Corum's season high was *100* yards. Then Wednesday happened." },
+    { "type": "stat", "kicker": "Blake Corum vs. Green Bay", "value": "184", "label": "rushing yards on 32 carries" },
+    { "type": "columns", "title": "Rams rushing yards by week", "hi": 10, "points": [
+      { "label": "W1", "value": 122 }, { "label": "W2", "value": 163 }, { "label": "W3", "value": 116 },
+      { "label": "W4", "value": 106 }, { "label": "W5", "value": 77 }, { "label": "W6", "value": 92 },
+      { "label": "W7", "value": 199 }, { "label": "W8", "value": 129 }, { "label": "W9", "value": 124 },
+      { "label": "W10", "value": 202 }, { "label": "W12", "value": 241 }
+    ] },
+    { "type": "text", "text": "Rams win *26-13*. That's 5 straight." }
+  ]
+}

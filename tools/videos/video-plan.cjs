@@ -1,0 +1,311 @@
+// Story -> video plan (D-227). A plan is a list of beats the template draws
+// one after another. With a script (content/videos/<sport>/<slug>.json) the
+// beats come from the script; without one they come from the story itself.
+//
+// Accuracy: a script's every number goes through the story number checker
+// (story-core checkStory) against the story's own .facts.json, so a video can
+// say it differently from the article but can't say anything the facts don't
+// back. A story with no script only reuses text the checker already passed.
+//
+// Beat types: hook {text}, text {text}, stat {value, label?, kicker?},
+// rank {rank, of, label}, bars {title, rows:[{label, value, display?, hi?}]},
+// columns {title, points:[{label, value}], hi?}. An outro is always added.
+// Wrap words in *asterisks* to draw them in the team color.
+const fs = require('node:fs');
+const path = require('node:path');
+const storyCore = require('../stories/story-core.cjs');
+const core = require('./video-core.cjs');
+
+const ROOT = path.join(__dirname, '..', '..');
+const INK = '#070b16';
+const ICE = '#4cc9f0';
+
+// ---- team colors: read from the site's own fenced tables, one source of truth
+const COLOR_FILES = { nfl: 'js/nfl.js', nba: 'js/config.js', mlb: 'js/mlb.js' };
+const ENTRY_RE = /['"]?([A-Z]{2,4})['"]?\s*:\s*(?:\{\s*primary:\s*'(#[0-9A-Fa-f]{6})'(?:\s*,\s*secondary:\s*'(#[0-9A-Fa-f]{6})')?(?:[^}\n]*?name:\s*'([^']+)')?|'(#[0-9A-Fa-f]{6})')/g;
+const colorCache = {};
+
+function teamColors(sport, root = ROOT) {
+    if (colorCache[sport]) return colorCache[sport];
+    const out = {};
+    const file = COLOR_FILES[sport];
+    if (file) {
+        let src = '';
+        try { src = fs.readFileSync(path.join(root, file), 'utf8'); } catch (_) { /* no table */ }
+        const m = /ss-team-colors:start[^\n]*\n([\s\S]*?)ss-team-colors:end/.exec(src);
+        if (m) for (const e of m[1].matchAll(ENTRY_RE)) out[e[1]] = { primary: e[2] || e[5], secondary: e[3] || null, name: e[4] || null };
+    }
+    return (colorCache[sport] = out);
+}
+
+function luminance(hex) {
+    const c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+}
+const contrast = (a, b) => { const [x, y] = [luminance(a), luminance(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+function mixWhite(hex, t) {
+    const ch = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+    return '#' + ch.map(v => Math.round(v + (255 - v) * t).toString(16).padStart(2, '0')).join('');
+}
+
+// A team color that reads on the ink background. Keep the primary's hue if a
+// light tint will do (76ers blue stays blue), then the secondary, then a stronger tint.
+function readableAccent(primary, secondary) {
+    const hex = c => c && /^#[0-9a-fA-F]{6}$/.test(c);
+    const ok = c => hex(c) && contrast(c, INK) >= 4;
+    if (!hex(primary)) return ok(secondary) ? secondary : ICE;
+    if (ok(primary)) return primary;
+    for (const t of [0.1, 0.2, 0.3]) { const c = mixWhite(primary, t); if (ok(c)) return c; }
+    if (ok(secondary) && luminance(secondary) < 0.85) return secondary;
+    for (const t of [0.4, 0.5, 0.6, 0.7, 0.8]) { const c = mixWhite(primary, t); if (ok(c)) return c; }
+    return ICE;
+}
+const onAccent = hex => (luminance(hex) > 0.4 ? INK : '#ffffff');
+
+// ---- source line from the facts file's routes
+const SOURCE_LABELS = [
+    [/espn\.com/, 'ESPN'], [/statsapi\.mlb\.com/, 'MLB Stats API'], [/baseballsavant/, 'Baseball Savant'],
+    [/nflverse/, 'nflverse'], [/sleeper/, 'Sleeper'], [/basketball-reference/, 'Basketball-Reference'],
+    [/pro-football-reference/, 'Pro-Football-Reference'], [/sportstrata\.cc/, 'SportStrata'],
+];
+function sourceLine(factsDoc) {
+    const names = [];
+    for (const f of (factsDoc && factsDoc.facts) || []) {
+        const hit = SOURCE_LABELS.find(([re]) => re.test(String(f.source || '')));
+        const name = hit ? hit[1] : null;
+        if (name && !names.includes(name)) names.push(name);
+    }
+    return names.length ? `Data: ${names.slice(0, 3).join(', ')} · every number sourced` : 'Every number sourced at sportstrata.cc';
+}
+
+// ---- values
+const RECORD_RE = /^(\d{1,3}(?:-\d{1,3}){1,2})$/;
+const NUM_VALUE_RE = /^([+\-−–]?)(\d[\d,]*(?:\.\d+)?)(%?)$/;
+
+// "58" counts up; "7-1" or "26-13" shows as one unit; anything else is text.
+function displayValue(raw) {
+    const s = String(raw).trim();
+    const m = NUM_VALUE_RE.exec(s);
+    if (m) {
+        const digits = m[2];
+        return { text: s, count: Number(digits.replace(/,/g, '')) * (m[1] && m[1] !== '+' ? -1 : 1), decimals: (digits.split('.')[1] || '').length, grouped: digits.includes(','), plus: m[1] === '+', suffix: m[3] };
+    }
+    return { text: s, count: null };
+}
+
+// Lead stat out of a hero_stat line, keeping records and scores whole: the
+// record form is tried first at each position, so "7-1" never splits into "7" and "-1".
+// "No unbeaten team remains; best records are 7-1" -> kicker "...best records are", value "7-1".
+const HERO_RE = /^(.*?)(?<![\w.])(\d{1,3}(?:-\d{1,3}){1,2}(?![\w.])|[+\-−–]?\d[\d,]*(?:\.\d+)?%?(?![\w.]))(.*)$/;
+function heroBeat(heroStat, kicker) {
+    const s = String(heroStat || '').trim();
+    const m = HERO_RE.exec(s);
+    if (!m) return { type: 'text', text: s };
+    let label = m[3].replace(/^[\s,;:—–-]+/, '').split(';')[0].trim();
+    if (words(label) > LIMITS.labelWords) label = label.split(',')[0].trim();
+    const pre = m[1].replace(/[\s,;:—–-]+$/, '').trim();
+    return { type: 'stat', value: m[2], label, kicker: pre || kicker || '' };
+}
+
+// ---- durations
+const words = s => String(s || '').replace(/\*/g, '').trim().split(/\s+/).filter(Boolean).length;
+const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
+function beatLength(b) {
+    switch (b.type) {
+        case 'hook': return clamp(1.6 + words(b.text) * 0.28, 2.4, 4.2);
+        case 'text': return clamp(1.6 + words(b.text) * 0.26, 2.4, 4.0);
+        case 'stat': return 3.4 + (words(b.label) > 6 ? 0.6 : 0);
+        case 'rank': return 3.8;
+        case 'bars': return clamp(2.6 + b.rows.length * 0.35, 3.2, 5.4);
+        case 'columns': return clamp(2.8 + b.points.length * 0.16, 3.4, 5.6);
+        case 'outro': return 2.8;
+        default: return 3;
+    }
+}
+
+// ---- script validation
+const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 30 };
+const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns'];
+
+function scriptShapeProblems(script) {
+    const p = [];
+    if (!script || typeof script !== 'object') return ['script must be an object'];
+    if (!Array.isArray(script.beats) || !script.beats.length) return ['beats must be a non-empty list'];
+    if (script.beats.length > LIMITS.maxBeats) p.push(`at most ${LIMITS.maxBeats} beats (the outro is added for you)`);
+    if (script.beats[0].type !== 'hook') p.push('the first beat must be a hook');
+    if (script.team !== undefined && !/^[A-Z0-9]{2,5}$/.test(script.team)) p.push('team must be an abbreviation like TEN');
+    if (script.teamName !== undefined && (typeof script.teamName !== 'string' || script.teamName.length > 40)) p.push('teamName must be short text');
+    if (script.caption !== undefined && (typeof script.caption !== 'string' || script.caption.length > 300)) p.push('caption must be text, 300 chars max');
+    const str = (v, n) => typeof v === 'string' && v.trim() && words(v) <= n;
+    script.beats.forEach((b, i) => {
+        const at = `beats[${i}] (${b && b.type})`;
+        if (!b || !TYPES.includes(b.type)) { p.push(`${at}: type must be one of ${TYPES.join('/')}`); return; }
+        if (b.type === 'hook' && !str(b.text, LIMITS.hookWords)) p.push(`${at}: text required, ${LIMITS.hookWords} words max`);
+        if (b.type === 'text' && !str(b.text, LIMITS.textWords)) p.push(`${at}: text required, ${LIMITS.textWords} words max`);
+        if (b.type === 'stat') {
+            if (typeof b.value !== 'string' || !b.value.trim() || b.value.length > 9) p.push(`${at}: value is a short string like "58" or "7-1"`);
+            if (b.label !== undefined && !str(b.label, LIMITS.labelWords)) p.push(`${at}: label ${LIMITS.labelWords} words max`);
+            if (b.kicker !== undefined && !str(b.kicker, LIMITS.kickerWords)) p.push(`${at}: kicker ${LIMITS.kickerWords} words max`);
+        }
+        if (b.type === 'rank') {
+            if (!Number.isInteger(b.of) || b.of < 2 || b.of > 40) p.push(`${at}: of must be a whole number 2-40`);
+            if (!Number.isInteger(b.rank) || b.rank < 1 || b.rank > b.of) p.push(`${at}: rank must be 1..of`);
+            if (!str(b.label, LIMITS.labelWords)) p.push(`${at}: label required, ${LIMITS.labelWords} words max`);
+        }
+        if (b.type === 'bars') {
+            if (!str(b.title, LIMITS.titleWords)) p.push(`${at}: title required`);
+            if (!Array.isArray(b.rows) || b.rows.length < 2 || b.rows.length > 8) p.push(`${at}: 2-8 rows`);
+            else b.rows.forEach((r, j) => {
+                if (!r || typeof r.label !== 'string' || !r.label || r.label.length > LIMITS.rowLabel) p.push(`${at}.rows[${j}]: label required, ${LIMITS.rowLabel} chars max`);
+                if (!r || typeof r.value !== 'number' || !Number.isFinite(r.value)) p.push(`${at}.rows[${j}]: value must be a number`);
+            });
+            if (Array.isArray(b.rows) && b.rows.filter(r => r && r.hi).length > 1) p.push(`${at}: highlight one row at most`);
+        }
+        if (b.type === 'columns') {
+            if (!str(b.title, LIMITS.titleWords)) p.push(`${at}: title required`);
+            if (!Array.isArray(b.points) || b.points.length < 3 || b.points.length > 17) p.push(`${at}: 3-17 points`);
+            else b.points.forEach((r, j) => {
+                if (!r || typeof r.label !== 'string' || r.label.length > 6) p.push(`${at}.points[${j}]: label required, 6 chars max`);
+                if (!r || typeof r.value !== 'number' || !Number.isFinite(r.value)) p.push(`${at}.points[${j}]: value must be a number`);
+            });
+            if (b.hi !== undefined && (!Number.isInteger(b.hi) || !Array.isArray(b.points) || b.hi < 0 || b.hi >= b.points.length)) p.push(`${at}: hi must be a point index`);
+        }
+    });
+    return p;
+}
+
+// Every number a script puts on screen, as text the story checker can read.
+function scriptText(script) {
+    const parts = [];
+    const add = v => { if (v !== undefined && v !== null && v !== '') parts.push(String(v).replace(/\*/g, '')); };
+    add(script.teamName);
+    add(script.caption);
+    for (const b of script.beats || []) {
+        add(b.text); add(b.value); add(b.label); add(b.kicker); add(b.title);
+        if (b.type === 'rank') { add(b.rank); add(b.of); }
+        for (const r of b.rows || []) { add(r.label); add(r.display !== undefined ? r.display : r.value); }
+        for (const r of b.points || []) add(r.value);
+    }
+    return parts.join('. ');
+}
+
+// Problems with a script, as strings. Empty means it may render.
+// A web address or domain, anywhere in a script. TikTok holds back posts that
+// carry links (D-233), so a script may not put one on screen or in the caption.
+const URL_RE = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:cc|com|net|org|io|co|tv|app|ly|gg|me)\b/i;
+
+function checkScript(script, storyText, factsDoc, sport) {
+    const shape = scriptShapeProblems(script);
+    if (shape.length) return shape;
+    if (URL_RE.test(scriptText(script))) return ['no links or web addresses in a video script: TikTok holds back posts that carry them'];
+    const story = storyCore.parseStory(storyText);
+    const found = storyCore.checkStory({ meta: story.meta, body: scriptText(script) }, factsDoc, '', sport)
+        .filter(p => p.where === 'body');
+    return found.map(p => `${p.token}: ${p.message.replace(/ the facts file/, " the story's facts file")}`);
+}
+
+// ---- plans
+function autoBeats(meta, body, teamName) {
+    const beats = [{ type: 'hook', text: String(meta.title) }];
+    beats.push(heroBeat(meta.hero_stat, teamName));
+    for (const block of storyCore.chartBlocks(body)) {
+        let c;
+        try { c = storyCore.parseChart(block); } catch (_) { continue; }
+        if (c.type !== 'bars') continue;
+        let rows = c.rows.slice(0, 8);
+        const hi = c.rows.find(r => r.hi);
+        if (hi && !rows.includes(hi)) rows[rows.length - 1] = hi;
+        rows = rows.map(r => ({ label: r.label.slice(0, LIMITS.rowLabel), value: r.values[0], display: r.raws[0], hi: r.hi }));
+        beats.push({ type: 'bars', title: c.title, rows });
+        break;
+    }
+    if (words(meta.dek) <= LIMITS.textWords) beats.push({ type: 'text', text: String(meta.dek) });
+    return beats;
+}
+
+function withTimes(beats) {
+    let t = 0;
+    return beats.map(b => {
+        const len = beatLength(b);
+        const out = { ...b, start: +t.toFixed(2), end: +(t + len).toFixed(2) };
+        t += len;
+        return out;
+    });
+}
+
+function prepBeat(b) {
+    if (b.type === 'stat') return { ...b, display: displayValue(b.value) };
+    if (b.type === 'bars') return { ...b, rows: b.rows.map(r => ({ ...r, display: r.display !== undefined ? String(r.display) : String(r.value) })) };
+    return b;
+}
+
+const SPORT_TAG = { nfl: 'NFL', ncaaf: 'CollegeFootball', nba: 'NBA', ncaab: 'CollegeBasketball', mlb: 'MLB', wnba: 'WNBA' };
+
+// sport, slug, the story file's text, its facts doc, and the script (or null).
+function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROOT }) {
+    const { meta, body } = storyCore.parseStory(storyText);
+    const problems = storyCore.validateMeta(meta, sport);
+    if (problems.length) throw new Error(`${sport}/${slug}: ${problems.join('; ')}`);
+    if (script) {
+        const sp = checkScript(script, storyText, factsDoc, sport);
+        if (sp.length) throw new Error(`${sport}/${slug} script: ${sp.join('; ')}`);
+    }
+    const teams = Array.isArray(meta.teams) ? meta.teams.map(String) : [];
+    const team = (script && script.team) || teams[0] || null;
+    const tc = team ? teamColors(sport, root)[team] : null;
+    const teamName = (script && script.teamName) || (tc && tc.name) || '';
+    const accent = tc ? readableAccent(tc.primary, tc.secondary) : readableAccent(meta.accent || ICE, null);
+    const raw = script ? script.beats : autoBeats(meta, body, teamName);
+    const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
+    const id = `${sport}-${slug}`.slice(0, 97);
+    // No URL anywhere in a TikTok post (D-233): TikTok holds back posts that
+    // carry links. The end card points to the bio; /follow does the rest.
+    const cta = 'Link in bio';
+    const plan = {
+        id,
+        sport, story: `${sport}/${slug}`, scripted: !!script,
+        eyebrow: storyCore.storyEyebrow(meta, sport),
+        title: String(meta.title), date: String(meta.date),
+        team, teamName, teams, accent, onAccent: onAccent(accent),
+        source: sourceLine(factsDoc), cta, beats,
+        durationSec: beats[beats.length - 1].end,
+        caption: script && script.caption ? script.caption : null,
+    };
+    if (plan.durationSec > LIMITS.maxSeconds) throw new Error(`${plan.id}: runs ${plan.durationSec}s, over ${LIMITS.maxSeconds}s; cut a beat`);
+    return plan;
+}
+
+function planMeta(plan) {
+    const tags = ['#' + SPORT_TAG[plan.sport], '#sportsstats', '#sportstrata'];
+    return {
+        id: plan.id, kind: 'data', visibility: 'public', status: 'ready',
+        title: plan.title,
+        caption: `${plan.caption || plan.title}\n\n${tags.join(' ')}`,
+        sport: plan.sport, date: plan.date, story: plan.story,
+        teams: plan.teams.filter(t => /^[A-Z0-9]{2,5}$/.test(t)),
+        durationSec: plan.durationSec, width: 1080, height: 1920,
+    };
+}
+
+// Files for one story: the .md, its .facts.json, and its script if one exists.
+function storyFiles(sport, slug, root = ROOT) {
+    const dir = path.join(root, 'content', sport, 'stories');
+    const scriptFile = path.join(root, 'content', 'videos', sport, `${slug}.json`);
+    return {
+        storyText: fs.readFileSync(path.join(dir, `${slug}.md`), 'utf8'),
+        factsDoc: JSON.parse(fs.readFileSync(path.join(dir, `${slug}.facts.json`), 'utf8')),
+        script: fs.existsSync(scriptFile) ? JSON.parse(fs.readFileSync(scriptFile, 'utf8')) : null,
+        scriptFile,
+    };
+}
+
+function planForStory(sport, slug, root = ROOT) {
+    const f = storyFiles(sport, slug, root);
+    return buildPlan({ sport, slug, storyText: f.storyText, factsDoc: f.factsDoc, script: f.script, root });
+}
+
+module.exports = {
+    LIMITS, teamColors, readableAccent, onAccent, contrast, sourceLine, displayValue, heroBeat,
+    scriptShapeProblems, scriptText, checkScript, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
+    RECORD_RE, core,
+};

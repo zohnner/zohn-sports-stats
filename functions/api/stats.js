@@ -2,17 +2,24 @@
 // desk and audit runs, which cannot reach D1. Gated by a shared secret because
 // the numbers are the owner's, not because any row is personal: the table
 // holds no user id, IP or user agent, and this route never returns a row.
+import { core, readIndex } from '../_videos.js';
+
 const DAY_MS = 86400000;
 // page_views.view is written by the open /api/track route, so a "story:" row can
 // carry any text. Only the published-story filename shape is passed on to agents.
 const SLUG_RE = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
+const TAP_RE = /^vlink:([0-9a-z]{6})(:bio)?$/;
+// Video link taps (functions/v/[code].js, D-233) are not page views.
+const NOT_TAP = "view NOT LIKE 'vlink:%'";
 
 export const QUERIES = {
-    bySport: 'SELECT sport, COUNT(*) AS views, SUM(CASE WHEN seq = 1 AND is_new = 1 THEN 1 ELSE 0 END) AS new_sessions FROM page_views WHERE created_at > ? GROUP BY sport ORDER BY views DESC',
+    bySport: `SELECT sport, COUNT(*) AS views, SUM(CASE WHEN seq = 1 AND is_new = 1 THEN 1 ELSE 0 END) AS new_sessions FROM page_views WHERE created_at > ? AND ${NOT_TAP} GROUP BY sport ORDER BY views DESC`,
     byChannel: "SELECT COALESCE(ref, 'unknown') AS channel, COUNT(*) AS entries FROM page_views WHERE seq = 1 AND created_at > ? GROUP BY channel ORDER BY entries DESC",
     topEntries: 'SELECT entry_path AS path, COUNT(*) AS entries FROM page_views WHERE seq = 1 AND entry_path IS NOT NULL AND created_at > ? GROUP BY entry_path ORDER BY entries DESC LIMIT 25',
     stories: "SELECT view, COUNT(*) AS views, SUM(CASE WHEN seq = 1 THEN 1 ELSE 0 END) AS entries FROM page_views WHERE view LIKE 'story:%' AND created_at > ? GROUP BY view ORDER BY views DESC LIMIT 100",
-    daily: "SELECT date(created_at / 1000, 'unixepoch') AS day, COUNT(*) AS views, SUM(CASE WHEN seq = 1 THEN 1 ELSE 0 END) AS entries FROM page_views WHERE created_at > ? GROUP BY day ORDER BY day",
+    daily: `SELECT date(created_at / 1000, 'unixepoch') AS day, COUNT(*) AS views, SUM(CASE WHEN seq = 1 THEN 1 ELSE 0 END) AS entries FROM page_views WHERE created_at > ? AND ${NOT_TAP} GROUP BY day ORDER BY day`,
+    taps: "SELECT view, COUNT(*) AS taps FROM page_views WHERE view LIKE 'vlink:%' AND created_at > ? GROUP BY view",
+    tiktokEntries: "SELECT view, COUNT(*) AS entries FROM page_views WHERE view LIKE 'story:%' AND seq = 1 AND ref = 'tiktok' AND created_at > ? GROUP BY view",
 };
 
 export function windowDays(value) {
@@ -21,14 +28,59 @@ export function windowDays(value) {
     return Math.min(Math.max(n, 1), 90);
 }
 
-export function shape(days, since, now, results) {
-    const [bySport, byChannel, topEntries, stories, daily] = results.map(r => (r && r.results) || []);
+// Per-story TikTok entries, keyed by slug.
+function tiktokBySlug(rows) {
+    const out = new Map();
+    for (const r of rows) {
+        const slug = String(r.view || '').slice(6);
+        if (SLUG_RE.test(slug)) out.set(slug, r.entries || 0);
+    }
+    return out;
+}
+
+// One row per video that was tapped or whose story was read: its link taps
+// (typed from the video vs from the /follow page) and what its story drew.
+// Only codes that belong to a video in the index are reported, so a forged
+// row can't name anything.
+export function videoRanking(tapRows, videos, storyRows, tiktok) {
+    const taps = new Map();
+    for (const r of tapRows) {
+        const m = TAP_RE.exec(String(r.view || ''));
+        if (!m) continue;
+        const t = taps.get(m[1]) || { typed: 0, bio: 0 };
+        t[m[2] ? 'bio' : 'typed'] += r.taps || 0;
+        taps.set(m[1], t);
+    }
+    const storyBySlug = new Map(storyRows.map(s => [s.slug, s]));
+    const out = [];
+    for (const v of videos || []) {
+        if (!v || !v.id || !/^[a-z]+\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/.test(String(v.story || ''))) continue;
+        const code = core.linkCode(v.id);
+        const slug = v.story.split('/')[1];
+        const t = taps.get(code) || { typed: 0, bio: 0 };
+        const st = storyBySlug.get(slug) || { views: 0, entries: 0 };
+        const row = { id: v.id, code, story: v.story, posted: !!v.tiktokUrl, taps: t.typed + t.bio, tapsTyped: t.typed, tapsBio: t.bio,
+            storyViews: st.views, storyEntries: st.entries, storyTiktokEntries: tiktok.get(slug) || 0 };
+        if (row.taps || row.storyViews || row.storyTiktokEntries) out.push(row);
+    }
+    return out.sort((a, b) => b.taps - a.taps || b.storyTiktokEntries - a.storyTiktokEntries || b.storyEntries - a.storyEntries || b.storyViews - a.storyViews);
+}
+
+export function shape(days, since, now, results, videos = []) {
+    const [bySport, byChannel, topEntries, storyRaw, daily, taps = [], tiktokRows = []] = results.map(r => (r && r.results) || []);
+    const tiktok = tiktokBySlug(tiktokRows);
+    const stories = storyRaw.map(r => ({ slug: String(r.view).slice(6), views: r.views, entries: r.entries || 0 }))
+        .filter(s => SLUG_RE.test(s.slug))
+        .map(s => ({ ...s, tiktokEntries: tiktok.get(s.slug) || 0 }));
     return {
         days, since, generatedAt: now,
         bySport: bySport.map(r => ({ sport: r.sport, views: r.views, newSessions: r.new_sessions || 0 })),
         byChannel: byChannel.map(r => ({ channel: r.channel, entries: r.entries })),
         topEntries: topEntries.map(r => ({ path: r.path, entries: r.entries })),
-        stories: stories.map(r => ({ slug: String(r.view).slice(6), views: r.views, entries: r.entries || 0 })).filter(s => SLUG_RE.test(s.slug)),
+        stories,
+        // D-233: stories by the readers they brought in (entries, then views).
+        storiesByEntries: stories.slice().sort((a, b) => b.entries - a.entries || b.tiktokEntries - a.tiktokEntries || b.views - a.views).slice(0, 25),
+        videos: videoRanking(taps, videos, stories, tiktok).slice(0, 25),
         daily: daily.map(r => ({ day: r.day, views: r.views, entries: r.entries || 0 })),
     };
 }
@@ -45,7 +97,8 @@ export async function onRequest(context) {
     try {
         const db = env.USER_DB;
         const results = await db.batch(Object.values(QUERIES).map(sql => db.prepare(sql).bind(since)));
-        return json(shape(days, since, now, results));
+        const videos = env.VIDEOS ? await readIndex(env).catch(() => []) : [];
+        return json(shape(days, since, now, results, videos));
     } catch {
         return json({ error: 'stats unavailable' }, 502);
     }

@@ -2,7 +2,7 @@
 
 Cadence: daily 09:30 America/New_York
 
-Standing instructions for a scheduled Claude Code desk run. Read this file from `origin/main` at the start of every run; if it lacks the `Cadence:` line above, stop. Decision: D-202. Read `CLAUDE.md` first.
+Standing instructions for a scheduled Claude Code desk run. Read this file from `origin/main` at the start of every run; if it lacks the `Cadence:` line above, stop. Decision: D-202; watchdog D-232. Read `CLAUDE.md` first.
 
 ## What this run is for
 
@@ -30,6 +30,12 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 
 ## Run procedure
 
+0. **Watchdog** (D-232). Run `node tools/desk/watchdog.cjs` on the checkout (full history: `git fetch --unshallow` first if the clone is shallow, or the merge times fall back to story dates). It answers three questions, one line each, ✅ / ❌ / ⚠️ (⚠️ = couldn't tell):
+   - **Did the story desk run yesterday?** It looks for yesterday's signed entry on the `[story-desk] Run log — YYYY-MM` issue (`tools/stories/DESK.md` posts one every run), or a PR signed `**Story desk** · <yesterday>`.
+   - **Does every story published in the last 2 days have a public video?** Each story's merge time on `main`, against `https://sportstrata.cc/media/videos.json`. A story merged under 3 hours ago is still rendering and isn't counted. A video the owner hid reads as missing; the line says "missing or hidden".
+   - **Is any `stories/*` PR stuck open with green CI?** Open, not a draft, its latest `SportStrata CI` run on the head commit succeeded over an hour ago, and the auto-merge gate never answered it. A PR the gate refused (a "Not auto-published" comment after that green run) is listed as waiting for the owner instead.
+
+   Copy its lines into the brief's **Watchdog** section as they are, links included; story slugs in them come from the indexes, so the naming rule is met. If the script can't run at all (no Node, a crash), apply the same three rules by hand with the GitHub tools and the video list, and mark any line you couldn't settle ⚠️. Never drop a line: a missing line reads as a pass. Every ❌ and every "waiting for you" line also goes first under **Needs you**.
 1. **Workflows.** For each workflow in `.github/workflows/`, read its most recent run on `main` and the most recent scheduled run: conclusion, when, and the link. Flag: a failure; a scheduled workflow whose last scheduled run is more than 36 hours old (8 days for the weekly Integrity Audit); a run still in progress after an hour. Contract Check also opens `contract-drift:` issues: list any opened or updated since yesterday's brief.
    1a. **Name the cause of each failure.** A failure line that says only which step failed is not enough: from 2026-11-26 to 11-29 the brief reported "Contract Check failed, I did not read the log" four days running, while the log named the three stories behind it. For each failed run flagged in step 1, at most one per workflow:
    - Find the failed job (`gh api repos/{owner}/{repo}/actions/runs/{run_id}/jobs`) and read its log (`gh api repos/{owner}/{repo}/actions/jobs/{job_id}/logs`). Keep only the lines that name what failed:
@@ -47,7 +53,11 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
    - Channels in rank order, and any channel that moved rank.
    - The five top entry pages and the five top stories, checked against the index or sitemap as above.
    - Sports in rank order by new sessions.
-7. **Monday only: the line for Muse.** Over the 14-day window, which story sports and which angle types (the `Angle type:` line in each story's PR body, 1 to 5) rank highest by entries. One line, ranks only, signed. Muse reads it when choosing among angles that already hold up.
+7. **Monday only: what worked last week** (D-233). Read `GET /api/stats?days=7` as well, and write the **For the desks** section:
+   - **Videos**, from `videos`: the top five by `taps` (people who tapped that video's card on `/follow`, the bio page), then by `storyTiktokEntries`. A video's `id` is `<sport>-<story slug>`; name it by its story, under the naming rule above. Say which of them were posted (`posted`).
+   - **Stories**, from `storiesByEntries`: the top five by entries, noting the ones TikTok brought in (`tiktokEntries`).
+   - **Angles**: over the 14-day window, which story sports and which angle types (the `Angle type:` line in each story's PR body, 1 to 5) rank highest by entries.
+   Ranks only, never counts: the issue is public. Muse and the story desk read this section when choosing among angles that already hold up. A week with no taps at all says so in one line; that is a finding, not a gap.
 8. **Post the brief** as one comment (format below), signed `**Desk run**`.
 9. **Report** in the final message: the brief's text, then the raw counts behind the numbers section, what could not be read and why, and how long the run took.
 
@@ -55,6 +65,12 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 
 ```
 **Desk run** · YYYY-MM-DD · sources: <overall>
+
+### Watchdog
+- <✅|❌|⚠️> Story desk ran yesterday
+- <✅|❌|⚠️> Every story from the last 2 days has a public video
+- <✅|❌|⚠️> No stories/* PR stuck open
+(the watchdog's own lines, all three, always)
 
 ### Needs you
 - <merge, relabel, failure, unanswered question, or an agent with no trace>, with a link
@@ -72,8 +88,10 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 - Top entry pages: <list>
 - Top stories: <list>
 
-### For Muse (Mondays)
-<one line>
+### For the desks (Mondays)
+- Videos: <top five, ranked, posted or not>
+- Stories: <top five by entries, TikTok-led ones marked>
+- Angles: <sports and angle types, ranked>
 ```
 
 "Up" and "down" mean more than a quarter above or below the average; anything closer is flat. Leave a section's heading in with "Not available: <reason>" when its source could not be read.
@@ -81,6 +99,7 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 ## What this run can't see
 
 - Why a workflow failed, when its log can't be read and the failure is not one step 1a can check offline. The brief says the log was unreadable, never that nothing was wrong.
-- Muse's chat reports and the other routines' final messages. A run that did its job and left nothing on GitHub looks the same as one that never started.
+- Muse's chat reports and the other routines' final messages. A run that did its job and left nothing on GitHub looks the same as one that never started. The story desk is the exception: its run log (D-232) leaves a trace every run.
+- Hidden videos. The public video list can't tell a video the owner hid from one that never rendered; the studio's full list needs `ADMIN_KEY`, which this run doesn't have.
 - Who a visitor is, or whether a visit was a person. `page_views` holds no identifier, and rows before D-202 (2026-11-15) include the audit tools' own browser visits.
-- TikTok. Its visits read as direct or search until the profile can carry a link with `?utm_source=tiktok`, and this run does not try to measure them (owner decision 2026-11-15).
+- TikTok itself: views, likes and follows per post. Posts carry no link (TikTok holds back posts that do), so the way in is the bio page, and its per-video taps are what `videos` counts (D-233). A TikTok visit that skips both still reads as direct or search.

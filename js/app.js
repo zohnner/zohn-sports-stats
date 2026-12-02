@@ -997,7 +997,7 @@ function loadHome() {
                 <div class="home-stories home-zone" id="homeStories"></div>
 
                 <!-- Weekly email signup (D-214), filled by js/newsletter.js. -->
-                <!-- Latest clips (D-220): our newest TikTok posts, links out; empty = nothing. -->
+                <!-- Latest videos (D-228): our newest data videos; empty = nothing. -->
                 <div class="home-zone" id="homeClips" data-clips-host="home"></div>
 
                 <div class="home-zone" id="homeNewsletter" data-newsletter-source="home"></div>
@@ -1771,14 +1771,20 @@ function _homeSportTabCfg(sport) {
 // hardcoded navigateTo('mlb-games'), so NFL -> All scores landed on MLB.
 // All goes where today's games are: the sport with the most live games, then
 // the most still to play today (ET), then the first in-season sport in tab order.
-const _HOME_TAB_SPORTS = ['mlb', 'nfl', 'ncaaf', 'ncaab', 'nba', 'wnba'];
+// A function, not a top-level `const`: loadHome() reaches _syncHomeScoresLink()
+// synchronously during script bootstrap, before a `const` here has run (TDZ;
+// broke Home on 2026-11-30 with "Cannot access '_HOME_TAB_SPORTS' before
+// initialization"). Same rule as the notes above loadHome's other helpers.
+function _homeTabSports() {
+    return ['mlb', 'nfl', 'ncaaf', 'ncaab', 'nba', 'wnba'];
+}
 function _homeScoresSport(tab) {
-    if (_HOME_TAB_SPORTS.includes(tab)) return tab;
+    if (_homeTabSports().includes(tab)) return tab;
     const today = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
     const etDay = g => g.officialDate || (g.date || g.gameDate
         ? new Date(new Date(g.date || g.gameDate).getTime() - 5 * 3600 * 1000).toISOString().slice(0, 10) : '');
     let best = null;
-    for (const sp of _HOME_TAB_SPORTS) {
+    for (const sp of _homeTabSports()) {
         const norm = sp === 'mlb' ? Scorebug.normalizeMLBGame : _homeSportTabCfg(sp)?.normalize;
         let live = 0, ahead = 0;
         for (const g of _homeLoadedGames(sp)) {
@@ -1790,7 +1796,7 @@ function _homeScoresSport(tab) {
         if ((live || ahead) && (!best || live > best.live || (live === best.live && ahead > best.ahead))) best = { sp, live, ahead };
     }
     if (best) return best.sp;
-    return _HOME_TAB_SPORTS.find(sp => !_homeSportIsOff(sp)) || 'mlb';
+    return _homeTabSports().find(sp => !_homeSportIsOff(sp)) || 'mlb';
 }
 
 function _homeSportIsOff(sp) {
@@ -1800,13 +1806,15 @@ function _homeSportIsOff(sp) {
     } catch (_) { return false; }
 }
 
-const _HOME_SPORT_LABEL = { mlb: 'MLB', nfl: 'NFL', ncaaf: 'NCAAF', ncaab: 'NCAAB', nba: 'NBA', wnba: 'WNBA' };
+function _homeSportLabel(sp) {
+    return { mlb: 'MLB', nfl: 'NFL', ncaaf: 'NCAAF', ncaab: 'NCAAB', nba: 'NBA', wnba: 'WNBA' }[sp];
+}
 // The link names where it goes, so All's pick is never a surprise.
 function _syncHomeScoresLink() {
     const btn = document.getElementById('homeAllScores');
     if (!btn) return;
     const sp = _homeScoresSport(AppState._homeSportTab || 'all');
-    btn.textContent = `All ${_HOME_SPORT_LABEL[sp]} scores →`;
+    btn.textContent = `All ${_homeSportLabel(sp)} scores →`;
     btn.dataset.view = _SPORT_SCORES_VIEW[sp];
 }
 
@@ -3560,6 +3568,7 @@ async function _loadNFLLandingSpotlight() {
 async function _loadLandingStories(sport) {
     const host = document.getElementById('slStories');
     if (!host || typeof fetchStoriesIndex !== 'function') return;
+    if (typeof Clips !== 'undefined') Clips.place(host, { sport });
     const stories = await fetchStoriesIndex(sport);
     if (!host.isConnected) return;
     if (!stories.length) { host.remove(); return; }

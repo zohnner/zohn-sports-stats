@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "slug": "2026-12-02-texas-outrebounds-louisville-50-31",
+      "title": "Texas outrebounded No. 7 Louisville 50-31 to stay unbeaten at 9-0",
+      "dek": "Louisville had outrebounded all 8 of its previous opponents, by 11.6 a game, and had never allowed more than 38 rebounds.",
+      "date": "2026-12-02",
+      "season": 2027,
+      "teams": [
+        "TEX",
+        "LOU"
+      ],
+      "players": [],
+      "hero_stat": "50-31 on the boards; Louisville had outrebounded all 8 previous opponents",
+      "url": "/ncaab/stories/2026-12-02-texas-outrebounds-louisville-50-31",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-11-26-blackwell-25-duke-holds-uconn-63",
       "title": "John Blackwell scored 25 as Duke held UConn to a season-low 63 points",
       "dek": "Blackwell's season high came on 5-of-6 shooting from 3-point range, and UConn shot 31% in a 77-63 loss.",
