@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T22:30:54.985Z",
+  "ranAt": "2026-12-02T22:40:54.915Z",
   "dryRun": false,
-  "itemCount": 481,
+  "itemCount": 457,
   "watching": 35,
   "health": [
     {
@@ -121,151 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|released|2026-12-02",
-      "firedAt": "2026-12-02T22:30:54.985Z",
-      "update": true,
-      "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DAL",
-        "teamId": null
-      },
-      "event": "released",
-      "headline": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys",
-      "sourceFamilies": [
-        "espn",
-        "google_news",
-        "trends",
-        "yahoo"
-      ],
-      "sourceCount": 4,
-      "mentionCount": 12,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T22:03:12.000Z",
-      "score": 53,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Ex-Cowboys LB Says Mike McCarthy 'Never Really Made The Attempt' To Connect With Defensive Players - Steelers Depot",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZDczVjdfR3dHVDhKRHFJTzRSQUg3QjZSZ1FqeEpFTXl0RWVvYXA0cHdZZ3pJX1hsNjFIa2ZLbVd6NnFUeG5wR3NfbHk3ZDNUclg5Y2RWUjZ5R29jeXJSeW1DdUl1MHFjQnVUcFZPRkxudWZqY1ZsdVRHeXZ2RnlUSHltTVNreVZQOUxzNEZZdXYzbkJhQ3ZxcjBkRUtPdDduX3BPSDVsNmJtTHh2a3ltSG1SNnJnZkloTURueUhoTTcyZWpSSlc5V0l4QQ?oc=5",
-          "at": "2026-12-02T22:03:12.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys",
-          "url": "https://sports.yahoo.com/nfl/articles/von-miller-claimed-ny-giants-220520712.html",
-          "at": "2026-12-02T22:05:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys - Big Blue View",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcDRBUkJmdWNESGhxdFRwVjJVNW92NjA0M3VhdTZ4WWM0LU9Ga01sdjlFcjFMWTBaSWwtckdQMzg2WWxMQ2hiZWRJMjZwb3BQQ0FrUHc5YWdMMFI5cjVEMklRVENWU2JzVGtyRkVvWlF3S3NWM3ZVWGxKVWdxMG9IaE9DaUl4MlZhN2JJU3JzR3lrMUZqSXNkc2s1SzJyQkpROHNsTzB6dlp6cF9oaW56b25lZDZZOXdkd2N5VWhzb3ZtQQ?oc=5",
-          "at": "2026-12-02T22:05:32.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Giants claim Von Miller off waivers",
-          "url": "https://sports.yahoo.com/nfl/articles/giants-claim-von-miller-off-220718917.html",
-          "at": "2026-12-02T22:07:18.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Joey Porter Jr. Criticizes 'Terrible' Steelers Facility After Trade to Cowboys - SportsNet Pittsburgh",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOem9jekxPeGdONERxWDlJckhlanpjdERRN0RoOG1peUk4X1lHcTRDR0VSX3NIdE8tR2RLY3Q5UWxnTUZ1c2VSMHZ6M3VlbHA5YmtGUVl5UTdNNHo4R0JsODNMaGZuNzdraHJWclFndHVaem1QUkNHbU0wVW94MTlYb2VjTjM5WHpxVlltVGZQbFVySmV6ejBVb2pMREx5d3ZKc0FaOEcyY0xESlByNkNvRk53VThGa1F6WU5iQlUta2lvY0NsWnBHWXNTS3hGYU0?oc=5",
-          "at": "2026-12-02T22:08:05.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Giants claim Von Miller a day after getting waived by Cowboys - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNXh1WnZhbjREMzZ3aUd1alh3NnRuaFNBRWJGN3dwX2dUZGx5NmZPanV3NEhtQ1BCb2V6ZGF4bUxjWTRJcGV3cnJUa1NBTGJwNnFsTlpaUTNUbXdObzgxVlFEQkZhb3NEZUtEYi1FZVJScDVQYXNXSkJzdVMyWmI3U3RmRC04RTdxSXpxVkhYcFYwT1ZQUWhHand3el83eDBN?oc=5",
-          "at": "2026-12-02T22:09:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Giants claim Von Miller a day after getting waived by Cowboys",
-          "url": "https://sports.yahoo.com/nfl/articles/giants-claim-von-miller-day-220920607.html",
-          "at": "2026-12-02T22:09:20.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Pass rusher Von Miller staying in NFC East after Giants claim him off waivers",
-          "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
-          "at": "2026-12-02T22:09:54.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "von miller giants",
-          "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
-          "at": "2026-12-02T22:10:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Cowboys Release Von Miller, But He Won’t Be Returning To Denver - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMDgySmhhZ2RKLUZ3TmZPOXBraWtDRUJjYmZ5X0M3SXVsV0cxdDl0a1ZNLUxzam42YXhGWXQxZy1hZDZNRFVWcWx3eXpPbWx0WFBQdDRjT2piaWVnZHBaajFZTWFJSnUyTWQyNkNYWDNJMjZGanJXemZBVm5aSDE5TmNmMU1wbGp3QVN1VzZldm5QbVZnNENVSzhaZi1MTHQ0ZmpnMVM5WDlGNzdO?oc=5",
-          "at": "2026-12-02T22:10:23.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTE0tUVJxbHZvUXFaYS1CYnJfWEtSTE5lOVlsVThwOHZGdWRQTklQZkdtUjNVRDFVcDhDd0VvNlppNnVfRnVpOE5PaU1YSVBGS3lzT0Y5NmZpRHBPdkJkWUMyT0ZkS2xKQ0dhbHM3RFVCczBjUDRBQ3FuNFhWZ3BJd1I2VFNDU0Y5?oc=5",
-          "at": "2026-12-02T22:11:12.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jerry Jones says Schottenheimer will stay on as Cowboys head coach for rest of season - CBS News",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORy1BOGVxUnNtXzdjejdLUGpJZlB3TmhuQkhSaTJzLVBGbTRyVW1kNDk3TDhLOFFpT1pCdGh2QnVPcnhPU3BwUnZhYXVJX3h6b2VVY1FiRlJxUlpGRXpIcUZQazAzUzAxMV9VSHRSWV9KT0dXc0xubXFDemc0cXdLaUc2N283Ymw4ejdQQ2NHQzNXNzRfZFZmdElZWVNCbnluOU9IM2pyeU0wZW02NE1fTzVldG9tSUwyeHNUSEF6QQ?oc=5",
-          "at": "2026-12-02T22:12:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys released",
-        "Dallas Cowboys locker room"
-      ]
-    },
-    {
-      "id": "jerry-jones|released|2026-12-02",
-      "firedAt": "2026-12-02T22:30:54.985Z",
+      "id": "joe-burrow|remarks|2026-12-02",
+      "firedAt": "2026-12-02T22:40:54.915Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Joe Burrow",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "von miller giants",
+      "event": "remarks",
+      "headline": "Bengals' Joe Burrow tapes up ankle, limited in practice",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T22:10:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-02T22:36:55.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "von miller giants",
-          "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
-          "at": "2026-12-02T22:10:00.000Z"
+          "family": "espn",
+          "title": "Bengals' Joe Burrow tapes up ankle, limited in practice",
+          "url": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
+          "at": "2026-12-02T22:36:55.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jerry Jones says Schottenheimer will stay on as Cowboys head coach for rest of season - CBS News",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORy1BOGVxUnNtXzdjejdLUGpJZlB3TmhuQkhSaTJzLVBGbTRyVW1kNDk3TDhLOFFpT1pCdGh2QnVPcnhPU3BwUnZhYXVJX3h6b2VVY1FiRlJxUlpGRXpIcUZQazAzUzAxMV9VSHRSWV9KT0dXc0xubXFDemc0cXdLaUc2N283Ymw4ejdQQ2NHQzNXNzRfZFZmdElZWVNCbnluOU9IM2pyeU0wZW02NE1fTzVldG9tSUwyeHNUSEF6QQ?oc=5",
-          "at": "2026-12-02T22:12:00.000Z"
+          "title": "Joe Burrow says ankle feels good as Bengals monitor Tee Higgins' hamstring - WKRC",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbEdfcnhZUzVMWEtkenVqRDJNZm1hTE1DYVlfTG9mX1Q4b1hCZEI4T3NFdUtpcXRkSWtrY0c3XzU0d2ozQnZZWHpaZlZMOFZKeV9BUWNrS1Ffem5qTE5fM1A4V2JnZFdmVzJFV29EWWRNVXhQbDRkRFBzSU1jXzZYQ1dlWldiOU1kLUUteTFFd1lWcXpva2pLNVlmTQ?oc=5",
+          "at": "2026-12-02T22:39:42.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones released",
-        "Jerry Jones locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow remarks",
+        "Joe Burrow locker room"
       ]
     }
   ]
