@@ -1,8 +1,8 @@
 {
-  "ranAt": "2026-12-02T18:10:57.157Z",
+  "ranAt": "2026-12-02T18:40:57.632Z",
   "dryRun": false,
-  "itemCount": 472,
-  "watching": 36,
+  "itemCount": 495,
+  "watching": 35,
   "health": [
     {
       "id": "google-news-1",
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -121,46 +121,54 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|benched|2026-12-02",
-      "firedAt": "2026-12-02T18:10:57.157Z",
+      "id": "caleb-williams|remarks|2026-12-02",
+      "firedAt": "2026-12-02T18:40:57.632Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Caleb Williams",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Report: Steelers' Mike McCarthy Had Telling Reason For Late-Night Aaron Rodgers Benching - Steeler Nation",
+      "event": "remarks",
+      "headline": "Liam Coen responds to Caleb Williams' business remarks before Jaguars game - Black and Teal",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T17:54:15.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-02T18:30:45.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "NFL Network’s Kurt Warner: Why Caleb Williams Is Not “Elite”….Yet. | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=WtnNZZZrx84",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Steelers S DeShon Elliott headed to IR, likely out for season",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-deshon-elliott-headed-ir-175415368.html",
-          "at": "2026-12-02T17:54:15.000Z"
+          "family": "google_news",
+          "title": "Liam Coen responds to Caleb Williams' business remarks before Jaguars game - Black and Teal",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWXZqRHJET0RYb2VTMTZrUVI1QnlFYmE5SzJCQ2hQOFo4VnhNNFhUSnpJSzgySDZFT1I0NjM0VDFETVdyTEZZZUNhV0NxWThSa0ViZ0ZXQldLa2VBemVHeWtya0h1b1Vnel9RUFhISW9WdEZyVWQzd2taUmMtWl9ZSEY2V3U4cVQ2OXpqYkNFVHhuSEdEUDNrczc0QnhLbk1wdGtpREtzZw?oc=5",
+          "at": "2026-12-02T18:30:45.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Report: Steelers' Mike McCarthy Had Telling Reason For Late-Night Aaron Rodgers Benching - Steeler Nation",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORWgwb1FBZzIyWlRrM1F5QnMwSTJ1bGZTd3BxbDNIOF9MVHVqZ1FqX3k1b2JueTEzNkM2Q2Z3M1BUem9tdUVPYURDQUhRYk5MSGtTRFFQYlBkbmZsYndZcW5sM0pya1RUeDVuUzVlYktqRzRHc0pzUmY1VDJSSEtKNkcybU1pSEk?oc=5",
-          "at": "2026-12-02T18:03:37.000Z"
+          "family": "shows",
+          "title": "NFL Network’s Kurt Warner: Why Caleb Williams Is Not “Elite”….Yet. | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=WtnNZZZrx84",
+          "at": "2026-12-02T18:32:13.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers benched",
-        "Pittsburgh Steelers locker room"
+        "Caleb Williams press conference",
+        "Caleb Williams remarks",
+        "Caleb Williams locker room"
       ]
     }
   ]
