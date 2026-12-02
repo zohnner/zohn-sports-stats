@@ -1775,7 +1775,9 @@ function _homeSportTabCfg(sport) {
 // synchronously during script bootstrap, before a `const` here has run (TDZ;
 // broke Home on 2026-11-30 with "Cannot access '_HOME_TAB_SPORTS' before
 // initialization"). Same rule as the notes above loadHome's other helpers.
-function _homeTabSports() { return ['mlb', 'nfl', 'ncaaf', 'ncaab', 'nba', 'wnba']; }
+function _homeTabSports() {
+    return ['mlb', 'nfl', 'ncaaf', 'ncaab', 'nba', 'wnba'];
+}
 function _homeScoresSport(tab) {
     if (_homeTabSports().includes(tab)) return tab;
     const today = new Date(Date.now() - 5 * 3600 * 1000).toISOString().slice(0, 10);
@@ -1804,7 +1806,9 @@ function _homeSportIsOff(sp) {
     } catch (_) { return false; }
 }
 
-function _homeSportLabel(sp) { return { mlb: 'MLB', nfl: 'NFL', ncaaf: 'NCAAF', ncaab: 'NCAAB', nba: 'NBA', wnba: 'WNBA' }[sp]; }
+function _homeSportLabel(sp) {
+    return { mlb: 'MLB', nfl: 'NFL', ncaaf: 'NCAAF', ncaab: 'NCAAB', nba: 'NBA', wnba: 'WNBA' }[sp];
+}
 // The link names where it goes, so All's pick is never a surprise.
 function _syncHomeScoresLink() {
     const btn = document.getElementById('homeAllScores');
