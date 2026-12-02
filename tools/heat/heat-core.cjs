@@ -164,7 +164,7 @@ function mentions(items, watch, now, seen, liveWindows = []) {
             const event = classifyEvent(hay);
             if (!event && !SELF_SPIKING.has(it.family)) continue;
             out.push({
-                entity: e.name, kind: e.kind || 'person', sport: e.sport || null, team: e.team || null,
+                entity: e.name, kind: e.kind || 'person', sport: e.sport || null, team: e.team || null, teamId: e.teamId || null,
                 family: it.family, event: event || (it.family === 'shows' ? 'appearance' : 'trending'),
                 at, id, title: it.title, url: it.url, show: it.show || null, fullShow: !!it.fullShow,
             });
@@ -239,7 +239,7 @@ function candidate(entity, event, ms, families, now, windowMs, update) {
         id: `${entity}|${event}|${etDay(now)}`.toLowerCase().replace(/[^a-z0-9|-]+/g, '-'),
         firedAt: new Date(now).toISOString(),
         update,
-        entity: { name: entity, kind: first[0].kind, sport: first[0].sport, team: first[0].team },
+        entity: { name: entity, kind: first[0].kind, sport: first[0].sport, team: first[0].team, teamId: first[0].teamId || null },
         event,
         headline: head.title,
         sourceFamilies: families,

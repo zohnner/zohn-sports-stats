@@ -83,7 +83,9 @@ families in plain words, the pace, any show that aired it), where the footage is
 first, a full-show VOD flagged "find the moment", else search hints), and a stat line. Players
 (NFL, NCAAF) resolve by exact name to exactly one ESPN athlete in the league, then the regular-season
 game log gives games, counting stats summed from the per-game rows and the last game's line; teams
-get their record; a coach gets its team's record only when the watch-list entry has `team`. Every
+get their record; a coach gets its team's record only when the watch-list entry has `team`, and a
+college one also `teamId` (ESPN's id: college abbreviations collide, `OSU` answers as Ohio State
+Newark), checked against the abbreviation ESPN returns. Every
 stat line names its ESPN route. An ambiguous name, a missing source or a timeout gives "none" and
 the reason, never a guess. The alert renders the brief in place of the bare show list; the
 `heat-feed` branch gets `briefs.jsonl`. The step is `continue-on-error`, so the alert goes out even
