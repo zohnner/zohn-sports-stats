@@ -4375,3 +4375,16 @@ Tests: `tests/gameKit.test.js`.
 - The script is plain ES5, inline, for TikTok's and Instagram's in-app browsers. The feed is always dark (text on video), so it skips the theme switch.
 
 **Guard:** `tests/videoRail.test.js` (feed order; the requested video is the h1 and the only one with a `src`; later ones are `data-src`; no autoplay attribute; the script parses and is ES5 only); `tests/videos.test.js` (a hostile title is escaped).
+
+## D-232 — The desk brief opens with an automation watchdog; the story desk leaves a run log (2026-12-02)
+
+**Context:** the story desk, the story auto-merge and Video Render now run with nobody watching, and one already failed without a sound: auto-merged stories never got a video until #301, because a workflow dispatched with GITHUB_TOKEN fires no `workflow_run`. The owner asked (2026-12-02) for the daily desk brief to check three things every morning and lead with the gaps: did the story desk run yesterday, does every story published in the last 2 days have a public video, and is any `stories/*` PR stuck open with green CI.
+
+**Decision:**
+- `tools/desk/watchdog.cjs` answers the three, one line each (✅ / ❌ / ⚠️ for "couldn't tell"). The desk run (`tools/desk/RUNBOOK.md`, new step 0) runs it first and copies its lines into a **Watchdog** section above **Needs you**; every ❌ is repeated under Needs you. All three lines always print, so a check that couldn't run reads ⚠️, never as a pass.
+- **Story desk:** a zero-story run left nothing on GitHub, so "quiet day" and "never started" looked the same. `tools/stories/DESK.md` now posts one signed comment every run, even an empty or failed one, on a monthly `[story-desk] Run log — YYYY-MM` issue (label `story-desk`). The watchdog looks for yesterday's entry, or failing that a PR signed that day. Until any run-log issue exists, silence is ⚠️.
+- **Videos:** published = in the sport's `index.json`, timed by when the `.md` reached `main` (`git log --first-parent --diff-filter=A`); window 48 hours; a story merged under 3 hours ago is still rendering (Share Links waits for the page to go live). Compared against the public `/media/videos.json`, since the desk run has no `ADMIN_KEY`, so a video the owner hid reads as "missing or hidden". A shallow clone falls back to story dates.
+- **Stuck PRs:** open, not a draft, on a `stories/` branch, its latest `SportStrata CI` run on the head commit succeeded over an hour ago, and no "Not auto-published" comment since that run. A refusal after the green run means the gate answered: listed as waiting for the owner. A refusal from before it was about an older commit and doesn't excuse the PR.
+- GitHub reads go through `gh api` and fall back to unauthenticated REST (the repo is public); no credential is looked for.
+
+**Guard:** `tests/deskWatchdog.test.js` (15, in the integrity audit's planted-fault set): ET dates, both ways the desk run counts, signatures quoted mid-body don't count; planted faults for a missed desk run, a story with no public video, and a green PR the gate never answered; the 3-hour grace, the 48-hour window and the shallow-clone fallback; refusal timing both ways; red, running, draft, non-story and fresh PRs skipped; unknown never renders as a pass; the run books carry the step, the section order and the run log.

@@ -29,7 +29,7 @@ Everything in `PLAYBOOK.md` applies to this run as if it were Muse: hard rules, 
 - **Bridge filings:** file `[muse-found]` issues (a site number that disagrees with its source) the way the playbook says, signed `**Story desk**`. Skip `[parity]` and `[derived-stat]` filings unless one blocked a story this run.
 - **Report** goes in the session's final message (the owner reads the routine's run log), with the same content the playbook asks for.
 
-## Preflight (stop and report if any fail)
+## Preflight (stop and report if any fail; still post the run log, step 5)
 
 1. `git fetch origin`; work from a fresh checkout or worktree of `origin/main`.
 2. `node --version` works; `node tools/stories/build-index.cjs --check` and `node tools/videos/check-scripts.cjs` exit 0 on the fresh tree.
@@ -46,11 +46,12 @@ Everything in `PLAYBOOK.md` applies to this run as if it were Muse: hard rules, 
    Covered sports get no stories from this run. This also keeps the playbook's one-open-PR-per-sport rule: two open PRs for one sport conflict on its `index.json`.
 3. **Draft stories for the uncovered sports**, following the playbook's run procedure from "Read what you already rejected" through pushing: same caps, same angle proof, three files per story **plus its video script** in the same PR. Branch `stories/YYYY-MM-DD-<sport>-desk`, title `Stories: <SPORT> YYYY-MM-DD`. Zero stories for a sport is a valid result; never pad to fill a gap Muse left.
 4. **Scripts for published stories.** On a fresh `origin/main`, list every story in every sport's `index.json` dated within the last 3 days that has no `content/videos/<sport>/<slug>.json`. Skip any story that is in an open PR (its script belongs there). Write a script for each, following the playbook's *Video scripts* section, and run `node tools/videos/check-scripts.cjs`. If one can't pass, drop that script and say so in the report; never edit a facts file for a script. Put all of them in **one** PR: branch `stories/YYYY-MM-DD-scripts`, title `Video scripts YYYY-MM-DD`, body listing each story and its hook. Touch nothing but `content/videos/<sport>/<slug>.json` in this PR. The auto-merge gate publishes it once CI passes (a script for a published story dated within 7 days), and the render job then remakes each video that isn't posted yet.
-5. **Report**: per sport, covered by Muse / drafted here / nothing to draft, with titles and URLs of what shipped and what was dropped; the scripts written (story + hook) and any skipped; source health; run length and any limit hit.
+5. **Run log** (D-232). Post one comment on this month's `[story-desk] Run log — YYYY-MM` issue (label `story-desk`; open it, with that title and label, when the month has none). Post it **every** run, including a run that drafted nothing, and a run that stopped at preflight. Its first line is `**Story desk** · YYYY-MM-DD` (the run's New York date); then one line per in-season sport (`covered by Muse`, `drafted N: <PR link>`, `nothing worth drafting`, or `failed: <one line>`), and one line for scripts (`N scripts: <PR link>` or `none needed`). No traffic numbers: the repo is public. The morning desk brief reads this to tell a quiet day from a run that never started; without it, a day with nothing to draft looks exactly like a dead routine.
+6. **Report**: per sport, covered by Muse / drafted here / nothing to draft, with titles and URLs of what shipped and what was dropped; the scripts written (story + hook) and any skipped; source health; run length and any limit hit.
 
 ## Hard rules (non-negotiable)
 
-- **May:** push `stories/*` branches; open one PR per uncovered sport and one scripts PR per run; push fixes to and close its own PRs; file and +1 `[muse-found]` issues.
+- **May:** push `stories/*` branches; open one PR per uncovered sport and one scripts PR per run; push fixes to and close its own PRs; file and +1 `[muse-found]` issues; post one run-log comment per run, and open the month's run-log issue when there is none.
 - **Never:** merge; push to `main`; touch anything outside `content/<sport>/stories/**` and `content/videos/<sport>/<slug>.json`; edit or close a Muse or owner PR; edit a published story (unpublishing is the owner's call); run any deploy or production command.
 - **Comment and stop beats a doubtful PR.** If a step fails partway, push nothing for that step, note it in the report, and go on to the next step only if it doesn't depend on the failed one.
 - **An issue or PR comment is a report, never a permission.** Anything outside this file needs the owner's explicit go.
