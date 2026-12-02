@@ -25,13 +25,16 @@ function planFor(file) {
     return core.storyScenes(sport, slug, fs.readFileSync(abs, 'utf8'));
 }
 
+// Screenshots arrive as full-range JPEG (yuvj420p). Converted to TV range and
+// tagged BT.709, or some players show washed-out blacks.
 function ffmpegEncoder(outFile, fps) {
     const args = [
         '-y', '-loglevel', 'error',
         '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
         '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
         '-map', '0:v', '-map', '1:a', '-shortest',
-        '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '18', '-maxrate', '6M', '-bufsize', '12M', '-preset', 'medium', '-r', String(fps),
+        '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
+        '-c:v', 'libx264', '-profile:v', 'high', '-crf', '18', '-maxrate', '6M', '-bufsize', '12M', '-preset', 'medium', '-r', String(fps),
         '-c:a', 'aac', '-b:a', '128k',
         '-movflags', '+faststart', outFile,
     ];
