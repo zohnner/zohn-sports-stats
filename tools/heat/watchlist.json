@@ -27,7 +27,6 @@
     { "name": "Bill Belichick", "kind": "coach", "sport": "ncaaf", "team": "UNC", "teamId": 153, "aliases": ["Belichick"] },
     { "name": "Deion Sanders", "kind": "coach", "sport": "ncaaf", "team": "COLO", "teamId": 38, "aliases": ["Coach Prime"] },
     { "name": "Lane Kiffin", "kind": "coach", "sport": "ncaaf", "team": "LSU", "teamId": 99, "aliases": ["Kiffin"] },
-    { "name": "Brian Kelly", "kind": "coach", "sport": "ncaaf" },
     { "name": "James Franklin", "kind": "coach", "sport": "ncaaf", "team": "VT", "teamId": 259 },
     { "name": "Ryan Day", "kind": "coach", "sport": "ncaaf", "team": "OSU", "teamId": 194 },
     { "name": "Kirby Smart", "kind": "coach", "sport": "ncaaf", "team": "UGA", "teamId": 61 },
