@@ -4269,3 +4269,53 @@ Tests: `tests/gameKit.test.js`.
 **Decision:** two rules in `tools/heat/heat-core.cjs`. (1) `isLiveBroadcast(title)`: a show upload tagged as an alternate-broadcast highlight (`#…MNF/SNF/TNF…`, `#…onESPN2`, ManningCast, "on ESPN2") is not a mention. (2) `liveWindows(scoreboard)`: every game on ESPN's NFL scoreboard gives each team a window from 15 minutes before kickoff to 4 hours after; inside it, mentions of a `kind: 'team'` watch entry don't count. Player entries are unaffected, so an in-game injury or ejection still fires. The monitor now reads the scoreboard every run (it already did unless `--no-primetime`) and passes the windows to `detect`.
 
 **Guard:** `tests/heatMonitor.test.js`: a replay of the #287 inputs that fires without the rules (planted fault) and doesn't with them; each rule alone; another team's game and a finished game don't mute TB; a player injury mid-game still fires; window bounds.
+
+## D-225 — Video studio: data videos rendered from stories go public on sportstrata.cc; footage clips stay private for download (2026-12-01)
+
+**Context:** the owner moved clip making from Muse to Claude and asked for the videos on sportstrata.cc plus an admin dashboard to download chosen videos for social. The clips posted so far are presser, locker-room and show-segment footage (D-220's `/follow` pitch). Owner decision when asked (2026-12-01): "Both, kept separate": original data videos on public pages, footage in the dashboard only.
+
+**Why footage never goes public:** the footage belongs to teams, leagues and shows. Serving it from sportstrata.cc makes the site the host, so takedown notices land on the domain's Cloudflare account, and the YouTube channel was terminated in September for a reason that was most likely game footage (D-137). Footage is stored for the owner to download and post; the owner carries that risk on TikTok, not the site.
+
+**Decision:**
+- One R2 bucket bound as `VIDEOS` (`meta/<id>.json`, `videos/<id>.mp4`, `posters/<id>.jpg`). Git and Pages assets are wrong for video (25 MiB file cap, repo bloat).
+- `tools/videos/video-core.cjs`: `validateMeta` refuses footage marked public; `isPublic` requires `kind: data` separately, and `/media/<id>.(mp4|jpg)` (`functions/media/[[path]].js`) checks `isPublic` before streaming, so footage written public by hand still 404s. Byte-range (206) support so players can seek.
+- Key-gated admin API `functions/api/admin/videos/[[route]].js` (`ADMIN_KEY`, timing-safe, the `/api/stats` pattern): list, meta CRUD, upload, download as an attachment with the original bytes, named `sportstrata-<id>.mp4`.
+- `/admin/videos` (`functions/admin/videos.js`): standalone noindex page; the key lives in sessionStorage and goes out only as a header. Filter, multi-select download, copy captions, mark posted with the TikTok link, show/hide on site (data only), archive, delete, upload a clip.
+- Public `/videos` (ItemList) and `/videos/<id>` (VideoObject JSON-LD, link to the source story, TikTok link once posted). `/videos` is in the sitemap.
+- Data videos: `tools/videos/render-story.cjs` + `template.html`. A story's title, hero stat (count-up), first bars chart (8 rows max, highlight kept), dek and URL become a 15-22s vertical video, frame by frame in headless Chromium, encoded by ffmpeg (H.264 High, yuv420p, faststart, silent AAC so the owner adds a TikTok-library sound). Text only from the story, so every number already passed the story number checker. Inside TikTok's safe zone.
+- `.github/workflows/video-render.yml` runs `render-missing.cjs` after the share-links workflow (story is live), on demand, and daily as a fallback; it uploads through the admin API, so GitHub needs only `ADMIN_KEY`, no Cloudflare token.
+- Footage: `tools/videos/cut-clip.cjs` cuts a source file the owner has (vertical fit over a blurred fill, title burned in) and uploads it private. No downloader: pulling video from YouTube breaks its terms and is the pattern behind D-137.
+
+**Rejected:** D1 for the metadata (a second store for a few hundred rows R2 lists fine); Playwright's built-in screen recording (variable frame timing, webm); signed public URLs for footage (still public hosting).
+
+**Guard:** `tests/videos.test.js`: meta rules, every published story plans and puts no number on screen that isn't in its file, the admin API round trip (attachment, original bytes, 401/503/409/415/422), footage can't be made public by PUT or PATCH, media ranges and 404s, a planted fault (public footage written straight into the bucket is still never served or listed), page escaping, the admin page's noindex and textContent-only rendering, routes.
+
+**Owner:** create the bucket, bind `VIDEOS`, set `ADMIN_KEY` on Pages and as a GitHub Actions secret, redeploy (`tools/videos/RUNBOOK.md`).
+
+## D-226 — Video studio storage moves to Workers KV on the free plan; footage stays on the owner's computer (2026-12-01)
+
+**Context:** setting up D-225's R2 bucket, the owner asked for options that can't produce a charge by accident. R2 needs a card on file and bills past its free tier. As far as we know it has no spending cap. And `/media` sits outside the `/api/*` rate limiter, so a flood of requests could run up Class B reads. Owner chose (2026-12-01) "options 1 and 2": KV on the free plan, and no footage in the cloud.
+
+**Decision:**
+- `VIDEOS` is now a KV namespace. On the Workers Free plan an exceeded limit fails the call; nothing is billed and no card is needed. Worst case is videos not loading until the daily reset.
+- Footage is never uploaded: `validateMeta` accepts `kind: data` only, the dashboard lost its upload form, and `cut-clip.cjs` writes to a local folder with a `notes.json`. The owner cuts footage, so a cloud copy was only a duplicate.
+- Free-plan limits designed around: one `index` key holds all meta (KV lists are 1,000/day, so `/videos` never lists); public reads go through the edge Cache API (`caches.default`), and every byte range is cut from one cached copy (100,000 reads/day); uploads stop at 900 MB (`507`) of the 1 GB; files are capped at 24 MiB with a 6 Mbit/s encoder ceiling (KV value limit 25 MiB; the smoke job checks size); the render job deletes posted videos older than 60 days (`expired`); the upload client spaces writes and retries 429/5xx except 507 (KV allows one write per second to a key, and each call rewrites `index`).
+- Unchanged from D-225: the pages, the admin routes, the render pipeline, `isPublic` checked again in `/media`.
+
+**Limit:** this holds only on the Workers Free plan; on Workers Paid, KV overages bill. The run book's first setup step is checking the plan. Edge cache entries are per data center and dropped on writes only where the write ran, so an edit can take up to 60s (index) to show elsewhere, and a re-uploaded file under the same id up to a day; ids are per story, so in practice files never change.
+
+**Guard:** `tests/videos.test.js` (26) against a fake KV that throws on any `list` call: footage refused by PUT and PATCH, the 507 storage stop, the 413 size stop, retention, upload retry and spacing, no upload path in the dashboard or the cutter, and the planted fault now writes public footage straight into `index`.
+
+## D-227 — Data videos get scripts, team colors and motion; every scripted number passes the story checker (2026-12-01)
+
+**Context:** the first D-225 renders read as a slideshow of the story's own text. They had one ice accent for every team, an empty lower half, and a hero line that split NBA records ("7-1" became a big "7" over "-1 ..."). The owner asked for an ESPN-content-team pass and approved two items: fix the template, and add per-story video scripts whose numbers are checked like a story's.
+
+**Decision:**
+- `tools/videos/video-plan.cjs` builds the beat plan, and `video-core.cjs` keeps only meta rules. A script at `content/videos/<sport>/<slug>.json` (`hook`, `text`, `stat`, `rank`, `bars`, `columns` beats, max 6, max 30s, first beat a hook, `*word*` highlights) replaces the story-derived beats. Without a script the plan comes from the story as before: title, hero stat, first `bars` chart, dek.
+- `checkScript` runs `story-core.checkStory` over every string and number in the script, chart values and ranks included, against the story's `.facts.json`, so a hook can't carry a number the story couldn't. `tools/videos/check-scripts.cjs` is the CLI. A script whose story was unpublished is skipped, not failed.
+- Scripts live outside `content/<sport>/stories/**` so the stories automerge fence and Muse's lane are untouched.
+- Team color comes from the site's own fenced team-color tables (NFL, NBA, MLB), lifted until it reads at 4:1 on ink (tint the primary before falling back to the secondary, so the 76ers stay blue). There is a team watermark, a moving glow, counting numbers, growing bars and columns, a rank dot grid, a source line ("Data: ESPN · every number sourced") and a follow outro.
+- The hero split now matches a record or score as one unit before any lone number.
+- The smoke job checks every script and renders each scripted story plus one unscripted chart story.
+
+**Guard:** `tests/videos.test.js` covers the record split regression, the contrast of every team accent, an on-screen-number check for every unscripted published story, every committed script, script shape rules, and a planted fault: a script hook saying "31", a changed chart value or a changed rank is each refused.

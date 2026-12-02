@@ -117,6 +117,7 @@ async function main() {
         }
     }
     if (newestStory) add(urlTag('/stories', 'daily', '0.7', newestStory));
+    add(urlTag('/videos', 'daily', '0.5'));
 
     // 2) MLB teams
     try {

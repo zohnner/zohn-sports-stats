@@ -1,0 +1,14 @@
+{
+  "story": "nba/2026-11-26-lebron-first-triple-double-76ers",
+  "team": "PHI",
+  "caption": "14 games without one. Then 25-10-12 against Miami.",
+  "beats": [
+    { "type": "hook", "text": "LeBron James went *14 games* without a triple-double. Not anymore." },
+    { "type": "stat", "kicker": "LeBron James vs. Miami", "value": "25", "label": "points, 10 rebounds, 12 assists" },
+    { "type": "columns", "title": "LeBron's points, last 6 games", "hi": 5, "points": [
+      { "label": "BOS", "value": 11 }, { "label": "IND", "value": 15 }, { "label": "ORL", "value": 22 },
+      { "label": "MIL", "value": 21 }, { "label": "POR", "value": 23 }, { "label": "MIA", "value": 25 }
+    ] },
+    { "type": "text", "text": "76ers win *111-104*. Best record in the East: *15-4*." }
+  ]
+}

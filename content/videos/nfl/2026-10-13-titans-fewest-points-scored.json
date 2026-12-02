@@ -1,0 +1,16 @@
+{
+  "story": "nfl/2026-10-13-titans-fewest-points-scored",
+  "team": "TEN",
+  "teamName": "Tennessee Titans",
+  "caption": "The Titans' offense is scoring at half the league rate. The defense? Top 10.",
+  "beats": [
+    { "type": "hook", "text": "Every NFL team has scored more points than *this one*." },
+    { "type": "stat", "kicker": "Tennessee Titans, through Week 5", "value": "58", "label": "points in 5 games" },
+    { "type": "bars", "title": "Points per game", "rows": [
+      { "label": "League avg", "value": 23.3 },
+      { "label": "Titans", "value": 11.6, "hi": true }
+    ] },
+    { "type": "text", "text": "The defense isn't the problem." },
+    { "type": "rank", "rank": 10, "of": 32, "label": "Fewest points allowed (tied)" }
+  ]
+}

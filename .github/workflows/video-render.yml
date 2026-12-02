@@ -1,0 +1,136 @@
+name: SportStrata Video Render
+
+# D-225/D-226: renders a vertical data video for each recently published story that
+# has none yet and uploads it to the KV video studio through the key-gated
+# admin API (tools/videos/render-missing.cjs). Runs after the share-links
+# workflow finishes (by then the story is live), on demand, and once a day as
+# a fallback. Each run also deletes posted videos older than 60 days so the
+# free plan's 1 GB never fills. Without the ADMIN_KEY secret it does nothing.
+
+on:
+  pull_request:
+    paths:
+      - 'tools/videos/**'
+      - 'content/videos/**'
+      - '.github/workflows/video-render.yml'
+  workflow_run:
+    workflows: ['SportStrata Stories Share Links']
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      days:
+        description: 'Render stories published in the last N days'
+        required: false
+        default: '10'
+      dry_run:
+        description: 'List what would render, upload nothing'
+        type: boolean
+        default: false
+  schedule:
+    - cron: '17 15 * * *'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: video-render-${{ github.event_name == 'pull_request' && github.ref || 'main' }}
+  cancel-in-progress: false
+
+jobs:
+  # On a PR that touches the renderer or a video script: checks every script's
+  # numbers, renders each scripted story plus one unscripted chart story, checks
+  # each file with ffprobe, and attaches them so a person can watch. Needs no secret.
+  smoke:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install ffmpeg and Chromium
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+      - name: Check video scripts
+        run: node tools/videos/check-scripts.cjs
+      - name: Render every scripted story and one unscripted chart story
+        run: |
+          for s in content/videos/*/*.json; do
+            sport=$(basename "$(dirname "$s")"); slug=$(basename "$s" .json)
+            story="content/$sport/stories/$slug.md"
+            [ -f "$story" ] && node tools/videos/render-story.cjs "$story" --out smoke
+          done
+          for f in $(grep -l '^::chart bars' content/*/stories/*.md); do
+            sport=$(echo "$f" | cut -d/ -f2); slug=$(basename "$f" .md)
+            if [ ! -f "content/videos/$sport/$slug.json" ]; then node tools/videos/render-story.cjs "$f" --out smoke; break; fi
+          done
+      - name: Check the output
+        run: |
+          for f in smoke/*/video.mp4; do
+            ffprobe -v error -show_streams -show_format -of json "$f" > "$f.probe.json"
+            node -e '
+              const [file] = process.argv.slice(1);
+              const p = JSON.parse(require("fs").readFileSync(file + ".probe.json", "utf8"));
+              const v = p.streams.find(s => s.codec_type === "video") || {};
+              const a = p.streams.find(s => s.codec_type === "audio");
+              const size = require("fs").statSync(file).size;
+              const want = { codec_name: "h264", width: 1080, height: 1920, pix_fmt: "yuv420p", avg_frame_rate: "30/1" };
+              const bad = Object.entries(want).filter(([k, x]) => v[k] !== x).map(([k, x]) => `${k}=${v[k]} (want ${x})`);
+              if (!a) bad.push("no audio track");
+              if (size > 25165824) bad.push(`size ${size} over 24 MiB`);
+              const info = `${v.codec_name} ${v.width}x${v.height} ${v.pix_fmt} r=${v.r_frame_rate} avg=${v.avg_frame_rate} ${Number(p.format.duration).toFixed(2)}s ${(size / 1048576).toFixed(1)} MB`;
+              if (bad.length) { console.log(`::error::${file}: ${bad.join("; ")} [${info}]`); process.exit(1); }
+              console.log(`::notice::${file}: ${info}`);
+            ' "$f"
+            test -s "$(dirname "$f")/poster.jpg" || { echo "::error::no poster for $f"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sample-videos
+          path: smoke/
+          retention-days: 14
+
+  render:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
+      SITE_URL: https://sportstrata.cc
+    steps:
+      - name: Check the studio key
+        id: gate
+        run: |
+          if [ -z "$ADMIN_KEY" ]; then
+            echo "::notice::ADMIN_KEY repo secret is not set; nothing to do (tools/videos/RUNBOOK.md, setup step 4)"
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ok=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.ok == 'true'
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.ok == 'true'
+        with:
+          node-version: 20
+
+      - name: Install ffmpeg and Chromium
+        if: steps.gate.outputs.ok == 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          npm i --no-save --no-package-lock playwright@1
+          npx playwright install --with-deps chromium
+
+      - name: Render and upload missing videos
+        if: steps.gate.outputs.ok == 'true'
+        env:
+          DAYS: ${{ inputs.days || '10' }}
+          DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+        run: node tools/videos/render-missing.cjs --days "$DAYS" --max 6 $DRY

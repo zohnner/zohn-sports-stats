@@ -61,3 +61,6 @@ tools/fields/gallery-data.json
 # Heat monitor runtime state and output (D-220)
 tools/heat/*.local.json
 tools/heat/*.local.jsonl
+
+# Rendered and cut videos (D-225): uploaded to R2, never committed
+tools/videos/out/
