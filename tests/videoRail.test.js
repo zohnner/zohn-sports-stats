@@ -188,7 +188,7 @@ test('/follow: follow buttons first, posted videos link to TikTok in the same ta
     const follow = html.indexOf('Follow @sportstrata on TikTok');
     assert.ok(follow > 0 && follow < html.indexOf('Latest videos'));
     assert.match(html, /href="https:\/\/www\.tiktok\.com\/@sportstrata"/);
-    assert.match(html, /href="https:\/\/www\.tiktok\.com\/@checkthetape_"/);
+    assert.doesNotMatch(html, /checkthetape|Check the Tape/i, 'Check the Tape is a separate project, never linked from SportStrata');
     assert.match(html, /href="https:\/\/www\.tiktok\.com\/@sportstrata\/video\/7581234567890123456\?utm_source=sportstrata&amp;utm_medium=follow" data-out="clip"/);
     assert.match(html, /href="\/videos\/nba-unposted"/, 'an unposted video goes to its watch page');
     assert.match(html, /data-newsletter-source="follow"/);
@@ -222,4 +222,10 @@ test('the newsletter API accepts the follow source and /follow, /videos and /med
 test('the old hand-kept clips registry is gone', () => {
     assert.ok(!fs.existsSync(path.join(ROOT, 'content', 'clips.json')));
     assert.ok(!fs.existsSync(path.join(ROOT, 'tools', 'clips')));
+});
+
+test('planted fault: a TikTok link from another account is dropped from every public surface', () => {
+    assert.equal(rail.publicEntry(meta({ tiktokUrl: 'https://www.tiktok.com/@checkthetape_/video/7581234567890123456' })).tiktokUrl, undefined);
+    assert.equal(rail.publicEntry(meta({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7581234567890123456' })).tiktokUrl, 'https://www.tiktok.com/@sportstrata/video/7581234567890123456');
+    assert.deepEqual(rail.ACCOUNTS.map(a => a.handle), ['sportstrata']);
 });

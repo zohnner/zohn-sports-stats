@@ -4222,14 +4222,14 @@ Tests: `tests/gameKit.test.js`.
 - `tools/insiders/`: Threads (owner token required), Bluesky (no auth) and Google News fetchers in the watch's `{author, text, timestamp, url}` shape, with a run-time dormancy check. Verified: Rapoport and Pelissero active on Bluesky; Schefter dormant there since 2024-11; Dellenger has zero posts; Garafolo and Thamel have no account. Threads can't be verified without the API.
 
 **Decision — convert attention into follows:**
-- `/follow` (`functions/follow.js`): link-in-bio page for TikTok's in-app browser. Standalone (no SPA script chain, no web fonts), tokens only, follow buttons for @sportstrata and @checkthetape_, latest clips linking out, site links tagged `utm_source=tiktok`, the D-214 email signup (new source bucket `follow`), and a visit beacon (`follow`, `follow-out:*`).
+- `/follow` (`functions/follow.js`): link-in-bio page for TikTok's in-app browser. Standalone (no SPA script chain, no web fonts), tokens only, follow buttons for @sportstrata (a second account, @checkthetape_, was removed 2026-12-02: it is the owner's separate project, never part of SportStrata), latest clips linking out, site links tagged `utm_source=tiktok`, the D-214 email signup (new source bucket `follow`), and a visit beacon (`follow`, `follow-out:*`).
 - `content/clips.json` + `tools/clips/` (validator, `add-clip.cjs`): the registry of posted clips. Only `https://www.tiktok.com/@<our account>/video/<id>` URLs pass; nothing embeds a player or hotlinks a video or thumbnail.
 - "Latest clips" rail: home (`#homeClips`, `js/clips.js`) and story pages (server-rendered in `functions/_stories.js`: the story's own clip, then clips about its teams). Empty registry = no rail, no placeholder.
 - Share cards: team pages (NFL, MLB, NBA, NCAAF) and game pages (NFL, NCAAF, MLB) now carry a per-page `/api/og` card and image alt text instead of the shared default; a fail-safe team/game/player page (ESPN blocked, D-176) names its kind in title and card instead of the site tagline. Helpers live in `functions/_shell.js` (`ogCardUrl`, `setOgImage`, `failSafeHead`), which stays import-free for its tests.
 
 **Guard:** `tests/heatMonitor.test.js` (a replay of the Rodgers spike from fixture feeds), `tests/insiders.test.js`, `tests/clips.test.js`, `tests/shareCards.test.js`.
 
-**Owner:** Threads needs an approved Meta app token (`THREADS_ACCESS_TOKEN`); Reddit needs a free script app (`REDDIT_CLIENT_ID`/`SECRET`); a pitch line for @checkthetape_ in `content/clips.json`; where the heat monitor runs (cron host) and how the clip pipeline reads its candidates.
+**Owner:** Threads needs an approved Meta app token (`THREADS_ACCESS_TOKEN`); Reddit needs a free script app (`REDDIT_CLIENT_ID`/`SECRET`); where the heat monitor runs (cron host) and how the clip pipeline reads its candidates.
 
 ## D-221 — The heat monitor runs every 10 minutes on GitHub Actions; candidates land on the `heat-feed` branch (2026-11-30)
 

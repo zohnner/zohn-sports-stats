@@ -10,13 +10,13 @@ const SPORT_LABEL = { nfl: 'NFL', ncaaf: 'NCAAF', nba: 'NBA', ncaab: 'NCAAB', ml
 const ID_RE = /^[a-z0-9][a-z0-9-]{2,96}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const STORY_RE = /^(nfl|ncaaf|nba|ncaab|mlb|wnba)\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
-const TIKTOK_RE = /^https:\/\/www\.tiktok\.com\/@([a-z0-9_.]+)\/video\/(\d{8,25})$/;
+// SportStrata's own account only: a link to any other account never shows on the site.
+const TIKTOK_RE = /^https:\/\/www\.tiktok\.com\/@sportstrata\/video\/(\d{8,25})$/;
 const TEAM_RE = /^[A-Z0-9]{2,5}$/;
 
-// Our TikTok accounts, for the /follow page's buttons.
+// The /follow page's buttons: SportStrata's account only.
 const ACCOUNTS = [
     { handle: 'sportstrata', label: 'SportStrata', pitch: 'Presser and locker-room clips, then what the data says.' },
-    { handle: 'checkthetape_', label: 'Check the Tape', pitch: '' },
 ];
 
 function esc(s) {
