@@ -187,7 +187,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
   }
 
   function markPosted(v) {
-    var url = prompt('TikTok link for "' + v.title + '"\\n(https://www.tiktok.com/@account/video/123…). Leave blank to just mark it posted.', v.tiktokUrl || '');
+    var url = prompt('TikTok link for "' + v.title + '"\\n(https://www.tiktok.com/@sportstrata/video/123…). Leave blank to just mark it posted.', v.tiktokUrl || '');
     if (url === null) return;
     url = url.trim().split('?')[0];
     patch(v, url ? { tiktokUrl: url, status: 'posted' } : { status: 'posted' });

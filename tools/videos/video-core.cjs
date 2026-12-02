@@ -20,7 +20,7 @@ const STATUS = ['ready', 'posted', 'archived'];
 const SPORTS = ['nfl', 'ncaaf', 'nba', 'ncaab', 'mlb', 'wnba'];
 const STORY_RE = /^(nfl|ncaaf|nba|ncaab|mlb|wnba)\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-const TIKTOK_RE = /^https:\/\/www\.tiktok\.com\/@[a-z0-9_.]+\/video\/\d{8,25}$/;
+const TIKTOK_RE = /^https:\/\/www\.tiktok\.com\/@sportstrata\/video\/\d{8,25}$/;
 const TEAM_RE = /^[A-Z0-9]{2,5}$/;
 const MAX_BYTES = 24 * 1024 * 1024;          // KV caps one value at 25 MiB
 const MAX_POSTER_BYTES = 2 * 1024 * 1024;
@@ -44,7 +44,7 @@ function validateMeta(m) {
     if (m.date !== undefined && !DATE_RE.test(String(m.date))) errs.push('date must be YYYY-MM-DD');
     if (m.story !== undefined && m.story !== null && !STORY_RE.test(m.story)) errs.push('story must be "<sport>/<slug>"');
     if (m.teams !== undefined && (!Array.isArray(m.teams) || !m.teams.every(t => TEAM_RE.test(t)))) errs.push('teams must be uppercase abbreviations');
-    if (m.tiktokUrl !== undefined && m.tiktokUrl !== null && !TIKTOK_RE.test(m.tiktokUrl)) errs.push('tiktokUrl must be a tiktok.com/@account/video/<id> link');
+    if (m.tiktokUrl !== undefined && m.tiktokUrl !== null && !TIKTOK_RE.test(m.tiktokUrl)) errs.push('tiktokUrl must be a tiktok.com/@sportstrata/video/<id> link');
     return errs;
 }
 

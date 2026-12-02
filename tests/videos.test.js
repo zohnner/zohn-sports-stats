@@ -59,6 +59,7 @@ test('validateMeta: only data videos are stored', () => {
     assert.ok(core.validateMeta({ ...DATA, id: 'Bad Id' }).length);
     assert.ok(core.validateMeta({ ...DATA, tiktokUrl: 'https://evil.example/video/1' }).length);
     assert.deepEqual(core.validateMeta({ ...DATA, tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7441234567890123456' }), []);
+    assert.equal(core.validateMeta({ ...DATA, tiktokUrl: 'https://www.tiktok.com/@checkthetape_/video/7441234567890123456' }).length, 1, 'only SportStrata\'s own account');
 });
 
 test('isPublic: only a valid, unarchived data video marked public', () => {
