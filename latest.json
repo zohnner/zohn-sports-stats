@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T17:50:56.393Z",
+  "ranAt": "2026-12-02T18:10:57.157Z",
   "dryRun": false,
-  "itemCount": 480,
+  "itemCount": 472,
   "watching": 36,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -121,46 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|benched|2026-12-02",
-      "firedAt": "2026-12-02T17:50:56.393Z",
+      "id": "pittsburgh-steelers|benched|2026-12-02",
+      "firedAt": "2026-12-02T18:10:57.157Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
-        "kind": "qb",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
       "event": "benched",
-      "headline": "Sanders: 'Important for me to be myself' as Browns' QB1 with Watson out",
+      "headline": "Report: Steelers' Mike McCarthy Had Telling Reason For Late-Night Aaron Rodgers Benching - Steeler Nation",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T17:47:32.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-02T17:54:15.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Russell Wilson Sends Message to Shedeur Sanders in Trending Video After Deshaun Watson's Injury - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNZEdyUDZlN0dNM3FRd1Q5MGZSMmQzbEpRUXVKQ00tWURHa2VPVC1paER6VWJSdTFsWmhIOE1kdE5BdzV0aXY0aUkyb08xZnJaV1U2em5HQXRwVmZEOW9WZ0RPYk9RclMyZ1V6Mk5zLWIycHdCUXpjdTV5RktVUzJGdlFTeGs2UTQ3aDJtNFE1RGxzaHNsT1MwdU9fMlZwTFBRelhjY25JVXVLaFZfbGVSemhsX0tpdVVJLVlreDZkb0ZBWmVoVTRRWGh6dG5aQQ?oc=5",
-          "at": "2026-12-02T17:47:32.000Z"
+          "family": "yahoo",
+          "title": "Steelers S DeShon Elliott headed to IR, likely out for season",
+          "url": "https://sports.yahoo.com/nfl/articles/steelers-deshon-elliott-headed-ir-175415368.html",
+          "at": "2026-12-02T17:54:15.000Z"
         },
         {
-          "family": "espn",
-          "title": "Sanders: 'Important for me to be myself' as Browns' QB1 with Watson out",
-          "url": "https://www.espn.com/nfl/story/_/id/50665450/shedeur-sanders-important-browns-qb1",
-          "at": "2026-12-02T17:48:01.000Z"
+          "family": "google_news",
+          "title": "Report: Steelers' Mike McCarthy Had Telling Reason For Late-Night Aaron Rodgers Benching - Steeler Nation",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORWgwb1FBZzIyWlRrM1F5QnMwSTJ1bGZTd3BxbDNIOF9MVHVqZ1FqX3k1b2JueTEzNkM2Q2Z3M1BUem9tdUVPYURDQUhRYk5MSGtTRFFQYlBkbmZsYndZcW5sM0pya1RUeDVuUzVlYktqRzRHc0pzUmY1VDJSSEtKNkcybU1pSEk?oc=5",
+          "at": "2026-12-02T18:03:37.000Z"
         }
       ],
       "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders benched",
-        "Shedeur Sanders locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers benched",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
