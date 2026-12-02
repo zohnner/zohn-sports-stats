@@ -99,7 +99,7 @@ Rendering needs ffmpeg and Playwright's Chromium:
 
 ## How the render job runs
 
-`.github/workflows/video-render.yml` runs after "SportStrata Stories Share Links" finishes (the story is live by then), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past 60 days, then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer or a script, a smoke job checks every script, renders each scripted story plus one unscripted chart story, checks format and size, and attaches them as the `sample-videos` artifact.
+`.github/workflows/video-render.yml` is started by the stories auto-merge right after a story or script PR merges (2026-12-02: its old trigger, Share Links finishing, never fired for auto-merged stories, because a workflow another workflow dispatched fires no follow-on run), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past 60 days, then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer or a script, a smoke job checks every script and renders what the PR changed: its new or edited scripts, or, when the renderer itself changed, the Titans and Corum scripts plus one unscripted chart story. It checks format and size and attaches them as the `sample-videos` artifact.
 
 ## Admin API
 

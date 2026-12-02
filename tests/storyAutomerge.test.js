@@ -132,7 +132,10 @@ test('planted fault: a scripts-only PR for an old or unpublished story, or delet
     assert.ok(del.problems.some(p => /deleted without its story/.test(p)));
 });
 
-test('the auto-merge workflow re-renders after a scripts-only merge', () => {
+test('the auto-merge workflow starts the render itself after a story or scripts merge', () => {
     const wf = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '.github', 'workflows', 'story-automerge.yml'), 'utf8');
-    assert.match(wf, /steps\.check\.outputs\.scripts[\s\S]*gh workflow run video-render\.yml --ref main/);
+    const step = wf.slice(wf.indexOf('- name: Render videos for the merged stories and scripts'));
+    assert.match(step, /steps\.check\.outputs\.targets != ''/, 'new stories render without waiting for Share Links (a GITHUB_TOKEN dispatch fires no workflow_run)');
+    assert.match(step, /steps\.check\.outputs\.scripts/);
+    assert.match(step, /gh workflow run video-render\.yml --ref main/);
 });

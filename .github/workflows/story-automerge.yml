@@ -9,9 +9,7 @@ name: SportStrata Stories Auto-Publish
 # owner. The merge pins the head SHA CI checked, so a later push can't ride in.
 #
 # A merge made with GITHUB_TOKEN doesn't fire push-triggered workflows, so this
-# dispatches story-share.yml itself, and video-render.yml when the PR carried
-# video scripts (D-229/D-230: a script for an already-published story only
-# takes effect on the next render run).
+# dispatches story-share.yml and video-render.yml itself.
 
 on:
   workflow_run:
@@ -109,8 +107,12 @@ jobs:
           TARGETS: ${{ steps.check.outputs.targets }}
         run: gh workflow run story-share.yml --ref main -f slug="$TARGETS"
 
-      - name: Re-render videos for merged scripts
-        if: steps.pr.outputs.number != '' && steps.check.outputs.scripts != '' && steps.check.outputs.scripts != '0' && steps.check.outputs.targets == ''
+      # The render job also listens for Share Links finishing, but a run that a
+      # workflow dispatched with GITHUB_TOKEN fires no workflow_run, so that
+      # trigger never reached auto-merged stories (found 2026-12-02: PRs
+      # #297/#298/#300 got no video). Dispatch it directly instead.
+      - name: Render videos for the merged stories and scripts
+        if: steps.pr.outputs.number != '' && (steps.check.outputs.targets != '' || (steps.check.outputs.scripts != '' && steps.check.outputs.scripts != '0'))
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run video-render.yml --ref main
