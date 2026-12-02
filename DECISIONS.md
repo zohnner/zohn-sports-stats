@@ -4389,6 +4389,8 @@ Tests: `tests/gameKit.test.js`.
 
 **Guard:** `tests/deskWatchdog.test.js` (15, in the integrity audit's planted-fault set): ET dates, both ways the desk run counts, signatures quoted mid-body don't count; planted faults for a missed desk run, a story with no public video, and a green PR the gate never answered; the 3-hour grace, the 48-hour window and the shallow-clone fallback; refusal timing both ways; red, running, draft, non-story and fresh PRs skipped; unknown never renders as a pass; the run books carry the step, the section order and the run log.
 
+**Addendum (2026-12-02):** a fourth watchdog line: every public video dated in the last 7 days with no TikTok link must have its download link on one of the three newest `video-queue` issues. Two videos (Blazers, Louisville) marked posted by mistake were public and unposted, yet on no queue, and nothing reported it. Guard: `tests/deskWatchdog.test.js` (planted fault: a never-queued video is flagged; posted, old and queued ones are not).
+
 ## D-233 — Per-video taps on /follow; no link anywhere in a TikTok post; /api/stats and the Monday brief rank videos and stories (2026-12-02)
 
 **Context:** the owner asked which videos bring people to the site, by giving each video's link back its own id (`utm_content` or similar), recording it, and ranking videos and stories weekly so the desks can favor the angles that work. The link back was the story's full URL on the end card and in the caption. A TikTok caption is not a link, and the owner added (same day) that links in TikTok posts don't work and get the post held back from distribution. So no post carries a link, and the bio page, `/follow`, is the one way in.

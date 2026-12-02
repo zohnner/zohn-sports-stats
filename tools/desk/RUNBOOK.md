@@ -30,12 +30,13 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 
 ## Run procedure
 
-0. **Watchdog** (D-232). Run `node tools/desk/watchdog.cjs` on the checkout (full history: `git fetch --unshallow` first if the clone is shallow, or the merge times fall back to story dates). It answers three questions, one line each, ✅ / ❌ / ⚠️ (⚠️ = couldn't tell):
+0. **Watchdog** (D-232). Run `node tools/desk/watchdog.cjs` on the checkout (full history: `git fetch --unshallow` first if the clone is shallow, or the merge times fall back to story dates). It answers four questions (the fourth: is every unposted public video from the last week on a post queue), one line each, ✅ / ❌ / ⚠️ (⚠️ = couldn't tell):
    - **Did the story desk run yesterday?** It looks for yesterday's signed entry on the `[story-desk] Run log — YYYY-MM` issue (`tools/stories/DESK.md` posts one every run), or a PR signed `**Story desk** · <yesterday>`.
    - **Does every story published in the last 2 days have a public video?** Each story's merge time on `main`, against `https://sportstrata.cc/media/videos.json`. A story merged under 3 hours ago is still rendering and isn't counted. A video the owner hid reads as missing; the line says "missing or hidden".
    - **Is any `stories/*` PR stuck open with green CI?** Open, not a draft, its latest `SportStrata CI` run on the head commit succeeded over an hour ago, and the auto-merge gate never answered it. A PR the gate refused (a "Not auto-published" comment after that green run) is listed as waiting for the owner instead.
+   - **Is every unposted public video from the last 7 days on a post queue?** Each video in `videos.json` dated in the last week with no TikTok link must have its download link on one of the three newest `video-queue` issues. One that isn't was never offered to the owner (two videos marked posted by mistake on 2026-12-02 sat that way); the line says to queue it (Video Render, `queue_ids`) or add its TikTok link.
 
-   Copy its lines into the brief's **Watchdog** section as they are, links included; story slugs in them come from the indexes, so the naming rule is met. If the script can't run at all (no Node, a crash), apply the same three rules by hand with the GitHub tools and the video list, and mark any line you couldn't settle ⚠️. Never drop a line: a missing line reads as a pass. Every ❌ and every "waiting for you" line also goes first under **Needs you**.
+   Copy its lines into the brief's **Watchdog** section as they are, links included; story slugs in them come from the indexes, so the naming rule is met. If the script can't run at all (no Node, a crash), apply the same four rules by hand with the GitHub tools and the video list, and mark any line you couldn't settle ⚠️. Never drop a line: a missing line reads as a pass. Every ❌ and every "waiting for you" line also goes first under **Needs you**.
 1. **Workflows.** For each workflow in `.github/workflows/`, read its most recent run on `main` and the most recent scheduled run: conclusion, when, and the link. Flag: a failure; a scheduled workflow whose last scheduled run is more than 36 hours old (8 days for the weekly Integrity Audit); a run still in progress after an hour. Contract Check also opens `contract-drift:` issues: list any opened or updated since yesterday's brief.
    1a. **Name the cause of each failure.** A failure line that says only which step failed is not enough: from 2026-11-26 to 11-29 the brief reported "Contract Check failed, I did not read the log" four days running, while the log named the three stories behind it. For each failed run flagged in step 1, at most one per workflow:
    - Find the failed job (`gh api repos/{owner}/{repo}/actions/runs/{run_id}/jobs`) and read its log (`gh api repos/{owner}/{repo}/actions/jobs/{job_id}/logs`). Keep only the lines that name what failed:
@@ -70,7 +71,7 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 - <✅|❌|⚠️> Story desk ran yesterday
 - <✅|❌|⚠️> Every story from the last 2 days has a public video
 - <✅|❌|⚠️> No stories/* PR stuck open
-(the watchdog's own lines, all three, always)
+(the watchdog's own lines, all four, always)
 
 ### Needs you
 - <merge, relabel, failure, unanswered question, or an agent with no trace>, with a link
