@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T20:10:56.305Z",
+  "ranAt": "2026-12-02T20:20:57.731Z",
   "dryRun": false,
-  "itemCount": 494,
+  "itemCount": 483,
   "watching": 35,
   "health": [
     {
@@ -121,54 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|released|2026-12-02",
-      "firedAt": "2026-12-02T20:10:56.305Z",
+      "id": "ryan-day|signed|2026-12-02",
+      "firedAt": "2026-12-02T20:20:57.731Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "PIT",
-        "teamId": null
+        "name": "Ryan Day",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "OSU",
+        "teamId": 194
       },
-      "event": "released",
-      "headline": "Mac Jones Emerges as a Steelers QB Target After Aaron Rodgers Release - Yahoo Sports",
+      "event": "signed",
+      "headline": "RJ Day, son of Ohio State coach Ryan Day, officially signs with Northwestern",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T19:50:42.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "College Football Playoff Rankings REACTION: USC, Iowa, Indiana | Colin Cowherd: THE HERD CFB",
-          "url": "https://www.youtube.com/watch?v=b2_Gj-lw6bY",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-02T20:11:31.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Mac Jones Emerges as a Steelers QB Target After Aaron Rodgers Release - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOM3lKbm1YQldHdEctT29qM0F6MkhOajhoR3A3OTVrbDFKTk5VYVZCNTJGWHU0VWlTMm1rOFc0VVBKT1ducGh0ZG9tUHFFdE1VeGhVbE5oNGp1YzFUSzgtYjY4bktBMmdKRHMxN2JPQmU4OHVsRTd2MTE1dEdiT2ljU2didURHNlhOUzJZaA?oc=5",
-          "at": "2026-12-02T19:50:42.000Z"
+          "family": "yahoo",
+          "title": "RJ Day, son of Ohio State coach Ryan Day, officially signs with Northwestern",
+          "url": "https://sports.yahoo.com/college-football/breaking-news/article/rj-day-son-of-ohio-state-coach-ryan-day-officially-signs-with-northwestern-201131965.html",
+          "at": "2026-12-02T20:11:31.000Z"
         },
         {
-          "family": "shows",
-          "title": "College Football Playoff Rankings REACTION: USC, Iowa, Indiana | Colin Cowherd: THE HERD CFB",
-          "url": "https://www.youtube.com/watch?v=b2_Gj-lw6bY",
-          "at": "2026-12-02T20:06:12.000Z"
+          "family": "google_news",
+          "title": "RJ Day, Ryan Day's son, signs with Northwestern - Buckeyes Wire",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOOUxlZmJmVHZGY3FuWWRxSW1zMjNsbzBkQ1NrV0Z4dDZHbjB3QmwzclhfUGVONVE1cVhMMGdQQjUtZFFNMmRSR2RNTW5XMTdHd1EweUpzVXdBNE8yUDNUdnd6ZkFxV01XZzIzTzE2WTliSmZhOUgyblRjQzJLU005WDhuanJWOHpWdU1NVDZoeWJ3T2hfcTZuY3BjUjR6ZFl3Rkc1Qm1qbnBlYmN5cGV2TWZITTJoWHlsblNRd1pMWTdmSjVaS0otS3F2Rlg0ekFteXRZY1BYdENxblViX3o4ZXFnd3gtQQ?oc=5",
+          "at": "2026-12-02T20:12:00.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers released",
-        "Pittsburgh Steelers locker room"
+        "Ryan Day press conference",
+        "Ryan Day signed",
+        "Ryan Day locker room"
       ]
     }
   ]
