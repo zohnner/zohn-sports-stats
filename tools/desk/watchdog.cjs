@@ -9,6 +9,8 @@
 //      (tools/stories/DESK.md), or a PR it signed that day.
 //   2. Does every story published in the last 2 days have a public video?
 //   3. Is any stories/* PR stuck open with green CI?
+//   4. Is every public video from the last week on a post queue (or already
+//      on TikTok)? A video can be public and never queued (D-234 addendum 2).
 //
 //   node tools/desk/watchdog.cjs [--today YYYY-MM-DD] [--now ISO] [--json]
 //
@@ -113,6 +115,28 @@ function stuckLines(r) {
     return out;
 }
 
+// ---------- 4. Post queue ----------
+
+// videos: /media/videos.json entries; queueText: every comment and body of the
+// recent video-queue issues, joined. A video counts as queued when its download
+// link appears there; one with a TikTok link is already posted.
+const QUEUE_LABEL = 'video-queue';
+const QUEUE_WINDOW_D = 7;
+
+function queueGaps(videos, queueText, { today }) {
+    const cutoff = addDays(today, -QUEUE_WINDOW_D);
+    const recent = videos.filter(v => String(v.date || '') >= cutoff && !v.tiktokUrl);
+    return { checked: recent.length, missing: recent.filter(v => !queueText.includes(`/media/${v.id}.mp4`)) };
+}
+
+function queueLine(r) {
+    if (!r.missing.length) return { ok: true, line: `All ${r.checked} unposted public videos from the last ${QUEUE_WINDOW_D} days are on a post queue` };
+    return {
+        ok: false,
+        line: `${r.missing.length} public video${r.missing.length === 1 ? '' : 's'} from the last ${QUEUE_WINDOW_D} days on no post queue and with no TikTok link: ${r.missing.map(v => v.id).join(', ')}. Queue them (Video Render, queue_ids) or, if already posted, add the link in /admin/videos`,
+    };
+}
+
 // ---------- I/O ----------
 
 function ghGetSync(p) {
@@ -163,6 +187,19 @@ async function checkStuck(now) {
     return stuckLines(stuckPRs(prs, { now }));
 }
 
+async function checkQueue(today) {
+    const r = await fetch(`${SITE}/media/videos.json`, { headers: { 'User-Agent': 'sportstrata-desk-watchdog' } });
+    if (!r.ok) throw new Error(`video list answered ${r.status}`);
+    const videos = (await r.json()).videos || [];
+    const issues = await ghGet(`repos/${REPO}/issues?labels=${QUEUE_LABEL}&state=all&sort=created&direction=desc&per_page=3`);
+    const parts = [];
+    for (const i of issues) {
+        parts.push(i.body || '');
+        for (const c of await ghGet(`repos/${REPO}/issues/${i.number}/comments?per_page=100`)) parts.push(c.body || '');
+    }
+    return queueLine(queueGaps(videos, parts.join('\n'), { today }));
+}
+
 async function attempt(name, fn) {
     try { return [].concat(await fn()); } catch (e) { return [{ ok: null, line: `${name}: could not check (${e.message})` }]; }
 }
@@ -180,6 +217,7 @@ async function main() {
         ...await attempt('Story desk', () => checkDesk(yesterday)),
         ...await attempt('Videos', () => checkVideos(now, today)),
         ...await attempt('Stuck story PRs', () => checkStuck(now)),
+        ...await attempt('Post queue', () => checkQueue(today)),
     ];
     if (args.includes('--json')) console.log(JSON.stringify({ today, items }, null, 2));
     else console.log(render(items));
@@ -187,4 +225,4 @@ async function main() {
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { deskRun, videoGaps, videoLine, stuckPRs, stuckLines, render, runLogTitle, etDate, addDays, signedOn };
+module.exports = { queueGaps, queueLine, deskRun, videoGaps, videoLine, stuckPRs, stuckLines, render, runLogTitle, etDate, addDays, signedOn };
