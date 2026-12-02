@@ -122,3 +122,12 @@ test('a manual run can rebuild the queue: every video from the last 7 days, newe
     assert.match(wf, /queue_all:/);
     assert.match(wf, /QALL: \$\{\{ inputs\.queue_all && '--queue-all' \|\| '' \}\}/);
 });
+
+test('planted fault: the queue label color is a quoted hex string, never a YAML number', () => {
+    const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
+    const m = /QUEUE_COLOR:\s*(\S+)/.exec(wf);
+    assert.ok(m, 'QUEUE_COLOR is set');
+    assert.match(m[1], /^(['"])[0-9A-Fa-f]{6}\1$/, `QUEUE_COLOR ${m[1]} must be quoted: unquoted 5319E7 parses as 5319e7`);
+    const sh = fs.readFileSync(path.join(ROOT, 'tools', 'stories', 'share-queue.sh'), 'utf8');
+    assert.match(sh, /\^\[0-9A-Fa-f\]\{6\}\$/, 'share-queue.sh refuses a color that is not 6 hex digits');
+});

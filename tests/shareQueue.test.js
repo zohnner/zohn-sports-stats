@@ -14,7 +14,7 @@ const { spawnSync } = require('node:child_process');
 const SCRIPT = path.join(__dirname, '..', 'tools', 'stories', 'share-queue.sh');
 const bashOk = spawnSync('bash', ['-c', 'date -u -d 2026-11-12 +%u'], { encoding: 'utf8' }).stdout.trim() === '4';
 
-function run(today, openIssues, { failLabel = false } = {}) {
+function run(today, openIssues, { failLabel = false, env = {} } = {}) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sq-'));
     const log = path.join(dir, 'calls.log');
     const listed = openIssues.map(([n, t]) => `${n}\t${t}`).join('\n');
@@ -31,7 +31,7 @@ function run(today, openIssues, { failLabel = false } = {}) {
     fs.writeFileSync(path.join(dir, 'share.md'), 'batch');
     const r = spawnSync('bash', [SCRIPT.replace(/\\/g, '/'), path.join(dir, 'share.md').replace(/\\/g, '/')], {
         encoding: 'utf8',
-        env: { ...process.env, TODAY: today, PATH: `${dir}${path.delimiter}${process.env.PATH}` },
+        env: { ...process.env, ...env, TODAY: today, PATH: `${dir}${path.delimiter}${process.env.PATH}` },
     });
     const calls = fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : [];
     return { r, calls };
@@ -70,4 +70,11 @@ test('planted fault: a label that cannot be created stops the queue with the rea
     assert.match(r.stderr, /Resource not accessible/);
     assert.ok(!calls.some(c => c.startsWith('issue create')), 'no unlabelled issue');
     assert.ok(calls.some(c => /^label create share-queue --force/.test(c)));
+});
+
+test('planted fault: a color YAML turned into a number stops before any call to GitHub', opts, () => {
+    const { r, calls } = run('2026-11-12', [], { env: { QUEUE_COLOR: '53190000000' } });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /must be 6 hex digits/);
+    assert.deepEqual(calls.filter(c => c), []);
 });

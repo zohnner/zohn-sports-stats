@@ -179,7 +179,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           QUEUE_LABEL: video-queue
           QUEUE_NAME: 🎬 Video post queue
-          QUEUE_COLOR: 5319E7
+          # Quoted: unquoted, YAML reads 5319E7 as the number 5319×10⁷ and GitHub
+          # refuses the label ("Label.color is invalid").
+          QUEUE_COLOR: '5319E7'
           QUEUE_DESC: Weekly queue of rendered videos to post on TikTok (D-234)
           QUEUE_INTRO: Videos rendered this week, ready to post on TikTok. Each comment below is one batch, with a download link, the caption and hashtags, and the story.
         run: |
