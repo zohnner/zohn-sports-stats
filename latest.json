@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T19:10:55.768Z",
+  "ranAt": "2026-12-02T19:40:55.397Z",
   "dryRun": false,
-  "itemCount": 511,
+  "itemCount": 475,
   "watching": 35,
   "health": [
     {
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-02",
-      "firedAt": "2026-12-02T19:10:55.768Z",
+      "id": "deion-sanders|signed|2026-12-02",
+      "firedAt": "2026-12-02T19:40:55.397Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
+        "name": "Deion Sanders",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "COLO",
+        "teamId": 38
       },
-      "event": "injury",
-      "headline": "Joe Burrow practicing Wednesday, Tee Higgins is not",
+      "event": "signed",
+      "headline": "Deion Sanders turns signing day surprise into recruiting pitch - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T18:43:55.000Z",
+      "firstSeenAt": "2026-12-02T19:24:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Joe Burrow practicing Wednesday, Tee Higgins is not",
-          "url": "https://sports.yahoo.com/nfl/articles/joe-burrow-practicing-wednesday-tee-184355392.html",
-          "at": "2026-12-02T18:43:55.000Z"
+          "family": "google_news",
+          "title": "Deion Sanders turns signing day surprise into recruiting pitch - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOdnlsYkh6OVAwR3VNV2RiVUIxa1RScTJxOVNDRmdVbFBUSnVyUGxMNENCemdQVzMyemoxLTA1QjN6dkRudzNRVzJhdzhHYzEySEdKVkVDVzhwUmNqd1pZbFVfVE81VVlZbWk1TjFOUFdpQ2c4LTZWbG9VNlVXSDVYMzdzZTBoNmxFMEtBWS1OUi0xN09xM2dlTUg2cVRYTDNybWM2QThvVDJiN19xSXA1bTVXblRpVGFUTDV0cXZmQlVFRE9XZS1nYWdPdmxseTBzSm5pYVluR0czcmV2QUtSdA?oc=5",
+          "at": "2026-12-02T19:24:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Joe Burrow practicing Wednesday; NFL insider weighs in on ankle injury - Cincy Jungle",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPM0ZVLUxRVzVSTFVuOTVBM0Y3WFcteHFHVFlGZU9CTW9QU2pSNkxlekRVRkN6a2Zua1V5bUhzc1NJUHNfYW9hSE1PLU00cFBVaGV2N1hMeUY5dVBnMjhqN2VTc2xIMzcxaVQ1S0xTSExhTlVBaEpfLXI5UXBrX1BlUnVzR2IyaVpMVHNoS0gxckJJUQ?oc=5",
-          "at": "2026-12-02T18:55:14.000Z"
+          "family": "yahoo",
+          "title": "Deion Sanders turns signing day surprise into recruiting pitch",
+          "url": "https://sports.yahoo.com/high-school-sports/articles/deion-sanders-turns-signing-day-192418094.html",
+          "at": "2026-12-02T19:24:18.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow injury",
-        "Joe Burrow locker room"
+        "Deion Sanders press conference",
+        "Deion Sanders signed",
+        "Deion Sanders locker room"
       ]
     }
   ]
