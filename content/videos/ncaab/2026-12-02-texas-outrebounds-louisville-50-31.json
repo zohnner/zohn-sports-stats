@@ -1,0 +1,19 @@
+{
+  "story": "ncaab/2026-12-02-texas-outrebounds-louisville-50-31",
+  "team": "TEX",
+  "teamName": "Texas Longhorns",
+  "caption": "Louisville had won the boards in every game this season. Texas took them by 19.",
+  "beats": [
+    { "type": "hook", "text": "Nobody had outrebounded Louisville this season. Texas *did*, easily." },
+    { "type": "stat", "kicker": "Texas at Louisville", "value": "50-31", "label": "on the boards" },
+    { "type": "bars", "title": "Louisville rebounding margin, last 5 games", "rows": [
+      { "label": "Texas Tech", "value": 13 },
+      { "label": "St. John's", "value": 3 },
+      { "label": "Tennessee", "value": 2 },
+      { "label": "Creighton", "value": 15 },
+      { "label": "Texas", "value": -19, "hi": true }
+    ] },
+    { "type": "text", "text": "Texas grabbed *17* offensive rebounds. Louisville had 8." },
+    { "type": "text", "text": "Texas wins 77-64 and stays *9-0*." }
+  ]
+}

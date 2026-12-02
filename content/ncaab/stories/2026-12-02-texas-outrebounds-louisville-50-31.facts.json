@@ -1,0 +1,280 @@
+{
+ "facts": [
+  {
+   "key": "tex_rank",
+   "value": 5,
+   "label": "Texas AP rank (curatedRank) on the Dec 1 scoreboard",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261201&groups=50&limit=400"
+  },
+  {
+   "key": "lou_rank",
+   "value": 7,
+   "label": "Louisville AP rank (curatedRank) on the Dec 1 scoreboard",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261201&groups=50&limit=400"
+  },
+  {
+   "key": "final_tex",
+   "value": 77,
+   "label": "Texas points at Louisville",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "final_lou",
+   "value": 64,
+   "label": "Louisville points vs Texas",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_reb",
+   "value": 50,
+   "label": "Texas rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_reb",
+   "value": 31,
+   "label": "Louisville rebounds; Louisville season low",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_prev_games",
+   "value": 8,
+   "label": "Louisville games before Texas, all with a positive rebounding margin (per-game ESPN box scores, events 401918947, 401918948, 401918949, 401918950, 401915942, 401920530, 401920534, 401920536)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/97/schedule"
+  },
+  {
+   "key": "tex_w",
+   "value": 9,
+   "label": "Texas wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_l",
+   "value": 0,
+   "label": "Texas losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_w",
+   "value": 7,
+   "label": "Louisville wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_l",
+   "value": 2,
+   "label": "Louisville losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_road_w",
+   "value": 1,
+   "label": "Texas road wins (road record 1-0 after this game, its first road game)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_streak",
+   "value": 5,
+   "label": "Louisville win streak entering the game (Stetson, Texas Tech, St. John's, Tennessee, Creighton)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/97/schedule"
+  },
+  {
+   "key": "m_utc",
+   "value": 4,
+   "label": "Louisville rebounding margin vs Chattanooga (42-38)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401918947"
+  },
+  {
+   "key": "m_more",
+   "value": 36,
+   "label": "Louisville rebounding margin vs Morehead State (59-23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401918948"
+  },
+  {
+   "key": "m_mem",
+   "value": 1,
+   "label": "Louisville rebounding margin at Memphis (34-33); also Texas wins over teams ranked this week",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401918949"
+  },
+  {
+   "key": "m_stet",
+   "value": 19,
+   "label": "Louisville rebounding margin vs Stetson (50-31)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401918950"
+  },
+  {
+   "key": "m_ttu",
+   "value": 13,
+   "label": "Louisville rebounding margin vs Texas Tech (41-28)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401915942"
+  },
+  {
+   "key": "m_sju",
+   "value": 3,
+   "label": "Louisville rebounding margin vs St. John's (35-32); also count of Louisville opponents ranked this week",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920530"
+  },
+  {
+   "key": "m_tenn",
+   "value": 2,
+   "label": "Louisville rebounding margin vs Tennessee (32-30)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920534"
+  },
+  {
+   "key": "m_crei",
+   "value": 15,
+   "label": "Louisville rebounding margin vs Creighton (41-26)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920536"
+  },
+  {
+   "key": "m_tex",
+   "value": -19,
+   "label": "Louisville rebounding margin vs Texas (31-50)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_margin_total",
+   "value": 93,
+   "label": "Louisville combined rebounding margin, first 8 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/97/schedule"
+  },
+  {
+   "key": "lou_margin_avg",
+   "value": 11.6,
+   "label": "Louisville rebounding margin per game, first 8 games (93/8 = 11.625)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/97/schedule"
+  },
+  {
+   "key": "lou_max_allowed",
+   "value": 38,
+   "label": "Most rebounds allowed by Louisville before Texas (Chattanooga)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401918947"
+  },
+  {
+   "key": "tex_over_max",
+   "value": 12,
+   "label": "50 minus 38",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_prev_low",
+   "value": 32,
+   "label": "Louisville fewest rebounds before Texas (Tennessee)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920534"
+  },
+  {
+   "key": "low_diff",
+   "value": 1,
+   "label": "32 minus 31",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_oreb",
+   "value": 17,
+   "label": "Texas offensive rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_oreb",
+   "value": 8,
+   "label": "Louisville offensive rebounds; also Louisville single-player high in rebounds (Karter Knox)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "vok_reb",
+   "value": 16,
+   "label": "Matas Vokietaitis rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "vok_oreb",
+   "value": 6,
+   "label": "Matas Vokietaitis offensive rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "vok_pts",
+   "value": 15,
+   "label": "Matas Vokietaitis points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "punch_goosby_reb",
+   "value": 9,
+   "label": "David Punch rebounds; also Austin Goosby rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_fgm",
+   "value": 25,
+   "label": "Texas field goals made; also Louisville field goals made; also Louisville 3-point attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_fga",
+   "value": 61,
+   "label": "Texas field goal attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_fgpct",
+   "value": 41,
+   "label": "Texas field goal percentage",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_fga",
+   "value": 62,
+   "label": "Louisville field goal attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_ftm",
+   "value": 20,
+   "label": "Texas free throws made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_fta",
+   "value": 27,
+   "label": "Texas free throw attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_ftm",
+   "value": 8,
+   "label": "Louisville free throws made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_fta",
+   "value": 18,
+   "label": "Louisville free throw attempts; also Isaiah Johnson points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "wooley_pts",
+   "value": 17,
+   "label": "Adrian Wooley points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_3pm",
+   "value": 6,
+   "label": "Louisville 3-pointers made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "tex_half",
+   "value": 41,
+   "label": "Texas first-half points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou_half",
+   "value": 31,
+   "label": "Louisville first-half points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  }
+ ]
+}
