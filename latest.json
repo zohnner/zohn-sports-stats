@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T22:10:56.847Z",
+  "ranAt": "2026-12-02T22:30:54.985Z",
   "dryRun": false,
-  "itemCount": 476,
+  "itemCount": 481,
   "watching": 35,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -121,52 +121,151 @@
   ],
   "candidates": [
     {
-      "id": "houston-texans|injury|2026-12-02",
-      "firedAt": "2026-12-02T22:10:56.847Z",
-      "update": false,
+      "id": "dallas-cowboys|released|2026-12-02",
+      "firedAt": "2026-12-02T22:30:54.985Z",
+      "update": true,
       "entity": {
-        "name": "Houston Texans",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "HOU",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Texans star DE Will Anderson Jr. to play vs. Steelers after serious eye injury",
+      "event": "released",
+      "headline": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys",
       "sourceFamilies": [
         "espn",
-        "google_news"
+        "google_news",
+        "trends",
+        "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 3,
+      "sourceCount": 4,
+      "mentionCount": 12,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T21:57:57.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-02T22:03:12.000Z",
+      "score": 53,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Ex-Cowboys LB Says Mike McCarthy 'Never Really Made The Attempt' To Connect With Defensive Players - Steelers Depot",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZDczVjdfR3dHVDhKRHFJTzRSQUg3QjZSZ1FqeEpFTXl0RWVvYXA0cHdZZ3pJX1hsNjFIa2ZLbVd6NnFUeG5wR3NfbHk3ZDNUclg5Y2RWUjZ5R29jeXJSeW1DdUl1MHFjQnVUcFZPRkxudWZqY1ZsdVRHeXZ2RnlUSHltTVNreVZQOUxzNEZZdXYzbkJhQ3ZxcjBkRUtPdDduX3BPSDVsNmJtTHh2a3ltSG1SNnJnZkloTURueUhoTTcyZWpSSlc5V0l4QQ?oc=5",
+          "at": "2026-12-02T22:03:12.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys",
+          "url": "https://sports.yahoo.com/nfl/articles/von-miller-claimed-ny-giants-220520712.html",
+          "at": "2026-12-02T22:05:20.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys - Big Blue View",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOcDRBUkJmdWNESGhxdFRwVjJVNW92NjA0M3VhdTZ4WWM0LU9Ga01sdjlFcjFMWTBaSWwtckdQMzg2WWxMQ2hiZWRJMjZwb3BQQ0FrUHc5YWdMMFI5cjVEMklRVENWU2JzVGtyRkVvWlF3S3NWM3ZVWGxKVWdxMG9IaE9DaUl4MlZhN2JJU3JzR3lrMUZqSXNkc2s1SzJyQkpROHNsTzB6dlp6cF9oaW56b25lZDZZOXdkd2N5VWhzb3ZtQQ?oc=5",
+          "at": "2026-12-02T22:05:32.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Giants claim Von Miller off waivers",
+          "url": "https://sports.yahoo.com/nfl/articles/giants-claim-von-miller-off-220718917.html",
+          "at": "2026-12-02T22:07:18.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Joey Porter Jr. Criticizes 'Terrible' Steelers Facility After Trade to Cowboys - SportsNet Pittsburgh",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOem9jekxPeGdONERxWDlJckhlanpjdERRN0RoOG1peUk4X1lHcTRDR0VSX3NIdE8tR2RLY3Q5UWxnTUZ1c2VSMHZ6M3VlbHA5YmtGUVl5UTdNNHo4R0JsODNMaGZuNzdraHJWclFndHVaem1QUkNHbU0wVW94MTlYb2VjTjM5WHpxVlltVGZQbFVySmV6ejBVb2pMREx5d3ZKc0FaOEcyY0xESlByNkNvRk53VThGa1F6WU5iQlUta2lvY0NsWnBHWXNTS3hGYU0?oc=5",
+          "at": "2026-12-02T22:08:05.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Giants claim Von Miller a day after getting waived by Cowboys - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQNXh1WnZhbjREMzZ3aUd1alh3NnRuaFNBRWJGN3dwX2dUZGx5NmZPanV3NEhtQ1BCb2V6ZGF4bUxjWTRJcGV3cnJUa1NBTGJwNnFsTlpaUTNUbXdObzgxVlFEQkZhb3NEZUtEYi1FZVJScDVQYXNXSkJzdVMyWmI3U3RmRC04RTdxSXpxVkhYcFYwT1ZQUWhHand3el83eDBN?oc=5",
+          "at": "2026-12-02T22:09:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Giants claim Von Miller a day after getting waived by Cowboys",
+          "url": "https://sports.yahoo.com/nfl/articles/giants-claim-von-miller-day-220920607.html",
+          "at": "2026-12-02T22:09:20.000Z"
+        },
+        {
           "family": "espn",
-          "title": "Texans star DE Will Anderson Jr. to play vs. Steelers after serious eye injury",
-          "url": "https://www.espn.com/nfl/story/_/id/50667512/texans-anderson-jr-back-vs-steelers-eye-injury",
-          "at": "2026-12-02T21:57:57.000Z"
+          "title": "Pass rusher Von Miller staying in NFC East after Giants claim him off waivers",
+          "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
+          "at": "2026-12-02T22:09:54.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "von miller giants",
+          "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
+          "at": "2026-12-02T22:10:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Texans' Will Anderson Making Career-Long Change After Eye Injury - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOWkdNTnJObElNZV94Zkd2NXNKQTlCWkJhRlRYU3BNZGZGcXk4T2czd2JDWDJqRG9LS3dHTV9rYU4zMHhvSlc4QWxxbkdBckpWM3oyQmliN0ZMRUdoLV9Ualh3TkdqMmI0cVpJT3pySTdNZ0phYzYzelNPbklKbWoxbjZUUkdVZU5CcExlRmZUc0NPS1MwSUk0c1FZOU1aNDg?oc=5",
-          "at": "2026-12-02T22:00:02.000Z"
+          "title": "Cowboys Release Von Miller, But He Won’t Be Returning To Denver - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMDgySmhhZ2RKLUZ3TmZPOXBraWtDRUJjYmZ5X0M3SXVsV0cxdDl0a1ZNLUxzam42YXhGWXQxZy1hZDZNRFVWcWx3eXpPbWx0WFBQdDRjT2piaWVnZHBaajFZTWFJSnUyTWQyNkNYWDNJMjZGanJXemZBVm5aSDE5TmNmMU1wbGp3QVN1VzZldm5QbVZnNENVSzhaZi1MTHQ0ZmpnMVM5WDlGNzdO?oc=5",
+          "at": "2026-12-02T22:10:23.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steelers receive unfortunate injury news ahead of Week 13 vs. Texans | See link below ⬇️ 📸 Charles LeClaire, IMAGN IMAGES via Reuters Connect - Facebook",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNjlOaHlkTW9fU0tuLW1BTXItQUZiUkdYdkI1SlI0dkpxSWtMaURvUjJYYkpfVUU4M1YyVjhLeGE5b0Vlczh5dkZ5aUdhYnFkT2pWeU9OVjNoNF81NnMySUQ5a2xjSTZHYmd4UndmR2FwRXV6YzRUenFjbzh2S1FFakNERlloRXRPelZzM1hVa2VQRlg1WjJBS1drSWVNRlE5ZjE3MG5XQkIxd0FScGJqQU5ZSkI3VmVwbmZEU3MxcUFlZWxGQkczMkZObTR0RDNLaS01TUU5UTZmUQ?oc=5",
-          "at": "2026-12-02T22:00:18.000Z"
+          "title": "Von Miller claimed by NY Giants after being waived by Dallas Cowboys - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOTE0tUVJxbHZvUXFaYS1CYnJfWEtSTE5lOVlsVThwOHZGdWRQTklQZkdtUjNVRDFVcDhDd0VvNlppNnVfRnVpOE5PaU1YSVBGS3lzT0Y5NmZpRHBPdkJkWUMyT0ZkS2xKQ0dhbHM3RFVCczBjUDRBQ3FuNFhWZ3BJd1I2VFNDU0Y5?oc=5",
+          "at": "2026-12-02T22:11:12.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jerry Jones says Schottenheimer will stay on as Cowboys head coach for rest of season - CBS News",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORy1BOGVxUnNtXzdjejdLUGpJZlB3TmhuQkhSaTJzLVBGbTRyVW1kNDk3TDhLOFFpT1pCdGh2QnVPcnhPU3BwUnZhYXVJX3h6b2VVY1FiRlJxUlpGRXpIcUZQazAzUzAxMV9VSHRSWV9KT0dXc0xubXFDemc0cXdLaUc2N283Ymw4ejdQQ2NHQzNXNzRfZFZmdElZWVNCbnluOU9IM2pyeU0wZW02NE1fTzVldG9tSUwyeHNUSEF6QQ?oc=5",
+          "at": "2026-12-02T22:12:00.000Z"
         }
       ],
       "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans injury",
-        "Houston Texans locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys released",
+        "Dallas Cowboys locker room"
+      ]
+    },
+    {
+      "id": "jerry-jones|released|2026-12-02",
+      "firedAt": "2026-12-02T22:30:54.985Z",
+      "update": false,
+      "entity": {
+        "name": "Jerry Jones",
+        "kind": "owner",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "released",
+      "headline": "von miller giants",
+      "sourceFamilies": [
+        "google_news",
+        "trends"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-02T22:10:00.000Z",
+      "score": 30,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "trends",
+          "title": "von miller giants",
+          "url": "https://www.espn.com/nfl/story/_/id/50667780/giants-claim-pass-rusher-von-miller-waivers",
+          "at": "2026-12-02T22:10:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jerry Jones says Schottenheimer will stay on as Cowboys head coach for rest of season - CBS News",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxORy1BOGVxUnNtXzdjejdLUGpJZlB3TmhuQkhSaTJzLVBGbTRyVW1kNDk3TDhLOFFpT1pCdGh2QnVPcnhPU3BwUnZhYXVJX3h6b2VVY1FiRlJxUlpGRXpIcUZQazAzUzAxMV9VSHRSWV9KT0dXc0xubXFDemc0cXdLaUc2N283Ymw4ejdQQ2NHQzNXNzRfZFZmdElZWVNCbnluOU9IM2pyeU0wZW02NE1fTzVldG9tSUwyeHNUSEF6QQ?oc=5",
+          "at": "2026-12-02T22:12:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Jerry Jones press conference",
+        "Jerry Jones released",
+        "Jerry Jones locker room"
       ]
     }
   ]
