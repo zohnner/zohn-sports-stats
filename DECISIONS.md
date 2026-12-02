@@ -4334,3 +4334,29 @@ Tests: `tests/gameKit.test.js`.
 - "Videos" is added to the home nav, the mobile menu and the footer.
 
 **Guard:** `tests/videoRail.test.js` (18 tests) covers the field allowlist, picking order and NBA alias matching, a browser/edge render match, the story player (never autoplays, sits before the body), and `/follow`. The planted fault puts hidden, archived and footage entries in the index and checks that none reaches the rail, the sitemap or the JSON list.
+
+## D-229 — Muse writes a video script with every story; scripts auto-merge beside their story, and a changed script re-renders (2026-12-02)
+
+**Context:** D-227 made scripted videos much better than ones built from the story text, but only Claude wrote scripts, by hand, a few a week, while Muse publishes 15-20 stories a week. The owner approved item 5 of the D-228 follow-up plan on 2026-12-02: have Muse write a script with each story.
+
+**Decision:**
+- `tools/stories/PLAYBOOK.md` gains *Video scripts*: one per story at `content/videos/<sport>/<slug>.json`, in the same PR, with the beat types and limits, how to write a hook, and a "Video hook" line in the PR body. Muse's standing authorization widens to exactly those files.
+- The auto-merge gate (`automerge-check.cjs`) accepts a script only when its story (same sport and slug) is added, changed or removed in the same PR. A script on its own, for another story, renamed, or under a non-story sport waits for the owner. An unpublish PR may delete the script beside the story.
+- CI runs `node tools/videos/check-scripts.cjs`. A script with a number outside the story's facts, or an off-limits topic, fails CI and so blocks the whole PR, story included. The playbook says so: if the best video can't be built from the story's facts, ship the story without a script.
+- `render-missing.cjs` re-renders a video that is still `ready` when its script was committed after the video's `uploadedAt`, by git log date; the render job now checks out full history. Posted videos are never redone, because the TikTok post already shows the old cut, and archived ones were dropped on purpose. The owner's visibility and notes carry over. A script merged on its own triggers the render job on push.
+- No change to the order of events: auto-merge → Share Links → Video Render, so a script that lands with its story is there for the first render.
+
+**Guard:** `tests/storyAutomerge.test.js` (a script beside its story merges; a planted fault puts a script alone, for another story, renamed, or outside the fence, and each waits; unpublish may delete a script; CI runs the checker). `tests/videos.test.js` covers `pickStale` (only a ready video older than its script), `keepOwnerFields`, and a planted fault where a script naming an off-limits topic is refused.
+
+## D-230 — A Claude Code story desk drafts stories and video scripts when Muse doesn't (2026-12-02)
+
+**Context:** on 2026-12-02 the owner reported that Muse is changing its limits and can no longer be counted on to run consistently. Muse was the only source of stories, and under D-229 the only writer of video scripts. Asked whether the replacement should write scripts only or also draft stories, the owner chose both ("yes build it, and have it draft stories too").
+
+**Decision:**
+- A scheduled Claude Code routine runs daily at 10:00 ET, after Muse's 08:00 window. Its run book is `tools/stories/DESK.md`, and `PLAYBOOK.md` applies to it in full.
+- For each in-season sport Muse didn't cover that day, it drafts stories with their scripts. A sport counts as covered if a `stories/` PR was opened today for it, or `main` has a story in it dated today. It also writes scripts for stories published in the last 3 days that have none, in one scripts-only PR.
+- Muse's work always wins, and the desk never touches a Muse or owner PR. Every runner posts as the same GitHub account, so everything the desk writes is signed `**Story desk**`, and Muse's playbook now leaves PRs with that signature alone.
+- The auto-merge gate accepts a script whose story is published on `main` (in its `index.json` at the PR head) and dated within 7 days, as well as a script beside its story in the same PR. A script for an unpublished or older story, or a script deleted without its story, waits for the owner. After a scripts-only merge the workflow dispatches Video Render itself, because a GITHUB_TOKEN merge fires no push workflow.
+- The story desk is now the most likely daily source of stories. The owner audits after publish exactly as before; unpublishing is still a PR deleting the story.
+
+**Guard:** `tests/storyAutomerge.test.js` covers a scripts-only PR for published, recent stories (it merges and reports its script count). A planted fault checks that a script for an old or unpublished story, or a script deleted on its own, waits. A third test checks that the workflow dispatches the render after a scripts-only merge.

@@ -12,7 +12,7 @@ const ROOT = path.join(__dirname, '..');
 const core = require('../tools/videos/video-core.cjs');
 const cutClip = require('../tools/videos/cut-clip.cjs');
 const { client } = require('../tools/videos/upload.cjs');
-const { pickMissing, publishedStories } = require('../tools/videos/render-missing.cjs');
+const { pickMissing, publishedStories, pickStale, keepOwnerFields } = require('../tools/videos/render-missing.cjs');
 const fnImport = rel => import(pathToFileURL(path.join(ROOT, 'functions', rel)).href);
 
 // ---- an in-memory stand-in for the KV binding -------------------------------
@@ -390,4 +390,31 @@ test('cut-clip helpers: times, wrapping, ids, filter escaping', () => {
     assert.deepEqual(cutClip.parseArgs(['in.mp4', '--start', '1:00', '--source-url', 'https://x', '--out', '/tmp/c']),
         { source: 'in.mp4', opts: { start: '1:00', sourceUrl: 'https://x', out: '/tmp/c' } });
     assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'tools/videos/cut-clip.cjs'), 'utf8'), /upload\.cjs|ADMIN_KEY/, 'footage never uploads');
+});
+
+test('pickStale: re-render only a ready video older than its script (D-229)', () => {
+    const stories = ['a', 'b', 'c', 'd', 'e'].map(id => ({ id, sport: 'nfl', slug: id }));
+    const videos = [
+        { id: 'a', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z' },
+        { id: 'b', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z' },
+        { id: 'c', status: 'posted', uploadedAt: '2026-12-01T10:00:00Z' },
+        { id: 'd', status: 'archived', uploadedAt: '2026-12-01T10:00:00Z' },
+    ];
+    const times = { a: '2026-12-02T09:00:00Z', b: '2026-11-30T09:00:00Z', c: '2026-12-02T09:00:00Z', d: '2026-12-02T09:00:00Z', e: '2026-12-02T09:00:00Z' };
+    assert.deepEqual(pickStale(stories, videos, s => times[s.id], { max: 6 }).map(s => s.id), ['a'], 'b: script older; c: posted; d: archived; e: no video yet (pickMissing handles it)');
+    assert.deepEqual(pickStale(stories, videos, () => null, { max: 6 }), [], 'no script, nothing to redo');
+    assert.deepEqual(pickStale(stories, videos, s => times[s.id], { max: 0 }), []);
+});
+
+test('a re-render keeps the owner\'s visibility and notes', () => {
+    const fresh = { id: 'a', visibility: 'public', status: 'ready', title: 'New' };
+    assert.deepEqual(keepOwnerFields(fresh, { visibility: 'private', notes: 'hold for Sunday' }), { ...fresh, visibility: 'private', notes: 'hold for Sunday' });
+    assert.deepEqual(keepOwnerFields(fresh, undefined), fresh);
+});
+
+test('planted fault: a script naming an off-limits topic is refused, like a story', () => {
+    const f = videoPlan.storyFiles(...TITANS, ROOT);
+    const bad = JSON.parse(JSON.stringify(f.script));
+    bad.beats[3].text = 'The defense is fine despite the injury report.';
+    assert.ok(videoPlan.checkScript(bad, f.storyText, f.factsDoc, 'nfl').some(p => /off-limits topic/.test(p)));
 });
