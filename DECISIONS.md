@@ -4360,3 +4360,18 @@ Tests: `tests/gameKit.test.js`.
 - The story desk is now the most likely daily source of stories. The owner audits after publish exactly as before; unpublishing is still a PR deleting the story.
 
 **Guard:** `tests/storyAutomerge.test.js` covers a scripts-only PR for published, recent stories (it merges and reports its script count). A planted fault checks that a script for an old or unpublished story, or a script deleted on its own, waits. A third test checks that the workflow dispatches the render after a scripts-only merge.
+
+## D-231 — A video opens as a full-screen swipe feed (2026-12-02)
+
+**Context:** Every video surface (the rail, the story-page player's "Video page" link, the `/videos` grid) opened `/videos/<id>`: one video beside its title, then a dead end. The owner wants it to feel like YouTube Shorts or TikTok, scrolling video to video.
+
+**Decision:** `/videos/<id>` renders a full-screen vertical feed (`functions/_videoFeed.js`):
+- The clicked video comes first, then the rest of its sport newest first, then every other sport (`rail.feedOrder`, 30 at most), then a "You're caught up" card linking to the stories.
+- Scroll snapping on the page, one video per screen. Whichever slide is 60% on screen plays, muted, looping. "Tap for sound" turns sound on for the rest of the feed. A tap on the video pauses it. Desktop gets up/down buttons and arrow/j/k/space/m keys.
+- Only the visible video and the next two load; the rest download nothing until reached.
+- The address bar, title and canonical follow the visible video (`history.replaceState`), so a shared link opens that video.
+- With `prefers-reduced-motion`, nothing starts until tapped.
+- Search engines still see one page per video: the server sends that video's title, canonical, `og:video` and `VideoObject` JSON-LD, its slide carries the only `h1`, and it plays with native controls before the script runs.
+- The script is plain ES5, inline, for TikTok's and Instagram's in-app browsers. The feed is always dark (text on video), so it skips the theme switch.
+
+**Guard:** `tests/videoRail.test.js` (feed order; the requested video is the h1 and the only one with a `src`; later ones are `data-src`; no autoplay attribute; the script parses and is ES5 only); `tests/videos.test.js` (a hostile title is escaped).

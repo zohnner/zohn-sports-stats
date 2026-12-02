@@ -61,6 +61,16 @@ function pickVideos(list, { story, teams, sport, exclude, limit = 4, fill = true
     return out;
 }
 
+// The swipe feed behind /videos/<id>: that video, then the rest of its
+// sport newest first, then every other sport newest first.
+function feedOrder(current, list, max = 30) {
+    if (!current) return [];
+    const rest = (list || []).filter(v => v && v.id !== current.id);
+    const same = rest.filter(v => v.sport === current.sport);
+    const other = rest.filter(v => v.sport !== current.sport);
+    return [current, ...same, ...other].slice(0, max);
+}
+
 function watchHref(v) {
     return `/videos/${v.id}`;
 }
@@ -125,4 +135,4 @@ function videoSitemapXml(list, origin = 'https://sportstrata.cc') {
     return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">${urls}</urlset>\n`;
 }
 
-module.exports = { ACCOUNTS, SPORT_LABEL, TIKTOK_RE, esc, prettyDate, publicEntry, publicList, pickVideos, cardHtml, railHtml, storyPlayerHtml, isoDuration, videoSitemapXml };
+module.exports = { ACCOUNTS, SPORT_LABEL, TIKTOK_RE, esc, prettyDate, publicEntry, publicList, pickVideos, feedOrder, cardHtml, railHtml, storyPlayerHtml, isoDuration, videoSitemapXml };

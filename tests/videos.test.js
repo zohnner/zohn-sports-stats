@@ -355,9 +355,9 @@ test('upload client retries a 429 and spaces writes, but never retries a full st
     assert.equal(calls.length, 3, '507 is not retried');
 });
 
-test('watch page escapes a hostile title', async () => {
-    const { watchHtml } = await fnImport('videos/[id].js');
-    const html = watchHtml({ ...DATA, title: '<img src=x onerror=alert(1)>' });
+test('watch feed escapes a hostile title', async () => {
+    const { feedHtml } = await fnImport('_videoFeed.js');
+    const html = feedHtml([{ id: 'nfl-x-1', sport: 'nfl', date: '2026-11-26', title: '<img src=x onerror=alert(1)>', poster: true }]);
     assert.doesNotMatch(html, /<img src=x/);
 });
 
