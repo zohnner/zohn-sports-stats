@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T17:30:56.187Z",
+  "ranAt": "2026-12-02T17:40:56.276Z",
   "dryRun": false,
-  "itemCount": 500,
+  "itemCount": 494,
   "watching": 36,
   "health": [
     {
@@ -121,135 +121,36 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|remarks|2026-12-02",
-      "firedAt": "2026-12-02T17:30:56.187Z",
+      "id": "jerry-jones|fired|2026-12-02",
+      "firedAt": "2026-12-02T17:40:56.276Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
-        "sport": "nfl",
-        "team": "PIT",
-        "teamId": null
-      },
-      "event": "remarks",
-      "headline": "The truth about Mike McCarthy’s ice cream sandwich requests",
-      "sourceFamilies": [
-        "google_news",
-        "shows",
-        "yahoo"
-      ],
-      "sourceCount": 3,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T17:09:20.000Z",
-      "score": 39,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Cam Heyward Laments Steelers’ “Way Too Fast” Decision to Release Aaron Rodgers | The Rich Eisen Show",
-          "url": "https://www.youtube.com/shorts/UjHjFYjsD2I",
-          "fullShow": false
-        }
-      ],
-      "sources": [
-        {
-          "family": "yahoo",
-          "title": "The truth about Mike McCarthy’s ice cream sandwich requests",
-          "url": "https://sports.yahoo.com/nfl/articles/truth-mike-mccarthy-ice-cream-170920942.html",
-          "at": "2026-12-02T17:09:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "“Nodded Off a Little”: Bill Belichick Admits to Dozing Off During Patriots Meetings Amid Aaron Rodgers-Mike McCarthy Row - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE10VFlUelpDUDREbVFWaWJYZWlyV01XTmNRbFNvZnB1WWtWSS1NbDhqVi1fR05oZm0zamFtU1VCZnNzMGkxZEtpQmpiS3pRczZvSUFr?oc=5",
-          "at": "2026-12-02T17:11:45.000Z"
-        },
-        {
-          "family": "shows",
-          "title": "Cam Heyward Laments Steelers’ “Way Too Fast” Decision to Release Aaron Rodgers | The Rich Eisen Show",
-          "url": "https://www.youtube.com/shorts/UjHjFYjsD2I",
-          "at": "2026-12-02T17:12:53.000Z"
-        }
-      ],
-      "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy remarks",
-        "Mike McCarthy locker room"
-      ]
-    },
-    {
-      "id": "aaron-rodgers|released|2026-12-02",
-      "firedAt": "2026-12-02T17:30:56.187Z",
-      "update": false,
-      "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
+        "name": "Jerry Jones",
+        "kind": "owner",
         "sport": "nfl",
         "team": null,
-        "teamId": null
-      },
-      "event": "released",
-      "headline": "Cam Heyward Laments Steelers’ “Way Too Fast” Decision to Release Aaron Rodgers | The Rich Eisen Show",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T17:11:45.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Cam Heyward Laments Steelers’ “Way Too Fast” Decision to Release Aaron Rodgers | The Rich Eisen Show",
-          "url": "https://www.youtube.com/shorts/UjHjFYjsD2I",
-          "fullShow": false
-        }
-      ],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "“Nodded Off a Little”: Bill Belichick Admits to Dozing Off During Patriots Meetings Amid Aaron Rodgers-Mike McCarthy Row - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE10VFlUelpDUDREbVFWaWJYZWlyV01XTmNRbFNvZnB1WWtWSS1NbDhqVi1fR05oZm0zamFtU1VCZnNzMGkxZEtpQmpiS3pRczZvSUFr?oc=5",
-          "at": "2026-12-02T17:11:45.000Z"
-        },
-        {
-          "family": "shows",
-          "title": "Cam Heyward Laments Steelers’ “Way Too Fast” Decision to Release Aaron Rodgers | The Rich Eisen Show",
-          "url": "https://www.youtube.com/shorts/UjHjFYjsD2I",
-          "at": "2026-12-02T17:12:53.000Z"
-        }
-      ],
-      "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers released",
-        "Aaron Rodgers locker room"
-      ]
-    },
-    {
-      "id": "dallas-cowboys|fired|2026-12-02",
-      "firedAt": "2026-12-02T17:30:56.187Z",
-      "update": false,
-      "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DAL",
         "teamId": null
       },
       "event": "fired",
       "headline": "Jerry Jones won't fire Brian Schottenheimer in-season, confident in Cowboys HC",
       "sourceFamilies": [
         "google_news",
+        "shows",
         "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 4,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-02T17:18:11.000Z",
-      "score": 17,
-      "showUploads": [],
+      "score": 40,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Is Jerry Jones’ Vote of Confidence Good or Bad for Brian Schottenheimer? | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=VQXw5CsMbNs",
+          "fullShow": false
+        }
+      ],
       "sources": [
         {
           "family": "yahoo",
@@ -258,16 +159,28 @@
           "at": "2026-12-02T17:18:11.000Z"
         },
         {
+          "family": "shows",
+          "title": "Is Jerry Jones’ Vote of Confidence Good or Bad for Brian Schottenheimer? | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=VQXw5CsMbNs",
+          "at": "2026-12-02T17:33:05.000Z"
+        },
+        {
           "family": "google_news",
-          "title": "Dude Perfect Inks Deal with the Dallas Cowboys - news.thepublishpress.com",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPODYwQnVBN0paZ0FobkxEb2N5aGdvbXZTejNoNG1UT1Rqam9hRmFFNHctc0xHS1ZaNmJIQzVaUGFGVUJ5UTJPNllUalVGWTZuRzIwUzNKd0hvWm1ZNnlUSzVYcEhpdHV4OFdsaTNiQmFiUEZiWGxoV08wemdFeTdOeXA4MmthQnVf?oc=5",
-          "at": "2026-12-02T17:20:32.000Z"
+          "title": "Nobody Does It Like Jerry Jones - Announces He'll 'Let Brian Schottenheimer Coach This Weekend And Into The Rest Of The Season' Before He Thinks About Firing Him - Barstool Sports",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQelZVdEN1M3lLXzlDSzRqTGVEeDBFRm5wc2NocXA1cUtTQUNTaXE0NE1TUDJacUlfNnBKeVRSelZxQXl4YVY1SUdKQU5XMEo1aHBzWWpnTHlERkFpaTFRNDVreGZBZ0hXSFYzRmtmMGNPaXNRbDNRbUlqV2E5Z1pZY1NjMWt4SVRwSWhKMGVoTDJGckk3b2RHOFNLSEZGVDN0RktUXzI3TmdTdWR2MWtqeFVhLXdpeGR0Qkx5cUlB?oc=5",
+          "at": "2026-12-02T17:34:34.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "‘It’s A We Thing’: Jerry Jones Says Dallas Cowboys Personnel Results Are Not On Will McClay Alone - dallassportsjournal.com",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQbjRDdERmSFA3OEtzSERmazZ6ckJfZVU0akVQSi1IQzRGMWs4QzNibHF1Vlg5T296MVk1eng5R3ljMlJzRXpRVWpEcElrdy1KWHd4VmJhOTVuUTdIUFBNS2xaM2dqckc3UUd1YTJaTG5NQ1hRT2ZTR0x0OXlHN0FfM21CeEw0RHZs?oc=5",
+          "at": "2026-12-02T17:37:19.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys fired",
-        "Dallas Cowboys locker room"
+        "Jerry Jones press conference",
+        "Jerry Jones fired",
+        "Jerry Jones locker room"
       ]
     }
   ]
