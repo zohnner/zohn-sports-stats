@@ -33,6 +33,7 @@ function client(site, key, fetchImpl = fetch, { gapMs = 1200, retries = 3 } = {}
         list: () => call('').then(b => b.videos || []),
         remove: id => call(`/${id}`, { method: 'DELETE' }),
         putMeta: meta => call(`/${meta.id}`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(meta) }),
+        patchMeta: (id, fields) => call(`/${id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(fields) }),
         putFile: (id, buf) => call(`/${id}/file`, { method: 'PUT', headers: { 'Content-Type': 'video/mp4' }, body: buf }),
         putPoster: (id, buf) => call(`/${id}/poster`, { method: 'PUT', headers: { 'Content-Type': 'image/jpeg' }, body: buf }),
     };

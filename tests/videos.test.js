@@ -182,7 +182,7 @@ test('a scripted plan uses the script, its team color and a source line', () => 
     assert.deepEqual(plan.beats.map(b => b.type), ['hook', 'stat', 'bars', 'text', 'rank', 'outro']);
     assert.equal(plan.accent, '#4B92DB');
     assert.match(plan.source, /^Data: ESPN/);
-    assert.match(videoPlan.planMeta(plan).caption, /^The Titans' offense is scoring at half the league rate[\s\S]*#sportstrata$/);
+    assert.equal(videoPlan.planMeta(plan).caption, "The Tennessee Titans have scored 58 points through Week 5, the fewest in the NFL. Their defense? Top 10.\n\n#NFL #TennesseeTitans #NFLStats");
     assert.doesNotMatch(videoPlan.planMeta(plan).caption, /sportstrata\.cc|https?:/, 'no link in a TikTok caption (D-233)');
     for (let i = 1; i < plan.beats.length; i++) assert.equal(plan.beats[i].start, plan.beats[i - 1].end, 'beats are back to back');
 });

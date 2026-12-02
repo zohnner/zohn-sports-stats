@@ -189,4 +189,11 @@ jobs:
             exit 0
           fi
           cat post.md >> "$GITHUB_STEP_SUMMARY"
-          bash tools/stories/share-queue.sh post.md
+          # The step's own log needs a sign-in; an annotation is public, so the
+          # reason a queue didn't file shows on the run page.
+          if ! out=$(bash tools/stories/share-queue.sh post.md 2>&1); then
+            echo "$out"
+            echo "::error title=Post queue not filed::$(printf '%s' "$out" | tail -n 3 | tr '\n' ' ' | cut -c1-400)"
+            exit 1
+          fi
+          echo "$out"

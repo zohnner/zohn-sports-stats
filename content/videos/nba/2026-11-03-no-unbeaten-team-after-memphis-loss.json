@@ -1,7 +1,8 @@
 {
   "story": "nba/2026-11-03-no-unbeaten-team-after-memphis-loss",
   "team": "MEM",
-  "caption": "Memphis was the last unbeaten team in the NBA. New Orleans ended it by 1 point.",
+  "caption": "The Memphis Grizzlies were the NBA's last unbeaten team. The Pelicans ended it 135-134. Who's the best team in the league now?",
+  "hashtags": ["#MemphisGrizzlies", "#NewOrleansPelicans", "#NBAStats"],
   "beats": [
     { "type": "hook", "text": "There are *no* unbeaten teams left in the NBA." },
     { "type": "stat", "kicker": "New Orleans over Memphis", "value": "135-134", "label": "the last perfect record, gone by 1 point" },

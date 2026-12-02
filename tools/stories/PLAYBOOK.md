@@ -208,7 +208,8 @@ One per story, at `content/videos/<sport>/<slug>.json`, same slug as the story. 
   "story": "nba/2026-12-02-<slug>",
   "team": "MEM",
   "teamName": "Memphis Grizzlies",
-  "caption": "One line for TikTok, the finding plus why it matters.",
+  "caption": "The Memphis Grizzlies were the NBA's last unbeaten team. The Pelicans ended it 135-134.",
+  "hashtags": ["#MemphisGrizzlies", "#NewOrleansPelicans", "#NBAStats"],
   "beats": [
     { "type": "hook", "text": "Nobody in the NBA is *unbeaten* anymore." },
     { "type": "stat", "kicker": "Memphis, after 9 games", "value": "7-2", "label": "and still the best record" },
@@ -221,7 +222,7 @@ One per story, at `content/videos/<sport>/<slug>.json`, same slug as the story. 
 
 (The numbers in that example are placeholders; a real script uses only the story's facts.)
 
-- **`story`** must be `<sport>/<slug>` matching the file name. **`team`** is the abbreviation the video takes its colors from (the story's subject team, `teams[0]`). `teamName` and `caption` are optional; without a caption the story title is used. **No links or web addresses anywhere in a script, caption included** (D-233): TikTok holds back posts that carry them, and the checker refuses one. The end card says "Link in bio" on its own.
+- **`story`** must be `<sport>/<slug>` matching the file name. **`team`** is the abbreviation the video takes its colors from (the story's subject team, `teams[0]`). `teamName`, `caption` and `hashtags` are optional; without a caption the story title is used, and without hashtags the video gets the league, its team by name and `#SportsStats`. **No links or web addresses anywhere in a script, caption included** (D-233): TikTok holds back posts that carry them, and the checker refuses one. The end card says "Link in bio" on its own.
 - **Beats:** `hook` and `text` (`*word*` underlines a word in team color), `stat` (`value` up to 9 characters like `"58"`, `"41.7%"`, `"7-1"`; optional `kicker` above it and `label` under it), `rank` (`rank` of `of`, 2-40, plus a `label`), `bars` (2-8 rows, `label` 22 characters max, one `hi` row at most), `columns` (3-17 `points`, `label` 6 characters max such as `W10`, optional `hi` index).
 - **Limits** (the checker enforces them): the first beat is a hook; at most 6 beats; hook 14 words, text 16, stat label 9, kicker 7, chart title 9. The whole video runs under 30 seconds; the end card with the story link is added for you.
 - **Every number** on screen, chart values and ranks included, must be in the story's `.facts.json`, exactly as in the story. A bars or columns chart can only show numbers the facts file already holds. Add nothing to the facts file for the video that the story doesn't use.
@@ -234,6 +235,17 @@ How to write one that holds a thumb:
 - **Pick the chart by the finding:** bars for "this team against the field", columns for "how it built up over time". Highlight the subject, nothing else.
 - **Read it with the sound off.** Every beat has to make sense on its own in about three seconds.
 - **No hype words**, the same house voice as the story.
+
+### Caption and hashtags (D-236)
+
+The caption is what TikTok search reads and what shows under the video before "more" (roughly the first 70-100 characters on a phone). Hashtags go on a line of their own after it, added for you.
+
+- **Open with the names and the number.** Full team or player name plus the finding, in the first sentence: "The 4-18 Milwaukee Bucks just scored 132 on the 17-5 Spurs." People search names; "One of the NBA's worst teams" matches nothing. Don't repeat the on-screen hook word for word.
+- **Then the reason it matters**, one more sentence. A real question about the finding is allowed at the end ("Who's the best team in the league now?"), because comments carry a video further; never "Thoughts?" or a question with no answer in the story.
+- **Numbers follow the story rule:** every one is checked against the facts file, so "5 of 6 from 3" fails on the 3; write "5 of 6 threes".
+- **Under 300 characters.** No links, no handles, no emoji runs.
+- **`hashtags`: up to 4**, each `#` and letters/digits only. The league tag (`#NBA`, `#NFL`, `#CollegeBasketball`, …) is added first for you, and TikTok allows 5 a post. Use them for: the subject team and the opponent by full name (`#MilwaukeeBucks`, `#TexasLonghorns`), the player by full name when the story is about one (`#LeBronJames`), and at most one topic tag that matches the angle (`#NBAStats`, `#FantasyFootball` for a running back or receiver story, `#CollegeHoops`). Never `#fyp`, `#foryou`, `#viral` or `#sportstrata`: they say nothing about the video, and the checker refuses them.
+- **A story that already has a video but no script** can still get a caption: a script with only `story`, `caption` and `hashtags` (no `beats`) changes the caption in place without re-rendering anything. Editing only the caption or hashtags of a full script doesn't re-render either.
 
 Run `node tools/videos/check-scripts.cjs` before pushing. It prints `ok` or the exact problem, the same way `check-numbers.cjs` does. Fix the script, never the facts. If a story's best video can't be built from its facts, ship the story without a script; the video then falls back to the plain version.
 

@@ -48,12 +48,24 @@ function pickMissing(stories, existingIds, { days, max, today }) {
 
 // When the script for a story was last committed, or null (no script, or no
 // git history). The render job checks out full history for this.
+// When the script last changed what the video shows. A commit that touched
+// only the caption or hashtags doesn't count: those are metadata, updated in
+// place by pickRecaption, so they never cost a re-render (D-236).
+const cutOf = text => { try { const j = JSON.parse(text); delete j.caption; delete j.hashtags; return JSON.stringify(j); } catch (_) { return text; } };
+
 function scriptCommittedAt(s, root = ROOT) {
     const rel = path.join('content', 'videos', s.sport, `${s.slug}.json`);
     if (!fs.existsSync(path.join(root, rel))) return null;
+    const git = a => execFileSync('git', a, { cwd: root, encoding: 'utf8' });
     try {
-        const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', rel], { cwd: root, encoding: 'utf8' }).trim();
-        return out || null;
+        const commits = git(['log', '--format=%H %cI', '--', rel]).trim().split('\n').filter(Boolean).map(l => l.split(' '));
+        for (let i = 0; i < commits.length; i++) {
+            const at = sha => { try { return cutOf(git(['show', `${sha}:${rel.split(path.sep).join('/')}`])); } catch (_) { return null; } };
+            // The first version: a caption-only script changed nothing on screen.
+            if (i === commits.length - 1) return /"beats"/.test(at(commits[i][0]) || '') ? commits[i][1] : null;
+            if (at(commits[i][0]) !== at(commits[i + 1][0])) return commits[i][1];
+        }
+        return null;
     } catch (_) { return null; }
 }
 
@@ -73,6 +85,23 @@ function pickStale(stories, videos, scriptTime, { max }) {
         const t = scriptTime(s);
         return !!t && Date.parse(t) > Date.parse(v.uploadedAt);
     }).slice(0, max);
+}
+
+// An unposted video whose caption is out of date (new caption rules, or the
+// script's caption or hashtags changed) gets the current one in place: the
+// caption is metadata, so nothing is re-rendered (D-236). Posted videos are
+// never touched, and one about to be re-rendered gets its caption that way.
+function pickRecaption(stories, videos, captionFor, skipIds = new Set()) {
+    const byId = new Map(videos.map(v => [v.id, v]));
+    const out = [];
+    for (const s of stories) {
+        const v = byId.get(s.id);
+        if (!v || v.status !== 'ready' || skipIds.has(s.id)) continue;
+        let caption;
+        try { caption = captionFor(s); } catch (_) { continue; }
+        if (caption && caption !== v.caption) out.push({ video: v, caption });
+    }
+    return out;
 }
 
 // The owner's choices on the old upload survive a re-render.
@@ -112,13 +141,26 @@ async function main() {
     const stale = pickStale(stories, all, s => scriptCommittedAt(s), { max: Math.max(0, max - missing.length) });
     const todo = [...missing, ...stale];
     const byId = new Map(all.map(v => [v.id, v]));
+    const { planForStory, planMeta } = require('./video-plan.cjs');
+    const recap = pickRecaption(stories, all, s => planMeta(planForStory(s.sport, s.slug)).caption, new Set(todo.map(s => s.id)));
+    if (recap.length) console.log(`${recap.length} caption${recap.length === 1 ? '' : 's'} to update in place`);
     console.log(`${existing.length} videos in the studio; ${missing.length} to render, ${stale.length} to re-render (script changed or a URL to remove)`);
-    if (dry) { missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
+    if (dry) { recap.forEach(r => console.log(`would recaption ${r.video.id}`)); missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
     const { render } = require('./render-story.cjs');
     const outRoot = path.join(__dirname, 'out');
     let failed = 0;
     const uploaded = [];
     const qi = args.indexOf('--queue');
+    for (const r of recap) {
+        try {
+            const res = await api.patchMeta(r.video.id, { caption: r.caption });
+            uploaded.push({ ...((res && res.video) || { ...r.video, caption: r.caption }), recaption: true });
+            console.log(`recaptioned ${r.video.id}`);
+        } catch (e) {
+            failed++;
+            console.error(`::error::${r.video.id} (caption): ${e.message}`);
+        }
+    }
     for (const s of todo) {
         try {
             const { dir } = await render(s.file, outRoot);
@@ -149,4 +191,4 @@ function queueAll(all, uploaded, today) {
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing, pickStale, keepOwnerFields, scriptCommittedAt, queueAll };
+module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, keepOwnerFields, scriptCommittedAt, queueAll };
