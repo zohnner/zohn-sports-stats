@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-02-bucks-132-most-spurs-allowed",
+      "title": "The Bucks scored 132 on the Spurs, the most San Antonio has allowed this season",
+      "dek": "Milwaukee, now 4-18, scored 52 points in the paint and won consecutive games for the first time this season.",
+      "date": "2026-12-02",
+      "season": 2027,
+      "teams": [
+        "MIL",
+        "SA"
+      ],
+      "players": [
+        "5105623",
+        "4591725",
+        "4845367"
+      ],
+      "hero_stat": "132 points allowed by San Antonio, 13 more than its previous season high of 119",
+      "url": "/nba/stories/2026-12-02-bucks-132-most-spurs-allowed",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-11-26-blazers-beat-29-6-teams-in-consecutive-games",
       "title": "Portland beat a 14-3 team and a 15-3 team in consecutive games",
       "dek": "The Blazers beat San Antonio 116-111 2 nights after beating Philadelphia 128-111, ending the Spurs' 8-0 road record.",

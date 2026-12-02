@@ -1,0 +1,328 @@
+{
+ "facts": [
+  {
+   "key": "final_mil",
+   "value": 132,
+   "label": "Bucks points vs San Antonio, Nov 30; Bucks season high",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "final_sa",
+   "value": 125,
+   "label": "Spurs points at Milwaukee, Nov 30",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_games",
+   "value": 22,
+   "label": "Spurs games played after Nov 30",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?season=2027"
+  },
+  {
+   "key": "sa_prev_high_allowed",
+   "value": 119,
+   "label": "Most points allowed by San Antonio before Nov 30 (Chicago)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?season=2027"
+  },
+  {
+   "key": "sa_allowed_diff",
+   "value": 13,
+   "label": "132 minus 119",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?season=2027"
+  },
+  {
+   "key": "sa_avg_allowed_prior",
+   "value": 105.5,
+   "label": "Spurs points allowed per game in their first 21 games (2215/21 = 105.48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?season=2027"
+  },
+  {
+   "key": "mil_avg_pf_prior",
+   "value": 109,
+   "label": "Bucks points per game in their first 21 games (2289/21 = 109.0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_prev_high",
+   "value": 130,
+   "label": "Bucks previous season high, 130 in a loss to Miami",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_high_diff",
+   "value": 2,
+   "label": "132 minus 130",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "opp_chi",
+   "value": 119,
+   "label": "Bulls points vs San Antonio",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?season=2027"
+  },
+  {
+   "key": "opp_okc_por",
+   "value": 116,
+   "label": "Thunder points vs San Antonio; also Trail Blazers points vs San Antonio",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?season=2027"
+  },
+  {
+   "key": "opp_hou",
+   "value": 114,
+   "label": "Rockets points vs San Antonio",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?season=2027"
+  },
+  {
+   "key": "mil_pip",
+   "value": 52,
+   "label": "Bucks points in the paint",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_pip",
+   "value": 34,
+   "label": "Spurs points in the paint",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_reb",
+   "value": 54,
+   "label": "Bucks rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_reb",
+   "value": 43,
+   "label": "Spurs rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_fgm",
+   "value": 50,
+   "label": "Bucks field goals made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_fga",
+   "value": 94,
+   "label": "Bucks field goals attempted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_fgpct",
+   "value": 53,
+   "label": "Bucks field goal percentage",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "ware_pts",
+   "value": 20,
+   "label": "Kel'el Ware points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "ware_reb",
+   "value": 11,
+   "label": "Kel'el Ware rebounds; also Stephon Castle rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "ware_fgm",
+   "value": 7,
+   "label": "Kel'el Ware field goals made; also Julian Champagnie 3-pointers made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "ware_fga",
+   "value": 13,
+   "label": "Kel'el Ware field goals attempted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "rollins_pts",
+   "value": 21,
+   "label": "Ryan Rollins points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "rollins_ast",
+   "value": 8,
+   "label": "Ryan Rollins assists; also Stephon Castle assists",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "others_17",
+   "value": 4,
+   "label": "Other Bucks with 17+ points (Herro 19, Kuzma 18, Dieng 17, Green 17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "herro_pts",
+   "value": 19,
+   "label": "Tyler Herro points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "kuzma_pts",
+   "value": 18,
+   "label": "Kyle Kuzma points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "kuzma_reb",
+   "value": 9,
+   "label": "Kyle Kuzma rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "dieng_green_pts",
+   "value": 17,
+   "label": "Ousmane Dieng points; also AJ Green points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_q1",
+   "value": 43,
+   "label": "Bucks 1st-quarter points; also Spurs 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_thru3",
+   "value": 102,
+   "label": "Bucks points after 3 quarters (43+29+30)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_thru3",
+   "value": 82,
+   "label": "Spurs points after 3 quarters (29+30+23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_q4",
+   "value": 30,
+   "label": "Bucks 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "castle_champagnie_pts",
+   "value": 27,
+   "label": "Stephon Castle points; also Julian Champagnie points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "champagnie_3pa",
+   "value": 12,
+   "label": "Julian Champagnie 3-point attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_3pm",
+   "value": 24,
+   "label": "Spurs 3-pointers made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_3pa",
+   "value": 56,
+   "label": "Spurs 3-point attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_okc_pf",
+   "value": 119,
+   "label": "Bucks points vs Oklahoma City, previous game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_okc_pa",
+   "value": 111,
+   "label": "Thunder points vs Milwaukee",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_streak",
+   "value": 2,
+   "label": "Bucks consecutive wins, first 2-game win streak of the season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_start_w",
+   "value": 1,
+   "label": "Bucks wins in first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_start_l",
+   "value": 14,
+   "label": "Bucks losses in first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_since_w",
+   "value": 3,
+   "label": "Bucks wins in 8 games since 1-14 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_since_l",
+   "value": 5,
+   "label": "Bucks losses in 8 games since 1-14 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mil/schedule?season=2027"
+  },
+  {
+   "key": "mil_w",
+   "value": 4,
+   "label": "Bucks wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_l",
+   "value": 18,
+   "label": "Bucks losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_w",
+   "value": 17,
+   "label": "Spurs wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "sa_l",
+   "value": 5,
+   "label": "Spurs losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  },
+  {
+   "key": "mil_opp_ppg",
+   "value": 119.7,
+   "label": "Bucks points allowed per game (standings avgPointsAgainst)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "mil_rank_worst",
+   "value": 2,
+   "label": "Bucks record rank from the bottom of the NBA by win pct (SAC .100, MIL .182, UTAH .190)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "sac_w",
+   "value": 2,
+   "label": "Kings wins",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "sac_l",
+   "value": 18,
+   "label": "Kings losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "margin",
+   "value": 7,
+   "label": "Final margin, 132-125",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910066"
+  }
+ ]
+}
