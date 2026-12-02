@@ -2,7 +2,10 @@
 // Render and upload a data video for every recent published story that has
 // none yet (D-225). Run by .github/workflows/video-render.yml.
 //
-//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL]
+//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL] [--queue FILE]
+//
+// --queue FILE writes the metas uploaded this run (a re-render marked
+// `rerender: true`) for the video post queue (D-234, post-queue.cjs).
 //
 // A story is "published" when it is in its sport's index.json (the record the
 // site itself trusts, functions/_storyLinks.js). Ids already in the studio are
@@ -113,15 +116,19 @@ async function main() {
     const { render } = require('./render-story.cjs');
     const outRoot = path.join(__dirname, 'out');
     let failed = 0;
+    const uploaded = [];
+    const qi = args.indexOf('--queue');
     for (const s of todo) {
         try {
             const { dir } = await render(s.file, outRoot);
-            await uploadDir(dir, api, { adjust: m => keepOwnerFields(m, byId.get(s.id)) });
+            const meta = await uploadDir(dir, api, { adjust: m => keepOwnerFields(m, byId.get(s.id)) });
+            uploaded.push(byId.has(s.id) ? { ...meta, rerender: true } : meta);
         } catch (e) {
             failed++;
             console.error(`::error::${s.id}: ${e.message}`);
         }
     }
+    if (qi >= 0 && args[qi + 1]) fs.writeFileSync(args[qi + 1], JSON.stringify(uploaded, null, 2));
     if (failed) process.exitCode = 1;
 }
 

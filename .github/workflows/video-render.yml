@@ -120,6 +120,10 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    # D-234: the post queue is a weekly issue.
+    permissions:
+      contents: read
+      issues: write
     env:
       ADMIN_KEY: ${{ secrets.ADMIN_KEY }}
       SITE_URL: https://sportstrata.cc
@@ -159,4 +163,25 @@ jobs:
         env:
           DAYS: ${{ inputs.days || '10' }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node tools/videos/render-missing.cjs --days "$DAYS" --max 6 $DRY
+        run: node tools/videos/render-missing.cjs --days "$DAYS" --max 6 $DRY --queue "$RUNNER_TEMP/queue.json"
+
+      # D-234: each public video rendered this run goes on the week's post
+      # queue, with a download link, the caption and its story. Runs even if
+      # one render failed, so the ones that uploaded are still queued.
+      - name: Add new videos to this week's post queue
+        if: always() && steps.gate.outputs.ok == 'true' && !inputs.dry_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          QUEUE_LABEL: video-queue
+          QUEUE_NAME: 🎬 Video post queue
+          QUEUE_COLOR: 5319E7
+          QUEUE_DESC: Weekly queue of rendered videos to post on TikTok (D-234)
+          QUEUE_INTRO: Videos rendered this week, ready to post on TikTok. Each comment below is one batch, with a download link, the caption and hashtags, and the story.
+        run: |
+          node tools/videos/post-queue.cjs "$RUNNER_TEMP/queue.json" > post.md
+          if [ ! -s post.md ]; then
+            echo "No new public videos to queue"
+            exit 0
+          fi
+          cat post.md >> "$GITHUB_STEP_SUMMARY"
+          bash tools/stories/share-queue.sh post.md

@@ -22,6 +22,9 @@ export async function onRequest({ request, env, params }) {
     const meta = await readMeta(env, m[1]);
     if (!core.isPublic(meta)) return NOT_FOUND();
     const key = m[2] === 'mp4' ? core.fileKey(meta.id) : core.posterKey(meta.id);
-    const res = await serveObject(env, key, request, { 'Cache-Control': 'public, max-age=3600' });
+    const headers = { 'Cache-Control': 'public, max-age=3600' };
+    // ?download=1 (the video post queue, D-234): save the file on a phone in one tap.
+    if (m[2] === 'mp4' && new URL(request.url).searchParams.get('download') === '1') headers['Content-Disposition'] = `attachment; filename="${core.downloadName(meta)}"`;
+    const res = await serveObject(env, key, request, headers);
     return res || NOT_FOUND();
 }
