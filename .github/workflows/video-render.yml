@@ -11,6 +11,7 @@ on:
   pull_request:
     paths:
       - 'tools/videos/**'
+      - 'content/videos/**'
       - '.github/workflows/video-render.yml'
   workflow_run:
     workflows: ['SportStrata Stories Share Links']
@@ -36,8 +37,9 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Renders one real story on a PR that touches the renderer, checks the file
-  # with ffprobe, and attaches it to the run so a person can watch it. Needs no secret.
+  # On a PR that touches the renderer or a video script: checks every script's
+  # numbers, renders each scripted story plus one unscripted chart story, checks
+  # each file with ffprobe, and attaches them so a person can watch. Needs no secret.
   smoke:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
@@ -52,11 +54,19 @@ jobs:
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           npm i --no-save --no-package-lock playwright@1
           npx playwright install --with-deps chromium
-      - name: Render a story with a chart and one without
+      - name: Check video scripts
+        run: node tools/videos/check-scripts.cjs
+      - name: Render every scripted story and one unscripted chart story
         run: |
-          node tools/videos/render-story.cjs content/nfl/stories/2026-10-13-titans-fewest-points-scored.md --out smoke
-          CHART=$(grep -l '^::chart bars' content/*/stories/*.md | head -1)
-          node tools/videos/render-story.cjs "$CHART" --out smoke
+          for s in content/videos/*/*.json; do
+            sport=$(basename "$(dirname "$s")"); slug=$(basename "$s" .json)
+            story="content/$sport/stories/$slug.md"
+            [ -f "$story" ] && node tools/videos/render-story.cjs "$story" --out smoke
+          done
+          for f in $(grep -l '^::chart bars' content/*/stories/*.md); do
+            sport=$(echo "$f" | cut -d/ -f2); slug=$(basename "$f" .md)
+            if [ ! -f "content/videos/$sport/$slug.json" ]; then node tools/videos/render-story.cjs "$f" --out smoke; break; fi
+          done
       - name: Check the output
         run: |
           for f in smoke/*/video.mp4; do

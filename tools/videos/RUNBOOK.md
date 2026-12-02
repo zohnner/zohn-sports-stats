@@ -1,8 +1,8 @@
-# Video studio run book (D-225, storage D-226)
+# Video studio run book (D-225, storage D-226, scripts D-227)
 
 | | Data video | Footage clip |
 |---|---|---|
-| What | Vertical 1080x1920, 15-22s, rendered from a published story | A cut of someone else's video (presser, show segment) |
+| What | Vertical 1080x1920, 15-30s, rendered from a published story | A cut of someone else's video (presser, show segment) |
 | Made by | `render-story.cjs`, automatically for every new story | `cut-clip.cjs`, from a source file you have |
 | Numbers | Only the story's own, which passed the story number checker | None added |
 | Stored | Workers KV, on the free plan | Your computer only. Never uploaded |
@@ -43,6 +43,33 @@ The limits that matter, and what the code does about each:
 - **Sound:** data videos have a silent track on purpose. Add a sound from TikTok's library when posting; it's licensed there.
 - **Hide or drop:** **Hide from site** keeps a video in the dashboard but off `/videos`. **Archive** takes it off the to-post list and the site. **Delete** removes it. The render job re-makes a deleted video while its story is under 10 days old, so archive instead if you want it gone.
 
+## Video scripts
+
+Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName` and `caption` are optional):
+
+```json
+{
+  "story": "nfl/2026-10-13-titans-fewest-points-scored",
+  "team": "TEN",
+  "teamName": "Tennessee Titans",
+  "caption": "The Titans' offense is scoring at half the league rate. The defense? Top 10.",
+  "beats": [
+    { "type": "hook", "text": "Every NFL team has scored more points than *this one*." },
+    { "type": "stat", "kicker": "Tennessee Titans, through Week 5", "value": "58", "label": "points in 5 games" },
+    { "type": "bars", "title": "Points per game", "rows": [
+      { "label": "League avg", "value": 23.3 },
+      { "label": "Titans", "value": 11.6, "hi": true }
+    ] },
+    { "type": "text", "text": "The defense isn't the problem." },
+    { "type": "rank", "rank": 10, "of": 32, "label": "Fewest points allowed (tied)" }
+  ]
+}
+```
+
+Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds; an outro with the story link is added.
+
+Every number in a script, chart values and ranks included, must be in the story's `.facts.json`, the same rule the story itself passed. Check with `node tools/videos/check-scripts.cjs`; a PR touching `content/videos/` runs it and renders the scripted stories as `sample-videos`.
+
 ## Footage clips
 
 These stay on your computer. Cut one from a file you downloaded:
@@ -69,7 +96,7 @@ Rendering needs ffmpeg and Playwright's Chromium:
 
 ## How the render job runs
 
-`.github/workflows/video-render.yml` runs after "SportStrata Stories Share Links" finishes (the story is live by then), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past 60 days, then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer, a smoke job renders two real stories, checks format and size, and attaches them as the `sample-videos` artifact.
+`.github/workflows/video-render.yml` runs after "SportStrata Stories Share Links" finishes (the story is live by then), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past 60 days, then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer or a script, a smoke job checks every script, renders each scripted story plus one unscripted chart story, checks format and size, and attaches them as the `sample-videos` artifact.
 
 ## Admin API
 

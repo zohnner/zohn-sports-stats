@@ -5,14 +5,15 @@
 //
 // Writes <out>/<id>/video.mp4, poster.jpg and meta.json. Needs ffmpeg on PATH
 // and Playwright's Chromium (npm i --no-save playwright && npx playwright install chromium).
-// Every number on screen comes from the story file, which already passed the
-// story number checker; nothing here adds a number.
+// The beats come from content/videos/<sport>/<slug>.json when it exists, else
+// from the story (tools/videos/video-plan.cjs). Either way every number on
+// screen has passed the story number checker against the story's facts file.
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
-const core = require('./video-core.cjs');
 const storyCore = require('../stories/story-core.cjs');
+const videoPlan = require('./video-plan.cjs');
 
 const FPS = 30;
 const TEMPLATE = path.join(__dirname, 'template.html');
@@ -22,7 +23,7 @@ function planFor(file) {
     const sport = storyCore.sportFromPath(abs);
     const slug = path.basename(abs, '.md');
     if (!sport || !storyCore.SLUG_RE.test(slug)) throw new Error(`not a story file: ${file}`);
-    return core.storyScenes(sport, slug, fs.readFileSync(abs, 'utf8'));
+    return videoPlan.planForStory(sport, slug);
 }
 
 // Screenshots arrive as full-range JPEG (yuvj420p). Converted to TV range and
@@ -70,14 +71,14 @@ async function render(file, outRoot, { log = console.log } = {}) {
             await enc.write(await page.screenshot({ type: 'jpeg', quality: 95 }));
         }
         await enc.end();
-        const hero = plan.timeline.find(s => s.scene === 'hero');
-        await page.evaluate(t => window.seek(t), hero.end - 0.4);
+        const key = plan.beats.find(b => ['stat', 'rank', 'bars', 'columns'].includes(b.type)) || plan.beats[0];
+        await page.evaluate(t => window.seek(t), key.end - 0.35);
         fs.writeFileSync(path.join(dir, 'poster.jpg'), await page.screenshot({ type: 'jpeg', quality: 85 }));
-        log(`rendered ${plan.id}: ${frames} frames, ${plan.durationSec}s`);
+        log(`rendered ${plan.id}${plan.scripted ? ' (scripted)' : ''}: ${frames} frames, ${plan.durationSec}s`);
     } finally {
         await browser.close();
     }
-    fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(core.storyMeta(plan), null, 2) + '\n');
+    fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(videoPlan.planMeta(plan), null, 2) + '\n');
     return { dir, plan };
 }
 

@@ -13,8 +13,6 @@
 // all, 1,000 writes and 1,000 lists a day. So one `index` key holds every
 // video's meta (no list calls), and uploads stop at STORAGE_LIMIT.
 
-const storyCore = require('../stories/story-core.cjs');
-
 const ID_RE = /^[a-z0-9][a-z0-9-]{2,96}$/;
 const KINDS = ['data'];
 const VISIBILITY = ['public', 'private'];
@@ -79,98 +77,6 @@ function expired(videos, today, days = RETAIN_POSTED_DAYS) {
     return (videos || []).filter(v => v.status === 'posted' && String(v.date || '') < cutoff);
 }
 
-// ---- story -> scene plan -------------------------------------------------
-
-const LEAD_NUM = /^(.*?)([+\-−–]?\d[\d,]*(?:\.\d+)?)(%?)(.*)$/;
-
-// "58 points scored in 5 games" -> { prefix:'', value:58, decimals:0, suffix:'', label:'points scored in 5 games' }
-function parseHero(heroStat) {
-    const s = String(heroStat || '').trim();
-    const m = LEAD_NUM.exec(s);
-    if (!m) return { prefix: '', text: s, value: null, decimals: 0, suffix: '', label: '' };
-    const raw = m[2];
-    const decimals = (raw.split('.')[1] || '').length;
-    return {
-        prefix: m[1].trim(),
-        text: raw + m[3],
-        value: Number(raw.replace(/,/g, '').replace(/[−–]/, '-')),
-        decimals,
-        grouped: raw.includes(','),
-        suffix: m[3],
-        label: m[4].trim(),
-    };
-}
-
-const SPORT_TAG = { nfl: 'NFL', ncaaf: 'CollegeFootball', nba: 'NBA', ncaab: 'CollegeBasketball', mlb: 'MLB', wnba: 'WNBA' };
-const DEFAULT_ACCENT = '#4cc9f0';
-
-function storyChart(body) {
-    for (const block of storyCore.chartBlocks(body)) {
-        let c;
-        try { c = storyCore.parseChart(block); } catch (_) { continue; }
-        if (c.type !== 'bars') continue;
-        const rows = c.rows.slice(0, 8);
-        if (c.rows.length > 8 && !rows.some(r => r.hi)) {
-            const hi = c.rows.find(r => r.hi);
-            if (hi) rows[rows.length - 1] = hi;
-        }
-        return { title: c.title, rows: rows.map(r => ({ label: r.label, value: r.values[0], display: r.raws[0], hi: r.hi })) };
-    }
-    return null;
-}
-
-// Everything the template draws. Text only from the story; no new numbers.
-function storyScenes(sport, slug, text) {
-    const { meta, body } = storyCore.parseStory(text);
-    const problems = storyCore.validateMeta(meta, sport);
-    if (problems.length) throw new Error(`${sport}/${slug}: ${problems.join('; ')}`);
-    const chart = storyChart(body);
-    const plan = {
-        id: `${sport}-${slug}`.slice(0, 97),
-        sport,
-        story: `${sport}/${slug}`,
-        eyebrow: storyCore.storyEyebrow(meta, sport),
-        title: String(meta.title),
-        dek: String(meta.dek),
-        hero: parseHero(meta.hero_stat),
-        chart,
-        accent: meta.accent || DEFAULT_ACCENT,
-        url: `sportstrata.cc${storyCore.storyUrl(slug, sport)}`,
-        teams: Array.isArray(meta.teams) ? meta.teams : [],
-        date: String(meta.date),
-    };
-    plan.timeline = timeline(plan);
-    plan.durationSec = plan.timeline[plan.timeline.length - 1].end;
-    return plan;
-}
-
-// Scene windows in seconds. Short enough to rewatch: 15-22s.
-function timeline(plan) {
-    const out = [];
-    let t = 0;
-    const add = (scene, len) => { out.push({ scene, start: t, end: t + len }); t += len; };
-    add('hook', 3.5);
-    add('hero', 4.5);
-    if (plan.chart) add('chart', 4 + Math.min(plan.chart.rows.length, 8) * 0.3);
-    add('dek', 4.5);
-    add('outro', 3);
-    return out.map(s => ({ ...s, start: +s.start.toFixed(2), end: +s.end.toFixed(2) }));
-}
-
-function storyCaption(plan) {
-    const tags = ['#' + SPORT_TAG[plan.sport], '#sportsstats', '#sportstrata'];
-    return `${plan.title}\n\nFull breakdown: ${plan.url}\n\n${tags.join(' ')}`;
-}
-
-function storyMeta(plan) {
-    return {
-        id: plan.id, kind: 'data', visibility: 'public', status: 'ready',
-        title: plan.title, caption: storyCaption(plan), sport: plan.sport,
-        date: plan.date, story: plan.story, teams: plan.teams.filter(t => TEAM_RE.test(t)),
-        durationSec: plan.durationSec, width: 1080, height: 1920,
-    };
-}
-
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
@@ -178,5 +84,5 @@ function esc(s) {
 module.exports = {
     ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS,
     INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed, expired,
-    parseHero, storyChart, storyScenes, timeline, storyCaption, storyMeta, esc,
+    esc,
 };

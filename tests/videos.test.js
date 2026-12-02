@@ -90,50 +90,99 @@ test('expired: posted videos older than 60 days, nothing else', () => {
     assert.deepEqual(core.expired(vids, '2026-12-01').map(v => v.id), ['old-posted']);
 });
 
-// ---- story -> scene plan ---------------------------------------------------
-test('parseHero splits the lead number from its label', () => {
-    assert.deepEqual(
-        (({ prefix, text, value, decimals, label }) => ({ prefix, text, value, decimals, label }))(core.parseHero('58 points scored in 5 games')),
-        { prefix: '', text: '58', value: 58, decimals: 0, label: 'points scored in 5 games' });
-    const pct = core.parseHero('Shooting 41.7% from three');
-    assert.equal(pct.prefix, 'Shooting');
-    assert.equal(pct.value, 41.7);
-    assert.equal(pct.decimals, 1);
-    assert.equal(pct.suffix, '%');
-    assert.equal(core.parseHero('+1,204 run differential').grouped, true);
-    assert.equal(core.parseHero('no digits here').value, null);
+// ---- story -> video plan ---------------------------------------------------
+const videoPlan = require('../tools/videos/video-plan.cjs');
+const { checkFile, allScripts } = require('../tools/videos/check-scripts.cjs');
+const TITANS = ['nfl', '2026-10-13-titans-fewest-points-scored'];
+
+test('heroBeat keeps records and scores whole (the 7-1 split bug)', () => {
+    const rec = videoPlan.heroBeat('No unbeaten team remains; best records are 7-1');
+    assert.equal(rec.value, '7-1');
+    assert.equal(rec.kicker, 'No unbeaten team remains; best records are');
+    assert.equal(videoPlan.heroBeat('Won 26-13 at home').value, '26-13');
+    const n = videoPlan.heroBeat('58 points scored in 5 games', 'Titans');
+    assert.deepEqual([n.value, n.label, n.kicker], ['58', 'points scored in 5 games', 'Titans']);
+    assert.equal(videoPlan.heroBeat("184 rushing yards, Corum's season high by 84; Rams' 241 rushing yards").label, "rushing yards, Corum's season high by 84");
+    assert.equal(videoPlan.heroBeat('no digits').type, 'text');
 });
 
-const NUM = /\d[\d,]*(?:\.\d+)?/g;
-test('every published story plans cleanly, and every number on screen is in the story file', () => {
-    const stories = publishedStories(ROOT);
-    assert.ok(stories.length > 0, 'expected published stories');
-    for (const s of stories) {
-        const src = fs.readFileSync(s.file, 'utf8');
-        const plan = core.storyScenes(s.sport, s.slug, src);
+test('displayValue counts numbers up and shows records as one unit', () => {
+    assert.equal(videoPlan.displayValue('58').count, 58);
+    assert.equal(videoPlan.displayValue('41.7%').decimals, 1);
+    assert.equal(videoPlan.displayValue('+1,204').grouped, true);
+    assert.equal(videoPlan.displayValue('7-1').count, null);
+    assert.equal(videoPlan.displayValue('135-134').count, null);
+});
+
+test('team colors come from the site tables and always read on the dark background', () => {
+    for (const sport of ['nfl', 'nba', 'mlb']) {
+        const table = videoPlan.teamColors(sport);
+        assert.ok(Object.keys(table).length >= 30, `${sport} table read`);
+        for (const [abbr, c] of Object.entries(table)) {
+            const a = videoPlan.readableAccent(c.primary, c.secondary);
+            assert.ok(videoPlan.contrast(a, '#070b16') >= 4, `${sport} ${abbr} accent ${a}`);
+        }
+    }
+    assert.equal(videoPlan.teamColors('nba').PHI.name, 'Philadelphia 76ers');
+    assert.match(videoPlan.readableAccent('#006BB6', '#ED174C'), /^#1a7abd$/i, '76ers stay blue, not red');
+});
+
+test('every published story plans cleanly; unscripted plans put no number on screen the story lacks', () => {
+    const NUM = /\d[\d,]*(?:\.\d+)?/g;
+    for (const s of publishedStories(ROOT)) {
+        const plan = videoPlan.planForStory(s.sport, s.slug, ROOT);
         assert.equal(plan.id, s.id);
-        assert.ok(plan.durationSec >= 15 && plan.durationSec <= 22, `${s.id} runs ${plan.durationSec}s`);
-        const onScreen = [plan.title, plan.dek, plan.hero.prefix, plan.hero.text, plan.hero.label,
-            ...(plan.chart ? [plan.chart.title, ...plan.chart.rows.flatMap(r => [r.label, r.display])] : [])].join(' ');
-        for (const n of onScreen.match(NUM) || []) assert.ok(src.includes(n), `${s.id}: "${n}" is on screen but not in the story`);
-        assert.ok(core.validateMeta(core.storyMeta(plan)).length === 0, `${s.id} meta invalid`);
+        assert.ok(plan.durationSec >= 10 && plan.durationSec <= videoPlan.LIMITS.maxSeconds, `${s.id} runs ${plan.durationSec}s`);
+        assert.equal(plan.beats[plan.beats.length - 1].type, 'outro');
+        assert.equal(core.validateMeta(videoPlan.planMeta(plan)).length, 0, `${s.id} meta`);
+        if (plan.scripted) continue;
+        const src = fs.readFileSync(s.file, 'utf8');
+        const text = plan.beats.map(b => [b.text, b.value, b.label, b.kicker, b.title, ...(b.rows || []).flatMap(r => [r.label, r.display])].join(' ')).join(' ');
+        for (const n of text.match(NUM) || []) assert.ok(src.includes(n), `${s.id}: "${n}" on screen but not in the story`);
     }
 });
 
-test('a story with a bars chart gets a chart scene, capped at 8 rows, highlight kept', () => {
-    const rows = Array.from({ length: 12 }, (_, i) => `${i === 10 ? '*' : ''}Team ${i} | ${100 - i}`).join('\n');
-    const src = `---\ntitle: T\ndek: D\ndate: 2026-11-01\nseason: 2026\nteams: [NY]\nhero_stat: 5 wins\n---\n\nBody.\n\n::chart bars Points\n${rows}\n::\n`;
-    const plan = core.storyScenes('nba', '2026-11-01-test-story', src);
-    assert.equal(plan.chart.rows.length, 8);
-    assert.ok(plan.chart.rows.some(r => r.hi && r.label === 'Team 10'));
-    assert.deepEqual(plan.timeline.map(s => s.scene), ['hook', 'hero', 'chart', 'dek', 'outro']);
+test('every committed video script passes the number check', () => {
+    const files = allScripts(ROOT);
+    assert.ok(files.length >= 4);
+    for (const f of files) {
+        const r = checkFile(f, ROOT);
+        assert.notEqual(r.status, 'bad', `${path.relative(ROOT, f)}: ${r.problems.join('; ')}`);
+    }
 });
 
-test('caption names the story URL and carries no number the title lacks', () => {
-    const plan = core.storyScenes('nfl', '2026-10-13-titans-fewest-points-scored', fs.readFileSync(path.join(ROOT, 'content/nfl/stories/2026-10-13-titans-fewest-points-scored.md'), 'utf8'));
-    const cap = core.storyCaption(plan);
-    assert.match(cap, /sportstrata\.cc\/nfl\/stories\/2026-10-13-titans-fewest-points-scored/);
-    assert.match(cap, /#NFL/);
+test('planted fault: a script number missing from the facts file is refused', () => {
+    const f = videoPlan.storyFiles(...TITANS, ROOT);
+    const bad = JSON.parse(JSON.stringify(f.script));
+    bad.beats[0].text = 'Every one of *31* other NFL teams has scored more.';
+    const problems = videoPlan.checkScript(bad, f.storyText, f.factsDoc, 'nfl');
+    assert.ok(problems.some(p => /^31:/.test(p)), problems.join('; '));
+    assert.throws(() => videoPlan.buildPlan({ sport: 'nfl', slug: TITANS[1], storyText: f.storyText, factsDoc: f.factsDoc, script: bad }), /31/);
+    const bars = JSON.parse(JSON.stringify(f.script));
+    bars.beats[2].rows[0].value = 24.1;
+    assert.ok(videoPlan.checkScript(bars, f.storyText, f.factsDoc, 'nfl').some(p => /24\.1/.test(p)), 'chart values are checked too');
+    const rank = JSON.parse(JSON.stringify(f.script));
+    rank.beats[4].rank = 9;
+    assert.ok(videoPlan.checkScript(rank, f.storyText, f.factsDoc, 'nfl').some(p => /^9:/.test(p)), 'ranks are checked too');
+});
+
+test('script shape rules', () => {
+    const p = videoPlan.scriptShapeProblems;
+    assert.ok(p({ beats: [{ type: 'text', text: 'x' }] }).some(e => /first beat must be a hook/.test(e)));
+    assert.ok(p({ beats: [{ type: 'hook', text: Array(20).fill('word').join(' ') }] }).some(e => /14 words/.test(e)));
+    assert.ok(p({ beats: [{ type: 'hook', text: 'a' }, { type: 'video', src: 'x' }] }).some(e => /type must be/.test(e)));
+    assert.ok(p({ beats: [{ type: 'hook', text: 'a' }, { type: 'rank', rank: 40, of: 32, label: 'x' }] }).some(e => /rank must be/.test(e)));
+    assert.deepEqual(p({ beats: [{ type: 'hook', text: 'Hi *there*' }] }), []);
+});
+
+test('a scripted plan uses the script, its team color and a source line', () => {
+    const plan = videoPlan.planForStory(...TITANS, ROOT);
+    assert.equal(plan.scripted, true);
+    assert.deepEqual(plan.beats.map(b => b.type), ['hook', 'stat', 'bars', 'text', 'rank', 'outro']);
+    assert.equal(plan.accent, '#4B92DB');
+    assert.match(plan.source, /^Data: ESPN/);
+    assert.match(videoPlan.planMeta(plan).caption, /half the league rate[\s\S]*sportstrata\.cc\/nfl\/stories\/2026-10-13/);
+    for (let i = 1; i < plan.beats.length; i++) assert.equal(plan.beats[i].start, plan.beats[i - 1].end, 'beats are back to back');
 });
 
 test('pickMissing: recent, not yet in the studio, newest first, capped', () => {

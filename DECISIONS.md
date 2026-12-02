@@ -4305,3 +4305,17 @@ Tests: `tests/gameKit.test.js`.
 **Limit:** this holds only on the Workers Free plan; on Workers Paid, KV overages bill. The run book's first setup step is checking the plan. Edge cache entries are per data center and dropped on writes only where the write ran, so an edit can take up to 60s (index) to show elsewhere, and a re-uploaded file under the same id up to a day; ids are per story, so in practice files never change.
 
 **Guard:** `tests/videos.test.js` (26) against a fake KV that throws on any `list` call: footage refused by PUT and PATCH, the 507 storage stop, the 413 size stop, retention, upload retry and spacing, no upload path in the dashboard or the cutter, and the planted fault now writes public footage straight into `index`.
+
+## D-227 — Data videos get scripts, team colors and motion; every scripted number passes the story checker (2026-12-01)
+
+**Context:** the first D-225 renders read as a slideshow of the story's own text. They had one ice accent for every team, an empty lower half, and a hero line that split NBA records ("7-1" became a big "7" over "-1 ..."). The owner asked for an ESPN-content-team pass and approved two items: fix the template, and add per-story video scripts whose numbers are checked like a story's.
+
+**Decision:**
+- `tools/videos/video-plan.cjs` builds the beat plan, and `video-core.cjs` keeps only meta rules. A script at `content/videos/<sport>/<slug>.json` (`hook`, `text`, `stat`, `rank`, `bars`, `columns` beats, max 6, max 30s, first beat a hook, `*word*` highlights) replaces the story-derived beats. Without a script the plan comes from the story as before: title, hero stat, first `bars` chart, dek.
+- `checkScript` runs `story-core.checkStory` over every string and number in the script, chart values and ranks included, against the story's `.facts.json`, so a hook can't carry a number the story couldn't. `tools/videos/check-scripts.cjs` is the CLI. A script whose story was unpublished is skipped, not failed.
+- Scripts live outside `content/<sport>/stories/**` so the stories automerge fence and Muse's lane are untouched.
+- Team color comes from the site's own fenced team-color tables (NFL, NBA, MLB), lifted until it reads at 4:1 on ink (tint the primary before falling back to the secondary, so the 76ers stay blue). There is a team watermark, a moving glow, counting numbers, growing bars and columns, a rank dot grid, a source line ("Data: ESPN · every number sourced") and a follow outro.
+- The hero split now matches a record or score as one unit before any lone number.
+- The smoke job checks every script and renders each scripted story plus one unscripted chart story.
+
+**Guard:** `tests/videos.test.js` covers the record split regression, the contrast of every team accent, an on-screen-number check for every unscripted published story, every committed script, script shape rules, and a planted fault: a script hook saying "31", a changed chart value or a changed rank is each refused.
