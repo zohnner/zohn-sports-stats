@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T02:20:53.536Z",
+  "ranAt": "2026-12-02T06:20:56.049Z",
   "dryRun": false,
-  "itemCount": 414,
+  "itemCount": 376,
   "watching": 36,
   "health": [
     {
@@ -121,101 +121,45 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|signed|2026-12-01",
-      "firedAt": "2026-12-02T02:20:53.536Z",
+      "id": "seattle-seahawks|injury|2026-12-02",
+      "firedAt": "2026-12-02T06:20:56.049Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
+        "name": "Seattle Seahawks",
+        "kind": "team",
         "sport": "nfl",
-        "team": null
+        "team": "SEA"
       },
-      "event": "signed",
-      "headline": "The real reason Aaron Rodgers signed up with Mike McCarthy in 2026 was out of embarrassment, says Mike Florio - Yahoo",
+      "event": "injury",
+      "headline": "49ers injury updates: What's the latest on Brock Purdy, Deebo Samuel",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T02:00:00.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Cam Heyward: How the Steelers Move Forward after the Rodgers/McCarthy Drama | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=Xbz0C3RPjko",
-          "fullShow": false
-        }
-      ],
+      "firstSeenAt": "2026-12-02T05:56:40.000Z",
+      "score": 17,
+      "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "The real reason Aaron Rodgers signed up with Mike McCarthy in 2026 was out of embarrassment, says Mike Florio - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVzA4aTItUXJQZEVOYTRCMjRDNm5JQXhaQ1pDOF9tVkRxdy0yTXlJVGhFaUR3X3FLdm44VWdVN1ljd0EybFFOWmtXbkwtaEk0U3JIdFpBcHRRZmYwM3p2MkVVNmJLdE53VDNPdzFrSGMtYjdaUTVJNnJMU1c4QUxhWjhGeWRDR3c?oc=5",
-          "at": "2026-12-02T02:00:00.000Z"
+          "family": "yahoo",
+          "title": "49ers injury updates: What's the latest on Brock Purdy, Deebo Samuel",
+          "url": "https://sports.yahoo.com/nfl/articles/49ers-injury-updates-whats-latest-055640401.html",
+          "at": "2026-12-02T05:56:40.000Z"
         },
         {
-          "family": "shows",
-          "title": "Cam Heyward: How the Steelers Move Forward after the Rodgers/McCarthy Drama | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=Xbz0C3RPjko",
-          "at": "2026-12-02T02:00:33.000Z"
+          "family": "google_news",
+          "title": "Seahawks Work Out Veteran Long Snapper After Chris Stoll Injury - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBPWFNORXFERUlaVmVBVmtmT0d0cHotRUxicTZmRWF6dEF3TWx4VTBvRVJfelFxYXN0cVliMFN1QkZPZndlcnpOMlhkM2R2dzREaFgtdlU4bHVIdXZMNy11Z1ZHRnVfWGk5SHVEQjBlckdraHM?oc=5",
+          "at": "2026-12-02T06:06:08.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers signed",
-        "Aaron Rodgers locker room"
-      ]
-    },
-    {
-      "id": "mike-mccarthy|signed|2026-12-01",
-      "firedAt": "2026-12-02T02:20:53.536Z",
-      "update": false,
-      "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
-        "sport": "nfl",
-        "team": null
-      },
-      "event": "signed",
-      "headline": "The real reason Aaron Rodgers signed up with Mike McCarthy in 2026 was out of embarrassment, says Mike Florio - Yahoo",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T02:00:00.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Cam Heyward: How the Steelers Move Forward after the Rodgers/McCarthy Drama | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=Xbz0C3RPjko",
-          "fullShow": false
-        }
-      ],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "The real reason Aaron Rodgers signed up with Mike McCarthy in 2026 was out of embarrassment, says Mike Florio - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQVzA4aTItUXJQZEVOYTRCMjRDNm5JQXhaQ1pDOF9tVkRxdy0yTXlJVGhFaUR3X3FLdm44VWdVN1ljd0EybFFOWmtXbkwtaEk0U3JIdFpBcHRRZmYwM3p2MkVVNmJLdE53VDNPdzFrSGMtYjdaUTVJNnJMU1c4QUxhWjhGeWRDR3c?oc=5",
-          "at": "2026-12-02T02:00:00.000Z"
-        },
-        {
-          "family": "shows",
-          "title": "Cam Heyward: How the Steelers Move Forward after the Rodgers/McCarthy Drama | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=Xbz0C3RPjko",
-          "at": "2026-12-02T02:00:33.000Z"
-        }
-      ],
-      "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy signed",
-        "Mike McCarthy locker room"
+        "Seattle Seahawks press conference",
+        "Seattle Seahawks injury",
+        "Seattle Seahawks locker room"
       ]
     }
   ]
