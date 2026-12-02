@@ -2,7 +2,7 @@
 // Render and upload a data video for every recent published story that has
 // none yet (D-225). Run by .github/workflows/video-render.yml.
 //
-//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL] [--queue FILE]
+//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL] [--queue FILE] [--queue-all | --queue-ids a,b]
 //
 // --queue FILE writes the metas uploaded this run (with --queue-all, every
 // video from the last 7 days instead; post-queue.cjs keeps only unposted public ones) (a re-render marked
@@ -172,7 +172,14 @@ async function main() {
         }
     }
     if (qi >= 0 && args[qi + 1]) {
-        const queue = args.includes('--queue-all') ? queueAll(all, uploaded, today) : uploaded;
+        const ii = args.indexOf('--queue-ids');
+        const ids = ii >= 0 ? parseIds(args[ii + 1]) : [];
+        if (ii >= 0) {
+            const unknown = ids.filter(id => !all.some(v => v.id === id));
+            unknown.forEach(id => console.error(`::warning::--queue-ids: no video ${id} in the studio`));
+        }
+        const queue = ids.length ? queueIds(all, uploaded, ids)
+            : args.includes('--queue-all') ? queueAll(all, uploaded, today) : uploaded;
         fs.writeFileSync(args[qi + 1], JSON.stringify(queue, null, 2));
     }
     if (failed) process.exitCode = 1;
@@ -189,6 +196,17 @@ function queueAll(all, uploaded, today) {
     return list.filter(m => String(m.date || '') >= cutoff).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 
+// --queue-ids a,b (a manual run): exactly these videos, whatever their date,
+// for one a batch missed (e.g. marked posted by mistake, then set back).
+// post-queue.cjs still drops any that aren't public and ready.
+const parseIds = v => String(v || '').split(/[\s,]+/).filter(id => /^[a-z0-9][a-z0-9-]{0,96}$/.test(id));
+
+function queueIds(all, uploaded, ids) {
+    const fresh = new Map(uploaded.map(m => [m.id, m]));
+    const byId = new Map(all.map(v => [v.id, v]));
+    return ids.map(id => fresh.get(id) || byId.get(id)).filter(Boolean);
+}
+
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, keepOwnerFields, scriptCommittedAt, queueAll };
+module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds };
