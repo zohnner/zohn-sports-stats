@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T06:20:56.049Z",
+  "ranAt": "2026-12-02T11:30:55.862Z",
   "dryRun": false,
-  "itemCount": 376,
+  "itemCount": 401,
   "watching": 36,
   "health": [
     {
@@ -121,45 +121,89 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|injury|2026-12-02",
-      "firedAt": "2026-12-02T06:20:56.049Z",
+      "id": "patrick-mahomes|remarks|2026-12-02",
+      "firedAt": "2026-12-02T11:30:55.862Z",
       "update": false,
       "entity": {
-        "name": "Seattle Seahawks",
-        "kind": "team",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "SEA"
+        "team": null,
+        "teamId": null
       },
-      "event": "injury",
-      "headline": "49ers injury updates: What's the latest on Brock Purdy, Deebo Samuel",
+      "event": "remarks",
+      "headline": "Myles Garrett Admits Patrick Mahomes’ Ridiculed Trait Makes Him a Bigger Threat - شبكة تواصل الإخبارية",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T05:56:40.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-02T11:07:44.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "49ers injury updates: What's the latest on Brock Purdy, Deebo Samuel",
-          "url": "https://sports.yahoo.com/nfl/articles/49ers-injury-updates-whats-latest-055640401.html",
-          "at": "2026-12-02T05:56:40.000Z"
+          "family": "google_news",
+          "title": "Myles Garrett Admits Patrick Mahomes’ Ridiculed Trait Makes Him a Bigger Threat - شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1zTE9NRjlROTlaUWJKd3FfYk9nZDdtbnlGckFGUkliWFFiYmM5OHBFQ3oweVFJd3BqZUR0VE40UzFzVmk0OVdLMEZKUjNTMVJXcFFR?oc=5",
+          "at": "2026-12-02T11:07:44.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Seahawks Work Out Veteran Long Snapper After Chris Stoll Injury - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBPWFNORXFERUlaVmVBVmtmT0d0cHotRUxicTZmRWF6dEF3TWx4VTBvRVJfelFxYXN0cVliMFN1QkZPZndlcnpOMlhkM2R2dzREaFgtdlU4bHVIdXZMNy11Z1ZHRnVfWGk5SHVEQjBlckdraHM?oc=5",
-          "at": "2026-12-02T06:06:08.000Z"
+          "family": "trends",
+          "title": "brittany mahomes",
+          "url": "https://people.com/patrick-brittany-mahomes-celebrate-son-bronze-4th-birthday-with-football-themed-party-12288524",
+          "at": "2026-12-02T11:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Seattle Seahawks press conference",
-        "Seattle Seahawks injury",
-        "Seattle Seahawks locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes remarks",
+        "Patrick Mahomes locker room"
+      ]
+    },
+    {
+      "id": "caleb-williams|signed|2026-12-02",
+      "firedAt": "2026-12-02T11:30:55.862Z",
+      "update": false,
+      "entity": {
+        "name": "Caleb Williams",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "signed",
+      "headline": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+      "sourceFamilies": [
+        "espn",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-02T11:09:05.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "“Liam Isn’t Wrong. Bears Are Being Pushed All Over Social Media”: NFL Fans Side With Liam Coen as Caleb Williams Responds to Media Coverage Jibe - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQWXh5U1RtQUdLZ2JNUURIUnRWN1VEY2dBTHpERy1aRFhfN20yMTRaUzh3Tkw1QW5CX2pPMW11dzNkdlJNZ0JtWTNEYkFkVTgtR2RsWTNTR0NrU0RPbV8xOWJrakhhM2xydXZyQ2N6V2luSzIzM19rdC1tQmJmSlQ1OA?oc=5",
+          "at": "2026-12-02T11:09:05.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "NFL Week 13 latest intel, buzz questions, news, fantasy tips: What we're hearing",
+          "url": "https://www.espn.com/nfl/story/_/id/50654288/week-13-buzz-fantasy-predictions-graziano-fowler-2026",
+          "at": "2026-12-02T11:19:15.000Z"
+        }
+      ],
+      "searchHints": [
+        "Caleb Williams press conference",
+        "Caleb Williams signed",
+        "Caleb Williams locker room"
       ]
     }
   ]
