@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T22:40:54.915Z",
+  "ranAt": "2026-12-02T23:50:53.391Z",
   "dryRun": false,
-  "itemCount": 457,
+  "itemCount": 459,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|remarks|2026-12-02",
-      "firedAt": "2026-12-02T22:40:54.915Z",
+      "id": "justin-herbert|injury|2026-12-02",
+      "firedAt": "2026-12-02T23:50:53.391Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
+        "name": "Justin Herbert",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Bengals' Joe Burrow tapes up ankle, limited in practice",
+      "event": "injury",
+      "headline": "Justin Herbert returns to practice as a limited participant",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T22:36:55.000Z",
+      "firstSeenAt": "2026-12-02T23:32:49.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Bengals' Joe Burrow tapes up ankle, limited in practice",
-          "url": "https://www.espn.com/nfl/story/_/id/50668089/bengals-joe-burrow-tapes-ankle-limited-practice",
-          "at": "2026-12-02T22:36:55.000Z"
+          "family": "yahoo",
+          "title": "Justin Herbert returns to practice as a limited participant",
+          "url": "https://sports.yahoo.com/nfl/articles/justin-herbert-returns-practice-limited-233249733.html",
+          "at": "2026-12-02T23:32:49.000Z"
         },
         {
           "family": "google_news",
-          "title": "Joe Burrow says ankle feels good as Bengals monitor Tee Higgins' hamstring - WKRC",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQbEdfcnhZUzVMWEtkenVqRDJNZm1hTE1DYVlfTG9mX1Q4b1hCZEI4T3NFdUtpcXRkSWtrY0c3XzU0d2ozQnZZWHpaZlZMOFZKeV9BUWNrS1Ffem5qTE5fM1A4V2JnZFdmVzJFV29EWWRNVXhQbDRkRFBzSU1jXzZYQ1dlWldiOU1kLUUteTFFd1lWcXpva2pLNVlmTQ?oc=5",
-          "at": "2026-12-02T22:39:42.000Z"
+          "title": "Chargers’ Justin Herbert limited in practice, still in concussion protocol - Orange County Register",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPRGd6cXlMQmVlN28zcUVrWDJSYmZvaGRRTzlGN2ZwUTQ1dHFkUzFpLWNzcU5tSUNtdTV1eGhXVDZQOXZ5QnNJMi0tM1hwOTFHXzVSR0U1azVfUnlKTGdScTAwSnhjZk5LYXgwdUVFd3NpRmR1S0FMREVrMlNqWXdIU2ZsZXVxczJIN2RvRFptWW1wbEo4SVNTd3ZCLVlMTjJKdGN2Sko1RmFBWkdjRW9HRA?oc=5",
+          "at": "2026-12-02T23:33:35.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow remarks",
-        "Joe Burrow locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert injury",
+        "Justin Herbert locker room"
       ]
     }
   ]
