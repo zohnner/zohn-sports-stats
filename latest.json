@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T18:40:57.632Z",
+  "ranAt": "2026-12-02T18:50:57.386Z",
   "dryRun": false,
-  "itemCount": 495,
+  "itemCount": 509,
   "watching": 35,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -121,54 +121,138 @@
   ],
   "candidates": [
     {
-      "id": "caleb-williams|remarks|2026-12-02",
-      "firedAt": "2026-12-02T18:40:57.632Z",
+      "id": "ryan-day|injury|2026-12-02",
+      "firedAt": "2026-12-02T18:50:57.386Z",
       "update": false,
       "entity": {
-        "name": "Caleb Williams",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
+        "name": "Ryan Day",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "OSU",
+        "teamId": 194
       },
-      "event": "remarks",
-      "headline": "Liam Coen responds to Caleb Williams' business remarks before Jaguars game - Black and Teal",
+      "event": "injury",
+      "headline": "Ryan Day yet to commit to Ohio State playing in a bowl game",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T18:30:45.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "NFL Network’s Kurt Warner: Why Caleb Williams Is Not “Elite”….Yet. | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=WtnNZZZrx84",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-02T18:23:39.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Liam Coen responds to Caleb Williams' business remarks before Jaguars game - Black and Teal",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOWXZqRHJET0RYb2VTMTZrUVI1QnlFYmE5SzJCQ2hQOFo4VnhNNFhUSnpJSzgySDZFT1I0NjM0VDFETVdyTEZZZUNhV0NxWThSa0ViZ0ZXQldLa2VBemVHeWtya0h1b1Vnel9RUFhISW9WdEZyVWQzd2taUmMtWl9ZSEY2V3U4cVQ2OXpqYkNFVHhuSEdEUDNrczc0QnhLbk1wdGtpREtzZw?oc=5",
-          "at": "2026-12-02T18:30:45.000Z"
+          "title": "Presser Bullets: Ryan Day Praises 2027 Recruiting Class for Wanting to Be Buckeyes Despite 8-4 Season, Hasn’t Made Decisions on Coaching Staff Changes - Eleven Warriors",
+          "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxNVVlMeGNJSDczbkVOYWJ6MXFiTVF5NVVfSHIwWmFnWmFOam1Qb3d0SVhlaHIxQjF0dmVxN3Bma3pzLWpMbUtabW1BQ1ctSnlUalFlMEpnMzQ3T3R0UnBheER2alcweTJlRUJ1OWdldTU1b2twUGliNUF0Yi1VTWNkMTcwNVVKZHJtWjB2cHBzZE1CNXE3WTNxM2JfUk1adndVVENGWDE2Tkx0TE5rbmJYcVctdHhGbWgzWnRXMjlNY2JPV3NlOEJORnN2SldyRGQzYkY2SWFYb2JlZzM1eFZwS0p1WlI1WXNhYlRlOUp3NTNHdnR1R0tpOXVzVjJqN3RrWUcxcExVYjZUYzE5QUxNSGxOV0VyOEE5YUxRVG5SU3BvX2NiYUktX1dtbm9ueFd0YWVISmQ4ZXc?oc=5",
+          "at": "2026-12-02T18:23:39.000Z"
         },
         {
-          "family": "shows",
-          "title": "NFL Network’s Kurt Warner: Why Caleb Williams Is Not “Elite”….Yet. | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=WtnNZZZrx84",
-          "at": "2026-12-02T18:32:13.000Z"
+          "family": "yahoo",
+          "title": "Ryan Day yet to commit to Ohio State playing in a bowl game",
+          "url": "https://sports.yahoo.com/college-football/articles/ryan-day-yet-commit-ohio-183833142.html",
+          "at": "2026-12-02T18:38:33.000Z"
         }
       ],
       "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams remarks",
-        "Caleb Williams locker room"
+        "Ryan Day press conference",
+        "Ryan Day injury",
+        "Ryan Day locker room"
+      ]
+    },
+    {
+      "id": "los-angeles-rams|injury|2026-12-02",
+      "firedAt": "2026-12-02T18:50:57.386Z",
+      "update": false,
+      "entity": {
+        "name": "Los Angeles Rams",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "LAR",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Chiefs-Rams Week 13 Final Injury Report: 4 Chiefs ruled out",
+      "sourceFamilies": [
+        "espn",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-02T18:30:00.000Z",
+      "score": 18,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Chiefs-Rams Week 13 Final Injury Report: 4 Chiefs ruled out",
+          "url": "https://sports.yahoo.com/nfl/articles/chiefs-rams-week-13-final-183000114.html",
+          "at": "2026-12-02T18:30:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Kenneth Walker officially off injury report, set to return vs. Rams",
+          "url": "https://sports.yahoo.com/nfl/articles/kenneth-walker-officially-off-injury-183433398.html",
+          "at": "2026-12-02T18:34:33.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
+          "url": "https://www.espn.com/nfl/story/_/id/50665918/chiefs-rb-kenneth-walker-return-rams",
+          "at": "2026-12-02T18:46:39.000Z"
+        }
+      ],
+      "searchHints": [
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams injury",
+        "Los Angeles Rams locker room"
+      ]
+    },
+    {
+      "id": "kansas-city-chiefs|injury|2026-12-02",
+      "firedAt": "2026-12-02T18:50:57.386Z",
+      "update": false,
+      "entity": {
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Chiefs-Rams Week 13 Final Injury Report: 4 Chiefs ruled out",
+      "sourceFamilies": [
+        "espn",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-02T18:30:00.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Chiefs-Rams Week 13 Final Injury Report: 4 Chiefs ruled out",
+          "url": "https://sports.yahoo.com/nfl/articles/chiefs-rams-week-13-final-183000114.html",
+          "at": "2026-12-02T18:30:00.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
+          "url": "https://www.espn.com/nfl/story/_/id/50665918/chiefs-rb-kenneth-walker-return-rams",
+          "at": "2026-12-02T18:46:39.000Z"
+        }
+      ],
+      "searchHints": [
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs injury",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
