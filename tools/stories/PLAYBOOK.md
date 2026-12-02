@@ -259,7 +259,7 @@ Run `node tools/videos/check-scripts.cjs` before pushing. It prints `ok` or the 
 - **Let the finding set the shape.** No two stories in a run should share a structure or section headings. Headings name what the section found ("Memphis wins the 3rd quarter"), never a stock label ("The caveat", "Game by game"). A strong story may have one section or none.
 - **Answer the strongest objection where it actually arises**, in a sentence, when there is one. Don't invent a skeptic for a settled result. A team that won the World Series 4-1 won it.
 - **Banned as set phrases:** "N games is N games", "What can be said", "The skeptic's case", "Fair.", "The caveat:".
-- **Internal links** on first mention where the site has the page: NFL/MLB/NCAAF teams (`[Jacksonville Jaguars](/nfl/team/jax)`); NBA/NCAAF players (`/nba/player/<id>/<slug>`); otherwise the sport's standings or leaders page.
+- **Internal links** on first mention where the site has the page: NFL/MLB/NCAAF teams (`[Jacksonville Jaguars](/nfl/team/jax)`); NBA/NCAAF players (`/nba/player/<id>/<slug>`); otherwise the sport's standings or leaders page. Never link a player's name to a team page: an NFL player with no player link stays plain text.
 - **One idea per story.** 300–450 words.
 - **Social:** Reddit is value-first with the link last; X is the finding in one breath plus URL.
 

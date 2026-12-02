@@ -45,14 +45,16 @@ concurrency:
 
 jobs:
   # On a PR that touches the renderer or a video script: checks every script's
-  # numbers, renders each scripted story plus one unscripted chart story, checks
-  # each file with ffprobe, and attaches them so a person can watch. Needs no secret.
+  # numbers, renders what the PR changed (see the render step), checks each
+  # file with ffprobe, and attaches them so a person can watch. Needs no secret.
   smoke:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -63,20 +65,34 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Check video scripts
         run: node tools/videos/check-scripts.cjs
-      - name: Render every scripted story and one unscripted chart story
+      # A story PR renders only the scripts it adds or changes. A PR that
+      # changes the renderer renders the Titans script (stat, bars, rank), the
+      # Corum script (columns) and one unscripted chart story.
+      - name: Render the changed scripts (or a fixed sample when the renderer changed)
+        env:
+          BASE: ${{ github.base_ref }}
         run: |
-          for s in content/videos/*/*.json; do
+          changed=$(git diff --name-only "origin/$BASE...HEAD")
+          if echo "$changed" | grep -qE '^(tools/videos/|\.github/workflows/video-render\.yml)'; then
+            scripts="content/videos/nfl/2026-10-13-titans-fewest-points-scored.json content/videos/nfl/2026-11-26-corum-184-rams-fifth-straight-win.json"
+            for f in $(grep -l '^::chart bars' content/*/stories/*.md); do
+              sport=$(echo "$f" | cut -d/ -f2); slug=$(basename "$f" .md)
+              if [ ! -f "content/videos/$sport/$slug.json" ]; then node tools/videos/render-story.cjs "$f" --out smoke; break; fi
+            done
+          else
+            scripts=$(echo "$changed" | grep -E '^content/videos/[a-z]+/[^/]+\.json$' || true)
+          fi
+          for s in $scripts; do
+            [ -f "$s" ] || continue
             sport=$(basename "$(dirname "$s")"); slug=$(basename "$s" .json)
             story="content/$sport/stories/$slug.md"
             [ -f "$story" ] && node tools/videos/render-story.cjs "$story" --out smoke
           done
-          for f in $(grep -l '^::chart bars' content/*/stories/*.md); do
-            sport=$(echo "$f" | cut -d/ -f2); slug=$(basename "$f" .md)
-            if [ ! -f "content/videos/$sport/$slug.json" ]; then node tools/videos/render-story.cjs "$f" --out smoke; break; fi
-          done
+          ls smoke/*/video.mp4 >/dev/null 2>&1 || { mkdir -p smoke; echo "::notice::no scripts changed; nothing to render"; }
       - name: Check the output
         run: |
           for f in smoke/*/video.mp4; do
+            [ -f "$f" ] || continue
             ffprobe -v error -show_streams -show_format -of json "$f" > "$f.probe.json"
             node -e '
               const [file] = process.argv.slice(1);
