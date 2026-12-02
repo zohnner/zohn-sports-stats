@@ -148,21 +148,28 @@ async function playerStat(fetchImpl, entity, now) {
     };
 }
 
-async function teamStat(fetchImpl, abbr, sport) {
-    if (sport !== 'nfl' || !/^[A-Z]{2,4}$/.test(String(abbr || ''))) return { reason: 'no team to read a record for' };
-    const url = `https://site.api.espn.com/apis/site/v2/sports/football/nfl/teams/${abbr}`;
+// NFL by abbreviation. College by ESPN team id: college abbreviations collide
+// ("OSU" answers as Ohio State Newark, not Ohio State), so a college entry
+// needs `teamId`, and the abbreviation ESPN returns must match the entry's.
+async function teamStat(fetchImpl, abbr, sport, teamId) {
+    const league = LEAGUE[sport];
+    if (!league || !/^[A-Z]{2,5}$/.test(String(abbr || ''))) return { reason: 'no team to read a record for' };
+    if (sport !== 'nfl' && !/^\d{1,6}$/.test(String(teamId || ''))) return { reason: `college team ${abbr} needs "teamId" in the watch list (abbreviations collide)` };
+    const url = `https://site.api.espn.com/apis/site/v2/sports/${league.path}/teams/${sport === 'nfl' ? abbr : teamId}`;
     const t = (await getJson(fetchImpl, url)).team || {};
+    if (t.abbreviation && t.abbreviation !== abbr) return { reason: `ESPN team ${sport === 'nfl' ? abbr : teamId} is ${t.abbreviation}, not ${abbr}; check the watch list` };
     const items = (t.record && t.record.items) || [];
     const pick = type => (items.find(i => i.type === type) || {}).summary;
     if (!pick('total')) return { reason: `ESPN has no record for ${abbr}` };
-    return { line: `${t.displayName || abbr}: ${pick('total')}${pick('home') ? ` (home ${pick('home')}, road ${pick('road')})` : ''}`, source: url };
+    const home = pick('home') && pick('road') ? ` (home ${pick('home')}, road ${pick('road')})` : '';
+    return { line: `${t.displayName || abbr}: ${pick('total')}${home}`, source: url };
 }
 
 async function statLine(c, { fetchImpl = fetch, now = new Date() } = {}) {
     const e = c.entity || {};
     try {
-        if (e.kind === 'team') return await teamStat(fetchImpl, e.team, e.sport);
-        if (e.kind === 'coach') return e.team ? await teamStat(fetchImpl, e.team, e.sport) : { reason: 'coach with no team in the watch list (add "team" to the entry to get its record)' };
+        if (e.kind === 'team') return await teamStat(fetchImpl, e.team, e.sport, e.teamId);
+        if (e.kind === 'coach') return e.team ? await teamStat(fetchImpl, e.team, e.sport, e.teamId) : { reason: 'coach with no team in the watch list (add "team" to the entry to get its record)' };
         return await playerStat(fetchImpl, e, now);
     } catch (err) {
         return { reason: `stat source didn't answer (${String(err && err.message || err).slice(0, 80)})` };

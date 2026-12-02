@@ -114,6 +114,34 @@ test('teams get their record; a coach needs a team in the watch list', async () 
     assert.match(c2.line, /7-4/);
 });
 
+test('a college coach reads its team by ESPN id; without an id it says why', async () => {
+    const f = fakeFetch({ 'college-football/teams/194': { team: { abbreviation: 'OSU', displayName: 'Ohio State Buckeyes', record: { items: [{ type: 'total', summary: '12-0' }] } } } });
+    const day = { name: 'Ryan Day', kind: 'coach', sport: 'ncaaf', team: 'OSU', teamId: 194 };
+    const st = await B.statLine(cand({ entity: day }), { fetchImpl: f, now: NOW });
+    assert.equal(st.line, 'Ohio State Buckeyes: 12-0');
+    assert.equal(st.source, 'https://site.api.espn.com/apis/site/v2/sports/football/college-football/teams/194');
+    const noId = await B.statLine(cand({ entity: { ...day, teamId: null } }), { fetchImpl: f, now: NOW });
+    assert.match(noId.reason, /needs "teamId"/);
+    assert.equal(f.calls.length, 1, 'no lookup by a college abbreviation');
+});
+
+test('planted fault: a team id that answers as another team gives no record', async () => {
+    const f = fakeFetch({ 'college-football/teams/3161': { team: { abbreviation: 'OSU', displayName: 'Ohio State Newark Titans', record: { items: [] } } },
+        'college-football/teams/99': { team: { abbreviation: 'LSU', displayName: 'LSU Tigers', record: { items: [{ type: 'total', summary: '7-5' }] } } } });
+    const wrong = await B.statLine(cand({ entity: { name: 'Lane Kiffin', kind: 'coach', sport: 'ncaaf', team: 'UGA', teamId: 99 } }), { fetchImpl: f, now: NOW });
+    assert.match(wrong.reason, /ESPN team 99 is LSU, not UGA/);
+});
+
+test('every coach in the watch list with a team carries an ESPN id when it is a college team', () => {
+    const list = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'heat', 'watchlist.json'), 'utf8')).names;
+    const coaches = list.filter(n => n.kind === 'coach' && n.team);
+    assert.ok(coaches.length >= 9);
+    for (const c of coaches) {
+        assert.match(c.team, /^[A-Z]{2,5}$/, c.name);
+        if (c.sport !== 'nfl') assert.ok(Number.isInteger(c.teamId), `${c.name}: college needs teamId`);
+    }
+});
+
 test('seasons: NFL from September, college football from August, Eastern time', () => {
     assert.equal(B.seasonFor('nfl', new Date('2027-01-10T12:00:00Z')), 2026);
     assert.equal(B.seasonFor('nfl', new Date('2026-08-20T12:00:00Z')), 2025);
