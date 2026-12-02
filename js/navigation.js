@@ -1321,6 +1321,7 @@ const SUB_NAV_TABS = {
     home: [
         { v: 'home', l: 'Today' },
         { href: '/stories', l: 'Stories' },
+        { href: '/videos', l: 'Videos' },
         { href: '/about', l: 'About' },
     ],
     mlb: [
@@ -1496,6 +1497,7 @@ const MENU_TABS = {
     home: [
         { group:'SportStrata' },
         { v:'home', l:'Today', i:'scores' }, { href:'/stories', l:'Stories', i:'trending' },
+        { href:'/videos', l:'Videos', i:'trending' },
         { v:'arcade', l:'Arcade', i:'arcade' }, { href:'/about', l:'About', i:'extra' },
         { group:'Sports' },
         { sports: true },

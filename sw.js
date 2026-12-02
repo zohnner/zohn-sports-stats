@@ -4,7 +4,7 @@
 // Offline: navigation requests fall back to /offline.html
 // ============================================================
 
-const CACHE_NAME    = 'sportstrata-v376';
+const CACHE_NAME    = 'sportstrata-v377';
 const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -166,7 +166,9 @@ self.addEventListener('fetch', e => {
     // wrong on a network hiccup.
     // /content/ (SportStrata Stories source files + index.json, D-166) is the same
     // kind of data: a newly published story must appear on the next load, not the one after.
-    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/content/')) {
+    // /media/ (D-228) is the video list and the video files: a large mp4 must
+    // never land in the precache, and the list must show a new video.
+    if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/content/') || url.pathname.startsWith('/media/')) {
         e.respondWith(fetch(e.request));
         return;
     }

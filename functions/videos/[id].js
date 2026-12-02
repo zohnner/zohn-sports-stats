@@ -1,6 +1,8 @@
 // /videos/<id> — one public data video (D-225), with VideoObject JSON-LD and
-// a link to the story every number on screen came from.
-import { core, readMeta, videoPage, htmlResponse, esc, sportLabel, isoDuration } from '../_videos.js';
+// a link to the story every number on screen came from. /videos/sitemap.xml
+// is the video sitemap (D-228), listing these pages.
+import { core, readMeta, publicVideos, videoPage, htmlResponse, esc, sportLabel, isoDuration } from '../_videos.js';
+import rail from '../../tools/videos/rail.cjs';
 
 export function watchHtml(v) {
     const [sport, slug] = String(v.story || '').split('/');
@@ -38,6 +40,11 @@ export function watchJsonLd(v) {
 
 export async function onRequestGet({ env, params, request }) {
     const id = String(params.id || '');
+    if (id === 'sitemap.xml') {
+        let list = [];
+        try { list = rail.publicList(await publicVideos(env), 1000); } catch (_) {}
+        return new Response(rail.videoSitemapXml(list), { headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+    }
     const meta = core.ID_RE.test(id) && env.VIDEOS ? await readMeta(env, id) : null;
     if (!core.isPublic(meta) || !meta.bytes) {
         let body = 'Not found';

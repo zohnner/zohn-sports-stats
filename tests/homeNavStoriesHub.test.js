@@ -120,7 +120,7 @@ function loadStories() {
     const ctx = {
         URL, URLSearchParams, Response, Date,
         core: require(path.join(ROOT, 'tools', 'stories', 'story-core.cjs')),
-        clipsCore: require(path.join(ROOT, 'tools', 'clips', 'clips-core.cjs')),
+        rail: require(path.join(ROOT, 'tools', 'videos', 'rail.cjs')), publicVideos: async () => [],
         shell: async () => new Response(SHELL), rawShell: async () => new Response(SHELL),
     };
     vm.createContext(ctx);

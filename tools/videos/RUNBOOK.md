@@ -6,7 +6,7 @@
 | Made by | `render-story.cjs`, automatically for every new story | `cut-clip.cjs`, from a source file you have |
 | Numbers | Only the story's own, which passed the story number checker | None added |
 | Stored | Workers KV, on the free plan | Your computer only. Never uploaded |
-| On sportstrata.cc | `/videos` and `/videos/<id>` | Never |
+| On sportstrata.cc | `/videos`, `/videos/<id>`, the top of its story, and the "Latest videos" rail (home, sport and team pages, stories, `/follow`) | Never |
 | In the dashboard | Yes: download, captions, mark posted | No |
 
 ## Why KV on the free plan
@@ -41,6 +41,7 @@ The limits that matter, and what the code does about each:
 - **Download for posting:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption.
 - **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the video is deleted 60 days after its date (download it first if you want to keep a copy).
 - **Sound:** data videos have a silent track on purpose. Add a sound from TikTok's library when posting; it's licensed there.
+- **On the site:** a new video shows on its story page and in the rails within about 5 minutes of upload, with nothing to do. Google finds it through `/videos/sitemap.xml`.
 - **Hide or drop:** **Hide from site** keeps a video in the dashboard but off `/videos`. **Archive** takes it off the to-post list and the site. **Delete** removes it. The render job re-makes a deleted video while its story is under 10 days old, so archive instead if you want it gone.
 
 ## Video scripts
