@@ -123,6 +123,25 @@ test('a manual run can rebuild the queue: every video from the last 7 days, newe
     assert.match(wf, /QALL: \$\{\{ inputs\.queue_all && '--queue-all' \|\| '' \}\}/);
 });
 
+test('a manual run can queue named videos: any date, ready ones only, junk ids dropped', () => {
+    const { queueIds, parseIds } = require('../tools/videos/render-missing.cjs');
+    assert.deepEqual(parseIds('nba-x, ncaab-y\n$(boom), NBA-Z, ../etc'), ['nba-x', 'ncaab-y'], 'only id-shaped tokens');
+    const all = [
+        { id: 'nba-x', kind: 'data', date: '2026-11-01', status: 'ready', visibility: 'public', sport: 'nba', title: 'Old X', slug: 'x', caption: 'c' },
+        { id: 'ncaab-y', kind: 'data', date: '2026-11-25', status: 'posted', visibility: 'public', sport: 'ncaab', title: 'Posted Y', slug: 'y', caption: 'c' },
+        { id: 'nfl-z', kind: 'data', date: '2026-12-02', status: 'ready', visibility: 'public', sport: 'nfl', title: 'Unnamed Z', slug: 'z', caption: 'c' },
+    ];
+    const q = queueIds(all, [], ['nba-x', 'ncaab-y', 'missing']);
+    assert.deepEqual(q.map(m => m.id), ['nba-x', 'ncaab-y'], 'only the named ones, outside the 7-day window too');
+    const md = Q.batch(q);
+    assert.match(md, /Old X/);
+    assert.doesNotMatch(md, /Posted Y/, 'a posted video is still never queued');
+    const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
+    assert.match(wf, /queue_ids:/);
+    assert.match(wf, /QIDS: \$\{\{ inputs\.queue_ids \}\}/, 'the input reaches the script through env, never spliced into the command');
+    assert.doesNotMatch(wf, /run:[^\n]*inputs\.queue_ids/);
+});
+
 test('planted fault: the queue label color is a quoted hex string, never a YAML number', () => {
     const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
     const m = /QUEUE_COLOR:\s*(\S+)/.exec(wf);
