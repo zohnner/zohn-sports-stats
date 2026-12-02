@@ -27,7 +27,7 @@ const constDecl = (src, name) => extract(src, new RegExp(`^const ${name} = [\\s\
 
 const SCORES_VIEW_SRC = constDecl(NAV, '_SPORT_SCORES_VIEW');
 const HOME_SRC = [
-    constDecl(APP, '_HOME_TAB_SPORTS'), constDecl(APP, '_HOME_SPORT_LABEL'),
+    fn(APP, '_homeTabSports'), fn(APP, '_homeSportLabel'),
     fn(APP, '_homeSportTabCfg'), fn(APP, '_homeLoadedGames'), fn(APP, '_homeScoresSport'),
     fn(APP, '_homeSportIsOff'), fn(APP, '_syncHomeScoresLink'), fn(APP, '_homeGoScores'),
 ].join('\n');
