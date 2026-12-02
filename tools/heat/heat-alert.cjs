@@ -51,7 +51,7 @@ function candidateBlock(c) {
         `${who ? who + ' · ' : ''}${c.sourceCount} sources (${(c.sourceFamilies || []).map(f => clean(f, 20)).join(', ')}) · ${c.mentionCount} mentions in ${c.windowMinutes} min · first seen ${etTime(c.firstSeenAt)} · score ${c.score}`,
     ];
     if (c.brief) lines.push('', briefBlock(c.brief));
-    const uploads = c.brief ? [] : (c.showUploads || []).slice(0, MAX_UPLOADS);
+    const uploads = c.brief ? [] : (c.showUploads || []).filter(u => u.namesEntity !== false).slice(0, MAX_UPLOADS);
     if (uploads.length) {
         lines.push('', '**Show segments:**');
         for (const u of uploads) lines.push(`- ${clean(u.show, 40)}: ${link(u.title, u.url)}${u.fullShow ? ' (full show)' : ''}`);
@@ -76,6 +76,7 @@ function briefBlock(b) {
     } else {
         out.push(`- **Footage:** no show segment yet. Look for: ${(f.search || []).map(h => '`' + String(h).replace(/[`\n]/g, '').slice(0, 80) + '`').join(' · ') || 'the team\'s own press conference upload'}`);
     }
+    if (f.offTopic) out.push(`  - ${f.offTopic} show clip${f.offTopic === 1 ? '' : 's'} mention${f.offTopic === 1 ? 's' : ''} them only in the description, so not linked as footage.`);
     const st = b.stat || {};
     if (st.line) {
         out.push(`- **The stat:** ${clean(st.line, 200)}${st.team ? ` (now: ${clean(st.team, 40)})` : ''}`);
