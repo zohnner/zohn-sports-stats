@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T20:20:57.731Z",
+  "ranAt": "2026-12-02T20:40:56.752Z",
   "dryRun": false,
-  "itemCount": 483,
+  "itemCount": 457,
   "watching": 35,
   "health": [
     {
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "ryan-day|signed|2026-12-02",
-      "firedAt": "2026-12-02T20:20:57.731Z",
+      "id": "patrick-mahomes|injury|2026-12-02",
+      "firedAt": "2026-12-02T20:40:56.752Z",
       "update": false,
       "entity": {
-        "name": "Ryan Day",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "OSU",
-        "teamId": 194
+        "name": "Patrick Mahomes",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
       },
-      "event": "signed",
-      "headline": "RJ Day, son of Ohio State coach Ryan Day, officially signs with Northwestern",
+      "event": "injury",
+      "headline": "Patrick Mahomes will be running for his life against Rams after latest injury report - New York Post",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T20:11:31.000Z",
+      "firstSeenAt": "2026-12-02T20:26:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "RJ Day, son of Ohio State coach Ryan Day, officially signs with Northwestern",
-          "url": "https://sports.yahoo.com/college-football/breaking-news/article/rj-day-son-of-ohio-state-coach-ryan-day-officially-signs-with-northwestern-201131965.html",
-          "at": "2026-12-02T20:11:31.000Z"
+          "family": "google_news",
+          "title": "Patrick Mahomes will be running for his life against Rams after latest injury report - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMEx4Uk5JYjFoYjBQTnBDdmtCUXh6bXF5bzY5SjJqSUVJb21obXJ5OG85OWlxT19GOXNJSF9Vd3ExeURmOUpNVVp5bW8wdTc0OTc3MlFDNllDZ04yU08xWVdxZUlyRFk2Q2QwZkpMLVc3dEJfSGhnUTI3TTRWRENSOWlDbHR6MFlPM2N3QmduMjFVSFVZd3c?oc=5",
+          "at": "2026-12-02T20:26:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "RJ Day, Ryan Day's son, signs with Northwestern - Buckeyes Wire",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOOUxlZmJmVHZGY3FuWWRxSW1zMjNsbzBkQ1NrV0Z4dDZHbjB3QmwzclhfUGVONVE1cVhMMGdQQjUtZFFNMmRSR2RNTW5XMTdHd1EweUpzVXdBNE8yUDNUdnd6ZkFxV01XZzIzTzE2WTliSmZhOUgyblRjQzJLU005WDhuanJWOHpWdU1NVDZoeWJ3T2hfcTZuY3BjUjR6ZFl3Rkc1Qm1qbnBlYmN5cGV2TWZITTJoWHlsblNRd1pMWTdmSjVaS0otS3F2Rlg0ekFteXRZY1BYdENxblViX3o4ZXFnd3gtQQ?oc=5",
-          "at": "2026-12-02T20:12:00.000Z"
+          "family": "yahoo",
+          "title": "Patrick Mahomes will be running for his life against Rams after latest injury report",
+          "url": "https://sports.yahoo.com/nfl/articles/patrick-mahomes-running-life-against-202638772.html",
+          "at": "2026-12-02T20:26:38.000Z"
         }
       ],
       "searchHints": [
-        "Ryan Day press conference",
-        "Ryan Day signed",
-        "Ryan Day locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes injury",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
