@@ -4048,6 +4048,13 @@ body.a2hs-open { padding-bottom: var(--space-16); }
    768->900 for the identical reason when the switcher grew from 2 pills to 5. */
 @media (max-width: 800px) {
     .sport-switch-trigger { display: inline-flex; }
+    /* 44px touch targets without changing how the header looks: each control
+       gets an invisible hit area inside the 60px row. Wide, short controls grow
+       only vertically so neighbours' areas don't overlap (measured 2026-12-02:
+       switcher 27px tall, sign-in 32px, search 36px, menu and brand 40px). */
+    .sport-switch-trigger, .auth-control, .search-global-btn, .menu-btn, .brand { position: relative; }
+    .sport-switch-trigger::before, .auth-control::before { content: ''; position: absolute; inset: calc(-1 * var(--space-2) - 1px) 0; }
+    .search-global-btn::before, .menu-btn::before, .brand::before { content: ''; position: absolute; inset: calc(-1 * var(--space-1)); }
     .sport-switch-wrap { margin-left: var(--space-2); }
     .sport-switch {
         display: none;

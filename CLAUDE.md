@@ -312,6 +312,7 @@ Sticky row in header, contents per `SUB_NAV_TABS` above.
 - **Menu panel is `position: fixed`** (not sticky) — do not change this; sticky is unreliable under a fixed header.
 - **Account/Dashboard take over `<main>` via `_mainTakeover()` (D-191)** — never assign `main.innerHTML`. That used to delete `#playersGrid`/`#searchBar`, so every later view rendered into nothing until a reload. The takeover hides `main`'s children (inline `display`) and is released by `renderCurrentView` and `setBreadcrumb`. Guarded by `tests/mainTakeover.test.js`.
 - **Sitewide footer (D-189):** `<footer class="site-footer">` in `index.html`, deliberately *after* `</main>`, outside the content column the account and dashboard views take over. Static, so every edge-rendered page serves it too. It carries the per-sport source credits (incl. nflverse CC-BY) and the `/about` link. The old home-only `.home-footer` is gone.
+- **Phone header touch targets (2026-12-02):** at ≤800px each header control gets an invisible `::before` hit area of at least 44px inside the 60px row (`css/main.css`, the switcher breakpoint block); wide, short controls grow only vertically so neighbours don't overlap. A new header control needs one too: add it to `SIZES` in `tests/tapTargets.test.js`.
 - **`#seasonSelect`** is kept hidden in the DOM (outside the menu panel) for `app.js` season logic compatibility.
 
 ---
