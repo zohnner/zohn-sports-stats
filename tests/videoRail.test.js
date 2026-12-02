@@ -115,7 +115,8 @@ test('story page: its own video near the top, tap to play, never autoplay; the r
     const src = read('functions/_stories.js');
     const player = src.indexOf('videoParts.player');
     assert.ok(player > src.indexOf('ss-story__meta') && player < src.indexOf('ss-story__body">${'), 'player sits between the byline and the body');
-    assert.ok(src.indexOf('videoParts.railHtml') < src.indexOf('data-newsletter-source="story"'), 'rail before the email signup');
+    const railAt = src.indexOf('videoParts.railHtml +');
+    assert.ok(railAt > src.indexOf('storyListHtml(siblings') && railAt < src.indexOf('`</article>`'), 'rail inside the story column, after the sibling stories');
 });
 
 test('planted fault: a hidden, archived or footage entry in the index reaches no surface', () => {
