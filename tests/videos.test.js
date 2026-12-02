@@ -1,5 +1,6 @@
-// Video studio (D-225): metadata rules, story -> scene plan, the key-gated
-// admin API, the public media route and pages, and the footage cutter's helpers.
+// Video studio (D-225, KV storage D-226): metadata rules, story -> scene plan,
+// the key-gated admin API, the public media route and pages, retention, the
+// upload client and the footage cutter's helpers.
 // Run: node --test tests/videos.test.js
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -10,10 +11,11 @@ const { pathToFileURL } = require('node:url');
 const ROOT = path.join(__dirname, '..');
 const core = require('../tools/videos/video-core.cjs');
 const cutClip = require('../tools/videos/cut-clip.cjs');
+const { client } = require('../tools/videos/upload.cjs');
 const { pickMissing, publishedStories } = require('../tools/videos/render-missing.cjs');
 const fnImport = rel => import(pathToFileURL(path.join(ROOT, 'functions', rel)).href);
 
-// ---- an in-memory stand-in for the R2 binding ------------------------------
+// ---- an in-memory stand-in for the KV binding -------------------------------
 async function toBytes(v) {
     if (v == null) return new Uint8Array();
     if (typeof v === 'string') return new TextEncoder().encode(v);
@@ -21,29 +23,23 @@ async function toBytes(v) {
     if (v instanceof ArrayBuffer) return new Uint8Array(v);
     return new Uint8Array(await new Response(v).arrayBuffer());
 }
-function fakeR2() {
+function fakeKV() {
     const store = new Map();
-    const objOf = (key, bytes, meta) => ({
-        key, size: bytes.length, httpEtag: `"${key}-${bytes.length}"`, httpMetadata: meta || {},
-    });
+    const ops = { get: 0, put: 0, list: 0, delete: 0 };
     return {
-        store,
-        async put(key, value, opts = {}) { store.set(key, { bytes: await toBytes(value), meta: opts.httpMetadata }); },
-        async head(key) { const o = store.get(key); return o ? objOf(key, o.bytes, o.meta) : null; },
-        async get(key, opts = {}) {
+        store, ops,
+        async put(key, value, opts = {}) { ops.put++; store.set(key, { bytes: await toBytes(value), metadata: opts.metadata || null }); },
+        async getWithMetadata(key) {
+            ops.get++;
             const o = store.get(key);
-            if (!o) return null;
-            let bytes = o.bytes;
-            if (opts.range) bytes = bytes.slice(opts.range.offset, opts.range.offset + opts.range.length);
-            const text = new TextDecoder().decode(bytes);
-            return { ...objOf(key, o.bytes, o.meta), body: new Response(bytes).body, text: async () => text, json: async () => JSON.parse(text) };
+            return o ? { value: o.bytes.slice().buffer, metadata: o.metadata } : { value: null, metadata: null };
         },
-        async delete(key) { store.delete(key); },
-        async list({ prefix = '' } = {}) { return { objects: [...store.keys()].filter(k => k.startsWith(prefix)).map(key => ({ key })), truncated: false }; },
+        async delete(key) { ops.delete++; store.delete(key); },
+        async list() { ops.list++; throw new Error('list must not be used: the free plan allows 1,000 a day'); },
     };
 }
 const KEY = 'test-admin-key';
-const envWith = (bucket = fakeR2()) => ({ ADMIN_KEY: KEY, VIDEOS: bucket, ASSETS: { fetch: async () => new Response('404 page', { status: 404 }) } });
+const envWith = (kv = fakeKV()) => ({ ADMIN_KEY: KEY, VIDEOS: kv, ASSETS: { fetch: async () => new Response('404 page', { status: 404 }) } });
 const adminReq = (p, init = {}) => new Request(`https://sportstrata.cc/api/admin/videos${p}`, { ...init, headers: { 'X-Admin-Key': KEY, ...(init.headers || {}) } });
 async function admin(env, p, init) {
     const { onRequest } = await fnImport('api/admin/videos/[[route]].js');
@@ -51,16 +47,15 @@ async function admin(env, p, init) {
     return onRequest({ request: adminReq(p, init), env, params: { route: parts } });
 }
 const DATA = { id: 'nfl-2026-10-13-titans-fewest-points-scored', kind: 'data', visibility: 'public', title: 'The Titans have scored 58 points', sport: 'nfl', date: '2026-10-13', story: 'nfl/2026-10-13-titans-fewest-points-scored' };
-const FOOTAGE = { id: 'clip-2026-11-25-rodgers-on-mcafee', kind: 'footage', visibility: 'private', title: 'Rodgers on McAfee', sourceUrl: 'https://www.youtube.com/watch?v=abc' };
+const FOOTAGE = { id: 'clip-2026-11-25-rodgers-on-mcafee', kind: 'footage', visibility: 'private', title: 'Rodgers on McAfee' };
 const putJson = body => ({ method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+const patchJson = body => ({ method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
 const putBytes = (bytes, type) => ({ method: 'PUT', headers: { 'Content-Type': type, 'Content-Length': String(bytes.length) }, body: bytes });
 
 // ---- metadata rules --------------------------------------------------------
-test('validateMeta: footage can never be public; a data video can', () => {
+test('validateMeta: only data videos are stored', () => {
     assert.deepEqual(core.validateMeta(DATA), []);
-    assert.deepEqual(core.validateMeta(FOOTAGE), []);
-    assert.ok(core.validateMeta({ ...FOOTAGE, visibility: 'public' }).includes('footage is never public'));
-    assert.ok(core.validateMeta({ ...DATA, sourceUrl: 'https://x.com/a' }).some(e => /no outside source/.test(e)));
+    assert.ok(core.validateMeta(FOOTAGE).some(e => /footage stays on your computer/.test(e)));
     assert.ok(core.validateMeta({ ...DATA, id: 'Bad Id' }).length);
     assert.ok(core.validateMeta({ ...DATA, tiktokUrl: 'https://evil.example/video/1' }).length);
     assert.deepEqual(core.validateMeta({ ...DATA, tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7441234567890123456' }), []);
@@ -75,11 +70,24 @@ test('isPublic: only a valid, unarchived data video marked public', () => {
 });
 
 test('pickEditable drops server-owned fields', () => {
-    const out = core.pickEditable({ ...DATA, bytes: 1, uploadedAt: 'x', createdAt: 'y', evil: 1 });
-    assert.equal(out.bytes, undefined);
-    assert.equal(out.uploadedAt, undefined);
-    assert.equal(out.evil, undefined);
+    const out = core.pickEditable({ ...DATA, bytes: 1, uploadedAt: 'x', createdAt: 'y', evil: 1, sourceUrl: 'https://x' });
+    for (const k of ['bytes', 'uploadedAt', 'evil', 'sourceUrl']) assert.equal(out[k], undefined, k);
     assert.equal(out.title, DATA.title);
+});
+
+test('free-plan budget: storage limit under 1 GB, one file under KV 25 MiB', () => {
+    assert.ok(core.STORAGE_LIMIT < 1000 * 1000 * 1000);
+    assert.ok(core.MAX_BYTES < 25 * 1024 * 1024);
+    assert.equal(core.storageUsed([{ bytes: 10, posterBytes: 2 }, { bytes: 5 }]), 17);
+});
+
+test('expired: posted videos older than 60 days, nothing else', () => {
+    const vids = [
+        { id: 'old-posted', status: 'posted', date: '2026-09-01' },
+        { id: 'old-ready', status: 'ready', date: '2026-09-01' },
+        { id: 'new-posted', status: 'posted', date: '2026-11-20' },
+    ];
+    assert.deepEqual(core.expired(vids, '2026-12-01').map(v => v.id), ['old-posted']);
 });
 
 // ---- story -> scene plan ---------------------------------------------------
@@ -151,7 +159,7 @@ test('parseRange handles the forms players send', async () => {
 // ---- admin API -------------------------------------------------------------
 test('admin API: 503 until configured, 401 on a wrong key', async () => {
     const { onRequest } = await fnImport('api/admin/videos/[[route]].js');
-    const r1 = await onRequest({ request: adminReq(''), env: { VIDEOS: fakeR2() }, params: {} });
+    const r1 = await onRequest({ request: adminReq(''), env: { VIDEOS: fakeKV() }, params: {} });
     assert.equal(r1.status, 503);
     const r2 = await onRequest({ request: new Request('https://sportstrata.cc/api/admin/videos', { headers: { 'X-Admin-Key': 'nope' } }), env: envWith(), params: {} });
     assert.equal(r2.status, 401);
@@ -169,32 +177,55 @@ test('admin API: create, upload, list, download as an attachment, delete', async
 
     const list = await (await admin(env, '')).json();
     assert.deepEqual(list.videos.map(v => v.id), [DATA.id]);
+    assert.deepEqual(list.storage, { used: 64, limit: core.STORAGE_LIMIT });
 
     const dl = await admin(env, `/${DATA.id}/file`);
     assert.equal(dl.status, 200);
     assert.match(dl.headers.get('Content-Disposition'), /attachment; filename="sportstrata-nfl-2026-10-13-titans-fewest-points-scored\.mp4"/);
     assert.deepEqual(new Uint8Array(await dl.arrayBuffer()), bytes, 'original bytes, untouched');
 
-    // re-PUTting meta keeps the server-owned size
     await admin(env, `/${DATA.id}`, putJson({ ...DATA, title: 'New title' }));
-    assert.equal((await (await admin(env, `/${DATA.id}`)).json()).video.bytes, 64);
+    assert.equal((await (await admin(env, `/${DATA.id}`)).json()).video.bytes, 64, 're-PUT keeps the server-owned size');
 
     assert.equal((await admin(env, `/${DATA.id}`, { method: 'DELETE' })).status, 200);
-    assert.equal(env.VIDEOS.store.size, 0);
+    assert.deepEqual([...env.VIDEOS.store.keys()], ['index']);
+    assert.deepEqual((await (await admin(env, '')).json()).videos, []);
+    assert.equal(env.VIDEOS.ops.list, 0, 'never spends a KV list call');
 });
 
-test('admin API refuses to make footage public, by PUT or by PATCH', async () => {
+test('admin API refuses footage outright', async () => {
     const env = envWith();
-    assert.equal((await admin(env, `/${FOOTAGE.id}`, putJson({ ...FOOTAGE, visibility: 'public' }))).status, 422);
-    assert.equal((await admin(env, `/${FOOTAGE.id}`, putJson(FOOTAGE))).status, 201);
-    const r = await admin(env, `/${FOOTAGE.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visibility: 'public' }) });
+    const r = await admin(env, `/${FOOTAGE.id}`, putJson(FOOTAGE));
     assert.equal(r.status, 422);
+    await admin(env, `/${DATA.id}`, putJson(DATA));
+    assert.equal((await admin(env, `/${DATA.id}`, patchJson({ kind: 'footage' }))).status, 422);
+});
+
+test('admin API stops uploads at the free-plan storage budget', async () => {
+    const env = envWith();
+    await admin(env, `/${DATA.id}`, putJson(DATA));
+    await admin(env, '/other-video-id', putJson({ ...DATA, id: 'other-video-id' }));
+    // Pretend the other video already fills the budget.
+    const idx = JSON.parse(new TextDecoder().decode(env.VIDEOS.store.get('index').bytes));
+    idx.videos.find(v => v.id === 'other-video-id').bytes = core.STORAGE_LIMIT - 10;
+    await env.VIDEOS.put('index', JSON.stringify(idx));
+    const r = await admin(env, `/${DATA.id}/file`, putBytes(new Uint8Array(11), 'video/mp4'));
+    assert.equal(r.status, 507);
+    assert.equal(env.VIDEOS.store.has(core.fileKey(DATA.id)), false);
+    assert.equal((await admin(env, `/${DATA.id}/file`, putBytes(new Uint8Array(10), 'video/mp4'))).status, 200);
+});
+
+test('admin API refuses a file over the KV value limit', async () => {
+    const env = envWith();
+    await admin(env, `/${DATA.id}`, putJson(DATA));
+    const r = await admin(env, `/${DATA.id}/file`, { method: 'PUT', headers: { 'Content-Type': 'video/mp4', 'Content-Length': String(core.MAX_BYTES + 1) }, body: new Uint8Array(1) });
+    assert.equal(r.status, 413);
 });
 
 test('admin API: a TikTok link marks the video posted', async () => {
     const env = envWith();
     await admin(env, `/${DATA.id}`, putJson(DATA));
-    const r = await admin(env, `/${DATA.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7441234567890123456' }) });
+    const r = await admin(env, `/${DATA.id}`, patchJson({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7441234567890123456' }));
     assert.equal((await r.json()).video.status, 'posted');
 });
 
@@ -203,8 +234,8 @@ async function seeded() {
     const env = envWith();
     await admin(env, `/${DATA.id}`, putJson(DATA));
     await admin(env, `/${DATA.id}/file`, putBytes(new Uint8Array(100).fill(7), 'video/mp4'));
-    await admin(env, `/${FOOTAGE.id}`, putJson(FOOTAGE));
-    await admin(env, `/${FOOTAGE.id}/file`, putBytes(new Uint8Array(100).fill(9), 'video/mp4'));
+    await admin(env, '/private-data-video', putJson({ ...DATA, id: 'private-data-video', visibility: 'private' }));
+    await admin(env, '/private-data-video/file', putBytes(new Uint8Array(100).fill(9), 'video/mp4'));
     return env;
 }
 async function media(env, name, headers = {}) {
@@ -217,6 +248,7 @@ test('media route streams a public data video, with byte ranges', async () => {
     const full = await media(env, `${DATA.id}.mp4`);
     assert.equal(full.status, 200);
     assert.equal(full.headers.get('Accept-Ranges'), 'bytes');
+    assert.equal(full.headers.get('Content-Type'), 'video/mp4');
     const part = await media(env, `${DATA.id}.mp4`, { Range: 'bytes=10-19' });
     assert.equal(part.status, 206);
     assert.equal(part.headers.get('Content-Range'), 'bytes 10-19/100');
@@ -224,18 +256,20 @@ test('media route streams a public data video, with byte ranges', async () => {
     assert.equal((await media(env, `${DATA.id}.mp4`, { Range: 'bytes=500-' })).status, 416);
 });
 
-test('media route never serves footage or a private video, even by exact id', async () => {
+test('media route never serves a private video, even by exact id', async () => {
     const env = await seeded();
-    assert.equal((await media(env, `${FOOTAGE.id}.mp4`)).status, 404);
-    await admin(env, `/${DATA.id}`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ visibility: 'private' }) });
-    assert.equal((await media(env, `${DATA.id}.mp4`)).status, 404);
-    assert.equal((await media(env, '../meta/x.json')).status, 404);
+    assert.equal((await media(env, 'private-data-video.mp4')).status, 404);
+    assert.equal((await media(env, '../index')).status, 404);
+    assert.equal((await media(env, 'index.mp4')).status, 404);
 });
 
-test('planted fault: footage marked public straight in the bucket still 404s', async () => {
+test('planted fault: footage written public straight into the index still 404s', async () => {
     const env = await seeded();
     // Bypass the API's validation, as a hand edit or a future bug might.
-    await env.VIDEOS.put(core.metaKey(FOOTAGE.id), JSON.stringify({ ...FOOTAGE, visibility: 'public', bytes: 100 }));
+    const idx = JSON.parse(new TextDecoder().decode(env.VIDEOS.store.get('index').bytes));
+    idx.videos.push({ ...FOOTAGE, visibility: 'public', status: 'ready', bytes: 100 });
+    await env.VIDEOS.put('index', JSON.stringify(idx));
+    await env.VIDEOS.put(core.fileKey(FOOTAGE.id), new Uint8Array(100));
     assert.equal((await media(env, `${FOOTAGE.id}.mp4`)).status, 404);
     const { publicVideos } = await fnImport('_videos.js');
     assert.deepEqual((await publicVideos(env)).map(v => v.id), [DATA.id]);
@@ -248,7 +282,7 @@ test('/videos lists public data videos only; the watch page carries VideoObject 
     const env = await seeded();
     const gallery = await (await (await fnImport('videos/index.js')).onRequestGet({ env })).text();
     assert.match(gallery, new RegExp(`/videos/${DATA.id}`));
-    assert.doesNotMatch(gallery, new RegExp(FOOTAGE.id));
+    assert.doesNotMatch(gallery, /private-data-video/);
     const watch = await fnImport('videos/[id].js');
     const html = await (await watch.onRequestGet({ env, params: { id: DATA.id }, request: new Request('https://sportstrata.cc/') })).text();
     assert.match(html, /"@type":"VideoObject"/);
@@ -256,6 +290,19 @@ test('/videos lists public data videos only; the watch page carries VideoObject 
     assert.match(html, /href="\/nfl\/stories\/2026-10-13-titans-fewest-points-scored"/);
     const empty = await (await (await fnImport('videos/index.js')).onRequestGet({ env: {} })).text();
     assert.match(empty, /No videos yet/);
+    assert.equal(env.VIDEOS.ops.list, 0);
+});
+
+// ---- upload client ---------------------------------------------------------
+test('upload client retries a 429 and spaces writes, but never retries a full store', async () => {
+    const calls = [];
+    const replies = [429, 200, 507];
+    const fakeFetch = async (url, init) => { calls.push(init.method || 'GET'); return new Response(JSON.stringify({ error: 'x' }), { status: replies.shift() }); };
+    const api = client('https://example.test', 'k', fakeFetch, { gapMs: 1, retries: 3 });
+    await api.putMeta(DATA);
+    assert.deepEqual(calls, ['PUT', 'PUT'], 'one retry after 429');
+    await assert.rejects(api.putFile(DATA.id, Buffer.from([1])), /507/);
+    assert.equal(calls.length, 3, '507 is not retried');
 });
 
 test('watch page escapes a hostile title', async () => {
@@ -273,6 +320,7 @@ test('admin page is noindex, holds no key, and only talks to the admin API', asy
     assert.doesNotMatch(html, /ADMIN_KEY|test-admin-key/);
     assert.match(html, /X-Admin-Key/);
     assert.doesNotMatch(html, /innerHTML/, 'renders API text with textContent only');
+    assert.doesNotMatch(html, /Upload a clip|type="file"/, 'no upload path in the dashboard');
 });
 
 test('routes: every video path reaches Functions', () => {
@@ -290,6 +338,7 @@ test('cut-clip helpers: times, wrapping, ids, filter escaping', () => {
     assert.equal(cutClip.wrap('a b c d e f g h i j k l m n o p', 3, 2).split('\n').length, 2);
     assert.equal(cutClip.slugify("Rodgers: 'We were bad'"), 'rodgers-we-were-bad');
     assert.match(cutClip.filterGraph("/tmp/a'b:c/title.txt"), /textfile='\/tmp\/a\\'b\\:c\/title\.txt'/);
-    assert.deepEqual(cutClip.parseArgs(['in.mp4', '--start', '1:00', '--source-url', 'https://x', '--upload']),
-        { source: 'in.mp4', opts: { start: '1:00', sourceUrl: 'https://x', upload: true } });
+    assert.deepEqual(cutClip.parseArgs(['in.mp4', '--start', '1:00', '--source-url', 'https://x', '--out', '/tmp/c']),
+        { source: 'in.mp4', opts: { start: '1:00', sourceUrl: 'https://x', out: '/tmp/c' } });
+    assert.doesNotMatch(fs.readFileSync(path.join(ROOT, 'tools/videos/cut-clip.cjs'), 'utf8'), /upload\.cjs|ADMIN_KEY/, 'footage never uploads');
 });

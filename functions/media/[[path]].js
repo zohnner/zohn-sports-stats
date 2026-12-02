@@ -1,7 +1,7 @@
 // Public video files (D-225): /media/<id>.mp4 and /media/<id>.jpg.
-// Serves only what isPublic allows: a data video marked public. Footage and
-// private videos 404 here even when the caller knows the id; the owner gets
-// them through the key-gated /api/admin/videos routes instead.
+// Serves only what isPublic allows: a data video marked public. Anything else
+// in the store 404s here even when the caller knows the id; the owner gets
+// private videos through the key-gated /api/admin/videos routes instead.
 import { core, readMeta, serveObject } from '../_videos.js';
 
 const NOT_FOUND = () => new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' } });

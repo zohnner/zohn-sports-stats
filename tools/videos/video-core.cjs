@@ -1,40 +1,44 @@
-// SportStrata video studio (D-225): rules shared by the R2-backed admin API,
-// the public /videos pages and the render/upload tools.
+// SportStrata video studio (D-225, storage D-226): rules shared by the
+// KV-backed admin API, the public /videos pages and the render/upload tools.
 //
-// Two kinds of video, kept apart on purpose:
-//   data    — rendered by tools/videos/render-story.cjs from a published story.
-//             Every number on screen comes from the story's own frontmatter or
-//             charts, which passed the story number checker. May be public.
-//   footage — a clip cut from someone else's video (presser, show segment).
-//             Stored for the owner to download and post; never served publicly.
-//             validateMeta refuses footage marked public, and the public media
-//             route checks isPublic again before streaming a byte.
+// Only data videos are stored: rendered by tools/videos/render-story.cjs from
+// a published story, so every number on screen comes from the story's own
+// frontmatter or charts, which passed the story number checker. Footage clips
+// (tools/videos/cut-clip.cjs) stay on the owner's computer and are never
+// uploaded: validateMeta refuses any other kind, and the public media route
+// checks isPublic again before serving a byte.
+//
+// Storage is Workers KV on the free plan (D-226): over a limit, a call fails
+// instead of billing. Limits that shape this file: 25 MiB per value, 1 GB in
+// all, 1,000 writes and 1,000 lists a day. So one `index` key holds every
+// video's meta (no list calls), and uploads stop at STORAGE_LIMIT.
 
 const storyCore = require('../stories/story-core.cjs');
 
 const ID_RE = /^[a-z0-9][a-z0-9-]{2,96}$/;
-const KINDS = ['data', 'footage'];
+const KINDS = ['data'];
 const VISIBILITY = ['public', 'private'];
 const STATUS = ['ready', 'posted', 'archived'];
 const SPORTS = ['nfl', 'ncaaf', 'nba', 'ncaab', 'mlb', 'wnba'];
 const STORY_RE = /^(nfl|ncaaf|nba|ncaab|mlb|wnba)\/\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const TIKTOK_RE = /^https:\/\/www\.tiktok\.com\/@[a-z0-9_.]+\/video\/\d{8,25}$/;
-const HTTPS_RE = /^https:\/\/[^\s<>"'\\]+$/;
 const TEAM_RE = /^[A-Z0-9]{2,5}$/;
-const MAX_BYTES = 95 * 1024 * 1024; // under the Pages request body limit
+const MAX_BYTES = 24 * 1024 * 1024;          // KV caps one value at 25 MiB
+const MAX_POSTER_BYTES = 2 * 1024 * 1024;
+const STORAGE_LIMIT = 900 * 1024 * 1024;     // headroom under the free 1 GB
+const RETAIN_POSTED_DAYS = 60;
 
-const fileKey = id => `videos/${id}.mp4`;
-const posterKey = id => `posters/${id}.jpg`;
-const metaKey = id => `meta/${id}.json`;
+const INDEX_KEY = 'index';
+const fileKey = id => `video:${id}`;
+const posterKey = id => `poster:${id}`;
 
 function validateMeta(m) {
     const errs = [];
     if (!m || typeof m !== 'object') return ['meta must be an object'];
     if (!ID_RE.test(String(m.id || ''))) errs.push('id must be lowercase letters, digits and dashes');
-    if (!KINDS.includes(m.kind)) errs.push(`kind must be ${KINDS.join('/')}`);
+    if (!KINDS.includes(m.kind)) errs.push('only data videos are stored; footage stays on your computer');
     if (!VISIBILITY.includes(m.visibility)) errs.push(`visibility must be ${VISIBILITY.join('/')}`);
-    if (m.kind === 'footage' && m.visibility !== 'private') errs.push('footage is never public');
     if (m.status !== undefined && !STATUS.includes(m.status)) errs.push(`status must be ${STATUS.join('/')}`);
     if (typeof m.title !== 'string' || !m.title.trim() || m.title.length > 140) errs.push('title is required (140 chars max)');
     if (m.caption !== undefined && (typeof m.caption !== 'string' || m.caption.length > 2200)) errs.push('caption must be text, 2200 chars max');
@@ -43,8 +47,6 @@ function validateMeta(m) {
     if (m.story !== undefined && m.story !== null && !STORY_RE.test(m.story)) errs.push('story must be "<sport>/<slug>"');
     if (m.teams !== undefined && (!Array.isArray(m.teams) || !m.teams.every(t => TEAM_RE.test(t)))) errs.push('teams must be uppercase abbreviations');
     if (m.tiktokUrl !== undefined && m.tiktokUrl !== null && !TIKTOK_RE.test(m.tiktokUrl)) errs.push('tiktokUrl must be a tiktok.com/@account/video/<id> link');
-    if (m.sourceUrl !== undefined && m.sourceUrl !== null && !HTTPS_RE.test(m.sourceUrl)) errs.push('sourceUrl must be https');
-    if (m.kind === 'data' && m.sourceUrl) errs.push('a data video has no outside source');
     return errs;
 }
 
@@ -53,7 +55,7 @@ function isPublic(m) {
 }
 
 // Fields a client may set. Server-owned fields (sizes, timestamps) are added by the API.
-const EDITABLE = ['id', 'kind', 'visibility', 'status', 'title', 'caption', 'sport', 'date', 'story', 'teams', 'tiktokUrl', 'sourceUrl', 'notes', 'durationSec', 'width', 'height'];
+const EDITABLE = ['id', 'kind', 'visibility', 'status', 'title', 'caption', 'sport', 'date', 'story', 'teams', 'tiktokUrl', 'notes', 'durationSec', 'width', 'height'];
 
 function pickEditable(input) {
     const out = {};
@@ -64,6 +66,17 @@ function pickEditable(input) {
 
 function downloadName(m) {
     return `sportstrata-${m.id}.mp4`;
+}
+
+function storageUsed(videos) {
+    return (videos || []).reduce((n, v) => n + (Number(v.bytes) || 0) + (Number(v.posterBytes) || 0), 0);
+}
+
+// Posted videos older than the retention window: the render job deletes them
+// so storage stays under the free 1 GB without anyone watching it.
+function expired(videos, today, days = RETAIN_POSTED_DAYS) {
+    const cutoff = new Date(Date.parse(today) - days * 86400000).toISOString().slice(0, 10);
+    return (videos || []).filter(v => v.status === 'posted' && String(v.date || '') < cutoff);
 }
 
 // ---- story -> scene plan -------------------------------------------------
@@ -163,7 +176,7 @@ function esc(s) {
 }
 
 module.exports = {
-    ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES,
-    fileKey, posterKey, metaKey, validateMeta, isPublic, pickEditable, downloadName,
+    ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS,
+    INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed, expired,
     parseHero, storyChart, storyScenes, timeline, storyCaption, storyMeta, esc,
 };

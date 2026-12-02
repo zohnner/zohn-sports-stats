@@ -1,46 +1,59 @@
-# Video studio run book (D-225)
-
-Two kinds of video, kept apart:
+# Video studio run book (D-225, storage D-226)
 
 | | Data video | Footage clip |
 |---|---|---|
 | What | Vertical 1080x1920, 15-22s, rendered from a published story | A cut of someone else's video (presser, show segment) |
-| Made by | `render-story.cjs`, automatically for every new story | `cut-clip.cjs` from a source file you have, or the dashboard's Upload |
+| Made by | `render-story.cjs`, automatically for every new story | `cut-clip.cjs`, from a source file you have |
 | Numbers | Only the story's own, which passed the story number checker | None added |
-| On sportstrata.cc | `/videos` and `/videos/<id>` | Never. `/media` refuses it even by exact id |
-| In the dashboard | Yes | Yes, download only |
+| Stored | Workers KV, on the free plan | Your computer only. Never uploaded |
+| On sportstrata.cc | `/videos` and `/videos/<id>` | Never |
+| In the dashboard | Yes: download, captions, mark posted | No |
 
-Everything lives in one R2 bucket, bound to Pages as `VIDEOS`:
-`meta/<id>.json`, `videos/<id>.mp4`, `posters/<id>.jpg`.
+## Why KV on the free plan
+
+It can't bill you. Workers KV's free plan has hard daily limits, and going over one makes the call fail; there's no overage charge. So the worst case is videos not loading until the limits reset (daily at 00:00 UTC), not a surprise bill. No payment method is needed.
+
+The limits that matter, and what the code does about each:
+
+| Free-plan limit | How the studio stays inside it |
+|---|---|
+| 1 GB stored | Uploads stop at 900 MB (`507 storage is full`). Posted videos older than 60 days are deleted by the render job. A data video is ~3-8 MB, so that's 100+ videos at once |
+| 25 MiB per file | Videos are encoded with a 6 Mbit/s ceiling (~17 MB at most for 22s). Uploads over 24 MiB are refused |
+| 100,000 reads a day | Public reads go through Cloudflare's edge cache, so a video is read from KV about once per data center per day, however many times it's played or seeked |
+| 1,000 writes a day | Each new video takes ~5 writes, so about 200 uploads a day would be needed to reach it |
+| 1,000 list calls a day | Never used: one `index` entry holds every video's details |
+
+**This only holds on the Workers Free plan.** On Workers Paid ($5/month), KV overages are billed. Check under Workers & Pages → Plans; if it says Paid, stop and ask before going further.
 
 ## Owner setup (once)
 
-1. **Create the bucket.** Cloudflare dashboard → R2 Object Storage → Create bucket → name `sportstrata-videos`, location Automatic. (If R2 isn't enabled on the account yet, it asks you to add a payment method. The free tier is 10 GB stored and 10 million reads a month, and R2 charges nothing for egress. These videos run 3-8 MB each.)
-2. **Bind it to the site.** Workers & Pages → the SportStrata Pages project → Settings → Bindings (older dashboards: Functions → R2 bucket bindings) → Add → R2 bucket. Variable name `VIDEOS`, bucket `sportstrata-videos`. Add it to **Production** (and Preview if you want previews to work).
-3. **Set the admin key.** Same project → Settings → Variables and Secrets → Add → type **Secret**, name `ADMIN_KEY`, value: a long random string. Make one in Terminal with `openssl rand -base64 32`. Save it in your password manager; it is the dashboard login.
-4. **Give GitHub the same key.** GitHub → zohnner/zohn-sports-stats → Settings → Secrets and variables → Actions → New repository secret → name `ADMIN_KEY`, same value. This lets the render workflow upload.
-5. **Redeploy.** Bindings and secrets apply to the next deployment: Deployments → the latest production deployment → ⋯ → Retry deployment (or merge any PR).
-6. **Check it.** Open `https://sportstrata.cc/admin/videos`, paste the key. An empty studio that says "0 videos" means it works; "VIDEOS bucket not bound" or "ADMIN_KEY not configured" names the step that's missing.
-7. **First videos.** GitHub → Actions → SportStrata Video Render → Run workflow (days `30` the first time). It renders and uploads up to 6 stories per run; run it again for more.
+1. **Confirm the plan.** Cloudflare dashboard → Workers & Pages → Plans (or Compute → Workers plans). It should say **Free**.
+2. **Create the KV namespace.** Storage & Databases → KV (older dashboards: Workers & Pages → KV) → Create a namespace → name it `sportstrata-videos`. No payment step.
+3. **Bind it to the site.** Workers & Pages → the SportStrata Pages project → Settings → Bindings → Add → **KV namespace**. Variable name `VIDEOS`, namespace `sportstrata-videos`. Add it under **Production** (and Preview if you want preview builds to work). If you already created an R2 bucket for this, delete it under R2; nothing uses it.
+4. **Set the admin key.** Same project → Settings → Variables and Secrets → Add → type **Secret**, name `ADMIN_KEY`, value a long random string. To make one, run `openssl rand -base64 32` in Terminal. Keep it in your password manager; it's the dashboard login.
+5. **Give GitHub the same key.** GitHub → zohnner/zohn-sports-stats → Settings → Secrets and variables → Actions → New repository secret → name `ADMIN_KEY`, same value.
+6. **Redeploy.** Bindings and secrets take effect on the next deployment: Deployments → latest production deployment → ⋯ → Retry deployment (or merge any PR).
+7. **Check it.** Open `https://sportstrata.cc/admin/videos` and paste the key. "0 videos" and a storage line means it works. "VIDEOS KV namespace not bound" or "ADMIN_KEY not configured" names the missing step.
+8. **First videos.** GitHub → Actions → SportStrata Video Render → Run workflow (days `30` the first time). Each run renders up to 6; run it again for more.
 
 ## Daily use
 
-- **Download for posting:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`, the original encode with no watermark. Chrome asks once to allow multiple downloads. **Copy captions** puts every selected caption on the clipboard.
-- **After posting:** **Mark posted** and paste the TikTok link. The video's public page then links to the TikTok post.
-- **Sound:** data videos carry a silent track on purpose. Add a sound from TikTok's own library when posting; it is licensed for use there, and a trending sound helps reach.
-- **Hide or drop:** **Hide from site** keeps a data video in the studio but off `/videos`. **Archive** keeps it out of the to-post list and off the site. **Delete** removes it; the render job re-makes a deleted data video while its story is under 10 days old, so archive instead if you want it gone.
+- **Download for posting:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption.
+- **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the video is deleted 60 days after its date (download it first if you want to keep a copy).
+- **Sound:** data videos have a silent track on purpose. Add a sound from TikTok's library when posting; it's licensed there.
+- **Hide or drop:** **Hide from site** keeps a video in the dashboard but off `/videos`. **Archive** takes it off the to-post list and the site. **Delete** removes it. The render job re-makes a deleted video while its story is under 10 days old, so archive instead if you want it gone.
 
 ## Footage clips
 
-Footage is yours to source; the site never serves it. Cut a clip from a file you downloaded:
+These stay on your computer. Cut one from a file you downloaded:
 
 ```
 node tools/videos/cut-clip.cjs ~/Downloads/presser.mp4 --start 1:12 --end 1:40 \
   --title "Rodgers on the Steelers' offense" --sport nfl \
-  --source-url https://www.youtube.com/watch?v=... --upload
+  --source-url https://www.youtube.com/watch?v=... --out ~/Movies/SportStrata
 ```
 
-It fits the source into 1080x1920 over a blurred fill, burns the title at the top, and uploads as private footage (`ADMIN_KEY` in the environment). Or skip the command line: the dashboard's **Upload a clip** takes any mp4. The tooling does not download from YouTube or anywhere else. YouTube's terms forbid it, and a tool that pulls and re-posts footage on a schedule is the pattern that most likely cost the YouTube channel (D-137).
+It fits the source into 1080x1920 over a blurred fill and burns the title in at the top; `notes.json` keeps the source link for your records. There's no downloader: YouTube's terms forbid pulling video, and automated pull-and-repost is the pattern most likely behind the YouTube termination (D-137).
 
 ## Commands
 
@@ -56,8 +69,8 @@ Rendering needs ffmpeg and Playwright's Chromium:
 
 ## How the render job runs
 
-`.github/workflows/video-render.yml` runs after "SportStrata Stories Share Links" finishes (the story is live by then), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222, so the share-links trigger is the real one). It lists stories in each sport's `index.json` from the last 10 days, asks the studio which already have a video, and renders the rest, 6 per run at most. Without the `ADMIN_KEY` secret it logs a notice and stops.
+`.github/workflows/video-render.yml` runs after "SportStrata Stories Share Links" finishes (the story is live by then), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past 60 days, then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer, a smoke job renders two real stories, checks format and size, and attaches them as the `sample-videos` artifact.
 
 ## Admin API
 
-All calls need `X-Admin-Key`. `GET /api/admin/videos` (list), `GET|PUT|PATCH|DELETE /api/admin/videos/:id` (meta), `PUT|GET /api/admin/videos/:id/file` (mp4; GET is an attachment), `PUT|GET /api/admin/videos/:id/poster` (jpeg). Meta rules live in `tools/videos/video-core.cjs` (`validateMeta`, `isPublic`); `tests/videos.test.js` covers them, including a planted fault that writes public footage straight into the bucket and checks that nothing serves it.
+All calls need `X-Admin-Key`. `GET /api/admin/videos` (list + storage use), `GET|PUT|PATCH|DELETE /api/admin/videos/:id` (meta), `PUT|GET /api/admin/videos/:id/file` (mp4; GET is an attachment), `PUT|GET /api/admin/videos/:id/poster` (jpeg). Rules live in `tools/videos/video-core.cjs`. `tests/videos.test.js` covers them, including a planted fault that writes public footage straight into the index and checks that nothing serves it.

@@ -47,9 +47,17 @@ async function main() {
     const key = process.env.ADMIN_KEY;
     if (!key) { console.error('ADMIN_KEY is not set'); process.exitCode = 2; return; }
     const api = client(siteArg(args), key);
-    const existing = (await api.list()).map(v => v.id);
+    const today = new Date().toISOString().slice(0, 10);
+    const all = await api.list();
+    // Keep the free 1 GB from filling: posted videos go after RETAIN_POSTED_DAYS.
+    for (const v of core.expired(all, today)) {
+        if (dry) { console.log(`would delete ${v.id} (posted, ${v.date})`); continue; }
+        await api.remove(v.id);
+        console.log(`deleted ${v.id} (posted, ${v.date}, past ${core.RETAIN_POSTED_DAYS} days)`);
+    }
+    const existing = all.map(v => v.id);
     const todo = pickMissing(publishedStories(), existing, {
-        days: num(args, '--days', 10), max: num(args, '--max', 6), today: new Date().toISOString().slice(0, 10),
+        days: Math.min(num(args, '--days', 10), core.RETAIN_POSTED_DAYS - 1), max: num(args, '--max', 6), today,
     });
     console.log(`${existing.length} videos in the studio; ${todo.length} to render`);
     if (dry) { todo.forEach(s => console.log(`would render ${s.id}`)); return; }

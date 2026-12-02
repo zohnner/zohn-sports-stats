@@ -1,8 +1,16 @@
-// Server helpers for the video studio (D-225). R2 binding: VIDEOS.
-// Layout: meta/<id>.json, videos/<id>.mp4, posters/<id>.jpg (tools/videos/video-core.cjs).
+// Server helpers for the video studio (D-225; KV storage D-226).
+// Binding VIDEOS is a Workers KV namespace on the free plan: one `index` key
+// holds every video's meta, `video:<id>` and `poster:<id>` hold the bytes.
+// Public reads go through the edge cache first, so a busy day spends few of
+// the free plan's 100,000 daily KV reads, and the 1,000 daily list calls are
+// never used at all.
 import core from '../tools/videos/video-core.cjs';
 
 export { core };
+
+const CACHE_ORIGIN = 'https://sportstrata.cc/__videos-kv/';
+const INDEX_TTL = 60;
+const FILE_TTL = 86400;
 
 export function json(body, status = 200, extra = {}) {
     return new Response(JSON.stringify(body), {
@@ -23,43 +31,74 @@ export function timingSafeEqual(a, b) {
 // null when the request may proceed, else the error Response.
 export function adminGate(request, env) {
     if (!env.ADMIN_KEY) return json({ error: 'ADMIN_KEY not configured' }, 503);
-    if (!env.VIDEOS) return json({ error: 'VIDEOS bucket not bound' }, 503);
+    if (!env.VIDEOS) return json({ error: 'VIDEOS KV namespace not bound' }, 503);
     if (!timingSafeEqual(request.headers.get('X-Admin-Key') || '', env.ADMIN_KEY)) return json({ error: 'unauthorized' }, 401);
     return null;
 }
 
-export async function readMeta(env, id) {
-    if (!core.ID_RE.test(String(id || ''))) return null;
+const edgeCache = () => (typeof caches !== 'undefined' && caches.default) || null;
+const cacheReq = key => new Request(CACHE_ORIGIN + encodeURIComponent(key));
+
+// KV read through the edge cache. Admin calls pass fresh: true.
+async function cachedBytes(env, key, ttl, { fresh = false } = {}) {
+    const cache = edgeCache();
+    if (cache && !fresh) {
+        const hit = await cache.match(cacheReq(key));
+        if (hit) return { bytes: new Uint8Array(await hit.arrayBuffer()), type: hit.headers.get('Content-Type') };
+    }
+    const got = await env.VIDEOS.getWithMetadata(key, { type: 'arrayBuffer' });
+    if (!got || got.value == null) return null;
+    const bytes = new Uint8Array(got.value);
+    const type = (got.metadata && got.metadata.type) || 'application/octet-stream';
+    if (cache) {
+        try {
+            await cache.put(cacheReq(key), new Response(bytes, { headers: { 'Content-Type': type, 'Cache-Control': `public, max-age=${ttl}` } }));
+        } catch (_) { /* caching is an optimization */ }
+    }
+    return { bytes, type };
+}
+
+async function forget(key) {
+    const cache = edgeCache();
+    if (cache) { try { await cache.delete(cacheReq(key)); } catch (_) {} }
+}
+
+export async function readIndex(env, opts = {}) {
     try {
-        const obj = await env.VIDEOS.get(core.metaKey(id));
-        return obj ? await obj.json() : null;
-    } catch (_) { return null; }
+        const got = await cachedBytes(env, core.INDEX_KEY, INDEX_TTL, opts);
+        if (!got) return [];
+        const parsed = JSON.parse(new TextDecoder().decode(got.bytes));
+        return Array.isArray(parsed.videos) ? parsed.videos : [];
+    } catch (_) { return []; }
 }
 
-export async function writeMeta(env, meta) {
-    await env.VIDEOS.put(core.metaKey(meta.id), JSON.stringify(meta), { httpMetadata: { contentType: 'application/json' } });
+export async function writeIndex(env, videos) {
+    const sorted = videos.slice().sort((a, b) => String(b.date || b.createdAt || '').localeCompare(String(a.date || a.createdAt || '')));
+    await env.VIDEOS.put(core.INDEX_KEY, JSON.stringify({ videos: sorted }), { metadata: { type: 'application/json' } });
+    await forget(core.INDEX_KEY);
+    return sorted;
 }
 
-export async function listMetas(env, limit = 500) {
-    const keys = [];
-    let cursor;
-    do {
-        const page = await env.VIDEOS.list({ prefix: 'meta/', cursor, limit: 1000 });
-        for (const o of page.objects) keys.push(o.key);
-        cursor = page.truncated ? page.cursor : undefined;
-    } while (cursor && keys.length < limit);
-    const metas = await Promise.all(keys.slice(0, limit).map(async k => {
-        try { const o = await env.VIDEOS.get(k); return o ? await o.json() : null; } catch (_) { return null; }
-    }));
-    return metas.filter(Boolean).sort((a, b) => String(b.date || b.createdAt || '').localeCompare(String(a.date || a.createdAt || '')));
+export async function readMeta(env, id, opts) {
+    if (!core.ID_RE.test(String(id || ''))) return null;
+    return (await readIndex(env, opts)).find(v => v.id === id) || null;
+}
+
+export async function putBytes(env, key, bytes, type) {
+    await env.VIDEOS.put(key, bytes, { metadata: { type } });
+    await forget(key);
+}
+
+export async function deleteKeys(env, keys) {
+    for (const k of keys) { await env.VIDEOS.delete(k); await forget(k); }
 }
 
 export async function publicVideos(env) {
     if (!env || !env.VIDEOS) return [];
-    try { return (await listMetas(env)).filter(core.isPublic); } catch (_) { return []; }
+    return (await readIndex(env)).filter(v => core.isPublic(v) && v.bytes);
 }
 
-// "bytes=0-99" | "bytes=100-" | "bytes=-500" -> R2 range option, or null for the whole file.
+// "bytes=0-99" | "bytes=100-" | "bytes=-500" -> { offset, length }, null for the whole file.
 export function parseRange(header, size) {
     const m = /^bytes=(\d*)-(\d*)$/.exec(String(header || '').trim());
     if (!m || (m[1] === '' && m[2] === '')) return null;
@@ -74,28 +113,25 @@ export function parseRange(header, size) {
     return { offset: start, length: end - start + 1 };
 }
 
-// Streams an R2 object with Range support (players seek with 206s).
-export async function serveObject(env, key, request, headers = {}) {
-    const head = await env.VIDEOS.head(key);
-    if (!head) return null;
-    const size = head.size;
+// Serves a stored file with Range support (players seek with 206s). Every range
+// of the same file is cut from one cached copy, so a play costs one KV read at most.
+export async function serveObject(env, key, request, headers = {}, { fresh = false } = {}) {
+    const got = await cachedBytes(env, key, FILE_TTL, { fresh });
+    if (!got) return null;
+    const size = got.bytes.length;
     const range = parseRange(request.headers.get('Range'), size);
-    if (range === 'unsatisfiable') {
-        return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
-    }
-    const obj = await env.VIDEOS.get(key, range ? { range } : {});
-    if (!obj) return null;
+    if (range === 'unsatisfiable') return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
     const h = new Headers(headers);
-    h.set('Content-Type', (head.httpMetadata && head.httpMetadata.contentType) || 'application/octet-stream');
+    h.set('Content-Type', got.type);
     h.set('Accept-Ranges', 'bytes');
-    h.set('ETag', head.httpEtag);
+    const head = request.method === 'HEAD';
     if (range) {
         h.set('Content-Range', `bytes ${range.offset}-${range.offset + range.length - 1}/${size}`);
         h.set('Content-Length', String(range.length));
-        return new Response(request.method === 'HEAD' ? null : obj.body, { status: 206, headers: h });
+        return new Response(head ? null : got.bytes.slice(range.offset, range.offset + range.length), { status: 206, headers: h });
     }
     h.set('Content-Length', String(size));
-    return new Response(request.method === 'HEAD' ? null : obj.body, { status: 200, headers: h });
+    return new Response(head ? null : got.bytes, { status: 200, headers: h });
 }
 
 export const esc = core.esc;

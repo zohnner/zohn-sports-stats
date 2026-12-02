@@ -1,10 +1,11 @@
 name: SportStrata Video Render
 
-# D-225: renders a vertical data video for each recently published story that
-# has none yet and uploads it to the R2 video studio through the key-gated
+# D-225/D-226: renders a vertical data video for each recently published story that
+# has none yet and uploads it to the KV video studio through the key-gated
 # admin API (tools/videos/render-missing.cjs). Runs after the share-links
 # workflow finishes (by then the story is live), on demand, and once a day as
-# a fallback. Without the ADMIN_KEY secret it does nothing and says so.
+# a fallback. Each run also deletes posted videos older than 60 days so the
+# free plan's 1 GB never fills. Without the ADMIN_KEY secret it does nothing.
 
 on:
   pull_request:
@@ -63,6 +64,7 @@ jobs:
             echo "$f: $probe ($(du -h "$f" | cut -f1))"
             [ "$probe" = "h264,1080,1920,yuv420p,30/1" ] || { echo "::error::$f is not 1080x1920 h264 yuv420p 30fps"; exit 1; }
             test -s "$(dirname "$f")/poster.jpg" || { echo "::error::no poster for $f"; exit 1; }
+            [ "$(stat -c %s "$f")" -le 25165824 ] || { echo "::error::$f is over 24 MiB, too big for a KV value"; exit 1; }
           done
       - uses: actions/upload-artifact@v4
         with:

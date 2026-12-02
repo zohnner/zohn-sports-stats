@@ -4291,3 +4291,17 @@ Tests: `tests/gameKit.test.js`.
 **Guard:** `tests/videos.test.js`: meta rules, every published story plans and puts no number on screen that isn't in its file, the admin API round trip (attachment, original bytes, 401/503/409/415/422), footage can't be made public by PUT or PATCH, media ranges and 404s, a planted fault (public footage written straight into the bucket is still never served or listed), page escaping, the admin page's noindex and textContent-only rendering, routes.
 
 **Owner:** create the bucket, bind `VIDEOS`, set `ADMIN_KEY` on Pages and as a GitHub Actions secret, redeploy (`tools/videos/RUNBOOK.md`).
+
+## D-226 — Video studio storage moves to Workers KV on the free plan; footage stays on the owner's computer (2026-12-01)
+
+**Context:** setting up D-225's R2 bucket, the owner asked for options that can't produce a charge by accident. R2 needs a card on file and bills past its free tier. As far as we know it has no spending cap. And `/media` sits outside the `/api/*` rate limiter, so a flood of requests could run up Class B reads. Owner chose (2026-12-01) "options 1 and 2": KV on the free plan, and no footage in the cloud.
+
+**Decision:**
+- `VIDEOS` is now a KV namespace. On the Workers Free plan an exceeded limit fails the call; nothing is billed and no card is needed. Worst case is videos not loading until the daily reset.
+- Footage is never uploaded: `validateMeta` accepts `kind: data` only, the dashboard lost its upload form, and `cut-clip.cjs` writes to a local folder with a `notes.json`. The owner cuts footage, so a cloud copy was only a duplicate.
+- Free-plan limits designed around: one `index` key holds all meta (KV lists are 1,000/day, so `/videos` never lists); public reads go through the edge Cache API (`caches.default`), and every byte range is cut from one cached copy (100,000 reads/day); uploads stop at 900 MB (`507`) of the 1 GB; files are capped at 24 MiB with a 6 Mbit/s encoder ceiling (KV value limit 25 MiB; the smoke job checks size); the render job deletes posted videos older than 60 days (`expired`); the upload client spaces writes and retries 429/5xx except 507 (KV allows one write per second to a key, and each call rewrites `index`).
+- Unchanged from D-225: the pages, the admin routes, the render pipeline, `isPublic` checked again in `/media`.
+
+**Limit:** this holds only on the Workers Free plan; on Workers Paid, KV overages bill. The run book's first setup step is checking the plan. Edge cache entries are per data center and dropped on writes only where the write ran, so an edit can take up to 60s (index) to show elsewhere, and a re-uploaded file under the same id up to a day; ids are per story, so in practice files never change.
+
+**Guard:** `tests/videos.test.js` (26) against a fake KV that throws on any `list` call: footage refused by PUT and PATCH, the 507 storage stop, the 413 size stop, retention, upload retry and spacing, no upload path in the dashboard or the cutter, and the planted fault now writes public footage straight into `index`.

@@ -2,18 +2,16 @@
 // Cut a vertical footage clip from a source video you have on disk (D-225).
 //
 //   node tools/videos/cut-clip.cjs <source.mp4> --start 1:12 --end 1:40 --title "Rodgers on the Steelers' offense" \
-//        [--caption "..."] [--sport nfl] [--source-url https://...] [--upload]
+//        [--caption "..."] [--sport nfl] [--source-url https://...] [--out ~/Movies/SportStrata]
 //
-// Output: tools/videos/out/clip-<date>-<slug>/video.mp4 + poster.jpg + meta.json,
+// Output: <out>/clip-<date>-<slug>/video.mp4 + poster.jpg + notes.json,
 // 1080x1920: the source fitted in the middle over a blurred fill of itself,
-// the title burned in at the top. Always kind "footage", visibility "private":
-// the site never serves it, the owner downloads it from /admin/videos.
-// --upload sends it to the studio (needs ADMIN_KEY).
+// the title burned in at the top. It stays on this computer (D-226): footage
+// is never uploaded to the studio or served by the site.
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
-const core = require('./video-core.cjs');
 
 const FONT = path.join(__dirname, '..', '..', 'assets', 'fonts', 'Inter-Bold.ttf');
 
@@ -60,14 +58,11 @@ function cut(source, opts) {
     const date = new Date().toISOString().slice(0, 10);
     const id = `clip-${date}-${slugify(opts.title)}`;
     const meta = {
-        id, kind: 'footage', visibility: 'private', status: 'ready',
-        title: opts.title, caption: opts.caption || opts.title, date,
+        id, kind: 'footage', title: opts.title, caption: opts.caption || opts.title, date,
         ...(opts.sport && { sport: opts.sport }),
         ...(opts.sourceUrl && { sourceUrl: opts.sourceUrl }),
         durationSec: +(end - start).toFixed(2), width: 1080, height: 1920,
     };
-    const errs = core.validateMeta(meta);
-    if (errs.length) throw new Error(errs.join('; '));
     const dir = path.join(opts.out || path.join(__dirname, 'out'), id);
     fs.mkdirSync(dir, { recursive: true });
     const titleFile = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'ss-clip-')), 'title.txt');
@@ -83,7 +78,7 @@ function cut(source, opts) {
         '-c:v', 'libx264', '-profile:v', 'high', '-crf', '19', '-preset', 'medium', '-r', '30',
         '-c:a', 'aac', '-b:a', '160k', '-movflags', '+faststart', video]);
     run(['-y', '-loglevel', 'error', '-ss', String(Math.min(1, (end - start) / 2)), '-i', video, '-frames:v', '1', '-q:v', '3', path.join(dir, 'poster.jpg')]);
-    fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(meta, null, 2) + '\n');
+    fs.writeFileSync(path.join(dir, 'notes.json'), JSON.stringify(meta, null, 2) + '\n');
     return { dir, meta };
 }
 
@@ -92,8 +87,7 @@ function parseArgs(argv) {
     const rest = [];
     for (let i = 0; i < argv.length; i++) {
         const a = argv[i];
-        if (a === '--upload') o.upload = true;
-        else if (a.startsWith('--')) o[a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i];
+        if (a.startsWith('--')) o[a.slice(2).replace(/-([a-z])/g, (_, c) => c.toUpperCase())] = argv[++i];
         else rest.push(a);
     }
     return { source: rest[0], opts: o };
@@ -102,14 +96,9 @@ function parseArgs(argv) {
 if (require.main === module) {
     const { source, opts } = parseArgs(process.argv.slice(2));
     (async () => {
-        if (!source || !fs.existsSync(source)) throw new Error('usage: cut-clip.cjs <source.mp4> --start T --end T --title "..." [--upload]');
+        if (!source || !fs.existsSync(source)) throw new Error('usage: cut-clip.cjs <source.mp4> --start T --end T --title "..." [--out dir]');
         const { dir, meta } = cut(source, opts);
         console.log(`cut ${meta.id} -> ${dir}`);
-        if (opts.upload) {
-            if (!process.env.ADMIN_KEY) throw new Error('ADMIN_KEY is not set');
-            const { client, uploadDir, DEFAULT_SITE } = require('./upload.cjs');
-            await uploadDir(dir, client(opts.site || process.env.SITE_URL || DEFAULT_SITE, process.env.ADMIN_KEY));
-        }
     })().catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 
