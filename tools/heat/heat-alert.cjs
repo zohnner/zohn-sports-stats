@@ -50,7 +50,8 @@ function candidateBlock(c) {
         '',
         `${who ? who + ' · ' : ''}${c.sourceCount} sources (${(c.sourceFamilies || []).map(f => clean(f, 20)).join(', ')}) · ${c.mentionCount} mentions in ${c.windowMinutes} min · first seen ${etTime(c.firstSeenAt)} · score ${c.score}`,
     ];
-    const uploads = (c.showUploads || []).slice(0, MAX_UPLOADS);
+    if (c.brief) lines.push('', briefBlock(c.brief));
+    const uploads = c.brief ? [] : (c.showUploads || []).slice(0, MAX_UPLOADS);
     if (uploads.length) {
         lines.push('', '**Show segments:**');
         for (const u of uploads) lines.push(`- ${clean(u.show, 40)}: ${link(u.title, u.url)}${u.fullShow ? ' (full show)' : ''}`);
@@ -64,6 +65,30 @@ function candidateBlock(c) {
     return lines.join('\n');
 }
 
+// D-235: the clip brief for a strong candidate (tools/heat/clip-brief.cjs).
+// Footage is linked, never downloaded.
+function briefBlock(b) {
+    const out = ['**🎬 Clip brief**', `- **What happened:** ${clean(b.what, 240)}`, `- **Why it's spreading:** ${clean(b.why, 300)}`];
+    const f = b.footage || {};
+    if ((f.uploads || []).length) {
+        out.push('- **Footage:**');
+        for (const u of f.uploads) out.push(`  - ${clean(u.show, 40)}: ${link(u.title, u.url)} (${clean(u.note, 40)})`);
+    } else {
+        out.push(`- **Footage:** no show segment yet. Look for: ${(f.search || []).map(h => '`' + String(h).replace(/[`\n]/g, '').slice(0, 80) + '`').join(' · ') || 'the team\'s own press conference upload'}`);
+    }
+    const st = b.stat || {};
+    if (st.line) {
+        out.push(`- **The stat:** ${clean(st.line, 200)}${st.team ? ` (now: ${clean(st.team, 40)})` : ''}`);
+        if (st.last) out.push(`  - ${clean(st.last, 200)}`);
+        const src = safeUrl(st.source);
+        out.push(`  - Source: ${src ? `[ESPN](${src})` : 'ESPN'}${st.note ? `. ${clean(st.note, 120)}` : ''}`);
+    } else {
+        out.push(`- **The stat:** none (${clean(st.reason || 'no stat source', 160)})`);
+    }
+    out.push('- Cut it from your own copy; link to the show, never download or re-upload its video.');
+    return out.join('\n');
+}
+
 // The comment body for one run, or '' when nothing fired.
 function alertComment(report, { mention } = {}) {
     const cands = (report && report.candidates) || [];
@@ -72,7 +97,7 @@ function alertComment(report, { mention } = {}) {
     return [head, '', cands.map(candidateBlock).join('\n\n---\n\n')].join('\n') + '\n';
 }
 
-module.exports = { alertComment, clean, safeUrl };
+module.exports = { alertComment, clean, safeUrl, briefBlock };
 
 if (require.main === module) {
     const argv = process.argv.slice(2);
