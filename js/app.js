@@ -997,7 +997,7 @@ function loadHome() {
                 <div class="home-stories home-zone" id="homeStories"></div>
 
                 <!-- Weekly email signup (D-214), filled by js/newsletter.js. -->
-                <!-- Latest clips (D-220): our newest TikTok posts, links out; empty = nothing. -->
+                <!-- Latest videos (D-228): our newest data videos; empty = nothing. -->
                 <div class="home-zone" id="homeClips" data-clips-host="home"></div>
 
                 <div class="home-zone" id="homeNewsletter" data-newsletter-source="home"></div>
@@ -3568,6 +3568,7 @@ async function _loadNFLLandingSpotlight() {
 async function _loadLandingStories(sport) {
     const host = document.getElementById('slStories');
     if (!host || typeof fetchStoriesIndex !== 'function') return;
+    if (typeof Clips !== 'undefined') Clips.place(host, { sport });
     const stories = await fetchStoriesIndex(sport);
     if (!host.isConnected) return;
     if (!stories.length) { host.remove(); return; }

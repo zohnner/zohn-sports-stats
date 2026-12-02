@@ -3767,6 +3767,7 @@ function displayMLBTeams(teams, standings = {}) {
 async function _loadMLBTeamStories(abbr) {
     const host = document.getElementById('mlbTeamStories');
     if (!host || typeof fetchStoriesIndex !== 'function') return;
+    if (typeof Clips !== 'undefined') Clips.place(host, { sport: 'mlb', teams: [abbr] });
     const stories = storiesAboutTeam(await fetchStoriesIndex('mlb'), abbr).slice(0, 3);
     if (!host.isConnected) return;
     if (!stories.length) { host.remove(); return; }

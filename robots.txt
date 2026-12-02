@@ -7,3 +7,4 @@ Disallow: /functions/
 Disallow: /api/
 
 Sitemap: https://sportstrata.cc/sitemap.xml
+Sitemap: https://sportstrata.cc/videos/sitemap.xml

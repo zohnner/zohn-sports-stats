@@ -4319,3 +4319,18 @@ Tests: `tests/gameKit.test.js`.
 - The smoke job checks every script and renders each scripted story plus one unscripted chart story.
 
 **Guard:** `tests/videos.test.js` covers the record split regression, the contrast of every team accent, an on-screen-number check for every unscripted published story, every committed script, script shape rules, and a planted fault: a script hook saying "31", a changed chart value or a changed rank is each refused.
+
+## D-228 — Videos go on the site: story-page player, a "Latest videos" rail fed by the video index, a video sitemap (2026-12-01)
+
+**Context:** after D-225-D-227 the data videos were live at `/videos`, but nothing linked there. The "Latest clips" rail (D-220) read a hand-kept `content/clips.json` that was still empty, so it showed nothing. The owner approved items 1-4 of the follow-up plan on 2026-12-01.
+
+**Decision:**
+- A story's own video plays near the top of its page, between the byline and the body. It plays only when tapped (`preload="none"`, no autoplay), so a reader who skips it downloads only the poster.
+- One rail, `tools/videos/rail.cjs` (mirrored in `js/clips.js`), fed by the public entries of the KV index. It runs on home, every sport landing, every team page (that team's videos first, then the newest in the sport) and under every story. `/follow` uses the same list, with posted videos linking to their TikTok post. Hiding, archiving or deleting a video in `/admin/videos` takes it off every surface, and marking it posted turns its `/follow` card into a TikTok link.
+- `content/clips.json`, `tools/clips/` and `add-clip.cjs` are removed: there was nothing in them to migrate.
+- Rail cards link to our own watch page, not TikTok, except on `/follow`. This changes the plan as first described to the owner: a reader on the site who taps a poster expects to watch it there, and the watch page carries the TikTok link.
+- `/media/videos.json` is the browser's list: page-safe fields only, never caption or notes, cached 5 minutes. `/media/` is network-only in the service worker, so an mp4 never lands in its cache.
+- `/videos/sitemap.xml` is a Google video sitemap of the watch pages only, where the video is the main content, and is listed in `robots.txt`. Story pages are not listed as video pages.
+- "Videos" is added to the home nav, the mobile menu and the footer.
+
+**Guard:** `tests/videoRail.test.js` (18 tests) covers the field allowlist, picking order and NBA alias matching, a browser/edge render match, the story player (never autoplays, sits before the body), and `/follow`. The planted fault puts hidden, archived and footage entries in the index and checks that none reaches the rail, the sitemap or the JSON list.
