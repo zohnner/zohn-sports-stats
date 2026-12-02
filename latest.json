@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T19:40:55.397Z",
+  "ranAt": "2026-12-02T20:10:56.305Z",
   "dryRun": false,
-  "itemCount": 475,
+  "itemCount": 494,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,54 @@
   ],
   "candidates": [
     {
-      "id": "deion-sanders|signed|2026-12-02",
-      "firedAt": "2026-12-02T19:40:55.397Z",
+      "id": "pittsburgh-steelers|released|2026-12-02",
+      "firedAt": "2026-12-02T20:10:56.305Z",
       "update": false,
       "entity": {
-        "name": "Deion Sanders",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "COLO",
-        "teamId": 38
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "PIT",
+        "teamId": null
       },
-      "event": "signed",
-      "headline": "Deion Sanders turns signing day surprise into recruiting pitch - USA Today",
+      "event": "released",
+      "headline": "Mac Jones Emerges as a Steelers QB Target After Aaron Rodgers Release - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T19:24:00.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-02T19:50:42.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "College Football Playoff Rankings REACTION: USC, Iowa, Indiana | Colin Cowherd: THE HERD CFB",
+          "url": "https://www.youtube.com/watch?v=b2_Gj-lw6bY",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Deion Sanders turns signing day surprise into recruiting pitch - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOdnlsYkh6OVAwR3VNV2RiVUIxa1RScTJxOVNDRmdVbFBUSnVyUGxMNENCemdQVzMyemoxLTA1QjN6dkRudzNRVzJhdzhHYzEySEdKVkVDVzhwUmNqd1pZbFVfVE81VVlZbWk1TjFOUFdpQ2c4LTZWbG9VNlVXSDVYMzdzZTBoNmxFMEtBWS1OUi0xN09xM2dlTUg2cVRYTDNybWM2QThvVDJiN19xSXA1bTVXblRpVGFUTDV0cXZmQlVFRE9XZS1nYWdPdmxseTBzSm5pYVluR0czcmV2QUtSdA?oc=5",
-          "at": "2026-12-02T19:24:00.000Z"
+          "title": "Mac Jones Emerges as a Steelers QB Target After Aaron Rodgers Release - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOM3lKbm1YQldHdEctT29qM0F6MkhOajhoR3A3OTVrbDFKTk5VYVZCNTJGWHU0VWlTMm1rOFc0VVBKT1ducGh0ZG9tUHFFdE1VeGhVbE5oNGp1YzFUSzgtYjY4bktBMmdKRHMxN2JPQmU4OHVsRTd2MTE1dEdiT2ljU2didURHNlhOUzJZaA?oc=5",
+          "at": "2026-12-02T19:50:42.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Deion Sanders turns signing day surprise into recruiting pitch",
-          "url": "https://sports.yahoo.com/high-school-sports/articles/deion-sanders-turns-signing-day-192418094.html",
-          "at": "2026-12-02T19:24:18.000Z"
+          "family": "shows",
+          "title": "College Football Playoff Rankings REACTION: USC, Iowa, Indiana | Colin Cowherd: THE HERD CFB",
+          "url": "https://www.youtube.com/watch?v=b2_Gj-lw6bY",
+          "at": "2026-12-02T20:06:12.000Z"
         }
       ],
       "searchHints": [
-        "Deion Sanders press conference",
-        "Deion Sanders signed",
-        "Deion Sanders locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers released",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
