@@ -1,11 +1,11 @@
 {
   "name": "SportStrata",
   "short_name": "SportStrata",
-  "description": "Serious stats for serious fans. Free MLB analytics dashboard for broadcast professionals and data fans.",
+  "description": "Live scores, standings, stats and data stories for MLB, NFL, NBA, WNBA and college football and basketball. Free, no account.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#060c18",
-  "theme_color": "#060c18",
+  "background_color": "#070b16",
+  "theme_color": "#070b16",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -39,24 +39,24 @@
   ],
   "shortcuts": [
     {
-      "name": "MLB Players",
-      "url": "/#mlb-players",
-      "description": "Browse MLB players and stats"
+      "name": "Today",
+      "url": "/",
+      "description": "Live and upcoming games across every sport"
     },
     {
-      "name": "MLB Leaders",
-      "url": "/#mlb-leaders",
-      "description": "MLB stat leaderboards by category"
+      "name": "Stories",
+      "url": "/stories",
+      "description": "SportStrata's data stories, newest first"
     },
     {
-      "name": "MLB Scores",
-      "url": "/#mlb-games",
-      "description": "Today's MLB scores and schedules"
+      "name": "NBA Scores",
+      "url": "/#nba-scores",
+      "description": "Today's NBA scores"
     },
     {
-      "name": "MLB Standings",
-      "url": "/#mlb-standings",
-      "description": "MLB standings by division"
+      "name": "NFL Scores",
+      "url": "/#nfl-games",
+      "description": "This week's NFL scores"
     },
     {
       "name": "Arcade",
