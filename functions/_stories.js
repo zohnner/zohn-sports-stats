@@ -138,9 +138,9 @@ export async function renderStoryPage(context, sport) {
             `<div class="ss-story__body">${core.renderBody(body)}</div>` +
             `<p class="ss-story__disclosure">${esc(core.DISCLOSURE)} <a href="/content/${sport}/stories/${esc(slug)}.facts.json">See the data behind this story</a>.</p>` +
             storyListHtml(siblings, `More ${label} stories`, { sport, more: false }) +
+            videoParts.railHtml +
             `<p class="ss-story__more">More stories: ${sportLinks(everySport, null).reverse().join(' · ')} · <a href="/${sport}">${label} Home</a></p>` +
             `</article>` +
-            videoParts.railHtml +
             `<div class="newsletter-card" data-newsletter-source="story"></div>`;
 
         const html = await (await rawShell(env, request.url)).text();
