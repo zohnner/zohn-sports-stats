@@ -75,3 +75,36 @@ test('basketball phrases exempt structure, not stats', () => {
     assert.deepEqual(core.checkStory({ meta, body }, FACTS, '', 'nba'), []);
     assert.ok(core.checkStory({ meta, body: 'They scored 113.' }, FACTS, '', 'nba').some(p => p.token === '113'));
 });
+
+// D-229: Muse may ship a story's video script in the same PR.
+test('a video script for a story in the same PR auto-merges', () => {
+    const files = [add('content/nba/stories/2026-10-27-celtics-x.md'), add('content/nba/stories/2026-10-27-celtics-x.facts.json'),
+        { filename: 'content/nba/stories/index.json', status: 'modified' }, add('content/videos/nba/2026-10-27-celtics-x.json')];
+    assert.deepEqual(mergeProblems(files, reader('2026-10-27'), '2026-10-27'), { problems: [], slugs: ['2026-10-27-celtics-x'] });
+});
+
+test('planted fault: a script alone, for another story, renamed, or outside a story sport waits for the owner', () => {
+    const alone = mergeProblems([add('content/videos/nba/2026-10-27-celtics-x.json')], reader('2026-10-27'), '2026-10-27');
+    assert.ok(alone.problems.some(p => /without its story/.test(p)), alone.problems.join());
+    const other = mergeProblems([add('content/nba/stories/2026-10-27-celtics-x.md'), add('content/videos/nba/2026-10-27-knicks-y.json')], reader('2026-10-27'), '2026-10-27');
+    assert.ok(other.problems.some(p => /without its story/.test(p)));
+    const wrongSport = mergeProblems([add('content/nba/stories/2026-10-27-celtics-x.md'), add('content/videos/nfl/2026-10-27-celtics-x.json')], reader('2026-10-27'), '2026-10-27');
+    assert.ok(wrongSport.problems.some(p => /without its story/.test(p)));
+    const renamed = mergeProblems([add('content/nba/stories/2026-10-27-celtics-x.md'),
+        { filename: 'content/videos/nba/2026-10-27-celtics-x.json', previous_filename: 'content/videos/nba/2026-10-20-old.json', status: 'renamed' }], reader('2026-10-27'), '2026-10-27');
+    assert.ok(renamed.problems.some(p => /renamed or moved/.test(p)));
+    for (const p of ['content/videos/nhl/2026-10-27-x.json', 'content/videos/nba/x.mp4', 'content/videos/nba/sub/2026-10-27-x.json']) {
+        const r = mergeProblems([add('content/nba/stories/2026-10-27-x.md'), add(p)], reader('2026-10-27'), '2026-10-27');
+        assert.ok(r.problems.some(x => /outside the story fence/.test(x)), p);
+    }
+});
+
+test('unpublishing a story may delete its script in the same PR', () => {
+    const files = [{ filename: 'content/nfl/stories/2026-09-30-x.md', status: 'removed' }, { filename: 'content/videos/nfl/2026-09-30-x.json', status: 'removed' }];
+    assert.deepEqual(mergeProblems(files, () => { throw new Error('unread'); }, '2026-10-27'), { problems: [], slugs: [] });
+});
+
+test('CI checks every video script, so a bad number blocks the merge', () => {
+    const ci = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '.github', 'workflows', 'ci.yml'), 'utf8');
+    assert.match(ci, /run: node tools\/videos\/check-scripts\.cjs/);
+});

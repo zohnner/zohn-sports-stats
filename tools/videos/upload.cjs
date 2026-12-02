@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Upload a rendered or cut video to the R2 video studio through the admin API (D-225).
+// Upload a rendered video to the KV video studio through the admin API (D-225).
 //
 //   ADMIN_KEY=... node tools/videos/upload.cjs tools/videos/out/<id> [--site https://sportstrata.cc]
 //
@@ -38,8 +38,8 @@ function client(site, key, fetchImpl = fetch, { gapMs = 1200, retries = 3 } = {}
     };
 }
 
-async function uploadDir(dir, api, { log = console.log } = {}) {
-    const meta = JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8'));
+async function uploadDir(dir, api, { log = console.log, adjust = m => m } = {}) {
+    const meta = adjust(JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')));
     const errs = core.validateMeta(meta);
     if (errs.length) throw new Error(`${dir}/meta.json: ${errs.join('; ')}`);
     const video = fs.readFileSync(path.join(dir, 'video.mp4'));

@@ -6,6 +6,11 @@
 // what CI can't: the PR touches nothing but story files, and every new story
 // is fresh. Anything else stays open for the owner.
 //
+// D-229: a PR may also carry video scripts, content/videos/<sport>/<slug>.json,
+// each for a story added, changed or (unpublish) removed in the same PR. CI's check-scripts step
+// already proved every number in them is in that story's facts file. A script
+// on its own, or for a story the PR doesn't touch, stays open for the owner.
+//
 //   node tools/stories/automerge-check.cjs <files.json> <head-sha> [today]
 //       files.json = GitHub's PR files list ([{filename, status, previous_filename}])
 //       → exit 0 and prints targets=<slug ...> (new stories) to $GITHUB_OUTPUT
@@ -20,6 +25,7 @@ const core = require('./story-core.cjs');
 // never auto-publishes.
 const FENCE_RE = /^content\/([a-z]+)\/stories\/[^/]+\.(?:md|json)$/;
 const STORY_RE = /^content\/([a-z]+)\/stories\/(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)\.md$/;
+const SCRIPT_RE = /^content\/videos\/([a-z]+)\/(\d{4}-\d{2}-\d{2}-[a-z0-9-]+)\.json$/;
 const MAX_AGE_DAYS = 3;
 
 function daysBetween(a, b) {
@@ -31,8 +37,16 @@ function mergeProblems(files, readStory, today) {
     const problems = [];
     const added = [];
     if (!files.length) problems.push('PR changes no files');
+    const storiesInPr = new Set(files.map(f => STORY_RE.exec(f.filename)).filter(Boolean)
+        .filter(m => core.STORY_SPORTS[m[1]]).map(m => `${m[1]}/${m[2]}`));
     for (const f of files) {
         for (const p of [f.filename, f.previous_filename].filter(Boolean)) {
+            const sc = SCRIPT_RE.exec(p);
+            if (sc && core.STORY_SPORTS[sc[1]]) {
+                if (p !== f.filename) problems.push(`video script renamed or moved: ${p}`);
+                else if (!storiesInPr.has(`${sc[1]}/${sc[2]}`)) problems.push(`video script without its story in this PR: ${p}`);
+                continue;
+            }
             const m = FENCE_RE.exec(p);
             if (!m || !core.STORY_SPORTS[m[1]]) problems.push(`outside the story fence: ${p}`);
         }

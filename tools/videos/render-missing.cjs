@@ -8,10 +8,17 @@
 // site itself trusts, functions/_storyLinks.js). Ids already in the studio are
 // skipped. A deleted video comes back on the next run while its story is under
 // --days old; archive it instead to keep it out for good.
+//
+// Re-render (D-229): a video whose script (content/videos/<sport>/<slug>.json)
+// was committed after the video was uploaded is made again, so a script that
+// lands after the first render still counts. Only a video still "ready" is
+// redone: a posted one is already on TikTok and an archived one was dropped on
+// purpose. The owner's visibility and notes carry over to the new upload.
 const fs = require('node:fs');
 const path = require('node:path');
 const core = require('./video-core.cjs');
 const storyCore = require('../stories/story-core.cjs');
+const { execFileSync } = require('node:child_process');
 const { client, uploadDir, siteArg } = require('./upload.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
@@ -35,6 +42,36 @@ function pickMissing(stories, existingIds, { days, max, today }) {
     return stories.filter(s => s.date >= cutoff && !have.has(s.id)).slice(0, max);
 }
 
+// When the script for a story was last committed, or null (no script, or no
+// git history). The render job checks out full history for this.
+function scriptCommittedAt(s, root = ROOT) {
+    const rel = path.join('content', 'videos', s.sport, `${s.slug}.json`);
+    if (!fs.existsSync(path.join(root, rel))) return null;
+    try {
+        const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', rel], { cwd: root, encoding: 'utf8' }).trim();
+        return out || null;
+    } catch (_) { return null; }
+}
+
+// Stories whose video is still "ready" but older than their script.
+function pickStale(stories, videos, scriptTime, { max }) {
+    const byId = new Map(videos.map(v => [v.id, v]));
+    return stories.filter(s => {
+        const v = byId.get(s.id);
+        if (!v || v.status !== 'ready' || !v.uploadedAt) return false;
+        const t = scriptTime(s);
+        return !!t && Date.parse(t) > Date.parse(v.uploadedAt);
+    }).slice(0, max);
+}
+
+// The owner's choices on the old upload survive a re-render.
+function keepOwnerFields(meta, existing) {
+    if (!existing) return meta;
+    const out = { ...meta, visibility: existing.visibility };
+    if (existing.notes) out.notes = existing.notes;
+    return out;
+}
+
 function num(args, flag, dflt) {
     const i = args.indexOf(flag);
     const n = i >= 0 ? Number(args[i + 1]) : NaN;
@@ -56,18 +93,23 @@ async function main() {
         console.log(`deleted ${v.id} (posted, ${v.date}, past ${core.RETAIN_POSTED_DAYS} days)`);
     }
     const existing = all.map(v => v.id);
-    const todo = pickMissing(publishedStories(), existing, {
-        days: Math.min(num(args, '--days', 10), core.RETAIN_POSTED_DAYS - 1), max: num(args, '--max', 6), today,
+    const max = num(args, '--max', 6);
+    const stories = publishedStories();
+    const missing = pickMissing(stories, existing, {
+        days: Math.min(num(args, '--days', 10), core.RETAIN_POSTED_DAYS - 1), max, today,
     });
-    console.log(`${existing.length} videos in the studio; ${todo.length} to render`);
-    if (dry) { todo.forEach(s => console.log(`would render ${s.id}`)); return; }
+    const stale = pickStale(stories, all, s => scriptCommittedAt(s), { max: Math.max(0, max - missing.length) });
+    const todo = [...missing, ...stale];
+    const byId = new Map(all.map(v => [v.id, v]));
+    console.log(`${existing.length} videos in the studio; ${missing.length} to render, ${stale.length} to re-render (script changed)`);
+    if (dry) { missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
     const { render } = require('./render-story.cjs');
     const outRoot = path.join(__dirname, 'out');
     let failed = 0;
     for (const s of todo) {
         try {
             const { dir } = await render(s.file, outRoot);
-            await uploadDir(dir, api);
+            await uploadDir(dir, api, { adjust: m => keepOwnerFields(m, byId.get(s.id)) });
         } catch (e) {
             failed++;
             console.error(`::error::${s.id}: ${e.message}`);
@@ -78,4 +120,4 @@ async function main() {
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing };
+module.exports = { publishedStories, pickMissing, pickStale, keepOwnerFields, scriptCommittedAt };

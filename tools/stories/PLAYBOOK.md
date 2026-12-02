@@ -2,7 +2,11 @@
 
 Cadence: daily
 
-Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge).
+Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story).
+
+## What changed in D-229 (read once)
+
+Every published story becomes a short vertical video for TikTok and the site, rendered automatically after it goes live. Without a script the video just reuses the story's title, hero stat and first chart, and it shows. **Write a video script with every story**, in the same PR: `content/videos/<sport>/<same-slug>.json`. Format and rules: *Video scripts*. The number checker runs on scripts too, and a script with an unsourced number blocks the whole PR, story included.
 
 ## What changed in D-195 (read once)
 
@@ -29,7 +33,7 @@ An audit of the first 23 stories found them accurate but thin: 16 restated a lea
 - **Never pad.** Zero stories for a sport is a valid run.
 - **Limits get stated, in plain words, when they change what a reader should believe.** Say what the sample can't show for this finding. A finished series or season is not a small sample.
 - Byline "SportStrata Data Desk" and the AI-assistance disclosure are rendered by the template; do not add them to the `.md`.
-- Never push to `main`, never merge, never touch files outside `content/<sport>/stories/**`.
+- Never push to `main`, never merge, never touch files outside `content/<sport>/stories/**`, except the video script for a story in the same PR (`content/videos/<sport>/<slug>.json`, D-229).
 
 ## Sports and caps (max stories per sport per run)
 
@@ -68,7 +72,7 @@ WNBA is not a Stories sport yet; skip it until the owner adds it. A sport is in 
    - A candidate is relevant if it answers a current headline with data, or covers a game from the last 36 hours. Anything else needs an unusually strong angle.
 5. **Prove every angle before writing.** Pick by *Choosing the angle*, then find the comparison that makes it matter: the base rate, the next-closest value, or the last time it happened. If it's only "interesting" without a comparison that holds up, drop it.
 6. **One open PR per sport.** Every sport has a single `index.json`, so two open PRs for the same sport conflict and the second can never merge. Before branching for a sport, close any open `stories/*` PR of yours for that sport and carry its stories that are still dated within 3 days into today's branch.
-7. **For each sport with surviving stories:** branch `stories/YYYY-MM-DD-<sport>` from fresh `origin/main`, write each story as three files (format below), re-read every sentence for what the checker can't see (does each "its" and "their" point at the right team? does the sentence say what the fact says?), run `node tools/stories/check-numbers.cjs <story.md>` on each, then `node tools/stories/build-index.cjs` and `node tools/stories/build-index.cjs --check`. Fix a failing number **at its source** or drop the story. **Never edit a fact to make a sentence pass.**
+7. **For each sport with surviving stories:** branch `stories/YYYY-MM-DD-<sport>` from fresh `origin/main`, write each story as three files (format below), re-read every sentence for what the checker can't see (does each "its" and "their" point at the right team? does the sentence say what the fact says?), run `node tools/stories/check-numbers.cjs <story.md>` on each, then `node tools/stories/build-index.cjs` and `node tools/stories/build-index.cjs --check`. Write each story's video script (*Video scripts*) and run `node tools/videos/check-scripts.cjs`. Fix a failing number **at its source** or drop the story. **Never edit a fact to make a sentence pass.**
 8. Push and open **one PR per sport** titled `Stories: <SPORT> YYYY-MM-DD` with the PR body template below. Don't open it as a draft (drafts never auto-merge).
 9. **Report** to the owner in your chat: per sport, what shipped (titles + URLs `https://sportstrata.cc/<sport>/stories/<slug>`), what was dropped, anything skipped, plus how long the run took and any limit you hit. That report is the owner's daily audit. It always carries the source-health reading and the bridge filings (below), even on a zero-story day.
 
@@ -193,6 +197,44 @@ Claude Code maintains the site's code; you never see each other's sessions. GitH
 - A `[derived-stat]` built into the site adds its fields to the nightly Contract Check in the same commit, and the close names the check.
 - Published `.facts.json` files may become read-only regression fixtures. When a batch lands, an issue lists which stories are guarded. Nothing about how you write changes.
 
+## Video scripts (D-229)
+
+One per story, at `content/videos/<sport>/<slug>.json`, same slug as the story. The committed examples are the reference: `content/videos/nfl/2026-10-13-titans-fewest-points-scored.json` (stat, bars, rank) and `content/videos/nfl/2026-11-26-corum-184-rams-fifth-straight-win.json` (columns).
+
+```json
+{
+  "story": "nba/2026-12-02-<slug>",
+  "team": "MEM",
+  "teamName": "Memphis Grizzlies",
+  "caption": "One line for TikTok, the finding plus why it matters.",
+  "beats": [
+    { "type": "hook", "text": "Nobody in the NBA is *unbeaten* anymore." },
+    { "type": "stat", "kicker": "Memphis, after 9 games", "value": "7-2", "label": "and still the best record" },
+    { "type": "bars", "title": "Wins through 9 games", "rows": [{ "label": "Grizzlies", "value": 7, "hi": true }, { "label": "League avg", "value": 4.5 }] },
+    { "type": "text", "text": "The next closest team is two games back." },
+    { "type": "rank", "rank": 1, "of": 30, "label": "in net rating" }
+  ]
+}
+```
+
+(The numbers in that example are placeholders; a real script uses only the story's facts.)
+
+- **`story`** must be `<sport>/<slug>` matching the file name. **`team`** is the abbreviation the video takes its colors from (the story's subject team, `teams[0]`). `teamName` and `caption` are optional; without a caption the story title is used.
+- **Beats:** `hook` and `text` (`*word*` underlines a word in team color), `stat` (`value` up to 9 characters like `"58"`, `"41.7%"`, `"7-1"`; optional `kicker` above it and `label` under it), `rank` (`rank` of `of`, 2-40, plus a `label`), `bars` (2-8 rows, `label` 22 characters max, one `hi` row at most), `columns` (3-17 `points`, `label` 6 characters max such as `W10`, optional `hi` index).
+- **Limits** (the checker enforces them): the first beat is a hook; at most 6 beats; hook 14 words, text 16, stat label 9, kicker 7, chart title 9. The whole video runs under 30 seconds; the end card with the story link is added for you.
+- **Every number** on screen, chart values and ranks included, must be in the story's `.facts.json`, exactly as in the story. A bars or columns chart can only show numbers the facts file already holds. Add nothing to the facts file for the video that the story doesn't use.
+- **The topic gate applies** the same way it does in a story.
+
+How to write one that holds a thumb:
+
+- **The hook is the finding, not a teaser, with no number in it if possible.** Make the claim in plain words ("Every NFL team has scored more points than *this one*.") and let the stat beat land the number one beat later. Never "You won't believe…", never a question you then answer with a number the viewer can't place.
+- **One idea, in an order:** claim, the number, the comparison that makes it matter (a bars chart against the league average or the next team, a columns chart of a streak or a game-by-game trend), then the turn or the rank. The comparison is the same one that proved the angle in the PR body.
+- **Pick the chart by the finding:** bars for "this team against the field", columns for "how it built up over time". Highlight the subject, nothing else.
+- **Read it with the sound off.** Every beat has to make sense on its own in about three seconds.
+- **No hype words**, the same house voice as the story.
+
+Run `node tools/videos/check-scripts.cjs` before pushing. It prints `ok` or the exact problem, the same way `check-numbers.cjs` does. Fix the script, never the facts. If a story's best video can't be built from its facts, ship the story without a script; the video then falls back to the plain version.
+
 ## Story files
 
 - `<yyyy-mm-dd>-<slug>.md` — frontmatter + restricted Markdown body (paragraphs, `##` headings, `-` lists, `**bold**`, `[text](url)`). No raw HTML. `date` is the run date.
@@ -231,6 +273,7 @@ Angle proof: <the comparison, e.g. "36 pts allowed, 1st of 32; next is 41 (SF)">
 Base rate / context: <league average, historical norm, or sample-size caveat>
 Weakest claim: <the one sentence a skeptic would attack first, and why it holds>
 Relevance: <the game (date) or headline (URL) this answers>
+Video hook: <the script's first beat, or "no script" and why>
 ```
 Then:
 ```
@@ -246,6 +289,6 @@ Direct: <"all answered", or each route that didn't and what it returned>
 ```
 Write the body so checking each angle takes seconds: proof first, prose second. The next runs read it.
 
-## Standing authorization (D-177, D-187, D-197)
+## Standing authorization (D-177, D-187, D-197, D-229)
 
-The scheduled run may: push `stories/*` branches, open one PR per sport per run, push fixes to its own open `stories/*` PRs, close its own stale or unfixable `stories/*` PRs, open unpublish PRs the owner asked for, open or +1-comment `[muse-found]`/`[parity]`/`[derived-stat]` issues, and answer questions asked on issues it opened (D-197). It never closes, edits or relabels an issue it didn't open. It may never: push to `main`, merge, or touch files outside `content/<sport>/stories/**`. Anything else needs the owner's explicit go.
+The scheduled run may: push `stories/*` branches, open one PR per sport per run, push fixes to its own open `stories/*` PRs, close its own stale or unfixable `stories/*` PRs, open unpublish PRs the owner asked for, open or +1-comment `[muse-found]`/`[parity]`/`[derived-stat]` issues, and answer questions asked on issues it opened (D-197). It never closes, edits or relabels an issue it didn't open. It may never: push to `main`, merge, or touch files outside `content/<sport>/stories/**` and the video scripts for the stories in its PR (`content/videos/<sport>/<slug>.json`, D-229). Anything else needs the owner's explicit go.

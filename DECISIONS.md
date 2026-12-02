@@ -4334,3 +4334,16 @@ Tests: `tests/gameKit.test.js`.
 - "Videos" is added to the home nav, the mobile menu and the footer.
 
 **Guard:** `tests/videoRail.test.js` (18 tests) covers the field allowlist, picking order and NBA alias matching, a browser/edge render match, the story player (never autoplays, sits before the body), and `/follow`. The planted fault puts hidden, archived and footage entries in the index and checks that none reaches the rail, the sitemap or the JSON list.
+
+## D-229 — Muse writes a video script with every story; scripts auto-merge beside their story, and a changed script re-renders (2026-12-02)
+
+**Context:** D-227 made scripted videos much better than ones built from the story text, but only Claude wrote scripts, by hand, a few a week, while Muse publishes 15-20 stories a week. The owner approved item 5 of the D-228 follow-up plan on 2026-12-02: have Muse write a script with each story.
+
+**Decision:**
+- `tools/stories/PLAYBOOK.md` gains *Video scripts*: one per story at `content/videos/<sport>/<slug>.json`, in the same PR, with the beat types and limits, how to write a hook, and a "Video hook" line in the PR body. Muse's standing authorization widens to exactly those files.
+- The auto-merge gate (`automerge-check.cjs`) accepts a script only when its story (same sport and slug) is added, changed or removed in the same PR. A script on its own, for another story, renamed, or under a non-story sport waits for the owner. An unpublish PR may delete the script beside the story.
+- CI runs `node tools/videos/check-scripts.cjs`. A script with a number outside the story's facts, or an off-limits topic, fails CI and so blocks the whole PR, story included. The playbook says so: if the best video can't be built from the story's facts, ship the story without a script.
+- `render-missing.cjs` re-renders a video that is still `ready` when its script was committed after the video's `uploadedAt`, by git log date; the render job now checks out full history. Posted videos are never redone, because the TikTok post already shows the old cut, and archived ones were dropped on purpose. The owner's visibility and notes carry over. A script merged on its own triggers the render job on push.
+- No change to the order of events: auto-merge → Share Links → Video Render, so a script that lands with its story is there for the first render.
+
+**Guard:** `tests/storyAutomerge.test.js` (a script beside its story merges; a planted fault puts a script alone, for another story, renamed, or outside the fence, and each waits; unpublish may delete a script; CI runs the checker). `tests/videos.test.js` covers `pickStale` (only a ready video older than its script), `keepOwnerFields`, and a planted fault where a script naming an off-limits topic is refused.

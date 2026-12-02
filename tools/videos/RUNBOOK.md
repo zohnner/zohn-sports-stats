@@ -1,4 +1,4 @@
-# Video studio run book (D-225, storage D-226, scripts D-227)
+# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229)
 
 | | Data video | Footage clip |
 |---|---|---|
@@ -68,6 +68,8 @@ Every story gets a video from its own text with no script. A script makes it a b
 ```
 
 Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds; an outro with the story link is added.
+
+Muse writes a script with every story it drafts, in the same PR, and auto-merge publishes the pair together (D-229; the rules Muse follows are in `tools/stories/PLAYBOOK.md`, *Video scripts*). A script added or changed later re-renders its video on the next render run, as long as the video isn't posted or archived yet; your visibility and notes carry over.
 
 Every number in a script, chart values and ranks included, must be in the story's `.facts.json`, the same rule the story itself passed. Check with `node tools/videos/check-scripts.cjs`; a PR touching `content/videos/` runs it and renders the scripted stories as `sample-videos`.
 
