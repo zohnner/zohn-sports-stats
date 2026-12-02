@@ -14,7 +14,7 @@ const { spawnSync } = require('node:child_process');
 const SCRIPT = path.join(__dirname, '..', 'tools', 'stories', 'share-queue.sh');
 const bashOk = spawnSync('bash', ['-c', 'date -u -d 2026-11-12 +%u'], { encoding: 'utf8' }).stdout.trim() === '4';
 
-function run(today, openIssues) {
+function run(today, openIssues, { failLabel = false } = {}) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sq-'));
     const log = path.join(dir, 'calls.log');
     const listed = openIssues.map(([n, t]) => `${n}\t${t}`).join('\n');
@@ -23,6 +23,7 @@ function run(today, openIssues) {
         '#!/usr/bin/env bash',
         `echo "$*" >> "${log.replace(/\\/g, '/')}"`,
         'case "$1 $2" in',
+        ...(failLabel ? ['  "label create") echo "HTTP 403: Resource not accessible by integration" >&2; exit 1 ;;'] : []),
         `  "issue list") cat "${path.join(dir, 'listed.txt').replace(/\\/g, '/')}" ;;`,
         '  "issue create") echo "https://github.com/o/r/issues/900" ;;',
         'esac',
@@ -61,4 +62,12 @@ test('a new week closes last week\'s queue and opens a new one', opts, () => {
     assert.ok(calls.some(c => c.startsWith('issue close 41')));
     assert.match(calls.find(c => c.startsWith('issue create')), /week of 2026-11-16/);
     assert.ok(calls.some(c => c.startsWith('issue comment 900')));
+});
+
+test('planted fault: a label that cannot be created stops the queue with the reason', opts, () => {
+    const { r, calls } = run('2026-11-12', [], { failLabel: true });
+    assert.notEqual(r.status, 0);
+    assert.match(r.stderr, /Resource not accessible/);
+    assert.ok(!calls.some(c => c.startsWith('issue create')), 'no unlabelled issue');
+    assert.ok(calls.some(c => /^label create share-queue --force/.test(c)));
 });

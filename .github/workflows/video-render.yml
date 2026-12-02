@@ -33,6 +33,10 @@ on:
         description: 'List what would render, upload nothing'
         type: boolean
         default: false
+      queue_all:
+        description: 'Queue every unposted public video from the last 7 days, not only new renders'
+        type: boolean
+        default: false
   schedule:
     - cron: '17 15 * * *'
 
@@ -163,7 +167,8 @@ jobs:
         env:
           DAYS: ${{ inputs.days || '10' }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node tools/videos/render-missing.cjs --days "$DAYS" --max 6 $DRY --queue "$RUNNER_TEMP/queue.json"
+          QALL: ${{ inputs.queue_all && '--queue-all' || '' }}
+        run: node tools/videos/render-missing.cjs --days "$DAYS" --max 6 $DRY $QALL --queue "$RUNNER_TEMP/queue.json"
 
       # D-234: each public video rendered this run goes on the week's post
       # queue, with a download link, the caption and its story. Runs even if

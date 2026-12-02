@@ -104,3 +104,21 @@ test('share-queue.sh files the batch under the video label and title when told t
     assert.match(calls, /issue create --title 🎬 Video post queue — week of 2026-11-30 --label video-queue/);
     assert.match(calls, /issue comment 901/);
 });
+
+test('a manual run can rebuild the queue: every video from the last 7 days, newest first, this run\'s cut winning', () => {
+    const { queueAll } = require('../tools/videos/render-missing.cjs');
+    const all = [
+        { id: 'old', date: '2026-11-24', status: 'ready', visibility: 'public' },
+        { id: 'a', date: '2026-11-26', status: 'ready', visibility: 'public', caption: 'old cut' },
+        { id: 'b', date: '2026-12-02', status: 'posted', visibility: 'public' },
+    ];
+    const uploaded = [{ id: 'a', date: '2026-11-26', status: 'ready', visibility: 'public', caption: 'new cut', rerender: true },
+        { id: 'c', date: '2026-12-02', status: 'ready', visibility: 'public' }];
+    const q = queueAll(all, uploaded, '2026-12-02');
+    assert.deepEqual(q.map(m => m.id), ['b', 'c', 'a']);
+    assert.equal(q.find(m => m.id === 'a').caption, 'new cut');
+    assert.doesNotMatch(Q.batch(q), /### .*\bb\b/, 'a posted video is still never queued');
+    const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
+    assert.match(wf, /queue_all:/);
+    assert.match(wf, /QALL: \$\{\{ inputs\.queue_all && '--queue-all' \|\| '' \}\}/);
+});

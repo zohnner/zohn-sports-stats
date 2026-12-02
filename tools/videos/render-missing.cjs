@@ -4,7 +4,8 @@
 //
 //   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL] [--queue FILE]
 //
-// --queue FILE writes the metas uploaded this run (a re-render marked
+// --queue FILE writes the metas uploaded this run (with --queue-all, every
+// video from the last 7 days instead; post-queue.cjs keeps only unposted public ones) (a re-render marked
 // `rerender: true`) for the video post queue (D-234, post-queue.cjs).
 //
 // A story is "published" when it is in its sport's index.json (the record the
@@ -128,10 +129,24 @@ async function main() {
             console.error(`::error::${s.id}: ${e.message}`);
         }
     }
-    if (qi >= 0 && args[qi + 1]) fs.writeFileSync(args[qi + 1], JSON.stringify(uploaded, null, 2));
+    if (qi >= 0 && args[qi + 1]) {
+        const queue = args.includes('--queue-all') ? queueAll(all, uploaded, today) : uploaded;
+        fs.writeFileSync(args[qi + 1], JSON.stringify(queue, null, 2));
+    }
     if (failed) process.exitCode = 1;
+}
+
+// --queue-all (a manual run): every video still waiting to be posted, not
+// only this run's uploads, so a queue that failed to file can be rebuilt.
+// Videos older than a week stay out, as an old queue's do (D-200).
+function queueAll(all, uploaded, today) {
+    const fresh = new Map(uploaded.map(m => [m.id, m]));
+    const cutoff = new Date(Date.parse(today) - 7 * 864e5).toISOString().slice(0, 10);
+    const list = all.map(v => fresh.get(v.id) || v);
+    for (const m of uploaded) if (!all.some(v => v.id === m.id)) list.push(m);
+    return list.filter(m => String(m.date || '') >= cutoff).sort((a, b) => String(b.date).localeCompare(String(a.date)));
 }
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing, pickStale, keepOwnerFields, scriptCommittedAt };
+module.exports = { publishedStories, pickMissing, pickStale, keepOwnerFields, scriptCommittedAt, queueAll };

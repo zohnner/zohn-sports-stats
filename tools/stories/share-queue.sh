@@ -16,8 +16,11 @@ label="${QUEUE_LABEL:-share-queue}"
 title="${QUEUE_NAME:-📣 Share queue} — week of $monday"
 intro_text="${QUEUE_INTRO:-Stories published this week, ready to post. Each comment below is one batch, with a **Post to X** link and the Reddit text.}"
 
-gh label create "$label" --color "${QUEUE_COLOR:-FBCA04}" \
-  --description "${QUEUE_DESC:-Weekly queue of stories to post (D-200)}" >/dev/null 2>&1 || true
+# --force makes an existing label a success. Any other failure stops here with
+# GitHub's reason: `issue create --label` fails on a missing label, and a
+# swallowed error left the first video queue unfiled (2026-12-02).
+gh label create "$label" --force --color "${QUEUE_COLOR:-FBCA04}" \
+  --description "${QUEUE_DESC:-Weekly queue of stories to post (D-200)}" >/dev/null
 
 open=$(gh issue list --label "$label" --state open --limit 50 --json number,title \
   --jq '.[] | "\(.number)\t\(.title)"')
