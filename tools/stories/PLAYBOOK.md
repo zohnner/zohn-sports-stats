@@ -60,7 +60,7 @@ WNBA is not a Stories sport yet; skip it until the owner adds it. A sport is in 
 ## Run procedure
 
 1. **Gate.** If this file on `origin/main` lacks the line `Cadence: daily`, stop (the old weekly procedure applies).
-2. **Clean up your own open PRs first.** List open PRs whose branch starts with `stories/`:
+2. **Clean up your own open PRs first.** List open PRs whose branch starts with `stories/`. Skip any whose body starts with `**Story desk**`: those belong to the Claude Code story desk (`tools/stories/DESK.md`, D-230), which fills in on days you don't run, so leave them alone:
    - CI red → fix at the source on that branch, re-run the checker, push. If unfixable this run, close it with a one-line reason.
    - A comment "Not auto-published (D-187)" → read the reason. Stale stories (dated more than 3 days back) are closed, not refreshed: a stale story stays dead.
    - Anything open more than 2 days → close it with a one-line reason.
