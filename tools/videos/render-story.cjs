@@ -1,0 +1,90 @@
+#!/usr/bin/env node
+// Render one published story into a vertical 1080x1920 data video (D-225).
+//
+//   node tools/videos/render-story.cjs content/nfl/stories/2026-10-13-titans-fewest-points-scored.md [--out dir]
+//
+// Writes <out>/<id>/video.mp4, poster.jpg and meta.json. Needs ffmpeg on PATH
+// and Playwright's Chromium (npm i --no-save playwright && npx playwright install chromium).
+// Every number on screen comes from the story file, which already passed the
+// story number checker; nothing here adds a number.
+const fs = require('node:fs');
+const path = require('node:path');
+const { spawn } = require('node:child_process');
+const { pathToFileURL } = require('node:url');
+const core = require('./video-core.cjs');
+const storyCore = require('../stories/story-core.cjs');
+
+const FPS = 30;
+const TEMPLATE = path.join(__dirname, 'template.html');
+
+function planFor(file) {
+    const abs = path.resolve(file);
+    const sport = storyCore.sportFromPath(abs);
+    const slug = path.basename(abs, '.md');
+    if (!sport || !storyCore.SLUG_RE.test(slug)) throw new Error(`not a story file: ${file}`);
+    return core.storyScenes(sport, slug, fs.readFileSync(abs, 'utf8'));
+}
+
+function ffmpegEncoder(outFile, fps) {
+    const args = [
+        '-y', '-loglevel', 'error',
+        '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
+        '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+        '-map', '0:v', '-map', '1:a', '-shortest',
+        '-c:v', 'libx264', '-profile:v', 'high', '-pix_fmt', 'yuv420p', '-crf', '18', '-preset', 'medium', '-r', String(fps),
+        '-c:a', 'aac', '-b:a', '128k',
+        '-movflags', '+faststart', outFile,
+    ];
+    const proc = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
+    const done = new Promise((resolve, reject) => {
+        proc.on('error', reject);
+        proc.on('close', code => (code === 0 ? resolve() : reject(new Error(`ffmpeg exited ${code}`))));
+    });
+    return {
+        write: buf => new Promise(res => (proc.stdin.write(buf) ? res() : proc.stdin.once('drain', res))),
+        end: () => { proc.stdin.end(); return done; },
+    };
+}
+
+async function render(file, outRoot, { log = console.log } = {}) {
+    const plan = planFor(file);
+    const dir = path.join(outRoot, plan.id);
+    fs.mkdirSync(dir, { recursive: true });
+    let chromium;
+    try { ({ chromium } = require('playwright')); } catch (_) {
+        throw new Error('playwright is not installed: npm i --no-save playwright && npx playwright install chromium');
+    }
+    const browser = await chromium.launch();
+    try {
+        const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
+        await page.goto(pathToFileURL(TEMPLATE).href);
+        await page.evaluate(p => window.setup(p), plan);
+        await page.evaluate(() => document.fonts.ready);
+        const frames = Math.round(plan.durationSec * FPS);
+        const enc = ffmpegEncoder(path.join(dir, 'video.mp4'), FPS);
+        for (let f = 0; f < frames; f++) {
+            await page.evaluate(t => window.seek(t), f / FPS);
+            await enc.write(await page.screenshot({ type: 'jpeg', quality: 95 }));
+        }
+        await enc.end();
+        const hero = plan.timeline.find(s => s.scene === 'hero');
+        await page.evaluate(t => window.seek(t), hero.end - 0.4);
+        fs.writeFileSync(path.join(dir, 'poster.jpg'), await page.screenshot({ type: 'jpeg', quality: 85 }));
+        log(`rendered ${plan.id}: ${frames} frames, ${plan.durationSec}s`);
+    } finally {
+        await browser.close();
+    }
+    fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(core.storyMeta(plan), null, 2) + '\n');
+    return { dir, plan };
+}
+
+if (require.main === module) {
+    const args = process.argv.slice(2);
+    const file = args.find(a => !a.startsWith('--'));
+    const outIdx = args.indexOf('--out');
+    const out = outIdx >= 0 ? args[outIdx + 1] : path.join(__dirname, 'out');
+    if (!file) { console.error('usage: render-story.cjs <story.md> [--out dir]'); process.exitCode = 2; }
+    else render(file, out).catch(e => { console.error(e.message); process.exitCode = 1; });
+}
+
+module.exports = { render, planFor };

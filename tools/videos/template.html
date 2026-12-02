@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Vertical data-video template (D-225). render-story.cjs calls setup(plan)
+     once, then seek(t) per frame and screenshots. No CSS animations or timers:
+     every frame is a pure function of t, so renders are repeatable.
+     Keep text inside x 80-920, y 230-1440: TikTok's caption, buttons and
+     progress bar cover the bottom ~480px and the right ~150px. -->
+<style>
+@font-face{font-family:Inter;font-weight:400;src:url(../../assets/fonts/Inter-Regular.ttf)}
+@font-face{font-family:Inter;font-weight:600;src:url(../../assets/fonts/Inter-SemiBold.ttf)}
+@font-face{font-family:Inter;font-weight:700;src:url(../../assets/fonts/Inter-Bold.ttf)}
+:root{--ink:#070b16;--surface:#0f182a;--ice:#4cc9f0;--text:#eef3fb;--muted:#8a9bb8;--slate:#2a3a57}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--ink)}
+body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-settings:"tnum" 1}
+#bg{position:absolute;inset:0;overflow:hidden}
+.band{position:absolute;left:-10%;width:120%;height:2px;background:var(--slate);opacity:.55}
+#rail{position:absolute;left:0;top:0;width:12px;height:1920px;background:var(--accent,var(--ice));transform-origin:top}
+#brand{position:absolute;left:80px;top:150px;display:flex;align-items:center;gap:18px;font-weight:700;font-size:34px;letter-spacing:.08em}
+#brand img{height:58px;width:auto}
+#eyebrow{position:absolute;left:80px;top:232px;font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent,var(--ice))}
+.scene{position:absolute;left:80px;right:160px;top:330px;bottom:480px;display:flex;flex-direction:column;justify-content:center;opacity:0}
+#hook h1{font-size:92px;line-height:1.06;font-weight:700;letter-spacing:-.02em}
+#hook h1 span{display:inline-block;margin-right:.24em;opacity:0}
+#hero .pre{font-size:44px;font-weight:600;color:var(--muted);margin-bottom:12px}
+#hero .num{font-size:300px;line-height:.9;font-weight:700;letter-spacing:-.04em;color:var(--accent,var(--ice))}
+#hero .lbl{font-size:58px;line-height:1.15;font-weight:600;margin-top:28px}
+#chart h2{font-size:46px;line-height:1.15;font-weight:700;margin-bottom:44px}
+.crow{display:grid;grid-template-columns:240px 1fr 150px;align-items:center;gap:20px;height:84px;font-size:36px;font-weight:600}
+.crow .lab{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.crow .trk{position:relative;height:44px}
+.crow .trk i{position:absolute;top:0;bottom:0;background:var(--slate);border-radius:6px}
+.crow .val{text-align:right}
+.crow.hi .lab,.crow.hi .val{color:var(--text)}
+.crow.hi .trk i{background:var(--accent,var(--ice))}
+#dek p{font-size:64px;line-height:1.2;font-weight:600}
+#outro{align-items:flex-start}
+#outro .k{font-size:40px;font-weight:600;color:var(--muted)}
+#outro .u{font-size:54px;font-weight:700;color:var(--accent,var(--ice));margin-top:14px;word-break:break-all;line-height:1.15}
+#outro .h{font-size:44px;font-weight:700;margin-top:70px}
+</style>
+</head>
+<body>
+<div id="bg"></div>
+<div id="rail"></div>
+<div id="brand"><img src="../../assets/brand/strata-s.svg" alt="">SPORTSTRATA</div>
+<div id="eyebrow"></div>
+<section class="scene" id="hook"><h1></h1></section>
+<section class="scene" id="hero"><div class="pre"></div><div class="num"></div><div class="lbl"></div></section>
+<section class="scene" id="chart"><h2></h2><div class="rows"></div></section>
+<section class="scene" id="dek"><p></p></section>
+<section class="scene" id="outro"><div class="k">The full breakdown</div><div class="u"></div><div class="h">Follow @sportstrata</div></section>
+<script>
+var P = null;
+var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+var easeOut = function (x) { return 1 - Math.pow(1 - clamp(x), 3); };
+var $ = function (s) { return document.querySelector(s); };
+
+function text(sel, v) { $(sel).textContent = v == null ? '' : v; }
+
+function setup(plan) {
+  P = plan;
+  document.documentElement.style.setProperty('--accent', plan.accent);
+  text('#eyebrow', plan.eyebrow);
+  var h1 = $('#hook h1'); h1.textContent = '';
+  plan.title.split(/\s+/).forEach(function (w) { var s = document.createElement('span'); s.textContent = w; h1.appendChild(s); });
+  text('#hero .pre', plan.hero.prefix);
+  text('#hero .lbl', plan.hero.label);
+  if (plan.hero.value == null) text('#hero .num', plan.hero.text);
+  // Long hero numbers shrink to fit the 840px column.
+  var digits = (plan.hero.text || '').length;
+  $('#hero .num').style.fontSize = (digits > 5 ? Math.max(150, 300 - (digits - 5) * 34) : 300) + 'px';
+  text('#dek p', plan.dek);
+  text('#outro .u', plan.url);
+  var bg = $('#bg'); bg.textContent = '';
+  for (var i = 0; i < 14; i++) { var b = document.createElement('div'); b.className = 'band'; b.style.top = (120 + i * 132) + 'px'; bg.appendChild(b); }
+  if (plan.chart) {
+    text('#chart h2', plan.chart.title);
+    var vals = plan.chart.rows.map(function (r) { return r.value; });
+    var neg = -Math.min.apply(null, [0].concat(vals)), span = (neg + Math.max.apply(null, [0].concat(vals))) || 1;
+    var rows = $('#chart .rows'); rows.textContent = '';
+    plan.chart.rows.forEach(function (r) {
+      var row = document.createElement('div'); row.className = 'crow' + (r.hi ? ' hi' : '');
+      var lab = document.createElement('span'); lab.className = 'lab'; lab.textContent = r.label;
+      var trk = document.createElement('span'); trk.className = 'trk';
+      var bar = document.createElement('i');
+      bar.dataset.left = (r.value < 0 ? (neg + r.value) / span : neg / span) * 100;
+      bar.dataset.width = Math.abs(r.value) / span * 100;
+      trk.appendChild(bar);
+      var val = document.createElement('span'); val.className = 'val'; val.textContent = r.display;
+      row.appendChild(lab); row.appendChild(trk); row.appendChild(val); rows.appendChild(row);
+    });
+  }
+}
+
+function fmt(n) {
+  var h = P.hero, s = Math.abs(n).toFixed(h.decimals);
+  if (h.grouped) s = s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  return (n < 0 ? '-' : (h.text.charAt(0) === '+' ? '+' : '')) + s + h.suffix;
+}
+
+function window_(name) { return P.timeline.filter(function (s) { return s.scene === name; })[0]; }
+
+function seek(t) {
+  var last = P.timeline[P.timeline.length - 1];
+  $('#rail').style.transform = 'scaleY(' + easeOut(t / 0.8) + ')';
+  $('#brand').style.opacity = easeOut(t / 0.5);
+  $('#eyebrow').style.opacity = easeOut((t - 0.2) / 0.5);
+  var bands = document.querySelectorAll('.band');
+  for (var i = 0; i < bands.length; i++) bands[i].style.transform = 'translateX(' + (Math.sin(t * 0.35 + i) * 40) + 'px)';
+  ['hook', 'hero', 'chart', 'dek', 'outro'].forEach(function (name) {
+    var el = document.getElementById(name), w = window_(name);
+    if (!w) { el.style.opacity = 0; return; }
+    var local = t - w.start, inn = easeOut(local / 0.45), out = w === last ? 1 : clamp((w.end - t) / 0.3);
+    var on = t >= w.start - 0.001 && t < w.end + (w === last ? 1 : 0);
+    el.style.opacity = on ? Math.min(inn, out) : 0;
+    el.style.transform = 'translateY(' + ((1 - inn) * 40) + 'px)';
+    if (!on) return;
+    if (name === 'hook') {
+      var words = el.querySelectorAll('h1 span');
+      for (var k = 0; k < words.length; k++) {
+        var p = easeOut((local - 0.15 - k * 0.07) / 0.35);
+        words[k].style.opacity = p; words[k].style.transform = 'translateY(' + ((1 - p) * 24) + 'px)';
+      }
+    }
+    if (name === 'hero' && P.hero.value != null) {
+      var c = easeOut((local - 0.2) / 1.3);
+      $('#hero .num').textContent = fmt(c >= 1 ? P.hero.value : P.hero.value * c);
+    }
+    if (name === 'chart') {
+      var bars = el.querySelectorAll('.trk i');
+      for (var j = 0; j < bars.length; j++) {
+        var g = easeOut((local - 0.4 - j * 0.12) / 0.7);
+        bars[j].style.left = bars[j].dataset.left + '%';
+        bars[j].style.width = (bars[j].dataset.width * g) + '%';
+      }
+    }
+  });
+}
+
+window.setup = setup;
+window.seek = seek;
+</script>
+</body>
+</html>

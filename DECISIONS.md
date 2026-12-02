@@ -4269,3 +4269,25 @@ Tests: `tests/gameKit.test.js`.
 **Decision:** two rules in `tools/heat/heat-core.cjs`. (1) `isLiveBroadcast(title)`: a show upload tagged as an alternate-broadcast highlight (`#…MNF/SNF/TNF…`, `#…onESPN2`, ManningCast, "on ESPN2") is not a mention. (2) `liveWindows(scoreboard)`: every game on ESPN's NFL scoreboard gives each team a window from 15 minutes before kickoff to 4 hours after; inside it, mentions of a `kind: 'team'` watch entry don't count. Player entries are unaffected, so an in-game injury or ejection still fires. The monitor now reads the scoreboard every run (it already did unless `--no-primetime`) and passes the windows to `detect`.
 
 **Guard:** `tests/heatMonitor.test.js`: a replay of the #287 inputs that fires without the rules (planted fault) and doesn't with them; each rule alone; another team's game and a finished game don't mute TB; a player injury mid-game still fires; window bounds.
+
+## D-225 — Video studio: data videos rendered from stories go public on sportstrata.cc; footage clips stay private for download (2026-12-01)
+
+**Context:** the owner moved clip making from Muse to Claude and asked for the videos on sportstrata.cc plus an admin dashboard to download chosen videos for social. The clips posted so far are presser, locker-room and show-segment footage (D-220's `/follow` pitch). Owner decision when asked (2026-12-01): "Both, kept separate": original data videos on public pages, footage in the dashboard only.
+
+**Why footage never goes public:** the footage belongs to teams, leagues and shows. Serving it from sportstrata.cc makes the site the host, so takedown notices land on the domain's Cloudflare account, and the YouTube channel was terminated in September for a reason that was most likely game footage (D-137). Footage is stored for the owner to download and post; the owner carries that risk on TikTok, not the site.
+
+**Decision:**
+- One R2 bucket bound as `VIDEOS` (`meta/<id>.json`, `videos/<id>.mp4`, `posters/<id>.jpg`). Git and Pages assets are wrong for video (25 MiB file cap, repo bloat).
+- `tools/videos/video-core.cjs`: `validateMeta` refuses footage marked public; `isPublic` requires `kind: data` separately, and `/media/<id>.(mp4|jpg)` (`functions/media/[[path]].js`) checks `isPublic` before streaming, so footage written public by hand still 404s. Byte-range (206) support so players can seek.
+- Key-gated admin API `functions/api/admin/videos/[[route]].js` (`ADMIN_KEY`, timing-safe, the `/api/stats` pattern): list, meta CRUD, upload, download as an attachment with the original bytes, named `sportstrata-<id>.mp4`.
+- `/admin/videos` (`functions/admin/videos.js`): standalone noindex page; the key lives in sessionStorage and goes out only as a header. Filter, multi-select download, copy captions, mark posted with the TikTok link, show/hide on site (data only), archive, delete, upload a clip.
+- Public `/videos` (ItemList) and `/videos/<id>` (VideoObject JSON-LD, link to the source story, TikTok link once posted). `/videos` is in the sitemap.
+- Data videos: `tools/videos/render-story.cjs` + `template.html`. A story's title, hero stat (count-up), first bars chart (8 rows max, highlight kept), dek and URL become a 15-22s vertical video, frame by frame in headless Chromium, encoded by ffmpeg (H.264 High, yuv420p, faststart, silent AAC so the owner adds a TikTok-library sound). Text only from the story, so every number already passed the story number checker. Inside TikTok's safe zone.
+- `.github/workflows/video-render.yml` runs `render-missing.cjs` after the share-links workflow (story is live), on demand, and daily as a fallback; it uploads through the admin API, so GitHub needs only `ADMIN_KEY`, no Cloudflare token.
+- Footage: `tools/videos/cut-clip.cjs` cuts a source file the owner has (vertical fit over a blurred fill, title burned in) and uploads it private. No downloader: pulling video from YouTube breaks its terms and is the pattern behind D-137.
+
+**Rejected:** D1 for the metadata (a second store for a few hundred rows R2 lists fine); Playwright's built-in screen recording (variable frame timing, webm); signed public URLs for footage (still public hosting).
+
+**Guard:** `tests/videos.test.js`: meta rules, every published story plans and puts no number on screen that isn't in its file, the admin API round trip (attachment, original bytes, 401/503/409/415/422), footage can't be made public by PUT or PATCH, media ranges and 404s, a planted fault (public footage written straight into the bucket is still never served or listed), page escaping, the admin page's noindex and textContent-only rendering, routes.
+
+**Owner:** create the bucket, bind `VIDEOS`, set `ADMIN_KEY` on Pages and as a GitHub Actions secret, redeploy (`tools/videos/RUNBOOK.md`).
