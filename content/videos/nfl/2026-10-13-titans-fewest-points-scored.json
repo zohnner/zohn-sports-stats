@@ -2,7 +2,8 @@
   "story": "nfl/2026-10-13-titans-fewest-points-scored",
   "team": "TEN",
   "teamName": "Tennessee Titans",
-  "caption": "The Titans' offense is scoring at half the league rate. The defense? Top 10.",
+  "caption": "The Tennessee Titans have scored 58 points through Week 5, the fewest in the NFL. Their defense? Top 10.",
+  "hashtags": ["#TennesseeTitans", "#NFLStats"],
   "beats": [
     { "type": "hook", "text": "Every NFL team has scored more points than *this one*." },
     { "type": "stat", "kicker": "Tennessee Titans, through Week 5", "value": "58", "label": "points in 5 games" },

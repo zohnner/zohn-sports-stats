@@ -34,8 +34,8 @@ function entry(m) {
     const [, sport, slug] = STORY_RE.exec(String(m.story || '')) || [];
     const secs = m.durationSec ? ` · ${Math.round(m.durationSec)}s` : '';
     const lines = [
-        `### ${m.rerender ? '🔁 New cut: ' : ''}${core.esc(m.title)}`,
-        `${SPORT[m.sport] || ''}${secs}${m.rerender ? ' · replaces the earlier cut; skip it if you already posted that one' : ''}`,
+        `### ${m.rerender ? '🔁 New cut: ' : m.recaption ? '✏️ New caption: ' : ''}${core.esc(m.title)}`,
+        `${SPORT[m.sport] || ''}${secs}${m.rerender ? ' · replaces the earlier cut; skip it if you already posted that one' : ''}${m.recaption ? ' · same video, better caption: use this one' : ''}`,
         '',
         `<a href="${SITE}/media/${m.id}.mp4?download=1"><img src="${SITE}/media/${m.id}.jpg" alt="" width="135"></a>`,
         '',

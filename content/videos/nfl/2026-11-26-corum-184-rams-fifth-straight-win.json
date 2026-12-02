@@ -2,7 +2,8 @@
   "story": "nfl/2026-11-26-corum-184-rams-fifth-straight-win",
   "team": "LAR",
   "teamName": "Los Angeles Rams",
-  "caption": "Blake Corum nearly doubled his season high. The Rams ran for 241.",
+  "caption": "Blake Corum ran for 184 yards, 84 more than his old season high, as the Rams won their 5th straight.",
+  "hashtags": ["#BlakeCorum", "#LosAngelesRams", "#FantasyFootball"],
   "beats": [
     { "type": "hook", "text": "Blake Corum's season high was *100* yards. Then Wednesday happened." },
     { "type": "stat", "kicker": "Blake Corum vs. Green Bay", "value": "184", "label": "rushing yards on 32 carries" },

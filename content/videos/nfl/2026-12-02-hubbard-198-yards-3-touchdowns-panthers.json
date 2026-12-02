@@ -2,7 +2,8 @@
   "story": "nfl/2026-12-02-hubbard-198-yards-3-touchdowns-panthers",
   "team": "CAR",
   "teamName": "Carolina Panthers",
-  "caption": "Chuba Hubbard just had a game the NFL sees less than once a season.",
+  "caption": "Chuba Hubbard ran for 198 yards and 3 TDs against the Bucs. Only 25 games since 1999 have been that big.",
+  "hashtags": ["#ChubaHubbard", "#CarolinaPanthers", "#FantasyFootball"],
   "beats": [
     { "type": "hook", "text": "Chuba Hubbard just had the best game of his *career*." },
     { "type": "stat", "kicker": "Hubbard at Tampa Bay", "value": "198", "label": "rushing yards and 3 touchdowns" },
