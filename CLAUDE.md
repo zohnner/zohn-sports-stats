@@ -325,6 +325,7 @@ Sticky row in header, contents per `SUB_NAV_TABS` above.
 7. **CSS custom properties** over runtime JS calculations
 8. **No comments** unless the WHY is non-obvious (hidden constraint, subtle invariant, known bug workaround). Never document what the code plainly shows.
 9. **CSS cascade safety** — before editing `main.css`, grep for every selector you plan to add or change and confirm nothing else in the file already sets the same property on those elements. Cascading overrides from later rules are the most common source of visual regressions in this project.
+10. **No top-level `const`/`let`/`class` reached at boot from above it** — a load-time call (`setupNavigation()` at the top of `app.js`, an IIFE) that synchronously reaches a top-level binding declared further down the same file throws a TDZ error and stops the file (Home went down this way 2026-08-02 and 2026-12-01). Make it a function or declare it above the call. `tests/bootTdz.test.js` walks the whole script chain statically and fails on it
 
 ---
 
