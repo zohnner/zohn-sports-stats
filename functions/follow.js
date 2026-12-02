@@ -2,8 +2,8 @@
 // TikTok's in-app browser, so it is a standalone page, not the SPA shell: no
 // script chain, no web fonts, one small stylesheet plus tokens, everything
 // readable before any script runs. It shows the follow buttons, our latest
-// videos (D-228: posted ones link to their TikTok post, the rest to their
-// watch page), a way into the site, and the weekly email (D-214's
+// videos (D-233: each card opens its story through the video's short link,
+// /v/<code>?from=bio, which counts the tap), a way into the site, and the weekly email (D-214's
 // /api/newsletter, source "follow").
 //
 // TikTok links open in the same tab: TikTok's in-app browser hands a

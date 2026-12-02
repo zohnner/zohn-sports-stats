@@ -48,6 +48,17 @@ function validateMeta(m) {
     return errs;
 }
 
+// A video's short link (D-233): /v/<code>, behind its card on /follow (the
+// bio page), so a tap there is counted for that video. Never shown in the
+// video or its caption: TikTok holds back posts that carry links. The code is
+// computed from the id (FNV-1a, 6 base-36 characters), so nothing is stored.
+const LINK_CODE_RE = /^[0-9a-z]{6}$/;
+function linkCode(id) {
+    let h = 0x811c9dc5;
+    for (const ch of String(id)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+    return (h % 2176782336).toString(36).padStart(6, '0');
+}
+
 function isPublic(m) {
     return !!m && m.kind === 'data' && m.visibility === 'public' && m.status !== 'archived' && validateMeta(m).length === 0;
 }
@@ -84,5 +95,5 @@ function esc(s) {
 module.exports = {
     ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS,
     INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed, expired,
-    esc,
+    esc, LINK_CODE_RE, linkCode,
 };

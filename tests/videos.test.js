@@ -182,7 +182,8 @@ test('a scripted plan uses the script, its team color and a source line', () => 
     assert.deepEqual(plan.beats.map(b => b.type), ['hook', 'stat', 'bars', 'text', 'rank', 'outro']);
     assert.equal(plan.accent, '#4B92DB');
     assert.match(plan.source, /^Data: ESPN/);
-    assert.match(videoPlan.planMeta(plan).caption, /half the league rate[\s\S]*sportstrata\.cc\/nfl\/stories\/2026-10-13/);
+    assert.match(videoPlan.planMeta(plan).caption, /^The Titans' offense is scoring at half the league rate[\s\S]*#sportstrata$/);
+    assert.doesNotMatch(videoPlan.planMeta(plan).caption, /sportstrata\.cc|https?:/, 'no link in a TikTok caption (D-233)');
     for (let i = 1; i < plan.beats.length; i++) assert.equal(plan.beats[i].start, plan.beats[i - 1].end, 'beats are back to back');
 });
 
@@ -395,16 +396,28 @@ test('cut-clip helpers: times, wrapping, ids, filter escaping', () => {
 
 test('pickStale: re-render only a ready video older than its script (D-229)', () => {
     const stories = ['a', 'b', 'c', 'd', 'e'].map(id => ({ id, sport: 'nfl', slug: id }));
+    const cap = 'T\n\n#nfl #sportsstats #sportstrata';
     const videos = [
-        { id: 'a', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z' },
-        { id: 'b', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z' },
-        { id: 'c', status: 'posted', uploadedAt: '2026-12-01T10:00:00Z' },
-        { id: 'd', status: 'archived', uploadedAt: '2026-12-01T10:00:00Z' },
+        { id: 'a', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: cap },
+        { id: 'b', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: cap },
+        { id: 'c', status: 'posted', uploadedAt: '2026-12-01T10:00:00Z', caption: cap },
+        { id: 'd', status: 'archived', uploadedAt: '2026-12-01T10:00:00Z', caption: cap },
     ];
     const times = { a: '2026-12-02T09:00:00Z', b: '2026-11-30T09:00:00Z', c: '2026-12-02T09:00:00Z', d: '2026-12-02T09:00:00Z', e: '2026-12-02T09:00:00Z' };
     assert.deepEqual(pickStale(stories, videos, s => times[s.id], { max: 6 }).map(s => s.id), ['a'], 'b: script older; c: posted; d: archived; e: no video yet (pickMissing handles it)');
     assert.deepEqual(pickStale(stories, videos, () => null, { max: 6 }), [], 'no script, nothing to redo');
     assert.deepEqual(pickStale(stories, videos, s => times[s.id], { max: 0 }), []);
+});
+
+test('pickStale: a ready video whose caption carries a URL is redone once; a posted one never (D-233)', () => {
+    const stories = ['a', 'b', 'c'].map(id => ({ id, sport: 'nfl', slug: id }));
+    const old = 'T\n\nFull breakdown: sportstrata.cc/nfl/stories/2026-12-01-x';
+    const videos = [
+        { id: 'a', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: old },
+        { id: 'b', status: 'posted', uploadedAt: '2026-12-01T10:00:00Z', caption: old },
+        { id: 'c', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: 'T\n\n#nfl #sportstrata' },
+    ];
+    assert.deepEqual(pickStale(stories, videos, () => null, { max: 6 }).map(s => s.id), ['a']);
 });
 
 test('a re-render keeps the owner\'s visibility and notes', () => {

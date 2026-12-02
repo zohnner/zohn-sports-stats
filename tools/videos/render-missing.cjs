@@ -53,12 +53,19 @@ function scriptCommittedAt(s, root = ROOT) {
     } catch (_) { return null; }
 }
 
-// Stories whose video is still "ready" but older than their script.
+// Before D-233 the caption and end card carried the story URL. TikTok holds
+// back posts with links, so a still-unposted video like that is made again.
+const carriesUrl = v => /sportstrata\.cc\/|https?:\/\//i.test(String(v.caption || ''));
+
+// Stories whose video is still "ready" but older than their script, or still
+// carrying a URL. Posted videos are never redone: TikTok already has them.
 function pickStale(stories, videos, scriptTime, { max }) {
     const byId = new Map(videos.map(v => [v.id, v]));
     return stories.filter(s => {
         const v = byId.get(s.id);
-        if (!v || v.status !== 'ready' || !v.uploadedAt) return false;
+        if (!v || v.status !== 'ready') return false;
+        if (carriesUrl(v)) return true;
+        if (!v.uploadedAt) return false;
         const t = scriptTime(s);
         return !!t && Date.parse(t) > Date.parse(v.uploadedAt);
     }).slice(0, max);
@@ -101,7 +108,7 @@ async function main() {
     const stale = pickStale(stories, all, s => scriptCommittedAt(s), { max: Math.max(0, max - missing.length) });
     const todo = [...missing, ...stale];
     const byId = new Map(all.map(v => [v.id, v]));
-    console.log(`${existing.length} videos in the studio; ${missing.length} to render, ${stale.length} to re-render (script changed)`);
+    console.log(`${existing.length} videos in the studio; ${missing.length} to render, ${stale.length} to re-render (script changed or a URL to remove)`);
     if (dry) { missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
     const { render } = require('./render-story.cjs');
     const outRoot = path.join(__dirname, 'out');
