@@ -229,3 +229,42 @@ test('planted fault: a TikTok link from another account is dropped from every pu
     assert.equal(rail.publicEntry(meta({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7581234567890123456' })).tiktokUrl, 'https://www.tiktok.com/@sportstrata/video/7581234567890123456');
     assert.deepEqual(rail.ACCOUNTS.map(a => a.handle), ['sportstrata']);
 });
+
+test('feed order: the clicked video, then its sport newest first, then the other sports', () => {
+    const list = rail.publicList([
+        meta({ id: 'nfl-new', sport: 'nfl', date: '2026-11-30' }),
+        meta({ id: 'nba-new', sport: 'nba', date: '2026-11-29' }),
+        meta({ id: 'nfl-mid', sport: 'nfl', date: '2026-11-28' }),
+        meta({ id: 'nfl-old', sport: 'nfl', date: '2026-11-20' }),
+    ]);
+    const cur = list.find(v => v.id === 'nfl-mid');
+    assert.deepEqual(rail.feedOrder(cur, list).map(v => v.id), ['nfl-mid', 'nfl-new', 'nfl-old', 'nba-new']);
+    assert.equal(rail.feedOrder(cur, list, 2).length, 2);
+    assert.deepEqual(rail.feedOrder(null, list), []);
+});
+
+test('watch page is a swipe feed: one page per video for search, the rest load only when reached', async () => {
+    const { pathToFileURL } = require('node:url');
+    const feed = await import(pathToFileURL(path.join(__dirname, '..', 'functions', '_videoFeed.js')).href);
+    const W = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'videos', '[id].js')).href);
+    const all = [
+        meta({ id: 'nfl-a-clicked', date: '2026-11-28', tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7581234567890123456' }),
+        meta({ id: 'nfl-b-next', date: '2026-11-30', tiktokUrl: 'https://www.tiktok.com/@someoneelse/video/7581234567890123456' }),
+        meta({ id: 'nba-c-later', sport: 'nba', date: '2026-11-29' }),
+    ];
+    const slides = W.watchSlides(all[0], all);
+    assert.deepEqual(slides.map(v => v.id), ['nfl-a-clicked', 'nfl-b-next', 'nba-c-later']);
+    const html = feed.feedHtml(slides);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, 'one h1: the requested video');
+    assert.match(html, /<h1 class="vf-title">/);
+    assert.match(html, /<video [^>]*controls preload="metadata" src="\/media\/nfl-a-clicked\.mp4"/, 'first video plays without the script');
+    assert.match(html, /data-src="\/media\/nfl-b-next\.mp4"/);
+    assert.doesNotMatch(html, / src="\/media\/nba-c-later\.mp4"/, 'later videos download nothing until reached');
+    assert.doesNotMatch(html, /autoplay/, 'the script plays muted on screen; nothing autoplays with sound');
+    assert.doesNotMatch(html, /@someoneelse/);
+    assert.match(html, /You're caught up/);
+    assert.doesNotThrow(() => new vm.Script(feed.FEED_JS), 'feed script parses');
+    assert.doesNotMatch(feed.FEED_JS, /=>|\blet\b|\bconst\b|`/, 'ES5 only, for in-app browsers');
+    assert.match(feed.FEED_JS, /prefers-reduced-motion/);
+    assert.match(feed.FEED_JS, /history\.replaceState/);
+});

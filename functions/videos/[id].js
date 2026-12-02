@@ -1,26 +1,15 @@
 // /videos/<id> — one public data video (D-225), with VideoObject JSON-LD and
-// a link to the story every number on screen came from. /videos/sitemap.xml
-// is the video sitemap (D-228), listing these pages.
-import { core, readMeta, publicVideos, videoPage, htmlResponse, esc, sportLabel, isoDuration } from '../_videos.js';
+// a link to the story every number on screen came from, opened as a
+// full-screen swipe feed of every public video (functions/_videoFeed.js).
+// /videos/sitemap.xml is the video sitemap (D-228), listing these pages.
+import { core, readMeta, publicVideos, videoPage, htmlResponse, isoDuration } from '../_videos.js';
 import rail from '../../tools/videos/rail.cjs';
+import { feedHtml, FEED_CSS, FEED_JS } from '../_videoFeed.js';
 
-export function watchHtml(v) {
-    const [sport, slug] = String(v.story || '').split('/');
-    const storyHref = v.story ? `/${sport}/stories/${slug}` : null;
-    return `<div class="vd-watch">
-<video controls playsinline preload="metadata" width="1080" height="1920"${v.posterBytes ? ` poster="/media/${esc(v.id)}.jpg"` : ''}>
-<source src="/media/${esc(v.id)}.mp4" type="video/mp4">
-</video>
-<div>
-<p class="vd-eyebrow">${esc(sportLabel(v.sport))} · ${esc(v.date || '')}</p>
-<h1>${esc(v.title)}</h1>
-<div class="vd-actions">
-${storyHref ? `<a class="vd-btn vd-btn--primary" href="${esc(storyHref)}">Read the full story</a>` : ''}
-${v.tiktokUrl ? `<a class="vd-btn" href="${esc(v.tiktokUrl)}">Watch on TikTok</a>` : '<a class="vd-btn" href="/follow">Follow on TikTok</a>'}
-</div>
-<p class="vd-note">Every number in this video comes from ${storyHref ? 'the story above' : 'SportStrata data'}, where each one is listed with its source.</p>
-</div>
-</div>`;
+// The feed's slides: the requested video first (its own page for search
+// engines: title, canonical, JSON-LD), then the rest to swipe through.
+export function watchSlides(meta, all) {
+    return rail.feedOrder(rail.publicEntry(meta), rail.publicList(all));
 }
 
 export function watchJsonLd(v) {
@@ -58,7 +47,9 @@ export async function onRequestGet({ env, params, request }) {
         canonical, ogType: 'video.other',
         ogImage: meta.posterBytes ? `https://sportstrata.cc/media/${meta.id}.jpg` : 'https://sportstrata.cc/assets/og-default.png',
         video: `https://sportstrata.cc/media/${meta.id}.mp4`,
-        jsonLd: watchJsonLd(meta), body: watchHtml(meta),
+        jsonLd: watchJsonLd(meta),
+        body: feedHtml(watchSlides(meta, await publicVideos(env))),
+        feed: { css: FEED_CSS, js: FEED_JS },
     });
     return htmlResponse(html);
 }

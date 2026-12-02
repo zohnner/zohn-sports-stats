@@ -161,17 +161,12 @@ h1{font-size:var(--text-3xl);line-height:1.15;font-weight:700;margin:var(--space
 .vd-card h2{font-size:var(--text-sm);font-weight:600;line-height:1.3;margin-top:var(--space-2)}
 .vd-card:hover h2{color:var(--accent)}
 .vd-empty{color:var(--text-secondary);margin-top:var(--space-6)}
-.vd-watch{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,1fr);gap:var(--space-8);margin-top:var(--space-6);align-items:start}
-.vd-watch video{width:100%;aspect-ratio:9/16;border-radius:var(--radius);background:#000;display:block}
-.vd-watch h1{margin-top:var(--space-2)}
-.vd-actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
-.vd-btn{display:inline-flex;align-items:center;min-height:44px;padding:0 var(--space-4);border:1px solid var(--border-mid);border-radius:var(--radius);background:var(--bg-surface);color:var(--text-primary);text-decoration:none;font-weight:600;font-size:var(--text-sm)}
-.vd-btn--primary{background:var(--accent);border-color:var(--accent);color:var(--text-on-accent)}
-.vd-note{font-size:var(--text-xs);color:var(--text-muted);margin-top:var(--space-4)}
 footer{margin-top:var(--space-10);font-size:var(--text-xs);color:var(--text-muted)}
-@media (max-width:640px){.vd-watch{grid-template-columns:1fr}h1{font-size:var(--text-2xl)}}`;
+@media (max-width:640px){h1{font-size:var(--text-2xl)}}`;
 
-export function videoPage({ title, desc, canonical, ogImage, ogType = 'website', jsonLd, body, video }) {
+// `feed`: { css, js } renders the full-screen swipe feed instead of the
+// standard page (no theme switch, no page chrome: the feed is always dark).
+export function videoPage({ title, desc, canonical, ogImage, ogType = 'website', jsonLd, body, video, feed }) {
     const ld = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
     const ogVideo = video ? `<meta property="og:video" content="${esc(video)}"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1080"><meta property="og:video:height" content="1920">` : '';
     return `<!DOCTYPE html>
@@ -191,17 +186,17 @@ export function videoPage({ title, desc, canonical, ogImage, ogType = 'website',
 ${ogVideo}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
-<script>(function(){try{var t=localStorage.getItem('zs_theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}})();</script>
+${feed ? '' : `<script>(function(){try{var t=localStorage.getItem('zs_theme');if(t==='light')document.documentElement.setAttribute('data-theme','light');}catch(_){}})();</script>`}
 <link rel="stylesheet" href="/css/variables.css">
-<style>${PAGE_CSS}</style>
+<style>${feed ? feed.css : PAGE_CSS}</style>
 ${ld}
 </head>
 <body>
-<main>
+${feed ? `${body}\n<script>${feed.js}</script>` : `<main>
 <a class="vd-brand" href="/"><img src="/assets/icon.svg" alt="" width="28" height="28">SportStrata</a>
 ${body}
 <footer><a href="/videos">All videos</a> · <a href="/stories">Data stories</a> · <a href="/follow">Follow on TikTok</a> · <a href="/about">About &amp; methodology</a></footer>
-</main>
+</main>`}
 </body>
 </html>`;
 }
