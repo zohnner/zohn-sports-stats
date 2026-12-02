@@ -60,11 +60,22 @@ jobs:
       - name: Check the output
         run: |
           for f in smoke/*/video.mp4; do
-            probe=$(ffprobe -v error -select_streams v:0 -show_entries stream=codec_name,width,height,pix_fmt,r_frame_rate -of csv=p=0 "$f")
-            echo "$f: $probe ($(du -h "$f" | cut -f1))"
-            [ "$probe" = "h264,1080,1920,yuv420p,30/1" ] || { echo "::error::$f is not 1080x1920 h264 yuv420p 30fps"; exit 1; }
+            ffprobe -v error -show_streams -show_format -of json "$f" > "$f.probe.json"
+            node -e '
+              const [file] = process.argv.slice(1);
+              const p = JSON.parse(require("fs").readFileSync(file + ".probe.json", "utf8"));
+              const v = p.streams.find(s => s.codec_type === "video") || {};
+              const a = p.streams.find(s => s.codec_type === "audio");
+              const size = require("fs").statSync(file).size;
+              const want = { codec_name: "h264", width: 1080, height: 1920, pix_fmt: "yuv420p", avg_frame_rate: "30/1" };
+              const bad = Object.entries(want).filter(([k, x]) => v[k] !== x).map(([k, x]) => `${k}=${v[k]} (want ${x})`);
+              if (!a) bad.push("no audio track");
+              if (size > 25165824) bad.push(`size ${size} over 24 MiB`);
+              const info = `${v.codec_name} ${v.width}x${v.height} ${v.pix_fmt} r=${v.r_frame_rate} avg=${v.avg_frame_rate} ${Number(p.format.duration).toFixed(2)}s ${(size / 1048576).toFixed(1)} MB`;
+              if (bad.length) { console.log(`::error::${file}: ${bad.join("; ")} [${info}]`); process.exit(1); }
+              console.log(`::notice::${file}: ${info}`);
+            ' "$f"
             test -s "$(dirname "$f")/poster.jpg" || { echo "::error::no poster for $f"; exit 1; }
-            [ "$(stat -c %s "$f")" -le 25165824 ] || { echo "::error::$f is over 24 MiB, too big for a KV value"; exit 1; }
           done
       - uses: actions/upload-artifact@v4
         with:
