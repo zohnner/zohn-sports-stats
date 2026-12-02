@@ -1,0 +1,370 @@
+{
+ "facts": [
+  {
+   "key": "hubbard_carries",
+   "value": 25,
+   "label": "Chuba Hubbard carries at Tampa Bay, Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "hubbard_rush_yds",
+   "value": 198,
+   "label": "Chuba Hubbard rushing yards at Tampa Bay, Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "hubbard_rush_td",
+   "value": 3,
+   "label": "Chuba Hubbard rushing touchdowns at Tampa Bay, Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "final_car",
+   "value": 38,
+   "label": "Panthers points at Tampa Bay, Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "final_tb",
+   "value": 20,
+   "label": "Buccaneers points vs Carolina, Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "hubbard_prev_best",
+   "value": 153,
+   "label": "Chuba Hubbard previous career-high rushing yards in a game (2024 season), per nflverse weekly player files 2021-2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv"
+  },
+  {
+   "key": "hubbard_prev_td_max",
+   "value": 2,
+   "label": "Chuba Hubbard previous career-high rushing touchdowns in a game, per nflverse weekly player files 2021-2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hubbard_prev_games",
+   "value": 88,
+   "label": "Chuba Hubbard games before Week 12 of 2026 in nflverse weekly player files (all game types, 2021-2026)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "history_start",
+   "value": 1999,
+   "label": "First season in nflverse weekly player files (stats_player_week_1999.csv through stats_player_week_2026.csv)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_1999.csv"
+  },
+  {
+   "key": "games_198_3_reg",
+   "value": 25,
+   "label": "Regular-season player games with 198+ rushing yards and 3+ rushing TDs, 1999 through 2026 Week 12, computed from nflverse stats_player_week_1999.csv through stats_player_week_2026.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "games_198_3_since_2024",
+   "value": 5,
+   "label": "Player games (all types) with 198+ rushing yards and 3+ rushing TDs since the start of the 2024 season: Taylor 2024 W16, Taylor 2025 W10, Henry 2025 W17, Gibbs 2026 W12, Hubbard 2026 W12, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "games_198_3_week12",
+   "value": 2,
+   "label": "Player games with 198+ rushing yards and 3+ rushing TDs in 2026 Week 12 (Gibbs, Hubbard), per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "weeks_with_two",
+   "value": 2,
+   "label": "Weeks since 1999 with 2 player games of 198+ rushing yards and 3+ rushing TDs (2007 Week 6, 2026 Week 12), per nflverse weekly player files",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2007.csv"
+  },
+  {
+   "key": "gibbs_rush_yds",
+   "value": 205,
+   "label": "Jahmyr Gibbs rushing yards vs Chicago, 2026 Week 12, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "gibbs_rush_td",
+   "value": 3,
+   "label": "Jahmyr Gibbs rushing touchdowns vs Chicago, 2026 Week 12, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "peterson_2007_yds",
+   "value": 224,
+   "label": "Adrian Peterson rushing yards, 2007 Week 6, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2007.csv"
+  },
+  {
+   "key": "peterson_2007_td",
+   "value": 3,
+   "label": "Adrian Peterson rushing touchdowns, 2007 Week 6, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2007.csv"
+  },
+  {
+   "key": "tomlinson_2007_yds",
+   "value": 198,
+   "label": "LaDainian Tomlinson rushing yards, 2007 Week 6, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2007.csv"
+  },
+  {
+   "key": "tomlinson_2007_td",
+   "value": 4,
+   "label": "LaDainian Tomlinson rushing touchdowns, 2007 Week 6, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2007.csv"
+  },
+  {
+   "key": "hubbard_season_rank",
+   "value": 2,
+   "label": "Rank of Hubbard 198 among single-game rushing totals in 2026 regular season (behind Gibbs 205), per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "car_rank_since_1999",
+   "value": 4,
+   "label": "Rank of Hubbard 198 among Carolina single-game rushing totals since 1999 (behind Williams 210 in 2012, Stewart 206 in 2009, Dowdle 206 in 2025), per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hubbard_season_yds",
+   "value": 1029,
+   "label": "Chuba Hubbard 2026 rushing yards through Week 12, sum of nflverse weekly rows",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hubbard_season_td",
+   "value": 12,
+   "label": "Chuba Hubbard 2026 rushing touchdowns through Week 12, sum of nflverse weekly rows",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hubbard_games",
+   "value": 11,
+   "label": "Chuba Hubbard 2026 games played through Week 12, per nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w1",
+   "value": 49,
+   "label": "Hubbard rushing yards Week 1",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w2",
+   "value": 53,
+   "label": "Hubbard rushing yards Week 2",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w3",
+   "value": 82,
+   "label": "Hubbard rushing yards Week 3",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w4",
+   "value": 122,
+   "label": "Hubbard rushing yards Week 4",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w6",
+   "value": 120,
+   "label": "Hubbard rushing yards Week 6 and Week 11",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w7",
+   "value": 33,
+   "label": "Hubbard rushing yards Week 7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w8",
+   "value": 81,
+   "label": "Hubbard rushing yards Week 8",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w9",
+   "value": 79,
+   "label": "Hubbard rushing yards Week 9",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "hub_w10",
+   "value": 92,
+   "label": "Hubbard rushing yards Week 10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "score_10_0",
+   "value": 10,
+   "label": "Carolina points after Hubbard 3-yard TD (10-0), scoring plays",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "score_0",
+   "value": 0,
+   "label": "Tampa Bay points at 10-0; also Tampa points in Carolina 14-0 stretch",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "score_24",
+   "value": 24,
+   "label": "Carolina points after Hubbard 2-yard TD (24-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "score_14",
+   "value": 14,
+   "label": "Tampa Bay points after Irving 69-yard TD (17-14); Carolina 14-0 stretch (Hubbard 2-yd, Coker 15-yd TDs)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "score_17",
+   "value": 17,
+   "label": "Carolina points at halftime and after Irving TD (17-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "irving_long",
+   "value": 69,
+   "label": "Bucky Irving touchdown run length, 3rd quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "hubbard_td2_len",
+   "value": 2,
+   "label": "Hubbard 2nd touchdown run length (yards)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "car_yards",
+   "value": 494,
+   "label": "Carolina total yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "car_ypp",
+   "value": 8.5,
+   "label": "Carolina yards per play",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "car_rush_yds",
+   "value": 195,
+   "label": "Carolina team rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "young_cmp",
+   "value": 22,
+   "label": "Bryce Young completions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "young_att",
+   "value": 29,
+   "label": "Bryce Young attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "young_yds",
+   "value": 304,
+   "label": "Bryce Young passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "young_td",
+   "value": 2,
+   "label": "Bryce Young passing touchdowns",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "coker_rec",
+   "value": 6,
+   "label": "Jalen Coker receptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "coker_yds",
+   "value": 162,
+   "label": "Jalen Coker receiving yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "irving_yds",
+   "value": 144,
+   "label": "Bucky Irving rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "irving_td",
+   "value": 2,
+   "label": "Bucky Irving rushing touchdowns",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "mayfield_int",
+   "value": 2,
+   "label": "Baker Mayfield interceptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "mayfield_sacked",
+   "value": 6,
+   "label": "Times Baker Mayfield was sacked",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "car_wins",
+   "value": 6,
+   "label": "Panthers wins after Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "car_losses",
+   "value": 5,
+   "label": "Panthers losses after Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "car_road_w",
+   "value": 4,
+   "label": "Panthers road wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "car_road_l",
+   "value": 2,
+   "label": "Panthers road losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "tb_wins",
+   "value": 3,
+   "label": "Buccaneers wins after Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "tb_losses",
+   "value": 8,
+   "label": "Buccaneers losses after Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "tb_home_w",
+   "value": 1,
+   "label": "Buccaneers home wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  },
+  {
+   "key": "tb_home_l",
+   "value": 5,
+   "label": "Buccaneers home losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873094"
+  }
+ ]
+}
