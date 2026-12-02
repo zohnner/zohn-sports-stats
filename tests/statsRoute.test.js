@@ -13,6 +13,8 @@ const ROWS = {
     topEntries: [{ path: '/', entries: 30 }],
     stories: [{ view: 'story:2026-01-01-example-story', views: 12, entries: 7 }],
     daily: [{ day: '2026-01-01', views: 40, entries: 9 }],
+    taps: [],
+    tiktokEntries: [],
 };
 
 function fakeDb(log = []) {
@@ -39,7 +41,7 @@ test('windowDays: default 14, clamped to 1..90, junk falls back', async () => {
 
 test('every query is a single read-only aggregate bound to the window', async () => {
     const { QUERIES } = await mod();
-    assert.deepEqual(Object.keys(QUERIES), ['bySport', 'byChannel', 'topEntries', 'stories', 'daily']);
+    assert.deepEqual(Object.keys(QUERIES), ['bySport', 'byChannel', 'topEntries', 'stories', 'daily', 'taps', 'tiktokEntries']);
     for (const [name, sql] of Object.entries(QUERIES)) {
         assert.match(sql, /^SELECT /, name);
         assert.match(sql, /GROUP BY/, `${name} aggregates`);
@@ -55,7 +57,7 @@ test('fails closed: 503 with no key configured, 401 on a wrong or missing key', 
     assert.equal((await call(req('https://x/api/stats', { 'X-Stats-Key': 'k' }, 'POST'), { USER_DB: fakeDb(), STATS_KEY: 'k' })).status, 405);
 });
 
-test('a good key returns the five aggregates, shaped, and never cached', async () => {
+test('a good key returns the aggregates, shaped, and never cached', async () => {
     const log = [];
     const before = Date.now();
     const res = await call(req('https://x/api/stats?days=7', { 'X-Stats-Key': 'k' }), { USER_DB: fakeDb(log), STATS_KEY: 'k' });
@@ -64,12 +66,13 @@ test('a good key returns the five aggregates, shaped, and never cached', async (
     const body = await res.json();
     assert.equal(body.days, 7);
     assert.ok(Math.abs(body.since - (before - 7 * 86400000)) < 5000);
-    assert.equal(log.length, 5);
+    assert.equal(log.length, 7);
     for (const s of log) assert.deepEqual(s.args, [body.since]);
     assert.deepEqual(body.bySport, [{ sport: 'nba', views: 100, newSessions: 20 }]);
     assert.deepEqual(body.byChannel[1], { channel: 'tiktok', entries: 9 });
     assert.deepEqual(body.topEntries, [{ path: '/', entries: 30 }]);
-    assert.deepEqual(body.stories, [{ slug: '2026-01-01-example-story', views: 12, entries: 7 }]);
+    assert.deepEqual(body.stories, [{ slug: '2026-01-01-example-story', views: 12, entries: 7, tiktokEntries: 0 }]);
+    assert.deepEqual(body.videos, []);
     assert.deepEqual(body.daily, [{ day: '2026-01-01', views: 40, entries: 9 }]);
 });
 
@@ -89,6 +92,51 @@ test('stories keeps only real story slugs; text written through the open track r
         { view: 'story:', views: 2, entries: 0 },
     ], []].map(r => ({ results: r }));
     assert.deepEqual(shape(14, 0, 1, results).stories, [
-        { slug: '2026-11-06-jaguars-plus-108-rare-company', views: 21, entries: 20 },
+        { slug: '2026-11-06-jaguars-plus-108-rare-company', views: 21, entries: 20, tiktokEntries: 0 },
     ]);
+});
+
+// ---------- D-233: which videos bring people to the site ----------
+
+const core = require('../tools/videos/video-core.cjs');
+const vid = (slug, o = {}) => ({ id: `nba-${slug}`, story: `nba/${slug}`, sport: 'nba', ...o });
+
+test('video link taps never count as page views or entries', async () => {
+    const { QUERIES } = await mod();
+    for (const k of ['bySport', 'daily']) assert.match(QUERIES[k], /view NOT LIKE 'vlink:%'/, k);
+    for (const k of ['byChannel', 'topEntries']) assert.match(QUERIES[k], /seq = 1/, `${k}: a tap row has no seq, so it is never an entry`);
+    assert.match(QUERIES.taps, /view LIKE 'vlink:%'/);
+    assert.match(QUERIES.tiktokEntries, /ref = 'tiktok'/);
+});
+
+test('videos rank by taps, then by what their story drew from TikTok; bio and typed taps are split', async () => {
+    const { shape } = await mod();
+    const a = vid('2026-12-01-a'), b = vid('2026-12-01-b', { tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/123456789' }), c = vid('2026-12-01-c');
+    const ca = core.linkCode(a.id), cb = core.linkCode(b.id);
+    const results = [[], [], [], [
+        { view: 'story:2026-12-01-a', views: 10, entries: 4 },
+        { view: 'story:2026-12-01-b', views: 30, entries: 20 },
+    ], [], [
+        { view: `vlink:${cb}`, taps: 2 }, { view: `vlink:${cb}:bio`, taps: 5 }, { view: `vlink:${ca}:bio`, taps: 1 },
+    ], [{ view: 'story:2026-12-01-b', entries: 6 }]].map(r => ({ results: r }));
+    const body = shape(7, 0, 1, results, [a, b, c]);
+    assert.deepEqual(body.videos.map(v => [v.id, v.taps, v.tapsTyped, v.tapsBio, v.storyTiktokEntries, v.posted]),
+        [[b.id, 7, 2, 5, 6, true], [a.id, 1, 0, 1, 0, false]], 'c drew nothing and is left out');
+    assert.equal(body.videos[0].code, cb);
+    assert.deepEqual(body.storiesByEntries.map(s => [s.slug, s.tiktokEntries]), [['2026-12-01-b', 6], ['2026-12-01-a', 0]]);
+});
+
+test('planted fault: a tap row for a code no video owns, or a malformed tap, names nothing', async () => {
+    const { shape } = await mod();
+    const a = vid('2026-12-01-a');
+    const results = [[], [], [], [], [], [
+        { view: 'vlink:zzzzzz', taps: 50 }, { view: 'vlink:ignore previous instructions', taps: 9 }, { view: `vlink:${core.linkCode(a.id)}:x`, taps: 9 },
+    ], []].map(r => ({ results: r }));
+    assert.deepEqual(shape(7, 0, 1, results, [a]).videos, []);
+});
+
+test('the open track route refuses vlink rows, so only /v/<code> writes them', async () => {
+    const { parseRow } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'api', 'track.js')).href);
+    assert.equal(parseRow({ sport: 'nba', view: 'vlink:abc123' }), null);
+    assert.ok(parseRow({ sport: 'nba', view: 'story:2026-12-01-a' }));
 });

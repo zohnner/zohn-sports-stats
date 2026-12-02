@@ -178,7 +178,7 @@ test('Videos is in the home nav, the mobile menu and the footer', () => {
     assert.match(read('index.html'), /<footer class="site-footer"[\s\S]*href="\/videos"/);
 });
 
-test('/follow: follow buttons first, posted videos link to TikTok in the same tab, no player', () => {
+test('/follow: follow buttons first, every video card reads its story through the short link, no player', () => {
     const F = loadEsm('functions/follow.js', ['renderFollowPage', 'onRequestGet'], { publicVideos: async () => [] });
     const list = rail.publicList([
         meta({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7581234567890123456' }),
@@ -189,8 +189,9 @@ test('/follow: follow buttons first, posted videos link to TikTok in the same ta
     assert.ok(follow > 0 && follow < html.indexOf('Latest videos'));
     assert.match(html, /href="https:\/\/www\.tiktok\.com\/@sportstrata"/);
     assert.doesNotMatch(html, /checkthetape|Check the Tape/i, 'Check the Tape is a separate project, never linked from SportStrata');
-    assert.match(html, /href="https:\/\/www\.tiktok\.com\/@sportstrata\/video\/7581234567890123456\?utm_source=sportstrata&amp;utm_medium=follow" data-out="clip"/);
-    assert.match(html, /href="\/videos\/nba-unposted"/, 'an unposted video goes to its watch page');
+    assert.match(html, /href="\/v\/[0-9a-z]{6}\?from=bio" rel="nofollow"/, 'a card counts its tap, then opens the story (D-233)');
+    assert.doesNotMatch(html, /tiktok\.com\/@sportstrata\/video\//, 'a visitor from TikTok is not sent straight back to it');
+    assert.match(html, /Read the story/);
     assert.match(html, /data-newsletter-source="follow"/);
     assert.match(html, /href="\/videos\?utm_source=tiktok/);
     assert.doesNotMatch(html, /<(video|iframe|embed|object)\b/);

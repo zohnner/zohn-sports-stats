@@ -252,9 +252,10 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const accent = tc ? readableAccent(tc.primary, tc.secondary) : readableAccent(meta.accent || ICE, null);
     const raw = script ? script.beats : autoBeats(meta, body, teamName);
     const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
-    const url = `sportstrata.cc${storyCore.storyUrl(slug, sport)}`;
+    const id = `${sport}-${slug}`.slice(0, 97);
+    const url = core.linkUrl(id);
     const plan = {
-        id: `${sport}-${slug}`.slice(0, 97),
+        id,
         sport, story: `${sport}/${slug}`, scripted: !!script,
         eyebrow: storyCore.storyEyebrow(meta, sport),
         title: String(meta.title), date: String(meta.date),

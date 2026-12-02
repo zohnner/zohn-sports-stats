@@ -6,6 +6,8 @@
 // browser from /media/videos.json; tests/videoRail.test.js fails if the two
 // render differently.
 
+const core = require('./video-core.cjs');
+
 const SPORT_LABEL = { nfl: 'NFL', ncaaf: 'NCAAF', nba: 'NBA', ncaab: 'NCAAB', mlb: 'MLB', wnba: 'WNBA' };
 const ID_RE = /^[a-z0-9][a-z0-9-]{2,96}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -76,16 +78,17 @@ function watchHref(v) {
 }
 
 // One card: poster, sport and date, title. Links to the watch page; with
-// `tiktok` (the /follow page, opened from inside TikTok) a posted video
-// links to its TikTok post instead, in the same tab.
+// `tiktok` (the /follow page, opened from inside TikTok, so the visitor has
+// usually just watched it) it links to the story through the video's short
+// link, which counts the tap for that video (D-233, functions/v/[code].js).
 function cardHtml(v, { tiktok = false } = {}) {
-    const out = tiktok && v.tiktokUrl;
-    const href = out ? `${v.tiktokUrl}?utm_source=sportstrata&utm_medium=follow` : watchHref(v);
-    return `<li class="vrail-item"><a class="vrail-card" href="${esc(href)}"${out ? ' data-out="clip"' : ''}>` +
+    const viaLink = tiktok && v.story;
+    const href = viaLink ? `/v/${core.linkCode(v.id)}?from=bio` : watchHref(v);
+    return `<li class="vrail-item"><a class="vrail-card" href="${esc(href)}"${viaLink ? ' rel="nofollow"' : ''}>` +
         (v.poster ? `<img class="vrail-poster" src="/media/${esc(v.id)}.jpg" alt="" loading="lazy" width="270" height="480">` : '<span class="vrail-poster vrail-poster--none"></span>') +
         `<span class="vrail-meta">${esc(SPORT_LABEL[v.sport])} · <time datetime="${esc(v.date)}">${esc(prettyDate(v.date))}</time></span>` +
         `<span class="vrail-title">${esc(v.title)}</span>` +
-        (out ? '<span class="vrail-go">Watch on TikTok</span>' : '') +
+        (viaLink ? '<span class="vrail-go">Read the story</span>' : '') +
         `</a></li>`;
 }
 

@@ -15,7 +15,8 @@ export const REF_BUCKETS = new Set(['direct', 'internal', 'google', 'search', 'r
 const PATH_RE = /^\/[A-Za-z0-9/_.-]{0,63}$/;
 
 export function parseRow(body) {
-    if (!body || !VALID_SPORTS.has(body.sport) || typeof body.view !== 'string' || !body.view || body.view.length > 64) {
+    // "vlink:" rows are video link taps, written only by functions/v/[code].js (D-233).
+    if (!body || !VALID_SPORTS.has(body.sport) || typeof body.view !== 'string' || !body.view || body.view.length > 64 || body.view.startsWith('vlink:')) {
         return null;
     }
     const seq = Number.isInteger(body.seq) && body.seq >= 1 && body.seq <= 999 ? body.seq : null;

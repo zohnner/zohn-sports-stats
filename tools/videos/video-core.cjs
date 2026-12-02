@@ -48,6 +48,18 @@ function validateMeta(m) {
     return errs;
 }
 
+// The short link a video carries on its end card and in its caption (D-233):
+// sportstrata.cc/v/<code>. TikTok captions aren't links, so the link has to be
+// short enough to type. The code is computed from the id (FNV-1a, 6 base-36
+// characters), so nothing is stored and every existing video already has one.
+const LINK_CODE_RE = /^[0-9a-z]{6}$/;
+function linkCode(id) {
+    let h = 0x811c9dc5;
+    for (const ch of String(id)) { h ^= ch.charCodeAt(0); h = Math.imul(h, 0x01000193) >>> 0; }
+    return (h % 2176782336).toString(36).padStart(6, '0');
+}
+const linkUrl = id => `sportstrata.cc/v/${linkCode(id)}`;
+
 function isPublic(m) {
     return !!m && m.kind === 'data' && m.visibility === 'public' && m.status !== 'archived' && validateMeta(m).length === 0;
 }
@@ -84,5 +96,5 @@ function esc(s) {
 module.exports = {
     ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS,
     INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed, expired,
-    esc,
+    esc, LINK_CODE_RE, linkCode, linkUrl,
 };

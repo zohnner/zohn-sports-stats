@@ -53,7 +53,11 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
    - Channels in rank order, and any channel that moved rank.
    - The five top entry pages and the five top stories, checked against the index or sitemap as above.
    - Sports in rank order by new sessions.
-7. **Monday only: the line for Muse.** Over the 14-day window, which story sports and which angle types (the `Angle type:` line in each story's PR body, 1 to 5) rank highest by entries. One line, ranks only, signed. Muse reads it when choosing among angles that already hold up.
+7. **Monday only: what worked last week** (D-233). Read `GET /api/stats?days=7` as well, and write the **For the desks** section:
+   - **Videos**, from `videos`: the top five by `taps` (people who followed a video's short link, typed from the video or tapped on `/follow`), then by `storyTiktokEntries`. A video's `id` is `<sport>-<story slug>`; name it by its story, under the naming rule above. Say which of them were posted (`posted`); an unposted video can only draw taps from `/follow`.
+   - **Stories**, from `storiesByEntries`: the top five by entries, noting the ones TikTok brought in (`tiktokEntries`).
+   - **Angles**: over the 14-day window, which story sports and which angle types (the `Angle type:` line in each story's PR body, 1 to 5) rank highest by entries.
+   Ranks only, never counts: the issue is public. Muse and the story desk read this section when choosing among angles that already hold up. A week with no taps at all says so in one line; that is a finding, not a gap.
 8. **Post the brief** as one comment (format below), signed `**Desk run**`.
 9. **Report** in the final message: the brief's text, then the raw counts behind the numbers section, what could not be read and why, and how long the run took.
 
@@ -84,8 +88,10 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 - Top entry pages: <list>
 - Top stories: <list>
 
-### For Muse (Mondays)
-<one line>
+### For the desks (Mondays)
+- Videos: <top five, ranked, posted or not>
+- Stories: <top five by entries, TikTok-led ones marked>
+- Angles: <sports and angle types, ranked>
 ```
 
 "Up" and "down" mean more than a quarter above or below the average; anything closer is flat. Leave a section's heading in with "Not available: <reason>" when its source could not be read.
@@ -96,4 +102,4 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 - Muse's chat reports and the other routines' final messages. A run that did its job and left nothing on GitHub looks the same as one that never started. The story desk is the exception: its run log (D-232) leaves a trace every run.
 - Hidden videos. The public video list can't tell a video the owner hid from one that never rendered; the studio's full list needs `ADMIN_KEY`, which this run doesn't have.
 - Who a visitor is, or whether a visit was a person. `page_views` holds no identifier, and rows before D-202 (2026-11-15) include the audit tools' own browser visits.
-- TikTok. Its visits read as direct or search until the profile can carry a link with `?utm_source=tiktok`, and this run does not try to measure them (owner decision 2026-11-15).
+- TikTok itself: views, likes and follows per post. A caption isn't a link, so only people who type a video's short link or tap through the bio page reach the site, and those are what `videos` counts (D-233). A TikTok visit that skips both still reads as direct or search.
