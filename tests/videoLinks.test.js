@@ -47,7 +47,6 @@ test('a link code is 6 lowercase base-36 characters, the same every time', () =>
     assert.match(c, core.LINK_CODE_RE);
     assert.equal(core.linkCode(V.id), c);
     assert.notEqual(core.linkCode(`${V.id}x`), c);
-    assert.equal(core.linkUrl(V.id), `sportstrata.cc/v/${c}`);
 });
 
 test('no two published stories share a link code', () => {
@@ -61,13 +60,37 @@ test('no two published stories share a link code', () => {
     }
 });
 
-test('a new render puts the short link on the end card and in the caption', () => {
+const URLISH = /https?:\/\/|www\.|sportstrata\.cc|\/v\/[0-9a-z]{6}/i;
+
+test('no video carries a link: not in any caption, not on any end card', () => {
     const plan = require('../tools/videos/video-plan.cjs');
-    const s = publishedStories(ROOT)[0];
-    const p = plan.planForStory(s.sport, s.slug, ROOT);
-    assert.equal(p.url, core.linkUrl(p.id));
-    assert.ok(plan.planMeta(p).caption.includes(core.linkUrl(p.id)));
-    assert.match(fs.readFileSync(path.join(ROOT, 'tools', 'videos', 'template.html'), 'utf8'), /mk\('div', 'u', P\.url\)/);
+    for (const s of publishedStories(ROOT)) {
+        let p;
+        try { p = plan.planForStory(s.sport, s.slug, ROOT); } catch (_) { continue; }
+        assert.doesNotMatch(plan.planMeta(p).caption, URLISH, s.id);
+        assert.doesNotMatch(JSON.stringify(p.beats), URLISH, s.id);
+        assert.equal(p.cta, 'Link in bio');
+    }
+    const tpl = fs.readFileSync(path.join(ROOT, 'tools', 'videos', 'template.html'), 'utf8');
+    assert.match(tpl, /mk\('div', 'u', P\.cta\)/);
+    assert.doesNotMatch(tpl, /P\.url/);
+});
+
+test('planted fault: a script with a link or web address anywhere is refused', () => {
+    const plan = require('../tools/videos/video-plan.cjs');
+    const s = publishedStories(ROOT).find(x => fs.existsSync(path.join(ROOT, 'content', 'videos', x.sport, `${x.slug}.json`)));
+    assert.ok(s, 'a published story with a script');
+    const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const script = JSON.parse(read(`content/videos/${s.sport}/${s.slug}.json`));
+    const story = read(`content/${s.sport}/stories/${s.slug}.md`);
+    const facts = JSON.parse(read(`content/${s.sport}/stories/${s.slug}.facts.json`));
+    assert.deepEqual(plan.checkScript(script, story, facts, s.sport), []);
+    for (const bad of ['Read it at sportstrata.cc', 'https://example.com', 'www.example.com']) {
+        const caption = plan.checkScript({ ...script, caption: bad }, story, facts, s.sport);
+        assert.match(caption.join(' '), /no links/, bad);
+        const beats = [{ ...script.beats[0], text: bad }, ...script.beats.slice(1)];
+        assert.match(plan.checkScript({ ...script, beats }, story, facts, s.sport).join(' '), /no links/, bad);
+    }
 });
 
 test('a tap is logged once, then forwards to the story tagged as a TikTok visit', async () => {

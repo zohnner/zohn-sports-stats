@@ -182,7 +182,8 @@ test('a scripted plan uses the script, its team color and a source line', () => 
     assert.deepEqual(plan.beats.map(b => b.type), ['hook', 'stat', 'bars', 'text', 'rank', 'outro']);
     assert.equal(plan.accent, '#4B92DB');
     assert.match(plan.source, /^Data: ESPN/);
-    assert.match(videoPlan.planMeta(plan).caption, /half the league rate[\s\S]*sportstrata\.cc\/v\/[0-9a-z]{6}\b/);
+    assert.match(videoPlan.planMeta(plan).caption, /^The Titans' offense is scoring at half the league rate[\s\S]*#sportstrata$/);
+    assert.doesNotMatch(videoPlan.planMeta(plan).caption, /sportstrata\.cc|https?:/, 'no link in a TikTok caption (D-233)');
     for (let i = 1; i < plan.beats.length; i++) assert.equal(plan.beats[i].start, plan.beats[i - 1].end, 'beats are back to back');
 });
 
@@ -395,7 +396,7 @@ test('cut-clip helpers: times, wrapping, ids, filter escaping', () => {
 
 test('pickStale: re-render only a ready video older than its script (D-229)', () => {
     const stories = ['a', 'b', 'c', 'd', 'e'].map(id => ({ id, sport: 'nfl', slug: id }));
-    const cap = 'T\n\nFull breakdown: sportstrata.cc/v/abc123';
+    const cap = 'T\n\n#nfl #sportsstats #sportstrata';
     const videos = [
         { id: 'a', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: cap },
         { id: 'b', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: cap },
@@ -408,13 +409,13 @@ test('pickStale: re-render only a ready video older than its script (D-229)', ()
     assert.deepEqual(pickStale(stories, videos, s => times[s.id], { max: 0 }), []);
 });
 
-test('pickStale: a ready video made before short links is redone once; a posted one never (D-233)', () => {
+test('pickStale: a ready video whose caption carries a URL is redone once; a posted one never (D-233)', () => {
     const stories = ['a', 'b', 'c'].map(id => ({ id, sport: 'nfl', slug: id }));
     const old = 'T\n\nFull breakdown: sportstrata.cc/nfl/stories/2026-12-01-x';
     const videos = [
         { id: 'a', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: old },
         { id: 'b', status: 'posted', uploadedAt: '2026-12-01T10:00:00Z', caption: old },
-        { id: 'c', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: 'T sportstrata.cc/v/abc123' },
+        { id: 'c', status: 'ready', uploadedAt: '2026-12-01T10:00:00Z', caption: 'T\n\n#nfl #sportstrata' },
     ];
     assert.deepEqual(pickStale(stories, videos, () => null, { max: 6 }).map(s => s.id), ['a']);
 });

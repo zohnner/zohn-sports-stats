@@ -190,9 +190,14 @@ function scriptText(script) {
 }
 
 // Problems with a script, as strings. Empty means it may render.
+// A web address or domain, anywhere in a script. TikTok holds back posts that
+// carry links (D-233), so a script may not put one on screen or in the caption.
+const URL_RE = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:cc|com|net|org|io|co|tv|app|ly|gg|me)\b/i;
+
 function checkScript(script, storyText, factsDoc, sport) {
     const shape = scriptShapeProblems(script);
     if (shape.length) return shape;
+    if (URL_RE.test(scriptText(script))) return ['no links or web addresses in a video script: TikTok holds back posts that carry them'];
     const story = storyCore.parseStory(storyText);
     const found = storyCore.checkStory({ meta: story.meta, body: scriptText(script) }, factsDoc, '', sport)
         .filter(p => p.where === 'body');
@@ -253,16 +258,18 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const raw = script ? script.beats : autoBeats(meta, body, teamName);
     const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
     const id = `${sport}-${slug}`.slice(0, 97);
-    const url = core.linkUrl(id);
+    // No URL anywhere in a TikTok post (D-233): TikTok holds back posts that
+    // carry links. The end card points to the bio; /follow does the rest.
+    const cta = 'Link in bio';
     const plan = {
         id,
         sport, story: `${sport}/${slug}`, scripted: !!script,
         eyebrow: storyCore.storyEyebrow(meta, sport),
         title: String(meta.title), date: String(meta.date),
         team, teamName, teams, accent, onAccent: onAccent(accent),
-        source: sourceLine(factsDoc), url, beats,
+        source: sourceLine(factsDoc), cta, beats,
         durationSec: beats[beats.length - 1].end,
-        caption: script && script.caption ? `${script.caption}\n\nFull breakdown: ${url}` : null,
+        caption: script && script.caption ? script.caption : null,
     };
     if (plan.durationSec > LIMITS.maxSeconds) throw new Error(`${plan.id}: runs ${plan.durationSec}s, over ${LIMITS.maxSeconds}s; cut a beat`);
     return plan;
@@ -273,7 +280,7 @@ function planMeta(plan) {
     return {
         id: plan.id, kind: 'data', visibility: 'public', status: 'ready',
         title: plan.title,
-        caption: `${plan.caption || `${plan.title}\n\nFull breakdown: ${plan.url}`}\n\n${tags.join(' ')}`,
+        caption: `${plan.caption || plan.title}\n\n${tags.join(' ')}`,
         sport: plan.sport, date: plan.date, story: plan.story,
         teams: plan.teams.filter(t => /^[A-Z0-9]{2,5}$/.test(t)),
         durationSec: plan.durationSec, width: 1080, height: 1920,

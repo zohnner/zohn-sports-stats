@@ -38,7 +38,7 @@ The limits that matter, and what the code does about each:
 
 ## Daily use
 
-- **Download for posting:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption. Each caption ends with the video's short link (`sportstrata.cc/v/<code>`, D-233), also shown on the end card: it's how a viewer gets from that video to its story, and each tap is counted per video in `/api/stats`.
+- **Download for posting:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption. Captions and videos carry no link (D-233): TikTok holds back posts with links. The end card says "Link in bio"; on `/follow` each video's card opens its story through `/v/<code>?from=bio`, so `/api/stats` counts the readers each video brought.
 - **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the video is deleted 60 days after its date (download it first if you want to keep a copy).
 - **Sound:** data videos have a silent track on purpose. Add a sound from TikTok's library when posting; it's licensed there.
 - **On the site:** a new video shows on its story page and in the rails within about 5 minutes of upload, with nothing to do. Google finds it through `/videos/sitemap.xml`.
