@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-02T19:00:59.243Z",
+  "ranAt": "2026-12-02T19:10:55.768Z",
   "dryRun": false,
-  "itemCount": 521,
+  "itemCount": 511,
   "watching": 35,
   "health": [
     {
@@ -121,60 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "los-angeles-rams|injury|2026-12-02",
-      "firedAt": "2026-12-02T19:00:59.243Z",
-      "update": true,
+      "id": "joe-burrow|injury|2026-12-02",
+      "firedAt": "2026-12-02T19:10:55.768Z",
+      "update": false,
       "entity": {
-        "name": "Los Angeles Rams",
-        "kind": "team",
+        "name": "Joe Burrow",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "LAR",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Kenneth Walker officially off injury report, set to return vs. Rams",
+      "headline": "Joe Burrow practicing Wednesday, Tee Higgins is not",
       "sourceFamilies": [
-        "cbs",
-        "espn",
         "google_news",
         "yahoo"
       ],
-      "sourceCount": 4,
-      "mentionCount": 4,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-02T18:34:33.000Z",
-      "score": 39,
+      "firstSeenAt": "2026-12-02T18:43:55.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "yahoo",
-          "title": "Kenneth Walker officially off injury report, set to return vs. Rams",
-          "url": "https://sports.yahoo.com/nfl/articles/kenneth-walker-officially-off-injury-183433398.html",
-          "at": "2026-12-02T18:34:33.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
-          "url": "https://www.espn.com/nfl/story/_/id/50665918/chiefs-rb-kenneth-walker-return-rams",
-          "at": "2026-12-02T18:46:39.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Colorado State fires Jim Mora: Rams terminate coach for cause for 'pattern of unprofessional conduct'",
-          "url": "https://www.cbssports.com/college-football/news/jim-mora-fired-colorado-state-football-coach/",
-          "at": "2026-12-02T18:51:47.000Z"
+          "title": "Joe Burrow practicing Wednesday, Tee Higgins is not",
+          "url": "https://sports.yahoo.com/nfl/articles/joe-burrow-practicing-wednesday-tee-184355392.html",
+          "at": "2026-12-02T18:43:55.000Z"
         },
         {
           "family": "google_news",
-          "title": "Rams Linked to $31 Million Puka Nacua Decision Amid Trade Buzz - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNaWdEbmFfaUl5al9aUXdVMDRVT3VNMFhmVXpiSUNBYllEb2dkTVUwWE5tcnM0aGIxX1c2bEYxbmx5RElqRlRscklRbmlWaS1HVERGQ2J3eWZiMzQtSV8zaVExWWFIaU1raWpWVFo3Y3hsaUNxYTVQc190VURjNmFyZ0wwVWxQRmJ2RkFKYW5TVGZPOGVVWGxmcjlPb1J3djZyem1hemc1aU1pbklHX1prZG9HYw?oc=5",
-          "at": "2026-12-02T18:57:11.000Z"
+          "title": "Joe Burrow practicing Wednesday; NFL insider weighs in on ankle injury - Cincy Jungle",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPM0ZVLUxRVzVSTFVuOTVBM0Y3WFcteHFHVFlGZU9CTW9QU2pSNkxlekRVRkN6a2Zua1V5bUhzc1NJUHNfYW9hSE1PLU00cFBVaGV2N1hMeUY5dVBnMjhqN2VTc2xIMzcxaVQ1S0xTSExhTlVBaEpfLXI5UXBrX1BlUnVzR2IyaVpMVHNoS0gxckJJUQ?oc=5",
+          "at": "2026-12-02T18:55:14.000Z"
         }
       ],
       "searchHints": [
-        "Los Angeles Rams press conference",
-        "Los Angeles Rams injury",
-        "Los Angeles Rams locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow injury",
+        "Joe Burrow locker room"
       ]
     }
   ]
