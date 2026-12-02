@@ -19,7 +19,12 @@ intro_text="${QUEUE_INTRO:-Stories published this week, ready to post. Each comm
 # --force makes an existing label a success. Any other failure stops here with
 # GitHub's reason: `issue create --label` fails on a missing label, and a
 # swallowed error left the first video queue unfiled (2026-12-02).
-gh label create "$label" --force --color "${QUEUE_COLOR:-FBCA04}" \
+color="${QUEUE_COLOR:-FBCA04}"
+if ! [[ "$color" =~ ^[0-9A-Fa-f]{6}$ ]]; then
+  echo "QUEUE_COLOR must be 6 hex digits, got '$color' (quote it in YAML: 5319E7 unquoted is a number)" >&2
+  exit 1
+fi
+gh label create "$label" --force --color "$color" \
   --description "${QUEUE_DESC:-Weekly queue of stories to post (D-200)}" >/dev/null
 
 open=$(gh issue list --label "$label" --state open --limit 50 --json number,title \
