@@ -167,6 +167,8 @@ function mentions(items, watch, now, seen, liveWindows = []) {
                 entity: e.name, kind: e.kind || 'person', sport: e.sport || null, team: e.team || null, teamId: e.teamId || null,
                 family: it.family, event: event || (it.family === 'shows' ? 'appearance' : 'trending'),
                 at, id, title: it.title, url: it.url, show: it.show || null, fullShow: !!it.fullShow,
+                // A clip found only through its description may be about something else.
+                inTitle: e.re.test(it.title),
             });
         }
     }
@@ -249,7 +251,7 @@ function candidate(entity, event, ms, families, now, windowMs, update) {
         firstSeenAt: new Date(first[0].at).toISOString(),
         score,
         // Segment uploads before full-show VODs, newest first.
-        showUploads: showClips.map(m => ({ show: m.show, title: m.title, url: m.url, fullShow: m.fullShow })),
+        showUploads: showClips.map(m => ({ show: m.show, title: m.title, url: m.url, fullShow: m.fullShow, namesEntity: m.inTitle !== false })),
         sources: first.map(m => ({ family: m.family, title: m.title, url: m.url, at: new Date(m.at).toISOString() })),
         searchHints: [`${entity} press conference`, `${entity} ${event === 'appearance' ? 'interview' : event}`, `${entity} locker room`],
     };

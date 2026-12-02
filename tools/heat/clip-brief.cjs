@@ -31,7 +31,7 @@ const TIMEOUT_MS = 12000;
 
 // Strong: three or more independent source families, or a show segment exists
 // (the footage is already out there to cut).
-const isStrong = c => (c.sourceCount || 0) >= 3 || (c.showUploads || []).length > 0;
+const isStrong = c => (c.sourceCount || 0) >= 3 || (c.showUploads || []).some(u => u.namesEntity !== false);
 
 const norm = s => String(s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9 ]/g, '').replace(/\s+/g, ' ').trim();
 const num = v => { const n = parseFloat(String(v == null ? '' : v).replace(/,/g, '')); return Number.isFinite(n) ? n : 0; };
@@ -60,12 +60,17 @@ function whyLine(c) {
 
 // ---------- footage ----------
 
+// Only a clip whose title names the person is their footage. One that matched
+// through its description alone (a Heyward segment that mentions McCarthy) is
+// counted in `offTopic`, never linked.
 function footage(c) {
-    const uploads = (c.showUploads || []).slice(0, 3).map(u => ({
+    const all = c.showUploads || [];
+    const onTopic = all.filter(u => u.namesEntity !== false);
+    const uploads = onTopic.slice(0, 3).map(u => ({
         show: u.show, title: u.title, url: u.url,
         note: u.fullShow ? 'full show: find the moment in it' : 'segment upload',
     }));
-    return { uploads, search: uploads.length ? [] : (c.searchHints || []) };
+    return { uploads, search: uploads.length ? [] : (c.searchHints || []), offTopic: all.length - onTopic.length };
 }
 
 // ---------- stat line ----------
@@ -165,11 +170,14 @@ async function teamStat(fetchImpl, abbr, sport, teamId) {
     return { line: `${t.displayName || abbr}: ${pick('total')}${home}`, source: url };
 }
 
+// Coaches and owners aren't players: their stat is their team's record.
+const TEAM_KINDS = new Set(['coach', 'owner']);
+
 async function statLine(c, { fetchImpl = fetch, now = new Date() } = {}) {
     const e = c.entity || {};
     try {
         if (e.kind === 'team') return await teamStat(fetchImpl, e.team, e.sport, e.teamId);
-        if (e.kind === 'coach') return e.team ? await teamStat(fetchImpl, e.team, e.sport, e.teamId) : { reason: 'coach with no team in the watch list (add "team" to the entry to get its record)' };
+        if (TEAM_KINDS.has(e.kind)) return e.team ? await teamStat(fetchImpl, e.team, e.sport, e.teamId) : { reason: `${e.kind} with no team in the watch list (add "team" to the entry to get its record)` };
         return await playerStat(fetchImpl, e, now);
     } catch (err) {
         return { reason: `stat source didn't answer (${String(err && err.message || err).slice(0, 80)})` };
