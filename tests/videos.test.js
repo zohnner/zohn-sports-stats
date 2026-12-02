@@ -307,6 +307,18 @@ test('media route streams a public data video, with byte ranges', async () => {
     assert.equal((await media(env, `${DATA.id}.mp4`, { Range: 'bytes=500-' })).status, 416);
 });
 
+test('media route: ?download=1 saves a public video as a file, and still never serves a private one (D-234)', async () => {
+    const env = await seeded();
+    const { onRequest } = await fnImport('media/[[path]].js');
+    const get = name => onRequest({ request: new Request(`https://sportstrata.cc/media/${name}?download=1`), env, params: { path: [name] } });
+    const res = await get(`${DATA.id}.mp4`);
+    assert.equal(res.status, 200);
+    assert.equal(res.headers.get('Content-Disposition'), `attachment; filename="sportstrata-${DATA.id}.mp4"`);
+    assert.equal((await res.arrayBuffer()).byteLength, 100);
+    assert.equal((await media(env, `${DATA.id}.mp4`)).headers.get('Content-Disposition'), null, 'plays inline without the flag');
+    assert.equal((await get('private-data-video.mp4')).status, 404);
+});
+
 test('media route never serves a private video, even by exact id', async () => {
     const env = await seeded();
     assert.equal((await media(env, 'private-data-video.mp4')).status, 404);
