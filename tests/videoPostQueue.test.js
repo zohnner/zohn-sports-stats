@@ -142,6 +142,20 @@ test('a manual run can queue named videos: any date, ready ones only, junk ids d
     assert.doesNotMatch(wf, /run:[^\n]*inputs\.queue_ids/);
 });
 
+test('planted fault: a named video that isn\'t queued says why in a public annotation', () => {
+    const { explainIds, queueIds } = require('../tools/videos/render-missing.cjs');
+    const all = [
+        { id: 'nba-x', kind: 'data', date: '2026-11-01', status: 'ready', visibility: 'public', sport: 'nba', title: 'X', slug: 'x', caption: 'c' },
+        { id: 'ncaab-y', kind: 'data', date: '2026-11-25', status: 'posted', visibility: 'public', sport: 'ncaab', title: 'Y', slug: 'y', caption: 'c' },
+    ];
+    const ids = ['nba-x', 'ncaab-y', 'nfl-gone'];
+    const lines = explainIds(ids, queueIds(all, [], ids), ids.join(','));
+    assert.match(lines[0], /^::notice title=queue_ids::nba-x: queued$/);
+    assert.match(lines[1], /^::warning title=queue_ids::ncaab-y: not queued, status posted/);
+    assert.match(lines[2], /^::warning title=queue_ids::nfl-gone: no such video/);
+    assert.match(explainIds([], [], 'Blazers!')[0], /none of "Blazers!" looks like a video id/);
+});
+
 test('planted fault: the queue label color is a quoted hex string, never a YAML number', () => {
     const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
     const m = /QUEUE_COLOR:\s*(\S+)/.exec(wf);

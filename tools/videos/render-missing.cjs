@@ -21,6 +21,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const core = require('./video-core.cjs');
+const Q = require('./post-queue.cjs');
 const storyCore = require('../stories/story-core.cjs');
 const { execFileSync } = require('node:child_process');
 const { client, uploadDir, siteArg } = require('./upload.cjs');
@@ -174,12 +175,9 @@ async function main() {
     if (qi >= 0 && args[qi + 1]) {
         const ii = args.indexOf('--queue-ids');
         const ids = ii >= 0 ? parseIds(args[ii + 1]) : [];
-        if (ii >= 0) {
-            const unknown = ids.filter(id => !all.some(v => v.id === id));
-            unknown.forEach(id => console.error(`::warning::--queue-ids: no video ${id} in the studio`));
-        }
         const queue = ids.length ? queueIds(all, uploaded, ids)
             : args.includes('--queue-all') ? queueAll(all, uploaded, today) : uploaded;
+        if (ii >= 0) explainIds(ids, queue, args[ii + 1]).forEach(l => console.log(l));
         fs.writeFileSync(args[qi + 1], JSON.stringify(queue, null, 2));
     }
     if (failed) process.exitCode = 1;
@@ -207,6 +205,18 @@ function queueIds(all, uploaded, ids) {
     return ids.map(id => fresh.get(id) || byId.get(id)).filter(Boolean);
 }
 
+// One public annotation per named id, so a run that queues nothing says why
+// (the step log needs a sign-in to read).
+function explainIds(ids, found, raw) {
+    if (!ids.length) return [`::warning title=queue_ids::none of "${String(raw || '').slice(0, 200)}" looks like a video id`];
+    return ids.map(id => {
+        const m = found.find(v => v.id === id);
+        if (!m) return `::warning title=queue_ids::${id}: no such video in the studio`;
+        if (Q.queueable(m)) return `::notice title=queue_ids::${id}: queued`;
+        return `::warning title=queue_ids::${id}: not queued, status ${m.status}, visibility ${m.visibility}${core.isPublic(m) ? '' : ' (not public)'}`;
+    });
+}
+
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds };
+module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds, explainIds };
