@@ -50,6 +50,16 @@
             ? '' : d.toLocaleDateString('en-US', { timeZone: ET, weekday: 'short' }) + ' ';
         return wd + time + (short ? '' : ' ET');
     }
+    // The games a basketball ticker shows: under way, over, or starting today
+    // (Eastern). Counting only live/final games left the NBA and WNBA tickers
+    // as skeleton pills every day until the first tip.
+    function tickerGames(games, now) {
+        const day = x => new Date(x).toLocaleDateString('en-US', { timeZone: ET });
+        const today = day(now == null ? Date.now() : now);
+        return (games || []).filter(g => g && (g.isFinal || g.isLive
+            || (g.homeTeam && g.homeTeam.score > 0) || (g.awayTeam && g.awayTeam.score > 0)
+            || (g.date && !isNaN(new Date(g.date)) && day(g.date) === today)));
+    }
     // statsapi files a postponed or canceled game under abstractGameState
     // "Final" (checked 2026-11-17: all 13 from April-May 2026), and NBA's
     // isFinal is ESPN state "post", which a postponement also has. It was
@@ -368,6 +378,6 @@
     global.Scorebug = {
         normalizeMLBGame, normalizeNFLGame, normalizeNCAAFGame,
         normalizeNBAGame, normalizeNCAABGame, normalizeWNBAGame,
-        renderScoreCard, renderTickerItem, fillTicker, startLabel, wpRow,
+        renderScoreCard, renderTickerItem, fillTicker, startLabel, tickerGames, wpRow,
     };
 })(typeof window !== 'undefined' ? window : globalThis);

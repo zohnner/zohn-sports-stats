@@ -153,8 +153,12 @@ async function displayWNBAScores(opts = {}) {
 function updateWNBATicker(games) {
     const ticker = document.getElementById('scoreTicker');
     if (!ticker) return;
-    const scored = (games || []).filter(g => g.isFinal || g.isLive || g.homeTeam.score > 0 || g.awayTeam.score > 0);
-    if (!scored.length) return; // only WNBA's own Scores page owns its ticker moment; don't blank the shared ticker if another sport already populated it
+    const scored = Scorebug.tickerGames(games);
+    if (!scored.length) {
+        ticker.classList.add('ticker--idle');
+        ticker.innerHTML = `<div class="ticker__item">${_wnbaIsOffseason() ? 'No WNBA games — the season starts in May' : 'No WNBA games today'}</div>`;
+        return;
+    }
     const items = scored.map(g => Scorebug.renderTickerItem(Scorebug.normalizeWNBAGame(g))).join('');
     if (!items) return;
     Scorebug.fillTicker(ticker, items, ['wnba']);
