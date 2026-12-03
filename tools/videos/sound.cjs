@@ -1,0 +1,80 @@
+// Sound effects for a data video (D-241), synthesized from the plan's own
+// timings: a whoosh on each beat change, rising ticks while a number counts,
+// a low hit when it lands, a pluck per bar. Made from sine waves and seeded
+// noise, so there is nothing to license and the same plan always sounds the
+// same. Kept quiet: the owner can still lay a TikTok sound over it.
+const RATE = 44100;
+
+// [{t, kind, p}] for a plan. p is 0..1 where a kind takes a pitch.
+function soundEvents(plan) {
+    const ev = [];
+    const add = (t, kind, p = 0) => { if (t >= 0 && t < plan.durationSec) ev.push({ t: +t.toFixed(3), kind, p }); };
+    const countUp = (from, to) => { const n = 14; for (let i = 0; i < n; i++) add(from + (to - from) * Math.pow(i / n, 1.6), 'tick', i / n); };
+    plan.beats.forEach((b, k) => {
+        const s = b.start;
+        if (k > 0) add(s, 'whoosh');
+        if (b.type === 'hook' && plan.teaser) {
+            if (plan.teaser.display.count != null) { countUp(s + 0.35, s + 1.45); add(s + 1.45, 'hit'); }
+            else add(s + 0.4, 'hit');
+        }
+        if (b.type === 'stat') {
+            if (b.display.count != null) { countUp(s + 0.25, s + 1.35); add(s + 1.35, 'hit'); }
+            else add(s + 0.25, 'hit');
+        }
+        if (b.type === 'rank') add(s + 1.4, 'hit');
+        if (b.type === 'bars') b.rows.forEach((r, i) => add(s + 0.4 + i * 0.22, r.hi ? 'hit' : 'pluck', i / Math.max(1, b.rows.length - 1)));
+        if (b.type === 'columns') b.points.forEach((pt, i) => add(s + 0.4 + i * 0.07, i === b.hi ? 'hit' : 'pluck', i / Math.max(1, b.points.length - 1)));
+    });
+    return ev.sort((a, b) => a.t - b.t);
+}
+
+function rng(seed) {
+    let x = seed >>> 0 || 1;
+    return () => { x ^= x << 13; x ^= x >>> 17; x ^= x << 5; return ((x >>> 0) / 4294967296) * 2 - 1; };
+}
+
+function paint(buf, e, noise) {
+    const at = Math.round(e.t * RATE);
+    const put = (i, v) => { if (at + i < buf.length) buf[at + i] += v; };
+    if (e.kind === 'tick') {
+        const f = 1300 + 1100 * e.p, n = Math.round(0.03 * RATE);
+        for (let i = 0; i < n; i++) put(i, 0.16 * Math.sin(2 * Math.PI * f * i / RATE) * Math.exp(-i / (0.006 * RATE)));
+    } else if (e.kind === 'pluck') {
+        const f = 520 + 420 * e.p, n = Math.round(0.12 * RATE);
+        for (let i = 0; i < n; i++) put(i, 0.2 * Math.sin(2 * Math.PI * f * i / RATE) * Math.exp(-i / (0.03 * RATE)));
+    } else if (e.kind === 'hit') {
+        const n = Math.round(0.35 * RATE);
+        let ph = 0;
+        for (let i = 0; i < n; i++) {
+            const f = 48 + 70 * Math.exp(-i / (0.04 * RATE));
+            ph += 2 * Math.PI * f / RATE;
+            put(i, 0.55 * Math.sin(ph) * Math.exp(-i / (0.09 * RATE)) + 0.12 * noise() * Math.exp(-i / (0.004 * RATE)));
+        }
+    } else if (e.kind === 'whoosh') {
+        // Noise through a one-pole low-pass whose cutoff sweeps up then down.
+        const n = Math.round(0.32 * RATE);
+        let y = 0;
+        for (let i = 0; i < n; i++) {
+            const x = i / n, env = Math.sin(Math.PI * x) ** 2;
+            const a = 0.02 + 0.2 * Math.sin(Math.PI * Math.min(1, x * 1.3));
+            y += a * (noise() - y);
+            put(i, 0.5 * env * y);
+        }
+    }
+}
+
+// 16-bit mono PCM WAV of the plan's full length.
+function soundWav(plan) {
+    const buf = new Float32Array(Math.round(plan.durationSec * RATE));
+    const noise = rng(1009);
+    for (const e of soundEvents(plan)) paint(buf, e, noise);
+    const out = Buffer.alloc(44 + buf.length * 2);
+    out.write('RIFF', 0); out.writeUInt32LE(36 + buf.length * 2, 4); out.write('WAVE', 8);
+    out.write('fmt ', 12); out.writeUInt32LE(16, 16); out.writeUInt16LE(1, 20); out.writeUInt16LE(1, 22);
+    out.writeUInt32LE(RATE, 24); out.writeUInt32LE(RATE * 2, 28); out.writeUInt16LE(2, 32); out.writeUInt16LE(16, 34);
+    out.write('data', 36); out.writeUInt32LE(buf.length * 2, 40);
+    for (let i = 0; i < buf.length; i++) out.writeInt16LE(Math.round(Math.tanh(buf[i] * 1.2) * 0.8 * 32767), 44 + i * 2);
+    return out;
+}
+
+module.exports = { soundEvents, soundWav, RATE };
