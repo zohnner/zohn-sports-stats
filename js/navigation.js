@@ -21,13 +21,13 @@ function setupNavigation() {
         // The ticker's SCORES button has its own handler (setupTickerNav, js/app.js);
         // binding it here too navigated twice, the second time to a stale data-view.
         if (tab.id === 'tickerScoresBtn') return;
-        tab.addEventListener('click', () => navigateTo(tab.dataset.view));
+        tab.addEventListener('click', () => navigateWithTransition(tab.dataset.view));
     });
     document.getElementById('subNav')?.addEventListener('click', e => {
         const parent = e.target.closest('.sub-nav-parent');
         if (parent) { e.stopPropagation(); _toggleSubNavMenu(parent); return; }
         const t = e.target.closest('.nav-tab[data-view]');
-        if (t) { _closeSubNavMenus(); navigateTo(t.dataset.view); }
+        if (t) { _closeSubNavMenus(); navigateWithTransition(t.dataset.view); }
     });
     document.addEventListener('click', e => { if (!e.target.closest('.sub-nav-cat')) _closeSubNavMenus(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') _closeSubNavMenus(); });
@@ -40,13 +40,13 @@ function setupNavigation() {
             return;
         }
         const t = e.target.closest('.nav-tab[data-view]');
-        if (t) navigateTo(t.dataset.view);
+        if (t) navigateWithTransition(t.dataset.view);
     });
     document.getElementById('menuPanel')?.addEventListener('click', e => {
         const go = e.target.closest('[data-sport-go]');
         if (go) { _goSport(go.dataset.sportGo); _closeMenu(); return; }
         const t = e.target.closest('.nav-tab[data-view]');
-        if (t) { navigateTo(t.dataset.view); _closeMenu(); }
+        if (t) { _closeMenu(); navigateWithTransition(t.dataset.view); }
     });
     // Delegated so a re-rendered (data-driven) switcher keeps working — D-026.
     document.querySelector('.sport-switch')?.addEventListener('click', e => {
@@ -86,9 +86,13 @@ function setupNavigation() {
         if (AppState.currentView === 'mlb-players') filterMLBPlayers('');
     });
 
+    // Remember where the reader is on each page so Back/Forward can return there.
+    window.addEventListener('scroll', _noteScroll, { passive: true });
+
     // Browser back / forward
     window.addEventListener('popstate', e => {
         const s = e.state;
+        _queueScrollRestore();
         // Null state = address-bar hash edit or a history entry we didn't
         // write. Route through the hash router (sport-aware) — blindly going
         // home here caused cross-sport chimera states (D-038 V2).
@@ -140,7 +144,7 @@ function setupNavigation() {
                 _applySportUI(sportFromView);
             }
         }
-        navigateTo(s.view, false);
+        navigateWithTransition(s.view, false);
     });
 
     // Apply correct sport UI before hash routing (default sport is mlb)
@@ -258,6 +262,11 @@ function _closeSportSwitchMenu() {
 // sendBeacon can't set a custom header, so a Blob with an explicit type is what makes
 // the request arrive as JSON on the Function side. D-183 adds seq/isNew/ref/path via
 // VisitBeacon.payload() (js/visitBeacon.js).
+// An installed launch: Android/desktop report display-mode, iOS navigator.standalone.
+function _isStandalone() {
+    try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; }
+}
+
 function _trackPageView(view) {
     if (typeof navigator === 'undefined' || !navigator.sendBeacon || typeof VisitBeacon === 'undefined') return;
     let local = null, session = null;
@@ -267,9 +276,75 @@ function _trackPageView(view) {
         local, session,
         referrer: document.referrer, host: location.hostname,
         pathname: location.pathname, search: location.search,
+        ua: navigator.userAgent, standalone: _isStandalone(),
     });
     const blob = new Blob([JSON.stringify(body)], { type: 'application/json' });
     navigator.sendBeacon('/api/track', blob);
+}
+
+// Back/Forward returns the reader to where they were on that page. Positions
+// are kept per address as the reader scrolls (any way of leaving a page then
+// works). popstate reads the target before anything scrolls; navigateTo jumps
+// there once the re-rendered view is tall enough, gives up if the reader
+// scrolls first, and after 3s goes as far as the page allows.
+const _scrollMemo = new Map();
+let _scrollRaf = 0, _scrollRestore = null, _scrollRestoreToken = 0;
+function _scrollKey() { return location.pathname + location.hash; }
+function _noteScroll() {
+    if (_scrollRaf) return;
+    _scrollRaf = requestAnimationFrame(() => {
+        _scrollRaf = 0;
+        const k = _scrollKey();
+        _scrollMemo.delete(k);
+        _scrollMemo.set(k, window.scrollY);
+        if (_scrollMemo.size > 50) _scrollMemo.delete(_scrollMemo.keys().next().value);
+    });
+}
+function _queueScrollRestore() {
+    const key = _scrollKey();
+    const y = _scrollMemo.get(key);
+    _scrollRestore = y > 0 ? { key, y } : null;
+}
+function _takeScrollRestore() {
+    const r = _scrollRestore;
+    _scrollRestore = null;
+    return r && r.key === _scrollKey() ? r.y : 0;
+}
+function _restoreScroll(y) {
+    const token = ++_scrollRestoreToken;
+    if (!(y > 0)) return;
+    const stop = () => { if (token === _scrollRestoreToken) _scrollRestoreToken++; };
+    const evs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    evs.forEach(ev => window.addEventListener(ev, stop, { passive: true }));
+    const done = () => evs.forEach(ev => window.removeEventListener(ev, stop));
+    const t0 = performance.now();
+    const tick = () => {
+        if (token !== _scrollRestoreToken) return done();
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max >= y || performance.now() - t0 > 3000) {
+            window.scrollTo({ top: Math.min(y, Math.max(max, 0)), behavior: 'instant' });
+            return done();
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}
+
+// Crossfades the old view into the new one (View Transitions, 150ms). The
+// browser captures the old page first and runs navigateTo a frame later, so
+// use this only where navigating is the caller's last act; anything that
+// writes into the page right after navigateTo() must keep calling it directly.
+let _navInTransition = false;
+function navigateWithTransition(view, push = true) {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof document.startViewTransition !== 'function' || reduce || document.visibilityState !== 'visible') {
+        navigateTo(view, push);
+        return;
+    }
+    document.startViewTransition(() => {
+        _navInTransition = true;
+        try { navigateTo(view, push); } finally { _navInTransition = false; }
+    });
 }
 
 function navigateTo(view, push = true) {
@@ -278,7 +353,9 @@ function navigateTo(view, push = true) {
     if (typeof stopLiveScorecardPolling === 'function') stopLiveScorecardPolling();
     if (typeof stopNFLLiveGame === 'function') stopNFLLiveGame();
 
-    // Scroll to top on every navigation
+    // Scroll to top on every navigation; Back/Forward then returns to the
+    // reader's place once the view has rendered (_restoreScroll below).
+    const _restoreY = push ? 0 : _takeScrollRestore();
     window.scrollTo({ top: 0, behavior: 'instant' });
 
     // Sync all matching nav tabs (waffle panel + mobile)
@@ -322,10 +399,12 @@ function navigateTo(view, push = true) {
     if (push) history.pushState({ view }, '', `#${view}`);
     _updatePageMeta(view);
     renderCurrentView(view);
+    _restoreScroll(_restoreY);
 
-    // Entrance animation — restarts on every navigation
+    // Entrance animation — restarts on every navigation, unless a view
+    // transition is already crossfading the page in.
     const _grid = document.getElementById('playersGrid');
-    if (_grid) {
+    if (_grid && !_navInTransition) {
         _grid.classList.remove('view-enter');
         requestAnimationFrame(() => _grid.classList.add('view-enter'));
     }

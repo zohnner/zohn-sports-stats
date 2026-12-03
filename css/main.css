@@ -87,6 +87,20 @@ header {
     display: flex;
     flex-direction: column;
 }
+/* Scroll edge: at the top the header sits flush with the page (same ink);
+   its hairline and shadow fade in over the first 48px of scroll, once content
+   is actually passing under it. Browsers without scroll timelines keep the
+   edge always on. Flat (D-212): no gradient, only the existing edge. */
+@supports (animation-timeline: scroll()) {
+    header {
+        animation: header-edge linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 48px;
+    }
+}
+@keyframes header-edge {
+    from { border-bottom-color: transparent; box-shadow: none; }
+}
 
 .header-inner {
     max-width: var(--max-width);
@@ -594,8 +608,12 @@ a.nav-tab { text-decoration: none; }
 }
 
 /* ── Main Content Area ────────────────────────────────────── */
+/* At least a screen tall, so the footer starts below the fold: while a view
+   swaps a snapshot for a skeleton and then real content, a footer inside the
+   first screen jumped up and down (phone CLS up to 1.0, measured 2026-11-25). */
 main {
     max-width: var(--max-width);
+    min-height: 100vh;
     margin: var(--space-8) auto;
     padding: 0 var(--space-8);
 }
@@ -1626,6 +1644,9 @@ main {
    Latest rail) are never actually empty, so this can't hide real content. */
 .home-zone:empty { display: none; }
 .home-stories .stories-block { margin-bottom: 0; }
+/* About the filled block's height (measured 2026-11-25: 275px desktop, 306-471px phone, zone padding included). */
+.home-stories__skel { min-height: 238px; }
+@media (max-width: 768px) { .home-stories__skel { min-height: 380px; } }
 .my-teams-row { display: grid; grid-template-columns: minmax(0, 9rem) minmax(0, 1fr); gap: var(--space-3); align-items: center; padding: var(--space-2) 0; border-bottom: 1px solid var(--border-subtle); }
 .my-teams-row:last-child { border-bottom: 0; }
 .my-teams-detail { display: flex; flex-direction: column; gap: var(--space-0-5); min-width: 0; }
@@ -2005,6 +2026,12 @@ main {
 .home-hero:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* [hidden] must win over the explicit display below (UA [hidden] is display:none) */
 .home-hero[hidden] { display: none; }
+/* The hero nearly always renders and sits above every other zone, so it holds
+   about its height until it does (a live-game hero measured 314px desktop,
+   372px phone, 2026-11-25); it was hidden until filled, a 0.40 shift. */
+.home-hero--skel { min-height: 314px; cursor: default; }
+.home-hero--skel:hover { transform: none; border-color: var(--border-default); }
+@media (max-width: 560px) { .home-hero--skel { min-height: 372px; } }
 .hero-main {
     flex: 1 1 58%;
     min-width: 0;
@@ -2168,6 +2195,13 @@ main {
     .hero-board:has(.hero-row-photo) { flex-direction: column; }
     .hero-board:has(.hero-row-photo) .hero-row { flex: none; }
     .hero-row-photo { width: 32px; height: 32px; }
+}
+/* Side by side, each tile's logo + abbr + score + padding can't shrink, so two
+   tiles need ~300px; at 390px the board is 260px and the home tile ran past the
+   banner (measured 2026-12-02). A 3-digit score or UTAH/WSH is wider still. */
+@media (max-width: 440px) {
+    .hero-board { flex-direction: column; }
+    .hero-board .hero-row { flex: none; }
 }
 
 /* Freshness signal (D-046 P4) */
@@ -3518,7 +3552,7 @@ a:focus:not(:focus-visible),
     .prep-page-sub { display: none !important; }
 
     /* With chrome gone, the active view fills the page */
-    main { padding: 0 !important; margin: 0 !important; }
+    main { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
     .dk-wrap, .sos-wrap { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
 
     /* Ink-friendly Draft Kit + SOS surfaces — meaningful colors (position hues,
@@ -3963,6 +3997,11 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 @media (max-width: 768px) {
     /* Clears the fixed bottom nav, which main's own padding did before (see main:has(+ .site-footer)). */
     .site-footer { padding: 1rem var(--space-4) calc(5rem + env(safe-area-inset-bottom, 0px)); }
+    /* 44px tap targets. Vertical padding on an inline link grows its hit area
+       without moving the text line; the link row becomes 44px-tall items. */
+    .site-footer a { padding-block: 15px; }
+    .site-footer-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-1); }
+    .site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 var(--space-1); }
 }
 
 /* ── Sport switcher (header MLB / NFL / …) ─────────────────── */
@@ -4035,6 +4074,13 @@ body.a2hs-open { padding-bottom: var(--space-16); }
    768->900 for the identical reason when the switcher grew from 2 pills to 5. */
 @media (max-width: 800px) {
     .sport-switch-trigger { display: inline-flex; }
+    /* 44px touch targets without changing how the header looks: each control
+       gets an invisible hit area inside the 60px row. Wide, short controls grow
+       only vertically so neighbours' areas don't overlap (measured 2026-12-02:
+       switcher 27px tall, sign-in 32px, search 36px, menu and brand 40px). */
+    .sport-switch-trigger, .auth-control, .search-global-btn, .menu-btn, .brand { position: relative; }
+    .sport-switch-trigger::before, .auth-control::before { content: ''; position: absolute; inset: calc(-1 * var(--space-2) - 1px) 0; }
+    .search-global-btn::before, .menu-btn::before, .brand::before { content: ''; position: absolute; inset: calc(-1 * var(--space-1)); }
     .sport-switch-wrap { margin-left: var(--space-2); }
     .sport-switch {
         display: none;

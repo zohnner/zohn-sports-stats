@@ -38,7 +38,7 @@ The limits that matter, and what the code does about each:
 
 ## Daily use
 
-- **Post from the queue (D-234):** every video the render job uploads goes on the week's **🎬 Video post queue** issue (label `video-queue`) as a comment: poster, a **Download the video** link (saves `sportstrata-<id>.mp4` in one tap on a phone, the same file as the dashboard's), the caption and hashtags in a copy block, and the story. A re-render you haven't posted yet comes back marked **New cut**. Post it, then **Mark posted** below. A new week's queue closes the old one.
+- **Post from the queue (D-234):** every video the render job uploads goes on the week's **🎬 Video post queue** issue (label `video-queue`) as a comment: poster, a **Download the video** link (saves `sportstrata-<id>.mp4` in one tap on a phone, the same file as the dashboard's), the caption and hashtags in a copy block, and the story. A re-render you haven't posted yet comes back marked **New cut**. Post it, then **Mark posted** below. A new week's queue closes the old one. A **New caption** entry is the same video with a better caption (D-236): use that caption. If a queue comment didn't get filed, run **Video Render** by hand with **queue_all** ticked: it queues every unposted public video from the last 7 days. To add only certain videos (say two you marked posted by mistake and set back to ready), leave queue_all off and put their ids in **queue_ids**, comma-separated; it ignores the 7-day window.
 - **Or download in bulk:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption. Captions and videos carry no link (D-233): TikTok holds back posts with links. The end card says "Link in bio"; on `/follow` each video's card opens its story through `/v/<code>?from=bio`, so `/api/stats` counts the readers each video brought.
 - **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the video is deleted 60 days after its date (download it first if you want to keep a copy).
 - **Sound:** data videos have a silent track on purpose. Add a sound from TikTok's library when posting; it's licensed there.
@@ -47,7 +47,7 @@ The limits that matter, and what the code does about each:
 
 ## Video scripts
 
-Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName` and `caption` are optional):
+Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName`, `name`, `caption` and `hashtags` are optional; `name` is the player or team tag on the first frame):
 
 ```json
 {
@@ -68,7 +68,9 @@ Every story gets a video from its own text with no script. A script makes it a b
 }
 ```
 
-Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds; an outro with the story link is added.
+Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds.
+
+**What the renderer adds (D-241).** Frame 0 is a finished frame: the brand, the name tag and the hook are on screen before playback starts, and the first data beat's number counts in under the hook. Nothing sits in the top 280px, where TikTok's tabs are. A "Link in bio · Follow @sportstrata" line rides the last data beat, then a 0.8s loop-back returns to the hook frame, so TikTok's replay has no seam. The sound track is synthesized from the plan (`sound.cjs`: whooshes, count ticks, a hit when a number lands, nothing licensed). `poster.jpg` is the cover: the hook frame once the number has landed. Save it from the post queue and pick it as the TikTok cover.
 
 Muse writes a script with every story it drafts, in the same PR, and auto-merge publishes the pair together (D-229; the rules Muse follows are in `tools/stories/PLAYBOOK.md`, *Video scripts*). A script added or changed later re-renders its video on the next render run, as long as the video isn't posted or archived yet; your visibility and notes carry over.
 

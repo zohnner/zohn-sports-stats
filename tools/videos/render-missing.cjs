@@ -2,9 +2,10 @@
 // Render and upload a data video for every recent published story that has
 // none yet (D-225). Run by .github/workflows/video-render.yml.
 //
-//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL] [--queue FILE]
+//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL] [--queue FILE] [--queue-all | --queue-ids a,b]
 //
-// --queue FILE writes the metas uploaded this run (a re-render marked
+// --queue FILE writes the metas uploaded this run (with --queue-all, every
+// video from the last 7 days instead; post-queue.cjs keeps only unposted public ones) (a re-render marked
 // `rerender: true`) for the video post queue (D-234, post-queue.cjs).
 //
 // A story is "published" when it is in its sport's index.json (the record the
@@ -20,6 +21,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const core = require('./video-core.cjs');
+const Q = require('./post-queue.cjs');
 const storyCore = require('../stories/story-core.cjs');
 const { execFileSync } = require('node:child_process');
 const { client, uploadDir, siteArg } = require('./upload.cjs');
@@ -47,12 +49,24 @@ function pickMissing(stories, existingIds, { days, max, today }) {
 
 // When the script for a story was last committed, or null (no script, or no
 // git history). The render job checks out full history for this.
+// When the script last changed what the video shows. A commit that touched
+// only the caption or hashtags doesn't count: those are metadata, updated in
+// place by pickRecaption, so they never cost a re-render (D-236).
+const cutOf = text => { try { const j = JSON.parse(text); delete j.caption; delete j.hashtags; return JSON.stringify(j); } catch (_) { return text; } };
+
 function scriptCommittedAt(s, root = ROOT) {
     const rel = path.join('content', 'videos', s.sport, `${s.slug}.json`);
     if (!fs.existsSync(path.join(root, rel))) return null;
+    const git = a => execFileSync('git', a, { cwd: root, encoding: 'utf8' });
     try {
-        const out = execFileSync('git', ['log', '-1', '--format=%cI', '--', rel], { cwd: root, encoding: 'utf8' }).trim();
-        return out || null;
+        const commits = git(['log', '--format=%H %cI', '--', rel]).trim().split('\n').filter(Boolean).map(l => l.split(' '));
+        for (let i = 0; i < commits.length; i++) {
+            const at = sha => { try { return cutOf(git(['show', `${sha}:${rel.split(path.sep).join('/')}`])); } catch (_) { return null; } };
+            // The first version: a caption-only script changed nothing on screen.
+            if (i === commits.length - 1) return /"beats"/.test(at(commits[i][0]) || '') ? commits[i][1] : null;
+            if (at(commits[i][0]) !== at(commits[i + 1][0])) return commits[i][1];
+        }
+        return null;
     } catch (_) { return null; }
 }
 
@@ -72,6 +86,23 @@ function pickStale(stories, videos, scriptTime, { max }) {
         const t = scriptTime(s);
         return !!t && Date.parse(t) > Date.parse(v.uploadedAt);
     }).slice(0, max);
+}
+
+// An unposted video whose caption is out of date (new caption rules, or the
+// script's caption or hashtags changed) gets the current one in place: the
+// caption is metadata, so nothing is re-rendered (D-236). Posted videos are
+// never touched, and one about to be re-rendered gets its caption that way.
+function pickRecaption(stories, videos, captionFor, skipIds = new Set()) {
+    const byId = new Map(videos.map(v => [v.id, v]));
+    const out = [];
+    for (const s of stories) {
+        const v = byId.get(s.id);
+        if (!v || v.status !== 'ready' || skipIds.has(s.id)) continue;
+        let caption;
+        try { caption = captionFor(s); } catch (_) { continue; }
+        if (caption && caption !== v.caption) out.push({ video: v, caption });
+    }
+    return out;
 }
 
 // The owner's choices on the old upload survive a re-render.
@@ -111,13 +142,26 @@ async function main() {
     const stale = pickStale(stories, all, s => scriptCommittedAt(s), { max: Math.max(0, max - missing.length) });
     const todo = [...missing, ...stale];
     const byId = new Map(all.map(v => [v.id, v]));
+    const { planForStory, planMeta } = require('./video-plan.cjs');
+    const recap = pickRecaption(stories, all, s => planMeta(planForStory(s.sport, s.slug)).caption, new Set(todo.map(s => s.id)));
+    if (recap.length) console.log(`${recap.length} caption${recap.length === 1 ? '' : 's'} to update in place`);
     console.log(`${existing.length} videos in the studio; ${missing.length} to render, ${stale.length} to re-render (script changed or a URL to remove)`);
-    if (dry) { missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
+    if (dry) { recap.forEach(r => console.log(`would recaption ${r.video.id}`)); missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
     const { render } = require('./render-story.cjs');
     const outRoot = path.join(__dirname, 'out');
     let failed = 0;
     const uploaded = [];
     const qi = args.indexOf('--queue');
+    for (const r of recap) {
+        try {
+            const res = await api.patchMeta(r.video.id, { caption: r.caption });
+            uploaded.push({ ...((res && res.video) || { ...r.video, caption: r.caption }), recaption: true });
+            console.log(`recaptioned ${r.video.id}`);
+        } catch (e) {
+            failed++;
+            console.error(`::error::${r.video.id} (caption): ${e.message}`);
+        }
+    }
     for (const s of todo) {
         try {
             const { dir } = await render(s.file, outRoot);
@@ -128,10 +172,51 @@ async function main() {
             console.error(`::error::${s.id}: ${e.message}`);
         }
     }
-    if (qi >= 0 && args[qi + 1]) fs.writeFileSync(args[qi + 1], JSON.stringify(uploaded, null, 2));
+    if (qi >= 0 && args[qi + 1]) {
+        const ii = args.indexOf('--queue-ids');
+        const ids = ii >= 0 ? parseIds(args[ii + 1]) : [];
+        const queue = ids.length ? queueIds(all, uploaded, ids)
+            : args.includes('--queue-all') ? queueAll(all, uploaded, today) : uploaded;
+        if (ii >= 0) explainIds(ids, queue, args[ii + 1]).forEach(l => console.log(l));
+        fs.writeFileSync(args[qi + 1], JSON.stringify(queue, null, 2));
+    }
     if (failed) process.exitCode = 1;
+}
+
+// --queue-all (a manual run): every video still waiting to be posted, not
+// only this run's uploads, so a queue that failed to file can be rebuilt.
+// Videos older than a week stay out, as an old queue's do (D-200).
+function queueAll(all, uploaded, today) {
+    const fresh = new Map(uploaded.map(m => [m.id, m]));
+    const cutoff = new Date(Date.parse(today) - 7 * 864e5).toISOString().slice(0, 10);
+    const list = all.map(v => fresh.get(v.id) || v);
+    for (const m of uploaded) if (!all.some(v => v.id === m.id)) list.push(m);
+    return list.filter(m => String(m.date || '') >= cutoff).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+}
+
+// --queue-ids a,b (a manual run): exactly these videos, whatever their date,
+// for one a batch missed (e.g. marked posted by mistake, then set back).
+// post-queue.cjs still drops any that aren't public and ready.
+const parseIds = v => String(v || '').split(/[\s,]+/).filter(id => /^[a-z0-9][a-z0-9-]{0,96}$/.test(id));
+
+function queueIds(all, uploaded, ids) {
+    const fresh = new Map(uploaded.map(m => [m.id, m]));
+    const byId = new Map(all.map(v => [v.id, v]));
+    return ids.map(id => fresh.get(id) || byId.get(id)).filter(Boolean);
+}
+
+// One public annotation per named id, so a run that queues nothing says why
+// (the step log needs a sign-in to read).
+function explainIds(ids, found, raw) {
+    if (!ids.length) return [`::warning title=queue_ids::none of "${String(raw || '').slice(0, 200)}" looks like a video id`];
+    return ids.map(id => {
+        const m = found.find(v => v.id === id);
+        if (!m) return `::warning title=queue_ids::${id}: no such video in the studio`;
+        if (Q.queueable(m)) return `::notice title=queue_ids::${id}: queued`;
+        return `::warning title=queue_ids::${id}: not queued, status ${m.status}, visibility ${m.visibility}${core.isPublic(m) ? '' : ' (not public)'}`;
+    });
 }
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing, pickStale, keepOwnerFields, scriptCommittedAt };
+module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds, explainIds };

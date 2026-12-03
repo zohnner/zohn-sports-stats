@@ -104,3 +104,63 @@ test('share-queue.sh files the batch under the video label and title when told t
     assert.match(calls, /issue create --title 🎬 Video post queue — week of 2026-11-30 --label video-queue/);
     assert.match(calls, /issue comment 901/);
 });
+
+test('a manual run can rebuild the queue: every video from the last 7 days, newest first, this run\'s cut winning', () => {
+    const { queueAll } = require('../tools/videos/render-missing.cjs');
+    const all = [
+        { id: 'old', date: '2026-11-24', status: 'ready', visibility: 'public' },
+        { id: 'a', date: '2026-11-26', status: 'ready', visibility: 'public', caption: 'old cut' },
+        { id: 'b', date: '2026-12-02', status: 'posted', visibility: 'public' },
+    ];
+    const uploaded = [{ id: 'a', date: '2026-11-26', status: 'ready', visibility: 'public', caption: 'new cut', rerender: true },
+        { id: 'c', date: '2026-12-02', status: 'ready', visibility: 'public' }];
+    const q = queueAll(all, uploaded, '2026-12-02');
+    assert.deepEqual(q.map(m => m.id), ['b', 'c', 'a']);
+    assert.equal(q.find(m => m.id === 'a').caption, 'new cut');
+    assert.doesNotMatch(Q.batch(q), /### .*\bb\b/, 'a posted video is still never queued');
+    const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
+    assert.match(wf, /queue_all:/);
+    assert.match(wf, /QALL: \$\{\{ inputs\.queue_all && '--queue-all' \|\| '' \}\}/);
+});
+
+test('a manual run can queue named videos: any date, ready ones only, junk ids dropped', () => {
+    const { queueIds, parseIds } = require('../tools/videos/render-missing.cjs');
+    assert.deepEqual(parseIds('nba-x, ncaab-y\n$(boom), NBA-Z, ../etc'), ['nba-x', 'ncaab-y'], 'only id-shaped tokens');
+    const all = [
+        { id: 'nba-x', kind: 'data', date: '2026-11-01', status: 'ready', visibility: 'public', sport: 'nba', title: 'Old X', slug: 'x', caption: 'c' },
+        { id: 'ncaab-y', kind: 'data', date: '2026-11-25', status: 'posted', visibility: 'public', sport: 'ncaab', title: 'Posted Y', slug: 'y', caption: 'c' },
+        { id: 'nfl-z', kind: 'data', date: '2026-12-02', status: 'ready', visibility: 'public', sport: 'nfl', title: 'Unnamed Z', slug: 'z', caption: 'c' },
+    ];
+    const q = queueIds(all, [], ['nba-x', 'ncaab-y', 'missing']);
+    assert.deepEqual(q.map(m => m.id), ['nba-x', 'ncaab-y'], 'only the named ones, outside the 7-day window too');
+    const md = Q.batch(q);
+    assert.match(md, /Old X/);
+    assert.doesNotMatch(md, /Posted Y/, 'a posted video is still never queued');
+    const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
+    assert.match(wf, /queue_ids:/);
+    assert.match(wf, /QIDS: \$\{\{ inputs\.queue_ids \}\}/, 'the input reaches the script through env, never spliced into the command');
+    assert.doesNotMatch(wf, /run:[^\n]*inputs\.queue_ids/);
+});
+
+test('planted fault: a named video that isn\'t queued says why in a public annotation', () => {
+    const { explainIds, queueIds } = require('../tools/videos/render-missing.cjs');
+    const all = [
+        { id: 'nba-x', kind: 'data', date: '2026-11-01', status: 'ready', visibility: 'public', sport: 'nba', title: 'X', slug: 'x', caption: 'c' },
+        { id: 'ncaab-y', kind: 'data', date: '2026-11-25', status: 'posted', visibility: 'public', sport: 'ncaab', title: 'Y', slug: 'y', caption: 'c' },
+    ];
+    const ids = ['nba-x', 'ncaab-y', 'nfl-gone'];
+    const lines = explainIds(ids, queueIds(all, [], ids), ids.join(','));
+    assert.match(lines[0], /^::notice title=queue_ids::nba-x: queued$/);
+    assert.match(lines[1], /^::warning title=queue_ids::ncaab-y: not queued, status posted/);
+    assert.match(lines[2], /^::warning title=queue_ids::nfl-gone: no such video/);
+    assert.match(explainIds([], [], 'Blazers!')[0], /none of "Blazers!" looks like a video id/);
+});
+
+test('planted fault: the queue label color is a quoted hex string, never a YAML number', () => {
+    const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'video-render.yml'), 'utf8');
+    const m = /QUEUE_COLOR:\s*(\S+)/.exec(wf);
+    assert.ok(m, 'QUEUE_COLOR is set');
+    assert.match(m[1], /^(['"])[0-9A-Fa-f]{6}\1$/, `QUEUE_COLOR ${m[1]} must be quoted: unquoted 5319E7 parses as 5319e7`);
+    const sh = fs.readFileSync(path.join(ROOT, 'tools', 'stories', 'share-queue.sh'), 'utf8');
+    assert.match(sh, /\^\[0-9A-Fa-f\]\{6\}\$/, 'share-queue.sh refuses a color that is not 6 hex digits');
+});

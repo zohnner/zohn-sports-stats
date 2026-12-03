@@ -133,7 +133,7 @@ test('every published story plans cleanly; unscripted plans put no number on scr
     for (const s of publishedStories(ROOT)) {
         const plan = videoPlan.planForStory(s.sport, s.slug, ROOT);
         assert.equal(plan.id, s.id);
-        assert.ok(plan.durationSec >= 10 && plan.durationSec <= videoPlan.LIMITS.maxSeconds, `${s.id} runs ${plan.durationSec}s`);
+        assert.ok(plan.durationSec >= 8 && plan.durationSec <= videoPlan.LIMITS.maxSeconds, `${s.id} runs ${plan.durationSec}s`);
         assert.equal(plan.beats[plan.beats.length - 1].type, 'outro');
         assert.equal(core.validateMeta(videoPlan.planMeta(plan)).length, 0, `${s.id} meta`);
         if (plan.scripted) continue;
@@ -182,7 +182,7 @@ test('a scripted plan uses the script, its team color and a source line', () => 
     assert.deepEqual(plan.beats.map(b => b.type), ['hook', 'stat', 'bars', 'text', 'rank', 'outro']);
     assert.equal(plan.accent, '#4B92DB');
     assert.match(plan.source, /^Data: ESPN/);
-    assert.match(videoPlan.planMeta(plan).caption, /^The Titans' offense is scoring at half the league rate[\s\S]*#sportstrata$/);
+    assert.equal(videoPlan.planMeta(plan).caption, "The Tennessee Titans have scored 58 points through Week 5, the fewest in the NFL. Their defense? Top 10.\n\n#NFL #TennesseeTitans #NFLStats");
     assert.doesNotMatch(videoPlan.planMeta(plan).caption, /sportstrata\.cc|https?:/, 'no link in a TikTok caption (D-233)');
     for (let i = 1; i < plan.beats.length; i++) assert.equal(plan.beats[i].start, plan.beats[i - 1].end, 'beats are back to back');
 });

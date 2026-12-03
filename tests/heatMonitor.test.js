@@ -226,3 +226,19 @@ test('liveWindows: one window per team, 15 min before kickoff to 4 h after', () 
     assert.equal(w[0].until - w[0].from, 4.25 * 3600 * 1000);
     assert.deepEqual(core.liveWindows({}), []);
 });
+
+test('a show clip says whether its title names the person (the clip brief links only those)', () => {
+    const now = AT;
+    const clip = (title, text) => ({ family: 'shows', show: 'The Rich Eisen Show', title, text, url: `https://www.youtube.com/watch?v=${title.length}`, publishedAt: now - 60e3 });
+    const feed = [
+        clip('Cam Heyward on the Rodgers release', 'Heyward also talks about Mike McCarthy and the locker room'),
+        clip('Mike McCarthy explains the decision', ''),
+        { family: 'google_news', title: 'Mike McCarthy says the decision was his', url: 'https://example.com/m', publishedAt: now - 120e3 },
+    ];
+    const { candidates } = core.detect(feed, null, now, { watchlist: WATCH });
+    const m = candidates.find(c => c.entity.name === 'Mike McCarthy');
+    assert.ok(m, 'McCarthy fires');
+    const byTitle = Object.fromEntries(m.showUploads.map(u => [u.title, u.namesEntity]));
+    assert.equal(byTitle['Cam Heyward on the Rodgers release'], false);
+    assert.equal(byTitle['Mike McCarthy explains the decision'], true);
+});

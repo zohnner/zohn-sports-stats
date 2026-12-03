@@ -181,3 +181,27 @@ test('the heat workflow builds briefs before the alert and never fails on them',
     assert.match(block, /clip-brief\.cjs \.heat\/report\.json --out \.heat\/briefs\.jsonl/);
     assert.match(wf, /cat \.heat\/briefs\.jsonl >> "\$FEED\/briefs\.jsonl"/);
 });
+
+test('an owner with a team gets its record, like a coach', async () => {
+    const f = fakeFetch({ 'teams/DAL': { team: { abbreviation: 'DAL', displayName: 'Dallas Cowboys', record: { items: [{ type: 'total', summary: '5-7' }] } } } });
+    const st = await B.statLine(cand({ entity: { name: 'Jerry Jones', kind: 'owner', sport: 'nfl', team: 'DAL' } }), { fetchImpl: f, now: NOW });
+    assert.equal(st.line, 'Dallas Cowboys: 5-7');
+    const none = await B.statLine(cand({ entity: { name: 'Jerry Jones', kind: 'owner', sport: 'nfl' } }), { fetchImpl: f, now: NOW });
+    assert.match(none.reason, /owner with no team/);
+    const list = JSON.parse(fs.readFileSync(path.join(__dirname, '../tools/heat/watchlist.json'), 'utf8')).names;
+    for (const o of list.filter(n => n.kind === 'owner')) assert.ok(o.team, `${o.name} needs a team`);
+});
+
+test('planted fault: a show clip that names the person only in its description is not their footage', () => {
+    const offTopic = { show: 'The Rich Eisen Show', title: 'Cam Heyward on the Rodgers release', url: 'https://www.youtube.com/shorts/x', fullShow: false, namesEntity: false };
+    const c = cand({ entity: { name: 'Mike McCarthy', kind: 'coach', sport: 'nfl', team: 'PIT' }, showUploads: [offTopic], searchHints: ['Mike McCarthy press conference'], sourceCount: 2 });
+    const f = B.footage(c);
+    assert.deepEqual(f.uploads, []);
+    assert.equal(f.offTopic, 1);
+    assert.deepEqual(f.search, ['Mike McCarthy press conference']);
+    assert.equal(B.isStrong(c), false, 'an off-topic clip is not footage, so it does not make a candidate strong');
+    const body = alertComment({ candidates: [{ ...c, sourceCount: 3, brief: { what: 'w', why: 'y', footage: f, stat: { reason: 'r' } } }] });
+    assert.doesNotMatch(body, /shorts\/x/);
+    assert.match(body, /1 show clip mentions them only in the description/);
+    assert.doesNotMatch(alertComment({ candidates: [c] }), /shorts\/x/, 'nor in an alert without a brief');
+});

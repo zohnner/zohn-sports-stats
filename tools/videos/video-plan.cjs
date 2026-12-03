@@ -9,7 +9,9 @@
 //
 // Beat types: hook {text}, text {text}, stat {value, label?, kicker?},
 // rank {rank, of, label}, bars {title, rows:[{label, value, display?, hi?}]},
-// columns {title, points:[{label, value}], hi?}. An outro is always added.
+// columns {title, points:[{label, value}], hi?}. An outro (a short loop-back
+// to the hook frame, D-241) is always added. Optional script `name` is the tag
+// on the first frame and the cover; it falls back to the team name.
 // Wrap words in *asterisks* to draw them in the team color.
 const fs = require('node:fs');
 const path = require('node:path');
@@ -118,24 +120,41 @@ function beatLength(b) {
         case 'rank': return 3.8;
         case 'bars': return clamp(2.6 + b.rows.length * 0.35, 3.2, 5.4);
         case 'columns': return clamp(2.8 + b.points.length * 0.16, 3.4, 5.6);
-        case 'outro': return 2.8;
+        case 'outro': return OUTRO_SEC;
         default: return 3;
     }
 }
 
+// The end card is gone (D-241): the CTA rides the last data beat, which gets
+// CTA_SEC more, and the outro is a short loop-back to the hook frame.
+const OUTRO_SEC = 0.8;
+const CTA_SEC = 0.8;
+
 // ---- script validation
-const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 30 };
+const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 30, nameChars: 24 };
 const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns'];
 
 function scriptShapeProblems(script) {
     const p = [];
     if (!script || typeof script !== 'object') return ['script must be an object'];
+    // A caption-only script (D-236): just the caption and hashtags for a video
+    // whose beats come from the story itself. Nothing on screen changes.
+    if (script.beats === undefined) {
+        const extra = Object.keys(script).filter(k => !['story', 'caption', 'hashtags'].includes(k));
+        if (extra.length) p.push(`a script without beats holds only story, caption and hashtags (found ${extra.join(', ')})`);
+        if (script.caption === undefined && script.hashtags === undefined) p.push('a script without beats needs a caption or hashtags');
+        if (script.caption !== undefined && (typeof script.caption !== 'string' || script.caption.length > 300)) p.push('caption must be text, 300 chars max');
+        if (script.hashtags !== undefined) p.push(...hashtagProblems(script.hashtags));
+        return p;
+    }
     if (!Array.isArray(script.beats) || !script.beats.length) return ['beats must be a non-empty list'];
     if (script.beats.length > LIMITS.maxBeats) p.push(`at most ${LIMITS.maxBeats} beats (the outro is added for you)`);
     if (script.beats[0].type !== 'hook') p.push('the first beat must be a hook');
     if (script.team !== undefined && !/^[A-Z0-9]{2,5}$/.test(script.team)) p.push('team must be an abbreviation like TEN');
     if (script.teamName !== undefined && (typeof script.teamName !== 'string' || script.teamName.length > 40)) p.push('teamName must be short text');
+    if (script.name !== undefined && (typeof script.name !== 'string' || !script.name.trim() || script.name.length > LIMITS.nameChars)) p.push(`name must be text, ${LIMITS.nameChars} chars max (the player or team the video is about)`);
     if (script.caption !== undefined && (typeof script.caption !== 'string' || script.caption.length > 300)) p.push('caption must be text, 300 chars max');
+    if (script.hashtags !== undefined) p.push(...hashtagProblems(script.hashtags));
     const str = (v, n) => typeof v === 'string' && v.trim() && words(v) <= n;
     script.beats.forEach((b, i) => {
         const at = `beats[${i}] (${b && b.type})`;
@@ -174,11 +193,43 @@ function scriptShapeProblems(script) {
     return p;
 }
 
+// Hashtags (D-236). TikTok allows 5 a post (its "Maximum 5 hashtags" prompt,
+// since August 2025); the league tag always takes one, so a script adds up to
+// 4: the teams and players by full name, and a topic tag at most. Tags that
+// say nothing about the video (#fyp, #viral) only spend a slot.
+const MAX_TAGS = 5;
+const TAG_RE = /^#(?=[A-Za-z0-9]*[A-Za-z]{3})[A-Za-z0-9]{3,30}$/;
+const FILLER_TAGS = new Set(['fyp', 'foryou', 'foryoupage', 'fy', 'viral', 'viralvideo', 'trending', 'explore', 'xyzbca', 'tiktok', 'sportstrata']);
+
+function hashtagProblems(tags) {
+    if (!Array.isArray(tags) || tags.length > MAX_TAGS - 1) return [`hashtags must be a list of at most ${MAX_TAGS - 1} (the league tag is added for you)`];
+    const p = [];
+    for (const t of tags) {
+        if (typeof t !== 'string' || !TAG_RE.test(t)) p.push(`hashtag ${JSON.stringify(t)} must be # then letters and digits, like #MilwaukeeBucks`);
+        else if (FILLER_TAGS.has(t.slice(1).toLowerCase())) p.push(`hashtag ${t} says nothing about the video; name a team, player or topic`);
+    }
+    return p;
+}
+
+// The caption's tag line: the league, then the script's tags, or without them
+// the team by name and #SportsStats. Case-insensitive duplicates go, 5 at most.
+function captionTags(plan) {
+    const extra = Array.isArray(plan.hashtags) && plan.hashtags.length ? plan.hashtags
+        : [plan.teamName ? '#' + String(plan.teamName).replace(/[^A-Za-z0-9]/g, '') : null, '#SportsStats'];
+    const seen = new Set();
+    return ['#' + SPORT_TAG[plan.sport], ...extra].filter(t => {
+        if (!t || !TAG_RE.test(t) || seen.has(t.toLowerCase())) return false;
+        seen.add(t.toLowerCase());
+        return true;
+    }).slice(0, MAX_TAGS);
+}
+
 // Every number a script puts on screen, as text the story checker can read.
 function scriptText(script) {
     const parts = [];
     const add = v => { if (v !== undefined && v !== null && v !== '') parts.push(String(v).replace(/\*/g, '')); };
     add(script.teamName);
+    add(script.name);
     add(script.caption);
     for (const b of script.beats || []) {
         add(b.text); add(b.value); add(b.label); add(b.kicker); add(b.title);
@@ -225,8 +276,8 @@ function autoBeats(meta, body, teamName) {
 
 function withTimes(beats) {
     let t = 0;
-    return beats.map(b => {
-        const len = beatLength(b);
+    return beats.map((b, i) => {
+        const len = beatLength(b) + (i === beats.length - 2 ? CTA_SEC : 0);
         const out = { ...b, start: +t.toFixed(2), end: +(t + len).toFixed(2) };
         t += len;
         return out;
@@ -237,6 +288,20 @@ function prepBeat(b) {
     if (b.type === 'stat') return { ...b, display: displayValue(b.value) };
     if (b.type === 'bars') return { ...b, rows: b.rows.map(r => ({ ...r, display: r.display !== undefined ? String(r.display) : String(r.value) })) };
     return b;
+}
+
+// The number the hook teases while it is on screen: the first data beat's.
+function teaserFor(beats) {
+    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns'].includes(x.type));
+    if (!b) return null;
+    if (b.type === 'stat') return { display: b.display, label: b.display.count == null ? '' : (b.label || '') };
+    if (b.type === 'rank') return { display: displayValue(`#${b.rank}`), label: `of ${b.of}` };
+    if (b.type === 'bars') {
+        const r = b.rows.find(x => x.hi) || b.rows[0];
+        return { display: displayValue(r.display), label: r.label };
+    }
+    const pt = b.points[Number.isInteger(b.hi) ? b.hi : b.points.length - 1];
+    return { display: displayValue(String(pt.value)), label: pt.label };
 }
 
 const SPORT_TAG = { nfl: 'NFL', ncaaf: 'CollegeFootball', nba: 'NBA', ncaab: 'CollegeBasketball', mlb: 'MLB', wnba: 'WNBA' };
@@ -255,7 +320,7 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const tc = team ? teamColors(sport, root)[team] : null;
     const teamName = (script && script.teamName) || (tc && tc.name) || '';
     const accent = tc ? readableAccent(tc.primary, tc.secondary) : readableAccent(meta.accent || ICE, null);
-    const raw = script ? script.beats : autoBeats(meta, body, teamName);
+    const raw = script && script.beats ? script.beats : autoBeats(meta, body, teamName);
     const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
     const id = `${sport}-${slug}`.slice(0, 97);
     // No URL anywhere in a TikTok post (D-233): TikTok holds back posts that
@@ -263,24 +328,26 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const cta = 'Link in bio';
     const plan = {
         id,
-        sport, story: `${sport}/${slug}`, scripted: !!script,
+        sport, story: `${sport}/${slug}`, scripted: !!(script && script.beats),
         eyebrow: storyCore.storyEyebrow(meta, sport),
         title: String(meta.title), date: String(meta.date),
         team, teamName, teams, accent, onAccent: onAccent(accent),
+        name: (script && script.name) || teamName || '',
+        teaser: teaserFor(beats),
         source: sourceLine(factsDoc), cta, beats,
         durationSec: beats[beats.length - 1].end,
         caption: script && script.caption ? script.caption : null,
+        hashtags: script && Array.isArray(script.hashtags) ? script.hashtags : null,
     };
     if (plan.durationSec > LIMITS.maxSeconds) throw new Error(`${plan.id}: runs ${plan.durationSec}s, over ${LIMITS.maxSeconds}s; cut a beat`);
     return plan;
 }
 
 function planMeta(plan) {
-    const tags = ['#' + SPORT_TAG[plan.sport], '#sportsstats', '#sportstrata'];
     return {
         id: plan.id, kind: 'data', visibility: 'public', status: 'ready',
         title: plan.title,
-        caption: `${plan.caption || plan.title}\n\n${tags.join(' ')}`,
+        caption: `${plan.caption || plan.title}\n\n${captionTags(plan).join(' ')}`,
         sport: plan.sport, date: plan.date, story: plan.story,
         teams: plan.teams.filter(t => /^[A-Z0-9]{2,5}$/.test(t)),
         durationSec: plan.durationSec, width: 1080, height: 1920,
@@ -306,6 +373,6 @@ function planForStory(sport, slug, root = ROOT) {
 
 module.exports = {
     LIMITS, teamColors, readableAccent, onAccent, contrast, sourceLine, displayValue, heroBeat,
-    scriptShapeProblems, scriptText, checkScript, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
-    RECORD_RE, core,
+    scriptShapeProblems, scriptText, checkScript, hashtagProblems, captionTags, MAX_TAGS, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
+    RECORD_RE, core, teaserFor, OUTRO_SEC, CTA_SEC,
 };

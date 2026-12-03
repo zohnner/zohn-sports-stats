@@ -1,6 +1,20 @@
 {
   "stories": [
     {
+      "slug": "2026-12-02-no-cap-mlb-more-balanced-than-nba",
+      "title": "With no salary cap, MLB was more balanced than the capped NBA over 5 seasons",
+      "dek": "Baseball's balance score fell in each of the last 4 seasons, to 1.70 in the 2026 season, closing in on the NFL's 1.52 average.",
+      "date": "2026-12-02",
+      "season": 2026,
+      "hook": "MLB owners lock out players after the CBA expires, pushing for a salary cap",
+      "hook_url": "https://www.cbssports.com/mlb/news/mlb-lockout-owners-mlbpa-salary-cap/",
+      "teams": [],
+      "players": [],
+      "hero_stat": "MLB 1.95 vs NBA 2.70 (1 = coin flips)",
+      "url": "/mlb/stories/2026-12-02-no-cap-mlb-more-balanced-than-nba",
+      "sport": "mlb"
+    },
+    {
       "slug": "2026-10-29-brewers-win-world-series-4-1",
       "title": "The Brewers won the World Series 4-1, outscoring Tampa Bay 25-12",
       "dek": "Milwaukee won 4 of the 5 games, clinching with a 4-1 win in Game 5 the night after Tampa Bay ended its 8-game postseason win streak.",

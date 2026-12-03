@@ -83,24 +83,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"></noscript>
     <!-- Design tokens first so all stylesheets can reference variables -->
-    <link rel="stylesheet" href="css/variables.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/main.css">
-    <link rel="stylesheet" href="css/components.css">
-    <link rel="stylesheet" href="css/ticker.css">
-    <link rel="stylesheet" href="css/clips.css">
-    <link rel="stylesheet" href="css/arcade.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/scorecard.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/liveGame.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/shareCard.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/nflStandings.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/nflLiveGame.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/bballGameCenter.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/auth.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/nflPickem.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/tonightsStakes.css" media="print" onload="this.media='all'">
-    <link rel="stylesheet" href="css/teamPage.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="css/arcade.css"><link rel="stylesheet" href="css/scorecard.css"><link rel="stylesheet" href="css/liveGame.css"><link rel="stylesheet" href="css/shareCard.css"><link rel="stylesheet" href="css/nflStandings.css"><link rel="stylesheet" href="css/nflLiveGame.css"><link rel="stylesheet" href="css/bballGameCenter.css"><link rel="stylesheet" href="css/auth.css"><link rel="stylesheet" href="css/nflPickem.css"><link rel="stylesheet" href="css/tonightsStakes.css"><link rel="stylesheet" href="css/teamPage.css"></noscript>
+    <link rel="stylesheet" href="css/variables.css?v=398">
+    <link rel="stylesheet" href="css/animations.css?v=398">
+    <link rel="stylesheet" href="css/main.css?v=398">
+    <link rel="stylesheet" href="css/components.css?v=398">
+    <link rel="stylesheet" href="css/ticker.css?v=398">
+    <link rel="stylesheet" href="css/clips.css?v=398">
+    <link rel="stylesheet" href="css/arcade.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/scorecard.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/liveGame.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/shareCard.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/nflStandings.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/nflLiveGame.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/bballGameCenter.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/auth.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/nflPickem.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/tonightsStakes.css?v=398" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/teamPage.css?v=398" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="css/arcade.css?v=398"><link rel="stylesheet" href="css/scorecard.css?v=398"><link rel="stylesheet" href="css/liveGame.css?v=398"><link rel="stylesheet" href="css/shareCard.css?v=398"><link rel="stylesheet" href="css/nflStandings.css?v=398"><link rel="stylesheet" href="css/nflLiveGame.css?v=398"><link rel="stylesheet" href="css/bballGameCenter.css?v=398"><link rel="stylesheet" href="css/auth.css?v=398"><link rel="stylesheet" href="css/nflPickem.css?v=398"><link rel="stylesheet" href="css/tonightsStakes.css?v=398"><link rel="stylesheet" href="css/teamPage.css?v=398"></noscript>
     <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sportstrata.cc/#org","name":"SportStrata","url":"https://sportstrata.cc/","logo":"https://sportstrata.cc/assets/icon-512.png","description":"Free MLB, NFL, NCAA Football, NCAA Basketball, WNBA and NBA analytics — serious stats for serious fans.","email":"sportstrata@proton.me","contactPoint":{"@type":"ContactPoint","email":"sportstrata@proton.me","contactType":"business"}},{"@type":"WebSite","@id":"https://sportstrata.cc/#website","url":"https://sportstrata.cc/","name":"SportStrata","publisher":{"@id":"https://sportstrata.cc/#org"},"description":"Real-time scores, standings, stat leaders and live games across MLB, NFL, NCAA Football, NCAA Basketball, WNBA and NBA, plus no-login NFL draft tools."}]}
     </script>
@@ -395,7 +395,7 @@
 
     <main id="main" tabindex="-1">
         <!-- Search + filters — shown only on Players view -->
-        <div class="search-container" id="searchBar">
+        <div class="search-container" id="searchBar" style="display:none">
             <div class="search-input-wrap">
                 <span class="search-icon"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="10" x2="14" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
                 <input type="text" id="searchBox" placeholder="Search players by name or team…">
@@ -423,7 +423,7 @@
          which the account and dashboard views replace wholesale. Static, so it is in every page's served HTML, edge-rendered pages included. -->
     <footer class="site-footer">
         <span>Data: MLB Stats API &amp; Baseball Savant (MLB); ESPN (NFL, NCAAF, NCAAB, NBA, WNBA); Sleeper and <a href="https://github.com/nflverse" rel="noopener">nflverse</a> (CC-BY 4.0) for the NFL. Not affiliated with or endorsed by any league or team.</span>
-        <span><a href="/about">About &amp; methodology</a> · <a href="/stories">Stories</a> · <a href="/videos">Videos</a> · <a href="/glossary">Glossary</a> · <a href="mailto:sportstrata@proton.me">sportstrata@proton.me</a></span>
+        <span class="site-footer-links"><a href="/about">About &amp; methodology</a> · <a href="/stories">Stories</a> · <a href="/videos">Videos</a> · <a href="/glossary">Glossary</a> · <a href="mailto:sportstrata@proton.me">sportstrata@proton.me</a></span>
         <span>&copy; SportStrata</span>
     </footer>
 
@@ -434,60 +434,60 @@
             crossorigin="anonymous"></script>
 
     <!-- App scripts — order matters (no bundler, no ES modules) -->
-    <script defer src="js/config.js"></script>
-    <script defer src="js/detailFrame.js"></script>
-    <script defer src="js/gameKit.js"></script>
-    <script defer src="js/teamPage.js"></script>
-    <script defer src="js/achievements.js"></script>
-    <script defer src="js/errorHandler.js"></script>
-    <script defer src="js/cache.js"></script>
-    <script defer src="js/schema.js"></script>
-    <script defer src="js/api.js"></script>
-    <script defer src="js/glossary.js"></script>
-    <script defer src="js/players.js"></script>
-    <script defer src="js/leaderboards.js"></script>
-    <script defer src="js/charts.js"></script>
-    <script defer src="js/statBuilder.js"></script>
-    <script defer src="js/mlbSeason.js"></script>
-    <script defer src="js/mlb.js"></script>
-    <script defer src="js/odds.js"></script>
-    <script defer src="js/scorecard.js"></script>
-    <script defer src="js/liveGame.js"></script>
-    <script defer src="js/shareCard.js"></script>
-    <script defer src="js/highlightCard.js"></script>
-    <script defer src="js/nflStatsTable.js"></script>
-    <script defer src="js/nfl.js"></script>
-    <script defer src="js/fieldViewer.js"></script>
-    <script defer src="js/nflLiveGame.js"></script>
-    <script defer src="js/nflStandings.js"></script>
-    <script defer src="js/fantasy.js"></script>
-    <script defer src="js/nflPickem.js"></script>
-    <script defer src="js/sos.js"></script>
-    <script defer src="js/nhl.js"></script>
-    <script defer src="js/ncaaf.js"></script>
-    <script defer src="js/ncaafLiveGame.js"></script>
-    <script defer src="js/ncaab.js"></script>
-    <script defer src="js/wnba.js"></script>
-    <script defer src="js/nba.js"></script>
-    <script defer src="js/bballGameMath.js"></script>
-    <script defer src="js/bballGameCenter.js"></script>
-    <script defer src="js/bballLiveGame.js"></script>
-    <script defer src="js/powerRankings.js"></script>
-    <script defer src="js/arcade.js"></script>
-    <script defer src="js/standings.js"></script>
-    <script defer src="js/db.js"></script>
-    <script defer src="js/query.js"></script>
-    <script defer src="js/search.js"></script>
-    <script defer src="js/visitBeacon.js"></script>
-    <script defer src="js/navigation.js"></script>
-    <script defer src="js/auth.js"></script>
-    <script defer src="js/news.js"></script>
-    <script defer src="js/newsletter.js"></script>
-    <script defer src="js/clips.js"></script>
-    <script defer src="js/scorebug.js"></script>
-    <script defer src="js/homeLive.js"></script>
-    <script defer src="js/app.js"></script>
-    <script defer src="js/tonightsStakes.js"></script>
+    <script defer src="js/config.js?v=398"></script>
+    <script defer src="js/detailFrame.js?v=398"></script>
+    <script defer src="js/gameKit.js?v=398"></script>
+    <script defer src="js/teamPage.js?v=398"></script>
+    <script defer src="js/achievements.js?v=398"></script>
+    <script defer src="js/errorHandler.js?v=398"></script>
+    <script defer src="js/cache.js?v=398"></script>
+    <script defer src="js/schema.js?v=398"></script>
+    <script defer src="js/api.js?v=398"></script>
+    <script defer src="js/glossary.js?v=398"></script>
+    <script defer src="js/players.js?v=398"></script>
+    <script defer src="js/leaderboards.js?v=398"></script>
+    <script defer src="js/charts.js?v=398"></script>
+    <script defer src="js/statBuilder.js?v=398"></script>
+    <script defer src="js/mlbSeason.js?v=398"></script>
+    <script defer src="js/mlb.js?v=398"></script>
+    <script defer src="js/odds.js?v=398"></script>
+    <script defer src="js/scorecard.js?v=398"></script>
+    <script defer src="js/liveGame.js?v=398"></script>
+    <script defer src="js/shareCard.js?v=398"></script>
+    <script defer src="js/highlightCard.js?v=398"></script>
+    <script defer src="js/nflStatsTable.js?v=398"></script>
+    <script defer src="js/nfl.js?v=398"></script>
+    <script defer src="js/fieldViewer.js?v=398"></script>
+    <script defer src="js/nflLiveGame.js?v=398"></script>
+    <script defer src="js/nflStandings.js?v=398"></script>
+    <script defer src="js/fantasy.js?v=398"></script>
+    <script defer src="js/nflPickem.js?v=398"></script>
+    <script defer src="js/sos.js?v=398"></script>
+    <script defer src="js/nhl.js?v=398"></script>
+    <script defer src="js/ncaaf.js?v=398"></script>
+    <script defer src="js/ncaafLiveGame.js?v=398"></script>
+    <script defer src="js/ncaab.js?v=398"></script>
+    <script defer src="js/wnba.js?v=398"></script>
+    <script defer src="js/nba.js?v=398"></script>
+    <script defer src="js/bballGameMath.js?v=398"></script>
+    <script defer src="js/bballGameCenter.js?v=398"></script>
+    <script defer src="js/bballLiveGame.js?v=398"></script>
+    <script defer src="js/powerRankings.js?v=398"></script>
+    <script defer src="js/arcade.js?v=398"></script>
+    <script defer src="js/standings.js?v=398"></script>
+    <script defer src="js/db.js?v=398"></script>
+    <script defer src="js/query.js?v=398"></script>
+    <script defer src="js/search.js?v=398"></script>
+    <script defer src="js/visitBeacon.js?v=398"></script>
+    <script defer src="js/navigation.js?v=398"></script>
+    <script defer src="js/auth.js?v=398"></script>
+    <script defer src="js/news.js?v=398"></script>
+    <script defer src="js/newsletter.js?v=398"></script>
+    <script defer src="js/clips.js?v=398"></script>
+    <script defer src="js/scorebug.js?v=398"></script>
+    <script defer src="js/homeLive.js?v=398"></script>
+    <script defer src="js/app.js?v=398"></script>
+    <script defer src="js/tonightsStakes.js?v=398"></script>
     <script>
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {

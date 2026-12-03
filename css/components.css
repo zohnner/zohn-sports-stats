@@ -4974,6 +4974,11 @@
 .gk-ls thead .gk-ls-tot { color: var(--text-muted); }
 .gk-ls tbody tr + tr th, .gk-ls tbody tr + tr td { border-top: 1px solid var(--border-default); }
 .gk-ls .gk-ls-active { color: var(--accent); }
+/* 9 innings + R/H/E at 8px a side is 341px; a 390px phone shows 298 and cut
+   off H and E with no scroll cue. 4px a side fits 12 innings. */
+@media (max-width: 560px) {
+    .gk-ls th, .gk-ls td { padding: var(--space-2) var(--space-1); }
+}
 
 /* One loading layout, the shape of the real page. */
 .gk-skel { display: flex; flex-direction: column; gap: var(--space-4); }

@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-01",
-  "gamesCounted": 311,
+  "throughDate": "2026-12-02",
+  "gamesCounted": 322,
   "source": "balldontlie",
   "sections": [
     {
@@ -10,23 +10,23 @@
       "teams": [
         {
           "name": "Philadelphia 76ers",
-          "record": "17-5"
+          "record": "18-5"
         },
         {
           "name": "Boston Celtics",
-          "record": "13-8"
+          "record": "14-8"
         },
         {
           "name": "New York Knicks",
-          "record": "12-9"
+          "record": "12-10"
         },
         {
           "name": "Toronto Raptors",
-          "record": "8-12"
+          "record": "8-13"
         },
         {
           "name": "Brooklyn Nets",
-          "record": "5-15"
+          "record": "6-15"
         }
       ]
     },
@@ -35,7 +35,7 @@
       "teams": [
         {
           "name": "Detroit Pistons",
-          "record": "13-7"
+          "record": "14-7"
         },
         {
           "name": "Cleveland Cavaliers",
@@ -47,11 +47,11 @@
         },
         {
           "name": "Indiana Pacers",
-          "record": "7-14"
+          "record": "8-14"
         },
         {
           "name": "Milwaukee Bucks",
-          "record": "4-18"
+          "record": "5-18"
         }
       ]
     },
@@ -59,16 +59,16 @@
       "name": "Eastern Conference — Southeast",
       "teams": [
         {
-          "name": "Atlanta Hawks",
-          "record": "13-7"
-        },
-        {
           "name": "Miami Heat",
           "record": "13-7"
         },
         {
+          "name": "Atlanta Hawks",
+          "record": "13-8"
+        },
+        {
           "name": "Orlando Magic",
-          "record": "9-10"
+          "record": "10-10"
         },
         {
           "name": "Washington Wizards",
@@ -76,7 +76,7 @@
         },
         {
           "name": "Charlotte Hornets",
-          "record": "5-14"
+          "record": "5-15"
         }
       ]
     },
@@ -85,7 +85,7 @@
       "teams": [
         {
           "name": "Minnesota Timberwolves",
-          "record": "16-6"
+          "record": "17-6"
         },
         {
           "name": "Portland Trail Blazers",
@@ -93,11 +93,11 @@
         },
         {
           "name": "Denver Nuggets",
-          "record": "11-8"
+          "record": "11-9"
         },
         {
           "name": "Oklahoma City Thunder",
-          "record": "11-10"
+          "record": "11-11"
         },
         {
           "name": "Utah Jazz",
@@ -110,7 +110,7 @@
       "teams": [
         {
           "name": "Los Angeles Lakers",
-          "record": "16-5"
+          "record": "17-5"
         },
         {
           "name": "Golden State Warriors",
@@ -118,15 +118,15 @@
         },
         {
           "name": "Phoenix Suns",
-          "record": "9-11"
+          "record": "10-11"
         },
         {
           "name": "LA Clippers",
-          "record": "5-15"
+          "record": "5-16"
         },
         {
           "name": "Sacramento Kings",
-          "record": "2-18"
+          "record": "2-19"
         }
       ]
     },
@@ -134,24 +134,24 @@
       "name": "Western Conference — Southwest",
       "teams": [
         {
+          "name": "San Antonio Spurs",
+          "record": "18-5"
+        },
+        {
           "name": "Houston Rockets",
           "record": "17-5"
         },
         {
-          "name": "San Antonio Spurs",
-          "record": "17-5"
-        },
-        {
           "name": "Memphis Grizzlies",
-          "record": "15-7"
+          "record": "15-8"
         },
         {
           "name": "Dallas Mavericks",
-          "record": "12-8"
+          "record": "12-9"
         },
         {
           "name": "New Orleans Pelicans",
-          "record": "7-15"
+          "record": "7-16"
         }
       ]
     }

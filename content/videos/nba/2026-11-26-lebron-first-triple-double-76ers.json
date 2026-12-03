@@ -1,7 +1,8 @@
 {
   "story": "nba/2026-11-26-lebron-first-triple-double-76ers",
   "team": "PHI",
-  "caption": "14 games without one. Then 25-10-12 against Miami.",
+  "caption": "LeBron James went 14 games without a triple-double. Then he put up 25-10-12 in a 76ers win over Miami.",
+  "hashtags": ["#LeBronJames", "#Philadelphia76ers", "#NBAStats"],
   "beats": [
     { "type": "hook", "text": "LeBron James went *14 games* without a triple-double. Not anymore." },
     { "type": "stat", "kicker": "LeBron James vs. Miami", "value": "25", "label": "points, 10 rebounds, 12 assists" },

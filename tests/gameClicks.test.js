@@ -112,6 +112,7 @@ function clickHero(fnName, game, kind, { currentSport = 'home' } = {}) {
     ctx._heroLogoBoard = () => '';
     ctx._escHtml = s => String(s == null ? '' : s);
     const src = extract(new RegExp(`^function ${fnName}\\([\\s\\S]*?^}`, 'm'), fnName);
+    vm.runInContext(extract(/^function _heroStartLine\([\s\S]*?^}/m, '_heroStartLine'), ctx);
     vm.runInContext(`${src}\nglobalThis.__hero = ${fnName}(__game, __kind);`,
         Object.assign(ctx, { __game: game, __kind: kind }));
     ctx.__hero.onClick();

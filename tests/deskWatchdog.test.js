@@ -116,3 +116,22 @@ test('the desk run book runs the watchdog and puts it first; the story desk writ
     assert.ok(story.includes('[story-desk] Run log — YYYY-MM'));
     assert.ok(story.includes('`story-desk`'));
 });
+
+test('post queue: a recent public video whose download link is on a queue passes', () => {
+    const v = [{ id: 'nba-a', date: '2026-12-02' }];
+    const r = w.queueGaps(v, 'see https://sportstrata.cc/media/nba-a.mp4?download=1', { today: TODAY });
+    assert.deepEqual(w.queueLine(r).ok, true);
+});
+
+test('planted fault: a public video never queued and not on TikTok is flagged; old or posted ones are not', () => {
+    const v = [
+        { id: 'nba-blazers', date: '2026-11-26' },
+        { id: 'nba-posted', date: '2026-12-01', tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/1234567890' },
+        { id: 'nba-old', date: '2026-11-20' },
+        { id: 'nba-queued', date: '2026-12-02' },
+    ];
+    const l = w.queueLine(w.queueGaps(v, '/media/nba-queued.mp4?download=1', { today: TODAY }));
+    assert.equal(l.ok, false);
+    assert.match(l.line, /^1 public video .*nba-blazers\./);
+    assert.doesNotMatch(l.line, /nba-posted|nba-old|nba-queued/);
+});

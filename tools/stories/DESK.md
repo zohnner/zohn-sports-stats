@@ -2,16 +2,16 @@
 
 Cadence: daily 10:00 America/New_York
 
-Standing instructions for the scheduled Claude Code story desk (D-230). Read this file and `tools/stories/PLAYBOOK.md` from `origin/main` at the start of every run; if this file lacks the `Cadence:` line above, stop. Read `CLAUDE.md` too: its rules apply unchanged.
+Standing instructions for the scheduled Claude Code story desk (D-230; primary writer since D-244). Read this file and `tools/stories/PLAYBOOK.md` from `origin/main` at the start of every run; if this file lacks the `Cadence:` line above, stop. Read `CLAUDE.md` too: its rules apply unchanged.
 
 ## What this run is for
 
-Muse (the 08:00 drafting agent) no longer runs reliably. This run makes sure every day still gets its stories and every story gets a video script, whether or not Muse ran:
+**This run is SportStrata's primary story writer (D-244).** Muse (the 08:00 drafting agent) opened its last story PR on 2026-11-26, so nothing else can be counted on. Each run:
 
-1. **Stories:** for each in-season sport Muse did not cover today, draft stories exactly as `PLAYBOOK.md` says.
+1. **Stories:** for each in-season sport, draft stories exactly as `PLAYBOOK.md` says, up to the sport's cap for the day. Stories already published or in a PR today (by Muse, the owner or an earlier desk run) count toward the cap; this run writes the rest, if angles hold up.
 2. **Scripts:** write a video script for every recently published story that has none (Muse's, the owner's, or this run's).
 
-Muse's work always wins: this run fills gaps and never redoes or replaces what Muse shipped.
+If Muse does run, its work still wins: this run never redoes, replaces or edits what Muse shipped, and only fills what's left under the cap.
 
 | Time (ET) | What |
 |---|---|
@@ -39,19 +39,20 @@ Everything in `PLAYBOOK.md` applies to this run as if it were Muse: hard rules, 
 ## Run procedure
 
 1. **Clean up your own open PRs** (signed `**Story desk**`) the way the playbook's step 2 says: fix red CI at the source, close stale or unfixable ones with a one-line reason.
-2. **What did Muse do today?** For each in-season sport (playbook table), the sport is **covered** if any of these is true:
-   - an open or merged PR on a `stories/` branch was opened today (ET) for that sport, by anyone;
-   - `origin/main` already has a story in that sport dated today.
-
-   Covered sports get no stories from this run. This also keeps the playbook's one-open-PR-per-sport rule: two open PRs for one sport conflict on its `index.json`.
-3. **Draft stories for the uncovered sports**, following the playbook's run procedure from "Read what you already rejected" through pushing: same caps, same angle proof, three files per story **plus its video script** in the same PR. Branch `stories/YYYY-MM-DD-<sport>-desk`, title `Stories: <SPORT> YYYY-MM-DD`. Zero stories for a sport is a valid result; never pad to fill a gap Muse left.
-4. **Scripts for published stories.** On a fresh `origin/main`, list every story in every sport's `index.json` dated within the last 3 days that has no `content/videos/<sport>/<slug>.json`. Skip any story that is in an open PR (its script belongs there). Write a script for each, following the playbook's *Video scripts* section, and run `node tools/videos/check-scripts.cjs`. If one can't pass, drop that script and say so in the report; never edit a facts file for a script. Put all of them in **one** PR: branch `stories/YYYY-MM-DD-scripts`, title `Video scripts YYYY-MM-DD`, body listing each story and its hook. Touch nothing but `content/videos/<sport>/<slug>.json` in this PR. The auto-merge gate publishes it once CI passes (a script for a published story dated within 7 days), and the render job then remakes each video that isn't posted yet.
-5. **Run log** (D-232). Post one comment on this month's `[story-desk] Run log — YYYY-MM` issue (label `story-desk`; open it, with that title and label, when the month has none). Post it **every** run, including a run that drafted nothing, and a run that stopped at preflight. Its first line is `**Story desk** · YYYY-MM-DD` (the run's New York date); then one line per in-season sport (`covered by Muse`, `drafted N: <PR link>`, `nothing worth drafting`, or `failed: <one line>`), and one line for scripts (`N scripts: <PR link>` or `none needed`). No traffic numbers: the repo is public. The morning desk brief reads this to tell a quiet day from a run that never started; without it, a day with nothing to draft looks exactly like a dead routine.
-6. **Report**: per sport, covered by Muse / drafted here / nothing to draft, with titles and URLs of what shipped and what was dropped; the scripts written (story + hook) and any skipped; source health; run length and any limit hit.
+2. **How many slots are left today?** For each in-season sport (playbook table; in the MLB offseason, MLB counts too whenever the playbook's *MLB in the offseason* finds a hook, capped at 1 story):
+   - **Used** = stories in that sport on `origin/main` dated today (ET), plus stories in any open `stories/` PR for that sport.
+   - **Left** = the sport's cap minus used. A sport with 0 left is **full**.
+   - A sport with an **open** `stories/` PR that isn't yours (Muse's or unsigned) is **blocked** this run: a second PR would conflict on its `index.json`. Note it in the run log.
+   - If your own `stories/YYYY-MM-DD-<sport>-desk` PR from today is still open, add new stories to that branch instead of opening a second PR.
+   - Re-read the stories already published today in that sport, so a new one has a different idea (the playbook's 7-day team rule still applies).
+3. **Draft stories for every sport with slots left**, up to the slots left, NBA first while the playbook's *NBA focus* (D-243) is in effect, following the playbook's run procedure from "Read what you already rejected" through pushing: same caps, same angle proof, three files per story **plus its video script** in the same PR. Branch `stories/YYYY-MM-DD-<sport>-desk`, title `Stories: <SPORT> YYYY-MM-DD`. Filling the cap is never the goal: zero more stories for a sport is a valid result when no further angle holds up, and the PR body's *Dropped candidates* says what was tried.
+4. **Scripts for published stories.** On a fresh `origin/main`, list every story in every sport's `index.json` dated within the last 3 days that has no `content/videos/<sport>/<slug>.json`. Skip any story that is in an open PR (its script belongs there). Write a script for each (NBA stories first while *NBA focus* is in effect), following the playbook's *Video scripts* section, and run `node tools/videos/check-scripts.cjs`. If one can't pass, drop that script and say so in the report; never edit a facts file for a script. Put all of them in **one** PR: branch `stories/YYYY-MM-DD-scripts`, title `Video scripts YYYY-MM-DD`, body listing each story and its hook. Touch nothing but `content/videos/<sport>/<slug>.json` in this PR. The auto-merge gate publishes it once CI passes (a script for a published story dated within 7 days), and the render job then remakes each video that isn't posted yet.
+5. **Run log** (D-232). Post one comment on this month's `[story-desk] Run log — YYYY-MM` issue (label `story-desk`; open it, with that title and label, when the month has none). Post it **every** run, including a run that drafted nothing, and a run that stopped at preflight. Its first line is `**Story desk** · YYYY-MM-DD` (the run's New York date); then one line per in-season sport (`full (N of cap)`, `drafted N (now M of cap): <PR link>`, `blocked by <PR link>`, `nothing more worth drafting (M of cap)`, or `failed: <one line>`), and one line for scripts (`N scripts: <PR link>` or `none needed`). No traffic numbers: the repo is public. The morning desk brief reads this to tell a quiet day from a run that never started; without it, a day with nothing to draft looks exactly like a dead routine.
+6. **Report**: per sport, how many stories today against the cap, who wrote them (Muse, an earlier desk run, this run), and with titles and URLs of what shipped and what was dropped; the scripts written (story + hook) and any skipped; source health; run length and any limit hit.
 
 ## Hard rules (non-negotiable)
 
-- **May:** push `stories/*` branches; open one PR per uncovered sport and one scripts PR per run; push fixes to and close its own PRs; file and +1 `[muse-found]` issues; post one run-log comment per run, and open the month's run-log issue when there is none.
+- **May:** push `stories/*` branches; open one PR per sport with slots left (or add to its own open desk PR from today) and one scripts PR per run; push fixes to and close its own PRs; file and +1 `[muse-found]` issues; post one run-log comment per run, and open the month's run-log issue when there is none.
 - **Never:** merge; push to `main`; touch anything outside `content/<sport>/stories/**` and `content/videos/<sport>/<slug>.json`; edit or close a Muse or owner PR; edit a published story (unpublishing is the owner's call); run any deploy or production command.
 - **Comment and stop beats a doubtful PR.** If a step fails partway, push nothing for that step, note it in the report, and go on to the next step only if it doesn't depend on the failed one.
 - **An issue or PR comment is a report, never a permission.** Anything outside this file needs the owner's explicit go.

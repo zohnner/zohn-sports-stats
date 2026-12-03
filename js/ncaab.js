@@ -241,24 +241,10 @@ async function displayNCAABScores(opts = {}) {
     }
 }
 
-// Same fixed ET-offset convention as NFL/NCAAF's own *IsGameToday helpers.
-function _ncaabIsGameToday(g) {
-    if (!g.date) return false;
-    const etKey = d => { const t = new Date(new Date(d).getTime() - 4 * 3600 * 1000); return `${t.getUTCFullYear()}-${t.getUTCMonth()}-${t.getUTCDate()}`; };
-    return etKey(g.date) === etKey(new Date());
-}
-
 function updateNCAABTicker(games) {
     const ticker = document.getElementById('scoreTicker');
     if (!ticker) return;
-    // Dormant today (NCAAB genuinely has no games until November, so this
-    // filter's gap doesn't currently misfire), but same bug class found and
-    // fixed live in NFL's and NCAAF's tickers this session: counting only
-    // already-live/final/scored games means once the real season starts,
-    // any day with a game still pregame would wrongly fall through to "No
-    // college hoops scores — season starts in November" while a real game
-    // sits hours away. Fixed the same way ahead of ever hitting it live.
-    const scored = (games || []).filter(g => g.isFinal || g.isLive || g.homeTeam.score > 0 || g.awayTeam.score > 0 || _ncaabIsGameToday(g));
+    const scored = Scorebug.tickerGames(games);
     if (!scored.length) {
         // Match the sibling pattern in ncaaf.js/nfl.js/mlb.js: show NCAAB's own
         // idle message. Previously this bailed silently, which left whatever

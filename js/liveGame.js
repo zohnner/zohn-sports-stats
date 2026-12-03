@@ -491,6 +491,12 @@ function _buildSkeletonPanel(game) {
     return panel;
 }
 
+// The first tab's name follows the game: a finished game has no "Live" (the
+// shell is drawn once, before the feed says which it is, so every render sets it).
+function _lgLiveTabLabel(status) {
+    return status && status.abstractGameState === 'Final' ? 'Summary' : 'Live';
+}
+
 function _renderPanel(panel, feed, gamePk) {
     const ls       = feed.liveData?.linescore || {};
     const status   = feed.gameData?.status || {};
@@ -498,6 +504,8 @@ function _renderPanel(panel, feed, gamePk) {
     const away     = feed.gameData?.teams?.away || {};
 
     const isFinal      = status.abstractGameState === 'Final';
+    const liveTab      = panel.querySelector('[data-lg-tab="live"]');
+    if (liveTab) liveTab.textContent = _lgLiveTabLabel(status);
     const isPreview    = status.abstractGameState === 'Preview';
     const isLive       = status.abstractGameState === 'Live';
     const isDelayed    = /delay|suspend/i.test(status.detailedState || '');

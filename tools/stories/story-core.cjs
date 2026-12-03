@@ -15,6 +15,10 @@ const SLUG_RE = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
 const REQUIRED = ['title', 'dek', 'date', 'season', 'teams', 'hero_stat'];
 const BYLINE = 'SportStrata Data Desk';
+// D-242: named recurring series. A story joins one only when it fits the
+// definition in PLAYBOOK.md; the name replaces the season in the eyebrow, so it
+// shows on the story page, the stories lists and the top of every video frame.
+const SERIES = ['First Since', 'The Engine', 'Box Score Missed'];
 const DISCLOSURE = "Written with AI assistance from SportStrata's own data; every number above is listed with its source in this story's data file.";
 const SAFE_URL = /^(?:https:\/\/[^\s<>"'\\@]+|\/(?![\/\\])[^\s<>"'\\]*)$/;
 
@@ -60,6 +64,7 @@ function validateMeta(meta, sport = 'nfl') {
     if ((meta.hook === undefined) !== (meta.hook_url === undefined)) problems.push('hook and hook_url go together');
     if (meta.hook_url !== undefined && !/^https:\/\/[^\s<>"'\\@]+$/.test(String(meta.hook_url))) problems.push('hook_url must be an https URL');
     if (meta.accent !== undefined && !/^#[0-9a-fA-F]{6}$/.test(String(meta.accent))) problems.push('accent must be #RRGGBB');
+    if (meta.series !== undefined && !SERIES.includes(meta.series)) problems.push(`series must be one of: ${SERIES.join(', ')}`);
     return problems;
 }
 
@@ -204,6 +209,7 @@ function storyUrl(slug, sport = 'nfl') {
 }
 
 function storyEyebrow(meta, sport = 'nfl') {
+    if (SERIES.includes(meta.series)) return `${STORY_SPORTS[sport].label} · ${meta.series}`;
     return STORY_SPORTS[sport].eyebrow(meta);
 }
 
@@ -214,6 +220,7 @@ function indexEntry(slug, meta, sport = 'nfl') {
         ...(meta.hook !== undefined && { hook: meta.hook, hook_url: meta.hook_url }),
         ...(meta.week !== undefined && { week: meta.week }),
         ...(meta.round !== undefined && { round: meta.round }),
+        ...(meta.series !== undefined && { series: meta.series }),
         teams: meta.teams || [], players: meta.players || [],
         hero_stat: meta.hero_stat, url: storyUrl(slug, sport), sport,
     };
@@ -358,6 +365,6 @@ function checkStory(story, factsDoc, socialText, sport = 'nfl') {
 
 module.exports = {
     StoryError, SLUG_RE, BYLINE, DISCLOSURE, STORY_SPORTS,
-    parseStory, validateMeta, renderBody, storyUrl, storyEyebrow, indexEntry, sportFromPath, checkStory,
+    SERIES, parseStory, validateMeta, renderBody, storyUrl, storyEyebrow, indexEntry, sportFromPath, checkStory,
     firstBarChart, barColumns, parseChart, chartBlocks,
 };

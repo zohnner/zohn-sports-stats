@@ -33,6 +33,14 @@ on:
         description: 'List what would render, upload nothing'
         type: boolean
         default: false
+      queue_all:
+        description: 'Queue every unposted public video from the last 7 days, not only new renders'
+        type: boolean
+        default: false
+      queue_ids:
+        description: 'Queue only these video ids (comma-separated), any date; leave blank otherwise'
+        required: false
+        default: ''
   schedule:
     - cron: '17 15 * * *'
 
@@ -163,7 +171,9 @@ jobs:
         env:
           DAYS: ${{ inputs.days || '10' }}
           DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
-        run: node tools/videos/render-missing.cjs --days "$DAYS" --max 6 $DRY --queue "$RUNNER_TEMP/queue.json"
+          QALL: ${{ inputs.queue_all && '--queue-all' || '' }}
+          QIDS: ${{ inputs.queue_ids }}
+        run: node tools/videos/render-missing.cjs --days "$DAYS" --max 6 $DRY $QALL ${QIDS:+--queue-ids "$QIDS"} --queue "$RUNNER_TEMP/queue.json"
 
       # D-234: each public video rendered this run goes on the week's post
       # queue, with a download link, the caption and its story. Runs even if
@@ -174,7 +184,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           QUEUE_LABEL: video-queue
           QUEUE_NAME: 🎬 Video post queue
-          QUEUE_COLOR: 5319E7
+          # Quoted: unquoted, YAML reads 5319E7 as the number 5319×10⁷ and GitHub
+          # refuses the label ("Label.color is invalid").
+          QUEUE_COLOR: '5319E7'
           QUEUE_DESC: Weekly queue of rendered videos to post on TikTok (D-234)
           QUEUE_INTRO: Videos rendered this week, ready to post on TikTok. Each comment below is one batch, with a download link, the caption and hashtags, and the story.
         run: |
@@ -184,4 +196,11 @@ jobs:
             exit 0
           fi
           cat post.md >> "$GITHUB_STEP_SUMMARY"
-          bash tools/stories/share-queue.sh post.md
+          # The step's own log needs a sign-in; an annotation is public, so the
+          # reason a queue didn't file shows on the run page.
+          if ! out=$(bash tools/stories/share-queue.sh post.md 2>&1); then
+            echo "$out"
+            echo "::error title=Post queue not filed::$(printf '%s' "$out" | tail -n 3 | tr '\n' ' ' | cut -c1-400)"
+            exit 1
+          fi
+          echo "$out"

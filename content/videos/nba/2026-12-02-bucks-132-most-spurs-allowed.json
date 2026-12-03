@@ -2,7 +2,8 @@
   "story": "nba/2026-12-02-bucks-132-most-spurs-allowed",
   "team": "MIL",
   "teamName": "Milwaukee Bucks",
-  "caption": "One of the NBA's worst teams just did what nobody else has done to the Spurs this season.",
+  "caption": "The 4-18 Milwaukee Bucks just scored 132 on the 17-5 Spurs. Nobody else has topped 119 against them this season.",
+  "hashtags": ["#MilwaukeeBucks", "#SanAntonioSpurs", "#NBAStats"],
   "beats": [
     { "type": "hook", "text": "Nobody had scored like this on the Spurs this season. Then the *Bucks* did." },
     { "type": "stat", "kicker": "Bucks vs. Spurs", "value": "132", "label": "most San Antonio has allowed" },

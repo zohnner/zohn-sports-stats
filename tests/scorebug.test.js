@@ -182,7 +182,7 @@ test('one card for the basketball Scores pages: ranking, click target, badge slo
     const html = S.renderScoreCard(S.normalizeNCAABGame(g), { go: 'ncaab-game-c7', badge: '<span class="nba-close-badge">Close</span>' });
     assert.match(html, /<span class="hgc-rank">5<\/span>DUKE/);
     assert.match(html, /aria-label="No\. 10 [^"]* at No\. 5 /);
-    assert.match(html, /onclick="navigateTo\('ncaab-game-c7'\)"/);
+    assert.match(html, /onclick="navigateWithTransition\('ncaab-game-c7'\)"/);
     assert.match(html, /nba-close-badge/);
     assert.doesNotMatch(S.renderScoreCard(S.normalizeNCAABGame(nbaUpcoming)), /hgc-rank|onclick/);
 });
