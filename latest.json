@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T21:30:55.410Z",
+  "ranAt": "2026-12-03T22:00:58.692Z",
   "dryRun": false,
-  "itemCount": 466,
+  "itemCount": 429,
   "watching": 35,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "deion-sanders|fired|2026-12-03",
-      "firedAt": "2026-12-03T21:30:55.410Z",
+      "id": "dallas-cowboys|injury|2026-12-03",
+      "firedAt": "2026-12-03T22:00:58.692Z",
       "update": false,
       "entity": {
-        "name": "Deion Sanders",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "COLO",
-        "teamId": 38
+        "name": "Dallas Cowboys",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
       },
-      "event": "fired",
-      "headline": "Deion Sanders’ Son Reveals Just How Uncertain His Life Became During Colorado Firing Rumors: “I Ain’t Even Signed Another Lease”",
+      "event": "injury",
+      "headline": "Dallas Cowboys injuries: Tyler Booker limited Thursday - Blogging The Boys",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T21:09:14.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-03T21:43:47.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Deion Sanders’ Son Reveals Just How Uncertain His Life Became During Colorado Firing Rumors: “I Ain’t Even Signed Another Lease”",
-          "url": "https://sports.yahoo.com/college-football/articles/deion-sanders-son-reveals-just-210914120.html",
-          "at": "2026-12-03T21:09:14.000Z"
+          "family": "google_news",
+          "title": "Dallas Cowboys injuries: Tyler Booker limited Thursday - Blogging The Boys",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc0RXRDZiZkFIS0tERmV6X09waFpBNF9YeURvQ1h2NEJMaE4xOTJQVDRHaWVhbzBDRE1oME9CejBlWTlrUXMzakRnTUJSUmVKYWJBTElrTEstYmZGNE85Q2QtOFhFZFo1Ymh3cTY4TGp5WU1IdDYzcGQyd1ZPOWdCRjk3OGQ3a3F2RjFFRWZZQ0xSUk50cWhzREtreExBMlRUVm5DcUJyX1JUMENsNWc?oc=5",
+          "at": "2026-12-03T21:43:47.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Deion Sanders’ Son Reveals Just How Uncertain His Life Became During Colorado Firing Rumors: “I Ain’t Even Signed Another Lease” - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE90SjBsSG5maENaaWkxNjk3Nk9mUERFdE5aVVMtVTBUdG9LVjRETlhPcXl2ZHE2RFJRRF8xQUY2cTdhX0dOa3dqWFg1d3FPZ2lfNUdn?oc=5",
-          "at": "2026-12-03T21:12:51.000Z"
+          "family": "yahoo",
+          "title": "Cowboys injuries: Tyler Booker limited Thursday",
+          "url": "https://sports.yahoo.com/nfl/articles/cowboys-injuries-tyler-booker-limited-214347023.html",
+          "at": "2026-12-03T21:43:47.000Z"
         }
       ],
       "searchHints": [
-        "Deion Sanders press conference",
-        "Deion Sanders fired",
-        "Deion Sanders locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys injury",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
