@@ -115,6 +115,10 @@ test('story page: its own video near the top, tap to play, never autoplay; the r
     assert.doesNotMatch(parts.player, /autoplay/);
     assert.match(parts.player, /src="\/media\/nfl-2026-11-26-corum-184-rams-fifth-straight-win\.mp4"/);
     assert.match(parts.player, /The story in 18 seconds/);
+    // D-239: a row first; the player stays hidden until a tap opens it.
+    assert.ok(parts.player.indexOf('class="ss-vrow"') < parts.player.indexOf('<video'), 'row before the player');
+    assert.match(parts.player, /<a class="ss-vrow" href="\/videos\/nfl-2026-11-26-corum-184-rams-fifth-straight-win">/, 'without JS the row opens the watch page');
+    assert.match(parts.player, new RegExp(`data-vplay="${core.linkCode(meta().id)}" data-sport="nfl"`));
     assert.match(parts.railHtml, /More videos/);
     assert.doesNotMatch(parts.railHtml, /\/videos\/nfl-2026-11-26-corum/);
     const none = S.storyVideoParts([], 'nfl', '2026-11-26-corum-184-rams-fifth-straight-win', ['LAR']);
@@ -337,4 +341,66 @@ test('/follow logs its page and its outbound taps through the shared beacon', ()
     assert.match(html, /<!--beacon follow-->/);
     assert.match(html, /window\.ssBeacon\('follow-out:' \+ a\.getAttribute\('data-out'\)\)/);
     assert.doesNotMatch(html, /function beacon\(/, 'no second copy of the payload code');
+});
+
+// D-239: the first screen of a story page.
+test('story page: TikTok arrivals get no video row, set before the row parses, by URL only', () => {
+    const S = loadEsm('functions/_stories.js', ['FROM_TIKTOK_SCRIPT'], { publicVideos: async () => [] });
+    const flag = search => {
+        const cls = new Set();
+        const c = { location: { search }, document: { documentElement: { classList: { add: x => cls.add(x) } } } };
+        vm.createContext(c);
+        vm.runInContext(S.FROM_TIKTOK_SCRIPT.replace(/<\/?script>/g, ''), c);
+        return cls.has('ss-from-tiktok');
+    };
+    assert.equal(flag('?utm_source=tiktok&utm_content=abc123'), true);
+    assert.equal(flag('?a=1&utm_source=tiktok'), true);
+    assert.equal(flag(''), false);
+    assert.equal(flag('?utm_source=tiktokx'), false);
+    assert.doesNotMatch(S.FROM_TIKTOK_SCRIPT, /userAgent/);
+
+    const src = read('functions/_stories.js');
+    assert.ok(src.indexOf('FROM_TIKTOK_SCRIPT +') < src.indexOf('`<article class="ss-prerender ss-story">`'), 'flag runs before the article');
+    assert.match(read('css/clips.css'), /\.ss-from-tiktok \.ss-story__video \{ display: none; \}/);
+});
+
+test('story page: Up next is the best sibling, right after the body, and leaves the list', () => {
+    const S = loadEsm('functions/_stories.js', ['upNextHtml'], { publicVideos: async () => [] });
+    const card = S.upNextHtml({ url: '/nba/stories/2026-12-01-x', title: 'Knicks <win>', dek: 'A dek', sport: 'nba', date: '2026-12-01' }, 'nba');
+    assert.match(card, /^<a class="ss-upnext" href="\/nba\/stories\/2026-12-01-x">/);
+    assert.match(card, /Knicks &lt;win&gt;/);
+    assert.equal(S.upNextHtml(undefined, 'nba'), '');
+
+    const src = read('functions/_stories.js');
+    assert.match(src, /const \[upNext, \.\.\.siblings\] = siblingStories\(published, slug, 4\);/);
+    const at = src.indexOf('upNextHtml(upNext, sport) +');
+    assert.ok(at > src.indexOf('ss-story__body">${') && at < src.indexOf('ss-story__disclosure">${'), 'between the body and the disclosure');
+});
+
+test('story video row: a tap opens the player in place and logs one vplay row', () => {
+    const sent = [];
+    const ctx = { navigator: { sendBeacon: (u, b) => sent.push([u, b]) }, Blob: function (parts, o) { this.text = parts.join(''); this.type = o.type; } };
+    vm.createContext(ctx);
+    vm.runInContext(`${read('js/clips.js')}\n;globalThis.__C = Clips;`, ctx);
+    const cls = new Set();
+    let played = 0;
+    const video = { play: () => { played++; return Promise.resolve(); } };
+    const fig = { dataset: { vplay: 'a1b2c3', sport: 'nba' }, classList: { add: x => cls.add(x) }, querySelector: () => video };
+    const row = { closest: sel => (sel === '.ss-story__video' ? fig : null) };
+    let prevented = false;
+    const ev = o => ({ button: 0, target: { closest: sel => (sel === '.ss-vrow' ? row : null) }, preventDefault: () => { prevented = true; }, ...o });
+
+    ctx.__C.playRow(ev({ metaKey: true }));
+    assert.equal(prevented, false, 'cmd-click still opens the watch page');
+    ctx.__C.playRow(ev());
+    assert.equal(prevented, true);
+    assert.ok(cls.has('is-open'));
+    assert.equal(played, 1);
+    assert.equal(sent.length, 1);
+    assert.equal(sent[0][0], '/api/track');
+    assert.deepEqual(JSON.parse(sent[0][1].text), { sport: 'nba', view: 'vplay:a1b2c3' });
+
+    fig.dataset.vplay = 'bad code';
+    ctx.__C.playRow(ev());
+    assert.equal(sent.length, 1, 'a malformed code is not sent');
 });

@@ -105,13 +105,24 @@ function railHtml(videos, { heading = 'Latest videos', tiktok = false, footer = 
 // The story's own video, near the top of its page. Plays inline, only when
 // tapped: no autoplay, and preload="none" so a reader who skips it downloads
 // nothing but the poster.
+// A story's own video (D-239): one row near the top, and the player opens in
+// place on a tap (js/clips.js, which also logs vplay:<link code>). Without the
+// script the row is a link to the watch page. A full 9:16 player here used to
+// push the story's first sentence below a phone's first screen, and TikTok
+// arrivals had just watched it; the page hides the row for them
+// (ss-from-tiktok, functions/_stories.js).
 function storyPlayerHtml(v) {
     if (!v) return '';
-    return `<figure class="ss-story__video">` +
+    const len = v.durationSec ? `${Math.round(v.durationSec)} seconds` : 'a short video';
+    return `<figure class="ss-story__video" data-vplay="${esc(core.linkCode(v.id))}" data-sport="${esc(v.sport)}">` +
+        `<a class="ss-vrow" href="${esc(watchHref(v))}">` +
+        (v.poster ? `<img class="ss-vrow__poster" src="/media/${esc(v.id)}.jpg" alt="" width="45" height="80">` : '<span class="ss-vrow__poster"></span>') +
+        `<span class="ss-vrow__text"><span class="ss-vrow__label">` +
+        `<svg class="ss-vrow__icon" viewBox="0 0 10 10" width="10" height="10" aria-hidden="true"><path d="M2 1l7 4-7 4z"/></svg>` +
+        `The story in ${len}</span><span class="ss-vrow__sub">Watch here</span></span></a>` +
         `<video controls playsinline preload="none" width="1080" height="1920"${v.poster ? ` poster="/media/${esc(v.id)}.jpg"` : ''}>` +
         `<source src="/media/${esc(v.id)}.mp4" type="video/mp4"></video>` +
-        `<figcaption>The story in ${v.durationSec ? `${Math.round(v.durationSec)} seconds` : 'a short video'}. ` +
-        `<a href="${esc(watchHref(v))}">Video page</a>` +
+        `<figcaption><a href="${esc(watchHref(v))}">Video page</a>` +
         (v.tiktokUrl ? ` · <a href="${esc(v.tiktokUrl)}" rel="noopener">On TikTok</a>` : '') +
         `</figcaption></figure>`;
 }

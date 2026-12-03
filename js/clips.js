@@ -79,5 +79,25 @@ const Clips = (() => {
         const html = railHtml(pick(videos, { sport, teams, norm, limit }), heading);
         if (html) host.innerHTML = html; else host.remove();
     }
-    return { ok, pick, railHtml, mount, place };
+    // D-239: a story's video row (tools/videos/rail.cjs storyPlayerHtml) opens
+    // the player in place and logs one vplay:<link code> row, which carries no
+    // seq, so it is never a page view or an entry. Without this script the row
+    // is a link to the watch page.
+    function playRow(e) {
+        const row = e.target.closest && e.target.closest('.ss-vrow');
+        const fig = row && row.closest('.ss-story__video');
+        const video = fig && fig.querySelector('video');
+        if (!video || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+        e.preventDefault();
+        fig.classList.add('is-open');
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+        const code = fig.dataset.vplay, sport = fig.dataset.sport;
+        if (/^[0-9a-z]{6}$/.test(code || '') && SPORT_LABEL[sport] && navigator.sendBeacon) {
+            navigator.sendBeacon('/api/track', new Blob([JSON.stringify({ sport, view: `vplay:${code}` })], { type: 'application/json' }));
+        }
+    }
+    if (typeof document !== 'undefined') document.addEventListener('click', playRow);
+
+    return { ok, pick, railHtml, mount, place, playRow };
 })();
