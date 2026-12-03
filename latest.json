@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-03T16:30:55.710Z",
+  "ranAt": "2026-12-03T16:40:57.939Z",
   "dryRun": false,
   "itemCount": 461,
   "watching": 35,
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "deshaun-watson|injury|2026-12-03",
-      "firedAt": "2026-12-03T16:30:55.710Z",
+      "id": "shedeur-sanders|benched|2026-12-03",
+      "firedAt": "2026-12-03T16:40:57.939Z",
       "update": false,
       "entity": {
-        "name": "Deshaun Watson",
+        "name": "Shedeur Sanders",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "'Unimaginable curveballs': Deshaun Watson's wife sparks outrage with message after season-ending injury - The Comeback",
+      "event": "benched",
+      "headline": "Why Browns being forced to start Shedeur Sanders might be a good thing - Sporting News",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T16:06:25.000Z",
+      "firstSeenAt": "2026-12-03T16:12:50.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "'Unimaginable curveballs': Deshaun Watson's wife sparks outrage with message after season-ending injury - The Comeback",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQSXhObEdjdU91SHU0cl9NWTYyMnQwRVpWZk1uLXJ1TzBmQW1MQjBsNUZpMU54eVh4Q1lZZ3g2ZW9lcUswZ0lKNXQya0ZKMU54UVBUNkFWYWFpYUR3eERsZ0FZeFp3STJfSnlOTDBUUEhQaFNIZTRqaEx5STRrRXd2dWZn?oc=5",
-          "at": "2026-12-03T16:06:25.000Z"
-        },
         {
           "family": "yahoo",
           "title": "Todd Monken: I'm excited to see Shedeur Sanders play",
           "url": "https://sports.yahoo.com/nfl/articles/todd-monken-im-excited-see-161250616.html",
           "at": "2026-12-03T16:12:50.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Why Browns being forced to start Shedeur Sanders might be a good thing - Sporting News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNa3pXY2xERkZPRThOWmwzdkxHcE5NODJsekxJNndWTWF0S3NEYjdsYlctUWdyTE9ydHE3WDZGZW9ZY1h0NWV5WUZadlhRTi1WSS1Db3gwNmY3V005bElQLUdoejh1UEJlX3pYaDRpZ0JZMklFQ3pwWUpxeHdjajBIZTV3UnVHN2RuQXlxSG1DR0dDYjZySVNiOEpwUFFDRHhyUXVkS3JXdHZMbUNlVW1PbFdHaHVOVGE2ZDVkeTRDa1hELVJEbk0wUHpNbjd5ajd2V2NZNVUybjRSZw?oc=5",
+          "at": "2026-12-03T16:29:44.000Z"
         }
       ],
       "searchHints": [
-        "Deshaun Watson press conference",
-        "Deshaun Watson injury",
-        "Deshaun Watson locker room"
+        "Shedeur Sanders press conference",
+        "Shedeur Sanders benched",
+        "Shedeur Sanders locker room"
       ]
     }
   ]
