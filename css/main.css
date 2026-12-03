@@ -2196,6 +2196,13 @@ main {
     .hero-board:has(.hero-row-photo) .hero-row { flex: none; }
     .hero-row-photo { width: 32px; height: 32px; }
 }
+/* Side by side, each tile's logo + abbr + score + padding can't shrink, so two
+   tiles need ~300px; at 390px the board is 260px and the home tile ran past the
+   banner (measured 2026-12-02). A 3-digit score or UTAH/WSH is wider still. */
+@media (max-width: 440px) {
+    .hero-board { flex-direction: column; }
+    .hero-board .hero-row { flex: none; }
+}
 
 /* Freshness signal (D-046 P4) */
 .home-updated {
@@ -3990,6 +3997,11 @@ body.a2hs-open { padding-bottom: var(--space-16); }
 @media (max-width: 768px) {
     /* Clears the fixed bottom nav, which main's own padding did before (see main:has(+ .site-footer)). */
     .site-footer { padding: 1rem var(--space-4) calc(5rem + env(safe-area-inset-bottom, 0px)); }
+    /* 44px tap targets. Vertical padding on an inline link grows its hit area
+       without moving the text line; the link row becomes 44px-tall items. */
+    .site-footer a { padding-block: 15px; }
+    .site-footer-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--space-1); }
+    .site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; padding: 0 var(--space-1); }
 }
 
 /* ── Sport switcher (header MLB / NFL / …) ─────────────────── */
