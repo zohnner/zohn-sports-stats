@@ -87,6 +87,20 @@ header {
     display: flex;
     flex-direction: column;
 }
+/* Scroll edge: at the top the header sits flush with the page (same ink);
+   its hairline and shadow fade in over the first 48px of scroll, once content
+   is actually passing under it. Browsers without scroll timelines keep the
+   edge always on. Flat (D-212): no gradient, only the existing edge. */
+@supports (animation-timeline: scroll()) {
+    header {
+        animation: header-edge linear both;
+        animation-timeline: scroll(root block);
+        animation-range: 0 48px;
+    }
+}
+@keyframes header-edge {
+    from { border-bottom-color: transparent; box-shadow: none; }
+}
 
 .header-inner {
     max-width: var(--max-width);

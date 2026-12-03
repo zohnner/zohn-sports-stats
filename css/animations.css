@@ -77,6 +77,22 @@
 /* ── Stagger utility classes ── */
 /* Apply animation-delay as inline style, or use nth-child */
 
+/* ── View transitions (navigateWithTransition, js/navigation.js) ──
+   The page crossfades in 150ms with no movement (DESIGN.md Motion). Header and
+   bottom nav are named so they swap instantly: they don't change between most
+   views, and the ticker's moving marquee would ghost in a crossfade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation-duration: 150ms;
+    animation-timing-function: var(--ease-out);
+}
+header { view-transition-name: site-header; }
+#bottomNav { view-transition-name: bottom-nav; }
+::view-transition-old(site-header),
+::view-transition-old(bottom-nav) { display: none; }
+::view-transition-new(site-header),
+::view-transition-new(bottom-nav) { animation: none; }
+
 /* ── Reduced motion: disable all animations & transitions ── */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
