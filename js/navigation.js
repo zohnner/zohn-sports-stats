@@ -258,6 +258,11 @@ function _closeSportSwitchMenu() {
 // sendBeacon can't set a custom header, so a Blob with an explicit type is what makes
 // the request arrive as JSON on the Function side. D-183 adds seq/isNew/ref/path via
 // VisitBeacon.payload() (js/visitBeacon.js).
+// An installed launch: Android/desktop report display-mode, iOS navigator.standalone.
+function _isStandalone() {
+    try { return window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true; } catch { return false; }
+}
+
 function _trackPageView(view) {
     if (typeof navigator === 'undefined' || !navigator.sendBeacon || typeof VisitBeacon === 'undefined') return;
     let local = null, session = null;
@@ -267,6 +272,7 @@ function _trackPageView(view) {
         local, session,
         referrer: document.referrer, host: location.hostname,
         pathname: location.pathname, search: location.search,
+        ua: navigator.userAgent, standalone: _isStandalone(),
     });
     const blob = new Blob([JSON.stringify(body)], { type: 'application/json' });
     navigator.sendBeacon('/api/track', blob);

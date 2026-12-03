@@ -54,6 +54,7 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
    - Channels in rank order, and any channel that moved rank.
    - The five top entry pages and the five top stories, checked against the index or sitemap as above.
    - Sports in rank order by new sessions.
+   - (D-237) If `context` is present: installed launches yesterday (`installedDaily`), and the second-page rate for TikTok entries and for TikTok's in-app browser (`depthByChannel` channel `tiktok`, `byContext` ctx `inapp-tiktok`) against the 14-day figure. If `contextUnavailable` is set, print it as one line under numbers.
 7. **Monday only: what worked last week** (D-233). Read `GET /api/stats?days=7` as well, and write the **For the desks** section:
    - **Videos**, from `videos`: the top five by `taps` (people who tapped that video's card on `/follow`, the bio page), then by `storyTiktokEntries`. A video's `id` is `<sport>-<story slug>`; name it by its story, under the naming rule above. Say which of them were posted (`posted`).
    - **Stories**, from `storiesByEntries`: the top five by entries, noting the ones TikTok brought in (`tiktokEntries`).

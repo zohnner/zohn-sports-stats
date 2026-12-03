@@ -10,6 +10,7 @@
 const VisitBeacon = (() => {
     const SPORT_RE = /^(mlb|nfl|ncaaf|ncaab|wnba|nhl|nba)-/;
     let memSeq = 0;
+    let memRef = null;
     const STATIC_RE = /^static-page-(mlb|nfl|ncaaf|ncaab|wnba|nba)$/;
 
     // 'shared' (home-adjacent views like news/arcade/account) used to fall through
@@ -49,6 +50,21 @@ const VisitBeacon = (() => {
         return 'other';
     }
 
+    // Where the page is running, as a fixed bucket (D-237), mirrored by
+    // CTX_BUCKETS in functions/api/track.js. The user agent is read here and
+    // never sent. In-app browsers (TikTok's above all) cannot install a web app,
+    // so they are told apart from a real browser.
+    const INAPP_TIKTOK = /musical_ly|BytedanceWebview|TikTok|trill_/i;
+    const INAPP_OTHER = /FBAN|FBAV|FB_IAB|Instagram|Snapchat|LinkedInApp|Pinterest|GSA\/|\bLine\/|Reddit\//;
+    function ctxOf(ua, standalone) {
+        if (standalone) return 'standalone';
+        const s = String(ua || '');
+        if (INAPP_TIKTOK.test(s)) return 'inapp-tiktok';
+        if (INAPP_OTHER.test(s)) return 'inapp-other';
+        return 'browser';
+    }
+    const REFS = new Set(['direct', 'internal', 'google', 'search', 'reddit', 'x', 'meta', 'tiktok', 'ai', 'other']);
+
     // Storage can throw (private mode, blocked site data); every read/write is
     // guarded and a failure degrades to "unknown" (null), never a wrong answer.
     function _get(store, k) { try { return store ? store.getItem(k) : null; } catch { return null; } }
@@ -60,7 +76,7 @@ const VisitBeacon = (() => {
     // loads between edge-rendered path URLs (/nfl/stories/x -> /nfl/player/y)
     // keep counting instead of each looking like a fresh entry.
     function payload(view, env) {
-        const { local, session, referrer, host, pathname, search } = env;
+        const { local, session, referrer, host, pathname, search, ua, standalone } = env;
         let isNew = null;
         const sessNew = _get(session, 'zs_sess_new');
         if (sessNew === '1' || sessNew === '0') {
@@ -78,13 +94,19 @@ const VisitBeacon = (() => {
         // the tab doesn't masquerade as an entry (it resets on a full page load).
         if (_set(session, 'zs_nav_seq', String(seq))) memSeq = seq;
         else seq = memSeq = Math.min(memSeq + 1, 999);
-        const out = { sport: sportOf(view), view: String(view).slice(0, 64), seq, isNew };
+        const out = { sport: sportOf(view), view: String(view).slice(0, 64), seq, isNew, ctx: ctxOf(ua, standalone) };
         if (seq === 1) {
             out.ref = refBucket(referrer, host, search);
             out.path = String(pathname || '/').slice(0, 64);
+            memRef = out.ref;
+            _set(session, 'zs_entry_ref', out.ref);
         }
+        // Every row carries its session's entry channel, so depth by channel is
+        // countable without a session id. Unknown (storage lost) stays null.
+        const entryRef = seq === 1 ? out.ref : (_get(session, 'zs_entry_ref') || memRef);
+        out.entryRef = REFS.has(entryRef) ? entryRef : null;
         return out;
     }
 
-    return { sportOf, refBucket, payload };
+    return { sportOf, refBucket, ctxOf, payload };
 })();

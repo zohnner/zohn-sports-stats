@@ -138,7 +138,7 @@ var AUTH_TURNSTILE_SITE_KEY = ${JSON.stringify(TURNSTILE_SITE_KEY)};
       var local = null, session = null;
       try { local = window.localStorage; } catch (_) {}
       try { session = window.sessionStorage; } catch (_) {}
-      var body = VisitBeacon.payload(view, { local: local, session: session, referrer: document.referrer, host: location.hostname, pathname: location.pathname, search: location.search });
+      var body = VisitBeacon.payload(view, { local: local, session: session, referrer: document.referrer, host: location.hostname, pathname: location.pathname, search: location.search, ua: navigator.userAgent, standalone: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true });
       navigator.sendBeacon('/api/track', new Blob([JSON.stringify(body)], { type: 'application/json' }));
     } catch (_) {}
   }

@@ -67,7 +67,7 @@ test('payload: first visit is new, entry carries ref + path, later pages do not'
     const V = load();
     const e = env({ referrer: 'https://www.reddit.com/r/fantasyfootball', pathname: '/nfl/stories/week-5' });
     const p1 = V.payload('static-page-nfl', e);
-    assert.deepEqual({ ...p1 }, { sport: 'nfl', view: 'static-page-nfl', seq: 1, isNew: 1, ref: 'reddit', path: '/nfl/stories/week-5' });
+    assert.deepEqual({ ...p1 }, { sport: 'nfl', view: 'static-page-nfl', seq: 1, isNew: 1, ctx: 'browser', ref: 'reddit', path: '/nfl/stories/week-5', entryRef: 'reddit' });
     const p2 = V.payload('nfl-player-4046', e);
     assert.equal(p2.seq, 2);
     assert.equal(p2.isNew, 1, "a new visitor's 2nd page still counts as new");
@@ -113,9 +113,9 @@ test('track.js parseRow: validates and drops bad optional fields', async () => {
     assert.equal(parseRow({ sport: 'cricket', view: 'x' }), null);
     // D-149 shape still accepted (old cached clients).
     assert.deepEqual(parseRow({ sport: 'mlb', view: 'mlb-games' }),
-        { sport: 'mlb', view: 'mlb-games', seq: null, isNew: null, ref: null, path: null });
+        { sport: 'mlb', view: 'mlb-games', seq: null, isNew: null, ref: null, path: null, ctx: null, entryRef: null });
     assert.deepEqual(parseRow({ sport: 'shared', view: 'news', seq: 1, isNew: 1, ref: 'google', path: '/mlb/player/1/x' }),
-        { sport: 'shared', view: 'news', seq: 1, isNew: 1, ref: 'google', path: '/mlb/player/1/x' });
+        { sport: 'shared', view: 'news', seq: 1, isNew: 1, ref: 'google', path: '/mlb/player/1/x', ctx: null, entryRef: null });
     // ref/path only kept on the entry row; free-form values never stored.
     const r = parseRow({ sport: 'nfl', view: 'nfl-games', seq: 2, isNew: 0, ref: 'google', path: '/nfl' });
     assert.equal(r.ref, null); assert.equal(r.path, null);
@@ -139,4 +139,89 @@ test('track.js parseRow: keeps a tiktok ref on the entry row', async () => {
     const { parseRow, REF_BUCKETS } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'api', 'track.js')).href);
     assert.equal(REF_BUCKETS.has('tiktok'), true);
     assert.equal(parseRow({ sport: 'home', view: 'home', seq: 1, isNew: 1, ref: 'tiktok', path: '/' }).ref, 'tiktok');
+});
+
+// ── D-237: where the page ran, and the session's entry channel on every row ──
+const UA = {
+    tiktok: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 musical_ly_37.4.0 JsSdk/2.0 NetType/WIFI Channel/App Store ByteLocale/en Region/US BytedanceWebview/d8a21c6',
+    instagram: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Instagram 357.0.0.25.101 (iPhone15,2; iOS 18_1; en_US)',
+    facebook: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 [FBAN/FBIOS;FBAV/489.0.0.53.105]',
+    googleApp: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) GSA/345.0.692871390 Mobile/15E148 Safari/604.1',
+    safari: 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_1 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Mobile/15E148 Safari/604.1',
+    chrome: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+};
+
+test('ctxOf: installed launch, TikTok and other in-app browsers, real browsers', () => {
+    const V = load();
+    assert.equal(V.ctxOf(UA.safari, true), 'standalone', 'an installed launch wins over its user agent');
+    assert.equal(V.ctxOf(UA.tiktok, false), 'inapp-tiktok');
+    assert.equal(V.ctxOf(UA.instagram, false), 'inapp-other');
+    assert.equal(V.ctxOf(UA.facebook, false), 'inapp-other');
+    assert.equal(V.ctxOf(UA.googleApp, false), 'inapp-other');
+    assert.equal(V.ctxOf(UA.safari, false), 'browser');
+    assert.equal(V.ctxOf(UA.chrome, false), 'browser');
+    assert.equal(V.ctxOf(undefined, undefined), 'browser');
+});
+
+test('payload: every row carries ctx and the entry channel; the user agent is never sent', () => {
+    const V = load();
+    const e = env({ search: '?utm_source=tiktok&utm_content=abc123', pathname: '/nba/stories/x', ua: UA.tiktok, standalone: false });
+    const p1 = V.payload('static-page-nba', e);
+    const p2 = V.payload('nba-scores', { ...e, search: '', referrer: 'https://sportstrata.cc/nba/stories/x' });
+    assert.equal(p1.ctx, 'inapp-tiktok');
+    assert.equal(p1.entryRef, 'tiktok');
+    assert.equal(p2.seq, 2);
+    assert.equal(p2.entryRef, 'tiktok', 'the 2nd page keeps the entry channel, not "internal"');
+    assert.equal('ref' in p2, false);
+    for (const p of [p1, p2]) assert.doesNotMatch(JSON.stringify(p), /musical_ly|Bytedance|Mozilla/);
+});
+
+test('payload: entry channel survives a full page load; blocked storage keeps it in memory', () => {
+    const e = env({ referrer: 'https://www.google.com/' });
+    load().payload('home', e);
+    assert.equal(load().payload('mlb-games', e).entryRef, 'google');
+    const V = load();
+    const b = env({ local: throwing, session: throwing, referrer: 'https://reddit.com/r/nba' });
+    V.payload('home', b);
+    assert.equal(V.payload('nba-scores', b).entryRef, 'reddit');
+});
+
+test('planted fault: a tampered stored channel is dropped, not sent', () => {
+    const V = load();
+    const session = store({ zs_nav_seq: '3', zs_entry_ref: 'https://evil.io/?id=42' });
+    assert.equal(V.payload('nba-scores', env({ session })).entryRef, null);
+});
+
+test('track.js parseRow: ctx and entryRef must be known buckets, on any row', async () => {
+    const { parseRow, CTX_BUCKETS } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'api', 'track.js')).href);
+    assert.deepEqual([...CTX_BUCKETS].sort(), ['browser', 'inapp-other', 'inapp-tiktok', 'standalone']);
+    const r = parseRow({ sport: 'nba', view: 'nba-scores', seq: 4, isNew: 0, ctx: 'standalone', entryRef: 'tiktok' });
+    assert.equal(r.ctx, 'standalone');
+    assert.equal(r.entryRef, 'tiktok');
+    const bad = parseRow({ sport: 'nba', view: 'v', seq: 2, ctx: 'Mozilla/5.0 (iPhone)', entryRef: 'evil.io' });
+    assert.equal(bad.ctx, null);
+    assert.equal(bad.entryRef, null);
+});
+
+test('track.js: a database behind on migrations still records what it has columns for', async () => {
+    const { onRequestPost } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'api', 'track.js')).href);
+    const run = async missing => {
+        const done = [];
+        const db = { prepare: sql => ({ bind: (...a) => ({ run: async () => {
+            if (missing.some(c => sql.includes(c))) throw new Error('table page_views has no column named ' + missing[0]);
+            done.push({ sql, a });
+        } }) }) };
+        const body = { sport: 'nba', view: 'nba-scores', seq: 1, isNew: 1, ref: 'tiktok', path: '/nba', ctx: 'inapp-tiktok', entryRef: 'tiktok' };
+        const res = await onRequestPost({ request: new Request('https://x/api/track', { method: 'POST', body: JSON.stringify(body) }), env: { USER_DB: db } });
+        return { status: res.status, done };
+    };
+    let r = await run([]);
+    assert.equal(r.status, 204);
+    assert.match(r.done[0].sql, /ctx, entry_ref/);
+    assert.deepEqual(r.done[0].a.slice(-2), ['inapp-tiktok', 'tiktok']);
+    r = await run(['ctx']);
+    assert.equal(r.done.length, 1);
+    assert.match(r.done[0].sql, /entry_path\) VALUES/);
+    r = await run(['ctx', 'is_new']);
+    assert.match(r.done[0].sql, /^INSERT INTO page_views \(sport, view, created_at\)/);
 });
