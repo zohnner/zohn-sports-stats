@@ -133,7 +133,7 @@ test('every published story plans cleanly; unscripted plans put no number on scr
     for (const s of publishedStories(ROOT)) {
         const plan = videoPlan.planForStory(s.sport, s.slug, ROOT);
         assert.equal(plan.id, s.id);
-        assert.ok(plan.durationSec >= 10 && plan.durationSec <= videoPlan.LIMITS.maxSeconds, `${s.id} runs ${plan.durationSec}s`);
+        assert.ok(plan.durationSec >= 8 && plan.durationSec <= videoPlan.LIMITS.maxSeconds, `${s.id} runs ${plan.durationSec}s`);
         assert.equal(plan.beats[plan.beats.length - 1].type, 'outro');
         assert.equal(core.validateMeta(videoPlan.planMeta(plan)).length, 0, `${s.id} meta`);
         if (plan.scripted) continue;

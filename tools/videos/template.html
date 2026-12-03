@@ -5,8 +5,10 @@
 <!-- Vertical data-video template (D-225, beats D-227). render-story.cjs calls
      setup(plan) once, then seek(t) per frame and screenshots. No CSS
      animations or timers: every frame is a pure function of t.
-     Safe zone: text inside x 80-920, y 300-1400. TikTok's caption, buttons and
-     progress bar cover the bottom ~480px and the right ~150px. -->
+     Safe zone: text inside x 80-920, y 280-1400. TikTok's tabs cover the top
+     ~260px; its caption, buttons and progress bar the bottom ~480px and the
+     right ~150px. Frame 0 is a finished frame (hook and name on screen), and
+     the last frame matches it, so TikTok's loop has no seam (D-241). -->
 <style>
 @font-face{font-family:Inter;font-weight:400;src:url(../../assets/fonts/Inter-Regular.ttf)}
 @font-face{font-family:Inter;font-weight:600;src:url(../../assets/fonts/Inter-SemiBold.ttf)}
@@ -21,14 +23,11 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-setti
 .band{position:absolute;left:-10%;width:120%;height:2px;background:var(--slate);opacity:.5}
 #mark{position:absolute;right:-60px;bottom:330px;font-weight:700;font-size:440px;letter-spacing:-.04em;line-height:1;color:var(--accent);opacity:.07;white-space:nowrap}
 #rail{position:absolute;left:0;top:0;width:14px;height:1920px;background:var(--accent);transform-origin:top}
-#progress{position:absolute;left:80px;right:80px;top:84px;display:flex;gap:10px}
-#progress i{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,var(--text) 18%,transparent);overflow:hidden;position:relative}
-#progress i b{position:absolute;left:0;top:0;bottom:0;background:var(--text);width:0}
-#brand{position:absolute;left:80px;top:136px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:32px;letter-spacing:.08em}
-#brand img{height:54px;width:auto}
-#eyebrow{position:absolute;left:80px;top:212px;font-weight:700;font-size:30px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+#brand{position:absolute;left:80px;top:290px;display:flex;align-items:center;gap:14px;font-weight:700;font-size:28px;letter-spacing:.08em}
+#brand img{height:46px;width:auto}
+#eyebrow{position:absolute;left:80px;top:354px;font-weight:700;font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 #source{position:absolute;left:80px;right:160px;top:1372px;font-size:26px;font-weight:600;color:var(--muted);letter-spacing:.01em}
-.beat{position:absolute;left:80px;right:160px;top:300px;height:1040px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform-origin:30% 50%}
+.beat{position:absolute;left:80px;right:160px;top:410px;height:940px;display:flex;flex-direction:column;justify-content:center;opacity:0;transform-origin:30% 50%}
 .say{font-weight:700;letter-spacing:-.02em;line-height:1.06}
 .say span{display:inline-block;margin-right:.22em;position:relative}
 .say span.hl{color:var(--accent)}
@@ -57,17 +56,21 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-setti
 .col em{position:absolute;font-style:normal;font-size:44px;font-weight:700;color:var(--accent);opacity:0;white-space:nowrap}
 .collabs{display:flex;gap:12px;margin-top:14px}
 .collabs span{flex:1;text-align:center;font-size:24px;font-weight:600;color:var(--muted)}
-.outro .k{font-size:42px;font-weight:600;color:var(--muted)}
-.outro .u{font-size:56px;font-weight:700;color:var(--accent);margin-top:16px;word-break:break-all;line-height:1.15}
-.outro .h{display:inline-block;margin-top:70px;padding:22px 34px;border-radius:14px;background:var(--accent);color:var(--on-accent);font-size:46px;font-weight:700;align-self:flex-start}
+.name{align-self:flex-start;margin-bottom:34px;padding:12px 22px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:40px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.tease{display:flex;align-items:baseline;gap:22px;margin-top:56px;opacity:0}
+.tease .tn{font-size:150px;font-weight:700;letter-spacing:-.04em;line-height:.9;color:var(--accent);white-space:nowrap}
+.tease .tl{font-size:44px;font-weight:600;color:var(--muted);line-height:1.15}
+#cta{position:absolute;left:80px;right:160px;top:1200px;display:flex;align-items:center;gap:22px;opacity:0}
+#cta .u{padding:16px 26px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:40px;font-weight:700;white-space:nowrap}
+#cta .h{font-size:36px;font-weight:600;color:var(--muted)}
 </style>
 </head>
 <body>
 <div id="glow"></div><div id="wash"></div><div id="bands"></div><div id="mark"></div><div id="rail"></div>
-<div id="progress"></div>
 <div id="brand"><img src="../../assets/brand/strata-s.svg" alt="">SPORTSTRATA</div>
 <div id="eyebrow"></div>
 <div id="stage"></div>
+<div id="cta"></div>
 <div id="source"></div>
 <script>
 var P = null, NODES = [];
@@ -93,7 +96,15 @@ function sayFont(text, base) {
 function numFont(text) { var n = String(text).length; return n <= 3 ? 340 : n <= 5 ? 280 : n <= 7 ? 210 : 160; }
 
 var BUILD = {
-  hook: function (b, el) { el.appendChild(sayEl(b.text, sayFont(b.text, 104))); },
+  hook: function (b, el) {
+    if (P.name) el.appendChild(mk('div', 'name', P.name));
+    el.appendChild(sayEl(b.text, sayFont(b.text, 112)));
+    if (P.teaser) {
+      var t = mk('div', 'tease'); t.appendChild(mk('span', 'tn', P.teaser.display.text));
+      if (P.teaser.label) t.appendChild(mk('span', 'tl', P.teaser.label));
+      el.appendChild(t);
+    }
+  },
   text: function (b, el) { el.appendChild(sayEl(b.text, sayFont(b.text, 84))); },
   stat: function (b, el) {
     if (b.kicker) el.appendChild(mk('div', 'kicker', b.kicker));
@@ -131,12 +142,8 @@ var BUILD = {
     });
     el.appendChild(c); el.appendChild(labs);
   },
-  outro: function (b, el) {
-    el.className += ' outro';
-    el.appendChild(mk('div', 'k', 'The full breakdown'));
-    el.appendChild(mk('div', 'u', P.cta));
-    el.appendChild(mk('div', 'h', 'Follow @sportstrata'));
-  },
+  // The loop-back: the hook as frame 0 shows it, so the replay starts clean.
+  outro: function (b, el) { BUILD.hook(P.beats[0], el); },
 };
 
 function setup(plan) {
@@ -147,9 +154,11 @@ function setup(plan) {
   $('#source').textContent = plan.source;
   $('#mark').textContent = plan.team || '';
   var bands = $('#bands'); for (var i = 0; i < 15; i++) { var b = mk('div', 'band'); b.style.top = (110 + i * 128) + 'px'; bands.appendChild(b); }
-  var prog = $('#progress'), stage = $('#stage');
+  var cta = $('#cta');
+  cta.appendChild(mk('div', 'u', P.cta));
+  cta.appendChild(mk('div', 'h', 'Follow @sportstrata'));
+  var stage = $('#stage');
   plan.beats.forEach(function (b) {
-    var seg = mk('i'); seg.appendChild(mk('b')); prog.appendChild(seg);
     var el = mk('section', 'beat beat--' + b.type);
     BUILD[b.type](b, el); stage.appendChild(el); NODES.push(el);
   });
@@ -170,8 +179,21 @@ function animSay(b, el, l) {
   }
 }
 
+// The hook is whole at frame 0 (it is the first thing anyone sees, and the
+// cover). The motion is the teaser number counting in and the underline.
+function animHook(b, el, l) {
+  var ws = el.querySelectorAll('.say span.hl');
+  for (var i = 0; i < ws.length; i++) ws[i].style.setProperty('--u', ease((l - 0.2) / 0.5));
+  var t = $('.tease', el); if (!t || !P.teaser) return;
+  var d = P.teaser.display, p = ease((l - 0.35) / 0.35), c = ease((l - 0.35) / 1.1);
+  t.style.opacity = p; t.style.transform = 'translateY(' + (1 - p) * 30 + 'px)';
+  var n = $('.tn', t);
+  if (d.count != null) { n.textContent = fmt(d, c >= 1 ? d.count : d.count * c); n.style.transform = 'scale(' + punch((l - 1.45) / 0.3) + ')'; }
+  n.style.transformOrigin = 'left bottom';
+}
+
 var ANIM = {
-  hook: animSay, text: animSay,
+  hook: animHook, text: animSay,
   stat: function (b, el, l) {
     var k = $('.kicker', el), n = $('.num', el), lab = $('.label', el);
     if (k) k.style.opacity = ease(l / 0.35);
@@ -211,35 +233,36 @@ var ANIM = {
     });
   },
   outro: function (b, el, l) {
-    var kids = el.children;
-    for (var i = 0; i < kids.length; i++) { var p = ease((l - 0.1 - i * 0.25) / 0.4); kids[i].style.opacity = p; kids[i].style.transform = 'translateY(' + (1 - p) * 30 + 'px)'; }
+    var ws = el.querySelectorAll('.say span.hl');
+    for (var i = 0; i < ws.length; i++) ws[i].style.setProperty('--u', 0);
   },
 };
 
 function seek(t) {
-  var beats = P.beats, last = beats[beats.length - 1];
-  $('#rail').style.transform = 'scaleY(' + ease(t / 0.7) + ')';
-  $('#brand').style.opacity = ease(t / 0.4);
-  $('#eyebrow').style.opacity = ease((t - 0.15) / 0.4);
-  $('#source').style.opacity = ease((t - 0.6) / 0.6);
-  $('#mark').style.transform = 'translateX(' + (-t * 6) + 'px)';
+  var beats = P.beats, last = beats[beats.length - 1], D = P.durationSec;
+  // Background motion is periodic over the whole video, so the loop is seamless.
+  var cyc = 2 * Math.PI * t / D, turns = Math.max(1, Math.round(D / 14));
+  $('#mark').style.transform = 'translateX(' + (-Math.sin(cyc / 2) * 70) + 'px)';
   var bands = document.querySelectorAll('.band');
-  for (var i = 0; i < bands.length; i++) bands[i].style.transform = 'translateX(' + (Math.sin(t * 0.4 + i * 0.9) * 46) + 'px)';
+  for (var i = 0; i < bands.length; i++) bands[i].style.transform = 'translateX(' + (Math.sin(cyc * turns + i * 0.9) * 46) + 'px)';
+  // The CTA rides the last data beat, then clears before the loop-back.
+  var lastData = beats[beats.length - 2], cp = ease((t - (lastData.end - 1.6)) / 0.4) * clamp((last.start + 0.25 - t) / 0.25);
+  $('#cta').style.opacity = cp; $('#cta').style.transform = 'translateY(' + (1 - Math.min(1, cp)) * 24 + 'px)';
   // The glow moves to a new spot on every beat, so the frame never sits still.
   var idx = 0; for (var j = 0; j < beats.length; j++) if (t >= beats[j].start) idx = j;
-  var f = idx ? ease((t - beats[idx].start) / 0.9) : 1, spots = [[-200, -500], [120, -380], [-320, -260], [60, -560]];
-  var a = spots[(idx + spots.length - 1) % spots.length], c = spots[idx % spots.length];
+  var f = idx ? ease((t - beats[idx].start) / 0.7) : 1, spots = [[-200, -500], [120, -380], [-320, -260], [60, -560]];
+  var spot = function (k) { return beats[k] === last ? spots[0] : spots[k % spots.length]; };
+  var a = spot((idx + beats.length - 1) % beats.length), c = spot(idx);
   $('#glow').style.left = (a[0] + (c[0] - a[0]) * f) + 'px';
   $('#glow').style.top = (a[1] + (c[1] - a[1]) * f) + 'px';
-  var segs = document.querySelectorAll('#progress i b');
   beats.forEach(function (b, k) {
-    segs[k].style.width = (clamp((t - b.start) / (b.end - b.start)) * 100) + '%';
     var el = NODES[k], l = t - b.start, isLast = b === last;
     var on = t >= b.start && (t < b.end || isLast);
     if (!on) { el.style.opacity = 0; return; }
-    var inn = ease(l / 0.3), out = isLast ? 1 : clamp((b.end - t) / 0.22);
+    var inn = k === 0 ? 1 : ease(l / 0.3), out = isLast ? 1 : clamp((b.end - t) / 0.22);
     el.style.opacity = Math.min(inn, out);
-    el.style.transform = 'translateY(' + (1 - inn) * 36 + 'px) scale(' + (1 + 0.025 * clamp(l / (b.end - b.start))) + ')';
+    var grow = k === 0 || isLast ? 0 : 0.025 * clamp(l / (b.end - b.start));
+    el.style.transform = 'translateY(' + (1 - inn) * 36 + 'px) scale(' + (1 + grow) + ')';
     ANIM[b.type](b, el, l);
   });
 }

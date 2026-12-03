@@ -47,7 +47,7 @@ The limits that matter, and what the code does about each:
 
 ## Video scripts
 
-Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName` and `caption` are optional):
+Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName`, `name`, `caption` and `hashtags` are optional; `name` is the player or team tag on the first frame):
 
 ```json
 {
@@ -68,7 +68,9 @@ Every story gets a video from its own text with no script. A script makes it a b
 }
 ```
 
-Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds; an outro with the story link is added.
+Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds.
+
+**What the renderer adds (D-241).** Frame 0 is a finished frame: the brand, the name tag and the hook are on screen before playback starts, and the first data beat's number counts in under the hook. Nothing sits in the top 280px, where TikTok's tabs are. A "Link in bio · Follow @sportstrata" line rides the last data beat, then a 0.8s loop-back returns to the hook frame, so TikTok's replay has no seam. The sound track is synthesized from the plan (`sound.cjs`: whooshes, count ticks, a hit when a number lands, nothing licensed). `poster.jpg` is the cover: the hook frame once the number has landed. Save it from the post queue and pick it as the TikTok cover.
 
 Muse writes a script with every story it drafts, in the same PR, and auto-merge publishes the pair together (D-229; the rules Muse follows are in `tools/stories/PLAYBOOK.md`, *Video scripts*). A script added or changed later re-renders its video on the next render run, as long as the video isn't posted or archived yet; your visibility and notes carry over.
 

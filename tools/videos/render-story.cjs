@@ -14,6 +14,7 @@ const { spawn } = require('node:child_process');
 const { pathToFileURL } = require('node:url');
 const storyCore = require('../stories/story-core.cjs');
 const videoPlan = require('./video-plan.cjs');
+const sound = require('./sound.cjs');
 
 const FPS = 30;
 const TEMPLATE = path.join(__dirname, 'template.html');
@@ -28,15 +29,15 @@ function planFor(file) {
 
 // Screenshots arrive as full-range JPEG (yuvj420p). Converted to TV range and
 // tagged BT.709, or some players show washed-out blacks.
-function ffmpegEncoder(outFile, fps) {
+function ffmpegEncoder(outFile, fps, audioFile) {
     const args = [
         '-y', '-loglevel', 'error',
         '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
-        '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo',
+        '-i', audioFile,
         '-map', '0:v', '-map', '1:a', '-shortest',
         '-vf', 'scale=in_range=pc:out_range=tv,format=yuv420p', '-color_range', 'tv', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709',
         '-c:v', 'libx264', '-profile:v', 'high', '-crf', '18', '-maxrate', '6M', '-bufsize', '12M', '-preset', 'medium', '-r', String(fps),
-        '-c:a', 'aac', '-b:a', '128k',
+        '-c:a', 'aac', '-b:a', '128k', '-ac', '2',
         '-movflags', '+faststart', outFile,
     ];
     const proc = spawn('ffmpeg', args, { stdio: ['pipe', 'inherit', 'inherit'] });
@@ -48,6 +49,13 @@ function ffmpegEncoder(outFile, fps) {
         write: buf => new Promise(res => (proc.stdin.write(buf) ? res() : proc.stdin.once('drain', res))),
         end: () => { proc.stdin.end(); return done; },
     };
+}
+
+// The poster doubles as the TikTok cover (D-241): the hook, the name, and the
+// teaser number once it has landed. Same frame the video holds at that moment.
+function coverTime(plan) {
+    const hook = plan.beats[0];
+    return +Math.min(hook.start + 1.9, hook.end - 0.2).toFixed(2);
 }
 
 async function render(file, outRoot, { log = console.log } = {}) {
@@ -65,14 +73,16 @@ async function render(file, outRoot, { log = console.log } = {}) {
         await page.evaluate(p => window.setup(p), plan);
         await page.evaluate(() => document.fonts.ready);
         const frames = Math.round(plan.durationSec * FPS);
-        const enc = ffmpegEncoder(path.join(dir, 'video.mp4'), FPS);
+        const wav = path.join(dir, 'sound.wav');
+        fs.writeFileSync(wav, sound.soundWav(plan));
+        const enc = ffmpegEncoder(path.join(dir, 'video.mp4'), FPS, wav);
         for (let f = 0; f < frames; f++) {
             await page.evaluate(t => window.seek(t), f / FPS);
             await enc.write(await page.screenshot({ type: 'jpeg', quality: 95 }));
         }
         await enc.end();
-        const key = plan.beats.find(b => ['stat', 'rank', 'bars', 'columns'].includes(b.type)) || plan.beats[0];
-        await page.evaluate(t => window.seek(t), key.end - 0.35);
+        fs.rmSync(wav, { force: true });
+        await page.evaluate(t => window.seek(t), coverTime(plan));
         fs.writeFileSync(path.join(dir, 'poster.jpg'), await page.screenshot({ type: 'jpeg', quality: 85 }));
         log(`rendered ${plan.id}${plan.scripted ? ' (scripted)' : ''}: ${frames} frames, ${plan.durationSec}s`);
     } finally {
@@ -91,4 +101,4 @@ if (require.main === module) {
     else render(file, out).catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 
-module.exports = { render, planFor };
+module.exports = { render, planFor, coverTime };

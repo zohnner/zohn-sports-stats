@@ -4478,3 +4478,13 @@ Tests: `tests/gameKit.test.js`.
 
 **First story:** `content/mlb/stories/2026-12-02-no-cap-mlb-more-balanced-than-nba.md`, the Noll-Scully balance ratio for MLB, the NFL and the NBA over their last 5 completed seasons (MLB 1.95, NFL 1.52, NBA 2.70), shipped in a normal PR for owner review rather than through story auto-merge.
 
+
+## D-241 — Data videos open on a finished frame, loop cleanly and carry sound (2026-12-02)
+
+**Why.** Frame 0 of every data video was a blank dark screen: the brand, eyebrow and hook all faded in from opacity 0, so the frame TikTok shows before playback starts (and any frame-picked cover) was empty. The story-style progress bar and the brand sat in the top 245px, under TikTok's own tabs. Each video ended on a 2.8s "Link in bio" card, two of the last seconds where viewers decide to replay or swipe, and the audio track was silence. The poster was a mid-video chart frame with no words on it.
+
+**What.** `tools/videos/template.html`: the hook beat is whole at frame 0, with an optional name tag (script `name`, falling back to the team name) and the first data beat's number counting in under it (`teaserFor` in `video-plan.cjs`). The progress bar is gone; brand and eyebrow start at y 290. The end card is replaced by a "Link in bio · Follow @sportstrata" line over the last data beat (which gets 0.8s more) and a 0.8s outro that redraws the hook frame; background motion is periodic over the video's length, so the last frame matches the first. `tools/videos/sound.cjs` writes a WAV from the plan's timings (whoosh per beat change, rising ticks while a number counts, a hit when it lands, a pluck per bar), replacing `anullsrc`. `poster.jpg` is the hook frame once the teaser has landed (`coverTime`), meant as the TikTok cover.
+
+**Limits.** Existing videos are not re-rendered by this change; render-missing re-renders only on a script change. The sound is quiet (peak about -6 dB) so a TikTok sound can go over it. The safe-zone numbers (tabs to ~260px, caption from ~1440px, buttons in the right ~150px) are from TikTok's published guidance and screenshots, not measured on every device.
+
+**Measures.** TikTok's per-video average watch time and full-watch rate, compared for videos rendered before and after this change.
