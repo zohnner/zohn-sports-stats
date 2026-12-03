@@ -1,0 +1,21 @@
+{
+  "story": "nba/2026-12-03-doncic-8-of-first-40-forty-point-games",
+  "team": "LAL",
+  "teamName": "Los Angeles Lakers",
+  "name": "Luka Doncic",
+  "caption": "Luka Doncic has 8 of the NBA's first 40 games of 40 or more points. Victor Wembanyama is next with 6, and 10 players have done it once. Who catches him?",
+  "hashtags": ["#LukaDoncic", "#LosAngelesLakers", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Nobody else in the NBA scores like *Luka Doncic*." },
+    { "type": "stat", "kicker": "40-point games this season", "value": "8", "label": "of the league's 40" },
+    { "type": "bars", "title": "Most games of 40 or more points", "rows": [
+      { "label": "Doncic", "value": 8, "hi": true },
+      { "label": "Wembanyama", "value": 6 },
+      { "label": "Gilgeous-Alexander", "value": 4 },
+      { "label": "Edwards", "value": 2 },
+      { "label": "Curry", "value": 2 }
+    ] },
+    { "type": "text", "text": "His 45 at New Orleans was the season's only *40-point* triple-double." },
+    { "type": "text", "text": "The Lakers are 7-1 when he scores 40." }
+  ]
+}

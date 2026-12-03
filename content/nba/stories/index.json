@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-03-doncic-8-of-first-40-forty-point-games",
+      "title": "Luka Doncic owns 8 of the NBA's first 40 games of 40 or more points",
+      "dek": "His 45 points, 12 rebounds and 11 assists at New Orleans were the only 40-point triple-double in 27 triple-doubles so far.",
+      "date": "2026-12-03",
+      "season": 2027,
+      "teams": [
+        "LAL",
+        "NO"
+      ],
+      "players": [
+        "3945274",
+        "5104157",
+        "4278073"
+      ],
+      "hero_stat": "8 of the league's 40 games of 40+ points; next is Victor Wembanyama with 6",
+      "url": "/nba/stories/2026-12-03-doncic-8-of-first-40-forty-point-games",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-02-bucks-132-most-spurs-allowed",
       "title": "The Bucks scored 132 on the Spurs, the most San Antonio has allowed this season",
       "dek": "Milwaukee, now 4-18, scored 52 points in the paint and won consecutive games for the first time this season.",

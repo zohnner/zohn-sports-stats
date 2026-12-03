@@ -1,0 +1,214 @@
+{
+ "facts": [
+  {
+   "key": "doncic_pts",
+   "value": 45,
+   "label": "Luka Doncic points at New Orleans",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "doncic_reb",
+   "value": 12,
+   "label": "Luka Doncic rebounds at New Orleans",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "doncic_ast",
+   "value": 11,
+   "label": "Luka Doncic assists at New Orleans",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "doncic_stl",
+   "value": 5,
+   "label": "Luka Doncic steals at New Orleans",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "lal_pts",
+   "value": 129,
+   "label": "Lakers points at New Orleans",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "no_pts",
+   "value": 123,
+   "label": "Pelicans points vs Lakers",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "doncic_40_games",
+   "value": 8,
+   "label": "Luka Doncic games of 40+ points this season (52, 41, 45, 42, 40, 53, 43, 45)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+  },
+  {
+   "key": "doncic_games",
+   "value": 20,
+   "label": "Luka Doncic games played this season",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+  },
+  {
+   "key": "league_40_games",
+   "value": 40,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): player games of 40 or more points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "threshold",
+   "value": 40,
+   "label": "Points threshold counted (40 or more)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "wemby_40",
+   "value": 6,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): Victor Wembanyama games of 40+ points",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+  },
+  {
+   "key": "sga_40",
+   "value": 4,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): Shai Gilgeous-Alexander games of 40+ points",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4278073/gamelog?season=2027"
+  },
+  {
+   "key": "two_each",
+   "value": 2,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): 40-point games each for Edwards, Barnes, Tatum, Jerome, Murray and Curry",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "players_with_2",
+   "value": 6,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): players with exactly 2 games of 40+ points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "players_40",
+   "value": 19,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): players with at least 1 game of 40+ points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "players_1",
+   "value": 10,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): players with exactly 1 game of 40+ points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "doncic_ppg",
+   "value": 36.3,
+   "label": "Luka Doncic points per game, NBA leader",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/nba/leaders?season=2027&seasontype=2"
+  },
+  {
+   "key": "sga_ppg",
+   "value": 32,
+   "label": "Shai Gilgeous-Alexander points per game, 2nd in the NBA",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/nba/leaders?season=2027&seasontype=2"
+  },
+  {
+   "key": "ppg_gap",
+   "value": 4.3,
+   "label": "derived: Doncic 36.3 minus Gilgeous-Alexander 32.0 points per game",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/nba/leaders?season=2027&seasontype=2"
+  },
+  {
+   "key": "triple_doubles",
+   "value": 27,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): player games with 10+ points, rebounds and assists",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "forty_td",
+   "value": 1,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): triple-doubles with 40+ points (Doncic at New Orleans)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "no_lead_pct",
+   "value": 74,
+   "label": "Percent of game time New Orleans led (leadPercentage)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "no_after3",
+   "value": 98,
+   "label": "New Orleans points after 3 quarters (35+34+29)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "lal_after3",
+   "value": 92,
+   "label": "Lakers points after 3 quarters (30+33+29)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "doncic_q4",
+   "value": 16,
+   "label": "derived: Doncic points in the 4th quarter, summed from scoring plays in plays[]",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "lal_q4",
+   "value": 37,
+   "label": "Lakers 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "no_q4",
+   "value": 25,
+   "label": "Pelicans 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "lal_w_40",
+   "value": 7,
+   "label": "Lakers wins in Doncic 40-point games",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+  },
+  {
+   "key": "lal_l_40",
+   "value": 1,
+   "label": "Lakers losses in Doncic 40-point games (136-129 vs Portland, Oct 28)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+  },
+  {
+   "key": "lal_w",
+   "value": 17,
+   "label": "Lakers wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "lal_l",
+   "value": 5,
+   "label": "Lakers losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  },
+  {
+   "key": "por_pts",
+   "value": 136,
+   "label": "Portland points vs Lakers, Oct 28",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+  },
+  {
+   "key": "lal_pts_por",
+   "value": 129,
+   "label": "Lakers points vs Portland, Oct 28",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+  },
+  {
+   "key": "doncic_pts_por",
+   "value": 41,
+   "label": "Doncic points vs Portland, Oct 28",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+  },
+  {
+   "key": "games_counted",
+   "value": 322,
+   "label": "derived: summed from boxscore.players in the ESPN /summary of every completed 2026-27 regular-season game listed by the daily scoreboard, Oct 20 through Dec 2 ET (322 games): completed regular-season games counted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910081"
+  }
+ ]
+}
