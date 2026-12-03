@@ -22,6 +22,28 @@ export const QUERIES = {
     tiktokEntries: "SELECT view, COUNT(*) AS entries FROM page_views WHERE view LIKE 'story:%' AND seq = 1 AND ref = 'tiktok' AND created_at > ? GROUP BY view",
 };
 
+// D-237 (migration 0011). Run as their own batch: D1 batches are all-or-nothing,
+// so before the migration these fail alone and the response says why.
+export const CONTEXT_QUERIES = {
+    byContext: `SELECT COALESCE(ctx, 'unknown') AS ctx, COUNT(*) AS views, SUM(CASE WHEN seq = 1 THEN 1 ELSE 0 END) AS entries, SUM(CASE WHEN seq = 1 AND is_new = 0 THEN 1 ELSE 0 END) AS returning_entries, SUM(CASE WHEN seq = 2 THEN 1 ELSE 0 END) AS second_pages FROM page_views WHERE created_at > ? AND ${NOT_TAP} GROUP BY ctx ORDER BY views DESC`,
+    depthByChannel: `SELECT COALESCE(entry_ref, 'unknown') AS channel, COUNT(*) AS views, SUM(CASE WHEN seq = 1 THEN 1 ELSE 0 END) AS entries, SUM(CASE WHEN seq = 2 THEN 1 ELSE 0 END) AS second_pages FROM page_views WHERE created_at > ? AND ${NOT_TAP} GROUP BY channel ORDER BY entries DESC`,
+    installedDaily: `SELECT date(created_at / 1000, 'unixepoch') AS day, SUM(CASE WHEN ctx = 'standalone' THEN 1 ELSE 0 END) AS installed, SUM(CASE WHEN ctx IS NOT NULL THEN 1 ELSE 0 END) AS known FROM page_views WHERE seq = 1 AND created_at > ? GROUP BY day ORDER BY day`,
+};
+
+// A rate is a share of entries; with none it is unknown, not 0.
+const rate = (n, d) => (d ? Math.round((n / d) * 1000) / 1000 : null);
+
+export function shapeContext(results) {
+    const [byContext, depth, installed] = results.map(r => (r && r.results) || []);
+    return {
+        byContext: byContext.map(r => ({ ctx: r.ctx, views: r.views, entries: r.entries || 0, returningEntries: r.returning_entries || 0,
+            secondPages: r.second_pages || 0, secondPageRate: rate(r.second_pages || 0, r.entries || 0) })),
+        depthByChannel: depth.map(r => ({ channel: r.channel, entries: r.entries || 0, secondPages: r.second_pages || 0, views: r.views,
+            secondPageRate: rate(r.second_pages || 0, r.entries || 0), pagesPerEntry: r.entries ? Math.round((r.views / r.entries) * 100) / 100 : null })),
+        installedDaily: installed.map(r => ({ day: r.day, installedEntries: r.installed || 0, knownEntries: r.known || 0 })),
+    };
+}
+
 export function windowDays(value) {
     const n = parseInt(value, 10);
     if (!Number.isFinite(n)) return 14;
@@ -98,7 +120,16 @@ export async function onRequest(context) {
         const db = env.USER_DB;
         const results = await db.batch(Object.values(QUERIES).map(sql => db.prepare(sql).bind(since)));
         const videos = env.VIDEOS ? await readIndex(env).catch(() => []) : [];
-        return json(shape(days, since, now, results, videos));
+        const out = shape(days, since, now, results, videos);
+        try {
+            out.context = shapeContext(await db.batch(Object.values(CONTEXT_QUERIES).map(sql => db.prepare(sql).bind(since))));
+        } catch (err) {
+            out.context = null;
+            out.contextUnavailable = /no such column/i.test(String(err && err.message))
+                ? 'migration 0011 not applied (page_views has no ctx/entry_ref): run wrangler d1 migrations apply USER_DB --remote'
+                : 'context queries failed';
+        }
+        return json(out);
     } catch {
         return json({ error: 'stats unavailable' }, 502);
     }

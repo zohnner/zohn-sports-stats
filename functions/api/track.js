@@ -4,6 +4,7 @@
 // instead of relying on Cloudflare Web Analytics alone.
 //
 // D-183 adds seq / is_new / ref / entry_path (migrations/0009_page_views_visit.sql).
+// D-237 adds ctx / entry_ref (migrations/0011_page_views_context.sql).
 // Every new field is validated against a fixed shape so nothing free-form is stored;
 // an invalid optional field is dropped to NULL rather than failing the whole row.
 //
@@ -12,6 +13,8 @@
 export const VALID_SPORTS = new Set(['mlb', 'nfl', 'nhl', 'nba', 'ncaaf', 'ncaab', 'wnba', 'home', 'shared']);
 // Mirrors VisitBeacon.refBucket() in js/visitBeacon.js.
 export const REF_BUCKETS = new Set(['direct', 'internal', 'google', 'search', 'reddit', 'x', 'meta', 'tiktok', 'ai', 'other']);
+// Mirrors VisitBeacon.ctxOf() (D-237): where the page ran. No user agent is sent.
+export const CTX_BUCKETS = new Set(['standalone', 'inapp-tiktok', 'inapp-other', 'browser']);
 const PATH_RE = /^\/[A-Za-z0-9/_.-]{0,63}$/;
 
 export function parseRow(body) {
@@ -24,7 +27,9 @@ export function parseRow(body) {
     const entry = seq === 1;
     const ref = entry && REF_BUCKETS.has(body.ref) ? body.ref : null;
     const path = entry && typeof body.path === 'string' && PATH_RE.test(body.path) ? body.path : null;
-    return { sport: body.sport, view: body.view, seq, isNew, ref, path };
+    const ctx = CTX_BUCKETS.has(body.ctx) ? body.ctx : null;
+    const entryRef = REF_BUCKETS.has(body.entryRef) ? body.entryRef : null;
+    return { sport: body.sport, view: body.view, seq, isNew, ref, path, ctx, entryRef };
 }
 
 export async function onRequestPost(context) {
@@ -33,17 +38,23 @@ export async function onRequestPost(context) {
 
     const db = context.env.USER_DB;
     const now = Date.now();
-    try {
-        await db
-            .prepare('INSERT INTO page_views (sport, view, created_at, is_new, seq, ref, entry_path) VALUES (?, ?, ?, ?, ?, ?, ?)')
-            .bind(row.sport, row.view, now, row.isNew, row.seq, row.ref, row.path)
-            .run();
-    } catch {
-        // Deployed ahead of migration 0009: keep the D-149 count flowing.
-        await db
-            .prepare('INSERT INTO page_views (sport, view, created_at) VALUES (?, ?, ?)')
-            .bind(row.sport, row.view, now)
-            .run();
+    // Newest schema first; a database behind on migrations keeps what it has columns for.
+    const inserts = [
+        ['INSERT INTO page_views (sport, view, created_at, is_new, seq, ref, entry_path, ctx, entry_ref) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)',
+            [row.sport, row.view, now, row.isNew, row.seq, row.ref, row.path, row.ctx, row.entryRef]],
+        // Before migration 0011.
+        ['INSERT INTO page_views (sport, view, created_at, is_new, seq, ref, entry_path) VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [row.sport, row.view, now, row.isNew, row.seq, row.ref, row.path]],
+        // Before migration 0009: keep the D-149 count flowing.
+        ['INSERT INTO page_views (sport, view, created_at) VALUES (?, ?, ?)', [row.sport, row.view, now]],
+    ];
+    for (let i = 0; i < inserts.length; i++) {
+        try {
+            await db.prepare(inserts[i][0]).bind(...inserts[i][1]).run();
+            break;
+        } catch (err) {
+            if (i === inserts.length - 1) throw err;
+        }
     }
 
     // 204 keeps this beacon-cheap -- no body for sendBeacon to ever look at.
