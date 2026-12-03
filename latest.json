@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T11:40:54.201Z",
+  "ranAt": "2026-12-03T12:20:55.287Z",
   "dryRun": false,
-  "itemCount": 434,
+  "itemCount": 432,
   "watching": 35,
   "health": [
     {
@@ -121,8 +121,8 @@
   ],
   "candidates": [
     {
-      "id": "los-angeles-rams|injury|2026-12-03",
-      "firedAt": "2026-12-03T11:40:54.201Z",
+      "id": "los-angeles-rams|trade|2026-12-03",
+      "firedAt": "2026-12-03T12:20:55.287Z",
       "update": false,
       "entity": {
         "name": "Los Angeles Rams",
@@ -131,36 +131,91 @@
         "team": "LAR",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
+      "event": "trade",
+      "headline": "Kalshi promo code NYPMAX55: Trade $25, get up to $55 bonus for Chiefs vs. Rams - New York Post",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T11:32:32.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-03T12:00:00.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
-          "url": "https://www.espn.com/nfl/story/_/id/50665918/chiefs-rb-kenneth-walker-return-rams",
-          "at": "2026-12-03T11:32:32.000Z"
+          "family": "google_news",
+          "title": "Kalshi promo code NYPMAX55: Trade $25, get up to $55 bonus for Chiefs vs. Rams - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNOFhlSHhYdHZoOXg4UnQ5Z2ViUGpQQmJQODVDa0lRZUp2NzhXaXRPTU9DUVd0aHl2MFRsdEROeFYteHdOUkxBdVMxeVRIM3FoV2gwX0Q3SG4xYXVGMnYwQ3oxNmxTd0JJZXZvREtlZWlaMTZXRUdyT0JzMVk2MVRZSmZPeVdiTmlxTEFfYTRzOTk4QnpROS1yM29xOEdzYkh2NWt3QnR6UXpkWVFQNzZFdnRvczZOdXc5ZEFjaXBhMzVJbDg4eHJkdHpfa1VjUVlNYkFWUGVlSUpVSWhQTDYtMEQxdlZqWGM?oc=5",
+          "at": "2026-12-03T12:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Week 13 Injury Report | Chiefs vs Rams - Kansas City Chiefs",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1XRmloeVN3TVNLUlZfNTNQcEhfdVc4Yk1qLVUtUWlvd2VCUFd3RDhGcUhVSEtyTi1TVGdKOFFXdzV3VEN3a3BES0FmcEhzNExldzhEOWtETG1aYzJETEU5V3AyMG5WbmhiOGJkanNDVjF0U3M4anpMZA?oc=5",
-          "at": "2026-12-03T11:39:26.000Z"
+          "title": "Kalshi promo code NYPMAX55: Trade $25, get up to $55 bonus for Chiefs vs. Rams - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPeHZUVm0wX0lmM3lNTjloYS1hWnZrNGxaeFhITHRMc0VKY1UwS0xQS1dCYkplMEFTdUhjeUF6c2FEV0J2NmlKODRiQS1GNGQwcU5QMDMzRlpPcXZLaERpZGZ1cS1DS1hIaGtSM19lZi1XcW01dHFCVTZiaWdjRmtXSHRmTWN4aWJIOUNXbFEzOGMyQ0JsQVBJcW9TT0F2QWkxR2tIOFNmT3ZJbmZWUjE1VGhB?oc=5",
+          "at": "2026-12-03T12:00:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Davante Adams injury update: Latest on Rams WR's status for today's game vs. Chiefs",
+          "url": "https://sports.yahoo.com/nfl/articles/davante-adams-injury-latest-rams-120043621.html",
+          "at": "2026-12-03T12:00:43.000Z"
         }
       ],
       "searchHints": [
         "Los Angeles Rams press conference",
-        "Los Angeles Rams injury",
+        "Los Angeles Rams trade",
         "Los Angeles Rams locker room"
+      ]
+    },
+    {
+      "id": "kansas-city-chiefs|trade|2026-12-03",
+      "firedAt": "2026-12-03T12:20:55.287Z",
+      "update": false,
+      "entity": {
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
+        "teamId": null
+      },
+      "event": "trade",
+      "headline": "Kalshi promo code NYPMAX55: Trade $25, get up to $55 bonus for Chiefs vs. Rams - New York Post",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-03T12:00:00.000Z",
+      "score": 18,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Kalshi promo code NYPMAX55: Trade $25, get up to $55 bonus for Chiefs vs. Rams - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNOFhlSHhYdHZoOXg4UnQ5Z2ViUGpQQmJQODVDa0lRZUp2NzhXaXRPTU9DUVd0aHl2MFRsdEROeFYteHdOUkxBdVMxeVRIM3FoV2gwX0Q3SG4xYXVGMnYwQ3oxNmxTd0JJZXZvREtlZWlaMTZXRUdyT0JzMVk2MVRZSmZPeVdiTmlxTEFfYTRzOTk4QnpROS1yM29xOEdzYkh2NWt3QnR6UXpkWVFQNzZFdnRvczZOdXc5ZEFjaXBhMzVJbDg4eHJkdHpfa1VjUVlNYkFWUGVlSUpVSWhQTDYtMEQxdlZqWGM?oc=5",
+          "at": "2026-12-03T12:00:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Kalshi promo code NYPMAX55: Trade $25, get up to $55 bonus for Chiefs vs. Rams - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPeHZUVm0wX0lmM3lNTjloYS1hWnZrNGxaeFhITHRMc0VKY1UwS0xQS1dCYkplMEFTdUhjeUF6c2FEV0J2NmlKODRiQS1GNGQwcU5QMDMzRlpPcXZLaERpZGZ1cS1DS1hIaGtSM19lZi1XcW01dHFCVTZiaWdjRmtXSHRmTWN4aWJIOUNXbFEzOGMyQ0JsQVBJcW9TT0F2QWkxR2tIOFNmT3ZJbmZWUjE1VGhB?oc=5",
+          "at": "2026-12-03T12:00:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Davante Adams injury update: Latest on Rams WR's status for today's game vs. Chiefs",
+          "url": "https://sports.yahoo.com/nfl/articles/davante-adams-injury-latest-rams-120043621.html",
+          "at": "2026-12-03T12:00:43.000Z"
+        }
+      ],
+      "searchHints": [
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs trade",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
