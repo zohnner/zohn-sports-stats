@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T20:30:54.425Z",
+  "ranAt": "2026-12-03T21:10:56.185Z",
   "dryRun": false,
-  "itemCount": 457,
+  "itemCount": 459,
   "watching": 35,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -121,8 +121,51 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|benched|2026-12-03",
-      "firedAt": "2026-12-03T20:30:54.425Z",
+      "id": "caleb-williams|signed|2026-12-03",
+      "firedAt": "2026-12-03T21:10:56.185Z",
+      "update": false,
+      "entity": {
+        "name": "Caleb Williams",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "signed",
+      "headline": "Stop making Caleb Williams’ contract extension a controversy - Windy City Gridiron",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-03T21:00:00.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Stop making Caleb Williams’ contract extension a controversy - Windy City Gridiron",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPelhSS0hKM2syTDZXV1pjNjdYTkd3UW13QUVuc3BpUFZNYVhXVW1yRWMtdGRfSzRCcEFwc1FjQVc2d1c4UFZmN3ptdlBrVzIxWXBBbWVsUm9tV1o0SHFWSDlmRHBWbXFOOTVtcF9CejRGakpoY2Y3b3NWSllkRGRZVXNZcWw0UlBhNUxOQnRkTVpVdU9qVEJmdndZNEZpbkpvOTA0WWVlOHNzWHlKOEdFV0I2VXhpeWRCS21uZl9VWWIxREU?oc=5",
+          "at": "2026-12-03T21:00:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Stop making Caleb Williams’ contract extension a controversy",
+          "url": "https://sports.yahoo.com/nfl/articles/stop-making-caleb-williams-contract-210000343.html",
+          "at": "2026-12-03T21:00:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Caleb Williams press conference",
+        "Caleb Williams signed",
+        "Caleb Williams locker room"
+      ]
+    },
+    {
+      "id": "seattle-seahawks|signed|2026-12-03",
+      "firedAt": "2026-12-03T21:10:56.185Z",
       "update": false,
       "entity": {
         "name": "Seattle Seahawks",
@@ -131,95 +174,42 @@
         "team": "SEA",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
+      "event": "signed",
+      "headline": "Seahawks make another quarterback change following Nick Mullens signing - Field Gulls",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T20:01:49.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
-          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-03T20:59:52.000Z",
+      "score": 18,
+      "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Seahawks officially sign QB Nick Mullens, place long snapper on IR - Seattle Sports",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcm1hZk4xend4OGJFYzctUzdYWlZxenV1S2loMlhnODU5YWV0Zm14d2p5UFZnVS1UODJfWXJFenlabzJkNWlVMHE0TmZob1lDb3E1WmVoOWJuNmtjdktJSEZDeFlMVEtzTmN0UHJuN0xQTS10WGhhWmUwZnV5a0R6MVI5Tmc3amdyYkVGUENaT3RPZElrM1l5UUh5Wk83RDFiREhMZVRIR25NTnpFUVM5WC1IVGlRODlWWVF5ZDJ5UDgwYkxsdTJjSXh0UXdMYmUx?oc=5",
-          "at": "2026-12-03T20:01:49.000Z"
+          "title": "Seahawks make another quarterback change following Nick Mullens signing - Field Gulls",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNDdLM0piMlI4cmpJVVNnUGxKZG1DRmJyVnpNNElIbXpYRkkweV9JTHBITTBlbFF6c25tZlRCeldhbHMzQTBLQzVCQS1jcFZZbG1qQVNpbWU2WnN2OFhWeldiZGpqZ3R6ZURnd0FBV0Y3QUZZVG01U0ZIZnVrVVFpMlhTWEhmNmNFRnVPODR1a0RuLXNkZjRZQVVVQzF5bnpGLXQzNWRRYzBrMV9qVmNNbUl2MTdDM2tCSlVrV2U1MFcxV1l4?oc=5",
+          "at": "2026-12-03T20:59:52.000Z"
         },
         {
-          "family": "shows",
-          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
-          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
-          "at": "2026-12-03T20:08:58.000Z"
+          "family": "yahoo",
+          "title": "Seahawks make another quarterback change following Nick Mullens signing",
+          "url": "https://sports.yahoo.com/nfl/articles/seahawks-another-quarterback-change-following-205952183.html",
+          "at": "2026-12-03T20:59:52.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Seahawks Announce Darnold’s Backup After Signing Veteran QB, Lock Injury - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV25fLTVQUDVjQk9xeEk3b3hlRFlQMHM3Ry1LSFA5Z1hxYldhcDlhRXdLeHRrOUUwV0ZQd2VZeG50ZVJ1dFY5WG85Z2pPXzNwSVA1cWJvalVFQlJYbU5rNlhCZno2QThjRHhhLUFwRkRkdy1XdHFfdFViV1dubW9wRW5tYW0zVm5kLUVTYmpLTlhwVnB5MUt1QnA5SXFkUQ?oc=5",
+          "at": "2026-12-03T20:59:53.000Z"
         }
       ],
       "searchHints": [
         "Seattle Seahawks press conference",
-        "Seattle Seahawks benched",
+        "Seattle Seahawks signed",
         "Seattle Seahawks locker room"
-      ]
-    },
-    {
-      "id": "pittsburgh-steelers|benched|2026-12-03",
-      "firedAt": "2026-12-03T20:30:54.425Z",
-      "update": false,
-      "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "PIT",
-        "teamId": null
-      },
-      "event": "benched",
-      "headline": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T20:08:58.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
-          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
-      "sources": [
-        {
-          "family": "shows",
-          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
-          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
-          "at": "2026-12-03T20:08:58.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Pittsburgh Steelers get huge update on injured star pass rusher - PennLive.com",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSGgzdFR6bVVCQS1nOF90ZXNqMG9GNW1mOXE1NkxvbWFKNmRUNnhqeURhdExBVXJ0WWRXT3lqREloRy1yLWRmWjZXQTNlUG45cWhYOXY5VzJwNGFtTlFyZmpxNkZZc2doSVB2bkl6NFp3Y0tNb0NPa0dZcnM3ZDZLN05aMzNGMEhPNmhJSWYtOVZVWmY3YlF3MXk1Q0FaU1N3WDhiOTkzdTR2VmFnMFRn?oc=5",
-          "at": "2026-12-03T20:20:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers benched",
-        "Pittsburgh Steelers locker room"
       ]
     }
   ]
