@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T11:30:55.094Z",
+  "ranAt": "2026-12-03T11:40:54.201Z",
   "dryRun": false,
-  "itemCount": 424,
+  "itemCount": 434,
   "watching": 35,
   "health": [
     {
@@ -121,52 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|injury|2026-12-03",
-      "firedAt": "2026-12-03T11:30:55.094Z",
+      "id": "los-angeles-rams|injury|2026-12-03",
+      "firedAt": "2026-12-03T11:40:54.201Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
+        "name": "Los Angeles Rams",
         "kind": "team",
         "sport": "nfl",
-        "team": "KC",
+        "team": "LAR",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Is Tyler Higbee Playing Tonight? (Injury Update, Betting Impact for Chiefs vs. Rams in NFL Week 13) - Sports Illustrated",
+      "headline": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T11:04:43.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-03T11:32:32.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "The Chiefs changed kickers. Here's why Harrison Butker was benched for Justin Tucker",
-          "url": "https://sports.yahoo.com/nfl/articles/chiefs-changed-kickers-heres-why-110443305.html",
-          "at": "2026-12-03T11:04:43.000Z"
+          "family": "espn",
+          "title": "Chiefs RB Kenneth Walker to return against Rams after missing past three games",
+          "url": "https://www.espn.com/nfl/story/_/id/50665918/chiefs-rb-kenneth-walker-return-rams",
+          "at": "2026-12-03T11:32:32.000Z"
         },
         {
           "family": "google_news",
-          "title": "Is Tyler Higbee Playing Tonight? (Injury Update, Betting Impact for Chiefs vs. Rams in NFL Week 13) - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOVh1aEl1dTNSYmFqMy0weFZtNGRyR3E2bFQyMGZaQ25FamJqMUgwbWhfQTVnTUxJSXBMX0tSZlpLZzBpVkNJano2cFNVbWx1SHJGSXBUMWlfRmppTVhuUFc4QWZjVWRHOTN6a1hlMHFiMWwtLXhLXzNycXlfcWJCZXdWVUt3SnhqbnBDbmRaYUJDY1lPdTJCOEgwdEdBWGZjZFFYZ2hhdHFPTG8?oc=5",
-          "at": "2026-12-03T11:10:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Will Patrick Mahomes play on 'TNF'? Injury news, update for Chiefs QB - Chiefs Wire",
-          "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxNQnpGbzJScFhPdmwzMXBQUUYxMFREN0pVb2dLX29rdDQ3V2V4b29JNzdXYlo2aG5sRkUtYXBTdndCUU9wWFRzUnRIeDUycTJWaTR3d3p2cVYtbENtcWdjVk42Z19rajd5a1JFNFBLUUdVLVJCX1FYc2dVM1U2TW16X2MxV3M3Q2d2YjhlRFd3WlJ3UUlPUG9hdXNDcng0a2tieUc4YXh3aDRIUFRFRW1vQUlmRTF2YTdOSnZKQ3c3QVRqalozRUxyaTNuMXpqQWFLVU5WSElGeUQyUElWOVFtMlpVRzM1T2dKSkI3WFpLY1FOemloRGpQNGZKQTBqd2RJVXV4NlV2U3VBVTg?oc=5",
-          "at": "2026-12-03T11:16:00.000Z"
+          "title": "Week 13 Injury Report | Chiefs vs Rams - Kansas City Chiefs",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1XRmloeVN3TVNLUlZfNTNQcEhfdVc4Yk1qLVUtUWlvd2VCUFd3RDhGcUhVSEtyTi1TVGdKOFFXdzV3VEN3a3BES0FmcEhzNExldzhEOWtETG1aYzJETEU5V3AyMG5WbmhiOGJkanNDVjF0U3M4anpMZA?oc=5",
+          "at": "2026-12-03T11:39:26.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
-        "Kansas City Chiefs locker room"
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams injury",
+        "Los Angeles Rams locker room"
       ]
     }
   ]
