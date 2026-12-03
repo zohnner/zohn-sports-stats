@@ -14,8 +14,8 @@ const exists = f => fs.existsSync(path.join(ROOT, f));
 const html = read('index.html');
 const sw = read('sw.js');
 
-const htmlJs = [...html.matchAll(/src="(js\/[^"]+\.js)"/g)].map(m => m[1]);
-const htmlCss = [...html.matchAll(/href="(css\/[^"]+\.css)"/g)].map(m => m[1]);
+const htmlJs = [...html.matchAll(/src="(js\/[^"?]+\.js)(?:\?v=\d+)?"/g)].map(m => m[1]);
+const htmlCss = [...html.matchAll(/href="(css\/[^"?]+\.css)(?:\?v=\d+)?"/g)].map(m => m[1]);
 const swBlock = sw.match(/STATIC_ASSETS\s*=\s*\[([\s\S]*?)\]/);
 const swAssets = swBlock ? [...swBlock[1].matchAll(/'\/((?:js|css)\/[^']+)'/g)].map(m => m[1]) : [];
 
@@ -48,6 +48,11 @@ const onDisk = fs.readdirSync(path.join(ROOT, 'js')).filter(f => f.endsWith('.js
 const orphans = onDisk.filter(f => !htmlJs.includes(f) && !LAZY_OK.has(f));
 orphans.length ? orphans.forEach(f => warn(`js file on disk but not in the script chain: ${f}`))
                : pass('no orphaned js files');
+
+// 5. every index.html asset carries ?v=<sw.js version> (D-238)
+const versionProblems = require('./asset-version.cjs').assetVersionProblems(html, sw);
+versionProblems.length ? versionProblems.forEach(fail)
+                       : pass('every index.html asset carries the sw.js version');
 
 console.log(`\n${fails} failures, ${warns} warnings`);
 process.exit(fails ? 1 : 0);
