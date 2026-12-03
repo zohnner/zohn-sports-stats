@@ -22,6 +22,14 @@ export function parseRow(body) {
     if (!body || !VALID_SPORTS.has(body.sport) || typeof body.view !== 'string' || !body.view || body.view.length > 64 || body.view.startsWith('vlink:')) {
         return null;
     }
+    // "vplay:" is a tap on a story's video row (js/clips.js, D-239): an event,
+    // not a page, so it never carries a seq, entry fields or is_new.
+    if (body.view.startsWith('vplay:')) {
+        if (!/^vplay:[0-9a-z]{6}$/.test(body.view)) return null;
+        const ctx = CTX_BUCKETS.has(body.ctx) ? body.ctx : null;
+        const entryRef = REF_BUCKETS.has(body.entryRef) ? body.entryRef : null;
+        return { sport: body.sport, view: body.view, seq: null, isNew: null, ref: null, path: null, ctx, entryRef };
+    }
     const seq = Number.isInteger(body.seq) && body.seq >= 1 && body.seq <= 999 ? body.seq : null;
     const isNew = body.isNew === 0 || body.isNew === 1 ? body.isNew : null;
     const entry = seq === 1;

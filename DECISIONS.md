@@ -4469,3 +4469,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** Only index.html is versioned. The standalone pages (`/follow`, the video pages, `/admin/videos`, the newsletter pages) and lazy loads (`math.min.js`) still use plain paths and can be up to 4 hours behind after a deploy. A deploy that changes a file without bumping sw.js is still stale at the edge, as before.
 
 **Measures.** None in `/api/stats`; this is release hygiene. The check is that a merged change is live without a purge.
+
+## D-239 — A story's first screen is the story: the video becomes a row, TikTok arrivals skip it, and an Up next card ends the body (2026-12-02)
+
+**Why.** Measured on a live story at phone width: header, eyebrow, headline, dek and byline fill the top ~420px, then the story's own 9:16 player takes ~570px, so the first sentence of the story started around 1040px, below an 844px iPhone screen before TikTok's in-app bar takes its share. A reader arriving from TikTok had just watched that video. After the body, the next thing on the page was a grey disclosure line.
+
+**What.** The player is a one-line row (45×80 poster, "The story in N seconds") that opens the player in place on a tap (`js/clips.js` `playRow`); without the script it links to the watch page. A tap logs `vplay:<link code>`, which `/api/track` accepts with no seq or entry fields, so it never counts as a view or entry, and `/api/stats` reports it per video as `storyPlays`. A story URL with `utm_source=tiktok` (set by the `/v/<code>` redirect, D-233) hides the row: an inline script adds `ss-from-tiktok` before the row parses, so nothing shifts, and every reader of a URL still gets the same HTML (D-041). An Up next card with the first `siblingStories` pick (shared team first, then newest) sits between the body and the disclosure, and that story leaves the list below. Owner chose the row for every reader, not only TikTok arrivals.
+
+**Limits.** A reader who reaches a story from TikTok without the redirect (a pasted link, the bio page's own links) keeps the row. Video plays before this were never logged, so `storyPlays` has no before; the guardrail is the trend after launch. TikTok entry volume may be too small for a one-week read.
+
+**Measures.** `context.depthByChannel` second-page rate and pages per entry for `tiktok` (main), `byContext` second-page rate for `inapp-tiktok`, organic second-page rate on story entries (Up next). Guardrail: `storyPlays` plus `watchViews`. Owner merges 2026-12-09, after a week of D-237 baseline.
