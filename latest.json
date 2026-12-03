@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T16:40:57.939Z",
+  "ranAt": "2026-12-03T17:10:56.421Z",
   "dryRun": false,
-  "itemCount": 461,
+  "itemCount": 480,
   "watching": 35,
   "health": [
     {
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|benched|2026-12-03",
-      "firedAt": "2026-12-03T16:40:57.939Z",
+      "id": "jalen-hurts|remarks|2026-12-03",
+      "firedAt": "2026-12-03T17:10:56.421Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
+        "name": "Jalen Hurts",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Why Browns being forced to start Shedeur Sanders might be a good thing - Sporting News",
+      "event": "remarks",
+      "headline": "Eagles News: Joe Milton says Jalen Hurts shared a message with him after the Cowboys game - Bleeding Green Nation",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,82 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T16:12:50.000Z",
+      "firstSeenAt": "2026-12-03T16:54:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Todd Monken: I'm excited to see Shedeur Sanders play",
-          "url": "https://sports.yahoo.com/nfl/articles/todd-monken-im-excited-see-161250616.html",
-          "at": "2026-12-03T16:12:50.000Z"
+          "family": "google_news",
+          "title": "Eagles News: Joe Milton says Jalen Hurts shared a message with him after the Cowboys game - Bleeding Green Nation",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVnhYTjBucDhHWDV0U2dpMk1UNUNYUnNlN0p1NTE0cmNGVWw3VnBvRUM2cGtWRW5zdUVKWmN3UU1SZ180d2JBeWlMSE9hMU9wSG5WaTBrRkNkcDJrbGJCbmdSNjExZGNKX1VuSnU3R3J5dTBXZm1ZUjJVQm9KdTQzTlZNYV81QUd1c1ZZLURHbW5UWWxfc2FRTFNjUUd5akpMTTB5NGpJSTNITnBjZ2d1OGZsQ09XZkp4QnZfN1YyS1YwUnhUaUdmRXI4MWRKUmhZNEE?oc=5",
+          "at": "2026-12-03T16:54:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Why Browns being forced to start Shedeur Sanders might be a good thing - Sporting News",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNa3pXY2xERkZPRThOWmwzdkxHcE5NODJsekxJNndWTWF0S3NEYjdsYlctUWdyTE9ydHE3WDZGZW9ZY1h0NWV5WUZadlhRTi1WSS1Db3gwNmY3V005bElQLUdoejh1UEJlX3pYaDRpZ0JZMklFQ3pwWUpxeHdjajBIZTV3UnVHN2RuQXlxSG1DR0dDYjZySVNiOEpwUFFDRHhyUXVkS3JXdHZMbUNlVW1PbFdHaHVOVGE2ZDVkeTRDa1hELVJEbk0wUHpNbjd5ajd2V2NZNVUybjRSZw?oc=5",
-          "at": "2026-12-03T16:29:44.000Z"
+          "family": "yahoo",
+          "title": "Eagles News: Joe Milton says Jalen Hurts shared a message with him after the Cowboys game",
+          "url": "https://sports.yahoo.com/nfl/articles/eagles-news-joe-milton-says-165400004.html",
+          "at": "2026-12-03T16:54:00.000Z"
         }
       ],
       "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders benched",
-        "Shedeur Sanders locker room"
+        "Jalen Hurts press conference",
+        "Jalen Hurts remarks",
+        "Jalen Hurts locker room"
+      ]
+    },
+    {
+      "id": "dallas-cowboys|remarks|2026-12-03",
+      "firedAt": "2026-12-03T17:10:56.421Z",
+      "update": false,
+      "entity": {
+        "name": "Dallas Cowboys",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Eagles News: Joe Milton says Jalen Hurts shared a message with him after the Cowboys game - Bleeding Green Nation",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 4,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-03T16:54:00.000Z",
+      "score": 19,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Eagles News: Joe Milton says Jalen Hurts shared a message with him after the Cowboys game - Bleeding Green Nation",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVnhYTjBucDhHWDV0U2dpMk1UNUNYUnNlN0p1NTE0cmNGVWw3VnBvRUM2cGtWRW5zdUVKWmN3UU1SZ180d2JBeWlMSE9hMU9wSG5WaTBrRkNkcDJrbGJCbmdSNjExZGNKX1VuSnU3R3J5dTBXZm1ZUjJVQm9KdTQzTlZNYV81QUd1c1ZZLURHbW5UWWxfc2FRTFNjUUd5akpMTTB5NGpJSTNITnBjZ2d1OGZsQ09XZkp4QnZfN1YyS1YwUnhUaUdmRXI4MWRKUmhZNEE?oc=5",
+          "at": "2026-12-03T16:54:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Eagles News: Joe Milton says Jalen Hurts shared a message with him after the Cowboys game",
+          "url": "https://sports.yahoo.com/nfl/articles/eagles-news-joe-milton-says-165400004.html",
+          "at": "2026-12-03T16:54:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "\"Brian Schottenheimer needs to be fired\" \"In over his head\": NFL fans rip Cowboys HC over bizarre assessment of 2026 season - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNclpWdTNZZkNPSUVNRm9HX1hSeWJhREMyS2JON3JWakZIdzhUNllEYkZkb21xcWtvSEh5UVJWLXJrZ0RHeFRZaC1oNGtfM3hDTTN6bkFhS2h1cmhLMnNtN19oc0l1S1F4c05KMTZIZFhaaUZHbklYUGNWYkk0anlNeGoxb0ZpYVFuZDVHLUp6VWZwRGd2V1RUVDJMY2hMbFVNWVBIU3c2amxWVk9nUnZvcVlkT2tLeV9ka1ZQd0ZqTi1XMEtMZmtLeUI3QkM?oc=5",
+          "at": "2026-12-03T17:04:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Dak Prescott Staying With Cowboys for Super Bowl Run Would Be 'Incredible Jewel in His Crown,' Kurt Warner Says - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNUUtXZ2VwMWxKd0thN2RaMlBNdlBjMWR6OWtyUDZHdjZSMndpUUtvOUUycVlXbG0zT2JEVnROdTVEaEcxRGQySDNEcTY0MkRvcGE3TC1QSTJOTUFfRDBybXZIVFdNdHpqVnRTOVpYLU91S0RDUXRUSk9CaFkwZlhWWFI2VFRQODFZTFE?oc=5",
+          "at": "2026-12-03T17:04:53.000Z"
+        }
+      ],
+      "searchHints": [
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys remarks",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
