@@ -94,6 +94,7 @@
     justify-content: center;
     gap: var(--space-2);
     margin-bottom: var(--space-2);
+    min-height: 32px; /* the .lg-logo height, so logos arriving don't grow the row */
 }
 
 .lg-abbr {
@@ -227,6 +228,8 @@
     margin: var(--space-3) 0;
 }
 .lg-linescore-wrap::-webkit-scrollbar { display: none; }
+/* Loading: the real table, invisible, so the placeholder is exactly as tall. */
+.lg-ls-skel .gk-ls-scroll { visibility: hidden; }
 
 /* ── Win probability bar (D-117 Phase 6) ──────────────────────
    Sits between the linescore and the hero, same "primary content, not a
@@ -350,6 +353,12 @@
 .lg-tabs[hidden] { display: none; }
 
 .lg-tab-content { min-height: 80px; }
+/* Page mode stacks the sidebar under the tabs below 900px; until the first
+   feed render the tab body holds a screen's worth of room so that sidebar
+   isn't on screen to be pushed down when the content lands. */
+@media (max-width: 900px) {
+    .lg-live-page .lg-tab-content--loading { min-height: 70vh; }
+}
 
 /* ── Play-by-Play ─────────────────────────────────────────── */
 
