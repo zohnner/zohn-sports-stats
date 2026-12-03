@@ -228,6 +228,8 @@ Live NBA uses ESPN (see the NBA bullet below, D-161). The old Ball Don't Lie v1 
 
 Hash-based routing. `navigateTo(view)` → updates `AppState.currentView`, syncs `.active` on all `.nav-tab[data-view]`, calls `renderCurrentView(view)`, pushes history state.
 
+**View transitions (2026-12-02):** `navigateWithTransition(view, push)` crossfades the old view into the new one (150ms, `css/animations.css`; header and bottom nav swap instantly) and falls back to `navigateTo` without browser support, under reduced motion, or in a hidden tab. The browser runs `navigateTo` a frame later, after capturing the old page, so use it only where navigating is the caller's last act: nav tabs, back/forward, score cards (`renderScoreCard` `opts.go`). Code that writes into the page right after navigating keeps calling `navigateTo`. The header's hairline and shadow appear only once content scrolls under it (`header-edge`, a CSS scroll timeline; flat per D-212, no gradient). Tests: `tests/viewTransitions.test.js`.
+
 **Active state sync:** `navigateTo` calls `document.querySelectorAll('.nav-tab[data-view="${view}"]').forEach(t => t.classList.add('active'))`. Every nav button across all three surfaces uses the `.nav-tab` class and `data-view`, so active state stays in sync automatically — no per-surface code needed.
 
 **`renderCurrentView(view)` dispatch logic:**

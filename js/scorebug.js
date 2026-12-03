@@ -281,7 +281,7 @@
         const glyph = _leagueGlyph(m.sport);
         // opts.go: a view to open on click, for grids that have no click wiring of their own.
         const go = opts.go ? esc(opts.go) : '';
-        const goAttrs = go ? ` onclick="navigateTo('${go}')" onkeydown="if(event.key==='Enter')navigateTo('${go}')"` : '';
+        const goAttrs = go ? ` onclick="navigateWithTransition('${go}')" onkeydown="if(event.key==='Enter')navigateWithTransition('${go}')"` : '';
         const row = (s) => `
                 <div class="hgc-row">
                     ${s.logo ? `<img class="hgc-team-logo${s.darkSafe ? ' hgc-team-logo--chip' : ''}" src="${esc(s.logo)}" alt="${esc(s.abbr)}" data-hide-on-error>` : `<span class="hgc-logo-ph"></span>`}

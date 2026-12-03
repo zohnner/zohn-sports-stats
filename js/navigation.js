@@ -21,13 +21,13 @@ function setupNavigation() {
         // The ticker's SCORES button has its own handler (setupTickerNav, js/app.js);
         // binding it here too navigated twice, the second time to a stale data-view.
         if (tab.id === 'tickerScoresBtn') return;
-        tab.addEventListener('click', () => navigateTo(tab.dataset.view));
+        tab.addEventListener('click', () => navigateWithTransition(tab.dataset.view));
     });
     document.getElementById('subNav')?.addEventListener('click', e => {
         const parent = e.target.closest('.sub-nav-parent');
         if (parent) { e.stopPropagation(); _toggleSubNavMenu(parent); return; }
         const t = e.target.closest('.nav-tab[data-view]');
-        if (t) { _closeSubNavMenus(); navigateTo(t.dataset.view); }
+        if (t) { _closeSubNavMenus(); navigateWithTransition(t.dataset.view); }
     });
     document.addEventListener('click', e => { if (!e.target.closest('.sub-nav-cat')) _closeSubNavMenus(); });
     document.addEventListener('keydown', e => { if (e.key === 'Escape') _closeSubNavMenus(); });
@@ -40,13 +40,13 @@ function setupNavigation() {
             return;
         }
         const t = e.target.closest('.nav-tab[data-view]');
-        if (t) navigateTo(t.dataset.view);
+        if (t) navigateWithTransition(t.dataset.view);
     });
     document.getElementById('menuPanel')?.addEventListener('click', e => {
         const go = e.target.closest('[data-sport-go]');
         if (go) { _goSport(go.dataset.sportGo); _closeMenu(); return; }
         const t = e.target.closest('.nav-tab[data-view]');
-        if (t) { navigateTo(t.dataset.view); _closeMenu(); }
+        if (t) { _closeMenu(); navigateWithTransition(t.dataset.view); }
     });
     // Delegated so a re-rendered (data-driven) switcher keeps working — D-026.
     document.querySelector('.sport-switch')?.addEventListener('click', e => {
@@ -140,7 +140,7 @@ function setupNavigation() {
                 _applySportUI(sportFromView);
             }
         }
-        navigateTo(s.view, false);
+        navigateWithTransition(s.view, false);
     });
 
     // Apply correct sport UI before hash routing (default sport is mlb)
@@ -278,6 +278,23 @@ function _trackPageView(view) {
     navigator.sendBeacon('/api/track', blob);
 }
 
+// Crossfades the old view into the new one (View Transitions, 150ms). The
+// browser captures the old page first and runs navigateTo a frame later, so
+// use this only where navigating is the caller's last act; anything that
+// writes into the page right after navigateTo() must keep calling it directly.
+let _navInTransition = false;
+function navigateWithTransition(view, push = true) {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (typeof document.startViewTransition !== 'function' || reduce || document.visibilityState !== 'visible') {
+        navigateTo(view, push);
+        return;
+    }
+    document.startViewTransition(() => {
+        _navInTransition = true;
+        try { navigateTo(view, push); } finally { _navInTransition = false; }
+    });
+}
+
 function navigateTo(view, push = true) {
     if (window.StatsCharts) StatsCharts.destroyAll();
     if (typeof stopLiveGamePolling === 'function') stopLiveGamePolling();
@@ -329,9 +346,10 @@ function navigateTo(view, push = true) {
     _updatePageMeta(view);
     renderCurrentView(view);
 
-    // Entrance animation — restarts on every navigation
+    // Entrance animation — restarts on every navigation, unless a view
+    // transition is already crossfading the page in.
     const _grid = document.getElementById('playersGrid');
-    if (_grid) {
+    if (_grid && !_navInTransition) {
         _grid.classList.remove('view-enter');
         requestAnimationFrame(() => _grid.classList.add('view-enter'));
     }
