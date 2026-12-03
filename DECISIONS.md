@@ -4508,3 +4508,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** The caps change what gets written, not what gets posted. The TikTok account's niche is set by the videos the owner posts, so the focus only works if the post queue's NBA videos go up first and other sports go up sparingly. Every story still renders a video.
 
 **Measures.** TikTok follower growth and average views per video over the 90 days against the 2 weeks before; NBA's share of TikTok-channel entries in `/api/stats`.
+
+## D-244 — The story desk is the primary writer and fills each sport to its cap (2026-12-02)
+
+**Why.** Muse's last story PR was 2026-11-26; Nov 27 through Dec 1 got no stories at all, because the story desk (D-230) didn't run until 2026-12-02. On its first day the desk wrote 1 story each for NFL, NBA and NCAAB in an early run, and the scheduled 10:00 run then counted each of those sports as "covered" and wrote nothing more. D-230 built the desk to fill gaps behind Muse, so one story of any author ended its work for the day, against caps of 2-3.
+
+**What.** `tools/stories/DESK.md`: the desk counts slots, not coverage. For each in-season sport, stories published or in an open PR today count toward the playbook cap, and the desk drafts up to the remainder, adding to its own open PR from today rather than opening a second. A sport with someone else's open `stories/` PR is skipped that run (two PRs conflict on `index.json`). Muse's work still wins if it returns; the desk never edits it. The run log reports each sport as N of cap.
+
+**Limits.** The cap is a ceiling, not a quota: the desk still drafts zero when no angle holds up, so a quiet slate stays quiet. One run a day at 10:00 ET.
+
+**Measures.** Stories per day per sport against the cap, from the run log; days with zero stories in an in-season sport.
