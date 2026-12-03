@@ -4,6 +4,7 @@
 // Public reads go through the edge cache first, so a busy day spends few of
 // the free plan's 100,000 daily KV reads, and the 1,000 daily list calls are
 // never used at all.
+import { beaconTags } from './_beacon.js';
 import core from '../tools/videos/video-core.cjs';
 
 export { core };
@@ -166,7 +167,8 @@ footer{margin-top:var(--space-10);font-size:var(--text-xs);color:var(--text-mute
 
 // `feed`: { css, js } renders the full-screen swipe feed instead of the
 // standard page (no theme switch, no page chrome: the feed is always dark).
-export function videoPage({ title, desc, canonical, ogImage, ogType = 'website', jsonLd, body, video, feed }) {
+// `track`: the view logged to the page-view log (functions/_beacon.js).
+export function videoPage({ title, desc, canonical, ogImage, ogType = 'website', jsonLd, body, video, feed, track }) {
     const ld = jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : '';
     const ogVideo = video ? `<meta property="og:video" content="${esc(video)}"><meta property="og:video:type" content="video/mp4"><meta property="og:video:width" content="1080"><meta property="og:video:height" content="1920">` : '';
     return `<!DOCTYPE html>
@@ -197,6 +199,7 @@ ${feed ? `${body}\n<script>${feed.js}</script>` : `<main>
 ${body}
 <footer><a href="/videos">All videos</a> · <a href="/stories">Data stories</a> · <a href="/follow">Follow on TikTok</a> · <a href="/about">About &amp; methodology</a></footer>
 </main>`}
+${track ? beaconTags(track) : ''}
 </body>
 </html>`;
 }

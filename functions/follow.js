@@ -10,6 +10,7 @@
 // tiktok.com URL back to the app, and a new-tab request there can be ignored.
 import rail from '../tools/videos/rail.cjs';
 import { publicVideos } from './_videos.js';
+import { beaconTags } from './_beacon.js';
 
 const esc = rail.esc;
 const TITLE = 'Follow SportStrata — TikTok clips, the data behind them | SportStrata';
@@ -128,24 +129,13 @@ window._escHtml = function (s) { return String(s == null ? '' : s).replace(/[&<>
 window.Logger = { warn: function () {}, info: function () {}, error: function () {}, debug: function () {} };
 var AUTH_TURNSTILE_SITE_KEY = ${JSON.stringify(TURNSTILE_SITE_KEY)};
 </script>
-<script defer src="/js/visitBeacon.js"></script>
+${beaconTags('follow')}
 <script defer src="/js/newsletter.js"></script>
 <script>
 (function () {
-  function beacon(view) {
-    try {
-      if (!navigator.sendBeacon || typeof VisitBeacon === 'undefined') return;
-      var local = null, session = null;
-      try { local = window.localStorage; } catch (_) {}
-      try { session = window.sessionStorage; } catch (_) {}
-      var body = VisitBeacon.payload(view, { local: local, session: session, referrer: document.referrer, host: location.hostname, pathname: location.pathname, search: location.search, ua: navigator.userAgent, standalone: (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true });
-      navigator.sendBeacon('/api/track', new Blob([JSON.stringify(body)], { type: 'application/json' }));
-    } catch (_) {}
-  }
-  document.addEventListener('DOMContentLoaded', function () { beacon('follow'); });
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('[data-out]');
-    if (a) beacon('follow-out:' + a.getAttribute('data-out'));
+    if (a) window.ssBeacon('follow-out:' + a.getAttribute('data-out'));
   });
   var loading = false;
   document.addEventListener('focusin', function (e) {

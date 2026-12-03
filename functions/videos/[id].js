@@ -50,6 +50,8 @@ export async function onRequestGet({ env, params, request }) {
         jsonLd: watchJsonLd(meta),
         body: feedHtml(watchSlides(meta, await publicVideos(env))),
         feed: { css: FEED_CSS, js: FEED_JS },
+        // The video the reader opened on; swipes inside the feed are not pages.
+        track: `video:${meta.id}`,
     });
     return htmlResponse(html);
 }

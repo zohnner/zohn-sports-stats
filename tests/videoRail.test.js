@@ -31,9 +31,17 @@ function loadBrowser() {
 }
 
 // ESM with imports: strip them and hand the bindings in.
+// functions/_beacon.js, evaluated the same way, for files that import it.
+function realBeaconTags() {
+    const c = { String, JSON };
+    vm.createContext(c);
+    vm.runInContext(`${read('functions/_beacon.js').replace(/^export /gm, '')}\n;globalThis.__B = beaconTags;`, c);
+    return c.__B;
+}
+
 function loadEsm(file, names, extra = {}) {
     const src = read(file).replace(/^import .*$/gm, '').replace(/^export /gm, '');
-    const ctx = { rail, core, URL, Response, ...extra };
+    const ctx = { rail, core, URL, Response, beaconTags: realBeaconTags(), ...extra };
     vm.createContext(ctx);
     vm.runInContext(`${src}\n;globalThis.__X = { ${names.join(', ')} };`, ctx);
     return ctx.__X;
@@ -284,4 +292,49 @@ test('watch page shows the whole 9:16 frame on a screen narrower than 9:16', asy
     assert.match(stage[1], /height:auto/);
     assert.match(stage[1], /width:100%/);
     assert.match(FEED_CSS, /\.vf-stage\{[^}]*aspect-ratio:9\/16/);
+});
+
+// /videos, /videos/<id> and /follow run outside the SPA, so they send the page
+// view themselves through functions/_beacon.js. Before 2026-12-03 the video
+// pages sent none: a TikTok reader who opened a video page and then read its
+// story counted as a story entry from "internal".
+test('beaconTags logs the page with the same payload as the SPA, and cannot be broken out of', async () => {
+    const { pathToFileURL } = require('node:url');
+    const { beaconTags } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', '_beacon.js')).href);
+    const t = beaconTags('video:nfl-2026-11-26-corum-184-rams-fifth-straight-win');
+    assert.match(t, /<script defer src="\/js\/visitBeacon\.js"><\/script>/);
+    assert.match(t, /VisitBeacon\.payload\(view, \{[^}]*ua: navigator\.userAgent, standalone: standalone \}\)/);
+    assert.match(t, /window\.ssBeacon\("video:nfl-2026-11-26-corum-184-rams-fifth-straight-win"\)/);
+    const evil = beaconTags('x</script><script>alert(1)</script>');
+    assert.equal(evil.split('</script>').length - 1, 2, 'a view cannot close the script tag');
+    assert.match(beaconTags('v'.repeat(100)), /ssBeacon\("v{64}"\)/);
+});
+
+test('planted fault: the watch page and the gallery each log their view; no track, no beacon', async () => {
+    const { pathToFileURL } = require('node:url');
+    const V = await import(pathToFileURL(path.join(__dirname, '..', 'functions', '_videos.js')).href);
+    const page = o => V.videoPage({ title: 't', desc: 'd', canonical: 'https://sportstrata.cc/videos', ogImage: 'https://sportstrata.cc/x.png', body: '', ...o });
+    assert.doesNotMatch(page({}), /visitBeacon\.js/);
+    assert.equal(page({ track: 'videos' }).split('src="/js/visitBeacon.js"').length - 1, 1);
+    assert.match(page({ track: 'video:a', feed: { css: '', js: '' } }), /ssBeacon\("video:a"\)/);
+
+    const v = meta({ bytes: 1000 });
+    const calls = [];
+    const W = loadEsm('functions/videos/[id].js', ['onRequestGet'], {
+        publicVideos: async () => [v], readMeta: async () => v, videoPage: o => { calls.push(o); return ''; }, htmlResponse: () => null,
+        esc: rail.esc, sportLabel: () => '', isoDuration: rail.isoDuration, feedHtml: () => '', FEED_CSS: '', FEED_JS: '',
+    });
+    await W.onRequestGet({ env: { VIDEOS: {} }, params: { id: v.id }, request: new Request(`https://sportstrata.cc/videos/${v.id}`) });
+    assert.equal(calls[0].track, `video:${v.id}`);
+    const G = loadEsm('functions/videos/index.js', ['onRequestGet'], { publicVideos: async () => [], videoPage: o => { calls.push(o); return ''; }, htmlResponse: () => null, esc: rail.esc });
+    await G.onRequestGet({ env: {} });
+    assert.equal(calls[1].track, 'videos');
+});
+
+test('/follow logs its page and its outbound taps through the shared beacon', () => {
+    const F = loadEsm('functions/follow.js', ['renderFollowPage'], { publicVideos: async () => [], beaconTags: view => `<!--beacon ${view}-->` });
+    const html = F.renderFollowPage([]);
+    assert.match(html, /<!--beacon follow-->/);
+    assert.match(html, /window\.ssBeacon\('follow-out:' \+ a\.getAttribute\('data-out'\)\)/);
+    assert.doesNotMatch(html, /function beacon\(/, 'no second copy of the payload code');
 });
