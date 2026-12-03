@@ -86,9 +86,13 @@ function setupNavigation() {
         if (AppState.currentView === 'mlb-players') filterMLBPlayers('');
     });
 
+    // Remember where the reader is on each page so Back/Forward can return there.
+    window.addEventListener('scroll', _noteScroll, { passive: true });
+
     // Browser back / forward
     window.addEventListener('popstate', e => {
         const s = e.state;
+        _queueScrollRestore();
         // Null state = address-bar hash edit or a history entry we didn't
         // write. Route through the hash router (sport-aware) — blindly going
         // home here caused cross-sport chimera states (D-038 V2).
@@ -278,6 +282,54 @@ function _trackPageView(view) {
     navigator.sendBeacon('/api/track', blob);
 }
 
+// Back/Forward returns the reader to where they were on that page. Positions
+// are kept per address as the reader scrolls (any way of leaving a page then
+// works). popstate reads the target before anything scrolls; navigateTo jumps
+// there once the re-rendered view is tall enough, gives up if the reader
+// scrolls first, and after 3s goes as far as the page allows.
+const _scrollMemo = new Map();
+let _scrollRaf = 0, _scrollRestore = null, _scrollRestoreToken = 0;
+function _scrollKey() { return location.pathname + location.hash; }
+function _noteScroll() {
+    if (_scrollRaf) return;
+    _scrollRaf = requestAnimationFrame(() => {
+        _scrollRaf = 0;
+        const k = _scrollKey();
+        _scrollMemo.delete(k);
+        _scrollMemo.set(k, window.scrollY);
+        if (_scrollMemo.size > 50) _scrollMemo.delete(_scrollMemo.keys().next().value);
+    });
+}
+function _queueScrollRestore() {
+    const key = _scrollKey();
+    const y = _scrollMemo.get(key);
+    _scrollRestore = y > 0 ? { key, y } : null;
+}
+function _takeScrollRestore() {
+    const r = _scrollRestore;
+    _scrollRestore = null;
+    return r && r.key === _scrollKey() ? r.y : 0;
+}
+function _restoreScroll(y) {
+    const token = ++_scrollRestoreToken;
+    if (!(y > 0)) return;
+    const stop = () => { if (token === _scrollRestoreToken) _scrollRestoreToken++; };
+    const evs = ['wheel', 'touchstart', 'keydown', 'mousedown'];
+    evs.forEach(ev => window.addEventListener(ev, stop, { passive: true }));
+    const done = () => evs.forEach(ev => window.removeEventListener(ev, stop));
+    const t0 = performance.now();
+    const tick = () => {
+        if (token !== _scrollRestoreToken) return done();
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (max >= y || performance.now() - t0 > 3000) {
+            window.scrollTo({ top: Math.min(y, Math.max(max, 0)), behavior: 'instant' });
+            return done();
+        }
+        requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+}
+
 // Crossfades the old view into the new one (View Transitions, 150ms). The
 // browser captures the old page first and runs navigateTo a frame later, so
 // use this only where navigating is the caller's last act; anything that
@@ -301,7 +353,9 @@ function navigateTo(view, push = true) {
     if (typeof stopLiveScorecardPolling === 'function') stopLiveScorecardPolling();
     if (typeof stopNFLLiveGame === 'function') stopNFLLiveGame();
 
-    // Scroll to top on every navigation
+    // Scroll to top on every navigation; Back/Forward then returns to the
+    // reader's place once the view has rendered (_restoreScroll below).
+    const _restoreY = push ? 0 : _takeScrollRestore();
     window.scrollTo({ top: 0, behavior: 'instant' });
 
     // Sync all matching nav tabs (waffle panel + mobile)
@@ -345,6 +399,7 @@ function navigateTo(view, push = true) {
     if (push) history.pushState({ view }, '', `#${view}`);
     _updatePageMeta(view);
     renderCurrentView(view);
+    _restoreScroll(_restoreY);
 
     // Entrance animation — restarts on every navigation, unless a view
     // transition is already crossfading the page in.
