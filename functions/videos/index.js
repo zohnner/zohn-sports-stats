@@ -25,7 +25,7 @@ export async function onRequestGet({ env }) {
     const html = videoPage({
         title: TITLE, desc: DESC, canonical: 'https://sportstrata.cc/videos',
         ogImage: 'https://sportstrata.cc/api/og?eyebrow=SportStrata%20videos&title=The%20numbers%20behind%20the%20story',
-        jsonLd, body: galleryHtml(videos),
+        jsonLd, body: galleryHtml(videos), track: 'videos',
     });
     return htmlResponse(html);
 }
