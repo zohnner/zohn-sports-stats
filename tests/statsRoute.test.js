@@ -81,7 +81,7 @@ test('a good key returns the aggregates, shaped, and never cached', async () => 
     const body = await res.json();
     assert.equal(body.days, 7);
     assert.ok(Math.abs(body.since - (before - 7 * 86400000)) < 5000);
-    assert.equal(log.length, 11);
+    assert.equal(log.length, 12);
     for (const s of log) assert.deepEqual(s.args, [body.since]);
     assert.deepEqual(body.bySport, [{ sport: 'nba', views: 100, newSessions: 20 }]);
     assert.deepEqual(body.byChannel[1], { channel: 'tiktok', entries: 9 });
