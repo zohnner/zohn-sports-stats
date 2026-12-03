@@ -365,7 +365,7 @@ test('story page: TikTok arrivals get no video row, set before the row parses, b
 });
 
 test('story page: Up next is the best sibling, right after the body, and leaves the list', () => {
-    const S = loadEsm('functions/_stories.js', ['upNextHtml'], { publicVideos: async () => [] });
+    const S = loadEsm('functions/_stories.js', ['upNextHtml'], { publicVideos: async () => [], core: require('../tools/stories/story-core.cjs') });
     const card = S.upNextHtml({ url: '/nba/stories/2026-12-01-x', title: 'Knicks <win>', dek: 'A dek', sport: 'nba', date: '2026-12-01' }, 'nba');
     assert.match(card, /^<a class="ss-upnext" href="\/nba\/stories\/2026-12-01-x">/);
     assert.match(card, /Knicks &lt;win&gt;/);
