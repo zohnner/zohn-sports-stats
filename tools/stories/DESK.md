@@ -39,7 +39,7 @@ Everything in `PLAYBOOK.md` applies to this run as if it were Muse: hard rules, 
 ## Run procedure
 
 1. **Clean up your own open PRs** (signed `**Story desk**`) the way the playbook's step 2 says: fix red CI at the source, close stale or unfixable ones with a one-line reason.
-2. **What did Muse do today?** For each in-season sport (playbook table), the sport is **covered** if any of these is true:
+2. **What did Muse do today?** For each in-season sport (playbook table; in the MLB offseason, MLB counts too whenever the playbook's *MLB in the offseason* finds a hook, capped at 1 story), the sport is **covered** if any of these is true:
    - an open or merged PR on a `stories/` branch was opened today (ET) for that sport, by anyone;
    - `origin/main` already has a story in that sport dated today.
 

@@ -4469,3 +4469,12 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** Only index.html is versioned. The standalone pages (`/follow`, the video pages, `/admin/videos`, the newsletter pages) and lazy loads (`math.min.js`) still use plain paths and can be up to 4 hours behind after a deploy. A deploy that changes a file without bumping sw.js is still stale at the edge, as before.
 
 **Measures.** None in `/api/stats`; this is release hygiene. The check is that a merged change is live without a purge.
+
+## D-240 — MLB stories continue through the offseason, with a hook (2026-12-02)
+
+**Decision (owner, 2026-12-02):** MLB stays a Stories sport after the World Series, capped at 1 story per run, and only when a current MLB headline is the story's hook. The story answers it with data from contracted feeds (statsapi history, ESPN standings) and never reports or forecasts the news. Rules: `tools/stories/PLAYBOOK.md`, *MLB in the offseason*.
+
+**Why:** the playbook's in-season rule (completed games in the last 36 hours) dropped MLB entirely once the 2026 World Series ended: the last MLB story was dated 2026-10-29, while NBA had 48. The 2026-27 lockout began 2026-12-02 over a proposed salary cap, and baseball's news cycle runs on it until spring. The topic gate and the hook-only rule for news stay unchanged.
+
+**First story:** `content/mlb/stories/2026-12-02-no-cap-mlb-more-balanced-than-nba.md`, the Noll-Scully balance ratio for MLB, the NFL and the NBA over their last 5 completed seasons (MLB 1.95, NFL 1.52, NBA 2.70), shipped in a normal PR for owner review rather than through story auto-merge.
+

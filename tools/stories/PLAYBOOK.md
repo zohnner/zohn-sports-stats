@@ -2,7 +2,7 @@
 
 Cadence: daily
 
-Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story).
+Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story), D-240 (MLB in the offseason).
 
 ## What changed in D-229 (read once)
 
@@ -43,11 +43,23 @@ An audit of the first 23 stories found them accurate but thin: 16 restated a lea
 | NCAAF | late Aug–Jan | 3 | start year (2026) | `week` (required) |
 | NBA | late Oct–June | 3 | **end year** (2027 = 2026-27) | optional digit-free `round` |
 | NCAAB | Nov–early Apr | 2 | **end year** (2027 = 2026-27) | optional digit-free `round` |
-| MLB | postseason only for now | 2 | year | optional digit-free `round` (e.g. `ALDS`) |
+| MLB | postseason; offseason only with a hook (see *MLB in the offseason*) | 2 (1 in the offseason) | year (the last completed season in the offseason) | optional digit-free `round` (e.g. `ALDS`) |
 
-WNBA is not a Stories sport yet; skip it until the owner adds it. A sport is in season when its scoreboard had completed games in the last 36 hours.
+WNBA is not a Stories sport yet; skip it until the owner adds it. A sport is in season when its scoreboard had completed games in the last 36 hours. MLB is the one exception: see *MLB in the offseason*.
 
-**Ramp (D-187):** start with NFL, NCAAF and NBA (plus MLB through the World Series). Add NCAAB once its first full week of games is played *and* the previous 7 daily runs all finished cleanly. If a run can't finish every sport, finish the ones you can and say which you skipped and why — a half-checked story is never pushed.
+**Ramp (D-187):** start with NFL, NCAAF and NBA (plus MLB through the World Series, and in the offseason only as *MLB in the offseason* allows). Add NCAAB once its first full week of games is played *and* the previous 7 daily runs all finished cleanly. If a run can't finish every sport, finish the ones you can and say which you skipped and why — a half-checked story is never pushed.
+
+## MLB in the offseason (D-240)
+
+Baseball news doesn't stop when the games do: the 2026-27 lockout began 2026-12-02 and owners want a salary cap. From the end of the World Series until spring training games start, MLB counts as a Stories sport for **at most 1 story per run**, and only when all of these hold:
+
+- **A real hook.** An MLB headline from the last 48 hours (ESPN `baseball/mlb/news`, or r/baseball's hot list) is the story's `hook`/`hook_url`. No hook, no MLB story that day. Labor news (lockout, bargaining, a cancelled date) is the expected hook this winter.
+- **The story answers the hook with data, never reports or forecasts it.** "Does a cap make a league more even?" measured from standings is a story. Who is winning the talks, when it ends, or what a deal will contain is not, and the topic gate still applies everywhere but `hook`: no "free agent", "signing", "traded", "expected to". Refer to the event neutrally in the body ("since the lockout began").
+- **Data the contracts cover.** statsapi `/standings`, `/schedule` and `/stats/leaders` with `season=` reach back decades (verify each season you use before citing it), plus the ESPN standings feeds for cross-league comparisons. Every number is still in `.facts.json`, computed numbers labelled `derived:` with the method.
+- **Angles that suit a winter with no games:** rarity with history (every past stoppage, games lost, the seasons it cut short), cross-league comparisons the news invites (competitive balance, how often each league's champions repeat), and a past season the news echoes. The angle ranking applies as usual; a league-table reading is still the last resort.
+- **`season`** is the last completed season (2026 this winter). No `round`.
+
+Don't revisit an MLB angle inside 14 days unless the data changed. One good lockout story a week beats one a day.
 
 ## Preflight (run first; stop and report to the owner if any fail)
 
@@ -68,7 +80,7 @@ WNBA is not a Stories sport yet; skip it until the owner adds it. A sport is in 
 3. **Read what you already rejected.** Read the "Dropped candidates" section of your own PR bodies from the last 14 days, and the frontmatter of every committed story this season. Don't re-pitch a dropped angle unless the data changed, and don't repeat a covered angle.
 4. **Gather relevance inputs, per in-season sport:**
    - Games completed in the last 36 hours (scoreboard). Note margins, upsets (by ranking or record), overtimes, streaks extended or broken.
-   - Headlines from the last 24 hours: `site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/news`, plus a social/web search of the sport's main subreddit hot list (r/nfl, r/CFB, r/nba, r/CollegeBasketball). Those headlines are candidate **hooks**.
+   - Headlines from the last 24 hours: `site.web.api.espn.com/apis/site/v2/sports/{sport}/{league}/news`, plus a social/web search of the sport's main subreddit hot list (r/nfl, r/CFB, r/nba, r/CollegeBasketball, r/baseball). Those headlines are candidate **hooks**. In the MLB offseason, look back 48 hours (*MLB in the offseason*).
    - A candidate is relevant if it answers a current headline with data, or covers a game from the last 36 hours. Anything else needs an unusually strong angle.
 5. **Prove every angle before writing.** Pick by *Choosing the angle*, then find the comparison that makes it matter: the base rate, the next-closest value, or the last time it happened. If it's only "interesting" without a comparison that holds up, drop it.
 6. **One open PR per sport.** Every sport has a single `index.json`, so two open PRs for the same sport conflict and the second can never merge. Before branching for a sport, close any open `stories/*` PR of yours for that sport and carry its stories that are still dated within 3 days into today's branch.
