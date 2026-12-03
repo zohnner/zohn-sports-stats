@@ -194,53 +194,55 @@ const _EDITORIAL_SLOTS = {
     // faked with a substitute. Revisit if/when a Playoff Picture ships.
     nba:   { photoHero: false, news: true, games: true, leaders: true,  signature: false, fantasyPulse: false, matchup: false },
 };
+// Each returns its loaders' promises so the landing knows when its primary
+// column has settled (see _renderEditorialLanding).
 const _EDITORIAL_LOADERS = {
-    nfl: () => {
-        if (typeof _loadFootballLandingData === 'function') _loadFootballLandingData('nfl');
-        if (typeof _loadNFLLandingSpotlight === 'function') _loadNFLLandingSpotlight();
-        if (typeof _loadNFLLandingSignature === 'function') _loadNFLLandingSignature();
-        if (typeof _loadNFLLandingFantasyPulse === 'function') _loadNFLLandingFantasyPulse();
-        if (typeof _loadNFLLandingMatchup === 'function') _loadNFLLandingMatchup();
-        if (typeof _loadLandingStories === 'function') _loadLandingStories('nfl');
-        if (typeof _loadSportLandingNews === 'function') _loadSportLandingNews('nfl', 'Latest NFL');
-    },
-    ncaaf: () => {
-        if (typeof _loadFootballLandingData === 'function') _loadFootballLandingData('ncaaf');
-        if (typeof _loadNCAAFLandingSpotlight === 'function') _loadNCAAFLandingSpotlight();
-        if (typeof _loadPollRankingsSignature === 'function') _loadPollRankingsSignature(fetchNCAAFRankings, 'ncaaf-rankings', 'NCAAF');
-        if (typeof _loadLandingStories === 'function') _loadLandingStories('ncaaf');
-        if (typeof _loadSportLandingNews === 'function') _loadSportLandingNews('ncaaf', 'Latest NCAAF');
-    },
-    mlb: () => {
-        if (typeof _loadMLBLandingSpotlight === 'function') _loadMLBLandingSpotlight();
-        if (typeof _loadMLBLandingGames === 'function') _loadMLBLandingGames();
-        if (typeof _loadMLBLandingLeaders === 'function') _loadMLBLandingLeaders();
-        if (typeof _loadMLBLandingSignature === 'function') _loadMLBLandingSignature();
-        if (typeof _loadLandingStories === 'function') _loadLandingStories('mlb');
-        if (typeof _loadSportLandingNews === 'function') _loadSportLandingNews('mlb', 'Latest MLB');
-    },
-    ncaab: () => {
-        if (typeof _loadNCAABLandingSpotlight === 'function') _loadNCAABLandingSpotlight();
-        if (typeof _loadNCAABLandingGames === 'function') _loadNCAABLandingGames();
-        if (typeof _loadNCAABLandingConferenceLeaders === 'function') _loadNCAABLandingConferenceLeaders();
-        if (typeof _loadPollRankingsSignature === 'function') _loadPollRankingsSignature(fetchNCAABRankings, 'ncaab-rankings', 'NCAAB');
-        if (typeof _loadLandingStories === 'function') _loadLandingStories('ncaab');
-        if (typeof _loadSportLandingNews === 'function') _loadSportLandingNews('ncaab', 'Latest NCAAB');
-    },
-    wnba: () => {
-        if (typeof _loadWNBALandingSpotlight === 'function') _loadWNBALandingSpotlight();
-        if (typeof _loadWNBALandingGames === 'function') _loadWNBALandingGames();
-        if (typeof _loadWNBALandingLeaders === 'function') _loadWNBALandingLeaders();
-        if (typeof _loadWNBALandingSignature === 'function') _loadWNBALandingSignature();
-        if (typeof _loadSportLandingNews === 'function') _loadSportLandingNews('wnba', 'Latest WNBA');
-    },
-    nba: () => {
-        if (typeof _loadNBALandingSpotlight === 'function') _loadNBALandingSpotlight();
-        if (typeof _loadNBALandingGames === 'function') _loadNBALandingGames();
-        if (typeof _loadNBALandingLeaders === 'function') _loadNBALandingLeaders();
-        if (typeof _loadLandingStories === 'function') _loadLandingStories('nba');
-        if (typeof _loadSportLandingNews === 'function') _loadSportLandingNews('nba', 'Latest NBA');
-    },
+    nfl: () => [
+        typeof _loadFootballLandingData === 'function' ? _loadFootballLandingData('nfl') : null,
+        typeof _loadNFLLandingSpotlight === 'function' ? _loadNFLLandingSpotlight() : null,
+        typeof _loadNFLLandingSignature === 'function' ? _loadNFLLandingSignature() : null,
+        typeof _loadNFLLandingFantasyPulse === 'function' ? _loadNFLLandingFantasyPulse() : null,
+        typeof _loadNFLLandingMatchup === 'function' ? _loadNFLLandingMatchup() : null,
+        typeof _loadLandingStories === 'function' ? _loadLandingStories('nfl') : null,
+        typeof _loadSportLandingNews === 'function' ? _loadSportLandingNews('nfl', 'Latest NFL') : null,
+    ],
+    ncaaf: () => [
+        typeof _loadFootballLandingData === 'function' ? _loadFootballLandingData('ncaaf') : null,
+        typeof _loadNCAAFLandingSpotlight === 'function' ? _loadNCAAFLandingSpotlight() : null,
+        typeof _loadPollRankingsSignature === 'function' ? _loadPollRankingsSignature(fetchNCAAFRankings, 'ncaaf-rankings', 'NCAAF') : null,
+        typeof _loadLandingStories === 'function' ? _loadLandingStories('ncaaf') : null,
+        typeof _loadSportLandingNews === 'function' ? _loadSportLandingNews('ncaaf', 'Latest NCAAF') : null,
+    ],
+    mlb: () => [
+        typeof _loadMLBLandingSpotlight === 'function' ? _loadMLBLandingSpotlight() : null,
+        typeof _loadMLBLandingGames === 'function' ? _loadMLBLandingGames() : null,
+        typeof _loadMLBLandingLeaders === 'function' ? _loadMLBLandingLeaders() : null,
+        typeof _loadMLBLandingSignature === 'function' ? _loadMLBLandingSignature() : null,
+        typeof _loadLandingStories === 'function' ? _loadLandingStories('mlb') : null,
+        typeof _loadSportLandingNews === 'function' ? _loadSportLandingNews('mlb', 'Latest MLB') : null,
+    ],
+    ncaab: () => [
+        typeof _loadNCAABLandingSpotlight === 'function' ? _loadNCAABLandingSpotlight() : null,
+        typeof _loadNCAABLandingGames === 'function' ? _loadNCAABLandingGames() : null,
+        typeof _loadNCAABLandingConferenceLeaders === 'function' ? _loadNCAABLandingConferenceLeaders() : null,
+        typeof _loadPollRankingsSignature === 'function' ? _loadPollRankingsSignature(fetchNCAABRankings, 'ncaab-rankings', 'NCAAB') : null,
+        typeof _loadLandingStories === 'function' ? _loadLandingStories('ncaab') : null,
+        typeof _loadSportLandingNews === 'function' ? _loadSportLandingNews('ncaab', 'Latest NCAAB') : null,
+    ],
+    wnba: () => [
+        typeof _loadWNBALandingSpotlight === 'function' ? _loadWNBALandingSpotlight() : null,
+        typeof _loadWNBALandingGames === 'function' ? _loadWNBALandingGames() : null,
+        typeof _loadWNBALandingLeaders === 'function' ? _loadWNBALandingLeaders() : null,
+        typeof _loadWNBALandingSignature === 'function' ? _loadWNBALandingSignature() : null,
+        typeof _loadSportLandingNews === 'function' ? _loadSportLandingNews('wnba', 'Latest WNBA') : null,
+    ],
+    nba: () => [
+        typeof _loadNBALandingSpotlight === 'function' ? _loadNBALandingSpotlight() : null,
+        typeof _loadNBALandingGames === 'function' ? _loadNBALandingGames() : null,
+        typeof _loadNBALandingLeaders === 'function' ? _loadNBALandingLeaders() : null,
+        typeof _loadLandingStories === 'function' ? _loadLandingStories('nba') : null,
+        typeof _loadSportLandingNews === 'function' ? _loadSportLandingNews('nba', 'Latest NBA') : null,
+    ],
 };
 
 // Cross-sport home-hero "guest" config (home redesign, 2026-09-07) — every
@@ -292,6 +294,10 @@ function _renderEditorialLanding(sport, meta, cfg, st) {
     const grid = document.getElementById('playersGrid');
     const slots = _EDITORIAL_SLOTS[sport];
     const skel = (h, r) => `<div class="skeleton-line" style="height:${h}px;width:100%;border-radius:${r}"></div>`;
+    // Out of season the spotlight loader always finds no game and removes its
+    // host, so drawing a placeholder there only made everything below jump up.
+    const spotlight = _slOffseason(sport) ? ''
+        : `<div class="sl-spotlight" id="slSpotlight"><div class="skeleton-line sl-skel-spotlight"></div></div>`;
     grid.className = 'sport-landing sport-landing--editorial';
     grid.innerHTML = `
         <div class="sl-hero-strip" id="slHero" style="--sport-accent:${meta.accent}">
@@ -300,10 +306,10 @@ function _renderEditorialLanding(sport, meta, cfg, st) {
             <span class="sl-hero-strip-status sl-hero-status--${st.cls}"><span class="sl-status-dot"></span>${_escHtml(st.label)}</span>
         </div>
         <div class="sl-layout">
-            <div class="sl-primary">
+            <div class="sl-primary sl-primary--loading">
                 <div class="home-myteams home-zone" id="slMyTeams"></div>
-                <div class="sl-spotlight" id="slSpotlight">${skel(280, 'var(--radius)')}</div>
-                ${STORY_SPORTS.includes(sport) ? `<div id="slStories"></div>` : ''}
+                ${spotlight}
+                ${STORY_SPORTS.includes(sport) ? `<div id="slStories"><div class="skeleton-line sl-skel-stories"></div></div>` : ''}
                 ${slots.news ? `<div id="slNews"></div>` : ''}
                 ${slots.games ? `<div id="slGames"></div>` : ''}
                 ${slots.leaders ? `<div id="slLeaders"></div>` : ''}
@@ -323,8 +329,33 @@ function _renderEditorialLanding(sport, meta, cfg, st) {
         </div>`;
     if (window.setBreadcrumb) setBreadcrumb(sport + '-home', null);
     const loader = _EDITORIAL_LOADERS[sport];
-    if (typeof loader === 'function') loader();
+    const pending = typeof loader === 'function' ? loader() : [];
     _renderMyTeams('slMyTeams', sport);
+    _slReleaseWhenSettled(grid.querySelector('.sl-primary'), pending);
+}
+
+function _slOffseason(sport) {
+    const fn = {
+        mlb:   () => typeof MLBSeason !== 'undefined' && MLBSeason.phase() === 'offseason',
+        nfl:   () => typeof _nflIsOffseason === 'function' && _nflIsOffseason(),
+        ncaaf: () => typeof _ncaafIsOffseason === 'function' && _ncaafIsOffseason(),
+        ncaab: () => typeof _ncaabIsOffseason === 'function' && _ncaabIsOffseason(),
+        wnba:  () => typeof _wnbaIsOffseason === 'function' && _wnbaIsOffseason(),
+        nba:   () => typeof _nbaIsOffseason === 'function' && _nbaIsOffseason(),
+    }[sport];
+    try { return !!(fn && fn()); } catch (_) { return false; }
+}
+
+// Below 960px the rail stacks under the primary column, whose sections fill
+// in one by one; .sl-primary--loading holds a screen's height so the rail
+// starts below the fold instead of being pushed down by each section (WNBA's
+// landing measured CLS 0.53 on a phone). Released once every loader settles,
+// or after 8s so a hung fetch can't leave the gap.
+function _slReleaseWhenSettled(primary, pending) {
+    if (!primary) return;
+    const release = () => primary.classList.remove('sl-primary--loading');
+    const timer = setTimeout(release, 8000);
+    Promise.allSettled((pending || []).filter(Boolean)).then(() => { clearTimeout(timer); release(); });
 }
 
 // setupNavigation calls _loadFromHash which handles initial view + player loading
