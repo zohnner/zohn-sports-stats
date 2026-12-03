@@ -269,3 +269,19 @@ test('watch page is a swipe feed: one page per video for search, the rest load o
     assert.match(feed.FEED_JS, /prefers-reduced-motion/);
     assert.match(feed.FEED_JS, /history\.replaceState/);
 });
+
+// A screen narrower than 9:16 (every recent iPhone, and TikTok's in-app
+// browser) capped the stage's width but kept its full height, so object-fit
+// cover cut the video's own text off both edges (2026-12-02: "Nobody had"
+// lost its N). There the stage must take its size from the width.
+test('watch page shows the whole 9:16 frame on a screen narrower than 9:16', async () => {
+    const { pathToFileURL } = require('node:url');
+    const { FEED_CSS } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', '_videoFeed.js')).href);
+    const m = FEED_CSS.match(/@media \(max-aspect-ratio:\s*9\/16\)\s*\{([^{}]*\{[^}]*\})*\s*\}/);
+    assert.ok(m, 'no max-aspect-ratio 9/16 rule');
+    const stage = m[0].match(/\.vf-stage\{([^}]*)\}/);
+    assert.ok(stage, 'the 9/16 rule does not size .vf-stage');
+    assert.match(stage[1], /height:auto/);
+    assert.match(stage[1], /width:100%/);
+    assert.match(FEED_CSS, /\.vf-stage\{[^}]*aspect-ratio:9\/16/);
+});
