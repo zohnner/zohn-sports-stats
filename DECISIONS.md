@@ -4488,3 +4488,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** Existing videos are not re-rendered by this change; render-missing re-renders only on a script change. The sound is quiet (peak about -6 dB) so a TikTok sound can go over it. The safe-zone numbers (tabs to ~260px, caption from ~1440px, buttons in the right ~150px) are from TikTok's published guidance and screenshots, not measured on every device.
 
 **Measures.** TikTok's per-video average watch time and full-watch rate, compared for videos rendered before and after this change.
+
+## D-242 — Stories go players first, outlast the night, and run as named series (2026-12-02)
+
+**Why.** Every story now becomes a TikTok video (D-229, D-241), and the stories weren't built for it. Of the 42 stories dated 2026-11-18 to 2026-12-02, 34 were built on one game's result and stale by the next slate. The stories readers picked most in that window (Utah the last unbeaten FBS team, the Bucks at 1-14, Florida and UConn's first losses) were milestones and stretches, and a player page (Stephen Curry) was a top entry page on 2026-12-01. Three NFL stories named a player in the title with `players` empty. Nothing recurred, so a viewer had no format to recognize and come back for.
+
+**What.** `tools/stories/PLAYBOOK.md`: *Players first* (find the player inside a team finding before writing; tag every named player by ESPN athlete id; player stories set the video script's `name`), *Shelf life* (the game is the trigger, not the headline; would this still be worth a tap in 14 days?), and *Series*: three named formats, `First Since` (rarity with a history source), `The Engine` (the player driving a 5+ game stretch) and `Box Score Missed` (what one player's game line hid). The PR body gains `Players`, `Shelf life` and `Series` lines. `story-core.cjs` accepts an optional `series` from the fixed `SERIES` list and shows it in the eyebrow in place of the season, so the name appears on the story page, in the lists and at the top of every video frame.
+
+**Limits.** The rules are judgment calls the checker can't make: nothing verifies that a series story fits its definition, that `players` is complete, or what a story's shelf life really is. The owner's audit and the weekly ranking in the desk brief are the checks. The evidence for players and milestones is one week of rankings with small counts.
+
+**Measures.** In the desk brief's weekly ranking: the share of top stories and videos that are player stories and series stories, against their share of all stories; story entries more than 7 days after publish.
