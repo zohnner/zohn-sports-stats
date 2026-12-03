@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T02:21:06.354Z",
+  "ranAt": "2026-12-03T03:31:05.410Z",
   "dryRun": false,
-  "itemCount": 399,
+  "itemCount": 426,
   "watching": 35,
   "health": [
     {
@@ -19,14 +19,14 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -121,52 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "houston-texans|remarks|2026-12-02",
-      "firedAt": "2026-12-03T02:21:06.354Z",
+      "id": "los-angeles-rams|signed|2026-12-02",
+      "firedAt": "2026-12-03T03:31:05.410Z",
       "update": false,
       "entity": {
-        "name": "Houston Texans",
+        "name": "Los Angeles Rams",
         "kind": "team",
         "sport": "nfl",
-        "team": "HOU",
+        "team": "LAR",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Everything Texans HC DeMeco Ryans said ahead of Week 13 vs. Steelers - Texans Wire",
+      "event": "signed",
+      "headline": "Former Rams $65 Million All-Pro Defender Signs with NFC North Team - heavy.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T02:03:12.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-03T03:07:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Texans’ Week 13 Wednesday Injury Report: Danielle Hunter Among Five DNP, Will Anderson Jr. Limited - Steelers Depot",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPa2ZVLThfMGRXR3o0MUg4Z0F0eF81WTdSR1ZaWHp1c3pONWRKdkNJT1pLelhnVTR5WHhnQWZKdlJ5QkR0RWlfNEhOQWJ1ejdxbDFtMTJpLTN2U1BzRWdBbzB3NzFxNkxFNlJVOTVsMThwcVpJcVZ1djdVSVZSNXU2UWFfcHd0M256dnh1UjBYMDlqWlZhMVlOZ1M4a2ZWRUlRQXVQOEIxWW83b1ZEWWJBQmFyVUhtRDV5MVZnVWVXRnBQOFlG?oc=5",
-          "at": "2026-12-03T02:03:12.000Z"
+          "title": "Former Rams $65 Million All-Pro Defender Signs with NFC North Team - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPMWQxY0RMY2paSjFrMjVmNTFRdVJtR2V4ZksyOFV3NTM0YmUtWmEzQURWcTBHaEIzZFJUTFI4UjcxZHV1UkVuMGpPSWRONzNDUV8xaE1RY1k4SThhMm5fbFNrVTFtZXVCTU5ud1dOeW5hLXdid1lzNFRJckduRXdWbjZxSjRqOWxzVmFpdkNKZ3FJcW8?oc=5",
+          "at": "2026-12-03T03:07:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Everything Texans HC DeMeco Ryans said ahead of Week 13 vs. Steelers - Texans Wire",
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQWU1QT2xrdmtheVZERzZ1aWtOWVZzU1gxSm1nUl91MFpYVDFGLVowS2lISm1Qc0E0amVnUkdmUjVmbXRORlpnT0sxVmt1YXJhTFF3d0NEYjRmLU1PWEZueW52N2xnWWNKQk1pVnY1T25td05pLUdPbHRMV0JTNnZ2ZWQyOWttZ3Y5SUtOUGVmN2F3R0pWVmZzMXpLdzN3SVN4ZnBJRjRUZ3cxc21sZktEWFdWVWRhWGIxMEJjMGd1bTJtUTJidHZBT3Nod01xYWdXZDhoMmFFRDM2dkxGa3oza1JyZkU?oc=5",
-          "at": "2026-12-03T02:05:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Everything Texans HC DeMeco Ryans said ahead of Week 13 vs. Steelers",
-          "url": "https://sports.yahoo.com/nfl/articles/everything-texans-hc-demeco-ryans-020541946.html",
-          "at": "2026-12-03T02:05:41.000Z"
+          "family": "trends",
+          "title": "nfl thanksgiving eve game ratings",
+          "url": "https://www.nytimes.com/athletic/7829221/2026/12/01/netflix-nfl-thanksgiving-eve-tv-ratings/",
+          "at": "2026-12-03T03:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans remarks",
-        "Houston Texans locker room"
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams signed",
+        "Los Angeles Rams locker room"
       ]
     }
   ]
