@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T18:10:56.458Z",
+  "ranAt": "2026-12-03T18:50:57.561Z",
   "dryRun": false,
-  "itemCount": 482,
+  "itemCount": 458,
   "watching": 35,
   "health": [
     {
@@ -121,75 +121,69 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|released|2026-12-03",
-      "firedAt": "2026-12-03T18:10:56.458Z",
+      "id": "mike-mccarthy|injury|2026-12-03",
+      "firedAt": "2026-12-03T18:50:57.561Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "released",
-      "headline": "Super Bowl champ and Aaron Rodgers ally who was cut by Pittsburgh Steelers lands career lifeline on Dallas Cowboys - The Sun",
+      "event": "injury",
+      "headline": "Mike McCarthy’s Alex Highsmith injury update lays out stakes ahead of Steelers-Texans game - ClutchPoints",
       "sourceFamilies": [
         "google_news",
         "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T17:53:07.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-03T18:31:13.000Z",
+      "score": 28,
       "showUploads": [
         {
           "show": "The Rich Eisen Show",
-          "title": "NFL Network’s Kurt Warner Wouldn’t Fault Dak If He Wanted Out of Dallas | The Rich Eisen Show",
-          "url": "https://www.youtube.com/shorts/s7tATMejJX8",
+          "title": "ESPN’s Jeremy Fowler Reveals How Steelers’ Rodgers/McCarthy Drama Went Down | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=v5fRhG1QcD8",
           "fullShow": false,
           "namesEntity": false
         }
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Troy Aikman Could Reunite With Jerry Jones and Cowboys as ESPN Contract Nears Expiration, Ed Werder Says - Pro Football Network",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTDdYaVlrQ21tOV9wNzNvVWtLcVJJcGpBcTlyNTJjY0NIdUNSUWM0TVNGQ1lRVUZBSkh4R2pyOF9fQ1Y0TS15OHNzMW4yck1fR2pCMmZzQU1BeEZjSEVzMlBCWUYtVXhyNDVlbDM1RVBiV1VfX1lSVXhUZTdpOFp4UEFXRkVfV0tKV3J5Y3VnNVAwUzF1Q0gzdGpjbWd2bS1WcFE?oc=5",
-          "at": "2026-12-03T17:53:07.000Z"
-        },
-        {
           "family": "shows",
-          "title": "NFL Network’s Kurt Warner Wouldn’t Fault Dak If He Wanted Out of Dallas | The Rich Eisen Show",
-          "url": "https://www.youtube.com/shorts/s7tATMejJX8",
-          "at": "2026-12-03T17:53:43.000Z"
+          "title": "ESPN’s Jeremy Fowler Reveals How Steelers’ Rodgers/McCarthy Drama Went Down | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=v5fRhG1QcD8",
+          "at": "2026-12-03T18:31:13.000Z"
         },
         {
           "family": "google_news",
-          "title": "Super Bowl champ and Aaron Rodgers ally who was cut by Pittsburgh Steelers lands career lifeline on Dallas Cowboys - The Sun",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaGJsaE11R0gxOU5FWW81VEtfQk9GME9pMHVEak01NXRYcEZiVVcyLVc1b2NWOWlPM0YwLW1EZUFVU2w4THB6S1k0R0JCNlBObzkyUER6UExuTGsxX2ZiNkY0Mnd6UFJBcnVkNjJORnFPcTZmbGR5N1RUcHJ4X2M0MmpyWGwxbVJz?oc=5",
-          "at": "2026-12-03T17:59:16.000Z"
+          "title": "Mike McCarthy’s Alex Highsmith injury update lays out stakes ahead of Steelers-Texans game - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZnhOcjVCeXBOdmE5NmcxM3U5UXVwT1otcXFZUFhQZmt6OU9GdzU2dWNmQkVfUGltOU9CQm5UWEtnNElQckotbTVUU3ZwSFlTeWxqVDl4aExnd0Zmb3lwSWx1ZnJ0dEFHMnFmOV9XbXB0MFQ3dUdmakZiaDFDem9qQTdvX0h5SThYUFAwNWkzcUUzdjluUTFkdjdQSUlKNS1pbGtNZzUzZ0ZTLUpOcjFta1dWY1hQY2FxSGNDT3ZoZw?oc=5",
+          "at": "2026-12-03T18:34:18.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys released",
-        "Dallas Cowboys locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy injury",
+        "Mike McCarthy locker room"
       ]
     },
     {
-      "id": "los-angeles-rams|benched|2026-12-03",
-      "firedAt": "2026-12-03T18:10:56.458Z",
+      "id": "pittsburgh-steelers|injury|2026-12-03",
+      "firedAt": "2026-12-03T18:50:57.561Z",
       "update": false,
       "entity": {
-        "name": "Los Angeles Rams",
+        "name": "Pittsburgh Steelers",
         "kind": "team",
         "sport": "nfl",
-        "team": "LAR",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
+      "event": "injury",
+      "headline": "Mike McCarthy’s Alex Highsmith injury update lays out stakes ahead of Steelers-Texans game - ClutchPoints",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -197,13 +191,13 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T17:46:09.000Z",
+      "firstSeenAt": "2026-12-03T18:31:13.000Z",
       "score": 23,
       "showUploads": [
         {
           "show": "The Rich Eisen Show",
-          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
+          "title": "ESPN’s Jeremy Fowler Reveals How Steelers’ Rodgers/McCarthy Drama Went Down | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=v5fRhG1QcD8",
           "fullShow": false,
           "namesEntity": true
         }
@@ -211,72 +205,21 @@
       "sources": [
         {
           "family": "shows",
-          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
-          "at": "2026-12-03T17:46:09.000Z"
+          "title": "ESPN’s Jeremy Fowler Reveals How Steelers’ Rodgers/McCarthy Drama Went Down | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=v5fRhG1QcD8",
+          "at": "2026-12-03T18:31:13.000Z"
         },
         {
           "family": "google_news",
-          "title": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPci1DXzV0SDhoVlAzZ3FwLVU0T1BvT0I0cUQ4cE9ZVWxnME9WRGotWTczQ245b2V3OHBqUk5XYTVvcFlaSWRJUVA0LXJYMnp6d011X1BmZEFDQ2NkZG9mek14dzNGaWkydl9haUVnVXJKZ3lQcm01S0JrdGVvcS1EUUJIaDJwLXVfeVR5U1VVNDNxSkNWdEJOZW1fdEN3cFhHVVNQaUg0SGpObV9rTlRTNVFxNFJJeUJ5WkVDUEtoN0tneHFTa21IRQ?oc=5",
-          "at": "2026-12-03T17:48:39.000Z"
+          "title": "Mike McCarthy’s Alex Highsmith injury update lays out stakes ahead of Steelers-Texans game - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZnhOcjVCeXBOdmE5NmcxM3U5UXVwT1otcXFZUFhQZmt6OU9GdzU2dWNmQkVfUGltOU9CQm5UWEtnNElQckotbTVUU3ZwSFlTeWxqVDl4aExnd0Zmb3lwSWx1ZnJ0dEFHMnFmOV9XbXB0MFQ3dUdmakZiaDFDem9qQTdvX0h5SThYUFAwNWkzcUUzdjluUTFkdjdQSUlKNS1pbGtNZzUzZ0ZTLUpOcjFta1dWY1hQY2FxSGNDT3ZoZw?oc=5",
+          "at": "2026-12-03T18:34:18.000Z"
         }
       ],
       "searchHints": [
-        "Los Angeles Rams press conference",
-        "Los Angeles Rams benched",
-        "Los Angeles Rams locker room"
-      ]
-    },
-    {
-      "id": "kansas-city-chiefs|benched|2026-12-03",
-      "firedAt": "2026-12-03T18:10:56.458Z",
-      "update": false,
-      "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "KC",
-        "teamId": null
-      },
-      "event": "benched",
-      "headline": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T17:46:09.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
-      "sources": [
-        {
-          "family": "shows",
-          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
-          "at": "2026-12-03T17:46:09.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPci1DXzV0SDhoVlAzZ3FwLVU0T1BvT0I0cUQ4cE9ZVWxnME9WRGotWTczQ245b2V3OHBqUk5XYTVvcFlaSWRJUVA0LXJYMnp6d011X1BmZEFDQ2NkZG9mek14dzNGaWkydl9haUVnVXJKZ3lQcm01S0JrdGVvcS1EUUJIaDJwLXVfeVR5U1VVNDNxSkNWdEJOZW1fdEN3cFhHVVNQaUg0SGpObV9rTlRTNVFxNFJJeUJ5WkVDUEtoN0tneHFTa21IRQ?oc=5",
-          "at": "2026-12-03T17:48:39.000Z"
-        }
-      ],
-      "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs benched",
-        "Kansas City Chiefs locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
