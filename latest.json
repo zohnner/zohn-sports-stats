@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T19:40:57.975Z",
+  "ranAt": "2026-12-03T20:20:54.924Z",
   "dryRun": false,
-  "itemCount": 444,
+  "itemCount": 464,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,54 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|injury|2026-12-03",
-      "firedAt": "2026-12-03T19:40:57.975Z",
+      "id": "dallas-cowboys|trade|2026-12-03",
+      "firedAt": "2026-12-03T20:20:54.924Z",
       "update": false,
       "entity": {
-        "name": "Seattle Seahawks",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "SEA",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Seahawks roster updates: Chris Stoll placed on IR - Field Gulls",
+      "event": "trade",
+      "headline": "Dallas Cowboys Could Trade George Pickens to the Seattle Seahawks - TWSN",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T19:31:13.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-03T19:59:45.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "The Rich Eisen Top 5: The NFL Teams That Would Most Like a Do-Over on Their Disappointing Seasons",
+          "url": "https://www.youtube.com/watch?v=MmzgZBYuui0",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Seahawks roster updates: Chris Stoll placed on IR - Field Gulls",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxObnNxeFI1LWhHVzB0b2xFTW9xbE9iV1dXcG52ekk4Ry1VMjBNY1NidTB3UmVObU5IWmNMYS1KYndodUFJUkFRa0hhMDBmTFVLa1hCeXBLNkZqS2h5OXg0MUlCVmhlWkZET2ZpWW5tbjJHdmphVExqdElJeC1hZVlwU2w2NVY5MEpPSndpekdVaC1tMERoUHA3TmZ0Z3Nvd25DcTViWHZpVjlGZzloQVdhUXo1SU1SVmZYLXhfWnE1Q1UwMVo4d2FwcnVaV1Y?oc=5",
-          "at": "2026-12-03T19:31:13.000Z"
+          "title": "Dallas Cowboys Could Trade George Pickens to the Seattle Seahawks - TWSN",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPanI3VjNGZUxfODlwMl9ySDlNZEVPNjZ5cldiNXRFN0trSy1aZDdZY2xrVVFPWTJaUUw1R1JqZVZtNFdrQWx0Mlc1aER4aFpJdHdrdkdjQTdpYTRXMjUwSjlqWUNQb0F2TGwtZkIxT0I0eU1QZkJ0bHpJRGx4N0MtOTM0RTVUc19USWVneUJCanIyMmI4MHBGNQ?oc=5",
+          "at": "2026-12-03T19:59:45.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Seahawks roster updates: Another Seattle player placed on IR",
-          "url": "https://sports.yahoo.com/nfl/articles/seahawks-roster-updates-another-seattle-193113949.html",
-          "at": "2026-12-03T19:31:13.000Z"
+          "family": "shows",
+          "title": "The Rich Eisen Top 5: The NFL Teams That Would Most Like a Do-Over on Their Disappointing Seasons",
+          "url": "https://www.youtube.com/watch?v=MmzgZBYuui0",
+          "at": "2026-12-03T20:00:06.000Z"
         }
       ],
       "searchHints": [
-        "Seattle Seahawks press conference",
-        "Seattle Seahawks injury",
-        "Seattle Seahawks locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys trade",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
