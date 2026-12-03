@@ -9,8 +9,10 @@ const DAY_MS = 86400000;
 // carry any text. Only the published-story filename shape is passed on to agents.
 const SLUG_RE = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 const TAP_RE = /^vlink:([0-9a-z]{6})(:bio)?$/;
-// Video link taps (functions/v/[code].js, D-233) are not page views.
-const NOT_TAP = "view NOT LIKE 'vlink:%'";
+const PLAY_RE = /^vplay:([0-9a-z]{6})$/;
+// Video link taps (functions/v/[code].js, D-233) and story video plays
+// (js/clips.js, D-239) are not page views.
+const NOT_TAP = "view NOT LIKE 'vlink:%' AND view NOT LIKE 'vplay:%'";
 
 export const QUERIES = {
     bySport: `SELECT sport, COUNT(*) AS views, SUM(CASE WHEN seq = 1 AND is_new = 1 THEN 1 ELSE 0 END) AS new_sessions FROM page_views WHERE created_at > ? AND ${NOT_TAP} GROUP BY sport ORDER BY views DESC`,
@@ -22,6 +24,8 @@ export const QUERIES = {
     tiktokEntries: "SELECT view, COUNT(*) AS entries FROM page_views WHERE view LIKE 'story:%' AND seq = 1 AND ref = 'tiktok' AND created_at > ? GROUP BY view",
     // Watch-page opens, logged as video:<id> (capped at 64 chars) since 2026-12-03.
     watch: "SELECT view, COUNT(*) AS views, SUM(CASE WHEN seq = 1 THEN 1 ELSE 0 END) AS entries FROM page_views WHERE view LIKE 'video:%' AND created_at > ? GROUP BY view",
+    // Taps on a story's own video row, logged as vplay:<link code> (D-239).
+    plays: "SELECT view, COUNT(*) AS plays FROM page_views WHERE view LIKE 'vplay:%' AND created_at > ? GROUP BY view",
 };
 
 // D-237 (migration 0011). Run as their own batch: D1 batches are all-or-nothing,
@@ -67,7 +71,12 @@ function tiktokBySlug(rows) {
 // and what its story drew.
 // Only codes that belong to a video in the index are reported, so a forged
 // row can't name anything.
-export function videoRanking(tapRows, videos, storyRows, tiktok, watchRows = []) {
+export function videoRanking(tapRows, videos, storyRows, tiktok, watchRows = [], playRows = []) {
+    const plays = new Map();
+    for (const r of playRows) {
+        const m = PLAY_RE.exec(String(r.view || ''));
+        if (m) plays.set(m[1], (plays.get(m[1]) || 0) + (r.plays || 0));
+    }
     const watch = new Map(watchRows.map(r => [String(r.view || ''), r]));
     const taps = new Map();
     for (const r of tapRows) {
@@ -88,15 +97,15 @@ export function videoRanking(tapRows, videos, storyRows, tiktok, watchRows = [])
         const w = watch.get(`video:${v.id}`.slice(0, 64)) || { views: 0, entries: 0 };
         const row = { id: v.id, code, story: v.story, posted: !!v.tiktokUrl, taps: t.typed + t.bio, tapsTyped: t.typed, tapsBio: t.bio,
             storyViews: st.views, storyEntries: st.entries, storyTiktokEntries: tiktok.get(slug) || 0,
-            watchViews: w.views || 0, watchEntries: w.entries || 0 };
-        if (row.taps || row.storyViews || row.storyTiktokEntries || row.watchViews) out.push(row);
+            watchViews: w.views || 0, watchEntries: w.entries || 0, storyPlays: plays.get(code) || 0 };
+        if (row.taps || row.storyViews || row.storyTiktokEntries || row.watchViews || row.storyPlays) out.push(row);
     }
     return out.sort((a, b) => b.taps - a.taps || b.storyTiktokEntries - a.storyTiktokEntries || b.storyEntries - a.storyEntries
         || b.watchEntries - a.watchEntries || b.storyViews - a.storyViews || b.watchViews - a.watchViews);
 }
 
 export function shape(days, since, now, results, videos = []) {
-    const [bySport, byChannel, topEntries, storyRaw, daily, taps = [], tiktokRows = [], watchRows = []] = results.map(r => (r && r.results) || []);
+    const [bySport, byChannel, topEntries, storyRaw, daily, taps = [], tiktokRows = [], watchRows = [], playRows = []] = results.map(r => (r && r.results) || []);
     const tiktok = tiktokBySlug(tiktokRows);
     const stories = storyRaw.map(r => ({ slug: String(r.view).slice(6), views: r.views, entries: r.entries || 0 }))
         .filter(s => SLUG_RE.test(s.slug))
@@ -109,7 +118,7 @@ export function shape(days, since, now, results, videos = []) {
         stories,
         // D-233: stories by the readers they brought in (entries, then views).
         storiesByEntries: stories.slice().sort((a, b) => b.entries - a.entries || b.tiktokEntries - a.tiktokEntries || b.views - a.views).slice(0, 25),
-        videos: videoRanking(taps, videos, stories, tiktok, watchRows).slice(0, 25),
+        videos: videoRanking(taps, videos, stories, tiktok, watchRows, playRows).slice(0, 25),
         daily: daily.map(r => ({ day: r.day, views: r.views, entries: r.entries || 0 })),
     };
 }

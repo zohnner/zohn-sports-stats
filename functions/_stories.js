@@ -39,6 +39,23 @@ async function notFound(env, url) {
     const html = await (await rawShell(env, url)).text();
     return new Response(html, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
 }
+// D-239. A reader who came from a TikTok video has just watched it, so the
+// story's own video row is hidden for them (css/clips.css). Keyed on the URL the
+// /v/<code> redirect sets, never the user agent: every reader of a URL gets the
+// same HTML (D-041). Runs while the snapshot parses, before the row paints.
+export const FROM_TIKTOK_SCRIPT = "<script>if(/[?&]utm_source=tiktok(&|$)/.test(location.search))document.documentElement.classList.add('ss-from-tiktok')</script>";
+
+// D-239. One story to read next, right where the body ends: shared team
+// first, then the newest in the sport (siblingStories' order).
+export function upNextHtml(s, sport) {
+    if (!s || !s.url || !s.title) return '';
+    return `<a class="ss-upnext" href="${esc(s.url)}">` +
+        `<span class="ss-upnext__label">Up next · ${esc(core.storyEyebrow(s, s.sport || sport))}</span>` +
+        `<span class="ss-upnext__title">${esc(s.title)}</span>` +
+        (s.dek ? `<span class="ss-upnext__dek">${esc(s.dek)}</span>` : '') +
+        `</a>`;
+}
+
 function prettyDate(iso) {
     return new Date(`${iso}T12:00:00Z`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
 }
@@ -104,7 +121,7 @@ export async function renderStoryPage(context, sport) {
         // published, so a story missing from it is gone, whatever ASSETS returns.
         const published = await readStories(env, request.url, sport);
         if (!isPublished(published, slug)) return notFound(env, request.url);
-        const siblings = siblingStories(published, slug);
+        const [upNext, ...siblings] = siblingStories(published, slug, 4);
         const everySport = await readAllStories(env, request.url);
         const canonical = `https://sportstrata.cc${core.storyUrl(slug, sport)}`;
         const title = `${meta.title} | SportStrata`;
@@ -128,6 +145,7 @@ export async function renderStoryPage(context, sport) {
         });
         const videoParts = storyVideoParts(await readVideos(env), sport, slug, meta.teams);
         const snapshot =
+            FROM_TIKTOK_SCRIPT +
             `<article class="ss-prerender ss-story">` +
             `<p class="ss-story__eyebrow"><a href="/${sport}/stories">SportStrata Stories</a> · ${esc(eyebrow)}</p>` +
             `<h1>${esc(meta.title)}</h1>` +
@@ -136,6 +154,7 @@ export async function renderStoryPage(context, sport) {
             `<p class="ss-story__meta">By ${esc(core.BYLINE)} · <time datetime="${esc(meta.date)}">${esc(prettyDate(meta.date))}</time></p>` +
             videoParts.player +
             `<div class="ss-story__body">${core.renderBody(body)}</div>` +
+            upNextHtml(upNext, sport) +
             `<p class="ss-story__disclosure">${esc(core.DISCLOSURE)} <a href="/content/${sport}/stories/${esc(slug)}.facts.json">See the data behind this story</a>.</p>` +
             storyListHtml(siblings, `More ${label} stories`, { sport, more: false }) +
             videoParts.railHtml +

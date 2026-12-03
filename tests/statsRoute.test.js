@@ -16,6 +16,7 @@ const ROWS = {
     taps: [],
     tiktokEntries: [],
     watch: [],
+    plays: [],
     byContext: [{ ctx: 'inapp-tiktok', views: 30, entries: 20, returning_entries: 2, second_pages: 5 }, { ctx: 'standalone', views: 4, entries: 0, returning_entries: 0, second_pages: 0 }],
     depthByChannel: [{ channel: 'tiktok', views: 36, entries: 20, second_pages: 6 }],
     installedDaily: [{ day: '2026-01-01', installed: 1, known: 9 }],
@@ -55,7 +56,7 @@ test('windowDays: default 14, clamped to 1..90, junk falls back', async () => {
 
 test('every query is a single read-only aggregate bound to the window', async () => {
     const { QUERIES } = await mod();
-    assert.deepEqual(Object.keys(QUERIES), ['bySport', 'byChannel', 'topEntries', 'stories', 'daily', 'taps', 'tiktokEntries', 'watch']);
+    assert.deepEqual(Object.keys(QUERIES), ['bySport', 'byChannel', 'topEntries', 'stories', 'daily', 'taps', 'tiktokEntries', 'watch', 'plays']);
     for (const [name, sql] of Object.entries(QUERIES)) {
         assert.match(sql, /^SELECT /, name);
         assert.match(sql, /GROUP BY/, `${name} aggregates`);
@@ -182,6 +183,27 @@ test('the open track route refuses vlink rows, so only /v/<code> writes them', a
     const { parseRow } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'api', 'track.js')).href);
     assert.equal(parseRow({ sport: 'nba', view: 'vlink:abc123' }), null);
     assert.ok(parseRow({ sport: 'nba', view: 'story:2026-12-01-a' }));
+});
+
+test('vplay rows (D-239) are events, never a page view or an entry', async () => {
+    const { parseRow } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'api', 'track.js')).href);
+    const r = parseRow({ sport: 'nba', view: 'vplay:abc123', seq: 1, isNew: 1, ref: 'tiktok', path: '/nba', ctx: 'inapp-tiktok', entryRef: 'tiktok' });
+    assert.deepEqual({ ...r }, { sport: 'nba', view: 'vplay:abc123', seq: null, isNew: null, ref: null, path: null, ctx: 'inapp-tiktok', entryRef: 'tiktok' });
+    assert.equal(parseRow({ sport: 'nba', view: 'vplay:<script>' }), null);
+    assert.equal(parseRow({ sport: 'nba', view: 'vplay:abc1234' }), null);
+    const { QUERIES, CONTEXT_QUERIES } = await mod();
+    for (const [name, sql] of Object.entries({ ...QUERIES, ...CONTEXT_QUERIES })) {
+        if (/NOT LIKE 'vlink:%'/.test(sql)) assert.match(sql, /NOT LIKE 'vplay:%'/, `${name} leaves plays out of its view counts`);
+    }
+});
+
+test('story video plays join their video by link code', async () => {
+    const { videoRanking, QUERIES } = await mod();
+    assert.match(QUERIES.plays, /view LIKE 'vplay:%'/);
+    const a = vid('2026-12-01-short');
+    const rows = [{ view: `vplay:${core.linkCode(a.id)}`, plays: 7 }, { view: 'vplay:zzzzzz', plays: 99 }, { view: 'vplay:not a code', plays: 5 }];
+    const out = videoRanking([], [a], [], new Map(), [], rows);
+    assert.deepEqual(out.map(r => [r.id, r.storyPlays]), [[a.id, 7]]);
 });
 
 test('watch-page opens join their video by id, capped as the beacon caps the view; a stray view names nothing', async () => {
