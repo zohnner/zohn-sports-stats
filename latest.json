@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T22:00:58.692Z",
+  "ranAt": "2026-12-03T22:11:07.270Z",
   "dryRun": false,
-  "itemCount": 429,
+  "itemCount": 468,
   "watching": 35,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-03",
-      "firedAt": "2026-12-03T22:00:58.692Z",
+      "id": "joe-burrow|injury|2026-12-03",
+      "firedAt": "2026-12-03T22:11:07.270Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Joe Burrow",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Dallas Cowboys injuries: Tyler Booker limited Thursday - Blogging The Boys",
+      "headline": "Bengals Get Major Joe Burrow Injury News Ahead of Week 13 - Heavy.com",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T21:43:47.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-03T21:45:35.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Dallas Cowboys injuries: Tyler Booker limited Thursday - Blogging The Boys",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOc0RXRDZiZkFIS0tERmV6X09waFpBNF9YeURvQ1h2NEJMaE4xOTJQVDRHaWVhbzBDRE1oME9CejBlWTlrUXMzakRnTUJSUmVKYWJBTElrTEstYmZGNE85Q2QtOFhFZFo1Ymh3cTY4TGp5WU1IdDYzcGQyd1ZPOWdCRjk3OGQ3a3F2RjFFRWZZQ0xSUk50cWhzREtreExBMlRUVm5DcUJyX1JUMENsNWc?oc=5",
-          "at": "2026-12-03T21:43:47.000Z"
+          "title": "Bengals Get Major Joe Burrow Injury News Ahead of Week 13 - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaGpGWFMyTmMwNmoySWJuV2ZQaEZWZ1dNUnQtdlB5dkZFR2ZfWlF2aHZsNm5nZTNENjMyOXhhOXFhSUEwSldLRmhYVnVORTZyTndkZnRpN1NGZWdlQUk5NHV2MmhJbDFtYWZmZ25BdjhxblljUlQxR0ttOUVQQVV5U2ZyS2NnOWtUX2RDMFlR?oc=5",
+          "at": "2026-12-03T21:45:35.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Cowboys injuries: Tyler Booker limited Thursday",
-          "url": "https://sports.yahoo.com/nfl/articles/cowboys-injuries-tyler-booker-limited-214347023.html",
-          "at": "2026-12-03T21:43:47.000Z"
+          "title": "Joe Burrow upgraded to full participant, Tee Higgins limited on Thursday",
+          "url": "https://sports.yahoo.com/nfl/articles/joe-burrow-upgraded-full-participant-215504305.html",
+          "at": "2026-12-03T21:55:04.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow injury",
+        "Joe Burrow locker room"
       ]
     }
   ]
