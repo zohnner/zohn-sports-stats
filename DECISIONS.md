@@ -4498,3 +4498,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** The rules are judgment calls the checker can't make: nothing verifies that a series story fits its definition, that `players` is complete, or what a story's shelf life really is. The owner's audit and the weekly ranking in the desk brief are the checks. The evidence for players and milestones is one week of rankings with small counts.
 
 **Measures.** In the desk brief's weekly ranking: the share of top stories and videos that are player stories and series stories, against their share of all stories; story entries more than 7 days after publish.
+
+## D-243 — NBA is the focus sport through 2027-03-02 (2026-12-02)
+
+**Decision (owner, 2026-12-02):** for 90 days NBA keeps its story cap of 3 and runs first; NFL drops 3 → 2, NCAAF 3 → 1, NCAAB 2 → 1. MLB's offseason rule (1, with a hook) is unchanged. On 2027-03-03 the old caps return unless the playbook's *NBA focus* section is changed first; the owner reviews before then.
+
+**Why.** The 2026-12-02 TikTok growth analysis recommended one sport, because a small account grows faster when viewers and the algorithm can file it under one subject, and NBA is the sport that fits the window: games almost every night from December to March, the most published stories (48 of 112) and player tags (32), and the team and player pages the site already has. NFL is bigger in December but its season ends in February, and fewer nights mean fewer stories.
+
+**Limits.** The caps change what gets written, not what gets posted. The TikTok account's niche is set by the videos the owner posts, so the focus only works if the post queue's NBA videos go up first and other sports go up sparingly. Every story still renders a video.
+
+**Measures.** TikTok follower growth and average views per video over the 90 days against the 2 weeks before; NBA's share of TikTok-channel entries in `/api/stats`.
