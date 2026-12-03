@@ -4460,3 +4460,12 @@ Tests: `tests/gameKit.test.js`.
 
 **Measures.** Baseline for the install sheet (plan item 1b), the live pill (2) and the story first screen for TikTok arrivals (3): installed entries per day, second-page rate by channel and by context.
 
+## D-238 — css and js load with the service-worker version on the URL (2026-12-02)
+
+**Why.** Cloudflare keeps `/css/*` and `/js/*` at the edge for 4 hours, and index.html asked for them by plain path. After a deploy the edge kept serving the previous file: #319 (NBA ticker) and #322 (header tap targets) were merged and still not live until the owner purged the zone by hand. The service worker made it worse, not better: its install precache fetches through the same edge, so a new worker could precache the old file under the new cache name.
+
+**What.** Every css/js `<link>`/`<script>` in index.html is `<path>?v=<N>`, N being the number in sw.js `CACHE_NAME`. A new number is a new URL, so the first request after a deploy misses the edge and gets the new file; the version bump every asset change already needed is now the purge. sw.js precaches `/js` and `/css` under the same versioned URL (`precacheUrl`), so its `caches.match` keeps hitting. `tools/asset-version.cjs` checks the two files agree (also run as check 5 of `tools/check-manifest.cjs`, which CI runs) and `--bump` raises both together. Edge templates read index.html, so they inherit the versions; `absolutize` leaves the query alone.
+
+**Limits.** Only index.html is versioned. The standalone pages (`/follow`, the video pages, `/admin/videos`, the newsletter pages) and lazy loads (`math.min.js`) still use plain paths and can be up to 4 hours behind after a deploy. A deploy that changes a file without bumping sw.js is still stale at the edge, as before.
+
+**Measures.** None in `/api/stats`; this is release hygiene. The check is that a merged change is live without a purge.

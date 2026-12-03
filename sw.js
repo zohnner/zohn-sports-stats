@@ -5,6 +5,11 @@
 // ============================================================
 
 const CACHE_NAME    = 'sportstrata-v388';
+// index.html loads every css/js file as `<path>?v=<this number>` (D-238), so a
+// deploy changes the URL and Cloudflare's 4h edge copy of the old file is never
+// served. Precache under the same URL the page asks for, or caches.match misses.
+const ASSET_VERSION = CACHE_NAME.slice(CACHE_NAME.lastIndexOf('v') + 1);
+const precacheUrl   = url => (/^\/(js|css)\//.test(url) ? `${url}?v=${ASSET_VERSION}` : url);
 const STATIC_ASSETS = [
     '/',
     '/index.html',
@@ -98,7 +103,7 @@ const STATIC_ASSETS = [
 self.addEventListener('install', e => {
     e.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => Promise.all(STATIC_ASSETS.map(url =>
+            .then(cache => Promise.all(STATIC_ASSETS.map(precacheUrl).map(url =>
                 fetch(new Request(url, { cache: 'reload' }))
                     .then(resp => { if (resp && resp.ok) return cache.put(url, resp); })
                     .catch(() => {})
