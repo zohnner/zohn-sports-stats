@@ -1,0 +1,160 @@
+{
+ "facts": [
+  {
+   "key": "mlb_2022_ratio",
+   "value": 2.27,
+   "label": "MLB 2022 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2022&standingsTypes=regularSeason"
+  },
+  {
+   "key": "mlb_2023_ratio",
+   "value": 2.03,
+   "label": "MLB 2023 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2023&standingsTypes=regularSeason"
+  },
+  {
+   "key": "mlb_2024_ratio",
+   "value": 1.93,
+   "label": "MLB 2024 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2024&standingsTypes=regularSeason"
+  },
+  {
+   "key": "mlb_2025_ratio",
+   "value": 1.81,
+   "label": "MLB 2025 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2025&standingsTypes=regularSeason"
+  },
+  {
+   "key": "mlb_2026_ratio",
+   "value": 1.7,
+   "label": "MLB 2026 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason"
+  },
+  {
+   "key": "nfl_2021_ratio",
+   "value": 1.38,
+   "label": "NFL 2021 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 32 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2021&seasontype=2"
+  },
+  {
+   "key": "nfl_2022_ratio",
+   "value": 1.49,
+   "label": "NFL 2022 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 32 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2022&seasontype=2"
+  },
+  {
+   "key": "nfl_2023_ratio",
+   "value": 1.31,
+   "label": "NFL 2023 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 32 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2023&seasontype=2"
+  },
+  {
+   "key": "nfl_2024_ratio",
+   "value": 1.77,
+   "label": "NFL 2024 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 32 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2024&seasontype=2"
+  },
+  {
+   "key": "nfl_2025_ratio",
+   "value": 1.65,
+   "label": "NFL 2025 season: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 32 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2025&seasontype=2"
+  },
+  {
+   "key": "nba_2022_ratio",
+   "value": 2.51,
+   "label": "NBA season ending 2022: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2022&seasontype=2"
+  },
+  {
+   "key": "nba_2023_ratio",
+   "value": 2.18,
+   "label": "NBA season ending 2023: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2023&seasontype=2"
+  },
+  {
+   "key": "nba_2024_ratio",
+   "value": 2.91,
+   "label": "NBA season ending 2024: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2024&seasontype=2"
+  },
+  {
+   "key": "nba_2025_ratio",
+   "value": 2.9,
+   "label": "NBA season ending 2025: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2025&seasontype=2"
+  },
+  {
+   "key": "nba_2026_ratio",
+   "value": 3.01,
+   "label": "NBA season ending 2026: Noll-Scully ratio = SD of team win% (ties = half a win) / (0.5/sqrt(avg games per team)), 30 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "mlb_5yr_mean_ratio",
+   "value": 1.95,
+   "label": "MLB mean of its 5 season ratios in this file (unrounded inputs)",
+   "source": "derived: mean of mlb_*_ratio facts in this file"
+  },
+  {
+   "key": "nfl_5yr_mean_ratio",
+   "value": 1.52,
+   "label": "NFL mean of its 5 season ratios in this file (unrounded inputs)",
+   "source": "derived: mean of nfl_*_ratio facts in this file"
+  },
+  {
+   "key": "nba_5yr_mean_ratio",
+   "value": 2.7,
+   "label": "NBA mean of its 5 season ratios in this file (unrounded inputs)",
+   "source": "derived: mean of nba_*_ratio facts in this file"
+  },
+  {
+   "key": "seasons",
+   "value": 5,
+   "label": "completed seasons per league in the comparison",
+   "source": "derived: MLB 2022-2026, NFL 2021-2025, NBA seasons ending 2022-2026"
+  },
+  {
+   "key": "coin_flip_ratio",
+   "value": 1,
+   "label": "Noll-Scully ratio of a league whose games are all coin flips",
+   "source": "derived: definition of the ratio (actual SD / coin-flip SD)"
+  },
+  {
+   "key": "mlb_games",
+   "value": 162,
+   "label": "MLB regular-season games per team",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&season=2026&standingsTypes=regularSeason"
+  },
+  {
+   "key": "nfl_games",
+   "value": 17,
+   "label": "NFL regular-season games per team",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2025&seasontype=2"
+  },
+  {
+   "key": "nba_games",
+   "value": 82,
+   "label": "NBA regular-season games per team",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "mlb_consecutive_drops",
+   "value": 4,
+   "label": "seasons in a row MLB's ratio fell (2023 through 2026, each below the year before)",
+   "source": "derived: mlb_2022..2026_ratio facts in this file"
+  },
+  {
+   "key": "leagues",
+   "value": 3,
+   "label": "leagues compared",
+   "source": "derived: MLB, NFL, NBA"
+  },
+  {
+   "key": "league_seasons",
+   "value": 15,
+   "label": "league-seasons in the comparison (3 leagues x 5 seasons); NBA season ending 2026 has the highest ratio of all 15",
+   "source": "derived: max of the 15 *_ratio facts in this file"
+  }
+ ]
+}

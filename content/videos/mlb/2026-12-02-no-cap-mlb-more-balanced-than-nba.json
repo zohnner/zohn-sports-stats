@@ -1,0 +1,12 @@
+{
+  "story": "mlb/2026-12-02-no-cap-mlb-more-balanced-than-nba",
+  "caption": "Major League Baseball has no salary cap, and over the last 5 seasons it was more balanced than the capped NBA. The NFL was the most even of the 3. Would a cap change baseball at all?",
+  "hashtags": ["#MLBLockout", "#NBA", "#NFL"],
+  "beats": [
+    { "type": "hook", "text": "Baseball has *no* salary cap. It is still more even than the NBA." },
+    { "type": "stat", "kicker": "MLB, last 5 seasons", "value": "1.95", "label": "balance score" },
+    { "type": "bars", "title": "Balance score, 5-season average", "rows": [{ "label": "NFL", "value": 1.52 }, { "label": "MLB", "value": 1.95, "hi": true }, { "label": "NBA", "value": 2.7 }] },
+    { "type": "text", "text": "A score of 1 means as even as coin flips. Lower is more even." },
+    { "type": "text", "text": "MLB's score fell in each of the last 4 seasons." }
+  ]
+}
