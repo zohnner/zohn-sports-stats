@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-03T18:00:54.561Z",
+  "ranAt": "2026-12-03T18:10:56.458Z",
   "dryRun": false,
-  "itemCount": 399,
+  "itemCount": 482,
   "watching": 35,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -121,46 +121,162 @@
   ],
   "candidates": [
     {
-      "id": "deshaun-watson|signed|2026-12-03",
-      "firedAt": "2026-12-03T18:00:54.561Z",
+      "id": "dallas-cowboys|released|2026-12-03",
+      "firedAt": "2026-12-03T18:10:56.458Z",
       "update": false,
       "entity": {
-        "name": "Deshaun Watson",
-        "kind": "qb",
+        "name": "Dallas Cowboys",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DAL",
         "teamId": null
       },
-      "event": "signed",
-      "headline": "Cleveland Browns spent $8.5M per Deshaun Watson TD pass after record contract",
+      "event": "released",
+      "headline": "Super Bowl champ and Aaron Rodgers ally who was cut by Pittsburgh Steelers lands career lifeline on Dallas Cowboys - The Sun",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-03T17:53:07.000Z",
+      "score": 24,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "NFL Network’s Kurt Warner Wouldn’t Fault Dak If He Wanted Out of Dallas | The Rich Eisen Show",
+          "url": "https://www.youtube.com/shorts/s7tATMejJX8",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Troy Aikman Could Reunite With Jerry Jones and Cowboys as ESPN Contract Nears Expiration, Ed Werder Says - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTDdYaVlrQ21tOV9wNzNvVWtLcVJJcGpBcTlyNTJjY0NIdUNSUWM0TVNGQ1lRVUZBSkh4R2pyOF9fQ1Y0TS15OHNzMW4yck1fR2pCMmZzQU1BeEZjSEVzMlBCWUYtVXhyNDVlbDM1RVBiV1VfX1lSVXhUZTdpOFp4UEFXRkVfV0tKV3J5Y3VnNVAwUzF1Q0gzdGpjbWd2bS1WcFE?oc=5",
+          "at": "2026-12-03T17:53:07.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "NFL Network’s Kurt Warner Wouldn’t Fault Dak If He Wanted Out of Dallas | The Rich Eisen Show",
+          "url": "https://www.youtube.com/shorts/s7tATMejJX8",
+          "at": "2026-12-03T17:53:43.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Super Bowl champ and Aaron Rodgers ally who was cut by Pittsburgh Steelers lands career lifeline on Dallas Cowboys - The Sun",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNaGJsaE11R0gxOU5FWW81VEtfQk9GME9pMHVEak01NXRYcEZiVVcyLVc1b2NWOWlPM0YwLW1EZUFVU2w4THB6S1k0R0JCNlBObzkyUER6UExuTGsxX2ZiNkY0Mnd6UFJBcnVkNjJORnFPcTZmbGR5N1RUcHJ4X2M0MmpyWGwxbVJz?oc=5",
+          "at": "2026-12-03T17:59:16.000Z"
+        }
+      ],
+      "searchHints": [
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys released",
+        "Dallas Cowboys locker room"
+      ]
+    },
+    {
+      "id": "los-angeles-rams|benched|2026-12-03",
+      "firedAt": "2026-12-03T18:10:56.458Z",
+      "update": false,
+      "entity": {
+        "name": "Los Angeles Rams",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "LAR",
+        "teamId": null
+      },
+      "event": "benched",
+      "headline": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T17:39:52.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-03T17:46:09.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Cleveland Browns spent $8.5M per Deshaun Watson TD pass after record contract",
-          "url": "https://sports.yahoo.com/nfl/articles/cleveland-browns-spent-8-5m-173952453.html",
-          "at": "2026-12-03T17:39:52.000Z"
+          "family": "shows",
+          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
+          "at": "2026-12-03T17:46:09.000Z"
         },
         {
           "family": "google_news",
-          "title": "Cleveland Browns spent $8.5M per Deshaun Watson TD pass after record contract - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNSHlPZG9peXpULW5STEJNaThXYXpkeHpYOF8tMFpmbUljWF81R2RFbFQtZ3cyaElteG5sSi1EZE1UbFU3QWh2U0xFR1hmbXF4ZGw0UG9zek5wVkNnU3pXZ0oyTGpodkZpMEpjaW5NcGZJT0hIX29nZElhZDgyRG9sX2FnSTBjS2Q2NjVBQ2tGQ3pXVmVBSEhOU0tLbF8yTEpGanNoZDdWX2txVU0?oc=5",
-          "at": "2026-12-03T17:43:00.000Z"
+          "title": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPci1DXzV0SDhoVlAzZ3FwLVU0T1BvT0I0cUQ4cE9ZVWxnME9WRGotWTczQ245b2V3OHBqUk5XYTVvcFlaSWRJUVA0LXJYMnp6d011X1BmZEFDQ2NkZG9mek14dzNGaWkydl9haUVnVXJKZ3lQcm01S0JrdGVvcS1EUUJIaDJwLXVfeVR5U1VVNDNxSkNWdEJOZW1fdEN3cFhHVVNQaUg0SGpObV9rTlRTNVFxNFJJeUJ5WkVDUEtoN0tneHFTa21IRQ?oc=5",
+          "at": "2026-12-03T17:48:39.000Z"
         }
       ],
       "searchHints": [
-        "Deshaun Watson press conference",
-        "Deshaun Watson signed",
-        "Deshaun Watson locker room"
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams benched",
+        "Los Angeles Rams locker room"
+      ]
+    },
+    {
+      "id": "kansas-city-chiefs|benched|2026-12-03",
+      "firedAt": "2026-12-03T18:10:56.458Z",
+      "update": false,
+      "entity": {
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
+        "teamId": null
+      },
+      "event": "benched",
+      "headline": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-03T17:46:09.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
+      "sources": [
+        {
+          "family": "shows",
+          "title": "What’s at Stake (A LOT!!!) in Rams vs Chiefs on TNF to Kick Off NFL Week 13 | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=YGMJUKZNC0Q",
+          "at": "2026-12-03T17:46:09.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Chiefs turn to controversial kicker Justin Tucker against the Rams after benching Harrison Butker - Breitbart",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPci1DXzV0SDhoVlAzZ3FwLVU0T1BvT0I0cUQ4cE9ZVWxnME9WRGotWTczQ245b2V3OHBqUk5XYTVvcFlaSWRJUVA0LXJYMnp6d011X1BmZEFDQ2NkZG9mek14dzNGaWkydl9haUVnVXJKZ3lQcm01S0JrdGVvcS1EUUJIaDJwLXVfeVR5U1VVNDNxSkNWdEJOZW1fdEN3cFhHVVNQaUg0SGpObV9rTlRTNVFxNFJJeUJ5WkVDUEtoN0tneHFTa21IRQ?oc=5",
+          "at": "2026-12-03T17:48:39.000Z"
+        }
+      ],
+      "searchHints": [
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs benched",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
