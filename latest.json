@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T22:11:07.270Z",
+  "ranAt": "2026-12-03T22:40:56.111Z",
   "dryRun": false,
-  "itemCount": 468,
+  "itemCount": 446,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,58 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-03",
-      "firedAt": "2026-12-03T22:11:07.270Z",
+      "id": "justin-herbert|injury|2026-12-03",
+      "firedAt": "2026-12-03T22:40:56.111Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
+        "name": "Justin Herbert",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Bengals Get Major Joe Burrow Injury News Ahead of Week 13 - Heavy.com",
+      "headline": "Justin Herbert Injury: Practices fully Thursday - RotoWire",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T21:45:35.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-03T22:13:34.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Bengals Get Major Joe Burrow Injury News Ahead of Week 13 - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaGpGWFMyTmMwNmoySWJuV2ZQaEZWZ1dNUnQtdlB5dkZFR2ZfWlF2aHZsNm5nZTNENjMyOXhhOXFhSUEwSldLRmhYVnVORTZyTndkZnRpN1NGZWdlQUk5NHV2MmhJbDFtYWZmZ25BdjhxblljUlQxR0ttOUVQQVV5U2ZyS2NnOWtUX2RDMFlR?oc=5",
-          "at": "2026-12-03T21:45:35.000Z"
+          "title": "Justin Herbert Injury: Practices fully Thursday - RotoWire",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNMUoyUkhSS2phaDhHZ3k1VHBDQnQ0NDB1ZzdEUVlLei1yX09rc1FpTEpOSGVjZ1d5bUtyRWR6bnRKRnNuQ1FNZ1dGM2JheFdqNy15WnhBZlFJQ2FKTjFfajA2QXl2ZDU4NlJFajRITG5BN1F0elRhWTE2OVJtNFNaUzRkOWRCR0NYbktRZTZQWWVid1JvQVk5YllxSkNOZw?oc=5",
+          "at": "2026-12-03T22:13:34.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Justin Herbert (concussion) upgrades to full - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOa0lJWjRHN2JuMGVTODZjZk45ek0tY3RlWXVINWt1YTY2TzRlZ0ljNmhQY2ZYcFN0aGgxT25tblJUYThqdVR4V2pHNHdabXVxVWJMelhXTGxFVUJqcHROZzFXdDdvV1ZKZXQ4MTAtel90WnZYSDhSMWNmN0E0bDBnQldnWVVaOGpBbGFGa0FtbUg5NjV3UEtWbW85RTRiWkdPWmgyejBjdHZRS2c2?oc=5",
+          "at": "2026-12-03T22:15:34.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Joe Burrow upgraded to full participant, Tee Higgins limited on Thursday",
-          "url": "https://sports.yahoo.com/nfl/articles/joe-burrow-upgraded-full-participant-215504305.html",
-          "at": "2026-12-03T21:55:04.000Z"
+          "title": "Justin Herbert upgraded to full participant Thursday",
+          "url": "https://sports.yahoo.com/nfl/articles/justin-herbert-upgraded-full-participant-222027507.html",
+          "at": "2026-12-03T22:20:27.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Chargers’ Justin Herbert takes massive step toward returning from concussion vs. Buccaneers - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxONEhWVWtpeDh1R0xpZWFYT0ZMTnR5ZkRELVhSM1ROcnd3OTItNkdsUEhvcC1lUlBpajdZS2UzNHNWZXJ3T19qeDJnVGFtaUNmTFdySktqTG1qZGgtUFRqdzM5ZkJRaUFhUkUxczhSaTRNeGl0MGdZclFscjBvLWU4NkNVQXN1TGFVV2JEWHRvV2hVMU5BVWpBUkdXT1JtcWFWWV9paHBzdk9jZTFxaFlNRV84ZW45YzdZQldRNTAzWQ?oc=5",
+          "at": "2026-12-03T22:38:44.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow injury",
-        "Joe Burrow locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert injury",
+        "Justin Herbert locker room"
       ]
     }
   ]
