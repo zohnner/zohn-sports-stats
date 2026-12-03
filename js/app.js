@@ -2116,6 +2116,15 @@ function _mlbHeroMarquee(g) {
         + ((g.teams?.away?.team?.division?.id && g.teams?.away?.team?.division?.id === g.teams?.home?.team?.division?.id) ? 1.5 : 0)
         + (_gameHasFav(g) ? 100 : 0);
 }
+// The upcoming-game line every hero shows. ESPN's pregame status text is
+// already a date and time ("12/2 - 7:00 PM EST"), and the heroes printed it and
+// then the start time again. This is the score cards' own label: Eastern time,
+// the weekday when not today, or Postponed / Delayed / TBD.
+function _heroStartLine(g) {
+    const label = typeof Scorebug !== 'undefined' ? Scorebug.upcomingLabels(g.date, g.statusText).pillLabel : 'Upcoming';
+    return g.broadcast ? `${label} · ${g.broadcast}` : label;
+}
+
 function _heroFromGame(g, kind) {
     const _esc = s => typeof _escHtml === 'function' ? _escHtml(s) : String(s == null ? '' : s);
     const a = _heroTeamInfo('away', g), h = _heroTeamInfo('home', g);
@@ -2284,9 +2293,7 @@ function _heroFromNFLGame(g, kind) {
         cta = 'Watch live →';
         liveDetail = _heroNFLLiveDetail(g);
     } else {
-        const d = g.date ? new Date(g.date) : null;
-        const time = d && !isNaN(d) ? d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
-        kicker = `<span class="hero-kicker">${g.statusText ? _esc(g.statusText) : 'UPCOMING'}${time ? ' · ' + _esc(time) : ''}${g.broadcast ? ' · ' + _esc(g.broadcast) : ''}</span>`;
+        kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
         hook = 'Kickoff soon';
         board = _heroNFLBoard(g, false);
         cta = 'Game preview →';
@@ -2364,9 +2371,7 @@ function _heroFromNCAAFGame(g, kind) {
         cta = 'Watch live →';
         liveDetail = _heroNCAAFLiveDetail(g);
     } else {
-        const d = g.date ? new Date(g.date) : null;
-        const time = d && !isNaN(d) ? d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
-        kicker = `<span class="hero-kicker">${g.statusText ? _esc(g.statusText) : 'UPCOMING'}${time ? ' · ' + _esc(time) : ''}${g.broadcast ? ' · ' + _esc(g.broadcast) : ''}</span>`;
+        kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
         hook = (g.homeTeam.rank && g.awayTeam.rank) ? `#${g.awayTeam.rank} vs #${g.homeTeam.rank}` : 'Kickoff soon';
         board = _heroLogoBoard(g, false);
         cta = 'Game preview →';
@@ -2403,9 +2408,7 @@ function _heroFromNCAABGame(g, kind) {
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
         cta = 'Watch live →';
     } else {
-        const d = g.date ? new Date(g.date) : null;
-        const time = d && !isNaN(d) ? d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
-        kicker = `<span class="hero-kicker">${g.statusText && g.statusText !== 'TBD' ? _esc(g.statusText) : 'UPCOMING'}${time ? ' · ' + _esc(time) : ''}</span>`;
+        kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
         hook = (g.homeTeam.rank && g.awayTeam.rank) ? `#${g.awayTeam.rank} vs #${g.homeTeam.rank}` : 'Tip-off soon';
         cta = 'Game preview →';
     }
@@ -2445,9 +2448,7 @@ function _heroFromWNBAGame(g, kind) {
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
         cta = 'Watch live →';
     } else {
-        const d = g.date ? new Date(g.date) : null;
-        const time = d && !isNaN(d) ? d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
-        kicker = `<span class="hero-kicker">${g.statusText && g.statusText !== 'TBD' ? _esc(g.statusText) : 'UPCOMING'}${time ? ' · ' + _esc(time) : ''}</span>`;
+        kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
         hook = 'Tip-off soon';
         cta = 'Game preview →';
     }
@@ -2480,9 +2481,7 @@ function _heroFromNBAGame(g, kind) {
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
         cta = 'Watch live →';
     } else {
-        const d = g.date ? new Date(g.date) : null;
-        const time = d && !isNaN(d) ? d.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }) : '';
-        kicker = `<span class="hero-kicker">${g.statusText && g.statusText !== 'TBD' ? _esc(g.statusText) : 'UPCOMING'}${time ? ' · ' + _esc(time) : ''}</span>`;
+        kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
         hook = 'Tip-off soon';
         cta = 'Game preview →';
     }

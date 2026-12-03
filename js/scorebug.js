@@ -378,6 +378,6 @@
     global.Scorebug = {
         normalizeMLBGame, normalizeNFLGame, normalizeNCAAFGame,
         normalizeNBAGame, normalizeNCAABGame, normalizeWNBAGame,
-        renderScoreCard, renderTickerItem, fillTicker, startLabel, tickerGames, wpRow,
+        renderScoreCard, renderTickerItem, fillTicker, startLabel, upcomingLabels, tickerGames, wpRow,
     };
 })(typeof window !== 'undefined' ? window : globalThis);
