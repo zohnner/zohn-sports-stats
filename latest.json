@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-03T20:20:54.924Z",
+  "ranAt": "2026-12-03T20:30:54.425Z",
   "dryRun": false,
-  "itemCount": 464,
+  "itemCount": 457,
   "watching": 35,
   "health": [
     {
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|trade|2026-12-03",
-      "firedAt": "2026-12-03T20:20:54.924Z",
+      "id": "seattle-seahawks|benched|2026-12-03",
+      "firedAt": "2026-12-03T20:30:54.425Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
+        "name": "Seattle Seahawks",
         "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "SEA",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Dallas Cowboys Could Trade George Pickens to the Seattle Seahawks - TWSN",
+      "event": "benched",
+      "headline": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -140,35 +140,86 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-03T19:59:45.000Z",
+      "firstSeenAt": "2026-12-03T20:01:49.000Z",
       "score": 23,
       "showUploads": [
         {
-          "show": "The Rich Eisen Show",
-          "title": "The Rich Eisen Top 5: The NFL Teams That Would Most Like a Do-Over on Their Disappointing Seasons",
-          "url": "https://www.youtube.com/watch?v=MmzgZBYuui0",
+          "show": "The Herd with Colin Cowherd",
+          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
+          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Seahawks officially sign QB Nick Mullens, place long snapper on IR - Seattle Sports",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPcm1hZk4xend4OGJFYzctUzdYWlZxenV1S2loMlhnODU5YWV0Zm14d2p5UFZnVS1UODJfWXJFenlabzJkNWlVMHE0TmZob1lDb3E1WmVoOWJuNmtjdktJSEZDeFlMVEtzTmN0UHJuN0xQTS10WGhhWmUwZnV5a0R6MVI5Tmc3amdyYkVGUENaT3RPZElrM1l5UUh5Wk83RDFiREhMZVRIR25NTnpFUVM5WC1IVGlRODlWWVF5ZDJ5UDgwYkxsdTJjSXh0UXdMYmUx?oc=5",
+          "at": "2026-12-03T20:01:49.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
+          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
+          "at": "2026-12-03T20:08:58.000Z"
+        }
+      ],
+      "searchHints": [
+        "Seattle Seahawks press conference",
+        "Seattle Seahawks benched",
+        "Seattle Seahawks locker room"
+      ]
+    },
+    {
+      "id": "pittsburgh-steelers|benched|2026-12-03",
+      "firedAt": "2026-12-03T20:30:54.425Z",
+      "update": false,
+      "entity": {
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "PIT",
+        "teamId": null
+      },
+      "event": "benched",
+      "headline": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-03T20:08:58.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
+          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
           "fullShow": false,
           "namesEntity": false
         }
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Dallas Cowboys Could Trade George Pickens to the Seattle Seahawks - TWSN",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPanI3VjNGZUxfODlwMl9ySDlNZEVPNjZ5cldiNXRFN0trSy1aZDdZY2xrVVFPWTJaUUw1R1JqZVZtNFdrQWx0Mlc1aER4aFpJdHdrdkdjQTdpYTRXMjUwSjlqWUNQb0F2TGwtZkIxT0I0eU1QZkJ0bHpJRGx4N0MtOTM0RTVUc19USWVneUJCanIyMmI4MHBGNQ?oc=5",
-          "at": "2026-12-03T19:59:45.000Z"
+          "family": "shows",
+          "title": "Seahawks, Jaguars, Rodgers narratives going DOWN IN FLAMES, Chiefs-Rams PREDICTION: Cowherd HERD NFL",
+          "url": "https://www.youtube.com/watch?v=SWGYqCS9j-I",
+          "at": "2026-12-03T20:08:58.000Z"
         },
         {
-          "family": "shows",
-          "title": "The Rich Eisen Top 5: The NFL Teams That Would Most Like a Do-Over on Their Disappointing Seasons",
-          "url": "https://www.youtube.com/watch?v=MmzgZBYuui0",
-          "at": "2026-12-03T20:00:06.000Z"
+          "family": "google_news",
+          "title": "Pittsburgh Steelers get huge update on injured star pass rusher - PennLive.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNSGgzdFR6bVVCQS1nOF90ZXNqMG9GNW1mOXE1NkxvbWFKNmRUNnhqeURhdExBVXJ0WWRXT3lqREloRy1yLWRmWjZXQTNlUG45cWhYOXY5VzJwNGFtTlFyZmpxNkZZc2doSVB2bkl6NFp3Y0tNb0NPa0dZcnM3ZDZLN05aMzNGMEhPNmhJSWYtOVZVWmY3YlF3MXk1Q0FaU1N3WDhiOTkzdTR2VmFnMFRn?oc=5",
+          "at": "2026-12-03T20:20:00.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys trade",
-        "Dallas Cowboys locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers benched",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
