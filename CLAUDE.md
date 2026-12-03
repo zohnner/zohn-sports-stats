@@ -230,6 +230,8 @@ Hash-based routing. `navigateTo(view)` → updates `AppState.currentView`, syncs
 
 **View transitions (2026-12-02):** `navigateWithTransition(view, push)` crossfades the old view into the new one (150ms, `css/animations.css`; header and bottom nav swap instantly) and falls back to `navigateTo` without browser support, under reduced motion, or in a hidden tab. The browser runs `navigateTo` a frame later, after capturing the old page, so use it only where navigating is the caller's last act: nav tabs, back/forward, score cards (`renderScoreCard` `opts.go`). Code that writes into the page right after navigating keeps calling `navigateTo`. The header's hairline and shadow appear only once content scrolls under it (`header-edge`, a CSS scroll timeline; flat per D-212, no gradient). Tests: `tests/viewTransitions.test.js`.
 
+**Back keeps your place (2026-12-02):** a passive scroll listener keeps each address's scroll position (`_scrollMemo`, keyed by path + hash, last 50). The popstate handler reads the target first (`_queueScrollRestore`), and `navigateTo(view, false)` jumps there once the re-rendered view is tall enough (`_restoreScroll`). It gives up if the reader scrolls first, and after 3s it goes as far as the page allows. It covers the generic popstate branch; the MLB player/team/scorecard restores don't use `navigateTo` and still open at the top. Tests: `tests/backScroll.test.js`.
+
 **Active state sync:** `navigateTo` calls `document.querySelectorAll('.nav-tab[data-view="${view}"]').forEach(t => t.classList.add('active'))`. Every nav button across all three surfaces uses the `.nav-tab` class and `data-view`, so active state stays in sync automatically — no per-surface code needed.
 
 **`renderCurrentView(view)` dispatch logic:**
