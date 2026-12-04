@@ -24,7 +24,7 @@ const STATS = {
 };
 
 // Beat timing, seconds: the face-off, then each optional panel in turn.
-const T = { HEAD: 2.4, FORM: 2.6, TAPE_IN: 0.6, ROW: 0.55, TAPE_HOLD: 1.8, PRED: 3.0 };
+const T = { HEAD: 3.6, FORM: 2.8, TAPE_IN: 0.5, ROW: 1.1, TAPE_HOLD: 0.7, PRED: 3.4 };
 
 function sections(b) {
     const out = [{ kind: 'head', len: T.HEAD }];

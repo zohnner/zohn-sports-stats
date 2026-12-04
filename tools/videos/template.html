@@ -85,38 +85,29 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-setti
 .wp-fin .s.lose{color:var(--muted)}
 .beat--matchup{justify-content:flex-start}
 .mu-kick{height:44px;font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
-.mu-face{position:absolute;left:0;top:60px;width:840px;height:270px}
-.mu-slab{position:absolute;inset:0;border-radius:14px}
-.mu-side{position:absolute;top:22px;display:flex;flex-direction:column}
-.mu-side.a{left:28px;align-items:flex-start}
-.mu-side.h{right:28px;align-items:flex-end}
-.mu-ab{font-size:150px;font-weight:700;letter-spacing:-.04em;line-height:.9}
-.mu-rec{font-size:72px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:10px}
-.mu-split{font-size:28px;font-weight:600;color:var(--muted);margin-top:10px;white-space:nowrap}
-.mu-at{position:absolute;left:390px;top:118px;width:60px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
-.mu-seam{position:absolute;left:418px;top:-10px;width:5px;height:290px;background:#f2f6fc;transform-origin:50% 50%;border-radius:3px}
-.mu-panel{position:absolute;left:0;top:372px;width:840px;height:410px;opacity:0}
-.mu-pt{display:flex;justify-content:space-between;align-items:baseline;height:44px;font-size:28px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
-.mu-pt small{font-size:22px;letter-spacing:.06em;font-weight:600;text-transform:none}
-.mu-frow{display:flex;align-items:center;gap:18px;height:132px}
-.mu-frow b{width:150px;font-size:48px;letter-spacing:-.01em}
-.mu-chip{width:100px;height:100px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;border:3px solid transparent}
+.mu-plate{position:absolute;top:52px;display:flex;flex-direction:column;opacity:0}
+.mu-plate.a{left:0;align-items:flex-start}.mu-plate.h{right:0;align-items:flex-end}
+.mu-plate b{font-size:96px;letter-spacing:-.04em;line-height:.9}
+.mu-plate .r{display:flex;align-items:baseline;gap:14px;margin-top:8px;opacity:0}
+.mu-plate .r span{font-size:56px;font-weight:700;letter-spacing:-.02em}
+.mu-plate .r em{font-style:normal;font-size:28px;font-weight:600;color:var(--muted)}
+.mu-stage{position:absolute;left:0;top:196px;width:840px;height:404px}
+.mu-stage svg{display:block;overflow:visible}
+.mu-card{position:absolute;left:0;top:616px;width:840px;height:168px}
+.mu-c{position:absolute;inset:0;opacity:0}
+.mu-ct{text-align:center;font-size:26px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);height:36px}
+.mu-chips{position:absolute;top:56px;display:flex;gap:10px}
+.mu-chips.a{left:0}.mu-chips.h{right:0}
+.mu-chip{width:62px;height:62px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px;font-weight:700;border:3px solid transparent}
 .mu-chip.l{border-color:#24324d;color:var(--muted)}
 .mu-chip.t{background:#24324d;color:var(--text)}
-.mu-trow{position:relative;height:88px}
-.mu-tl{position:absolute;left:0;right:0;top:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.mu-tv{position:absolute;top:30px;font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.mu-row{position:absolute;inset:0;opacity:0}
+.mu-tv{position:absolute;top:42px;font-size:92px;font-weight:700;letter-spacing:-.04em;line-height:1}
 .mu-tv.a{left:0}.mu-tv.h{right:0}
-.mu-tb{position:absolute;top:44px;height:22px;border-radius:5px;background:#24324d}
-.mu-pn{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px}
-.mu-pn div{display:flex;flex-direction:column}
-.mu-pn div.h{align-items:flex-end}
-.mu-pn span{font-size:34px;font-weight:700;letter-spacing:.06em}
-.mu-pn b{font-size:112px;letter-spacing:-.04em;line-height:.95}
-.mu-track{position:relative;height:44px;margin-top:22px;border-radius:12px;background:#24324d;overflow:hidden}
-.mu-track i{position:absolute;top:0;bottom:0;width:0}
-.mu-track i.h{right:0}
-.mu-cap{margin-top:18px;font-size:24px;font-weight:600;color:var(--muted)}
+.mu-tb{position:absolute;top:136px;height:18px;border-radius:5px;background:#24324d}
+.mu-pv{position:absolute;top:40px;font-size:96px;font-weight:700;letter-spacing:-.04em;line-height:1}
+.mu-pv.a{left:0}.mu-pv.h{right:0}
+.mu-pc{position:absolute;left:0;right:0;top:144px;text-align:center;font-size:22px;font-weight:600;color:var(--muted)}
 #cta{position:absolute;left:80px;right:160px;top:1200px;display:flex;align-items:center;gap:22px;opacity:0}
 #cta .u{padding:16px 26px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:40px;font-weight:700;white-space:nowrap}
 #cta .h{font-size:36px;font-weight:600;color:var(--muted)}
@@ -129,6 +120,7 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-setti
 <div id="stage"></div>
 <div id="cta"></div>
 <div id="source"></div>
+<script src="character.js"></script>
 <script>
 var P = null, NODES = [];
 var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
@@ -280,73 +272,91 @@ var BUILD = {
     el._wp = { C: C, X: X, Y: Y, MID: MID, frame: frame, areaT: areaT, areaB: areaB, lineT: lineT, lineB: lineB, flash: flash, marks: marks, scan: scan, halo: halo, head: head, qrow: qrow, vs: vs, cards: cards, fin: fin, col: col };
   },
   matchup: function (b, el) {
-    var col = b.colors, A = col.away.color, Hc = col.home.color;
+    var col = b.colors, A = col.away.color, Hc = col.home.color, NS = 'http://www.w3.org/2000/svg';
+    var sv = function (tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
     el.appendChild(mk('div', 'mu-kick', b.kicker || ''));
-    var face = mk('div', 'mu-face'); el.appendChild(face);
-    var slabA = mk('div', 'mu-slab'), slabH = mk('div', 'mu-slab');
-    slabA.style.background = 'linear-gradient(100deg,color-mix(in srgb,' + A + ' 20%,transparent),color-mix(in srgb,' + A + ' 4%,transparent))';
-    slabH.style.background = 'linear-gradient(260deg,color-mix(in srgb,' + Hc + ' 20%,transparent),color-mix(in srgb,' + Hc + ' 4%,transparent))';
-    slabA.style.clipPath = 'polygon(0 0,470px 0,370px 100%,0 100%)';
-    slabH.style.clipPath = 'polygon(470px 0,100% 0,100% 100%,370px 100%)';
-    face.appendChild(slabA); face.appendChild(slabH);
-    var seam = mk('div', 'mu-seam'); seam.style.transform = 'rotate(20.3deg)'; face.appendChild(seam);
-    var side = function (ha, t, c) {
-      var s = mk('div', 'mu-side ' + ha[0]);
-      var ab = mk('div', 'mu-ab', t.abbr); ab.style.color = c; s.appendChild(ab);
-      s.appendChild(mk('div', 'mu-rec', b.records[ha]));
-      if (b.splits) s.appendChild(mk('div', 'mu-split', b.splits[ha] + (ha === 'home' ? ' at home' : ' on the road')));
-      face.appendChild(s); return s;
+    var plate = function (ha, t, c) {
+      var p = mk('div', 'mu-plate ' + ha[0]), ab = mk('b', null, t.abbr); ab.style.color = c; p.appendChild(ab);
+      var r = mk('div', 'r'); r.appendChild(mk('span', null, b.records[ha]));
+      if (b.splits) r.appendChild(mk('em', null, b.splits[ha] + (ha === 'home' ? ' at home' : ' on the road')));
+      if (ha === 'home') r.style.flexDirection = 'row-reverse';
+      p.appendChild(r); el.appendChild(p); return p;
     };
-    var sa = side('away', col.away, A), sh = side('home', col.home, Hc);
-    face.appendChild(mk('div', 'mu-at', 'AT'));
+    var pa = plate('away', col.away, A), ph = plate('home', col.home, Hc);
+    var stage = mk('div', 'mu-stage'); el.appendChild(stage);
+    var W = 840, GY = 392, svg = sv('svg', { width: W, height: 404, viewBox: '0 0 840 404' }); stage.appendChild(svg);
+    var defs = sv('defs', {}, svg);
+    [['ga', A], ['gh', Hc]].forEach(function (g) {
+      var rg = sv('radialGradient', { id: 'mu' + g[0] }, defs);
+      sv('stop', { offset: 0, 'stop-color': g[1], 'stop-opacity': 0.32 }, rg); sv('stop', { offset: 1, 'stop-color': g[1], 'stop-opacity': 0 }, rg);
+    });
+    var beams = sv('g', { opacity: 0.5 }, svg);
+    [[60, A], [780, Hc]].forEach(function (b2) {
+      var lg = sv('linearGradient', { id: 'mub' + b2[0], x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+      sv('stop', { offset: 0, 'stop-color': b2[1], 'stop-opacity': 0.0 }, lg); sv('stop', { offset: 0.35, 'stop-color': b2[1], 'stop-opacity': 0.22 }, lg); sv('stop', { offset: 1, 'stop-color': b2[1], 'stop-opacity': 0 }, lg);
+      sv('path', { d: 'M' + (b2[0] - 30) + ' -200 L' + (b2[0] + 30) + ' -200 L' + (420 + (b2[0] - 420) * 0.15 + 140) + ' ' + (GY + 10) + ' L' + (420 + (b2[0] - 420) * 0.15 - 140) + ' ' + (GY + 10) + ' Z', fill: 'url(#mub' + b2[0] + ')' }, beams);
+    });
+    var haze = sv('g', {}, svg);
+    for (var hz = 0; hz < 26; hz++) sv('circle', { cx: (hz * 137) % 840, cy: GY - 20 - (hz * 89) % 330, r: 1.5 + (hz % 3), fill: '#f2f6fc', opacity: 0.08 + (hz % 4) * 0.04 }, haze);
+    var glowA = sv('ellipse', { cx: 220, cy: GY - 150, rx: 260, ry: 230, fill: 'url(#muga)' }, svg);
+    var glowH = sv('ellipse', { cx: 620, cy: GY - 150, rx: 260, ry: 230, fill: 'url(#mugh)' }, svg);
+    sv('rect', { x: -40, y: GY, width: W + 80, height: 14, fill: '#0f182a' }, svg);
+    sv('line', { x1: -40, x2: W + 40, y1: GY, y2: GY, stroke: '#24324d', 'stroke-width': 3 }, svg);
+    var los = sv('line', { x1: 420, x2: 420, y1: GY - 300, y2: GY + 10, stroke: '#4cc9f0', 'stroke-width': 3, 'stroke-dasharray': '10 10', opacity: 0 }, svg);
+    var ball = sv('g', { opacity: 0 }, svg);
+    sv('ellipse', { cx: 0, cy: 0, rx: 26, ry: 15, fill: '#7a3b17', stroke: '#070b16', 'stroke-width': 3 }, ball);
+    sv('path', { d: 'M-9 -3 L9 -3 M-5 -7 L-5 1 M0 -7 L0 1 M5 -7 L5 1', stroke: '#f2f6fc', 'stroke-width': 2.5, 'stroke-linecap': 'round' }, ball);
+    var rope = sv('g', { opacity: 0 }, svg);
+    var ropeLine = sv('path', { fill: 'none', stroke: '#c9a46a', 'stroke-width': 9, 'stroke-linecap': 'round' }, rope);
+    var flag = sv('rect', { width: 14, height: 40, rx: 4, fill: '#f2f6fc' }, rope);
+    var kit = function (c) { var light = (function (h) { var v = [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16) / 255; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; })(c) > 0.45; return { primary: c, trim: light ? '#0f182a' : '#ffffff', pants: '#dfe4ec', outline: '#070b16' }; };
+    var gA = sv('g', {}, svg), gH = sv('g', {}, svg);
+    var chA = Character.make(gA, kit(A)), chH = Character.make(gH, kit(Hc));
+    var fx = sv('g', { opacity: 0 }, svg);
+    sv('circle', { cx: 0, cy: 0, r: 30, fill: '#f2f6fc' }, fx);
+    for (var i = 0; i < 10; i++) { var an = i / 10 * Math.PI * 2; sv('line', { x1: Math.cos(an) * 40, y1: Math.sin(an) * 40, x2: Math.cos(an) * 90, y2: Math.sin(an) * 90, stroke: i % 2 ? '#4cc9f0' : '#f2f6fc', 'stroke-width': 6, 'stroke-linecap': 'round' }, fx); }
+    var card = mk('div', 'mu-card'); el.appendChild(card);
     var panels = {};
-    var title = function (p, text, right) { var t = mk('div', 'mu-pt'); t.appendChild(mk('span', null, text)); if (right) t.appendChild(mk('small', null, right)); p.appendChild(t); };
     if (b.form) {
-      var pf = mk('div', 'mu-panel'); title(pf, 'Last 5 games', 'oldest → latest');
-      [['away', col.away, A], ['home', col.home, Hc]].forEach(function (x) {
-        var r = mk('div', 'mu-frow'), ab = mk('b', null, x[1].abbr); ab.style.color = x[2]; r.appendChild(ab);
+      var pf = mk('div', 'mu-c'); pf.appendChild(mk('div', 'mu-ct', 'Last 5 games · oldest → latest'));
+      [['away', A], ['home', Hc]].forEach(function (x) {
+        var r = mk('div', 'mu-chips ' + x[0][0]);
         b.form[x[0]].split('').forEach(function (g) {
           var c = mk('span', 'mu-chip ' + g.toLowerCase(), g);
-          if (g === 'W') { c.style.background = x[2]; c.style.color = onColor(x[2]); }
+          if (g === 'W') { c.style.background = x[1]; c.style.color = onColor(x[1]); }
           r.appendChild(c);
         });
         pf.appendChild(r);
       });
-      el.appendChild(pf); panels.form = pf;
+      card.appendChild(pf); panels.form = pf;
     }
+    var edges = [];
     if (b.rows && b.rows.length) {
-      var pt = mk('div', 'mu-panel'); title(pt, 'Tale of the tape', 'season, per game');
+      var pt = mk('div', 'mu-c');
       b.rows.forEach(function (r, k) {
         var lab = b.labels[k], av = Number(r.away), hv = Number(r.home), max = Math.max(av, hv) || 1;
         var edge = av === hv ? null : (lab.better === 'high') === (av > hv) ? 'away' : 'home';
-        var row = mk('div', 'mu-trow');
-        row.appendChild(mk('div', 'mu-tl', lab.label));
+        edges.push(edge);
+        var row = mk('div', 'mu-row');
+        row.appendChild(mk('div', 'mu-ct', lab.label + ' · season'));
         var va = mk('div', 'mu-tv a', r.away), vh = mk('div', 'mu-tv h', r.home);
         va.style.color = edge === 'away' ? A : 'var(--muted)'; vh.style.color = edge === 'home' ? Hc : 'var(--muted)';
         var ba = mk('i', 'mu-tb'), bh = mk('i', 'mu-tb');
-        ba.style.right = '420px'; bh.style.left = '420px';
-        ba.dataset.w = av / max * 236; bh.dataset.w = hv / max * 236;
+        ba.style.right = '424px'; bh.style.left = '424px';
+        ba.dataset.w = av / max * 400; bh.dataset.w = hv / max * 400;
         if (edge === 'away') ba.style.background = A; if (edge === 'home') bh.style.background = Hc;
-        ba.style.transformOrigin = 'right'; bh.style.transformOrigin = 'left';
         [va, vh, ba, bh].forEach(function (e) { row.appendChild(e); });
         pt.appendChild(row);
       });
-      el.appendChild(pt); panels.tape = pt;
+      card.appendChild(pt); panels.tape = pt;
     }
     if (b.predictor) {
-      var pp = mk('div', 'mu-panel'); title(pp, 'ESPN Matchup Predictor');
-      var pn = mk('div', 'mu-pn');
-      [['away', col.away, A], ['home', col.home, Hc]].forEach(function (x) {
-        var d = mk('div', x[0][0]), s = mk('span', null, x[1].abbr), n = mk('b', null, b.predictor[x[0]] + '%');
-        s.style.color = x[2]; n.style.color = x[2]; d.appendChild(s); d.appendChild(n); pn.appendChild(d);
-      });
-      pp.appendChild(pn);
-      var tr = mk('div', 'mu-track'), fa = mk('i', 'a'), fh = mk('i', 'h');
-      fa.style.background = A; fh.style.background = Hc; tr.appendChild(fa); tr.appendChild(fh); pp.appendChild(tr);
-      pp.appendChild(mk('div', 'mu-cap', 'Win chance before kickoff'));
-      el.appendChild(pp); panels.pred = pp;
+      var pp = mk('div', 'mu-c'); pp.appendChild(mk('div', 'mu-ct', 'ESPN Matchup Predictor'));
+      [['away', A], ['home', Hc]].forEach(function (x) { var n = mk('div', 'mu-pv ' + x[0][0], b.predictor[x[0]] + '%'); n.style.color = x[1]; pp.appendChild(n); });
+      pp.appendChild(mk('div', 'mu-pc', 'Win chance before kickoff'));
+      card.appendChild(pp); panels.pred = pp;
     }
-    el._mu = { slabA: slabA, slabH: slabH, seam: seam, sa: sa, sh: sh, kick: $('.mu-kick', el), at: $('.mu-at', el), panels: panels };
+    el._mu = { haze: haze, beams: beams, pa: pa, ph: ph, chA: chA, chH: chH, gA: gA, gH: gH, ball: ball, los: los, fx: fx, rope: rope, ropeLine: ropeLine, flag: flag, glowA: glowA, glowH: glowH, GY: GY, panels: panels, edges: edges, kick: $('.mu-kick', el) };
   },
   // The loop-back: the hook as frame 0 shows it, so the replay starts clean.
   outro: function (b, el) { BUILD.hook(P.beats[0], el); },
@@ -473,57 +483,117 @@ function wpAnim(b, el, l) {
   fade(w.fin, tl.finalAt, showFin);
 }
 
+// The characters' choreography, a pure function of beat-local time l.
+var MU = { RUN: 0.9, SET: 1.25, LUNGE: 1.6, CLASH: 1.85, BACK: 2.3 };
+var smooth = function (x) { x = clamp(x); return x * x * (3 - 2 * x); };
+var bump = function (x) { return x <= 0 || x >= 1 ? 0 : Math.sin(Math.PI * x); };
+function muScene(b, l, side) {
+  var P = Character.POSES, dir = side === 'a' ? 1 : -1, home = side === 'h';
+  var at = function (ax) { return 420 - dir * (420 - ax); };
+  var pose, x;
+  if (l < MU.RUN) { pose = Character.run(l * 17 + (home ? 1.4 : 0)); x = at(-170 + (230 + 170) * smooth(l / MU.RUN)); }
+  else if (l < MU.SET) { var q = smooth((l - MU.RUN) / (MU.SET - MU.RUN)); pose = Character.lerp(Character.run(MU.RUN * 17), P.stance, q); x = at(230 + 22 * q); }
+  else if (l < MU.LUNGE) { pose = Character.add(P.stance, { lean: 3 }, Math.sin(l * 60) * 0.6); x = at(252); }
+  else if (l < MU.CLASH) { var q2 = smooth((l - MU.LUNGE) / (MU.CLASH - MU.LUNGE)); pose = Character.lerp(P.stance, P.lunge, q2); x = at(252 + 74 * q2); }
+  else if (l < MU.BACK) { var q3 = smooth((l - MU.CLASH) / (MU.BACK - MU.CLASH)); pose = Character.lerp(P.lunge, P.stare, q3); pose.hop = bump(q3) * 26; x = at(326 - 86 * q3); }
+  else { pose = Character.add(P.stare, { lean: 1.5, head: -2 }, Math.sin((l - MU.BACK) * 3.2 + (home ? 1 : 0))); x = at(240); }
+  var secs = b.sections;
+  secs.forEach(function (sec) {
+    var t = l - sec.l0;
+    if (t < 0) return;
+    if (sec.kind === 'form') {
+      b.form[home ? 'home' : 'away'].split('').forEach(function (g, i) {
+        var w = bump((t - 0.55 - i * 0.36) / 0.42);
+        if (w) pose = Character.lerp(pose, g === 'W' ? P.pump : P.droop, w * 0.9);
+      });
+    }
+    if (sec.kind === 'tape') {
+      (b._edges || []).forEach(function (e, k) {
+        if (!e) return;
+        var w = bump((t - 0.75 - k * 1.1) / 0.8);
+        if (w) pose = Character.lerp(pose, (e === 'home') === home ? P.flex : P.shrug, w);
+      });
+    }
+    if (sec.kind === 'pred') {
+      var fav = Number(b.predictor[home ? 'home' : 'away']) >= Number(b.predictor[home ? 'away' : 'home']);
+      var g2 = smooth(t / 0.45), tug = muTug(b, t);
+      pose = Character.lerp(pose, fav ? P.pull : P.strain, g2);
+      pose = Character.add(pose, { lean: 2 }, Math.sin(t * 22 + (home ? 2 : 0)) * g2);
+      x = at(240 - 70 * g2) + tug;
+    }
+  });
+  return { pose: pose, x: x };
+}
+// Rope shift toward the favorite, in px: the projected margin as a share of
+// the two projections, so a near coin flip barely moves.
+function muTug(b, t) {
+  var a = Number(b.predictor.away), h = Number(b.predictor.home);
+  var full = (h - a) / (h + a) * 600, g = smooth((t - 0.4) / 1.3);
+  return full * g + Math.sin(t * 9) * 6 * (1 - g) * smooth(t / 0.4);
+}
+
 function muAnim(b, el, l) {
   var m = el._mu, secs = b.sections, last = secs[secs.length - 1];
+  b._edges = m.edges;
   m.kick.style.opacity = ease(l / 0.4);
-  var e = ease(l / 0.55);
-  m.slabA.style.transform = 'translateX(' + (-(1 - e) * 900) + 'px)';
-  m.slabH.style.transform = 'translateX(' + ((1 - e) * 900) + 'px)';
-  var fl = l < 0.5 ? 0 : clamp(1 - (l - 0.5) / 0.5);
-  m.seam.style.opacity = 0.15 + 0.85 * fl;
-  m.seam.style.boxShadow = '0 0 ' + (30 * fl) + 'px ' + (8 * fl) + 'px rgba(242,246,252,' + (0.6 * fl) + ')';
-  m.at.style.opacity = ease((l - 0.6) / 0.3);
-  [[m.sa, -1], [m.sh, 1]].forEach(function (x) {
-    var s = x[0], k = x[1];
-    var ab = s.children[0], rec = s.children[1], sp = s.children[2];
-    var pa = ease((l - 0.45) / 0.25);
-    ab.style.opacity = pa;
-    ab.style.transform = 'scale(' + (1 + 0.25 * (1 - pa)) + ')'; ab.style.transformOrigin = k < 0 ? 'left bottom' : 'right bottom';
-    var pr = ease((l - 0.9) / 0.35); rec.style.opacity = pr; rec.style.transform = 'translateX(' + (k * (1 - pr) * 40) + 'px)';
-    if (sp) sp.style.opacity = ease((l - 1.35) / 0.35);
+  m.haze.setAttribute('transform', 'translate(' + Math.sin(l * 0.4) * 30 + ' ' + (-l * 6 % 60) + ')');
+  m.beams.style.opacity = 0.35 + 0.15 * Math.sin(l * 1.3);
+  var sA = muScene(b, l, 'a'), sH = muScene(b, l, 'h');
+  m.chA.set(sA.pose, sA.x, 0.86);
+  m.chH.set(sH.pose, sH.x, 0.86);
+  m.gA.setAttribute('transform', 'translate(0 ' + m.GY + ')');
+  m.gH.setAttribute('transform', 'translate(' + 2 * sH.x + ' ' + m.GY + ') scale(-1 1)');
+  m.glowA.setAttribute('cx', sA.x - 20); m.glowH.setAttribute('cx', sH.x + 20);
+  m.ball.setAttribute('transform', 'translate(420 ' + (m.GY - 15) + ')');
+  m.ball.style.opacity = l > MU.RUN && l < MU.CLASH + 0.25 ? ease((l - MU.RUN) / 0.2) * clamp((MU.CLASH + 0.25 - l) / 0.25) : 0;
+  m.los.style.opacity = 0.5 * (l > MU.RUN && l < MU.BACK ? ease((l - MU.RUN) / 0.3) * clamp((MU.BACK - l) / 0.3) : 0);
+  var c = (l - MU.CLASH) / 0.45;
+  m.fx.style.opacity = c > 0 && c < 1 ? 1 - c : 0;
+  m.fx.setAttribute('transform', 'translate(420 ' + (m.GY - 270) + ') scale(' + (0.5 + 0.9 * ease(c)) + ')');
+  [[m.pa, -1], [m.ph, 1]].forEach(function (x) {
+    var p = x[0], q = ease((l - 0.35) / 0.4);
+    p.style.opacity = q; p.style.transform = 'translateX(' + (x[1] * (1 - q) * 60) + 'px)';
+    var r = p.querySelector('.r'), qr = ease((l - MU.BACK) / 0.35);
+    r.style.opacity = qr; r.style.transform = 'translateY(' + (1 - qr) * 20 + 'px)';
   });
+  var pred = secs.find(function (s) { return s.kind === 'pred'; });
+  if (pred && l >= pred.l0) {
+    var t = l - pred.l0, g = smooth(t / 0.45), hy = m.GY - 200;
+    var x1 = sA.x + 92 * 0.86, x2 = sH.x - 92 * 0.86, mid = (x1 + x2) / 2, sag = 18 * (1 - g) + 4;
+    m.ropeLine.setAttribute('d', 'M' + x1 + ' ' + hy + ' Q' + mid + ' ' + (hy + sag) + ' ' + x2 + ' ' + hy);
+    m.flag.setAttribute('x', mid - 7); m.flag.setAttribute('y', hy - 14);
+    m.rope.style.opacity = g;
+  } else m.rope.style.opacity = 0;
   secs.forEach(function (sec) {
     var p = m.panels[sec.kind]; if (!p) return;
     var on = l >= sec.l0 && (l < sec.l1 || sec === last);
     var inn = ease((l - sec.l0) / 0.3), out = sec === last ? 1 : clamp((sec.l1 - l) / 0.25);
     p.style.opacity = on ? Math.min(inn, out) : 0;
-    p.style.transform = 'translateY(' + (1 - inn) * 30 + 'px)';
+    p.style.transform = 'translateY(' + (1 - inn) * 24 + 'px)';
     var t = l - sec.l0;
     if (sec.kind === 'form') {
-      p.querySelectorAll('.mu-frow').forEach(function (row, r) {
-        row.querySelectorAll('.mu-chip').forEach(function (c, i) {
-          var q = ease((t - 0.35 - i * 0.24 - r * 0.12) / 0.3);
-          c.style.transform = 'scaleX(' + q + ') scale(' + punch((t - 0.35 - i * 0.24 - r * 0.12 - 0.3) / 0.25) + ')';
-          c.style.opacity = q > 0 ? 1 : 0;
+      p.querySelectorAll('.mu-chips').forEach(function (row) {
+        row.querySelectorAll('.mu-chip').forEach(function (ch, i) {
+          var d = (t - 0.3 - i * 0.36) / 0.3, q = ease(d);
+          ch.style.opacity = d > 0 ? 1 : 0;
+          ch.style.transform = 'translateY(' + (-(1 - q) * 40) + 'px) scale(' + punch((d - 1) / 0.6) + ')';
         });
       });
     }
     if (sec.kind === 'tape') {
-      p.querySelectorAll('.mu-trow').forEach(function (row, k) {
-        var q = ease((t - 0.6 - k * 0.55) / 0.5);
-        row.querySelectorAll('.mu-tb').forEach(function (bar) { bar.style.width = (bar.dataset.w * q) + 'px'; });
-        row.querySelectorAll('.mu-tv').forEach(function (v) { v.style.opacity = ease((t - 0.75 - k * 0.55) / 0.3); });
-        row.querySelector('.mu-tl').style.opacity = ease((t - 0.5 - k * 0.55) / 0.3);
+      var rows = p.querySelectorAll('.mu-row'), n = rows.length;
+      rows.forEach(function (row, k) {
+        var r0 = 0.5 + k * 1.1, r1 = r0 + 1.1, isLast = k === n - 1;
+        var qi = ease((t - r0) / 0.25), qo = isLast ? 1 : clamp((r1 - t) / 0.2);
+        row.style.opacity = t >= r0 && (t < r1 || isLast) ? Math.min(qi, qo) : 0;
+        var qb = ease((t - r0 - 0.15) / 0.5);
+        row.querySelectorAll('.mu-tb').forEach(function (bar) { bar.style.width = (bar.dataset.w * qb) + 'px'; });
       });
     }
     if (sec.kind === 'pred') {
-      var q = ease((t - 0.4) / 1.3), pr = b.predictor;
-      var fa = p.querySelector('.mu-track i.a'), fh = p.querySelector('.mu-track i.h');
-      fa.style.width = (Number(pr.away) * q) + '%'; fh.style.width = (Number(pr.home) * q) + '%';
-      var ns = p.querySelectorAll('.mu-pn b');
+      var q = ease((t - 0.4) / 1.3), pr = b.predictor, ns = p.querySelectorAll('.mu-pv');
       [pr.away, pr.home].forEach(function (v, i) {
-        var n = Number(v);
-        ns[i].textContent = (q >= 1 ? v : (n * q).toFixed(1)) + '%';
+        ns[i].textContent = (q >= 1 ? v : (Number(v) * q).toFixed(1)) + '%';
         ns[i].style.transform = 'scale(' + punch((t - 1.7) / 0.3) + ')'; ns[i].style.transformOrigin = i ? 'right bottom' : 'left bottom';
       });
     }
