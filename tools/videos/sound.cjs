@@ -2,7 +2,7 @@
 // timings: a whoosh on each beat change, rising ticks while a number counts,
 // a low hit when it lands, a pluck per bar, and for a win-probability line a
 // riser into each swing and a chord on the final; for a pregame matchup a
-// hit as the two sides meet, a flip per form chip, a pluck per tape row. Made from sine waves and seeded
+// run-in, a helmet clack at the clash, a flip per form chip, a pluck per tape row. Made from sine waves and seeded
 // noise, so there is nothing to license and the same plan always sounds the
 // same. Kept quiet: the owner can still lay a TikTok sound over it.
 const RATE = 44100;
@@ -36,12 +36,17 @@ function soundEvents(plan) {
             add(s + tl.finalAt, 'chord');
         }
         if (b.type === 'matchup' && b.sections) {
-            add(s + 0.5, 'hit');
+            // Timings follow template.html's MU choreography and panel cues.
+            for (let i = 0; i < 6; i++) add(s + 0.08 + i * 0.15, 'step', i / 5);
+            add(s + 1.25, 'hit');
+            add(s + 1.6, 'riser', 0.4);
+            add(s + 1.85, 'clack');
+            add(s + 1.85, 'hit');
             for (const sec of b.sections) {
                 const at = s + sec.l0;
-                if (sec.kind === 'form') ['away', 'home'].forEach((ha, r) => b.form[ha].split('').forEach((g, i) => add(at + 0.35 + i * 0.24 + r * 0.12, 'tick', g === 'W' ? 0.9 : 0.15)));
-                if (sec.kind === 'tape') b.rows.forEach((_, k) => add(at + 0.6 + k * 0.55, 'pluck', k / Math.max(1, b.rows.length - 1)));
-                if (sec.kind === 'pred') { countUp(at + 0.4, at + 1.7); add(at + 1.7, 'hit'); }
+                if (sec.kind === 'form') ['away', 'home'].forEach((ha, r) => b.form[ha].split('').forEach((g, i) => add(at + 0.3 + i * 0.36 + r * 0.04, 'tick', g === 'W' ? 0.9 : 0.15)));
+                if (sec.kind === 'tape') b.rows.forEach((_, k) => add(at + 0.5 + k * 1.1, 'pluck', k / Math.max(1, b.rows.length - 1)));
+                if (sec.kind === 'pred') { add(at + 0.1, 'whoosh'); countUp(at + 0.4, at + 1.7); add(at + 1.7, 'hit'); }
             }
         }
         if (b.type === 'columns') b.points.forEach((pt, i) => add(s + 0.4 + i * 0.07, i === b.hi ? 'hit' : 'pluck', i / Math.max(1, b.points.length - 1)));
@@ -80,6 +85,14 @@ function paint(buf, e, noise) {
             ph += 2 * Math.PI * f / RATE;
             put(i, 0.1 * x * x * Math.sin(ph) + 0.05 * x * x * noise());
         }
+    } else if (e.kind === 'step') {
+        // A footstep: a short low thump, getting louder as the player arrives.
+        const n = Math.round(0.09 * RATE);
+        for (let i = 0; i < n; i++) put(i, (0.12 + 0.18 * e.p) * Math.sin(2 * Math.PI * 70 * i / RATE) * Math.exp(-i / (0.02 * RATE)));
+    } else if (e.kind === 'clack') {
+        // Helmets meeting: a sharp noise crack over a hollow knock.
+        const n = Math.round(0.25 * RATE);
+        for (let i = 0; i < n; i++) put(i, 0.5 * noise() * Math.exp(-i / (0.006 * RATE)) + 0.3 * Math.sin(2 * Math.PI * 820 * i / RATE) * Math.exp(-i / (0.03 * RATE)));
     } else if (e.kind === 'chord') {
         // The final: an open fifth with a slow fade.
         const n = Math.round(1.6 * RATE);

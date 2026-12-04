@@ -109,10 +109,20 @@ test('plan: teaser is the home team projection; colors read apart; under 30s', a
     assert.deepEqual(plan.beats[1].labels.map(l => l.better), ['high', 'low', 'high', 'high']);
 });
 
-test('sound: a hit as the sides meet, a flip per form chip, a pluck per tape row', async () => {
+test('sound: footsteps in, a helmet clack, a flip per form chip, a pluck per tape row', async () => {
     const plan = await samplePlan(DIR);
     const b = plan.beats[1], ev = sound.soundEvents(plan).filter(e => e.t >= b.start && e.t < b.end);
     assert.ok(ev.filter(e => e.kind === 'tick').length >= 10);
     assert.equal(ev.filter(e => e.kind === 'pluck').length, 4);
     assert.ok(ev.filter(e => e.kind === 'hit').length >= 2);
+    assert.equal(ev.filter(e => e.kind === 'clack').length, 1);
+    assert.equal(ev.filter(e => e.kind === 'step').length, 6);
+});
+
+test('the players are original drawings: no images, no external art, no jersey numbers', () => {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'tools', 'videos', 'character.js'), 'utf8');
+    assert.doesNotMatch(src, /<image|createElementNS\([^)]*'image'|https?:\/\/(?!www\.w3\.org)/);
+    assert.doesNotMatch(src, /el\('text'/);
+    const tpl = fs.readFileSync(path.join(__dirname, '..', 'tools', 'videos', 'template.html'), 'utf8');
+    assert.match(tpl, /<script src="character\.js"><\/script>/);
 });
