@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T12:10:53.705Z",
+  "ranAt": "2026-12-04T15:40:54.513Z",
   "dryRun": false,
-  "itemCount": 412,
+  "itemCount": 434,
   "watching": 35,
   "health": [
     {
@@ -121,52 +121,60 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|remarks|2026-12-04",
-      "firedAt": "2026-12-04T12:10:53.705Z",
+      "id": "los-angeles-rams|fired|2026-12-04",
+      "firedAt": "2026-12-04T15:40:54.513Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
+        "name": "Los Angeles Rams",
         "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "LAR",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "DK Metcalf shares cold response to Steelers replacing Aaron Rodgers with Mason Rudolph - Yardbarker",
+      "event": "fired",
+      "headline": "Former Rams AD joins Jim Mora, denies allegations that caused firing",
       "sourceFamilies": [
-        "google_news",
+        "shows",
         "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T11:49:02.000Z",
-      "score": 18,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-04T15:14:14.000Z",
+      "score": 24,
+      "showUploads": [
+        {
+          "show": "The Dan Patrick Show",
+          "title": "Reacting To The Chiefs Beating The Rams On Thursday Night Football",
+          "url": "https://www.youtube.com/watch?v=SI6ej6_vr_o",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "DK Metcalf shares cold response to Steelers replacing Aaron Rodgers with Mason Rudolph - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUXpGUnZfcEhFaUNpQVZEUS1UV0MtZElpLVpwdUVjeTFEaVNOdk1GUE1ZT0NOeGdBejF5LXNhTlZZVnVSM2JCQ180LU55UEJkc1ZPU2dWcVdlbXhNeUFoQUQ4NWotZGNSejhrN243ZnhyeU9DYlJ5QzVpN21rZnI5bDQ2SzRXVWpVMGVBcWp2dXNlV2Z0N2tnaDNZLXR2WnJXNW80UHBTZVJvSXFIZ0o0WV9tdE9mRmhuSzJKUC1JOE5pVUZJQ2VwZ3YzVkstRFdoRkxDTlM4cWVpM2xL?oc=5",
-          "at": "2026-12-04T11:49:02.000Z"
+          "family": "yahoo",
+          "title": "Browns draft stock: Rams Week 13 loss, injuries, future schedule could be huge factors",
+          "url": "https://sports.yahoo.com/nfl/articles/browns-draft-stock-rams-week-151414634.html",
+          "at": "2026-12-04T15:14:14.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Nick Wright thinks there’s only one way that Mike McCarthy now gets fired by the Steelers - HITC",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSlhnMHgxc0lHN2FnS1lyNmFDTklJN2pBeldDcUYwMFRXVlZVZ2FrSEp1bHAydGpqdkRvQ25oNkFkRHFFN2hVaFlDNFQ4bWFoUWRQSlZvaWxqMnIyLS0yRFJ6TTJLWE1ZRE1LNHlzbGFFSG45MTd5bks4STMybm5IdlVzT2JwR2czRzYzNkxLTjlEbGllY0hSRmo1VnFGRjdCcGhOa1Z0cTNUbTJ1UThF?oc=5",
-          "at": "2026-12-04T11:50:00.000Z"
+          "family": "shows",
+          "title": "Reacting To The Chiefs Beating The Rams On Thursday Night Football",
+          "url": "https://www.youtube.com/watch?v=SI6ej6_vr_o",
+          "at": "2026-12-04T15:16:30.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Broncos OC Davis Webb: Bo Nix has to try to chase down players who intercept him",
-          "url": "https://sports.yahoo.com/nfl/articles/broncos-oc-davis-webb-bo-115844870.html",
-          "at": "2026-12-04T11:58:44.000Z"
+          "title": "Former Rams AD joins Jim Mora, denies allegations that caused firing",
+          "url": "https://sports.yahoo.com/college-football/articles/former-rams-ad-joins-jim-152510618.html",
+          "at": "2026-12-04T15:25:10.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers remarks",
-        "Pittsburgh Steelers locker room"
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams fired",
+        "Los Angeles Rams locker room"
       ]
     }
   ]
