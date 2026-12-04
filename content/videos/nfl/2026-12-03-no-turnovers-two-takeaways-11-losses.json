@@ -1,0 +1,21 @@
+{
+  "story": "nfl/2026-12-03-no-turnovers-two-takeaways-11-losses",
+  "team": "LAR",
+  "teamName": "Los Angeles Rams",
+  "caption": "The Los Angeles Rams intercepted Patrick Mahomes 2 times, committed 0 turnovers, and lost 17-10 to the Kansas City Chiefs. That makes 11 such losses this NFL season, more than any full season since 1999.",
+  "hashtags": ["#LosAngelesRams", "#KansasCityChiefs", "#PatrickMahomes", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Winning the turnover battle used to all but guarantee a *win*." },
+    { "type": "stat", "kicker": "This NFL season", "value": "11", "label": "losses with no turnovers and 2+ takeaways" },
+    { "type": "bars", "title": "Those losses, by season", "rows": [
+      { "label": "2026", "value": 11, "hi": true },
+      { "label": "2002", "value": 10 },
+      { "label": "2001", "value": 10 },
+      { "label": "2025", "value": 9 },
+      { "label": "2024", "value": 9 },
+      { "label": "2023", "value": 8 }
+    ] },
+    { "type": "text", "text": "From 1999 to 2025, teams in that spot lost *10.7%* of the time." },
+    { "type": "text", "text": "Thursday the Rams joined them, losing *17-10* to the Chiefs." }
+  ]
+}
