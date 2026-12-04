@@ -1,0 +1,58 @@
+name: Postgame Trigger
+
+# Starts a postgame story run as soon as an NFL night game goes final, instead of
+# waiting for the 02:00 ET desk run. Every 15 minutes through the night it asks
+# ESPN for night finals (tools/stories/primetime-final.cjs) and opens one issue
+# per game, labeled postgame-run. That issue's `issues.opened` event fires the
+# story desk routine, which writes the win-probability postgame story
+# (tools/stories/DESK.md, *Postgame run*). One issue per event id, ever.
+# Issues close themselves after a day; the desk never touches them.
+
+on:
+  schedule:
+    - cron: '*/15 1-7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: postgame-trigger
+  cancel-in-progress: false
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Open an issue per new night final
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          games=$(node tools/stories/primetime-final.cjs) || { echo "::warning::ESPN scoreboard unavailable"; exit 0; }
+          if [ -z "$games" ]; then echo "No night finals."; exit 0; fi
+          gh label create postgame-run --color 0b6f91 --description "Starts the postgame story run" --force >/dev/null
+          printf '%s\n' "$games" | while IFS=$'\t' read -r id title final; do
+            n=$(gh issue list --state all --label postgame-run --search "$id in:title" --json number --jq 'length')
+            if [ "$n" != "0" ]; then echo "$id already queued"; continue; fi
+            printf 'Final: **%s** (ESPN event `%s`).\n\nThe story desk writes this game'"'"'s postgame story, per `tools/stories/DESK.md` *Postgame run*. This issue closes itself after a day.\n' "$final" "$id" > body.md
+            gh issue create --title "$title" --label postgame-run --body-file body.md
+            echo "::notice::Queued postgame run for $title ($final)"
+          done
+
+      - name: Close postgame issues older than a day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cutoff=$(date -u -d '24 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          gh issue list --state open --label postgame-run --json number,createdAt \
+            --jq ".[] | select(.createdAt < \"$cutoff\") | .number" |
+            while read -r n; do gh issue close "$n" --comment "Closed after a day; the postgame run has had its chance."; done
