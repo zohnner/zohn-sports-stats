@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-02",
-  "gamesCounted": 322,
+  "throughDate": "2026-12-03",
+  "gamesCounted": 325,
   "source": "balldontlie",
   "sections": [
     {
@@ -39,11 +39,11 @@
         },
         {
           "name": "Cleveland Cavaliers",
-          "record": "9-12"
+          "record": "10-12"
         },
         {
           "name": "Chicago Bulls",
-          "record": "8-12"
+          "record": "8-13"
         },
         {
           "name": "Indiana Pacers",
@@ -60,7 +60,7 @@
       "teams": [
         {
           "name": "Miami Heat",
-          "record": "13-7"
+          "record": "14-7"
         },
         {
           "name": "Atlanta Hawks",
@@ -72,7 +72,7 @@
         },
         {
           "name": "Washington Wizards",
-          "record": "7-14"
+          "record": "7-15"
         },
         {
           "name": "Charlotte Hornets",
@@ -89,7 +89,7 @@
         },
         {
           "name": "Portland Trail Blazers",
-          "record": "14-7"
+          "record": "15-7"
         },
         {
           "name": "Denver Nuggets",
@@ -101,7 +101,7 @@
         },
         {
           "name": "Utah Jazz",
-          "record": "5-17"
+          "record": "5-18"
         }
       ]
     },
