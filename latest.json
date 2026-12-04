@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-04T01:01:26.446Z",
+  "ranAt": "2026-12-04T04:10:55.177Z",
   "dryRun": false,
-  "itemCount": 418,
+  "itemCount": 426,
   "watching": 35,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -121,97 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|injury|2026-12-03",
-      "firedAt": "2026-12-04T01:01:26.446Z",
+      "id": "patrick-mahomes|remarks|2026-12-03",
+      "firedAt": "2026-12-04T04:10:55.177Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
+        "name": "Patrick Mahomes",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "ESPN’s Jeremy Fowler Talks Steelers’ Rodgers/McCarthy Drama & More with Rich Eisen | Full Interview",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T00:37:00.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "ESPN’s Jeremy Fowler Talks Steelers’ Rodgers/McCarthy Drama & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=VVcvJu70nbE",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "“The scene was pretty surreal”: Jeremy Fowler sheds light on Steelers facility's reaction to Aaron Rodgers interview with Pat McAfee - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQWTRrMkdYMDdpNnV2RVRTM012c2VQYm9IMEVfR0xnQmxwSHNqTmdaTHdFRFpWbmM2dC1kc05hMEFBaHVWYnVkZGNWYjdhb2Q3aW51dVpVWm9URHM4NDFNMi0tY25PcFF0Y3Rreml6RjVXeTItZzMybWZsQU1BeGV4aXhRUElyc3lsSzdac0NTdy1LOUVXQV8wOGtxaDcyOE9nXzBUX0lZTndrcmhPSWhZeGtnWGliQWJXMjltcTAzSWh0NmtsS2lUYklGQWRpS3Z6NjIzOVdNWTQ4emViWnR6REZyS2l0Zw?oc=5",
-          "at": "2026-12-04T00:37:00.000Z"
-        },
-        {
-          "family": "shows",
-          "title": "ESPN’s Jeremy Fowler Talks Steelers’ Rodgers/McCarthy Drama & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=VVcvJu70nbE",
-          "at": "2026-12-04T01:00:08.000Z"
-        }
-      ],
-      "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers injury",
-        "Aaron Rodgers locker room"
-      ]
-    },
-    {
-      "id": "arch-manning|remarks|2026-12-03",
-      "firedAt": "2026-12-04T01:01:26.446Z",
-      "update": false,
-      "entity": {
-        "name": "Arch Manning",
-        "kind": "qb",
-        "sport": "ncaaf",
-        "team": null,
-        "teamId": null
-      },
       "event": "remarks",
-      "headline": "'I Haven’t': Steve Sarkisian Doesn’t Hesitate to Admit Tough Arch Manning Truth While Comparing Texas QB to LeBron James - Yardbarker",
+      "headline": "\"Patrick Mahomes is actually washed,\" \"He's a turnover machine\": NFL fans rip Chiefs QB after throwing 2 INTs against Rams on TNF - Sportskeeda",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T00:40:38.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-04T03:50:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "'I Haven’t': Steve Sarkisian Doesn’t Hesitate to Admit Tough Arch Manning Truth While Comparing Texas QB to LeBron James - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPZnFvbHczX1FkdnNhbkVWZzM4eXRScEk4Q0d1VkVabFhoZHFySkpiQ3VIOGtFbWJwaERKOXlXZGJIb2hVLWxVLXkwZDZNNjhzVzhVWEs0ZS1maEMwUEFfcE1fWFpyVFVDZ1I0bjJ1Smt5ZzZqMXFFeDJXWktSMjJnUGhHSGg4VmNQOV9makxXaEhCT0M0UFFaSlNleDVxaEhtTmFVdURvYll2Q29yZGNXZ2p2UTZKUEhNdG1LeDhzTlJBSXE2VDBxaVNHZHBFTkdNQnRFbnUtdEVGRnJybk1QaWdIY1ZKQkV6ZEhCMVBPTEZIeWpvU05Ob04xRUU1WWFzNEZOVlI0UnZvQzlOb0xNbkVTbDY?oc=5",
-          "at": "2026-12-04T00:40:38.000Z"
+          "family": "trends",
+          "title": "utah jazz vs portland trail blazers match player stats",
+          "url": "https://www.si.com/nfl/myles-vs-mahomes-chiefs-rams",
+          "at": "2026-12-04T03:50:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Georgia’s Kirby Smart Makes Strong Statement on Texas QB Arch Manning",
-          "url": "https://sports.yahoo.com/college-football/articles/georgia-kirby-smart-makes-strong-004244456.html",
-          "at": "2026-12-04T00:42:44.000Z"
+          "family": "google_news",
+          "title": "\"Patrick Mahomes is actually washed,\" \"He's a turnover machine\": NFL fans rip Chiefs QB after throwing 2 INTs against Rams on TNF - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWk1ER1ktWlU1V2piVUJ5bUJJN0M1SF9tTW9tY3RldmZ5ak1sbVJUZXMxMlp3TTZ1Q0JWRnRvMlhYSVdWR09ZVERTNi1VVWxkOUhWSTBFM1FIcmd3ZUlEWHA0VDBHamtnT1RIN0lZbHRYUjVyajFSTTQtUjExenBYUnZlT2dWcVl5WE1BZ1FnWmVVVmlHeEJ5ZDIyd3VLQVczbmc?oc=5",
+          "at": "2026-12-04T04:06:00.000Z"
         }
       ],
       "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning remarks",
-        "Arch Manning locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes remarks",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
