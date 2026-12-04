@@ -1,0 +1,21 @@
+{
+  "story": "ncaab/2026-12-04-indiana-10-0-first-since-2011-12-six-scorers",
+  "team": "IU",
+  "teamName": "Indiana Hoosiers",
+  "caption": "The Indiana Hoosiers are 10-0 for the first time since the 2011-12 season, and their leading scorer averages 13.2. 5 players score 11 or more a game. All 10 wins came at home.",
+  "hashtags": ["#IndianaHoosiers", "#IUBB", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "Indiana is unbeaten, and nobody on the team is *the star*." },
+    { "type": "stat", "kicker": "Indiana's start", "value": "10-0", "label": "first since the 2011-12 season" },
+    { "type": "bars", "title": "Points per game, first 10 games", "rows": [
+      { "label": "Burton", "value": 13.2, "hi": true },
+      { "label": "Lindsay", "value": 12.9 },
+      { "label": "Harris", "value": 12.4 },
+      { "label": "Sherrell", "value": 12.4 },
+      { "label": "Yigitoglu", "value": 11.2 },
+      { "label": "Mustaf", "value": 9.4 }
+    ] },
+    { "type": "text", "text": "The leading scorer has just *15%* of the points." },
+    { "type": "text", "text": "All 10 wins so far came *at home*." }
+  ]
+}

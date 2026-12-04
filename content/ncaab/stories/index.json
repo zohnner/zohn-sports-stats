@@ -1,6 +1,28 @@
 {
   "stories": [
     {
+      "slug": "2026-12-04-indiana-10-0-first-since-2011-12-six-scorers",
+      "title": "Indiana's first 10-0 start since the 2011-12 season has no go-to scorer",
+      "dek": "5 Hoosiers average 11 or more points and the leader has just 15% of the team's points, through a 10-game start played entirely at home.",
+      "date": "2026-12-04",
+      "season": 2027,
+      "teams": [
+        "IU",
+        "WIU"
+      ],
+      "players": [
+        "5101623",
+        "5174291",
+        "4873107",
+        "4873184",
+        "5238184",
+        "5060730"
+      ],
+      "hero_stat": "10-0; the top scorer averages 13.2 of Indiana's 86.7 points a game",
+      "url": "/ncaab/stories/2026-12-04-indiana-10-0-first-since-2011-12-six-scorers",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-02-texas-outrebounds-louisville-50-31",
       "title": "Texas outrebounded No. 7 Louisville 50-31 to stay unbeaten at 9-0",
       "dek": "Louisville had outrebounded all 8 of its previous opponents, by 11.6 a game, and had never allowed more than 38 rebounds.",
