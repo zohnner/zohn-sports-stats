@@ -1,0 +1,61 @@
+{
+ "team": "PIT",
+ "teamName": "Pittsburgh Steelers",
+ "name": "HOU at PIT",
+ "caption": "The Pittsburgh Steelers are unbeaten at home. The Houston Texans visit on Sunday night.",
+ "hashtags": [
+  "#PittsburghSteelers",
+  "#HoustonTexans"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "text": "Pittsburgh has not lost at *home*. Houston is next."
+  },
+  {
+   "type": "matchup",
+   "event": "401873107",
+   "away": "HOU",
+   "home": "PIT",
+   "kicker": "Sunday night in Pittsburgh",
+   "records": {
+    "away": "5-6",
+    "home": "7-4"
+   },
+   "splits": {
+    "away": "3-2",
+    "home": "5-0"
+   },
+   "form": {
+    "away": "LWLWW",
+    "home": "WWLLW"
+   },
+   "rows": [
+    {
+     "stat": "totalPointsPerGame",
+     "away": "25.9",
+     "home": "21.9"
+    },
+    {
+     "stat": "totalPointsPerGameAllowed",
+     "away": "22.3",
+     "home": "18.7"
+    },
+    {
+     "stat": "rushingYardsPerGame",
+     "away": "93.4",
+     "home": "112.3"
+    },
+    {
+     "stat": "passingYardsPerGame",
+     "away": "273.5",
+     "home": "216.8"
+    }
+   ],
+   "predictor": {
+    "away": "46.9",
+    "home": "52.8"
+   }
+  }
+ ]
+}

@@ -6,7 +6,7 @@
 //
 // --sample renders a fixture (story.md, facts.json, script.json and, for a
 // winprob beat, the ESPN summary.json it draws) so a renderer PR always has a
-// win-probability video to watch. Fixtures are never published.
+// win-probability video and a pregame matchup video to watch. Fixtures are never published.
 //
 // Writes <out>/<id>/video.mp4, poster.jpg and meta.json. Needs ffmpeg on PATH
 // and Playwright's Chromium (npm i --no-save playwright && npx playwright install chromium).
@@ -21,6 +21,7 @@ const storyCore = require('../stories/story-core.cjs');
 const videoPlan = require('./video-plan.cjs');
 const sound = require('./sound.cjs');
 const winprob = require('./winprob.cjs');
+const matchup = require('./matchup.cjs');
 
 const FPS = 30;
 const TEMPLATE = path.join(__dirname, 'template.html');
@@ -66,7 +67,8 @@ function coverTime(plan) {
 
 async function render(file, outRoot, opts = {}) {
     // A winprob beat draws ESPN's own series; this throws if the script disagrees with it.
-    return renderPlan(await winprob.hydrate(planFor(file)), outRoot, opts);
+    // A matchup beat is checked against ESPN's pregame summary and skipped after kickoff.
+    return renderPlan(await matchup.hydrate(await winprob.hydrate(planFor(file))), outRoot, opts);
 }
 
 async function samplePlan(dir) {
@@ -77,7 +79,8 @@ async function samplePlan(dir) {
         sport: 'nfl', slug: `sample-${path.basename(dir)}`,
         storyText: read('story.md'), factsDoc: JSON.parse(read('facts.json')), script: JSON.parse(read('script.json')),
     });
-    return winprob.hydrate(plan, { fetchImpl: async () => ({ ok: true, json: async () => summary }) });
+    const fetchImpl = async () => ({ ok: true, json: async () => summary });
+    return matchup.hydrate(await winprob.hydrate(plan, { fetchImpl }), { fetchImpl });
 }
 
 async function renderPlan(plan, outRoot, { log = console.log } = {}) {

@@ -1,7 +1,8 @@
 // Sound effects for a data video (D-241), synthesized from the plan's own
 // timings: a whoosh on each beat change, rising ticks while a number counts,
 // a low hit when it lands, a pluck per bar, and for a win-probability line a
-// riser into each swing and a chord on the final. Made from sine waves and seeded
+// riser into each swing and a chord on the final; for a pregame matchup a
+// hit as the two sides meet, a flip per form chip, a pluck per tape row. Made from sine waves and seeded
 // noise, so there is nothing to license and the same plan always sounds the
 // same. Kept quiet: the owner can still lay a TikTok sound over it.
 const RATE = 44100;
@@ -33,6 +34,15 @@ function soundEvents(plan) {
             });
             add(s + tl.finalAt, 'hit');
             add(s + tl.finalAt, 'chord');
+        }
+        if (b.type === 'matchup' && b.sections) {
+            add(s + 0.5, 'hit');
+            for (const sec of b.sections) {
+                const at = s + sec.l0;
+                if (sec.kind === 'form') ['away', 'home'].forEach((ha, r) => b.form[ha].split('').forEach((g, i) => add(at + 0.35 + i * 0.24 + r * 0.12, 'tick', g === 'W' ? 0.9 : 0.15)));
+                if (sec.kind === 'tape') b.rows.forEach((_, k) => add(at + 0.6 + k * 0.55, 'pluck', k / Math.max(1, b.rows.length - 1)));
+                if (sec.kind === 'pred') { countUp(at + 0.4, at + 1.7); add(at + 1.7, 'hit'); }
+            }
         }
         if (b.type === 'columns') b.points.forEach((pt, i) => add(s + 0.4 + i * 0.07, i === b.hi ? 'hit' : 'pluck', i / Math.max(1, b.points.length - 1)));
     });

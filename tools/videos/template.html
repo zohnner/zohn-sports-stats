@@ -83,6 +83,40 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-setti
 .wp-fin .s span{font-size:46px;letter-spacing:.04em}
 .wp-fin .s b{font-size:120px;letter-spacing:-.04em;line-height:.9}
 .wp-fin .s.lose{color:var(--muted)}
+.beat--matchup{justify-content:flex-start}
+.mu-kick{height:44px;font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.mu-face{position:absolute;left:0;top:60px;width:840px;height:270px}
+.mu-slab{position:absolute;inset:0;border-radius:14px}
+.mu-side{position:absolute;top:22px;display:flex;flex-direction:column}
+.mu-side.a{left:28px;align-items:flex-start}
+.mu-side.h{right:28px;align-items:flex-end}
+.mu-ab{font-size:150px;font-weight:700;letter-spacing:-.04em;line-height:.9}
+.mu-rec{font-size:72px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:10px}
+.mu-split{font-size:28px;font-weight:600;color:var(--muted);margin-top:10px;white-space:nowrap}
+.mu-at{position:absolute;left:390px;top:118px;width:60px;text-align:center;font-size:30px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.mu-seam{position:absolute;left:418px;top:-10px;width:5px;height:290px;background:#f2f6fc;transform-origin:50% 50%;border-radius:3px}
+.mu-panel{position:absolute;left:0;top:372px;width:840px;height:410px;opacity:0}
+.mu-pt{display:flex;justify-content:space-between;align-items:baseline;height:44px;font-size:28px;font-weight:700;letter-spacing:.12em;color:var(--muted);text-transform:uppercase}
+.mu-pt small{font-size:22px;letter-spacing:.06em;font-weight:600;text-transform:none}
+.mu-frow{display:flex;align-items:center;gap:18px;height:132px}
+.mu-frow b{width:150px;font-size:48px;letter-spacing:-.01em}
+.mu-chip{width:100px;height:100px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:46px;font-weight:700;border:3px solid transparent}
+.mu-chip.l{border-color:#24324d;color:var(--muted)}
+.mu-chip.t{background:#24324d;color:var(--text)}
+.mu-trow{position:relative;height:88px}
+.mu-tl{position:absolute;left:0;right:0;top:0;text-align:center;font-size:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.mu-tv{position:absolute;top:30px;font-size:46px;font-weight:700;letter-spacing:-.02em;line-height:1}
+.mu-tv.a{left:0}.mu-tv.h{right:0}
+.mu-tb{position:absolute;top:44px;height:22px;border-radius:5px;background:#24324d}
+.mu-pn{display:flex;justify-content:space-between;align-items:flex-end;margin-top:30px}
+.mu-pn div{display:flex;flex-direction:column}
+.mu-pn div.h{align-items:flex-end}
+.mu-pn span{font-size:34px;font-weight:700;letter-spacing:.06em}
+.mu-pn b{font-size:112px;letter-spacing:-.04em;line-height:.95}
+.mu-track{position:relative;height:44px;margin-top:22px;border-radius:12px;background:#24324d;overflow:hidden}
+.mu-track i{position:absolute;top:0;bottom:0;width:0}
+.mu-track i.h{right:0}
+.mu-cap{margin-top:18px;font-size:24px;font-weight:600;color:var(--muted)}
 #cta{position:absolute;left:80px;right:160px;top:1200px;display:flex;align-items:center;gap:22px;opacity:0}
 #cta .u{padding:16px 26px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:40px;font-weight:700;white-space:nowrap}
 #cta .h{font-size:36px;font-weight:600;color:var(--muted)}
@@ -245,6 +279,75 @@ var BUILD = {
     card.appendChild(fin);
     el._wp = { C: C, X: X, Y: Y, MID: MID, frame: frame, areaT: areaT, areaB: areaB, lineT: lineT, lineB: lineB, flash: flash, marks: marks, scan: scan, halo: halo, head: head, qrow: qrow, vs: vs, cards: cards, fin: fin, col: col };
   },
+  matchup: function (b, el) {
+    var col = b.colors, A = col.away.color, Hc = col.home.color;
+    el.appendChild(mk('div', 'mu-kick', b.kicker || ''));
+    var face = mk('div', 'mu-face'); el.appendChild(face);
+    var slabA = mk('div', 'mu-slab'), slabH = mk('div', 'mu-slab');
+    slabA.style.background = 'linear-gradient(100deg,color-mix(in srgb,' + A + ' 20%,transparent),color-mix(in srgb,' + A + ' 4%,transparent))';
+    slabH.style.background = 'linear-gradient(260deg,color-mix(in srgb,' + Hc + ' 20%,transparent),color-mix(in srgb,' + Hc + ' 4%,transparent))';
+    slabA.style.clipPath = 'polygon(0 0,470px 0,370px 100%,0 100%)';
+    slabH.style.clipPath = 'polygon(470px 0,100% 0,100% 100%,370px 100%)';
+    face.appendChild(slabA); face.appendChild(slabH);
+    var seam = mk('div', 'mu-seam'); seam.style.transform = 'rotate(20.3deg)'; face.appendChild(seam);
+    var side = function (ha, t, c) {
+      var s = mk('div', 'mu-side ' + ha[0]);
+      var ab = mk('div', 'mu-ab', t.abbr); ab.style.color = c; s.appendChild(ab);
+      s.appendChild(mk('div', 'mu-rec', b.records[ha]));
+      if (b.splits) s.appendChild(mk('div', 'mu-split', b.splits[ha] + (ha === 'home' ? ' at home' : ' on the road')));
+      face.appendChild(s); return s;
+    };
+    var sa = side('away', col.away, A), sh = side('home', col.home, Hc);
+    face.appendChild(mk('div', 'mu-at', 'AT'));
+    var panels = {};
+    var title = function (p, text, right) { var t = mk('div', 'mu-pt'); t.appendChild(mk('span', null, text)); if (right) t.appendChild(mk('small', null, right)); p.appendChild(t); };
+    if (b.form) {
+      var pf = mk('div', 'mu-panel'); title(pf, 'Last 5 games', 'oldest → latest');
+      [['away', col.away, A], ['home', col.home, Hc]].forEach(function (x) {
+        var r = mk('div', 'mu-frow'), ab = mk('b', null, x[1].abbr); ab.style.color = x[2]; r.appendChild(ab);
+        b.form[x[0]].split('').forEach(function (g) {
+          var c = mk('span', 'mu-chip ' + g.toLowerCase(), g);
+          if (g === 'W') { c.style.background = x[2]; c.style.color = onColor(x[2]); }
+          r.appendChild(c);
+        });
+        pf.appendChild(r);
+      });
+      el.appendChild(pf); panels.form = pf;
+    }
+    if (b.rows && b.rows.length) {
+      var pt = mk('div', 'mu-panel'); title(pt, 'Tale of the tape', 'season, per game');
+      b.rows.forEach(function (r, k) {
+        var lab = b.labels[k], av = Number(r.away), hv = Number(r.home), max = Math.max(av, hv) || 1;
+        var edge = av === hv ? null : (lab.better === 'high') === (av > hv) ? 'away' : 'home';
+        var row = mk('div', 'mu-trow');
+        row.appendChild(mk('div', 'mu-tl', lab.label));
+        var va = mk('div', 'mu-tv a', r.away), vh = mk('div', 'mu-tv h', r.home);
+        va.style.color = edge === 'away' ? A : 'var(--muted)'; vh.style.color = edge === 'home' ? Hc : 'var(--muted)';
+        var ba = mk('i', 'mu-tb'), bh = mk('i', 'mu-tb');
+        ba.style.right = '420px'; bh.style.left = '420px';
+        ba.dataset.w = av / max * 236; bh.dataset.w = hv / max * 236;
+        if (edge === 'away') ba.style.background = A; if (edge === 'home') bh.style.background = Hc;
+        ba.style.transformOrigin = 'right'; bh.style.transformOrigin = 'left';
+        [va, vh, ba, bh].forEach(function (e) { row.appendChild(e); });
+        pt.appendChild(row);
+      });
+      el.appendChild(pt); panels.tape = pt;
+    }
+    if (b.predictor) {
+      var pp = mk('div', 'mu-panel'); title(pp, 'ESPN Matchup Predictor');
+      var pn = mk('div', 'mu-pn');
+      [['away', col.away, A], ['home', col.home, Hc]].forEach(function (x) {
+        var d = mk('div', x[0][0]), s = mk('span', null, x[1].abbr), n = mk('b', null, b.predictor[x[0]] + '%');
+        s.style.color = x[2]; n.style.color = x[2]; d.appendChild(s); d.appendChild(n); pn.appendChild(d);
+      });
+      pp.appendChild(pn);
+      var tr = mk('div', 'mu-track'), fa = mk('i', 'a'), fh = mk('i', 'h');
+      fa.style.background = A; fh.style.background = Hc; tr.appendChild(fa); tr.appendChild(fh); pp.appendChild(tr);
+      pp.appendChild(mk('div', 'mu-cap', 'Win chance before kickoff'));
+      el.appendChild(pp); panels.pred = pp;
+    }
+    el._mu = { slabA: slabA, slabH: slabH, seam: seam, sa: sa, sh: sh, kick: $('.mu-kick', el), at: $('.mu-at', el), panels: panels };
+  },
   // The loop-back: the hook as frame 0 shows it, so the replay starts clean.
   outro: function (b, el) { BUILD.hook(P.beats[0], el); },
 };
@@ -370,7 +473,65 @@ function wpAnim(b, el, l) {
   fade(w.fin, tl.finalAt, showFin);
 }
 
+function muAnim(b, el, l) {
+  var m = el._mu, secs = b.sections, last = secs[secs.length - 1];
+  m.kick.style.opacity = ease(l / 0.4);
+  var e = ease(l / 0.55);
+  m.slabA.style.transform = 'translateX(' + (-(1 - e) * 900) + 'px)';
+  m.slabH.style.transform = 'translateX(' + ((1 - e) * 900) + 'px)';
+  var fl = l < 0.5 ? 0 : clamp(1 - (l - 0.5) / 0.5);
+  m.seam.style.opacity = 0.15 + 0.85 * fl;
+  m.seam.style.boxShadow = '0 0 ' + (30 * fl) + 'px ' + (8 * fl) + 'px rgba(242,246,252,' + (0.6 * fl) + ')';
+  m.at.style.opacity = ease((l - 0.6) / 0.3);
+  [[m.sa, -1], [m.sh, 1]].forEach(function (x) {
+    var s = x[0], k = x[1];
+    var ab = s.children[0], rec = s.children[1], sp = s.children[2];
+    var pa = ease((l - 0.45) / 0.25);
+    ab.style.opacity = pa;
+    ab.style.transform = 'scale(' + (1 + 0.25 * (1 - pa)) + ')'; ab.style.transformOrigin = k < 0 ? 'left bottom' : 'right bottom';
+    var pr = ease((l - 0.9) / 0.35); rec.style.opacity = pr; rec.style.transform = 'translateX(' + (k * (1 - pr) * 40) + 'px)';
+    if (sp) sp.style.opacity = ease((l - 1.35) / 0.35);
+  });
+  secs.forEach(function (sec) {
+    var p = m.panels[sec.kind]; if (!p) return;
+    var on = l >= sec.l0 && (l < sec.l1 || sec === last);
+    var inn = ease((l - sec.l0) / 0.3), out = sec === last ? 1 : clamp((sec.l1 - l) / 0.25);
+    p.style.opacity = on ? Math.min(inn, out) : 0;
+    p.style.transform = 'translateY(' + (1 - inn) * 30 + 'px)';
+    var t = l - sec.l0;
+    if (sec.kind === 'form') {
+      p.querySelectorAll('.mu-frow').forEach(function (row, r) {
+        row.querySelectorAll('.mu-chip').forEach(function (c, i) {
+          var q = ease((t - 0.35 - i * 0.24 - r * 0.12) / 0.3);
+          c.style.transform = 'scaleX(' + q + ') scale(' + punch((t - 0.35 - i * 0.24 - r * 0.12 - 0.3) / 0.25) + ')';
+          c.style.opacity = q > 0 ? 1 : 0;
+        });
+      });
+    }
+    if (sec.kind === 'tape') {
+      p.querySelectorAll('.mu-trow').forEach(function (row, k) {
+        var q = ease((t - 0.6 - k * 0.55) / 0.5);
+        row.querySelectorAll('.mu-tb').forEach(function (bar) { bar.style.width = (bar.dataset.w * q) + 'px'; });
+        row.querySelectorAll('.mu-tv').forEach(function (v) { v.style.opacity = ease((t - 0.75 - k * 0.55) / 0.3); });
+        row.querySelector('.mu-tl').style.opacity = ease((t - 0.5 - k * 0.55) / 0.3);
+      });
+    }
+    if (sec.kind === 'pred') {
+      var q = ease((t - 0.4) / 1.3), pr = b.predictor;
+      var fa = p.querySelector('.mu-track i.a'), fh = p.querySelector('.mu-track i.h');
+      fa.style.width = (Number(pr.away) * q) + '%'; fh.style.width = (Number(pr.home) * q) + '%';
+      var ns = p.querySelectorAll('.mu-pn b');
+      [pr.away, pr.home].forEach(function (v, i) {
+        var n = Number(v);
+        ns[i].textContent = (q >= 1 ? v : (n * q).toFixed(1)) + '%';
+        ns[i].style.transform = 'scale(' + punch((t - 1.7) / 0.3) + ')'; ns[i].style.transformOrigin = i ? 'right bottom' : 'left bottom';
+      });
+    }
+  });
+}
+
 var ANIM = {
+  matchup: muAnim,
   winprob: wpAnim,
   hook: animHook, text: animSay,
   stat: function (b, el, l) {
