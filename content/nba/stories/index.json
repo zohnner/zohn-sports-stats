@@ -20,6 +20,29 @@
       "sport": "nba"
     },
     {
+      "slug": "2026-12-04-klay-thompson-passes-ray-allen-in-346-fewer-games",
+      "title": "Klay Thompson passed Ray Allen's 2,973 3-pointers in 346 fewer games",
+      "dek": "Thompson has made 40.9% of his career 3-point tries to Allen's 40.0%, and needed 152 fewer of them to get there.",
+      "date": "2026-12-04",
+      "season": 2027,
+      "hook": "Klay Thompson passes Ray Allen on the NBA's career 3-pointers list",
+      "hook_url": "https://www.espn.com/nba/story/_/id/50680914/klay-thompson-passes-ray-allen-3rd-career-3-pointers",
+      "teams": [
+        "MIA",
+        "WSH"
+      ],
+      "players": [
+        "6475",
+        "9",
+        "3975",
+        "3992",
+        "6606"
+      ],
+      "hero_stat": "2,975 3-pointers in 954 games; Ray Allen made 2,973 in 1,300",
+      "url": "/nba/stories/2026-12-04-klay-thompson-passes-ray-allen-in-346-fewer-games",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-04-thunder-3-9-allowing-116-since-8-2-start",
       "title": "The Thunder are 3-9 since an 8-2 start, allowing 12.0 more points a game",
       "dek": "Oklahoma City scores 113.0 a game in the slide, more than the 112.2 it scored while winning.",

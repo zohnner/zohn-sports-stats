@@ -1,0 +1,21 @@
+{
+  "story": "nba/2026-12-04-klay-thompson-passes-ray-allen-in-346-fewer-games",
+  "team": "MIA",
+  "teamName": "Miami Heat",
+  "name": "Klay Thompson",
+  "caption": "Klay Thompson passed Ray Allen on the NBA's career 3-point list with 2,975 to Allen's 2,973. Thompson needed 954 games. Allen played 1,300. Only Stephen Curry makes them faster.",
+  "hashtags": ["#KlayThompson", "#RayAllen", "#MiamiHeat", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Klay Thompson caught Ray Allen, and it took him *far fewer games*." },
+    { "type": "stat", "kicker": "Career 3-pointers made", "value": "2,975", "label": "Allen finished with 2,973" },
+    { "type": "stat", "kicker": "Games it took", "value": "954", "label": "Allen needed 1,300" },
+    { "type": "bars", "title": "Made 3-pointers per game, career", "rows": [
+      { "label": "Curry", "value": 3.98 },
+      { "label": "Thompson", "value": 3.12, "hi": true },
+      { "label": "Lillard", "value": 3.12 },
+      { "label": "Harden", "value": 2.78 },
+      { "label": "Allen", "value": 2.29 }
+    ] },
+    { "type": "text", "text": "This season in Miami he is making *3.8* a game." }
+  ]
+}
