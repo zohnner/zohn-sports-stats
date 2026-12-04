@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T07:30:55.151Z",
+  "ranAt": "2026-12-04T12:10:53.705Z",
   "dryRun": false,
-  "itemCount": 386,
+  "itemCount": 412,
   "watching": 35,
   "health": [
     {
@@ -121,52 +121,52 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|remarks|2026-12-04",
-      "firedAt": "2026-12-04T07:30:55.151Z",
+      "id": "pittsburgh-steelers|remarks|2026-12-04",
+      "firedAt": "2026-12-04T12:10:53.705Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
+        "name": "Pittsburgh Steelers",
         "kind": "team",
         "sport": "nfl",
-        "team": "KC",
+        "team": "PIT",
         "teamId": null
       },
       "event": "remarks",
-      "headline": "Justin Tucker hopes to win over Chiefs fans after hitting 3 FGs in debut vs. Rams",
+      "headline": "DK Metcalf shares cold response to Steelers replacing Aaron Rodgers with Mason Rudolph - Yardbarker",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T07:03:56.000Z",
+      "firstSeenAt": "2026-12-04T11:49:02.000Z",
       "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Justin Tucker hopes to win over Chiefs fans after hitting 3 FGs in debut vs. Rams",
-          "url": "https://www.espn.com/nfl/story/_/id/50682463/justin-tucker-debuts-3-fgs-hopes-win-chiefs-fans",
-          "at": "2026-12-04T07:03:56.000Z"
+          "family": "google_news",
+          "title": "DK Metcalf shares cold response to Steelers replacing Aaron Rodgers with Mason Rudolph - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQUXpGUnZfcEhFaUNpQVZEUS1UV0MtZElpLVpwdUVjeTFEaVNOdk1GUE1ZT0NOeGdBejF5LXNhTlZZVnVSM2JCQ180LU55UEJkc1ZPU2dWcVdlbXhNeUFoQUQ4NWotZGNSejhrN243ZnhyeU9DYlJ5QzVpN21rZnI5bDQ2SzRXVWpVMGVBcWp2dXNlV2Z0N2tnaDNZLXR2WnJXNW80UHBTZVJvSXFIZ0o0WV9tdE9mRmhuSzJKUC1JOE5pVUZJQ2VwZ3YzVkstRFdoRkxDTlM4cWVpM2xL?oc=5",
+          "at": "2026-12-04T11:49:02.000Z"
         },
         {
           "family": "google_news",
-          "title": "Kansas City Chiefs beat Los Angeles Rams 17-10 as Myles Garrett leaves game injured - Radio Royal",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPWGN5LUk0TDhFc1dSa05sSkpPRENBUHBGYWRXNTNta3BzUGxhWGtXek54WWxMRHhPLTRRazgyMTZHU1hXWk1wMThpb1oyQXRlZ3hCaktOWXBWWUpkT3RNZWdwX1pyandtRW1GZlhJcWdFVHVMc3pxUFJUNm8xeVJHb1V0UUhGOVFwVzBtbU5oX19xRTl5dVI0b3lmOVI0cUtjNjhJTTZZOU9ZSkw0VTQ5OXZTWWNoRDBXcXNkNkZ3TQ?oc=5",
-          "at": "2026-12-04T07:18:48.000Z"
+          "title": "Nick Wright thinks there’s only one way that Mike McCarthy now gets fired by the Steelers - HITC",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPSlhnMHgxc0lHN2FnS1lyNmFDTklJN2pBeldDcUYwMFRXVlZVZ2FrSEp1bHAydGpqdkRvQ25oNkFkRHFFN2hVaFlDNFQ4bWFoUWRQSlZvaWxqMnIyLS0yRFJ6TTJLWE1ZRE1LNHlzbGFFSG45MTd5bks4STMybm5IdlVzT2JwR2czRzYzNkxLTjlEbGllY0hSRmo1VnFGRjdCcGhOa1Z0cTNUbTJ1UThF?oc=5",
+          "at": "2026-12-04T11:50:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "\"Dumb as rocks\" \"Still crying\": NFL fans rip Chiefs DT Chris Jones for Joe Burrow jab ahead of Week 14 clash vs. Bengals - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPSllsQTNCQklRN2VZdkNEN3c4U1huZUVhNnRSREVxQ3hrWXJyQ2dzSXh2eFRtVkJCVF9KUXF4X3Badk1SZE43eDVsZlh2OGZDMkpDbTJtUGlCRkNVMFpMa3VHU3ZDRWthNklJUFFIMUZ2eEZqbWljWU0zZ1hORVZTS1hUZlFHc2dYV0lXNGRlWmpQcnduQkluUnNKN09PS3JtblJibk1TdlJGRXRONVpodlhBZWhSTC1XS1haRzJYSXc4eE1laExQdWxoMmp1TjVPRUpBV2pUeGI?oc=5",
-          "at": "2026-12-04T07:22:00.000Z"
+          "family": "yahoo",
+          "title": "Broncos OC Davis Webb: Bo Nix has to try to chase down players who intercept him",
+          "url": "https://sports.yahoo.com/nfl/articles/broncos-oc-davis-webb-bo-115844870.html",
+          "at": "2026-12-04T11:58:44.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs remarks",
-        "Kansas City Chiefs locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers remarks",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
