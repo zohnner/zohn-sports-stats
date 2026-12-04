@@ -1,0 +1,196 @@
+{
+ "facts": [
+  {
+   "key": "mia_w",
+   "value": 14,
+   "label": "Miami wins, now 14-7",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "mia_l",
+   "value": 7,
+   "label": "Miami losses, now 14-7",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "start_w",
+   "value": 0,
+   "label": "Miami wins in its first 4 games (0-4 start)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "start_g",
+   "value": 4,
+   "label": "Miami games in its 0-4 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "run_w",
+   "value": 14,
+   "label": "Miami wins in the 17 games since its 0-4 start (14-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "run_l",
+   "value": 3,
+   "label": "Miami losses in the 17 games since its 0-4 start (14-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "run_g",
+   "value": 17,
+   "label": "Miami games since its 0-4 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "bam_ppg_start",
+   "value": 11.8,
+   "label": "derived: Bam Adebayo points per game in the 0-4 start (47 in 4 games)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_pts_start",
+   "value": 47,
+   "label": "derived: Bam Adebayo total points in the 0-4 start",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_ppg_run",
+   "value": 20.7,
+   "label": "derived: Bam Adebayo points per game in the 17 games since (352 in 17)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_pts_run",
+   "value": 352,
+   "label": "derived: Bam Adebayo total points in the 17 games since the 0-4 start",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_fgm_start",
+   "value": 18,
+   "label": "derived: Bam Adebayo field goals made in the 0-4 start (18 of 45)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_fga_start",
+   "value": 45,
+   "label": "derived: Bam Adebayo field goals attempted in the 0-4 start",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_fgpct_start",
+   "value": 40,
+   "label": "derived: Bam Adebayo field goal percentage in the 0-4 start (18/45)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_fgm_run",
+   "value": 119,
+   "label": "derived: Bam Adebayo field goals made since the 0-4 start (119 of 220)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_fga_run",
+   "value": 220,
+   "label": "derived: Bam Adebayo field goals attempted since the 0-4 start",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_fgpct_run",
+   "value": 54.1,
+   "label": "derived: Bam Adebayo field goal percentage since the 0-4 start (119/220)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_20_run",
+   "value": 9,
+   "label": "derived: Bam Adebayo games of 20+ points in the 17 games since the 0-4 start",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_20_start",
+   "value": 1,
+   "label": "derived: Bam Adebayo games of 20+ points in the 0-4 start",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "bam_wsh",
+   "value": 23,
+   "label": "Bam Adebayo points vs Washington",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910086"
+  },
+  {
+   "key": "mia_wsh",
+   "value": 125,
+   "label": "Miami points vs Washington",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910086"
+  },
+  {
+   "key": "wsh_mia",
+   "value": 121,
+   "label": "Washington points at Miami",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910086"
+  },
+  {
+   "key": "mia_ppg_start",
+   "value": 109,
+   "label": "derived: Miami points per game in the 0-4 start (436 in 4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_ppg_run",
+   "value": 121.2,
+   "label": "derived: Miami points per game in the 17 games since (2,061 in 17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_ppg_gain",
+   "value": 12.2,
+   "label": "derived: rise in Miami points per game, 0-4 start to the 17 games since (121.2 - 109.0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "lg_ppg",
+   "value": 112.6,
+   "label": "derived: NBA average points per game, mean of all 30 teams avgPointsFor",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "klay_ppg_start",
+   "value": 9,
+   "label": "derived: Klay Thompson points per game in the 0-4 start (36 in 4)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "klay_ppg_run",
+   "value": 16.4,
+   "label": "derived: Klay Thompson points per game in his 16 games since the 0-4 start (262 in 16)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "klay_g_run",
+   "value": 16,
+   "label": "derived: Klay Thompson games played since the 0-4 start",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "gia_ppg_start",
+   "value": 28.5,
+   "label": "derived: Giannis Antetokounmpo points per game in the 0-4 start (114 in 4)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "gia_ppg_run",
+   "value": 28.4,
+   "label": "derived: Giannis Antetokounmpo points per game in his 16 games since (455 in 16)",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  },
+  {
+   "key": "threshold_20",
+   "value": 20,
+   "label": "derived: points threshold for counting Adebayo 20-point games",
+   "source": "ESPN box scores of all 21 Miami games (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=<id>, ids from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/mia/schedule?season=2027&seasontype=2)"
+  }
+ ]
+}

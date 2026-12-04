@@ -1,0 +1,18 @@
+{
+  "story": "nba/2026-12-04-thunder-3-9-allowing-116-since-8-2-start",
+  "team": "OKC",
+  "teamName": "Oklahoma City Thunder",
+  "caption": "The Oklahoma City Thunder are 3-9 since an 8-2 start. They score the same as before. They allow 116.2 a game, up from 104.2, against opponents who score less. What happened to that defense?",
+  "hashtags": ["#OKCThunder", "#BrooklynNets", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "The Thunder's offense is fine. The *defense* is gone." },
+    { "type": "stat", "kicker": "Since an 8-2 start", "value": "3-9", "label": "record" },
+    { "type": "bars", "title": "Points allowed per game", "rows": [
+      { "label": "8-2 start", "value": 104.2 },
+      { "label": "League average", "value": 112.6 },
+      { "label": "3-9 since", "value": 116.2, "hi": true }
+    ] },
+    { "type": "text", "text": "Points scored: 112.2 then, 113.0 now." },
+    { "type": "text", "text": "And the slide came against *lower-scoring* opponents." }
+  ]
+}

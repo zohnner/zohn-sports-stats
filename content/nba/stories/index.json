@@ -1,6 +1,42 @@
 {
   "stories": [
     {
+      "slug": "2026-12-04-adebayo-20-7-heat-14-3-since-0-4",
+      "title": "Bam Adebayo has scored 20.7 a game in Miami's 14-3 run since an 0-4 start",
+      "dek": "He averaged 11.8 on 40.0% shooting in those first 4 losses, and 54.1% since.",
+      "date": "2026-12-04",
+      "season": 2027,
+      "teams": [
+        "MIA",
+        "WSH"
+      ],
+      "players": [
+        "4066261",
+        "3032977",
+        "6475"
+      ],
+      "hero_stat": "20.7 points a game in the 17 games since Miami's 0-4 start, up from 11.8",
+      "url": "/nba/stories/2026-12-04-adebayo-20-7-heat-14-3-since-0-4",
+      "sport": "nba"
+    },
+    {
+      "slug": "2026-12-04-thunder-3-9-allowing-116-since-8-2-start",
+      "title": "The Thunder are 3-9 since an 8-2 start, allowing 12.0 more points a game",
+      "dek": "Oklahoma City scores 113.0 a game in the slide, more than the 112.2 it scored while winning.",
+      "date": "2026-12-04",
+      "season": 2027,
+      "teams": [
+        "OKC",
+        "BKN"
+      ],
+      "players": [
+        "4278104"
+      ],
+      "hero_stat": "116.2 points allowed a game in the 12 games since an 8-2 start, up from 104.2",
+      "url": "/nba/stories/2026-12-04-thunder-3-9-allowing-116-since-8-2-start",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-03-doncic-8-of-first-40-forty-point-games",
       "title": "Luka Doncic owns 8 of the NBA's first 40 games of 40 or more points",
       "dek": "His 45 points, 12 rebounds and 11 assists at New Orleans were the only 40-point triple-double in 27 triple-doubles so far.",
