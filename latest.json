@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T20:00:56.715Z",
+  "ranAt": "2026-12-04T20:11:10.807Z",
   "dryRun": false,
-  "itemCount": 479,
+  "itemCount": 446,
   "watching": 35,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -121,117 +121,92 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|injury|2026-12-04",
-      "firedAt": "2026-12-04T20:00:56.715Z",
-      "update": true,
+      "id": "pittsburgh-steelers|benched|2026-12-04",
+      "firedAt": "2026-12-04T20:11:10.807Z",
+      "update": false,
       "entity": {
-        "name": "Seattle Seahawks",
+        "name": "Pittsburgh Steelers",
         "kind": "team",
         "sport": "nfl",
-        "team": "SEA",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Seahawks QB Drew Lock to reportedly undergo season-ending elbow surgery",
+      "event": "benched",
+      "headline": "Michael Pittman: Nothing really different between Mason Rudolph and Aaron Rodgers",
       "sourceFamilies": [
-        "espn",
         "google_news",
         "shows",
         "yahoo"
       ],
-      "sourceCount": 4,
-      "mentionCount": 7,
+      "sourceCount": 3,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T19:38:17.000Z",
-      "score": 48,
+      "firstSeenAt": "2026-12-04T19:54:57.000Z",
+      "score": 34,
       "showUploads": [
         {
-          "show": "The Herd with Colin Cowherd",
-          "title": "NFL WEEK 13 PREDICTIONS: 49ers-Giants, Jags-Bears, Cowboys-Seahawks, Browns | Cowherd HERD Blazin’ 5",
-          "url": "https://www.youtube.com/watch?v=WlRb4wFJOqE",
+          "show": "The Rich Eisen Show",
+          "title": "What’s More Likely: Rich Eisen Talks Bears-Jags, Lions-Falcons, Vikings, Shedeur, JJ McCarthy & More",
+          "url": "https://www.youtube.com/watch?v=yeZaluiSVLU",
           "fullShow": false,
-          "namesEntity": true
+          "namesEntity": false
         }
       ],
       "sources": [
         {
           "family": "yahoo",
-          "title": "Seahawks QB Drew Lock to reportedly undergo season-ending elbow surgery",
-          "url": "https://sports.yahoo.com/nfl/article/seahawks-qb-drew-lock-to-reportedly-undergo-season-ending-elbow-surgery-193817989.html",
-          "at": "2026-12-04T19:38:17.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Seahawks QB Drew Lock to reportedly undergo season-ending elbow surgery - AOL.co.uk",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOc25Na3JNQ0RnVnhyS1k1a2RPZW5HNkliWnp6eHdsVGVNci1nc0NGWnlVMUVWeTF1NVN6TzRwbkFkcTNrdXlPd01sTWRwd0xfemtXaTRWZGhVNV9TeGI1d3NPdU0xUkRwLUczTnFiUTRfQ3k5Skd6T1pWSm93V0hRbF9sMlU?oc=5",
-          "at": "2026-12-04T19:38:17.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Sources: Seahawks QB Drew Lock to have elbow surgery, out for rest of 2026",
-          "url": "https://www.espn.com/nfl/story/_/id/50686168/sources-qb-drew-lock-elbow-surgery-season",
-          "at": "2026-12-04T19:41:50.000Z"
+          "title": "Michael Pittman: Nothing really different between Mason Rudolph and Aaron Rodgers",
+          "url": "https://sports.yahoo.com/nfl/articles/michael-pittman-nothing-really-different-195457594.html",
+          "at": "2026-12-04T19:54:57.000Z"
         },
         {
           "family": "shows",
-          "title": "NFL WEEK 13 PREDICTIONS: 49ers-Giants, Jags-Bears, Cowboys-Seahawks, Browns | Cowherd HERD Blazin’ 5",
-          "url": "https://www.youtube.com/watch?v=WlRb4wFJOqE",
-          "at": "2026-12-04T19:51:41.000Z"
+          "title": "What’s More Likely: Rich Eisen Talks Bears-Jags, Lions-Falcons, Vikings, Shedeur, JJ McCarthy & More",
+          "url": "https://www.youtube.com/watch?v=yeZaluiSVLU",
+          "at": "2026-12-04T20:00:06.000Z"
         },
         {
           "family": "google_news",
-          "title": "Seahawks news: Drew Lock gets season-ending elbow surgery update ahead of Cowboys game - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQblgxNjdkUW5ZMFlDZUNabnpQcVRnbTlBUUJITkRyZzR1aVM3LWpXMEJEMTFfTDQtd1RTZXFjcW1vdkZLZmFxdmJYcnY2a2YyS25ydm50czZVakZLcGZxTzZEU0lnZDduSjBJbkVmZUpKbkV6WGU0QmdXSVNySmJNUXdNZi1ob2lkS1YzUTRGZlRCdnd0ZFdLamJxcUc1Q2FHbzBMSnBpR3kwMWdhNlFLQkNXWWZ1aEp6Wnc?oc=5",
-          "at": "2026-12-04T19:53:01.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Drew Lock’s season-ending injury is bad news for Seahawks - The Big Lead",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNRVhxeUM0emdmU1Z3RzRfci1VRWRxRG5FSXhRcDBTOFZYU2VOVG4xeWNEd3htNUVZSklhS2RqU3RlakE4bE5qeWlfOWNSZEkwYnk3bml3QkItUkVIeDdQQjNmdmcwVWw3YXQ1T3AyM182SEhVRzExTXJpdGFkbGo3YnhB?oc=5",
-          "at": "2026-12-04T19:56:04.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Ex-Seahawks Star Delivers on TNF After Returning From Injury - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNR2hlckpETEZpMlVfUV9DTjR3Vm1BZmpJdzVYdFFvSVhZN1JvSGVBeUpRRGpkMkpSWVJHN3R5aUhoaUVqNnZHMTVsSk1iUWstZ1p2QmdYSUdfUF82cDBvTEpVbmw4STdWc3E1bE8tcHRBRWFzOGNVcEdjbWo3WmNDSmxZY1dJeFJ1NWwxRHMwaHRZWlk3VWd5YW1tdW5Pcmt6dFE?oc=5",
-          "at": "2026-12-04T19:56:37.000Z"
+          "title": "Steelers get another surprise injury update on key offensive weapon | See link below ⬇️ 📸 Bill Streicher, IMAGN IMAGES via Reuters Connect - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQbjZQNk1KRTEyaTRqLTM5Z3NGdTdkSDB1dzd4NjI1R19aRGpyMXdaWlpGM2dINnRuOWE2VU9SUXhtcGJuaXI4SEhxUl85WmRDc1JrUy1uQ1kxYkQ0VW5LbFNOc1M0c1B1bG9IOWwxUm0xMVRqMl9LVUxGeUxFanplTko5aUxWMmlpT244WHotME0wT3I1S0w2bktYOHBqcXhnWGgxcWpmbml0QmtrSHI0YV9wMEZ0TWdKbUdpbkRybnZVdGZtNkxZUUUyaXBnU3pIQkpKTlpScXhFS0U?oc=5",
+          "at": "2026-12-04T20:00:18.000Z"
         }
       ],
       "searchHints": [
-        "Seattle Seahawks press conference",
-        "Seattle Seahawks injury",
-        "Seattle Seahawks locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers benched",
+        "Pittsburgh Steelers locker room"
       ]
     },
     {
-      "id": "dallas-cowboys|injury|2026-12-04",
-      "firedAt": "2026-12-04T20:00:56.715Z",
+      "id": "aaron-rodgers|benched|2026-12-04",
+      "firedAt": "2026-12-04T20:11:10.807Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Seahawks news: Drew Lock gets season-ending elbow surgery update ahead of Cowboys game - ClutchPoints",
+      "event": "benched",
+      "headline": "Michael Pittman: Nothing really different between Mason Rudolph and Aaron Rodgers",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "shows",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-04T19:51:41.000Z",
-      "score": 24,
+      "score": 28,
       "showUploads": [
         {
           "show": "The Herd with Colin Cowherd",
           "title": "NFL WEEK 13 PREDICTIONS: 49ers-Giants, Jags-Bears, Cowboys-Seahawks, Browns | Cowherd HERD Blazin’ 5",
           "url": "https://www.youtube.com/watch?v=WlRb4wFJOqE",
           "fullShow": false,
-          "namesEntity": true
+          "namesEntity": false
         }
       ],
       "sources": [
@@ -242,22 +217,16 @@
           "at": "2026-12-04T19:51:41.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Jerry Jones Says Troy Aikman Interested in Cowboys Front Office: 'No Question' - Newsweek",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOUkR3U2RtQjNUOFRhVnRSakx3aXZ2dzRCSUQ0dG14b2VSMmFwVjVKTW5YUGZBZWw0eFF1ZEdRamxFS3pJTzd0RlY3NFRza1pXZEJMY0FWNU81dmR2eGtmbEVBQjhXSEltdWZpR3JXalpxdnlUUW9ERHhrblctQWptemFvSEJ1Z2VINlQ2NW5rU0piRzMydVhqenBQcTdLS0M4M1lfbUIxSzBlZw?oc=5",
-          "at": "2026-12-04T19:53:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Seahawks news: Drew Lock gets season-ending elbow surgery update ahead of Cowboys game - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQblgxNjdkUW5ZMFlDZUNabnpQcVRnbTlBUUJITkRyZzR1aVM3LWpXMEJEMTFfTDQtd1RTZXFjcW1vdkZLZmFxdmJYcnY2a2YyS25ydm50czZVakZLcGZxTzZEU0lnZDduSjBJbkVmZUpKbkV6WGU0QmdXSVNySmJNUXdNZi1ob2lkS1YzUTRGZlRCdnd0ZFdLamJxcUc1Q2FHbzBMSnBpR3kwMWdhNlFLQkNXWWZ1aEp6Wnc?oc=5",
-          "at": "2026-12-04T19:53:01.000Z"
+          "family": "yahoo",
+          "title": "Michael Pittman: Nothing really different between Mason Rudolph and Aaron Rodgers",
+          "url": "https://sports.yahoo.com/nfl/articles/michael-pittman-nothing-really-different-195457594.html",
+          "at": "2026-12-04T19:54:57.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers benched",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
