@@ -87,7 +87,7 @@ module.exports = {
         {
             id: 'nfl-summary',
             needs: 'final',
-            mirrors: 'js/nflLiveGame.js fetchNFLSummary',
+            mirrors: 'js/nflLiveGame.js fetchNFLSummary; tools/videos/winprob.cjs series (winprob video beats)',
             sources: [/sports\/football\/nfl\/summary/, /\/api\/nfl\?path=\/summary/],
             route: c => `/api/nfl?path=/summary&event=${c.finalId}`,
             paths: [
@@ -101,6 +101,10 @@ module.exports = {
                 'leaders[].leaders',
                 'drives.previous',
                 'winprobability[].homeWinPercentage',
+                'winprobability[].playId',
+                'drives.previous[].plays[].id',
+                'drives.previous[].plays[].period.number',
+                'drives.previous[].plays[].clock.displayValue',
             ],
             invariants: [L.exactCount('boxscore.teams', 2), L.minCount('drives.previous', 1)],
         },

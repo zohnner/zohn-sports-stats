@@ -1,6 +1,7 @@
 // Sound effects for a data video (D-241), synthesized from the plan's own
 // timings: a whoosh on each beat change, rising ticks while a number counts,
-// a low hit when it lands, a pluck per bar. Made from sine waves and seeded
+// a low hit when it lands, a pluck per bar, and for a win-probability line a
+// riser into each swing and a chord on the final. Made from sine waves and seeded
 // noise, so there is nothing to license and the same plan always sounds the
 // same. Kept quiet: the owner can still lay a TikTok sound over it.
 const RATE = 44100;
@@ -23,6 +24,16 @@ function soundEvents(plan) {
         }
         if (b.type === 'rank') add(s + 1.4, 'hit');
         if (b.type === 'bars') b.rows.forEach((r, i) => add(s + 0.4 + i * 0.22, r.hi ? 'hit' : 'pluck', i / Math.max(1, b.rows.length - 1)));
+        if (b.type === 'winprob' && b.chart) {
+            const tl = b.chart.timeline;
+            tl.arrive.forEach((at, i) => {
+                add(s + at - 0.5 - 0.55, 'riser', i / Math.max(1, tl.arrive.length - 1));
+                countUp(s + at - 0.5, s + at + 0.2);
+                add(s + at, 'hit');
+            });
+            add(s + tl.finalAt, 'hit');
+            add(s + tl.finalAt, 'chord');
+        }
         if (b.type === 'columns') b.points.forEach((pt, i) => add(s + 0.4 + i * 0.07, i === b.hi ? 'hit' : 'pluck', i / Math.max(1, b.points.length - 1)));
     });
     return ev.sort((a, b) => a.t - b.t);
@@ -49,6 +60,22 @@ function paint(buf, e, noise) {
             const f = 48 + 70 * Math.exp(-i / (0.04 * RATE));
             ph += 2 * Math.PI * f / RATE;
             put(i, 0.55 * Math.sin(ph) * Math.exp(-i / (0.09 * RATE)) + 0.12 * noise() * Math.exp(-i / (0.004 * RATE)));
+        }
+    } else if (e.kind === 'riser') {
+        // A quiet upward sweep into a swing: tension before the hit.
+        const n = Math.round(0.55 * RATE);
+        let ph = 0;
+        for (let i = 0; i < n; i++) {
+            const x = i / n, f = 220 + 520 * x * x + 120 * e.p;
+            ph += 2 * Math.PI * f / RATE;
+            put(i, 0.1 * x * x * Math.sin(ph) + 0.05 * x * x * noise());
+        }
+    } else if (e.kind === 'chord') {
+        // The final: an open fifth with a slow fade.
+        const n = Math.round(1.6 * RATE);
+        for (let i = 0; i < n; i++) {
+            const env = Math.min(1, i / (0.02 * RATE)) * Math.exp(-i / (0.6 * RATE));
+            put(i, 0.09 * env * (Math.sin(2 * Math.PI * 220 * i / RATE) + Math.sin(2 * Math.PI * 330 * i / RATE) + 0.5 * Math.sin(2 * Math.PI * 440 * i / RATE)));
         }
     } else if (e.kind === 'whoosh') {
         // Noise through a one-pole low-pass whose cutoff sweeps up then down.
