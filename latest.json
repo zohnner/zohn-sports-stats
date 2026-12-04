@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T20:30:58.336Z",
+  "ranAt": "2026-12-04T20:40:56.527Z",
   "dryRun": false,
-  "itemCount": 461,
+  "itemCount": 439,
   "watching": 35,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -121,46 +121,52 @@
   ],
   "candidates": [
     {
-      "id": "sam-darnold|injury|2026-12-04",
-      "firedAt": "2026-12-04T20:30:58.336Z",
+      "id": "joe-burrow|injury|2026-12-04",
+      "firedAt": "2026-12-04T20:40:56.527Z",
       "update": false,
       "entity": {
-        "name": "Sam Darnold",
+        "name": "Joe Burrow",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Drew Lock is out for the season, giving Sam Darnold a crucial Seahawks opportunity - CBS Sports",
+      "headline": "Bengals vs. Browns Injury Report: Joe Burrow, Tee Higgins, Demetrius Knight Jr. questionable - Cincy Jungle",
       "sourceFamilies": [
-        "cbs",
+        "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T20:15:49.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-04T20:16:23.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Drew Lock is out for the season, giving Sam Darnold a crucial Seahawks opportunity - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOSFhIWElhdTQ0dTRnaEJJUjdudlRud0FkbDExVkVzTTczM2dKRnJodGhkSFJrSEE2Zi1mN3NHU0x0NWxQRXRuY1diRnBrM05kQ0pVOHVSWVUwVkVFWmhadzI3b2RTVkdNOEVLeGNfdm9ETER4eFk5WWp3LUdqTmJrbzFoVHBtUndlM1dvOU9VejB5dWNQdnc?oc=5",
-          "at": "2026-12-04T20:15:49.000Z"
+          "title": "Bengals vs. Browns Injury Report: Joe Burrow, Tee Higgins, Demetrius Knight Jr. questionable - Cincy Jungle",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSzZYWXZuZ1J6eVBsYjQySHdPQkxWTTd6RGtrR3ZDeC0xY2lTVV9QbjZwNWR6OExfa1Q4NGk2OV9zWHc5SWlxdXZCSXZSY0d4alBRbmNLbkM2UDdUajlTOUFYUS1WM1lhTXNEd3ZtcEtMdWczOFZQdkRUaWdNSncwRTVuZzNNZFlWMGRqRjh5amtiNFVWS2U1aTVYZFZmX2pYRFhCM0ZHdW4xdzV6RkVWTmJOVnlrUVVmUmJrREh0WjQzMTdJ?oc=5",
+          "at": "2026-12-04T20:16:23.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Drew Lock is out for the season, giving Sam Darnold a crucial Seahawks opportunity",
-          "url": "https://www.cbssports.com/nfl/news/drew-lock-injury-out-for-season-sam-darnold-seahawks-qb/",
-          "at": "2026-12-04T20:15:49.000Z"
+          "family": "google_news",
+          "title": "James Rapien: No concern with Joe Burrow's injury; how weather is the equalizer in Browns-Bengals - Audacy",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZ3Rrc3VOcks1NEtLQ2tmMmZEQ1JURmFEZmM3N01DcjZfQVZDWWxqR3lnaXF6b19kVTFXRnhiMXNTMnFMZjhRV2dCS1ByYTdzU1BvSzhrZDNzNWp2dlYyWjRQODFPeDgta3BwWlhJVnhkV1JnYWgtNGN3MDQ2WDFscGVwWE9xUjA2MG42czZXVk9fc19FRVl5dU4zQ3dpeWxHR3VKT0dIX3NUcUN2LXBXLTcyaFdBNXhQZjZXZURhVTF6V0M4d3drMEd3aTZQNjVtTEVrOEJaS0I1UQ?oc=5",
+          "at": "2026-12-04T20:34:13.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Bengals' Taylor 'feels good' about QB Burrow, WR Higgins playing vs. Browns",
+          "url": "https://www.espn.com/nfl/story/_/id/50686423/bengals-taylor-feels-good-burrow-higgins-playing",
+          "at": "2026-12-04T20:36:42.000Z"
         }
       ],
       "searchHints": [
-        "Sam Darnold press conference",
-        "Sam Darnold injury",
-        "Sam Darnold locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow injury",
+        "Joe Burrow locker room"
       ]
     }
   ]
