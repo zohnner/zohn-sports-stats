@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T22:00:55.669Z",
+  "ranAt": "2026-12-04T23:40:53.790Z",
   "dryRun": false,
-  "itemCount": 460,
+  "itemCount": 424,
   "watching": 35,
   "health": [
     {
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "houston-texans|injury|2026-12-04",
-      "firedAt": "2026-12-04T22:00:55.669Z",
+      "id": "c-j-stroud|injury|2026-12-04",
+      "firedAt": "2026-12-04T23:40:53.790Z",
       "update": false,
       "entity": {
-        "name": "Houston Texans",
-        "kind": "team",
+        "name": "C.J. Stroud",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "HOU",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Texans Injury Report vs. Steelers: 5 Ruled Out, Marvin Harrison Jr. Update - Sports Illustrated",
+      "headline": "C.J. Stroud taken off the injury report for Week 13 - Yahoo",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T21:35:38.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-04T23:28:09.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Texans Injury Report vs. Steelers: 5 Ruled Out, Marvin Harrison Jr. Update - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcktYTUowem5CMTdTSkd5NmlnaElhOVBNSk1qdlN1aUxkamZqNHFRSEJYcE5JVTlYcUczOV9zQThqMUV1LUVleG53SnU3ZU11SURiT2o2TDQ3dFNiY0dWejRjOWg4c3c2NGFtbmc3WTNpNk1rVXc5c1JOdmNock5YWWhlQzZjaXd3VDRzM2laX1gzLWhqb210dGN6NFhkckVhSDdBRHlMLVk?oc=5",
-          "at": "2026-12-04T21:35:38.000Z"
+          "title": "C.J. Stroud taken off the injury report for Week 13 - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1IcmxlR3FNT2ZqRVlaUHZBSUpFTnpNZlFtSDYwbk9lQU81ODIwZEJWS2hUTk5heTBvNFdhdVlLbVZJV0lyZnUyRHU4NzF3ZGtlRS16d19pRlM4elRROVpLZFdma0dkX3JacVhaUk1LUGFCdUllbVFz?oc=5",
+          "at": "2026-12-04T23:28:09.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Texans rule out DE Danielle Hunter, WR Kayshon Boutte",
-          "url": "https://sports.yahoo.com/nfl/articles/texans-rule-danielle-hunter-wr-214502371.html",
-          "at": "2026-12-04T21:45:02.000Z"
+          "title": "C.J. Stroud taken off the injury report for Week 13",
+          "url": "https://sports.yahoo.com/nfl/articles/c-j-stroud-taken-off-232809705.html",
+          "at": "2026-12-04T23:28:09.000Z"
         }
       ],
       "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans injury",
-        "Houston Texans locker room"
+        "C.J. Stroud press conference",
+        "C.J. Stroud injury",
+        "C.J. Stroud locker room"
       ]
     }
   ]
