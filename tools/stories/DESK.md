@@ -1,6 +1,6 @@
 # SportStrata Story Desk — Run Book
 
-Cadence: daily 10:00 America/New_York
+Cadence: daily 02:00 and 10:00 America/New_York (cron 07:00 and 15:00 UTC, so 03:00 and 11:00 under daylight time)
 
 Standing instructions for the scheduled Claude Code story desk (D-230; primary writer since D-244). Read this file and `tools/stories/PLAYBOOK.md` from `origin/main` at the start of every run; if this file lacks the `Cadence:` line above, stop. Read `CLAUDE.md` too: its rules apply unchanged.
 
@@ -15,8 +15,9 @@ If Muse does run, its work still wins: this run never redoes, replaces or edits 
 
 | Time (ET) | What |
 |---|---|
+| **02:00** | **This run, overnight** (owner, 2026-12-03): catches primetime and late West Coast finals while they are still news, so their stories and videos are ready by morning |
 | 08:00 | Muse, when it runs |
-| **10:00** | **This run** |
+| **10:00** | **This run** (tops up each sport to its cap; the overnight run's stories already count) |
 | 10:17 | Video Render fallback run (renders anything merged since) |
 | 11:00 | Parity run |
 
