@@ -13,7 +13,10 @@
 // final, title?, moments:[{play, when, team, from, to, label}]} (a football
 // game's win-probability line, drawn from ESPN's own series at render time by
 // tools/videos/winprob.cjs, which refuses to render when the script disagrees
-// with the data). An outro (a short loop-back
+// with the data), matchup {event, away, home, kicker?, records, splits?,
+// form?, rows?, predictor?} (a pregame tale of the tape, checked against
+// ESPN's pregame summary by tools/videos/matchup.cjs; skipped after kickoff).
+// An outro (a short loop-back
 // to the hook frame, D-241) is always added. Optional script `name` is the tag
 // on the first frame and the cover; it falls back to the team name.
 // Wrap words in *asterisks* to draw them in the team color.
@@ -22,6 +25,7 @@ const path = require('node:path');
 const storyCore = require('../stories/story-core.cjs');
 const core = require('./video-core.cjs');
 const winprob = require('./winprob.cjs');
+const matchup = require('./matchup.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
 const INK = '#070b16';
@@ -148,6 +152,7 @@ function beatLength(b) {
         case 'bars': return clamp(2.6 + b.rows.length * 0.35, 3.2, 5.4);
         case 'columns': return clamp(2.8 + b.points.length * 0.16, 3.4, 5.6);
         case 'winprob': return winprob.beatSeconds(b.moments.length);
+        case 'matchup': return matchup.beatSeconds(b);
         case 'outro': return OUTRO_SEC;
         default: return 3;
     }
@@ -160,7 +165,8 @@ const CTA_SEC = 0.8;
 
 // ---- script validation
 const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 30, nameChars: 24 };
-const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'winprob'];
+const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'winprob', 'matchup'];
+const GAME_BEATS = ['winprob', 'matchup'];
 const WP_SPORTS = ['nfl', 'ncaaf'];
 const WHEN_RE = /^(?:Q[1-4]|OT|[2-9]OT) \d{1,2}:\d{2}$/;
 
@@ -220,6 +226,7 @@ function scriptShapeProblems(script) {
             if (b.hi !== undefined && (!Number.isInteger(b.hi) || !Array.isArray(b.points) || b.hi < 0 || b.hi >= b.points.length)) p.push(`${at}: hi must be a point index`);
         }
         if (b.type === 'winprob') p.push(...winprobShapeProblems(b, at, str));
+        if (b.type === 'matchup') p.push(...matchupShapeProblems(b, at, str));
     });
     return p;
 }
@@ -244,6 +251,31 @@ function winprobShapeProblems(b, at, str) {
         if (Number.isInteger(m.from) && Number.isInteger(m.to) && m.to <= m.from) p.push(`${mt}: to must be above from (the team that gained)`);
         if (!str(m.label, 6) || m.label.length > 28) p.push(`${mt}: label required, 6 words and 28 chars max`);
     });
+    return p;
+}
+
+const REC_RE = /^\d{1,2}-\d{1,2}(?:-\d{1,2})?$/;
+const STAT_VAL_RE = /^\d{1,3}(?:\.\d)?$/;
+function matchupShapeProblems(b, at, str) {
+    const p = [];
+    const abbr = v => typeof v === 'string' && /^[A-Z0-9]{2,5}$/.test(v);
+    const pair = (o, ok) => o && typeof o === 'object' && ok(o.away) && ok(o.home);
+    if (typeof b.event !== 'string' || !/^\d{6,12}$/.test(b.event)) p.push(`${at}: event is the ESPN event id as a string`);
+    if (!abbr(b.away) || !abbr(b.home) || b.away === b.home) p.push(`${at}: away and home are two team abbreviations`);
+    if (b.kicker !== undefined && (!str(b.kicker, LIMITS.kickerWords) || b.kicker.length > 34)) p.push(`${at}: kicker ${LIMITS.kickerWords} words and 34 chars max`);
+    const rec = v => typeof v === 'string' && REC_RE.test(v);
+    if (!pair(b.records, rec)) p.push(`${at}: records is {away, home}, each like "7-4"`);
+    if (b.splits !== undefined && !pair(b.splits, rec)) p.push(`${at}: splits is {away, home}: the away team's road record and the home team's home record`);
+    if (b.form !== undefined && !pair(b.form, v => typeof v === 'string' && /^[WLT]{5}$/.test(v))) p.push(`${at}: form is {away, home}, each 5 letters W/L/T, oldest first`);
+    if (b.rows !== undefined) {
+        if (!Array.isArray(b.rows) || b.rows.length < 1 || b.rows.length > 4) p.push(`${at}: 1-4 rows`);
+        else b.rows.forEach((r, j) => {
+            if (!r || !matchup.STATS[r.stat]) p.push(`${at}.rows[${j}]: stat must be one of ${Object.keys(matchup.STATS).join('/')}`);
+            else if (!pair(r, v => typeof v === 'string' && STAT_VAL_RE.test(v))) p.push(`${at}.rows[${j}]: away and home are values as ESPN shows them, like "21.9"`);
+        });
+    }
+    if (b.predictor !== undefined && !pair(b.predictor, v => typeof v === 'string' && STAT_VAL_RE.test(v) && Number(v) <= 100)) p.push(`${at}: predictor is {away, home}, ESPN's win chances like "52.8"`);
+    if (!b.form && !(b.rows && b.rows.length) && !b.predictor) p.push(`${at}: add at least one of form, rows, predictor`);
     return p;
 }
 
@@ -294,6 +326,11 @@ function scriptText(script) {
             add(String(b.final || '').split('-').join(' and '));
             for (const m of b.moments || []) { add(m.when); add(m.label); add(`${m.from}%`); add(`${m.to}%`); }
         }
+        if (b.type === 'matchup') {
+            for (const o of [b.records, b.splits]) if (o) { add(o.away); add(o.home); }
+            for (const r of b.rows || []) { add(r.away); add(r.home); }
+            if (b.predictor) { add(`${b.predictor.away}%`); add(`${b.predictor.home}%`); }
+        }
     }
     return parts.join('. ');
 }
@@ -306,7 +343,8 @@ const URL_RE = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:cc|com|net|org|io|co|tv|app|l
 function checkScript(script, storyText, factsDoc, sport) {
     const shape = scriptShapeProblems(script);
     if (shape.length) return shape;
-    if ((script.beats || []).some(b => b.type === 'winprob') && !WP_SPORTS.includes(sport)) return [`winprob beats are for ${WP_SPORTS.join('/')} only`];
+    const game = (script.beats || []).find(b => GAME_BEATS.includes(b.type));
+    if (game && !WP_SPORTS.includes(sport)) return [`${game.type} beats are for ${WP_SPORTS.join('/')} only`];
     if (URL_RE.test(scriptText(script))) return ['no links or web addresses in a video script: TikTok holds back posts that carry them'];
     const story = storyCore.parseStory(storyText);
     const found = storyCore.checkStory({ meta: story.meta, body: scriptText(script) }, factsDoc, '', sport)
@@ -351,8 +389,12 @@ function prepBeat(b) {
 
 // The number the hook teases while it is on screen: the first data beat's.
 function teaserFor(beats) {
-    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns', 'winprob'].includes(x.type));
+    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns', 'winprob', 'matchup'].includes(x.type));
     if (!b) return null;
+    if (b.type === 'matchup') {
+        if (b.predictor) return { display: displayValue(`${b.predictor.home}%`), label: `${b.home} win chance, ESPN` };
+        return { display: displayValue(b.records.home), label: `${b.home} hosts ${b.away}` };
+    }
     if (b.type === 'winprob') {
         const [as, hs] = b.final.split('-').map(Number);
         const [win, lose] = hs >= as ? [b.home, b.away] : [b.away, b.home];
@@ -386,7 +428,7 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const accent = tc ? readableAccent(tc.primary, tc.secondary) : readableAccent(meta.accent || ICE, null);
     const raw = script && script.beats ? script.beats : autoBeats(meta, body, teamName);
     const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
-    for (const b of beats) if (b.type === 'winprob') b.colors = matchupColors(sport, b.away, b.home, root);
+    for (const b of beats) if (GAME_BEATS.includes(b.type)) b.colors = matchupColors(sport, b.away, b.home, root);
     const id = `${sport}-${slug}`.slice(0, 97);
     // No URL anywhere in a TikTok post (D-233): TikTok holds back posts that
     // carry links. The end card points to the bio; /follow does the rest.

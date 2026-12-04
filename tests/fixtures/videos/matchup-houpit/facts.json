@@ -1,0 +1,112 @@
+{
+ "facts": [
+  {
+   "key": "hou_record_w",
+   "value": 5,
+   "label": "HOU record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_record_l",
+   "value": 6,
+   "label": "HOU record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_road_w",
+   "value": 3,
+   "label": "HOU road record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_road_l",
+   "value": 2,
+   "label": "HOU road record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_totalPointsPerGame",
+   "value": 25.9,
+   "label": "HOU points per game, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_totalPointsPerGameAllowed",
+   "value": 22.3,
+   "label": "HOU points allowed, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_rushingYardsPerGame",
+   "value": 93.4,
+   "label": "HOU rushing yards, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_passingYardsPerGame",
+   "value": 273.5,
+   "label": "HOU passing yards, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_espn_projection",
+   "value": 46.9,
+   "label": "HOU win chance, ESPN Matchup Predictor",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_record_w",
+   "value": 7,
+   "label": "PIT record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_record_l",
+   "value": 4,
+   "label": "PIT record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_home_w",
+   "value": 5,
+   "label": "PIT home record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_home_l",
+   "value": 0,
+   "label": "PIT home record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_totalPointsPerGame",
+   "value": 21.9,
+   "label": "PIT points per game, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_totalPointsPerGameAllowed",
+   "value": 18.7,
+   "label": "PIT points allowed, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_rushingYardsPerGame",
+   "value": 112.3,
+   "label": "PIT rushing yards, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_passingYardsPerGame",
+   "value": 216.8,
+   "label": "PIT passing yards, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_espn_projection",
+   "value": 52.8,
+   "label": "PIT win chance, ESPN Matchup Predictor",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  }
+ ]
+}

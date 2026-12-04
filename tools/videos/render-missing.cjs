@@ -168,6 +168,8 @@ async function main() {
             const meta = await uploadDir(dir, api, { adjust: m => keepOwnerFields(m, byId.get(s.id)) });
             uploaded.push(byId.has(s.id) ? { ...meta, rerender: true } : meta);
         } catch (e) {
+            // A pregame preview whose game has started is not made (matchup.cjs SkipError).
+            if (e && e.skip) { console.log(`::notice::${s.id}: ${e.message}`); continue; }
             failed++;
             console.error(`::error::${s.id}: ${e.message}`);
         }
