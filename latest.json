@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T20:40:56.527Z",
+  "ranAt": "2026-12-04T20:51:07.763Z",
   "dryRun": false,
-  "itemCount": 439,
+  "itemCount": 437,
   "watching": 35,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -121,52 +121,72 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-04",
-      "firedAt": "2026-12-04T20:40:56.527Z",
+      "id": "pittsburgh-steelers|injury|2026-12-04",
+      "firedAt": "2026-12-04T20:51:07.763Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Bengals vs. Browns Injury Report: Joe Burrow, Tee Higgins, Demetrius Knight Jr. questionable - Cincy Jungle",
+      "headline": "Steelers Injury Report: Two Offensive Playmakers in Question vs. Texans - Sports Illustrated",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T20:16:23.000Z",
-      "score": 23,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-04T20:30:31.000Z",
+      "score": 26,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Steelers Insider Gerry Dulac: Aaron Rodgers Overplayed His Hand in Pittsburgh | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=dSwV2EoxHM8",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Bengals vs. Browns Injury Report: Joe Burrow, Tee Higgins, Demetrius Knight Jr. questionable - Cincy Jungle",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPSzZYWXZuZ1J6eVBsYjQySHdPQkxWTTd6RGtrR3ZDeC0xY2lTVV9QbjZwNWR6OExfa1Q4NGk2OV9zWHc5SWlxdXZCSXZSY0d4alBRbmNLbkM2UDdUajlTOUFYUS1WM1lhTXNEd3ZtcEtMdWczOFZQdkRUaWdNSncwRTVuZzNNZFlWMGRqRjh5amtiNFVWS2U1aTVYZFZmX2pYRFhCM0ZHdW4xdzV6RkVWTmJOVnlrUVVmUmJrREh0WjQzMTdJ?oc=5",
-          "at": "2026-12-04T20:16:23.000Z"
+          "family": "shows",
+          "title": "Steelers Insider Gerry Dulac: Aaron Rodgers Overplayed His Hand in Pittsburgh | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=dSwV2EoxHM8",
+          "at": "2026-12-04T20:30:31.000Z"
         },
         {
           "family": "google_news",
-          "title": "James Rapien: No concern with Joe Burrow's injury; how weather is the equalizer in Browns-Bengals - Audacy",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOZ3Rrc3VOcks1NEtLQ2tmMmZEQ1JURmFEZmM3N01DcjZfQVZDWWxqR3lnaXF6b19kVTFXRnhiMXNTMnFMZjhRV2dCS1ByYTdzU1BvSzhrZDNzNWp2dlYyWjRQODFPeDgta3BwWlhJVnhkV1JnYWgtNGN3MDQ2WDFscGVwWE9xUjA2MG42czZXVk9fc19FRVl5dU4zQ3dpeWxHR3VKT0dIX3NUcUN2LXBXLTcyaFdBNXhQZjZXZURhVTF6V0M4d3drMEd3aTZQNjVtTEVrOEJaS0I1UQ?oc=5",
-          "at": "2026-12-04T20:34:13.000Z"
+          "title": "Steelers Injury Report: Two Offensive Playmakers in Question vs. Texans - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMGpJR25rbHhtTUwtUVVvVjJkUHJRdklQZTNJc24yZXJtalNHQUtsRWxOclQ1VS1kWjEtUmY2QkYxdnBMeTRRdHhIRFo2ajlzNzZYT0hZZEFyT21IU0lIdnhhUElMYmFmbHNSNFpnU2p3U293SjFzRTVRNWdUa2hfVXZwbGZXWENzbEFUdmRBR3d1ZWhXeXZPVFRoMU1UaGt4d21KZDIwYTJSRDZ6bHA3Mw?oc=5",
+          "at": "2026-12-04T20:31:27.000Z"
         },
         {
-          "family": "espn",
-          "title": "Bengals' Taylor 'feels good' about QB Burrow, WR Higgins playing vs. Browns",
-          "url": "https://www.espn.com/nfl/story/_/id/50686423/bengals-taylor-feels-good-burrow-higgins-playing",
-          "at": "2026-12-04T20:36:42.000Z"
+          "family": "google_news",
+          "title": "Injury Report Shows Steelers to Be Without LB Against Texans - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNT1ZWbll2LUF3bXhqVXFXU2VvUEZwTEhwYWRmMVJIOGRxQmliWm9rbE4yTE5yZUZqb3FOOHI3ZlRPTGM0TlhCa2xGZmxUU3dvelJfTEszaHkzQzBFLXhfMVEzcWpueTdOTFlWb0xEd055NmdhWVhRN19EVHFwS2I3bVlrRVJxcmR3QU5BdmRBWHZ0TGZYVG9lcGhseEFFS2JJbHpvVXFkb19kNy0yTm44?oc=5",
+          "at": "2026-12-04T20:31:34.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Injury Report Week 13: Two ruled out vs. Texans - Steel Curtain Network",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPME5CZTllNkJLUzd3RWpzNW1iZjdoYXkyYndPVzJiTXE0bWlCVzRUOExCX1ZCTnpTQ0JTQUJENzVlc21YalBzZ3ZLYVg0a1Q5ZUVRQTRlclVpeHZUXy1wVlNzTnpMV0tEYi1XQXN2cTZTQ3Q2QjA2S2lOZUVMbHRKeEk1anI2RkhTYzZpSW4wSFRwQVVnTlhrRVAzYi1JQlExUDk0NUdUUkh2QQ?oc=5",
+          "at": "2026-12-04T20:35:34.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Highsmith Returns as Steelers Release Injury Report - Audacy",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVzRZV2d1OUJTZXM5dVpnY0RYcGxkY2hmdlZhTExCaU1odWFzVl9ISE51TFFzZ1N6aFRfTGM4UFNkU251N3EtTnFjNFRSMXFmejJzenIzZkRMc2E1elpJY203eGFPQS1tSmtPOU9COFpkR0xYTUttRXFYdHZwUzE3RHNXYnBYamFPNEt6dnJnOFVkbExDWkJYam1JalBUOUVwMVdlNktEUDdjZ25ydkRHdw?oc=5",
+          "at": "2026-12-04T20:37:00.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow injury",
-        "Joe Burrow locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
