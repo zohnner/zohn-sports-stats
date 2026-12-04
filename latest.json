@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T17:20:56.181Z",
+  "ranAt": "2026-12-04T18:50:54.903Z",
   "dryRun": false,
-  "itemCount": 448,
+  "itemCount": 454,
   "watching": 35,
   "health": [
     {
@@ -121,94 +121,54 @@
   ],
   "candidates": [
     {
-      "id": "jalen-hurts|suspended|2026-12-04",
-      "firedAt": "2026-12-04T17:20:56.181Z",
+      "id": "aaron-rodgers|remarks|2026-12-04",
+      "firedAt": "2026-12-04T18:50:54.903Z",
       "update": false,
       "entity": {
-        "name": "Jalen Hurts",
+        "name": "Aaron Rodgers",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "suspended",
-      "headline": "NFL, players' union launch joint investigation into Jalen Hurts' blood clots - CBS News",
+      "event": "remarks",
+      "headline": "Steelers Insider Gerry Dulac on Pittsburgh’s On-Field Response after Rodgers Drama | Rich Eisen Show",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 10,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T17:00:39.000Z",
-      "score": 30,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-04T18:30:13.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Steelers Insider Gerry Dulac on Pittsburgh’s On-Field Response after Rodgers Drama | Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=7y5nWdFUWP4",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "NFL, players' union launch joint investigation into Jalen Hurts' blood clots - CBS News",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOdEwza0U3cFJ4cUpsbzB1eWE3dzB5bF9wUkNVSXVnX1JpYU9FVnE2ZVM3NUdmb09HMTFyaU5RNF9NX09QSGhFWkU5R0dBbm15WDl0QUdzM1h4Tmg5RFpHbmY0VFUtZVJCWGdTdWo2VlZDeEdhRk5heF9aVG9MTzV3RUpybWd5QlBhNzI4QXRWSjdScXlZcjg3a1ZTSkgxQQ?oc=5",
-          "at": "2026-12-04T17:00:39.000Z"
+          "family": "shows",
+          "title": "Steelers Insider Gerry Dulac on Pittsburgh’s On-Field Response after Rodgers Drama | Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=7y5nWdFUWP4",
+          "at": "2026-12-04T18:30:13.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jalen Hurts' blood clot treatment investigation announced by NFL, NFLPA - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNU0NDR3dqbm11aTNKRDlIeFFzNWFvY283NlpSUE1wXy05eWVJRnFEbHdsTkI0bWlkM1kwUGlrRl93MVA4XzZLWEhkYnNqcjlpYVVVQ29FUXVTU2UzWGNxNnpqT3NqMWZlaEFycm1IR0NUZTI2QjBHckljWmpWY1ZtdDRvMkVTZlk0c25NQXhB?oc=5",
-          "at": "2026-12-04T17:01:53.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Jalen Hurts' blood clot treatment investigation announced by NFL, NFLPA",
-          "url": "https://sports.yahoo.com/nfl/articles/jalen-hurts-blood-clot-treatment-170153756.html",
-          "at": "2026-12-04T17:01:53.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NFL, NFLPA launch joint investigation regarding Jalen Hurts’s medical diagnosis - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNU1pMWW1yeVpOaWFZYVJjeHVWMGlObkl4YVNaeFg0MEwzRWtSZWVwMmk1TWxnWkRKSEEzTzNCU3JBUnNhQUp1Ny1wZ01wYmkyWTJoY3ZvVzNHYmRSMmliWkZEZjM5UlBWWkdOLVpmUGFIeTZ1MzN2MzNSbDkyNTEwSTVHdy10TlpWcTRVMUxoV21paTFndUdob0hNWjk2RkNQbWQ2OWVSWlBnbFMyazFXZ1BwRE1fOGN3WDVpRW1KdHNlUGlOYjNYLWM4NzBwc0xHVWdFUmZ3?oc=5",
-          "at": "2026-12-04T17:03:18.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jalen Hurts' blood clot treatment investigation announced by NFL, NFLPA - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPWjJXQmtHZndhQnJCN1lxaWd2VkhwRE8tdmRLcHZQYjFhT0g4R3MxTkwzQlBZSUpQTWU3dWlNRUVBTUQtM1BfRTJqT0NLU21mZDlkWUptdVBsNlVvOW0yRUFmaTdKVXBtNnNxdUdrQzRQWXJ5ZGVPUkNGZUcyU2NtUDBjSXJQdmpyQTJUaVpIUlQtWkkzZ1JsNlJzX0tTbXgzRDhpU3dxbXVVOTZtYTdoQkdRSnhoU0NFMHBZbA?oc=5",
-          "at": "2026-12-04T17:04:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NFL and players' union launch independent investigation into handling of Jalen Hurts' diagnosis - FOX Sports",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOYU0yTFNVMmNTWlR2a0Vyemp1VmFHQWpGMmNGOUhlRlZtS0s5WEZ5RFJpVm9YN0ZpUFZ6VXp2VHBpYjFmdkNfc2NldC1oRXRMckljbjlpOTlKRTNuUUFtZjZYTFJDMFdBYnRSaWU3MDNCSGJhVnZQM0ttbWp0bVZGSUxwUDdMSGx5Q0VwY085OG9hdmZlZW0tX1BCeHVwdDVKaEU3ajZZb3AtSGQxZEFQSlVGdTh3TEJzamNJMVNJanRqbjBCMVRHem44Z1Y?oc=5",
-          "at": "2026-12-04T17:06:51.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles’ Jalen Hurts investigation begins. Here’s what NFL is examining - NJ.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVWVxQy1Ic25rMTlBV1N0a0ZMRWJxSm9qSW5RWEZQOUUzVjhINmpWLWRjalkwSVVDNWY4cTZDMllPN25GVlNfMFZqTHp0aXJOVzd3YlVSeEZkdVF5bTdXRkdCMUo0RmVnUkVIaHJEQ0sxVzB4X1preG93dzFrdi1yRXhPYjh6akVoc280aUpOQmRGd1JfanR2bkJQM2VXTlBCSm81WktQOUhVQQ?oc=5",
-          "at": "2026-12-04T17:11:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jalen Hurts' Injury, Blood Clots Subject of NFL & NFLPA Review, Will Examine Eagles QB's Diagnosis - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPSURkZGZyZkFQOU1nVGxsRFNqaFhUV0NHcEYyNnI0bW5mcGNXQUpWbjFOQTFOUEczYXE0MkJyUzRZTmlWVDVFQlY1bUVYWGZlLWNtaktna3FaODBLM0FpOWhfdFktbmVlaElnd0tGeEdQR0tEWWc2VWtjV1l2OXhCWHNJU0xmZUVQMXpXbjlzMTJTTlFpbkI1cHZnMnQ1SHlLVXlUeWhKWVBqZ2IyMjNnczVOVVFqUDZRVXRqMzBQRFluclRPTEkyY3lpZFYwbHM?oc=5",
-          "at": "2026-12-04T17:12:52.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NFLPA Says the Investigation into the Jalen Hurts Blood Clot Situation is Officially Official - Crossing Broad",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOQlNEMF9Xa2pfV085cjNBZVpQajBGMlJfQjZZLVYtSEo5b3didEwzbGtpU1k0eW5iSWtHVEFXTmhuS1ljTndhZWY4eDc5cjNqbVJXV2t2b0hxb0Y1UGZfRlZ0MmN5YnNfYXA1cUV0NzNLMGoyQV9xbWZaX21IQjY5WV9oU2VCanNLU0ZhbnhVeDN5S0JuODQ2QWhHUl9kRjdwSGxfUzR1d3pkeTgza0RaN01VenJURVRYQkRDLTNoSW1GZTZGdzF3QV9NV0trZXZEM0E?oc=5",
-          "at": "2026-12-04T17:15:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jalen Hurts Investigation: Doctors to Review London Flight - Baller Alert",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPbm9jS2l3d1F4OC1tMFdHOGlvSkpscnNncW9qU2d0dXpaVWRvQllpcG9yUlpNajlIQnd0aTFic2doN0xJc0s0UUZNcnVWd1RRLUtlVnpqeklKVWQwYkh3TmI5TGE2VDh5X1hVTHdJbzRnZ3oxd3ZqWERuRTlDNEktLUZ3?oc=5",
-          "at": "2026-12-04T17:17:06.000Z"
+          "title": "WWE Legend Kurt Angle Blasts Aaron Rodgers Over Ugly Steelers Exit - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOTlpUFlRc2VuRnltWWRYdEt0S2lvb1RFOG1lTVNXd1ZnOTZHSDJvT3B0U195WDQzTUFwZjJFWTBpb2lhbVhIdjd5T0EzX3dGQ09MZl9YaXpQc1BxT1RNTmxfdlloRk9UVGM3cWpnQTNSNlVDNFRZcU12ejVhcDVVa2R6NVRENjVHOXkzS3pDRWRieFA1ckhQc3d2bHdRZ2NsUldGTGRoMTJDYjg?oc=5",
+          "at": "2026-12-04T18:40:23.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Hurts press conference",
-        "Jalen Hurts suspended",
-        "Jalen Hurts locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers remarks",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
