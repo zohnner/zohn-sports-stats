@@ -262,8 +262,8 @@ async function openLiveGamePanel(gamePk, game, cardEl) {
 // openLiveGamePanel would unconditionally arm a 9s interval after the
 // first poll resolves, regardless of game state, which kept polling a
 // finished game forever and periodically flashed the status badge back to
-// "LIVE" (_updateBadge(panel,'live') runs unconditionally at the top of
-// every _doPoll, before the Final check) each time that interval fired.
+// "LIVE" each time that interval fired (_doPoll then stamped the badge Live
+// on every successful poll; it no longer does).
 function _lgShouldArmPolling(gamePk) {
     return _lgGamePk === String(gamePk)
         && _lgFeedCache?.gameData?.status?.abstractGameState !== 'Final';
@@ -309,9 +309,11 @@ async function _doPoll(gamePk) {
         if (!lsRes.ok) throw new Error(`Linescore ${lsRes.status}`);
         const ls = await lsRes.json();
 
+        // A recovered connection re-renders the header, which restores the real
+        // status pill; stamping "Live" here put it on final and pregame games.
+        if (_lgFailures >= 2) _lgLastState = null;
         _lgFailures = 0;
         _lgLastPollMs = Date.now();
-        _updateBadge(panel, 'live');
         _updatePollTimestamp('tick');
         if (!_lgTsInterval) _startTsInterval();
 
@@ -392,6 +394,52 @@ async function _doPoll(gamePk) {
     }
 }
 
+// The skeleton draws the header and linescore this game will have once the
+// feed lands, so nothing below them moves when it does (CLS was 0.46 on a
+// final game page: a "Live" header with an inning row, 86px, gave way to a
+// 67px final one while a 52px placeholder became a 96px linescore).
+function _lgSkeletonHeaderHtml(game) {
+    const state = game?.status?.abstractGameState || '';
+    const abbr  = side => _escHtml(game?.teams?.[side]?.team?.abbreviation || '');
+    const score = side => game?.teams?.[side]?.score ?? '—';
+    let pill;
+    if (state === 'Final')     pill = '<span class="hgc-pill hgc-pill--final gk-pill lg-status-badge">Final</span>';
+    else if (state === 'Live') pill = '<span class="hgc-pill hgc-pill--live gk-pill lg-status-badge">Live</span>';
+    else                       pill = '<span class="hgc-pill hgc-pill--sched gk-pill lg-status-badge">&nbsp;</span>';
+    const half = state === 'Live'
+        ? `<div class="lg-half-badge-row"><span class="lg-half-badge">${game?.linescore?.isTopInning ? '▲ TOP' : '▼ BOT'} ${_escHtml(_lgOrdinal(game?.linescore?.currentInning || '—'))}</span></div>`
+        : '';
+    return `
+            <button class="lg-close-btn" aria-label="Collapse game view">×</button>
+            <div class="lg-scoreline">
+                <span class="lg-abbr">${abbr('away')}</span>
+                <span class="lg-score">${score('away')}</span>
+                <span class="lg-sep">:</span>
+                <span class="lg-score">${score('home')}</span>
+                <span class="lg-abbr">${abbr('home')}</span>
+            </div>
+            ${half}
+            <div class="lg-meta-row">${pill}</div>`;
+}
+
+function _lgSkeletonLinescoreHtml(game) {
+    const ls = { innings: game?.linescore?.innings || [] };
+    return `<div class="skeleton-line lg-ls-skel" aria-hidden="true">${_buildLinescore(ls,
+        game?.teams?.away?.team?.abbreviation, game?.teams?.home?.team?.abbreviation)}</div>`;
+}
+
+// A cold load of /mlb/game/{pk} has no game in AppState; the edge snapshot
+// carries its state and abbreviations so the skeleton can draw the right header.
+function _lgStubFromSnapshot(el) {
+    const d = el?.dataset;
+    if (!d?.gameState) return {};
+    const team = (abbr, score) => ({ team: { abbreviation: abbr || '' }, score: score === '' || score == null ? undefined : Number(score) });
+    return {
+        status: { abstractGameState: d.gameState },
+        teams: { away: team(d.away, d.awayScore), home: team(d.home, d.homeScore) },
+    };
+}
+
 function _buildSkeletonPanel(game) {
     const panel = document.createElement('div');
     panel.className = 'lg-panel';
@@ -402,44 +450,19 @@ function _buildSkeletonPanel(game) {
     const hc = getMLBTeamColors(game?.teams?.home?.team?.abbreviation);
     panel.style.setProperty('--lg-team-color', hc?.primary || 'var(--accent)');
 
-    const hasScore  = game?.teams?.home?.score != null;
-    const homeScore = hasScore ? game.teams.home.score : '—';
-    const awayScore = hasScore ? game.teams.away.score : '—';
-    const homeAbbr  = game?.teams?.home?.team?.abbreviation || '???';
-    const awayAbbr  = game?.teams?.away?.team?.abbreviation || '???';
-    const half      = game?.linescore?.isTopInning ? '▲' : '▼';
-    const inning    = game?.linescore?.currentInning || '—';
-
     panel.innerHTML = `
-        <div class="lg-header">
-            <button class="lg-close-btn" aria-label="Collapse game view">×</button>
-            <div class="lg-scoreline">
-                <span class="lg-abbr">${_escHtml(awayAbbr)}</span>
-                <span class="lg-score">${awayScore}</span>
-                <span class="lg-sep">:</span>
-                <span class="lg-score">${homeScore}</span>
-                <span class="lg-abbr">${_escHtml(homeAbbr)}</span>
-            </div>
-            <div class="lg-half-badge-row">
-                <span class="lg-half-badge">${half}${inning}</span>
-            </div>
-            <div class="lg-meta-row">
-                <span class="hgc-pill hgc-pill--live gk-pill lg-status-badge">Live</span>
-            </div>
-        </div>
-        <div class="lg-linescore-wrap">
-            <div class="skeleton-line" style="height:36px;margin:0.5rem 0"></div>
-        </div>
+        <div class="lg-header">${_lgSkeletonHeaderHtml(game)}</div>
+        <div class="lg-linescore-wrap">${_lgSkeletonLinescoreHtml(game)}</div>
         <div class="lg-tab-col">
             <div class="gv-tabs lg-tabs" role="tablist">
-                <button class="gv-tab gv-tab--active" role="tab" id="lg-tab-live"     aria-selected="true"  aria-controls="lg-tabpanel" data-lg-tab="live">Live</button>
+                <button class="gv-tab gv-tab--active" role="tab" id="lg-tab-live"     aria-selected="true"  aria-controls="lg-tabpanel" data-lg-tab="live">${_lgLiveTabLabel(game?.status)}</button>
                 <button class="gv-tab" role="tab" id="lg-tab-pbp"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="pbp">Play-by-Play</button>
                 <button class="gv-tab" role="tab" id="lg-tab-box"      aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="box">Box Score</button>
                 <button class="gv-tab" role="tab" id="lg-tab-matchup"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="matchup">Matchup</button>
                 <button class="gv-tab" role="tab" id="lg-tab-statcast" aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="statcast">Statcast</button>
                 <button class="gv-tab" role="tab" id="lg-tab-bullpen"  aria-selected="false" aria-controls="lg-tabpanel" data-lg-tab="bullpen">Bullpen</button>
             </div>
-            <div class="lg-tab-content" role="tabpanel" id="lg-tabpanel" aria-labelledby="lg-tab-live">
+            <div class="lg-tab-content lg-tab-content--loading" role="tabpanel" id="lg-tabpanel" aria-labelledby="lg-tab-live">
                 <div class="skeleton-line" style="height:14px;margin:0.4rem 0;width:90%"></div>
                 <div class="skeleton-line" style="height:14px;margin:0.4rem 0;width:75%"></div>
                 <div class="skeleton-line" style="height:14px;margin:0.4rem 0;width:82%"></div>
@@ -607,6 +630,7 @@ function _renderPanel(panel, feed, gamePk) {
 
     const tabsEl    = panel.querySelector('.lg-tabs');
     const tabpanel  = panel.querySelector('.lg-tab-content');
+    tabpanel?.classList.remove('lg-tab-content--loading');
 
     if (isPreview) {
         // No plays/box score exist yet — show probable pitchers instead of
@@ -3192,10 +3216,7 @@ function _switchTab(panel, tabId, gamePk) {
 function _updateBadge(panel, state) {
     const badge = panel?.querySelector('.lg-status-badge');
     if (!badge) return;
-    if (state === 'live') {
-        badge.className = 'hgc-pill hgc-pill--live gk-pill lg-status-badge';
-        badge.innerHTML = 'Live';
-    } else if (state === 'reconnecting') {
+    if (state === 'reconnecting') {
         badge.className = 'hgc-pill hgc-pill--sched gk-pill lg-status-badge';
         badge.textContent = 'Reconnecting…';
     } else if (state === 'unavailable') {
@@ -3245,7 +3266,7 @@ function _showRetryBtn(panel) {
     btn.onclick = () => {
         btn.remove();
         _lgFailures = 0;
-        _updateBadge(panel, 'live');
+        _lgLastState = null;
         _doPoll(_lgGamePk);
     };
     panel.querySelector('.lg-meta-row')?.appendChild(btn);
@@ -3267,7 +3288,8 @@ function showMLBLiveGame(gamePk) {
     // for back-navigation and deep-link cases where mlbLiveGame may be stale.
     const game = AppState?.mlbLiveGame?.gamePk === gamePk
         ? AppState.mlbLiveGame
-        : (AppState.mlbGames || []).find(g => g.gamePk === gamePk) || {};
+        : (AppState.mlbGames || []).find(g => g.gamePk === gamePk)
+            || _lgStubFromSnapshot(document.querySelector('#playersGrid .ss-prerender[data-ss-pk="' + gamePk + '"]'));
 
     _lgGamePk     = String(gamePk);
     _lgFeedCache  = null;

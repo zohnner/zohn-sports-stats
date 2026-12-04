@@ -64,7 +64,7 @@ export async function onRequest(context) {
         });
 
         const snapshot =
-            `<section class="ss-prerender"><h1>${esc(aName)} @ ${esc(hName)}</h1>` +
+            `<section class="ss-prerender" data-ss-pk="${pk}" data-game-state="${esc(abs)}" data-away="${esc(away.team?.abbreviation || '')}" data-home="${esc(home.team?.abbreviation || '')}" data-away-score="${aScore ?? ''}" data-home-score="${hScore ?? ''}"><h1>${esc(aName)} @ ${esc(hName)}</h1>` +
             `<p>${esc(statusLabel)}${dateStr ? ' · ' + esc(dateStr) : ''}${venue ? ' · ' + esc(venue) : ''}</p>` +
             `<p>Live box score, scoring plays, and matchup analysis for ${esc(aName)} vs ${esc(hName)} on SportStrata — free, no login, no ads.</p></section>`;
 
