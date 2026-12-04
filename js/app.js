@@ -3357,7 +3357,11 @@ async function _loadMLBLandingSignature() {
             const color  = colors ? (typeof _barSafeTeamColor === 'function' ? _barSafeTeamColor(colors) : colors.primary) : 'var(--accent)';
             const logo  = (typeof getMLBTeamLogoUrl === 'function' && r.lead.teamId) ? getMLBTeamLogoUrl(r.lead.teamId) : '';
             const odds  = r.divOdds;
-            const pctW  = (odds != null) ? Math.max(4, Math.min(100, odds)) : 50;
+            // No odds (the sim only runs in the regular season): no bar, rather
+            // than a half-width one that reads as 50%.
+            const bar = (odds != null)
+                ? `<span class="pr-bar" style="--tc:${color}"><span class="pr-bar-fill" style="width:${Math.max(4, Math.min(100, odds))}%"></span></span>`
+                : '';
             const gapLbl = r.gb === 0 ? 'tied atop' : `+${r.gb} on ${_escHtml(r.second.teamAbbr)}`;
             const oddsBlock = (odds != null && typeof _oddsFmtPct === 'function')
                 ? `<span class="pr-odds-pct">${_oddsFmtPct(odds)}%</span><span class="pr-odds-lbl">div odds</span>` : '';
@@ -3365,7 +3369,7 @@ async function _loadMLBLandingSignature() {
                 <button class="pennant-race" onclick="navigateTo('mlb-standings')" title="${_escHtml(r.div)}: ${_escHtml(r.second.teamName)} ${r.gb} back — full odds on the standings page">
                     <span class="pr-div">${_escHtml(r.div)}</span>
                     <span class="pr-lead">${logo ? `<img class="pr-logo" src="${logo}" alt="" data-hide-on-error>` : ''}<strong>${_escHtml(r.lead.teamAbbr)}</strong></span>
-                    <span class="pr-bar" style="--tc:${color}"><span class="pr-bar-fill" style="width:${pctW}%"></span></span>
+                    ${bar}
                     <span class="pr-stat">${oddsBlock}<span class="pr-gap">${gapLbl}</span></span>
                 </button>`;
         }).join('');
@@ -3399,8 +3403,9 @@ async function _loadMLBLandingSignature() {
         }
 
         if (!pennantRows && !powerHtml) { host.remove(); return; }
+        const racing = typeof MLBSeason === 'undefined' || MLBSeason.phase() === 'regular';
         host.innerHTML = (pennantRows ? `<section class="sl-section">
-            <div class="sl-section-hdr"><span class="eyebrow">Pennant Races</span><button class="sl-section-link" onclick="navigateTo('mlb-standings')">All odds →</button></div>
+            <div class="sl-section-hdr"><span class="eyebrow">${racing ? 'Pennant Races' : 'Final division margins'}</span><button class="sl-section-link" onclick="navigateTo('mlb-standings')">${racing ? 'All odds →' : 'Final standings →'}</button></div>
             <div class="pennant-viz">${pennantRows}</div></section>` : '') + powerHtml;
     } catch (err) {
         Logger.warn('MLB landing signature module failed', err && err.message, 'APP');
