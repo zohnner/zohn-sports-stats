@@ -1,0 +1,18 @@
+{
+  "story": "nba/2026-12-04-adebayo-20-7-heat-14-3-since-0-4",
+  "team": "MIA",
+  "teamName": "Miami Heat",
+  "name": "Bam Adebayo",
+  "caption": "Bam Adebayo is scoring 20.7 a game in the Miami Heat's 14-3 run since an 0-4 start, up from 11.8. Giannis Antetokounmpo didn't change at all. Is Bam the reason Miami turned it around?",
+  "hashtags": ["#BamAdebayo", "#MiamiHeat", "#GiannisAntetokounmpo", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Miami's turnaround runs through *Bam*, not Giannis." },
+    { "type": "stat", "kicker": "Adebayo since the 0-4 start", "value": "20.7", "label": "points a game" },
+    { "type": "bars", "title": "Adebayo points per game", "rows": [
+      { "label": "0-4 start", "value": 11.8 },
+      { "label": "14-3 since", "value": 20.7, "hi": true }
+    ] },
+    { "type": "text", "text": "His shooting went from 40.0% to *54.1%*." },
+    { "type": "text", "text": "Giannis: 28.5 a game in the losses, 28.4 since." }
+  ]
+}
