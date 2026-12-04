@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T21:20:55.710Z",
+  "ranAt": "2026-12-04T22:00:55.669Z",
   "dryRun": false,
-  "itemCount": 469,
+  "itemCount": 460,
   "watching": 35,
   "health": [
     {
@@ -121,18 +121,18 @@
   ],
   "candidates": [
     {
-      "id": "justin-herbert|injury|2026-12-04",
-      "firedAt": "2026-12-04T21:20:55.710Z",
+      "id": "houston-texans|injury|2026-12-04",
+      "firedAt": "2026-12-04T22:00:55.669Z",
       "update": false,
       "entity": {
-        "name": "Justin Herbert",
-        "kind": "qb",
+        "name": "Houston Texans",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "HOU",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Chargers Injury Report: Justin Herbert questionable vs. Buccaneers - Bolts From The Blue",
+      "headline": "Texans Injury Report vs. Steelers: 5 Ruled Out, Marvin Harrison Jr. Update - Sports Illustrated",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -140,27 +140,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T21:04:20.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-04T21:35:38.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Chargers Injury Report: Justin Herbert questionable vs. Buccaneers - Bolts From The Blue",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUGtCZXE3WDZWOHBGNEtud25yLWMzZnZmb3hPdE94b041Qko1dmtMVGppb0I0eWRFZDdvX1RQNUE3VVdYODNMdDF5WFkxTXJxdjZlNXEtQlFieFZYaWJuUnp4UG1oeXBWUWJPcFBwZjBzdC1VTVl0MHlqSklwZ1Fya1RQRFdJUkJ2ek5uNDVPa3ZBcTdSNWotSGd1TkRCVGRROElERW5yS3Jxczc2N2V4NHZVa2VIanY2ZkxYSGpiaG1POHc0enh0ZkhPUQ?oc=5",
-          "at": "2026-12-04T21:04:20.000Z"
+          "title": "Texans Injury Report vs. Steelers: 5 Ruled Out, Marvin Harrison Jr. Update - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOcktYTUowem5CMTdTSkd5NmlnaElhOVBNSk1qdlN1aUxkamZqNHFRSEJYcE5JVTlYcUczOV9zQThqMUV1LUVleG53SnU3ZU11SURiT2o2TDQ3dFNiY0dWejRjOWg4c3c2NGFtbmc3WTNpNk1rVXc5c1JOdmNock5YWWhlQzZjaXd3VDRzM2laX1gzLWhqb210dGN6NFhkckVhSDdBRHlMLVk?oc=5",
+          "at": "2026-12-04T21:35:38.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Chargers Injury Report: Justin Herbert questionable vs. Buccaneers",
-          "url": "https://sports.yahoo.com/nfl/articles/chargers-injury-report-justin-herbert-210420214.html",
-          "at": "2026-12-04T21:04:20.000Z"
+          "title": "Texans rule out DE Danielle Hunter, WR Kayshon Boutte",
+          "url": "https://sports.yahoo.com/nfl/articles/texans-rule-danielle-hunter-wr-214502371.html",
+          "at": "2026-12-04T21:45:02.000Z"
         }
       ],
       "searchHints": [
-        "Justin Herbert press conference",
-        "Justin Herbert injury",
-        "Justin Herbert locker room"
+        "Houston Texans press conference",
+        "Houston Texans injury",
+        "Houston Texans locker room"
       ]
     }
   ]
