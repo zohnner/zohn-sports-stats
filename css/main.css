@@ -4711,6 +4711,17 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 .sl-primary { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
 .sl-rail { display: flex; flex-direction: column; gap: var(--space-6); min-width: 0; }
 @media (max-width: 960px) { .sl-layout { grid-template-columns: 1fr; gap: var(--space-6); } }
+/* Placeholders sized to what they hold (real heroes measured 252-298px
+   desktop, 399-422px phone; stories 199-307 / 355-391, 2026-12-03). */
+.sl-skel-spotlight { height: 270px; width: 100%; }
+.sl-skel-stories { height: 240px; width: 100%; }
+@media (max-width: 560px) {
+    .sl-skel-spotlight { height: 405px; }
+    .sl-skel-stories { height: 370px; }
+}
+/* While the primary column loads, the stacked rail waits below the fold
+   (js/app.js _slReleaseWhenSettled). */
+@media (max-width: 960px) { .sl-primary--loading { min-height: 100svh; } }
 
 /* Slim identity strip -- replaces the old centered icon/title/tagline/status
    .sl-hero block. One hero (the Spotlight game or, pre-season, the Signature
