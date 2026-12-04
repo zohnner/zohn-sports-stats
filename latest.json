@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T18:50:54.903Z",
+  "ranAt": "2026-12-04T19:10:56.225Z",
   "dryRun": false,
-  "itemCount": 454,
+  "itemCount": 462,
   "watching": 35,
   "health": [
     {
@@ -121,54 +121,67 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|remarks|2026-12-04",
-      "firedAt": "2026-12-04T18:50:54.903Z",
+      "id": "los-angeles-rams|trade|2026-12-04",
+      "firedAt": "2026-12-04T19:10:56.225Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
+        "name": "Los Angeles Rams",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "LAR",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Steelers Insider Gerry Dulac on Pittsburgh’s On-Field Response after Rodgers Drama | Rich Eisen Show",
+      "event": "trade",
+      "headline": "Has Myles Garrett trade grade turned sour?",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "shows",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T18:30:13.000Z",
-      "score": 28,
+      "firstSeenAt": "2026-12-04T18:55:14.000Z",
+      "score": 24,
       "showUploads": [
         {
           "show": "The Rich Eisen Show",
-          "title": "Steelers Insider Gerry Dulac on Pittsburgh’s On-Field Response after Rodgers Drama | Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=7y5nWdFUWP4",
+          "title": "Rich Eisen: What the Chiefs Proved in Their “Massive Win” vs the Rams to Kick of NFL Week 13",
+          "url": "https://www.youtube.com/watch?v=3IoKHZbkQKQ",
           "fullShow": false,
-          "namesEntity": false
+          "namesEntity": true
+        },
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "REACTION: Kansas City Chiefs = BEST TEAM in AFC + Bears, Rams, Texans | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=MNRB-CjbCOo",
+          "fullShow": false,
+          "namesEntity": true
         }
       ],
       "sources": [
         {
           "family": "shows",
-          "title": "Steelers Insider Gerry Dulac on Pittsburgh’s On-Field Response after Rodgers Drama | Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=7y5nWdFUWP4",
-          "at": "2026-12-04T18:30:13.000Z"
+          "title": "REACTION: Kansas City Chiefs = BEST TEAM in AFC + Bears, Rams, Texans | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=MNRB-CjbCOo",
+          "at": "2026-12-04T18:55:14.000Z"
         },
         {
-          "family": "google_news",
-          "title": "WWE Legend Kurt Angle Blasts Aaron Rodgers Over Ugly Steelers Exit - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQOTlpUFlRc2VuRnltWWRYdEt0S2lvb1RFOG1lTVNXd1ZnOTZHSDJvT3B0U195WDQzTUFwZjJFWTBpb2lhbVhIdjd5T0EzX3dGQ09MZl9YaXpQc1BxT1RNTmxfdlloRk9UVGM3cWpnQTNSNlVDNFRZcU12ejVhcDVVa2R6NVRENjVHOXkzS3pDRWRieFA1ckhQc3d2bHdRZ2NsUldGTGRoMTJDYjg?oc=5",
-          "at": "2026-12-04T18:40:23.000Z"
+          "family": "shows",
+          "title": "Rich Eisen: What the Chiefs Proved in Their “Massive Win” vs the Rams to Kick of NFL Week 13",
+          "url": "https://www.youtube.com/watch?v=3IoKHZbkQKQ",
+          "at": "2026-12-04T19:00:35.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Has Myles Garrett trade grade turned sour?",
+          "url": "https://sports.yahoo.com/nfl/articles/myles-garrett-trade-grade-turned-190337337.html",
+          "at": "2026-12-04T19:03:37.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers remarks",
-        "Aaron Rodgers locker room"
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams trade",
+        "Los Angeles Rams locker room"
       ]
     }
   ]
