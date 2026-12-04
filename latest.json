@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-04T20:51:07.763Z",
+  "ranAt": "2026-12-04T21:20:55.710Z",
   "dryRun": false,
-  "itemCount": 437,
+  "itemCount": 469,
   "watching": 35,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -121,72 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|injury|2026-12-04",
-      "firedAt": "2026-12-04T20:51:07.763Z",
+      "id": "justin-herbert|injury|2026-12-04",
+      "firedAt": "2026-12-04T21:20:55.710Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Justin Herbert",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Steelers Injury Report: Two Offensive Playmakers in Question vs. Texans - Sports Illustrated",
+      "headline": "Chargers Injury Report: Justin Herbert questionable vs. Buccaneers - Bolts From The Blue",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-04T20:30:31.000Z",
-      "score": 26,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Steelers Insider Gerry Dulac: Aaron Rodgers Overplayed His Hand in Pittsburgh | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=dSwV2EoxHM8",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-04T21:04:20.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Steelers Insider Gerry Dulac: Aaron Rodgers Overplayed His Hand in Pittsburgh | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=dSwV2EoxHM8",
-          "at": "2026-12-04T20:30:31.000Z"
+          "family": "google_news",
+          "title": "Chargers Injury Report: Justin Herbert questionable vs. Buccaneers - Bolts From The Blue",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPUGtCZXE3WDZWOHBGNEtud25yLWMzZnZmb3hPdE94b041Qko1dmtMVGppb0I0eWRFZDdvX1RQNUE3VVdYODNMdDF5WFkxTXJxdjZlNXEtQlFieFZYaWJuUnp4UG1oeXBWUWJPcFBwZjBzdC1VTVl0MHlqSklwZ1Fya1RQRFdJUkJ2ek5uNDVPa3ZBcTdSNWotSGd1TkRCVGRROElERW5yS3Jxczc2N2V4NHZVa2VIanY2ZkxYSGpiaG1POHc0enh0ZkhPUQ?oc=5",
+          "at": "2026-12-04T21:04:20.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Steelers Injury Report: Two Offensive Playmakers in Question vs. Texans - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMGpJR25rbHhtTUwtUVVvVjJkUHJRdklQZTNJc24yZXJtalNHQUtsRWxOclQ1VS1kWjEtUmY2QkYxdnBMeTRRdHhIRFo2ajlzNzZYT0hZZEFyT21IU0lIdnhhUElMYmFmbHNSNFpnU2p3U293SjFzRTVRNWdUa2hfVXZwbGZXWENzbEFUdmRBR3d1ZWhXeXZPVFRoMU1UaGt4d21KZDIwYTJSRDZ6bHA3Mw?oc=5",
-          "at": "2026-12-04T20:31:27.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Injury Report Shows Steelers to Be Without LB Against Texans - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNT1ZWbll2LUF3bXhqVXFXU2VvUEZwTEhwYWRmMVJIOGRxQmliWm9rbE4yTE5yZUZqb3FOOHI3ZlRPTGM0TlhCa2xGZmxUU3dvelJfTEszaHkzQzBFLXhfMVEzcWpueTdOTFlWb0xEd055NmdhWVhRN19EVHFwS2I3bVlrRVJxcmR3QU5BdmRBWHZ0TGZYVG9lcGhseEFFS2JJbHpvVXFkb19kNy0yTm44?oc=5",
-          "at": "2026-12-04T20:31:34.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Steelers Injury Report Week 13: Two ruled out vs. Texans - Steel Curtain Network",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPME5CZTllNkJLUzd3RWpzNW1iZjdoYXkyYndPVzJiTXE0bWlCVzRUOExCX1ZCTnpTQ0JTQUJENzVlc21YalBzZ3ZLYVg0a1Q5ZUVRQTRlclVpeHZUXy1wVlNzTnpMV0tEYi1XQXN2cTZTQ3Q2QjA2S2lOZUVMbHRKeEk1anI2RkhTYzZpSW4wSFRwQVVnTlhrRVAzYi1JQlExUDk0NUdUUkh2QQ?oc=5",
-          "at": "2026-12-04T20:35:34.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Highsmith Returns as Steelers Release Injury Report - Audacy",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPVzRZV2d1OUJTZXM5dVpnY0RYcGxkY2hmdlZhTExCaU1odWFzVl9ISE51TFFzZ1N6aFRfTGM4UFNkU251N3EtTnFjNFRSMXFmejJzenIzZkRMc2E1elpJY203eGFPQS1tSmtPOU9COFpkR0xYTUttRXFYdHZwUzE3RHNXYnBYamFPNEt6dnJnOFVkbExDWkJYam1JalBUOUVwMVdlNktEUDdjZ25ydkRHdw?oc=5",
-          "at": "2026-12-04T20:37:00.000Z"
+          "family": "yahoo",
+          "title": "Chargers Injury Report: Justin Herbert questionable vs. Buccaneers",
+          "url": "https://sports.yahoo.com/nfl/articles/chargers-injury-report-justin-herbert-210420214.html",
+          "at": "2026-12-04T21:04:20.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers injury",
-        "Pittsburgh Steelers locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert injury",
+        "Justin Herbert locker room"
       ]
     }
   ]
