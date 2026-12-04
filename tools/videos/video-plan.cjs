@@ -9,7 +9,11 @@
 //
 // Beat types: hook {text}, text {text}, stat {value, label?, kicker?},
 // rank {rank, of, label}, bars {title, rows:[{label, value, display?, hi?}]},
-// columns {title, points:[{label, value}], hi?}. An outro (a short loop-back
+// columns {title, points:[{label, value}], hi?}, winprob {event, away, home,
+// final, title?, moments:[{play, when, team, from, to, label}]} (a football
+// game's win-probability line, drawn from ESPN's own series at render time by
+// tools/videos/winprob.cjs, which refuses to render when the script disagrees
+// with the data). An outro (a short loop-back
 // to the hook frame, D-241) is always added. Optional script `name` is the tag
 // on the first frame and the cover; it falls back to the team name.
 // Wrap words in *asterisks* to draw them in the team color.
@@ -17,6 +21,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const storyCore = require('../stories/story-core.cjs');
 const core = require('./video-core.cjs');
+const winprob = require('./winprob.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
 const INK = '#070b16';
@@ -63,6 +68,28 @@ function readableAccent(primary, secondary) {
     return ICE;
 }
 const onAccent = hex => (luminance(hex) > 0.4 ? INK : '#ffffff');
+
+// Two team colors that each read on ink and read apart from each other (the
+// site's _matchupTeamColors rule): away yields first, to its secondary, then
+// a tint, then neutral.
+function oklab(hex) {
+    const lin = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255).map(v => (v <= 0.04045 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4)));
+    const l = Math.cbrt(0.4122214708 * lin[0] + 0.5363325363 * lin[1] + 0.0514459929 * lin[2]);
+    const m = Math.cbrt(0.2119034982 * lin[0] + 0.6806995451 * lin[1] + 0.1073969566 * lin[2]);
+    const s = Math.cbrt(0.0883024619 * lin[0] + 0.2817188376 * lin[1] + 0.6299787005 * lin[2]);
+    return [0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s, 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s];
+}
+const labDist = (a, b) => { const x = oklab(a), y = oklab(b); return Math.hypot(x[0] - y[0], x[1] - y[1], x[2] - y[2]); };
+const PAIR_MIN = 0.16;
+const NEUTRAL = '#c3cddc';
+function matchupColors(sport, away, home, root = ROOT) {
+    const tc = teamColors(sport, root);
+    const a = tc[away] || {}, h = tc[home] || {};
+    const homeC = readableAccent(h.primary, h.secondary);
+    const tries = [readableAccent(a.primary, a.secondary), a.secondary && readableAccent(a.secondary, null), a.primary && mixWhite(readableAccent(a.primary, null), 0.55), NEUTRAL];
+    const awayC = tries.find(c => c && contrast(c, INK) >= 4 && labDist(c, homeC) >= PAIR_MIN) || NEUTRAL;
+    return { away: { abbr: away, color: awayC, name: a.name || away }, home: { abbr: home, color: homeC, name: h.name || home } };
+}
 
 // ---- source line from the facts file's routes
 const SOURCE_LABELS = [
@@ -120,6 +147,7 @@ function beatLength(b) {
         case 'rank': return 3.8;
         case 'bars': return clamp(2.6 + b.rows.length * 0.35, 3.2, 5.4);
         case 'columns': return clamp(2.8 + b.points.length * 0.16, 3.4, 5.6);
+        case 'winprob': return winprob.beatSeconds(b.moments.length);
         case 'outro': return OUTRO_SEC;
         default: return 3;
     }
@@ -132,7 +160,9 @@ const CTA_SEC = 0.8;
 
 // ---- script validation
 const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 30, nameChars: 24 };
-const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns'];
+const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'winprob'];
+const WP_SPORTS = ['nfl', 'ncaaf'];
+const WHEN_RE = /^(?:Q[1-4]|OT|[2-9]OT) \d{1,2}:\d{2}$/;
 
 function scriptShapeProblems(script) {
     const p = [];
@@ -189,6 +219,30 @@ function scriptShapeProblems(script) {
             });
             if (b.hi !== undefined && (!Number.isInteger(b.hi) || !Array.isArray(b.points) || b.hi < 0 || b.hi >= b.points.length)) p.push(`${at}: hi must be a point index`);
         }
+        if (b.type === 'winprob') p.push(...winprobShapeProblems(b, at, str));
+    });
+    return p;
+}
+
+function winprobShapeProblems(b, at, str) {
+    const p = [];
+    const abbr = v => typeof v === 'string' && /^[A-Z0-9]{2,5}$/.test(v);
+    if (typeof b.event !== 'string' || !/^\d{6,12}$/.test(b.event)) p.push(`${at}: event is the ESPN event id as a string`);
+    if (!abbr(b.away) || !abbr(b.home) || b.away === b.home) p.push(`${at}: away and home are two team abbreviations`);
+    if (typeof b.final !== 'string' || !/^\d{1,3}-\d{1,3}$/.test(b.final)) p.push(`${at}: final is "away-home", like "10-13"`);
+    if (b.title !== undefined && !str(b.title, LIMITS.titleWords)) p.push(`${at}: title ${LIMITS.titleWords} words max`);
+    if (!Array.isArray(b.moments) || b.moments.length < 1 || b.moments.length > 4) { p.push(`${at}: 1-4 moments`); return p; }
+    const seen = new Set();
+    b.moments.forEach((m, j) => {
+        const mt = `${at}.moments[${j}]`;
+        if (!m || typeof m.play !== 'string' || !/^\d+$/.test(m.play)) { p.push(`${mt}: play is the ESPN play id as a string`); return; }
+        if (seen.has(m.play)) p.push(`${mt}: play ${m.play} is listed twice`);
+        seen.add(m.play);
+        if (typeof m.when !== 'string' || !WHEN_RE.test(m.when)) p.push(`${mt}: when is the quarter and clock, like "Q4 0:26"`);
+        if (m.team !== b.away && m.team !== b.home) p.push(`${mt}: team must be ${b.away} or ${b.home}`);
+        for (const k of ['from', 'to']) if (!Number.isInteger(m[k]) || m[k] < 0 || m[k] > 100) p.push(`${mt}: ${k} is a whole percent 0-100`);
+        if (Number.isInteger(m.from) && Number.isInteger(m.to) && m.to <= m.from) p.push(`${mt}: to must be above from (the team that gained)`);
+        if (!str(m.label, 6) || m.label.length > 28) p.push(`${mt}: label required, 6 words and 28 chars max`);
     });
     return p;
 }
@@ -236,6 +290,10 @@ function scriptText(script) {
         if (b.type === 'rank') { add(b.rank); add(b.of); }
         for (const r of b.rows || []) { add(r.label); add(r.display !== undefined ? r.display : r.value); }
         for (const r of b.points || []) add(r.value);
+        if (b.type === 'winprob') {
+            add(String(b.final || '').split('-').join(' and '));
+            for (const m of b.moments || []) { add(m.when); add(m.label); add(`${m.from}%`); add(`${m.to}%`); }
+        }
     }
     return parts.join('. ');
 }
@@ -248,6 +306,7 @@ const URL_RE = /https?:\/\/|www\.|\b[a-z0-9-]+\.(?:cc|com|net|org|io|co|tv|app|l
 function checkScript(script, storyText, factsDoc, sport) {
     const shape = scriptShapeProblems(script);
     if (shape.length) return shape;
+    if ((script.beats || []).some(b => b.type === 'winprob') && !WP_SPORTS.includes(sport)) return [`winprob beats are for ${WP_SPORTS.join('/')} only`];
     if (URL_RE.test(scriptText(script))) return ['no links or web addresses in a video script: TikTok holds back posts that carry them'];
     const story = storyCore.parseStory(storyText);
     const found = storyCore.checkStory({ meta: story.meta, body: scriptText(script) }, factsDoc, '', sport)
@@ -292,8 +351,13 @@ function prepBeat(b) {
 
 // The number the hook teases while it is on screen: the first data beat's.
 function teaserFor(beats) {
-    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns'].includes(x.type));
+    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns', 'winprob'].includes(x.type));
     if (!b) return null;
+    if (b.type === 'winprob') {
+        const [as, hs] = b.final.split('-').map(Number);
+        const [win, lose] = hs >= as ? [b.home, b.away] : [b.away, b.home];
+        return { display: displayValue(`${Math.max(as, hs)}-${Math.min(as, hs)}`), label: `${win} over ${lose}, final` };
+    }
     if (b.type === 'stat') return { display: b.display, label: b.display.count == null ? '' : (b.label || '') };
     if (b.type === 'rank') return { display: displayValue(`#${b.rank}`), label: `of ${b.of}` };
     if (b.type === 'bars') {
@@ -322,6 +386,7 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const accent = tc ? readableAccent(tc.primary, tc.secondary) : readableAccent(meta.accent || ICE, null);
     const raw = script && script.beats ? script.beats : autoBeats(meta, body, teamName);
     const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
+    for (const b of beats) if (b.type === 'winprob') b.colors = matchupColors(sport, b.away, b.home, root);
     const id = `${sport}-${slug}`.slice(0, 97);
     // No URL anywhere in a TikTok post (D-233): TikTok holds back posts that
     // carry links. The end card points to the bio; /follow does the rest.
@@ -374,5 +439,5 @@ function planForStory(sport, slug, root = ROOT) {
 module.exports = {
     LIMITS, teamColors, readableAccent, onAccent, contrast, sourceLine, displayValue, heroBeat,
     scriptShapeProblems, scriptText, checkScript, hashtagProblems, captionTags, MAX_TAGS, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
-    RECORD_RE, core, teaserFor, OUTRO_SEC, CTA_SEC,
+    RECORD_RE, core, teaserFor, OUTRO_SEC, CTA_SEC, matchupColors, labDist,
 };

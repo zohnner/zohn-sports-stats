@@ -2,6 +2,11 @@
 // Render one published story into a vertical 1080x1920 data video (D-225).
 //
 //   node tools/videos/render-story.cjs content/nfl/stories/2026-10-13-titans-fewest-points-scored.md [--out dir]
+//   node tools/videos/render-story.cjs --sample tests/fixtures/videos/winprob-kcbuf [--out dir]
+//
+// --sample renders a fixture (story.md, facts.json, script.json and, for a
+// winprob beat, the ESPN summary.json it draws) so a renderer PR always has a
+// win-probability video to watch. Fixtures are never published.
 //
 // Writes <out>/<id>/video.mp4, poster.jpg and meta.json. Needs ffmpeg on PATH
 // and Playwright's Chromium (npm i --no-save playwright && npx playwright install chromium).
@@ -15,6 +20,7 @@ const { pathToFileURL } = require('node:url');
 const storyCore = require('../stories/story-core.cjs');
 const videoPlan = require('./video-plan.cjs');
 const sound = require('./sound.cjs');
+const winprob = require('./winprob.cjs');
 
 const FPS = 30;
 const TEMPLATE = path.join(__dirname, 'template.html');
@@ -58,8 +64,23 @@ function coverTime(plan) {
     return +Math.min(hook.start + 1.9, hook.end - 0.2).toFixed(2);
 }
 
-async function render(file, outRoot, { log = console.log } = {}) {
-    const plan = planFor(file);
+async function render(file, outRoot, opts = {}) {
+    // A winprob beat draws ESPN's own series; this throws if the script disagrees with it.
+    return renderPlan(await winprob.hydrate(planFor(file)), outRoot, opts);
+}
+
+async function samplePlan(dir) {
+    const read = f => fs.readFileSync(path.join(dir, f), 'utf8');
+    const summaryFile = path.join(dir, 'summary.json');
+    const summary = fs.existsSync(summaryFile) ? JSON.parse(read('summary.json')) : null;
+    const plan = videoPlan.buildPlan({
+        sport: 'nfl', slug: `sample-${path.basename(dir)}`,
+        storyText: read('story.md'), factsDoc: JSON.parse(read('facts.json')), script: JSON.parse(read('script.json')),
+    });
+    return winprob.hydrate(plan, { fetchImpl: async () => ({ ok: true, json: async () => summary }) });
+}
+
+async function renderPlan(plan, outRoot, { log = console.log } = {}) {
     const dir = path.join(outRoot, plan.id);
     fs.mkdirSync(dir, { recursive: true });
     let chromium;
@@ -94,11 +115,13 @@ async function render(file, outRoot, { log = console.log } = {}) {
 
 if (require.main === module) {
     const args = process.argv.slice(2);
-    const file = args.find(a => !a.startsWith('--'));
-    const outIdx = args.indexOf('--out');
-    const out = outIdx >= 0 ? args[outIdx + 1] : path.join(__dirname, 'out');
-    if (!file) { console.error('usage: render-story.cjs <story.md> [--out dir]'); process.exitCode = 2; }
-    else render(file, out).catch(e => { console.error(e.message); process.exitCode = 1; });
+    const flag = n => { const i = args.indexOf(n); return i >= 0 ? args[i + 1] : null; };
+    const out = flag('--out') || path.join(__dirname, 'out');
+    const sample = flag('--sample');
+    const file = args.find((a, i) => !a.startsWith('--') && !['--out', '--sample'].includes(args[i - 1]));
+    const job = sample ? samplePlan(path.resolve(sample)).then(p => renderPlan(p, out)) : file ? render(file, out) : null;
+    if (!job) { console.error('usage: render-story.cjs <story.md> | --sample <fixture dir> [--out dir]'); process.exitCode = 2; }
+    else job.catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 
-module.exports = { render, planFor, coverTime };
+module.exports = { render, renderPlan, samplePlan, planFor, coverTime };

@@ -60,6 +60,29 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-setti
 .tease{display:flex;align-items:baseline;gap:22px;margin-top:56px;opacity:0}
 .tease .tn{font-size:150px;font-weight:700;letter-spacing:-.04em;line-height:.9;color:var(--accent);white-space:nowrap}
 .tease .tl{font-size:44px;font-weight:600;color:var(--muted);line-height:1.15}
+.beat--winprob{justify-content:flex-start}
+.wp-title{height:60px;font-size:46px;font-weight:700;letter-spacing:-.01em;line-height:60px;white-space:nowrap}
+.wp-chart{position:absolute;left:0;top:96px;width:840px;height:440px}
+.wp-chart svg{display:block;overflow:visible}
+.wp-q{position:absolute;left:0;top:546px;width:840px;display:flex;font-size:24px;font-weight:700;letter-spacing:.1em;color:var(--muted)}
+.wp-q span{text-align:center}
+.wp-card{position:absolute;left:0;top:600px;width:840px;height:176px}
+.wp-c{position:absolute;inset:0;opacity:0}
+.wp-meta{display:flex;align-items:center;gap:16px;height:44px;font-size:30px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.wp-disc{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;font-size:26px;font-weight:700;letter-spacing:0}
+.wp-lab{font-size:58px;font-weight:700;letter-spacing:-.02em;line-height:1;margin-top:14px;white-space:nowrap}
+.wp-pct{display:flex;align-items:baseline;gap:18px;margin-top:16px;font-size:30px;font-weight:700;letter-spacing:.06em;color:var(--muted)}
+.wp-pct b{font-size:62px;letter-spacing:-.03em;line-height:.9}
+.wp-pct .arr{font-size:44px;color:var(--muted)}
+.wp-vs{display:flex;align-items:center;gap:28px;height:176px;font-size:76px;font-weight:700;letter-spacing:-.02em}
+.wp-vs i{display:inline-block;width:26px;height:26px;border-radius:50%;margin-right:16px;vertical-align:middle}
+.wp-vs em{font-style:normal;font-size:40px;font-weight:600;color:var(--muted)}
+.wp-fin{display:flex;align-items:baseline;gap:30px;height:176px;padding-top:24px}
+.wp-fin .f{font-size:32px;font-weight:700;letter-spacing:.14em;color:var(--muted)}
+.wp-fin .s{display:flex;align-items:baseline;gap:18px;font-weight:700}
+.wp-fin .s span{font-size:46px;letter-spacing:.04em}
+.wp-fin .s b{font-size:120px;letter-spacing:-.04em;line-height:.9}
+.wp-fin .s.lose{color:var(--muted)}
 #cta{position:absolute;left:80px;right:160px;top:1200px;display:flex;align-items:center;gap:22px;opacity:0}
 #cta .u{padding:16px 26px;border-radius:12px;background:var(--accent);color:var(--on-accent);font-size:40px;font-weight:700;white-space:nowrap}
 #cta .h{font-size:36px;font-weight:600;color:var(--muted)}
@@ -92,6 +115,10 @@ function sayEl(text, size) {
 function sayFont(text, base) {
   var n = String(text).replace(/\*/g, '').length;
   return n <= 40 ? base : n <= 70 ? base * 0.82 : n <= 100 ? base * 0.7 : base * 0.6;
+}
+function onColor(hex) {
+  var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2] > 0.3 ? '#070b16' : '#ffffff';
 }
 function numFont(text) { var n = String(text).length; return n <= 3 ? 340 : n <= 5 ? 280 : n <= 7 ? 210 : 160; }
 
@@ -141,6 +168,82 @@ var BUILD = {
       c.appendChild(col); labs.appendChild(mk('span', null, p.label));
     });
     el.appendChild(c); el.appendChild(labs);
+  },
+  winprob: function (b, el) {
+    var C = b.chart, W = 840, H = 440, TOP = 30, PH = 380, NS = 'http://www.w3.org/2000/svg';
+    var col = b.colors, ink = '#070b16';
+    var X = function (t) { return t / C.len * W; }, Y = function (h) { return TOP + (1 - h) * PH; }, MID = Y(0.5);
+    var sv = function (tag, attrs, parent) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+    el.appendChild(mk('div', 'wp-title', b.title || 'How the game swung'));
+    var box = mk('div', 'wp-chart'); el.appendChild(box);
+    var svg = sv('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H }); box.appendChild(svg);
+    var id = 'wp' + Math.round(b.start * 100);
+    var defs = sv('defs', {}, svg);
+    var top = sv('clipPath', { id: id + 't' }, defs); sv('rect', { x: -40, y: -40, width: W + 80, height: MID + 40 }, top);
+    var bot = sv('clipPath', { id: id + 'b' }, defs); sv('rect', { x: -40, y: MID, width: W + 80, height: H }, bot);
+    [['h', col.home.color], ['a', col.away.color]].forEach(function (g) {
+      var lg = sv('linearGradient', { id: id + 'g' + g[0], x1: 0, y1: g[0] === 'h' ? 0 : 1, x2: 0, y2: g[0] === 'h' ? 1 : 0 }, defs);
+      sv('stop', { offset: 0, 'stop-color': g[1], 'stop-opacity': 0.42 }, lg);
+      sv('stop', { offset: 1, 'stop-color': g[1], 'stop-opacity': 0.04 }, lg);
+    });
+    var frame = sv('g', {}, svg);
+    sv('rect', { x: 0, y: 0, width: W, height: H, rx: 14, fill: '#0f182a', stroke: '#24324d', 'stroke-width': 2 }, frame);
+    var qs = [];
+    for (var p = 1; p <= C.periods; p++) { qs.push(p <= 4 ? 900 : 600); }
+    var acc = 0;
+    qs.slice(0, -1).forEach(function (sec) { acc += sec; sv('line', { x1: X(acc), x2: X(acc), y1: 10, y2: H - 10, stroke: '#24324d', 'stroke-width': 2 }, frame); });
+    sv('line', { x1: 0, x2: W, y1: MID, y2: MID, stroke: '#93a3bf', 'stroke-width': 2, 'stroke-dasharray': '10 12', opacity: 0.55 }, frame);
+    var lab = function (txt, x, y, fill, anchor) { var t = sv('text', { x: x, y: y, fill: fill, 'font-size': 24, 'font-weight': 700, 'letter-spacing': '2.4', 'text-anchor': anchor || 'start' }, frame); t.textContent = txt; return t; };
+    lab(col.home.abbr + ' WIN', 22, 40, col.home.color);
+    lab(col.away.abbr + ' WIN', 22, H - 20, col.away.color);
+    var areaT = sv('path', { fill: 'url(#' + id + 'gh)', 'clip-path': 'url(#' + id + 't)' }, svg);
+    var areaB = sv('path', { fill: 'url(#' + id + 'ga)', 'clip-path': 'url(#' + id + 'b)' }, svg);
+    var lineT = sv('path', { fill: 'none', stroke: col.home.color, 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'clip-path': 'url(#' + id + 't)' }, svg);
+    var lineB = sv('path', { fill: 'none', stroke: col.away.color, 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', 'clip-path': 'url(#' + id + 'b)' }, svg);
+    var flash = sv('line', { 'stroke-width': 14, 'stroke-linecap': 'round', opacity: 0 }, svg);
+    var scan = sv('line', { y1: 10, y2: H - 10, stroke: '#f2f6fc', 'stroke-width': 2, opacity: 0.12 }, svg);
+    var halo = sv('circle', { r: 26, opacity: 0.28 }, svg);
+    var head = sv('circle', { r: 11, fill: '#f2f6fc', stroke: ink, 'stroke-width': 3 }, svg);
+    var marks = C.moments.map(function (m) {
+      var c = m.home ? col.home.color : col.away.color, x = X(C.curve[m.ci].t), y = Y(C.curve[m.ci].h);
+      var g = sv('g', { opacity: 0 }, svg);
+      var ring = sv('circle', { cx: x, cy: y, r: 22, fill: 'none', stroke: c, 'stroke-width': 4 }, g);
+      var dot = sv('g', {}, g);
+      sv('circle', { cx: x, cy: y, r: 22, fill: c, stroke: ink, 'stroke-width': 4 }, dot);
+      var n = sv('text', { x: x, y: y + 9, 'text-anchor': 'middle', 'font-size': 26, 'font-weight': 700, fill: onColor(c) }, dot); n.textContent = m.n;
+      return { g: g, ring: ring, dot: dot, x: x, y: y, c: c };
+    });
+    var qrow = mk('div', 'wp-q');
+    qs.forEach(function (sec, i) { var s = mk('span', null, i < 4 ? 'Q' + (i + 1) : i === 4 ? 'OT' : (i - 3) + 'OT'); s.style.width = (X(sec)) + 'px'; qrow.appendChild(s); });
+    el.appendChild(qrow);
+    var card = mk('div', 'wp-card'); el.appendChild(card);
+    var vs = mk('div', 'wp-c wp-vs');
+    var side = function (t) { var s = mk('span'); var d = mk('i'); d.style.background = t.color; s.appendChild(d); s.appendChild(document.createTextNode(t.abbr)); return s; };
+    vs.appendChild(side(col.away)); vs.appendChild(mk('em', null, 'at')); vs.appendChild(side(col.home));
+    card.appendChild(vs);
+    var cards = C.moments.map(function (m) {
+      var c = m.home ? col.home.color : col.away.color, e = mk('div', 'wp-c');
+      var meta = mk('div', 'wp-meta'), disc = mk('span', 'wp-disc', String(m.n));
+      disc.style.background = c; disc.style.color = onColor(c);
+      meta.appendChild(disc); meta.appendChild(mk('span', null, m.when));
+      e.appendChild(meta);
+      e.appendChild(mk('div', 'wp-lab', m.label));
+      var pct = mk('div', 'wp-pct'), who = mk('span', null, m.team); who.style.color = c;
+      var from = mk('b', null, m.from + '%'), to = mk('b', null, m.to + '%'); from.style.color = 'var(--muted)'; to.style.color = c;
+      pct.appendChild(who); pct.appendChild(from); pct.appendChild(mk('span', 'arr', '→')); pct.appendChild(to);
+      e.appendChild(pct); card.appendChild(e);
+      return { el: e, to: to, m: m };
+    });
+    var fin = mk('div', 'wp-c wp-fin'), sc = String(b.final).split('-');
+    fin.appendChild(mk('span', 'f', 'FINAL'));
+    [[col.away, sc[0]], [col.home, sc[1]]].forEach(function (x, i) {
+      var won = Number(sc[i]) > Number(sc[1 - i]), s = mk('div', 's' + (won ? '' : ' lose'));
+      var a = mk('span', null, x[0].abbr), n = mk('b', null, x[1]);
+      if (won) { a.style.color = x[0].color; n.style.color = x[0].color; }
+      s.appendChild(a); s.appendChild(n); fin.appendChild(s);
+    });
+    card.appendChild(fin);
+    el._wp = { C: C, X: X, Y: Y, MID: MID, frame: frame, areaT: areaT, areaB: areaB, lineT: lineT, lineB: lineB, flash: flash, marks: marks, scan: scan, halo: halo, head: head, qrow: qrow, vs: vs, cards: cards, fin: fin, col: col };
   },
   // The loop-back: the hook as frame 0 shows it, so the replay starts clean.
   outro: function (b, el) { BUILD.hook(P.beats[0], el); },
@@ -192,7 +295,83 @@ function animHook(b, el, l) {
   n.style.transformOrigin = 'left bottom';
 }
 
+// Where the line's tip is at beat-local time l: a float index into the curve.
+function wpTip(C, l) {
+  var keys = C.timeline.keys, cv = C.curve;
+  if (l < keys[0].l0) return 0;
+  for (var i = 0; i < keys.length; i++) {
+    var k = keys[i];
+    if (l >= k.l1 && i < keys.length - 1) continue;
+    var p = clamp((l - k.l0) / (k.l1 - k.l0));
+    if (k.kind === 'hold') return k.u1;
+    if (k.kind === 'jump') return k.u0 + (k.u1 - k.u0) * ease(p);
+    var t0 = cv[Math.floor(k.u0)].t, g = t0 + (cv[k.u1].t - t0) * p;
+    for (var j = Math.floor(k.u0); j < k.u1; j++) {
+      if (cv[j + 1].t >= g) { var span = cv[j + 1].t - cv[j].t; return j + (span > 0 ? (g - cv[j].t) / span : 1); }
+    }
+    return k.u1;
+  }
+  return cv.length - 1;
+}
+
+function wpAnim(b, el, l) {
+  var w = el._wp, C = w.C, cv = C.curve, tl = C.timeline;
+  var intro = ease(l / 0.5);
+  w.frame.style.opacity = intro; w.qrow.style.opacity = intro;
+  var u = wpTip(C, l), n = Math.floor(u), f = u - n, pts = [];
+  for (var i = 0; i <= n; i++) pts.push([w.X(cv[i].t), w.Y(cv[i].h)]);
+  if (n + 1 < cv.length && f > 0) {
+    var a = cv[n], c = cv[n + 1];
+    pts.push([w.X(a.t + (c.t - a.t) * f), w.Y(a.h + (c.h - a.h) * f)]);
+  }
+  var d = pts.map(function (p, i) { return (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join('');
+  var tip = pts[pts.length - 1];
+  var area = d + 'L' + tip[0].toFixed(1) + ' ' + w.MID + 'L0 ' + w.MID + 'Z';
+  var vis = l >= tl.keys[0].l0 - 0.2 ? 1 : 0;
+  [w.lineT, w.lineB].forEach(function (e) { e.setAttribute('d', d); e.style.opacity = vis; });
+  [w.areaT, w.areaB].forEach(function (e) { e.setAttribute('d', area); e.style.opacity = vis; });
+  var hNow = 1 - (tip[1] - 30) / 380, lead = hNow >= 0.5 ? w.col.home.color : w.col.away.color;
+  w.head.setAttribute('cx', tip[0]); w.head.setAttribute('cy', tip[1]); w.head.style.opacity = vis * intro;
+  w.halo.setAttribute('cx', tip[0]); w.halo.setAttribute('cy', tip[1]); w.halo.setAttribute('fill', lead);
+  w.halo.setAttribute('r', 24 + Math.sin(l * 7) * 4); w.halo.style.opacity = 0.3 * vis * intro;
+  w.scan.setAttribute('x1', tip[0]); w.scan.setAttribute('x2', tip[0]); w.scan.style.opacity = 0.12 * vis * (l < tl.finalAt ? 1 : clamp(1 - (l - tl.finalAt) / 0.4));
+  // The swing: a bright stroke on the jump, fading through the hold.
+  var flashOn = 0;
+  C.moments.forEach(function (m, k) {
+    var mk_ = w.marks[k], at = tl.arrive[k], j0 = at - 0.5;
+    if (l >= j0 && l < at + 1.0) {
+      var p0 = cv[m.cp], p1 = cv[m.ci];
+      w.flash.setAttribute('x1', w.X(p0.t)); w.flash.setAttribute('y1', w.Y(p0.h));
+      w.flash.setAttribute('x2', tip[0]); w.flash.setAttribute('y2', l < at ? tip[1] : w.Y(p1.h));
+      w.flash.setAttribute('stroke', mk_.c);
+      flashOn = (l < at ? 0.55 : 0.55 * clamp(1 - (l - at) / 1.0));
+    }
+    var p = clamp((l - at) / 0.28);
+    mk_.g.style.opacity = l >= at ? 1 : 0;
+    var s = l < at ? 0 : p < 1 ? 1.35 * ease(p) : 1 + 0.35 * clamp(1 - (l - at - 0.28) / 0.3);
+    mk_.dot.setAttribute('transform', 'translate(' + mk_.x + ' ' + mk_.y + ') scale(' + s + ') translate(' + (-mk_.x) + ' ' + (-mk_.y) + ')');
+    var rp = clamp((l - at) / 0.8);
+    mk_.ring.setAttribute('r', 22 + 60 * ease(rp)); mk_.ring.style.opacity = l >= at ? 0.7 * (1 - rp) : 0;
+  });
+  w.flash.style.opacity = flashOn;
+  // The card: the matchup, then each moment from the start of its swing, then the final.
+  var active = -1;
+  C.moments.forEach(function (m, k) { if (l >= tl.arrive[k] - 0.5) active = k; });
+  var showFin = l >= tl.finalAt;
+  var fade = function (e, from, on) { var q = on ? ease((l - from) / 0.3) : 0; e.style.opacity = q; e.style.transform = 'translateY(' + (1 - q) * 22 + 'px)'; };
+  fade(w.vs, 0.2, active < 0 && !showFin);
+  w.cards.forEach(function (c, k) {
+    var from = tl.arrive[k] - 0.5;
+    fade(c.el, from, k === active && !showFin);
+    var cp = ease((l - from) / 0.7);
+    c.to.textContent = Math.round(c.m.from + (c.m.to - c.m.from) * cp) + '%';
+    c.to.style.transform = 'scale(' + punch((l - from - 0.7) / 0.3) + ')'; c.to.style.transformOrigin = 'left bottom'; c.to.style.display = 'inline-block';
+  });
+  fade(w.fin, tl.finalAt, showFin);
+}
+
 var ANIM = {
+  winprob: wpAnim,
   hook: animHook, text: animSay,
   stat: function (b, el, l) {
     var k = $('.kicker', el), n = $('.num', el), lab = $('.label', el);

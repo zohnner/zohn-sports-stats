@@ -314,6 +314,15 @@ The caption is what TikTok search reads and what shows under the video before "m
 - **`hashtags`: up to 4**, each `#` and letters/digits only. The league tag (`#NBA`, `#NFL`, `#CollegeBasketball`, …) is added first for you, and TikTok allows 5 a post. Use them for: the subject team and the opponent by full name (`#MilwaukeeBucks`, `#TexasLonghorns`), the player by full name when the story is about one (`#LeBronJames`), and at most one topic tag that matches the angle (`#NBAStats`, `#FantasyFootball` for a running back or receiver story, `#CollegeHoops`). Never `#fyp`, `#foryou`, `#viral` or `#sportstrata`: they say nothing about the video, and the checker refuses them.
 - **A story that already has a video but no script** can still get a caption: a script with only `story`, `caption` and `hashtags` (no `beats`) changes the caption in place without re-rendering anything. Editing only the caption or hashtags of a full script doesn't re-render either.
 
+### Primetime postgame: the win-probability beat (2026-12-03)
+
+For an NFL or college football game that swung (a single play moved one side's win probability 15 points or more), a script can carry one `winprob` beat: the game's whole win-probability line drawn from ESPN's own series, stopping on up to 4 numbered moments, ending on the final score. Reference: `tests/fixtures/videos/winprob-kcbuf/` (KC at BUF, a fixture, never published).
+
+1. Run `node tools/videos/winprob.cjs <espnEventId>` (add `--sport ncaaf` for college). It prints the biggest swings, each with the script `moment` and the `.facts.json` entries that back it (win probability before and after, and the game clock's minutes and seconds).
+2. Pick 2-4 moments that tell the game in order. The story has to use them: its body says when each happened and what it did to the odds ("with 26 seconds left Buffalo's win probability went from 55% to 71%"), so their facts belong to the story, not only the video. The angle still needs its proof like any story.
+3. The beat: `{ "type": "winprob", "event": "401873082", "away": "KC", "home": "BUF", "final": "10-13", "title": "How Thanksgiving night swung", "moments": [ … ] }`. `final` is away-home. Each moment's `label` is 6 words and 28 characters max, and any number in it is checked like the rest ("Bass from 57 at the gun" needs 57 in the facts). The hook comes first, as always; the final score is the teaser under it.
+4. The render fetches the game from ESPN and refuses to make the video if a moment's play id, clock, percentages, the teams or the final disagree with it, so copy the moments exactly as `winprob.cjs` printed them. The beat runs about 14 seconds with 4 moments, so a hook plus the beat is a whole video; add one `text` or `stat` beat at most.
+
 Run `node tools/videos/check-scripts.cjs` before pushing. It prints `ok` or the exact problem, the same way `check-numbers.cjs` does. Fix the script, never the facts. If a story's best video can't be built from its facts, ship the story without a script; the video then falls back to the plain version.
 
 ## Story files
