@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-05-wiggins-18-in-4th-outscored-76ers",
+  "team": "ATL",
+  "teamName": "Atlanta Hawks",
+  "name": "Aaron Wiggins",
+  "caption": "Aaron Wiggins scored all 18 of his points in the 4th quarter, and the Philadelphia 76ers scored 16 as a team in that quarter. The Atlanta Hawks came back from 82-77 down to win 107-98 in the NBA Cup.",
+  "hashtags": ["#AaronWiggins", "#AtlantaHawks", "#Philadelphia76ers", "#NBACup"],
+  "beats": [
+    { "type": "hook", "text": "One quarter. Every point. More than the whole *76ers* team." },
+    { "type": "stat", "kicker": "Aaron Wiggins, 4th quarter", "value": "18", "label": "points, all he scored" },
+    { "type": "bars", "title": "4th-quarter points", "rows": [
+      { "label": "Wiggins", "value": 18, "hi": true },
+      { "label": "76ers", "value": 16 },
+      { "label": "Rest of the Hawks", "value": 12 }
+    ] },
+    { "type": "text", "text": "Through 3 quarters he had missed all 5 of his shots." },
+    { "type": "text", "text": "The only player this season with 15+ points, all in *one* quarter." }
+  ]
+}
