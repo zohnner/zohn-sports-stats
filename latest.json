@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-05T11:10:54.007Z",
+  "ranAt": "2026-12-05T16:00:58.872Z",
   "dryRun": false,
-  "itemCount": 397,
+  "itemCount": 454,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,52 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-05",
-      "firedAt": "2026-12-05T11:10:54.007Z",
+      "id": "pittsburgh-steelers|remarks|2026-12-05",
+      "firedAt": "2026-12-05T16:00:58.872Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Bengals' Joe Burrow navigates ankle injury like wily vet - ESPN",
+      "event": "remarks",
+      "headline": "Mike Tomlin says Steelers need to rely on veterans amidst team drama - Behind the Steel Curtain",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-05T11:00:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-05T15:41:20.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Bengals' Joe Burrow navigates ankle injury like wily vet - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQbXNreUNZVTNPbEZaT0gzZ0kzNUU2ZGZpWEhzekR0X1N5V1Z5UURSTFVVTF9UNFhFUkQyTHhYRVVnRGNGMXVoTEU4ZXh6YmthRVpkR3BGNThFREJoQldxR0VONFlwMmxablN6NWxkdXY4TWRodUt5aVRvWllDWG41SllpYnBBdw?oc=5",
-          "at": "2026-12-05T11:00:00.000Z"
+          "title": "Mike Tomlin says Steelers need to rely on veterans amidst team drama - Behind the Steel Curtain",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOSXVxYXhvSkhBQ2FJRVJHQ3lrUXJBQ0cxVkdLUHFrLVVNT0RCWFVwd2pkcjFCWWNKWnNzR1YybVM1djdQaDlwV2d4STJUaDVTR0NJdHlZQ1l0LXBGSGc2QTZ2ZVlpLXFiYkNfVExieWlBSW1jNTFTNlMtSUtsaWVCTVdzWVVBSXZCTWxXS2ZDaFVvN3JRSDBkdVFiSUtUMkJlRUV2Ry1RSkhtX3RTRzc1S0dtRUY2Tm5Ea3ZqZUVaSzVxdEs5VnMzQVY5R3F4YjVXc2s1SA?oc=5",
+          "at": "2026-12-05T15:41:20.000Z"
         },
         {
-          "family": "espn",
-          "title": "Bengals' Joe Burrow navigates ankle injury like wily vet",
-          "url": "https://www.espn.com/nfl/story/_/id/50686588/bengals-joe-burrow-navigates-ankle",
-          "at": "2026-12-05T11:00:10.000Z"
+          "family": "yahoo",
+          "title": "Mike Tomlin says Steelers need to rely on veterans amidst team drama",
+          "url": "https://sports.yahoo.com/nfl/articles/mike-tomlin-says-steelers-rely-154120758.html",
+          "at": "2026-12-05T15:41:20.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers cut Aaron Rodgers after his Pat McAfee rant - Sports! with Rodger Sherman",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOGRFVlR2dnRqeWwtRFliaGdIVm15djM5eVBvdm0tUmVzUUV6bl9HWXI1bHlIWnNiSnFnUDRKNHpzQmQwZVlVNDd5M1NYYWRzc1hQdVdTakQxWFRuLVpDRnJTWWxzY0RLQ1FFRWFsZVlybGtaU3JjSm5ZZ3VJUjB4UkdoWQ?oc=5",
+          "at": "2026-12-05T15:49:47.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow injury",
-        "Joe Burrow locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers remarks",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
