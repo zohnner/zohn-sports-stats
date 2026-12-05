@@ -1,6 +1,44 @@
 {
   "stories": [
     {
+      "slug": "2026-12-05-gafford-3-threes-after-0-in-7-seasons",
+      "title": "Daniel Gafford made 3 threes on Friday. He made 0 in his first 7 NBA seasons",
+      "dek": "The Dallas center also set a career high with 32 points, 1 more than his previous best.",
+      "date": "2026-12-05",
+      "season": 2027,
+      "teams": [
+        "DAL",
+        "SA"
+      ],
+      "players": [
+        "4278049",
+        "5104157",
+        "5041939",
+        "5037871"
+      ],
+      "hero_stat": "3 of 3 from 3-point range in one game, after 0 of 1 in 433 regular-season games over 7 seasons",
+      "url": "/nba/stories/2026-12-05-gafford-3-threes-after-0-in-7-seasons",
+      "sport": "nba"
+    },
+    {
+      "slug": "2026-12-05-wiggins-18-in-4th-outscored-76ers",
+      "title": "Aaron Wiggins scored all 18 of his points in the 4th quarter. The 76ers had 16",
+      "dek": "Atlanta trailed 82-77 after 3 quarters and won 107-98, outscoring Philadelphia 30-16 in the 4th quarter.",
+      "date": "2026-12-05",
+      "season": 2027,
+      "series": "Box Score Missed",
+      "teams": [
+        "ATL",
+        "PHI"
+      ],
+      "players": [
+        "4397183"
+      ],
+      "hero_stat": "18 points in the 4th quarter, against 16 for the entire 76ers team",
+      "url": "/nba/stories/2026-12-05-wiggins-18-in-4th-outscored-76ers",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-04-adebayo-20-7-heat-14-3-since-0-4",
       "title": "Bam Adebayo has scored 20.7 a game in Miami's 14-3 run since an 0-4 start",
       "dek": "He averaged 11.8 on 40.0% shooting in those first 4 losses, and 54.1% since.",
