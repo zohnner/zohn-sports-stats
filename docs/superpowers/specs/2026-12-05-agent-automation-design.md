@@ -126,10 +126,11 @@ issue that @-mentions the owner.
 4. **Revert** on any counted failure. Push `git revert -m 1 <merge>` plus a fresh asset-version bump to
    main. The sitemap job already commits to main this way; agents still never push to main.
    Open an `auto-revert` issue that @-mentions the owner, with the failing output. This also starts
-   the responder. Set the repo variable `MERGE_SITE_PAUSED=1`; the steward skips `site` merges while
-   it is set.
-5. **Confirm the revert.** Re-run the hard checks after the revert deploys. If they pass, clear
-   `MERGE_SITE_PAUSED`. If they still fail, stop and escalate: no second revert.
+   the responder. While any open `auto-revert` issue lacks the `revert-confirmed` label, the steward skips `site` merges (an open
+   issue is the pause flag: `GITHUB_TOKEN` cannot write repo variables).
+5. **Confirm the revert.** Re-run the hard checks after the revert deploys. If they pass, comment
+   "revert confirmed" and add the `revert-confirmed` label, which lifts the pause; the issue stays
+   open for the responder's fix. If they still fail, stop and escalate: no second revert.
 
 ## 4. Agent side
 
