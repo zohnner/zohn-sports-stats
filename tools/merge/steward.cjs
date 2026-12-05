@@ -88,6 +88,8 @@ const comment = (pr, body) => gh('-X', 'POST', `repos/${repo()}/issues/${pr}/com
 const label = (pr, name) => gh('-X', 'POST', `repos/${repo()}/issues/${pr}/labels`, '-f', `labels[]=${name}`);
 const unlabel = (pr, name) => { try { gh('-X', 'DELETE', `repos/${repo()}/issues/${pr}/labels/${name}`); } catch (_) { /* already gone */ } };
 
+const hasOpenIssue = (issues, title) => issues.some(i => i.title === title);
+
 function openIssue(title, body, labels = []) {
     const args = ['-X', 'POST', `repos/${repo()}/issues`, '-f', `title=${title}`, '-f', `body=${body}`];
     labels.forEach(l => args.push('-f', `labels[]=${l}`));
@@ -109,24 +111,27 @@ function cmdHousekeep(planPath) {
             console.log(`#${a.pr} waits: ${a.reason}`);
         }
     }
-    const existing = ghJson(`repos/${repo()}/issues?state=open&labels=deadline-at-risk&per_page=50`).map(i => i.title);
+    const existing = ghJson(`repos/${repo()}/issues?state=open&labels=deadline-at-risk&per_page=100`);
     for (const n of plan.atRisk) {
         const title = `deadline-at-risk: #${n}`;
-        if (!existing.includes(title)) openIssue(title, `@${owner()} #${n} has a queue deadline within 48 hours and no open PR.`, ['deadline-at-risk']);
+        if (!hasOpenIssue(existing, title)) openIssue(title, `@${owner()} #${n} has a queue deadline within 48 hours and no open PR.`, ['deadline-at-risk']);
     }
 }
 
 function cmdFail(pr, msg) {
     const labels = ghJson(`repos/${repo()}/issues/${pr}`).labels.map(l => l.name);
     if (labels.includes('steward-error')) {
-        openIssue(`merge steward failed twice on #${pr}`, `@${owner()} The steward failed two passes in a row on #${pr}.\n\n${msg}`);
+        const title = `merge steward failed twice on #${pr}`;
+        if (!hasOpenIssue(ghPages(`repos/${repo()}/issues?state=open`), title)) {
+            openIssue(title, `@${owner()} The steward failed two passes in a row on #${pr}.\n\n${msg}`);
+        }
     } else {
         label(pr, 'steward-error');
         comment(pr, `Merge steward pass failed; not merged.\n\n${msg}`);
     }
 }
 
-module.exports = { prFromApi, completeFiles, etToday };
+module.exports = { prFromApi, completeFiles, hasOpenIssue, etToday };
 
 if (require.main === module) {
     const [cmd, a, b] = process.argv.slice(2);

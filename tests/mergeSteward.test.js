@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { prFromApi, completeFiles } = require('../tools/merge/steward.cjs');
+const { prFromApi, completeFiles, hasOpenIssue } = require('../tools/merge/steward.cjs');
 const { loadPolicy, classify } = require('../tools/merge/tiers.cjs');
 const { previewUrl } = require('../tools/merge/wait-deploy.cjs');
 
@@ -36,4 +36,11 @@ test('completeFiles adds a sentinel only when GitHub returned fewer files than c
 test('planted fault: a PR with more files than GitHub returned is classified protected', () => {
     const files = completeFiles([{ filename: 'js/a.js', status: 'modified', additions: 1, deletions: 0, patch: '+x' }], 2);
     assert.equal(classify(files, loadPolicy(), { branch: 'parity/1-x' }).tier, 'protected');
+});
+
+test('hasOpenIssue matches an exact title only', () => {
+    const issues = [{ title: 'merge steward failed twice on #7' }];
+    assert.equal(hasOpenIssue(issues, 'merge steward failed twice on #7'), true);
+    assert.equal(hasOpenIssue(issues, 'merge steward failed twice on #8'), false);
+    assert.equal(hasOpenIssue([], 'merge steward failed twice on #7'), false);
 });
