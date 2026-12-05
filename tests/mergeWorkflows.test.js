@@ -53,4 +53,7 @@ test('planted fault: post-deploy reverts at most once and escalates on a second 
     assert.match(yml, /compare\.cjs confirm/);
     assert.match(yml, /escalate/);
     assert.match(yml, /asset-version\.cjs --bump/, 'the revert bumps the version so the edge drops the bad files');
+    assert.match(yml, /git rebase --abort/);
+    assert.match(yml, /git ls-remote origin refs\/heads\/main/);
+    assert.match(yml, /could not be pushed/);
 });

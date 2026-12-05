@@ -88,7 +88,17 @@ jobs:
           git revert -m 1 --no-commit "$SHA"
           node tools/asset-version.cjs --bump
           git commit -q -m "revert: #$PR broke $BROKE [auto-revert]"
-          for i in 1 2 3; do git push origin HEAD:main && break; git pull -q --rebase origin main; done
+          pushed=0
+          for i in 1 2 3; do
+            if git push origin HEAD:main; then pushed=1; break; fi
+            if ! git pull -q --rebase origin main; then git rebase --abort || true; break; fi
+          done
+          if [ "$pushed" = 1 ] && [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$(git rev-parse HEAD)" ]; then pushed=0; fi
+          if [ "$pushed" != 1 ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="post-deploy: revert of #$PR could not be pushed" \
+              -f body="@$GITHUB_REPOSITORY_OWNER escalate: #$PR broke $BROKE after merging (${SHA:0:7}), and the automatic revert could not be pushed to main. Nothing was reverted. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+            exit 1
+          fi
           echo "revert_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           issue=$(gh api -X POST "repos/$GITHUB_REPOSITORY/issues" \
             -f title="auto-revert: #$PR ($BROKE)" \
@@ -103,7 +113,10 @@ jobs:
           ISSUE: ${{ steps.revert.outputs.issue }}
           REVERT_SHA: ${{ steps.revert.outputs.revert_sha }}
         run: |
-          node tools/merge/wait-deploy.cjs "$REVERT_SHA" --timeout-min 20
+          if ! node tools/merge/wait-deploy.cjs "$REVERT_SHA" --timeout-min 20; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body="@$GITHUB_REPOSITORY_OWNER the revert commit did not finish deploying within 20 minutes; site-code merges stay paused until you add revert-confirmed."
+            exit 1
+          fi
           sleep 60
           node tools/merge/checks.cjs https://sportstrata.cc --contracts "$CONTRACTS" --json "$RUNNER_TEMP/reverted.json"
           verdict=$(node tools/merge/compare.cjs confirm "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/reverted.json")
