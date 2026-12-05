@@ -85,6 +85,11 @@ function _oddsFmtDate(d) {
 }
 
 async function _mlbOddsEnsure(divisions) {
+    // Only the regular season has games left in the season shown (preseason
+    // still shows last season). Elsewhere the today..Oct 5 range runs
+    // backwards: statsapi 400s, and the /mlb landing's Signature module,
+    // which awaits this, was removed by its catch all offseason.
+    if (typeof MLBSeason !== 'undefined' && MLBSeason.phase() !== 'regular') return false;
     if (AppState.mlbOdds && Date.now() - AppState.mlbOdds.ts < 30 * 60 * 1000) return false;
     if (_oddsPromise) return _oddsPromise;
     _oddsPromise = (async () => {

@@ -1,6 +1,20 @@
 {
   "stories": [
     {
+      "slug": "2026-12-05-past-strikes-cost-1724-games-lockouts-none",
+      "title": "MLB strikes cut 1,724 games from 4 seasons. Its last 2 lockouts cut none",
+      "dek": "The 1981 and 1994 seasons each lost more than 650 games; the 1990 and 2022 seasons both finished at 162.",
+      "date": "2026-12-05",
+      "season": 2026,
+      "hook": "What is the longest lockout in MLB history?",
+      "hook_url": "https://www.espn.com/mlb/story/_/id/50665834/longest-lockout-mlb-history",
+      "teams": [],
+      "players": [],
+      "hero_stat": "1,724 regular-season games never played in the 1972, 1981, 1994 and 1995 seasons, against 1 in 1990 and 0 in 2022",
+      "url": "/mlb/stories/2026-12-05-past-strikes-cost-1724-games-lockouts-none",
+      "sport": "mlb"
+    },
+    {
       "slug": "2026-12-02-no-cap-mlb-more-balanced-than-nba",
       "title": "With no salary cap, MLB was more balanced than the capped NBA over 5 seasons",
       "dek": "Baseball's balance score fell in each of the last 4 seasons, to 1.70 in the 2026 season, closing in on the NFL's 1.52 average.",

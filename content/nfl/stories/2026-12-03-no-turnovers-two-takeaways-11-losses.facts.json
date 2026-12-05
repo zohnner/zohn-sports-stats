@@ -1,0 +1,340 @@
+{
+ "facts": [
+  {
+   "key": "losses_2026",
+   "value": 11,
+   "label": "Losses in 2026 by teams with 0 turnovers and 2+ takeaways, through Week 13 Thursday. derived: ESPN summary boxscore.teams[].statistics turnovers for all 180 completed 2026 regular-season games through 2026-12-03 (Week 13 Thursday).",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "wins_2026",
+   "value": 24,
+   "label": "Wins in 2026 by teams with 0 turnovers and 2+ takeaways. derived: ESPN summary boxscore.teams[].statistics turnovers for all 180 completed 2026 regular-season games through 2026-12-03 (Week 13 Thursday).",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "ties_2026",
+   "value": 1,
+   "label": "Ties in 2026 by teams with 0 turnovers and 2+ takeaways (Washington 27, NY Giants 27, Week 5). derived: ESPN summary boxscore.teams[].statistics turnovers for all 180 completed 2026 regular-season games through 2026-12-03 (Week 13 Thursday).",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "games_2026",
+   "value": 36,
+   "label": "Team-games in 2026 with 0 turnovers and 2+ takeaways (24 W + 11 L + 1 T). derived: ESPN summary boxscore.teams[].statistics turnovers for all 180 completed 2026 regular-season games through 2026-12-03 (Week 13 Thursday).",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "loss_rate_2026",
+   "value": 30.6,
+   "label": "2026 loss rate in that spot, 11 of 36, percent. derived: ESPN summary boxscore.teams[].statistics turnovers for all 180 completed 2026 regular-season games through 2026-12-03 (Week 13 Thursday).",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "hist_wins",
+   "value": 1498,
+   "label": "Wins 1999-2025 by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hist_losses",
+   "value": 179,
+   "label": "Losses 1999-2025 by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hist_ties",
+   "value": 2,
+   "label": "Ties 1999-2025 by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hist_loss_rate",
+   "value": 10.7,
+   "label": "1999-2025 loss rate in that spot, 179 of 1,679, percent. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "prior_high",
+   "value": 10,
+   "label": "Most such losses in any full regular season 1999-2025 (2001 and 2002, 10 each; every other season 9 or fewer). derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2002.csv"
+  },
+  {
+   "key": "margin_over_high",
+   "value": 1,
+   "label": "2026 count (11) minus prior full-season high (10). derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2002.csv"
+  },
+  {
+   "key": "losses_2001",
+   "value": 10,
+   "label": "2001 regular-season losses by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2001.csv"
+  },
+  {
+   "key": "losses_2002",
+   "value": 10,
+   "label": "2002 regular-season losses by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2002.csv"
+  },
+  {
+   "key": "losses_2021",
+   "value": 9,
+   "label": "2021 regular-season losses by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv"
+  },
+  {
+   "key": "losses_2022",
+   "value": 6,
+   "label": "2022 regular-season losses by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2022.csv"
+  },
+  {
+   "key": "losses_2023",
+   "value": 8,
+   "label": "2023 regular-season losses by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2023.csv"
+  },
+  {
+   "key": "losses_2024",
+   "value": 9,
+   "label": "2024 regular-season losses by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2024.csv"
+  },
+  {
+   "key": "losses_2025",
+   "value": 9,
+   "label": "2025 regular-season losses by teams with 0 turnovers and 2+ takeaways. derived: regular-season games; a team's turnovers = sum of passing_interceptions + fumbles_lost_total over its players in nflverse stats_player_week_<season>.csv, joined to final scores in nflverse games.csv; 19 games missing from the player files (16 Jacksonville home games in 2001-02, plus 1999 BAL-STL, 2000 SD-KC, 2000 BUF-MIA) filled from ESPN summary turnovers.",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2025.csv"
+  },
+  {
+   "key": "year_1999",
+   "value": 1999,
+   "label": "Season 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2001",
+   "value": 2001,
+   "label": "Season 2001",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2002",
+   "value": 2002,
+   "label": "Season 2002",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2021",
+   "value": 2021,
+   "label": "Season 2021",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2022",
+   "value": 2022,
+   "label": "Season 2022",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2023",
+   "value": 2023,
+   "label": "Season 2023",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2024",
+   "value": 2024,
+   "label": "Season 2024",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2025",
+   "value": 2025,
+   "label": "Season 2025",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2026",
+   "value": 2026,
+   "label": "Season 2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_score",
+   "value": 17,
+   "label": "Kansas City points vs LA Rams, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "lar_score",
+   "value": 10,
+   "label": "LA Rams points vs Kansas City, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "lar_turnovers",
+   "value": 0,
+   "label": "LA Rams turnovers vs Kansas City",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "kc_turnovers",
+   "value": 2,
+   "label": "Kansas City turnovers vs LA Rams (2 Patrick Mahomes interceptions)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "mahomes_comp",
+   "value": 28,
+   "label": "Patrick Mahomes completions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "mahomes_att",
+   "value": 43,
+   "label": "Patrick Mahomes attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "mahomes_yds",
+   "value": 315,
+   "label": "Patrick Mahomes passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "kc_yards",
+   "value": 399,
+   "label": "Kansas City total yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "lar_yards",
+   "value": 238,
+   "label": "LA Rams total yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "kc_3rd_made",
+   "value": 9,
+   "label": "Kansas City third-down conversions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "kc_3rd_att",
+   "value": 16,
+   "label": "Kansas City third-down attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "lar_3rd_made",
+   "value": 5,
+   "label": "LA Rams third-down conversions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "lar_3rd_att",
+   "value": 12,
+   "label": "LA Rams third-down attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "stafford_comp",
+   "value": 14,
+   "label": "Matthew Stafford completions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "stafford_att",
+   "value": 22,
+   "label": "Matthew Stafford attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "stafford_yds",
+   "value": 126,
+   "label": "Matthew Stafford passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "stafford_sacked",
+   "value": 3,
+   "label": "Times Matthew Stafford was sacked",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "lar_net_pass",
+   "value": 102,
+   "label": "LA Rams net passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "kc_rz_att",
+   "value": 4,
+   "label": "Kansas City red-zone trips",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "kc_rz_td",
+   "value": 1,
+   "label": "Kansas City red-zone touchdowns",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "tucker_fg",
+   "value": 3,
+   "label": "Justin Tucker field goals made (3 of 4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "lake_int_spot",
+   "value": 22,
+   "label": "Quentin Lake interception at the LA 22, 3rd quarter, 6:25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "wp_4018730962778_from",
+   "value": 47,
+   "label": "LAR win probability before the play (Q3 6:25)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "wp_4018730962778_to",
+   "value": 58,
+   "label": "LAR win probability after: Mahomes pass intercepted by Q.Lake at LA 22 (Q3 6:25); largest single-play swing of the game per tools/videos/winprob.cjs",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873096"
+  },
+  {
+   "key": "wk12_kc",
+   "value": 10,
+   "label": "Kansas City points at Buffalo, Week 12 (KC 0 turnovers, BUF 2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wk12_buf",
+   "value": 13,
+   "label": "Buffalo points vs Kansas City, Week 12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wk5_lar",
+   "value": 34,
+   "label": "LA Rams points vs Buffalo, Week 5 (LAR 0 turnovers, BUF 2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872994"
+  },
+  {
+   "key": "wk5_buf",
+   "value": 37,
+   "label": "Buffalo points at LA Rams, Week 5",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872994"
+  },
+  {
+   "key": "rams_in_games",
+   "value": 4,
+   "label": "2026 games with that split involving the Rams: lost Week 5 vs BUF and Week 13 vs KC; won Week 4 at PHI 24-20 and Week 7 at LV 35-21 with 2 turnovers to 0",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401872970"
+  }
+ ]
+}

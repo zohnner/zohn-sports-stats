@@ -1,0 +1,160 @@
+{
+ "facts": [
+  {
+   "key": "okc_w",
+   "value": 11,
+   "label": "Oklahoma City wins, now 11-11",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "okc_l",
+   "value": 11,
+   "label": "Oklahoma City losses, now 11-11",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "start_w",
+   "value": 8,
+   "label": "Oklahoma City wins in its first 10 games (8-2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "start_l",
+   "value": 2,
+   "label": "Oklahoma City losses in its first 10 games (8-2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "start_g",
+   "value": 10,
+   "label": "games in Oklahoma City 8-2 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "slide_w",
+   "value": 3,
+   "label": "Oklahoma City wins in the 12 games since its 8-2 start (3-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "slide_l",
+   "value": 9,
+   "label": "Oklahoma City losses in the 12 games since its 8-2 start (3-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "slide_g",
+   "value": 12,
+   "label": "Oklahoma City games since its 8-2 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "pa_start",
+   "value": 104.2,
+   "label": "derived: points allowed per game in the first 10 games (1,042 in 10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "pa_slide",
+   "value": 116.2,
+   "label": "derived: points allowed per game in the 12 games since (1,394 in 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "pa_gain",
+   "value": 12,
+   "label": "derived: rise in points allowed per game (116.2 - 104.2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "pf_start",
+   "value": 112.2,
+   "label": "derived: points scored per game in the first 10 games (1,122 in 10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "pf_slide",
+   "value": 113,
+   "label": "derived: points scored per game in the 12 games since (1,356 in 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "opp_start",
+   "value": 114.3,
+   "label": "derived: average season points per game (avgPointsFor) of the opponents in the first 10 games",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027 with opponents from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "opp_slide",
+   "value": 113,
+   "label": "derived: average season points per game (avgPointsFor) of the opponents in the 12 games since",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027 with opponents from https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "lg_ppg",
+   "value": 112.6,
+   "label": "derived: NBA average points per game, mean of all 30 teams avgPointsFor",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "bkn_pts",
+   "value": 119,
+   "label": "Brooklyn points at Oklahoma City",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910082"
+  },
+  {
+   "key": "okc_pts_bkn",
+   "value": 111,
+   "label": "Oklahoma City points vs Brooklyn",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910082"
+  },
+  {
+   "key": "bkn_w",
+   "value": 6,
+   "label": "Brooklyn wins, now 6-15",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "bkn_l",
+   "value": 15,
+   "label": "Brooklyn losses, now 6-15",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "mpj_pts",
+   "value": 35,
+   "label": "Michael Porter Jr. points at Oklahoma City",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910082"
+  },
+  {
+   "key": "opp_100_start",
+   "value": 3,
+   "label": "derived: opponents held under 100 points in the first 10 games (84, 97, 75)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "opp_100_slide",
+   "value": 0,
+   "label": "derived: opponents held under 100 points in the 12 games since (lowest 101)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "low_slide",
+   "value": 101,
+   "label": "fewest points Oklahoma City allowed in the 12 games since (at Brooklyn)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "threshold_100",
+   "value": 100,
+   "label": "derived: points threshold for counting opponents held under 100",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "okc_seed",
+   "value": 10,
+   "label": "Oklahoma City current Western Conference seed (playoffSeed)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  }
+ ]
+}

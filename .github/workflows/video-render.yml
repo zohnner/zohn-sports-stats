@@ -75,7 +75,8 @@ jobs:
         run: node tools/videos/check-scripts.cjs
       # A story PR renders only the scripts it adds or changes. A PR that
       # changes the renderer renders the Titans script (stat, bars, rank), the
-      # Corum script (columns) and one unscripted chart story.
+      # Corum script (columns), one unscripted chart story, the KC at BUF
+      # win-probability fixture (winprob) and the HOU at PIT preview (matchup).
       - name: Render the changed scripts (or a fixed sample when the renderer changed)
         env:
           BASE: ${{ github.base_ref }}
@@ -83,6 +84,8 @@ jobs:
           changed=$(git diff --name-only "origin/$BASE...HEAD")
           if echo "$changed" | grep -qE '^(tools/videos/|\.github/workflows/video-render\.yml)'; then
             scripts="content/videos/nfl/2026-10-13-titans-fewest-points-scored.json content/videos/nfl/2026-11-26-corum-184-rams-fifth-straight-win.json"
+            node tools/videos/render-story.cjs --sample tests/fixtures/videos/winprob-kcbuf --out smoke
+            node tools/videos/render-story.cjs --sample tests/fixtures/videos/matchup-houpit --out smoke
             for f in $(grep -l '^::chart bars' content/*/stories/*.md); do
               sport=$(echo "$f" | cut -d/ -f2); slug=$(basename "$f" .md)
               if [ ! -f "content/videos/$sport/$slug.json" ]; then node tools/videos/render-story.cjs "$f" --out smoke; break; fi

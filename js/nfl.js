@@ -2208,7 +2208,7 @@ async function fetchNFLTeamSchedule(abbr) {
 
 async function showNFLTeamDetail(abbr) {
     const grid = document.getElementById('playersGrid');
-    grid.className = '';
+    grid.className = 'player-detail-container';
     grid.style.cssText = '';
     grid.innerHTML = `<div class="skeleton-card" style="min-height:360px"></div>`;
     if (window.setBreadcrumb) setBreadcrumb('nfl-teams', null);

@@ -1,0 +1,58 @@
+{
+  "story": "nba/2026-12-05-wembanyama-7-forty-point-games-in-22",
+  "team": "SA",
+  "teamName": "San Antonio Spurs",
+  "name": "Victor Wembanyama",
+  "caption": "Victor Wembanyama scored 40 for the San Antonio Spurs at Dallas, his 7th game of 40 or more in 22 this season. He had 9 in his first 3 seasons combined. Only Luka Doncic has more this season.",
+  "hashtags": [
+    "#VictorWembanyama",
+    "#SanAntonioSpurs",
+    "#DallasMavericks",
+    "#NBAStats"
+  ],
+  "beats": [
+    {
+      "type": "hook",
+      "text": "Wembanyama is scoring 40 far more *often* this season."
+    },
+    {
+      "type": "stat",
+      "kicker": "This season",
+      "value": "7",
+      "label": "games of 40 points, in 22"
+    },
+    {
+      "type": "bars",
+      "title": "His games of 40 or more, by season",
+      "rows": [
+        {
+          "label": "Rookie",
+          "value": 1
+        },
+        {
+          "label": "Year 2",
+          "value": 3
+        },
+        {
+          "label": "Year 3",
+          "value": 5
+        },
+        {
+          "label": "This season",
+          "value": 7,
+          "hi": true
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "More shots, and he's making more of them: *54.1%*, up from 51.4%."
+    },
+    {
+      "type": "stat",
+      "kicker": "3rd in the NBA",
+      "value": "31.4",
+      "label": "points per game"
+    }
+  ]
+}

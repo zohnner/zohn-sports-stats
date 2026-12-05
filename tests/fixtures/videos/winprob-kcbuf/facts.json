@@ -1,0 +1,124 @@
+{
+ "facts": [
+  {
+   "key": "final_kc",
+   "value": 10,
+   "label": "Chiefs points at Buffalo, Week 13",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "final_buf",
+   "value": 13,
+   "label": "Bills points vs Kansas City, Week 13",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "bass_fg_yds",
+   "value": 57,
+   "label": "Tyler Bass game-winning field goal, yards",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "butker_miss_yds",
+   "value": 46,
+   "label": "Harrison Butker missed field goal, yards",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823960_from",
+   "value": 61,
+   "label": "BUF win probability before the play (Q4 0:00)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823960_to",
+   "value": 100,
+   "label": "BUF win probability after:  T.Bass 57 yard field goal is GOOD, Center-R.Ferguson, Holder-T.Doman.",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823960_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:00)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823960_clock_sec",
+   "value": 0,
+   "label": "game clock seconds at the play (Q4 0:00)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730822468_from",
+   "value": 44,
+   "label": "KC win probability before the play (Q3 5:48)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730822468_to",
+   "value": 61,
+   "label": "KC win probability after: (Shotgun) J.Allen pass short right intended for K.Shakir INTERCEPTED by N.Willia",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730822468_clock_min",
+   "value": 5,
+   "label": "game clock minutes at the play (Q3 5:48)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730822468_clock_sec",
+   "value": 48,
+   "label": "game clock seconds at the play (Q3 5:48)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823848_from",
+   "value": 55,
+   "label": "BUF win probability before the play (Q4 0:26)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823848_to",
+   "value": 71,
+   "label": "BUF win probability after: (Shotgun) P.Mahomes FUMBLES (Aborted) at KC 7, and recovers at KC 6.",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823848_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:26)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823848_clock_sec",
+   "value": 26,
+   "label": "game clock seconds at the play (Q4 0:26)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823315_from",
+   "value": 41,
+   "label": "BUF win probability before the play (Q4 6:01)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823315_to",
+   "value": 55,
+   "label": "BUF win probability after: H.Butker 46 yard field goal is No Good, Wide Right, Center-J.Winchester, Holder-",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823315_clock_min",
+   "value": 6,
+   "label": "game clock minutes at the play (Q4 6:01)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  },
+  {
+   "key": "wp_4018730823315_clock_sec",
+   "value": 1,
+   "label": "game clock seconds at the play (Q4 6:01)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873082"
+  }
+ ]
+}

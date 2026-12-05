@@ -1,0 +1,58 @@
+{
+ "team": "BUF",
+ "teamName": "Buffalo Bills",
+ "name": "KC at BUF",
+ "caption": "Thanksgiving night between the Chiefs and Bills came down to one kick.",
+ "hashtags": [
+  "#BuffaloBills",
+  "#KansasCityChiefs"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "text": "Thanksgiving night came down to *one* kick."
+  },
+  {
+   "type": "winprob",
+   "event": "401873082",
+   "away": "KC",
+   "home": "BUF",
+   "final": "10-13",
+   "title": "How Thanksgiving night swung",
+   "moments": [
+    {
+     "play": "4018730822468",
+     "when": "Q3 5:48",
+     "team": "KC",
+     "from": 44,
+     "to": 61,
+     "label": "Allen picked off by Williams"
+    },
+    {
+     "play": "4018730823315",
+     "when": "Q4 6:01",
+     "team": "BUF",
+     "from": 41,
+     "to": 55,
+     "label": "Butker misses from 46"
+    },
+    {
+     "play": "4018730823848",
+     "when": "Q4 0:26",
+     "team": "BUF",
+     "from": 55,
+     "to": 71,
+     "label": "Mahomes fumbles, recovers"
+    },
+    {
+     "play": "4018730823960",
+     "when": "Q4 0:00",
+     "team": "BUF",
+     "from": 61,
+     "to": 100,
+     "label": "Bass from 57 at the gun"
+    }
+   ]
+  }
+ ]
+}

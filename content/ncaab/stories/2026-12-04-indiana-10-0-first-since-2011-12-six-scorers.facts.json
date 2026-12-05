@@ -1,0 +1,1216 @@
+{
+ "facts": [
+  {
+   "key": "iu_start_2003",
+   "value": 8,
+   "label": "Indiana wins before its first loss, 2002-03 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2003&seasontype=2"
+  },
+  {
+   "key": "iu_start_2004",
+   "value": 1,
+   "label": "Indiana wins before its first loss, 2003-04 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2004&seasontype=2"
+  },
+  {
+   "key": "iu_start_2005",
+   "value": 2,
+   "label": "Indiana wins before its first loss, 2004-05 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2005&seasontype=2"
+  },
+  {
+   "key": "iu_start_2006",
+   "value": 3,
+   "label": "Indiana wins before its first loss, 2005-06 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2006&seasontype=2"
+  },
+  {
+   "key": "iu_start_2007",
+   "value": 1,
+   "label": "Indiana wins before its first loss, 2006-07 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2007&seasontype=2"
+  },
+  {
+   "key": "iu_start_2008",
+   "value": 4,
+   "label": "Indiana wins before its first loss, 2007-08 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2008&seasontype=2"
+  },
+  {
+   "key": "iu_start_2009",
+   "value": 2,
+   "label": "Indiana wins before its first loss, 2008-09 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2009&seasontype=2"
+  },
+  {
+   "key": "iu_start_2010",
+   "value": 2,
+   "label": "Indiana wins before its first loss, 2009-10 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2010&seasontype=2"
+  },
+  {
+   "key": "iu_start_2011",
+   "value": 6,
+   "label": "Indiana wins before its first loss, 2010-11 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2011&seasontype=2"
+  },
+  {
+   "key": "iu_start_2012",
+   "value": 12,
+   "label": "Indiana wins before its first loss, 2011-12 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2012&seasontype=2"
+  },
+  {
+   "key": "iu_start_2013",
+   "value": 9,
+   "label": "Indiana wins before its first loss, 2012-13 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2013&seasontype=2"
+  },
+  {
+   "key": "iu_start_2014",
+   "value": 5,
+   "label": "Indiana wins before its first loss, 2013-14 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2014&seasontype=2"
+  },
+  {
+   "key": "iu_start_2015",
+   "value": 4,
+   "label": "Indiana wins before its first loss, 2014-15 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2015&seasontype=2"
+  },
+  {
+   "key": "iu_start_2016",
+   "value": 3,
+   "label": "Indiana wins before its first loss, 2015-16 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2016&seasontype=2"
+  },
+  {
+   "key": "iu_start_2017",
+   "value": 3,
+   "label": "Indiana wins before its first loss, 2016-17 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2017&seasontype=2"
+  },
+  {
+   "key": "iu_start_2018",
+   "value": 0,
+   "label": "Indiana wins before its first loss, 2017-18 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2018&seasontype=2"
+  },
+  {
+   "key": "iu_start_2019",
+   "value": 3,
+   "label": "Indiana wins before its first loss, 2018-19 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2019&seasontype=2"
+  },
+  {
+   "key": "iu_start_2020",
+   "value": 8,
+   "label": "Indiana wins before its first loss, 2019-20 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2020&seasontype=2"
+  },
+  {
+   "key": "iu_start_2021",
+   "value": 2,
+   "label": "Indiana wins before its first loss, 2020-21 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2021&seasontype=2"
+  },
+  {
+   "key": "iu_start_2022",
+   "value": 6,
+   "label": "Indiana wins before its first loss, 2021-22 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2022&seasontype=2"
+  },
+  {
+   "key": "iu_start_2023",
+   "value": 7,
+   "label": "Indiana wins before its first loss, 2022-23 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2023&seasontype=2"
+  },
+  {
+   "key": "iu_start_2024",
+   "value": 3,
+   "label": "Indiana wins before its first loss, 2023-24 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "iu_start_2025",
+   "value": 4,
+   "label": "Indiana wins before its first loss, 2024-25 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2025&seasontype=2"
+  },
+  {
+   "key": "iu_start_2026",
+   "value": 7,
+   "label": "Indiana wins before its first loss, 2025-26 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "iu_start_2027",
+   "value": 10,
+   "label": "Indiana wins before its first loss, 2026-27 regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "iu_best_start_2013_2026",
+   "value": 9,
+   "label": "Longest Indiana season-opening win streak from 2012-13 through 2025-26 (2012-13)",
+   "source": "derived: max of iu_start_2013..iu_start_2026"
+  },
+  {
+   "key": "iu_2012_start",
+   "value": 12,
+   "label": "Indiana season-opening win streak, 2011-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2012&seasontype=2"
+  },
+  {
+   "key": "pts_4873184_401916286",
+   "value": 9,
+   "label": "Aiden Sherrell points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5238184_401916286",
+   "value": 8,
+   "label": "Samet Yigitoglu points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5101623_401916286",
+   "value": 19,
+   "label": "Markus Burton points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5060730_401916286",
+   "value": 8,
+   "label": "Jaeden Mustaf points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_4873107_401916286",
+   "value": 7,
+   "label": "Darren Harris points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5331201_401916286",
+   "value": 11,
+   "label": "Trevor Manhertz points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5280897_401916286",
+   "value": 0,
+   "label": "Vaughn Karvala points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5107375_401916286",
+   "value": 6,
+   "label": "Sam Alexis points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5101827_401916286",
+   "value": 7,
+   "label": "Trent Sisley points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5351293_401916286",
+   "value": 2,
+   "label": "Clemens Sokolov points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5314175_401916286",
+   "value": 0,
+   "label": "Justin Monden points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5311839_401916286",
+   "value": 0,
+   "label": "Drew Snively points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_5174291_401916286",
+   "value": 14,
+   "label": "Bryce Lindsay points vs EIU, 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916286"
+  },
+  {
+   "key": "pts_4873184_401916287",
+   "value": 12,
+   "label": "Aiden Sherrell points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5238184_401916287",
+   "value": 4,
+   "label": "Samet Yigitoglu points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5101623_401916287",
+   "value": 2,
+   "label": "Markus Burton points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5060730_401916287",
+   "value": 5,
+   "label": "Jaeden Mustaf points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_4873107_401916287",
+   "value": 23,
+   "label": "Darren Harris points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5331201_401916287",
+   "value": 9,
+   "label": "Trevor Manhertz points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5280897_401916287",
+   "value": 0,
+   "label": "Vaughn Karvala points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5107375_401916287",
+   "value": 12,
+   "label": "Sam Alexis points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5101827_401916287",
+   "value": 2,
+   "label": "Trent Sisley points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5351293_401916287",
+   "value": 6,
+   "label": "Clemens Sokolov points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5314175_401916287",
+   "value": 0,
+   "label": "Justin Monden points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5311839_401916287",
+   "value": 2,
+   "label": "Drew Snively points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_5174291_401916287",
+   "value": 15,
+   "label": "Bryce Lindsay points vs BELL, 2026-11-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916287"
+  },
+  {
+   "key": "pts_4873184_401909718",
+   "value": 6,
+   "label": "Aiden Sherrell points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_5238184_401909718",
+   "value": 8,
+   "label": "Samet Yigitoglu points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_5101623_401909718",
+   "value": 20,
+   "label": "Markus Burton points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_5060730_401909718",
+   "value": 18,
+   "label": "Jaeden Mustaf points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_4873107_401909718",
+   "value": 20,
+   "label": "Darren Harris points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_5331201_401909718",
+   "value": 0,
+   "label": "Trevor Manhertz points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_5107375_401909718",
+   "value": 0,
+   "label": "Sam Alexis points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_5101827_401909718",
+   "value": 0,
+   "label": "Trent Sisley points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_5174291_401909718",
+   "value": 11,
+   "label": "Bryce Lindsay points vs SYR, 2026-11-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401909718"
+  },
+  {
+   "key": "pts_4873184_401916288",
+   "value": 11,
+   "label": "Aiden Sherrell points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5238184_401916288",
+   "value": 18,
+   "label": "Samet Yigitoglu points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5101623_401916288",
+   "value": 12,
+   "label": "Markus Burton points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5060730_401916288",
+   "value": 11,
+   "label": "Jaeden Mustaf points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_4873107_401916288",
+   "value": 4,
+   "label": "Darren Harris points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5331201_401916288",
+   "value": 10,
+   "label": "Trevor Manhertz points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5280897_401916288",
+   "value": 2,
+   "label": "Vaughn Karvala points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5107375_401916288",
+   "value": 5,
+   "label": "Sam Alexis points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5101827_401916288",
+   "value": 2,
+   "label": "Trent Sisley points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5351293_401916288",
+   "value": 0,
+   "label": "Clemens Sokolov points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5311839_401916288",
+   "value": 0,
+   "label": "Drew Snively points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_5174291_401916288",
+   "value": 15,
+   "label": "Bryce Lindsay points vs TNTC, 2026-11-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916288"
+  },
+  {
+   "key": "pts_4873184_401916289",
+   "value": 17,
+   "label": "Aiden Sherrell points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_5238184_401916289",
+   "value": 17,
+   "label": "Samet Yigitoglu points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_5101623_401916289",
+   "value": 8,
+   "label": "Markus Burton points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_5060730_401916289",
+   "value": 12,
+   "label": "Jaeden Mustaf points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_4873107_401916289",
+   "value": 18,
+   "label": "Darren Harris points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_5331201_401916289",
+   "value": 0,
+   "label": "Trevor Manhertz points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_5107375_401916289",
+   "value": 1,
+   "label": "Sam Alexis points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_5101827_401916289",
+   "value": 0,
+   "label": "Trent Sisley points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_5174291_401916289",
+   "value": 8,
+   "label": "Bryce Lindsay points vs ARK, 2026-11-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916289"
+  },
+  {
+   "key": "pts_4873184_401916290",
+   "value": 16,
+   "label": "Aiden Sherrell points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_5238184_401916290",
+   "value": 9,
+   "label": "Samet Yigitoglu points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_5101623_401916290",
+   "value": 15,
+   "label": "Markus Burton points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_5060730_401916290",
+   "value": 2,
+   "label": "Jaeden Mustaf points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_4873107_401916290",
+   "value": 15,
+   "label": "Darren Harris points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_5331201_401916290",
+   "value": 4,
+   "label": "Trevor Manhertz points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_5107375_401916290",
+   "value": 4,
+   "label": "Sam Alexis points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_5101827_401916290",
+   "value": 5,
+   "label": "Trent Sisley points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_5174291_401916290",
+   "value": 20,
+   "label": "Bryce Lindsay points vs UK, 2026-11-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916290"
+  },
+  {
+   "key": "pts_4873184_401916291",
+   "value": 14,
+   "label": "Aiden Sherrell points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5238184_401916291",
+   "value": 13,
+   "label": "Samet Yigitoglu points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5101623_401916291",
+   "value": 14,
+   "label": "Markus Burton points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5060730_401916291",
+   "value": 13,
+   "label": "Jaeden Mustaf points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_4873107_401916291",
+   "value": 13,
+   "label": "Darren Harris points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5331201_401916291",
+   "value": 2,
+   "label": "Trevor Manhertz points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5280897_401916291",
+   "value": 0,
+   "label": "Vaughn Karvala points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5107375_401916291",
+   "value": 6,
+   "label": "Sam Alexis points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5101827_401916291",
+   "value": 0,
+   "label": "Trent Sisley points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5351293_401916291",
+   "value": 0,
+   "label": "Clemens Sokolov points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_5174291_401916291",
+   "value": 7,
+   "label": "Bryce Lindsay points vs JAX, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916291"
+  },
+  {
+   "key": "pts_4873184_401911030",
+   "value": 16,
+   "label": "Aiden Sherrell points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5238184_401911030",
+   "value": 9,
+   "label": "Samet Yigitoglu points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5101623_401911030",
+   "value": 12,
+   "label": "Markus Burton points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5060730_401911030",
+   "value": 6,
+   "label": "Jaeden Mustaf points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_4873107_401911030",
+   "value": 9,
+   "label": "Darren Harris points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5331201_401911030",
+   "value": 9,
+   "label": "Trevor Manhertz points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5312320_401911030",
+   "value": 0,
+   "label": "Ben Winker points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5280897_401911030",
+   "value": 7,
+   "label": "Vaughn Karvala points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5107375_401911030",
+   "value": 4,
+   "label": "Sam Alexis points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5101827_401911030",
+   "value": 0,
+   "label": "Trent Sisley points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5351293_401911030",
+   "value": 0,
+   "label": "Clemens Sokolov points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5314175_401911030",
+   "value": 0,
+   "label": "Justin Monden points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5311839_401911030",
+   "value": 3,
+   "label": "Drew Snively points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5174783_401911030",
+   "value": 0,
+   "label": "Ian Stephens points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5174291_401911030",
+   "value": 18,
+   "label": "Bryce Lindsay points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_5113383_401911030",
+   "value": 0,
+   "label": "Jordan Rayford points vs BGSU, 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401911030"
+  },
+  {
+   "key": "pts_4873184_401921873",
+   "value": 8,
+   "label": "Aiden Sherrell points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_5238184_401921873",
+   "value": 20,
+   "label": "Samet Yigitoglu points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_5101623_401921873",
+   "value": 17,
+   "label": "Markus Burton points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_5060730_401921873",
+   "value": 12,
+   "label": "Jaeden Mustaf points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_4873107_401921873",
+   "value": 7,
+   "label": "Darren Harris points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_5331201_401921873",
+   "value": 0,
+   "label": "Trevor Manhertz points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_5107375_401921873",
+   "value": 8,
+   "label": "Sam Alexis points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_5101827_401921873",
+   "value": 0,
+   "label": "Trent Sisley points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_5174291_401921873",
+   "value": 5,
+   "label": "Bryce Lindsay points vs RUTG, 2026-12-02",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921873"
+  },
+  {
+   "key": "pts_4873184_401916292",
+   "value": 15,
+   "label": "Aiden Sherrell points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5238184_401916292",
+   "value": 6,
+   "label": "Samet Yigitoglu points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5101623_401916292",
+   "value": 13,
+   "label": "Markus Burton points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5060730_401916292",
+   "value": 7,
+   "label": "Jaeden Mustaf points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_4873107_401916292",
+   "value": 8,
+   "label": "Darren Harris points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5331201_401916292",
+   "value": 5,
+   "label": "Trevor Manhertz points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5312320_401916292",
+   "value": 0,
+   "label": "Ben Winker points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5280897_401916292",
+   "value": 2,
+   "label": "Vaughn Karvala points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5107375_401916292",
+   "value": 13,
+   "label": "Sam Alexis points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5101827_401916292",
+   "value": 0,
+   "label": "Trent Sisley points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5351293_401916292",
+   "value": 0,
+   "label": "Clemens Sokolov points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5314175_401916292",
+   "value": 3,
+   "label": "Justin Monden points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5311839_401916292",
+   "value": 0,
+   "label": "Drew Snively points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5174783_401916292",
+   "value": 0,
+   "label": "Ian Stephens points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5174291_401916292",
+   "value": 16,
+   "label": "Bryce Lindsay points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "pts_5113383_401916292",
+   "value": 0,
+   "label": "Jordan Rayford points vs WIU, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "iu_wins",
+   "value": 10,
+   "label": "Indiana wins, 2026-27, through 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "iu_home_games",
+   "value": 10,
+   "label": "Indiana home games among its 10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "iu_pf",
+   "value": 867,
+   "label": "Indiana points scored in 10 games",
+   "source": "derived: sum of Indiana scores on https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "iu_pa",
+   "value": 663,
+   "label": "Indiana points allowed in 10 games",
+   "source": "derived: sum of opponent scores on https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "iu_ppg",
+   "value": 86.7,
+   "label": "Indiana points per game",
+   "source": "derived: iu_pf / 10"
+  },
+  {
+   "key": "iu_papg",
+   "value": 66.3,
+   "label": "Indiana points allowed per game",
+   "source": "derived: iu_pa / 10"
+  },
+  {
+   "key": "iu_margin",
+   "value": 20.4,
+   "label": "Indiana average margin",
+   "source": "derived: (iu_pf - iu_pa) / 10"
+  },
+  {
+   "key": "iu_closest",
+   "value": 3,
+   "label": "Indiana closest margin (83-80 vs Syracuse, 2026-11-09)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "syr_score",
+   "value": 80,
+   "label": "Syracuse points vs Indiana",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "iu_syr_score",
+   "value": 83,
+   "label": "Indiana points vs Syracuse",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/84/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "iu_wiu",
+   "value": 88,
+   "label": "Indiana points vs Western Illinois, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "wiu_iu",
+   "value": 57,
+   "label": "Western Illinois points at Indiana, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401916292"
+  },
+  {
+   "key": "burton_pts",
+   "value": 132,
+   "label": "Markus Burton points in 10 games",
+   "source": "derived: sum of Markus Burton's points in the 10 Indiana box scores (https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=<id> for 401916286, 401916287, 401909718, 401916288, 401916289, 401916290, 401916291, 401911030, 401921873, 401916292)"
+  },
+  {
+   "key": "burton_ppg",
+   "value": 13.2,
+   "label": "Markus Burton points per game",
+   "source": "derived: burton_pts / 10"
+  },
+  {
+   "key": "burton_share",
+   "value": 15,
+   "label": "Markus Burton share of Indiana's points (%)",
+   "source": "derived: burton_pts / iu_pf"
+  },
+  {
+   "key": "lindsay_pts",
+   "value": 129,
+   "label": "Bryce Lindsay points in 10 games",
+   "source": "derived: sum of Bryce Lindsay's points in the 10 Indiana box scores (https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=<id> for 401916286, 401916287, 401909718, 401916288, 401916289, 401916290, 401916291, 401911030, 401921873, 401916292)"
+  },
+  {
+   "key": "lindsay_ppg",
+   "value": 12.9,
+   "label": "Bryce Lindsay points per game",
+   "source": "derived: lindsay_pts / 10"
+  },
+  {
+   "key": "lindsay_share",
+   "value": 15,
+   "label": "Bryce Lindsay share of Indiana's points (%)",
+   "source": "derived: lindsay_pts / iu_pf"
+  },
+  {
+   "key": "harris_pts",
+   "value": 124,
+   "label": "Darren Harris points in 10 games",
+   "source": "derived: sum of Darren Harris's points in the 10 Indiana box scores (https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=<id> for 401916286, 401916287, 401909718, 401916288, 401916289, 401916290, 401916291, 401911030, 401921873, 401916292)"
+  },
+  {
+   "key": "harris_ppg",
+   "value": 12.4,
+   "label": "Darren Harris points per game",
+   "source": "derived: harris_pts / 10"
+  },
+  {
+   "key": "harris_share",
+   "value": 14,
+   "label": "Darren Harris share of Indiana's points (%)",
+   "source": "derived: harris_pts / iu_pf"
+  },
+  {
+   "key": "sherrell_pts",
+   "value": 124,
+   "label": "Aiden Sherrell points in 10 games",
+   "source": "derived: sum of Aiden Sherrell's points in the 10 Indiana box scores (https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=<id> for 401916286, 401916287, 401909718, 401916288, 401916289, 401916290, 401916291, 401911030, 401921873, 401916292)"
+  },
+  {
+   "key": "sherrell_ppg",
+   "value": 12.4,
+   "label": "Aiden Sherrell points per game",
+   "source": "derived: sherrell_pts / 10"
+  },
+  {
+   "key": "sherrell_share",
+   "value": 14,
+   "label": "Aiden Sherrell share of Indiana's points (%)",
+   "source": "derived: sherrell_pts / iu_pf"
+  },
+  {
+   "key": "yigitoglu_pts",
+   "value": 112,
+   "label": "Samet Yigitoglu points in 10 games",
+   "source": "derived: sum of Samet Yigitoglu's points in the 10 Indiana box scores (https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=<id> for 401916286, 401916287, 401909718, 401916288, 401916289, 401916290, 401916291, 401911030, 401921873, 401916292)"
+  },
+  {
+   "key": "yigitoglu_ppg",
+   "value": 11.2,
+   "label": "Samet Yigitoglu points per game",
+   "source": "derived: yigitoglu_pts / 10"
+  },
+  {
+   "key": "yigitoglu_share",
+   "value": 13,
+   "label": "Samet Yigitoglu share of Indiana's points (%)",
+   "source": "derived: yigitoglu_pts / iu_pf"
+  },
+  {
+   "key": "mustaf_pts",
+   "value": 94,
+   "label": "Jaeden Mustaf points in 10 games",
+   "source": "derived: sum of Jaeden Mustaf's points in the 10 Indiana box scores (https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=<id> for 401916286, 401916287, 401909718, 401916288, 401916289, 401916290, 401916291, 401911030, 401921873, 401916292)"
+  },
+  {
+   "key": "mustaf_ppg",
+   "value": 9.4,
+   "label": "Jaeden Mustaf points per game",
+   "source": "derived: mustaf_pts / 10"
+  },
+  {
+   "key": "mustaf_share",
+   "value": 11,
+   "label": "Jaeden Mustaf share of Indiana's points (%)",
+   "source": "derived: mustaf_pts / iu_pf"
+  },
+  {
+   "key": "scorers_11",
+   "value": 5,
+   "label": "Indiana players averaging 11 or more points",
+   "source": "derived: count of *_ppg facts at 11.0 or more"
+  },
+  {
+   "key": "scorers_9",
+   "value": 6,
+   "label": "Indiana players averaging 9 or more points",
+   "source": "derived: count of *_ppg facts at 9.0 or more"
+  },
+  {
+   "key": "opp_EIU_record_w",
+   "value": 2,
+   "label": "EIU overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2197"
+  },
+  {
+   "key": "opp_EIU_record_l",
+   "value": 8,
+   "label": "EIU overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2197"
+  },
+  {
+   "key": "opp_BELL_record_w",
+   "value": 5,
+   "label": "BELL overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/91"
+  },
+  {
+   "key": "opp_BELL_record_l",
+   "value": 6,
+   "label": "BELL overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/91"
+  },
+  {
+   "key": "opp_SYR_record_w",
+   "value": 6,
+   "label": "SYR overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/183"
+  },
+  {
+   "key": "opp_SYR_record_l",
+   "value": 2,
+   "label": "SYR overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/183"
+  },
+  {
+   "key": "opp_TNTC_record_w",
+   "value": 8,
+   "label": "TNTC overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2635"
+  },
+  {
+   "key": "opp_TNTC_record_l",
+   "value": 2,
+   "label": "TNTC overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2635"
+  },
+  {
+   "key": "opp_ARK_record_w",
+   "value": 5,
+   "label": "ARK overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/8"
+  },
+  {
+   "key": "opp_ARK_record_l",
+   "value": 3,
+   "label": "ARK overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/8"
+  },
+  {
+   "key": "opp_UK_record_w",
+   "value": 5,
+   "label": "UK overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96"
+  },
+  {
+   "key": "opp_UK_record_l",
+   "value": 3,
+   "label": "UK overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96"
+  },
+  {
+   "key": "opp_JAX_record_w",
+   "value": 3,
+   "label": "JAX overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/294"
+  },
+  {
+   "key": "opp_JAX_record_l",
+   "value": 6,
+   "label": "JAX overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/294"
+  },
+  {
+   "key": "opp_BGSU_record_w",
+   "value": 4,
+   "label": "BGSU overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/189"
+  },
+  {
+   "key": "opp_BGSU_record_l",
+   "value": 4,
+   "label": "BGSU overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/189"
+  },
+  {
+   "key": "opp_RUTG_record_w",
+   "value": 5,
+   "label": "RUTG overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/164"
+  },
+  {
+   "key": "opp_RUTG_record_l",
+   "value": 3,
+   "label": "RUTG overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/164"
+  },
+  {
+   "key": "opp_WIU_record_w",
+   "value": 2,
+   "label": "WIU overall wins on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2710"
+  },
+  {
+   "key": "opp_WIU_record_l",
+   "value": 9,
+   "label": "WIU overall losses on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2710"
+  },
+  {
+   "key": "opp_other_wins",
+   "value": 45,
+   "label": "Indiana's 10 opponents: wins in their other games",
+   "source": "derived: sum of opponent records (all their wins came against other teams)"
+  },
+  {
+   "key": "opp_other_losses",
+   "value": 36,
+   "label": "Indiana's 10 opponents: losses in their other games",
+   "source": "derived: sum of opponent losses minus the 10 to Indiana"
+  },
+  {
+   "key": "ark_uk_wins",
+   "value": 5,
+   "label": "Arkansas and Kentucky wins each, on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/8 and https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96"
+  },
+  {
+   "key": "ark_uk_losses",
+   "value": 3,
+   "label": "Arkansas and Kentucky losses each, on 2026-12-04",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/8 and https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96"
+  },
+  {
+   "key": "top2_share",
+   "value": 30,
+   "label": "Burton and Lindsay share of Indiana points (%), (132 + 129) / 867 = 30.1%",
+   "source": "derived: (burton_pts + lindsay_pts) / iu_pf"
+  },
+  {
+   "key": "seasons_between",
+   "value": 14,
+   "label": "Seasons from 2012-13 through 2025-26",
+   "source": "derived: count of iu_start_2013..iu_start_2026 facts"
+  }
+ ]
+}

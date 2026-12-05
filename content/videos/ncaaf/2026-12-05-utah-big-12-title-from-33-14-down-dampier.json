@@ -1,0 +1,67 @@
+{
+  "story": "ncaaf/2026-12-05-utah-big-12-title-from-33-14-down-dampier",
+  "team": "UTAH",
+  "teamName": "Utah Utes",
+  "name": "Devon Dampier",
+  "caption": "The Utah Utes trailed Texas Tech 33-14 in the Big 12 title game and ESPN's model had them at 1.8%. Devon Dampier accounted for all 5 Utah touchdowns, the last with 3 seconds left, and Utah won 34-33 to finish 13-0.",
+  "hashtags": [
+    "#UtahUtes",
+    "#TexasTechRedRaiders",
+    "#DevonDampier",
+    "#CollegeFootball"
+  ],
+  "beats": [
+    {
+      "type": "hook",
+      "text": "Utah was all but beaten. Then Devon Dampier *took over*."
+    },
+    {
+      "type": "stat",
+      "kicker": "Utah's low point, ESPN's model",
+      "value": "1.8%",
+      "label": "chance to win, down 33-14"
+    },
+    {
+      "type": "winprob",
+      "event": "401869533",
+      "away": "TTU",
+      "home": "UTAH",
+      "final": "33-34",
+      "title": "How Utah won the Big 12",
+      "moments": [
+        {
+          "play": "401869533795",
+          "when": "Q4 1:51",
+          "team": "UTAH",
+          "from": 16,
+          "to": 29,
+          "label": "Dampier 25-yard run"
+        },
+        {
+          "play": "401869533818",
+          "when": "Q4 1:04",
+          "team": "UTAH",
+          "from": 25,
+          "to": 41,
+          "label": "Pegan 18-yard catch"
+        },
+        {
+          "play": "401869533839",
+          "when": "Q4 0:13",
+          "team": "UTAH",
+          "from": 27,
+          "to": 48,
+          "label": "Bennee catch to the 6"
+        },
+        {
+          "play": "401869533855",
+          "when": "Q4 0:03",
+          "team": "UTAH",
+          "from": 56,
+          "to": 99,
+          "label": "Parker TD and 2-point try"
+        }
+      ]
+    }
+  ]
+}

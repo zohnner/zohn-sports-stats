@@ -1,0 +1,1702 @@
+{
+ "facts": [
+  {
+   "key": "allen_1997_3pm",
+   "value": 117,
+   "label": "Ray Allen 3-pointers made, 1996-97 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1997/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1997_3pa",
+   "value": 298,
+   "label": "Ray Allen 3-point attempts, 1996-97 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1997/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1997_gp",
+   "value": 82,
+   "label": "Ray Allen games played, 1996-97 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1997/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1998_3pm",
+   "value": 134,
+   "label": "Ray Allen 3-pointers made, 1997-98 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1998/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1998_3pa",
+   "value": 368,
+   "label": "Ray Allen 3-point attempts, 1997-98 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1998/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1998_gp",
+   "value": 82,
+   "label": "Ray Allen games played, 1997-98 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1998/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1999_3pm",
+   "value": 74,
+   "label": "Ray Allen 3-pointers made, 1998-99 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1999/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1999_3pa",
+   "value": 208,
+   "label": "Ray Allen 3-point attempts, 1998-99 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1999/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_1999_gp",
+   "value": 50,
+   "label": "Ray Allen games played, 1998-99 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/1999/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2000_3pm",
+   "value": 172,
+   "label": "Ray Allen 3-pointers made, 1999-00 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2000/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2000_3pa",
+   "value": 407,
+   "label": "Ray Allen 3-point attempts, 1999-00 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2000/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2000_gp",
+   "value": 82,
+   "label": "Ray Allen games played, 1999-00 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2000/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2001_3pm",
+   "value": 202,
+   "label": "Ray Allen 3-pointers made, 2000-01 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2001/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2001_3pa",
+   "value": 467,
+   "label": "Ray Allen 3-point attempts, 2000-01 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2001/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2001_gp",
+   "value": 82,
+   "label": "Ray Allen games played, 2000-01 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2001/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2002_3pm",
+   "value": 229,
+   "label": "Ray Allen 3-pointers made, 2001-02 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2002/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2002_3pa",
+   "value": 528,
+   "label": "Ray Allen 3-point attempts, 2001-02 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2002/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2002_gp",
+   "value": 69,
+   "label": "Ray Allen games played, 2001-02 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2002/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2003_3pm",
+   "value": 201,
+   "label": "Ray Allen 3-pointers made, 2002-03 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2003/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2003_3pa",
+   "value": 533,
+   "label": "Ray Allen 3-point attempts, 2002-03 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2003/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2003_gp",
+   "value": 76,
+   "label": "Ray Allen games played, 2002-03 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2003/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2004_3pm",
+   "value": 148,
+   "label": "Ray Allen 3-pointers made, 2003-04 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2004/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2004_3pa",
+   "value": 378,
+   "label": "Ray Allen 3-point attempts, 2003-04 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2004/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2004_gp",
+   "value": 56,
+   "label": "Ray Allen games played, 2003-04 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2004/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2005_3pm",
+   "value": 209,
+   "label": "Ray Allen 3-pointers made, 2004-05 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2005/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2005_3pa",
+   "value": 556,
+   "label": "Ray Allen 3-point attempts, 2004-05 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2005/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2005_gp",
+   "value": 78,
+   "label": "Ray Allen games played, 2004-05 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2005/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2006_3pm",
+   "value": 269,
+   "label": "Ray Allen 3-pointers made, 2005-06 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2006/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2006_3pa",
+   "value": 653,
+   "label": "Ray Allen 3-point attempts, 2005-06 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2006/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2006_gp",
+   "value": 78,
+   "label": "Ray Allen games played, 2005-06 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2006/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2007_3pm",
+   "value": 165,
+   "label": "Ray Allen 3-pointers made, 2006-07 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2007/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2007_3pa",
+   "value": 443,
+   "label": "Ray Allen 3-point attempts, 2006-07 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2007/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2007_gp",
+   "value": 55,
+   "label": "Ray Allen games played, 2006-07 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2007/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2008_3pm",
+   "value": 180,
+   "label": "Ray Allen 3-pointers made, 2007-08 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2008/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2008_3pa",
+   "value": 452,
+   "label": "Ray Allen 3-point attempts, 2007-08 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2008/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2008_gp",
+   "value": 73,
+   "label": "Ray Allen games played, 2007-08 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2008/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2009_3pm",
+   "value": 199,
+   "label": "Ray Allen 3-pointers made, 2008-09 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2009/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2009_3pa",
+   "value": 486,
+   "label": "Ray Allen 3-point attempts, 2008-09 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2009/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2009_gp",
+   "value": 79,
+   "label": "Ray Allen games played, 2008-09 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2009/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2010_3pm",
+   "value": 145,
+   "label": "Ray Allen 3-pointers made, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2010_3pa",
+   "value": 399,
+   "label": "Ray Allen 3-point attempts, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2010_gp",
+   "value": 80,
+   "label": "Ray Allen games played, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2011_3pm",
+   "value": 168,
+   "label": "Ray Allen 3-pointers made, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2011_3pa",
+   "value": 378,
+   "label": "Ray Allen 3-point attempts, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2011_gp",
+   "value": 80,
+   "label": "Ray Allen games played, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2012_3pm",
+   "value": 106,
+   "label": "Ray Allen 3-pointers made, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2012_3pa",
+   "value": 234,
+   "label": "Ray Allen 3-point attempts, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2012_gp",
+   "value": 46,
+   "label": "Ray Allen games played, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2013_3pm",
+   "value": 139,
+   "label": "Ray Allen 3-pointers made, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2013_3pa",
+   "value": 332,
+   "label": "Ray Allen 3-point attempts, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2013_gp",
+   "value": 79,
+   "label": "Ray Allen games played, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2014_3pm",
+   "value": 116,
+   "label": "Ray Allen 3-pointers made, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2014_3pa",
+   "value": 309,
+   "label": "Ray Allen 3-point attempts, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_2014_gp",
+   "value": 73,
+   "label": "Ray Allen games played, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/9/statistics"
+  },
+  {
+   "key": "allen_career_3pm",
+   "value": 2973,
+   "label": "Ray Allen career regular-season 3-pointers made",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/9/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "allen_career_3pa",
+   "value": 7429,
+   "label": "Ray Allen career regular-season 3-point attempts",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/9/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "allen_career_gp",
+   "value": 1300,
+   "label": "Ray Allen career regular-season games",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/9/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "allen_career_3pm_per_game",
+   "value": 2.29,
+   "label": "Ray Allen career 3-pointers made per game",
+   "source": "derived: allen_career_3pm / allen_career_gp (2.2869)"
+  },
+  {
+   "key": "allen_career_3p_pct",
+   "value": 40,
+   "label": "Ray Allen career 3-point percentage",
+   "source": "derived: allen_career_3pm / allen_career_3pa"
+  },
+  {
+   "key": "curry_2010_3pm",
+   "value": 166,
+   "label": "Stephen Curry 3-pointers made, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2010_3pa",
+   "value": 380,
+   "label": "Stephen Curry 3-point attempts, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2010_gp",
+   "value": 80,
+   "label": "Stephen Curry games played, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2011_3pm",
+   "value": 151,
+   "label": "Stephen Curry 3-pointers made, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2011_3pa",
+   "value": 342,
+   "label": "Stephen Curry 3-point attempts, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2011_gp",
+   "value": 74,
+   "label": "Stephen Curry games played, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2012_3pm",
+   "value": 55,
+   "label": "Stephen Curry 3-pointers made, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2012_3pa",
+   "value": 121,
+   "label": "Stephen Curry 3-point attempts, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2012_gp",
+   "value": 26,
+   "label": "Stephen Curry games played, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2013_3pm",
+   "value": 272,
+   "label": "Stephen Curry 3-pointers made, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2013_3pa",
+   "value": 600,
+   "label": "Stephen Curry 3-point attempts, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2013_gp",
+   "value": 78,
+   "label": "Stephen Curry games played, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2014_3pm",
+   "value": 261,
+   "label": "Stephen Curry 3-pointers made, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2014_3pa",
+   "value": 615,
+   "label": "Stephen Curry 3-point attempts, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2014_gp",
+   "value": 78,
+   "label": "Stephen Curry games played, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2015_3pm",
+   "value": 286,
+   "label": "Stephen Curry 3-pointers made, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2015_3pa",
+   "value": 646,
+   "label": "Stephen Curry 3-point attempts, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2015_gp",
+   "value": 80,
+   "label": "Stephen Curry games played, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2016_3pm",
+   "value": 402,
+   "label": "Stephen Curry 3-pointers made, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2016_3pa",
+   "value": 886,
+   "label": "Stephen Curry 3-point attempts, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2016_gp",
+   "value": 79,
+   "label": "Stephen Curry games played, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2017_3pm",
+   "value": 324,
+   "label": "Stephen Curry 3-pointers made, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2017_3pa",
+   "value": 789,
+   "label": "Stephen Curry 3-point attempts, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2017_gp",
+   "value": 79,
+   "label": "Stephen Curry games played, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2018_3pm",
+   "value": 212,
+   "label": "Stephen Curry 3-pointers made, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2018_3pa",
+   "value": 501,
+   "label": "Stephen Curry 3-point attempts, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2018_gp",
+   "value": 51,
+   "label": "Stephen Curry games played, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2019_3pm",
+   "value": 354,
+   "label": "Stephen Curry 3-pointers made, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2019_3pa",
+   "value": 810,
+   "label": "Stephen Curry 3-point attempts, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2019_gp",
+   "value": 69,
+   "label": "Stephen Curry games played, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2020_3pm",
+   "value": 12,
+   "label": "Stephen Curry 3-pointers made, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2020_3pa",
+   "value": 49,
+   "label": "Stephen Curry 3-point attempts, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2020_gp",
+   "value": 5,
+   "label": "Stephen Curry games played, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2021_3pm",
+   "value": 337,
+   "label": "Stephen Curry 3-pointers made, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2021_3pa",
+   "value": 801,
+   "label": "Stephen Curry 3-point attempts, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2021_gp",
+   "value": 63,
+   "label": "Stephen Curry games played, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2022_3pm",
+   "value": 285,
+   "label": "Stephen Curry 3-pointers made, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2022_3pa",
+   "value": 750,
+   "label": "Stephen Curry 3-point attempts, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2022_gp",
+   "value": 64,
+   "label": "Stephen Curry games played, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2023_3pm",
+   "value": 273,
+   "label": "Stephen Curry 3-pointers made, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2023_3pa",
+   "value": 639,
+   "label": "Stephen Curry 3-point attempts, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2023_gp",
+   "value": 56,
+   "label": "Stephen Curry games played, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2024_3pm",
+   "value": 357,
+   "label": "Stephen Curry 3-pointers made, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2024_3pa",
+   "value": 876,
+   "label": "Stephen Curry 3-point attempts, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2024_gp",
+   "value": 74,
+   "label": "Stephen Curry games played, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2025_3pm",
+   "value": 311,
+   "label": "Stephen Curry 3-pointers made, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2025_3pa",
+   "value": 784,
+   "label": "Stephen Curry 3-point attempts, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2025_gp",
+   "value": 70,
+   "label": "Stephen Curry games played, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2026_3pm",
+   "value": 190,
+   "label": "Stephen Curry 3-pointers made, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2026_3pa",
+   "value": 484,
+   "label": "Stephen Curry 3-point attempts, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2026_gp",
+   "value": 43,
+   "label": "Stephen Curry games played, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2027_3pm",
+   "value": 43,
+   "label": "Stephen Curry 3-pointers made, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2027_3pa",
+   "value": 94,
+   "label": "Stephen Curry 3-point attempts, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_2027_gp",
+   "value": 10,
+   "label": "Stephen Curry games played, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/3975/statistics"
+  },
+  {
+   "key": "curry_career_3pm",
+   "value": 4291,
+   "label": "Stephen Curry career regular-season 3-pointers made",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/3975/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "curry_career_3pa",
+   "value": 10167,
+   "label": "Stephen Curry career regular-season 3-point attempts",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/3975/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "curry_career_gp",
+   "value": 1079,
+   "label": "Stephen Curry career regular-season games",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/3975/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "curry_career_3pm_per_game",
+   "value": 3.98,
+   "label": "Stephen Curry career 3-pointers made per game",
+   "source": "derived: curry_career_3pm / curry_career_gp (3.9768)"
+  },
+  {
+   "key": "curry_career_3p_pct",
+   "value": 42.2,
+   "label": "Stephen Curry career 3-point percentage",
+   "source": "derived: curry_career_3pm / curry_career_3pa"
+  },
+  {
+   "key": "harden_2010_3pm",
+   "value": 93,
+   "label": "James Harden 3-pointers made, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2010_3pa",
+   "value": 248,
+   "label": "James Harden 3-point attempts, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2010_gp",
+   "value": 76,
+   "label": "James Harden games played, 2009-10 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2010/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2011_3pm",
+   "value": 113,
+   "label": "James Harden 3-pointers made, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2011_3pa",
+   "value": 324,
+   "label": "James Harden 3-point attempts, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2011_gp",
+   "value": 82,
+   "label": "James Harden games played, 2010-11 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2011/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2012_3pm",
+   "value": 114,
+   "label": "James Harden 3-pointers made, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2012_3pa",
+   "value": 292,
+   "label": "James Harden 3-point attempts, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2012_gp",
+   "value": 62,
+   "label": "James Harden games played, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2013_3pm",
+   "value": 179,
+   "label": "James Harden 3-pointers made, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2013_3pa",
+   "value": 486,
+   "label": "James Harden 3-point attempts, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2013_gp",
+   "value": 78,
+   "label": "James Harden games played, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2014_3pm",
+   "value": 177,
+   "label": "James Harden 3-pointers made, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2014_3pa",
+   "value": 483,
+   "label": "James Harden 3-point attempts, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2014_gp",
+   "value": 73,
+   "label": "James Harden games played, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2015_3pm",
+   "value": 208,
+   "label": "James Harden 3-pointers made, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2015_3pa",
+   "value": 555,
+   "label": "James Harden 3-point attempts, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2015_gp",
+   "value": 81,
+   "label": "James Harden games played, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2016_3pm",
+   "value": 236,
+   "label": "James Harden 3-pointers made, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2016_3pa",
+   "value": 657,
+   "label": "James Harden 3-point attempts, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2016_gp",
+   "value": 82,
+   "label": "James Harden games played, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2017_3pm",
+   "value": 262,
+   "label": "James Harden 3-pointers made, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2017_3pa",
+   "value": 756,
+   "label": "James Harden 3-point attempts, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2017_gp",
+   "value": 81,
+   "label": "James Harden games played, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2018_3pm",
+   "value": 265,
+   "label": "James Harden 3-pointers made, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2018_3pa",
+   "value": 722,
+   "label": "James Harden 3-point attempts, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2018_gp",
+   "value": 72,
+   "label": "James Harden games played, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2019_3pm",
+   "value": 378,
+   "label": "James Harden 3-pointers made, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2019_3pa",
+   "value": 1028,
+   "label": "James Harden 3-point attempts, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2019_gp",
+   "value": 78,
+   "label": "James Harden games played, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2020_3pm",
+   "value": 299,
+   "label": "James Harden 3-pointers made, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2020_3pa",
+   "value": 843,
+   "label": "James Harden 3-point attempts, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2020_gp",
+   "value": 68,
+   "label": "James Harden games played, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2021_3pm",
+   "value": 121,
+   "label": "James Harden 3-pointers made, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2021_3pa",
+   "value": 334,
+   "label": "James Harden 3-point attempts, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2021_gp",
+   "value": 44,
+   "label": "James Harden games played, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2022_3pm",
+   "value": 148,
+   "label": "James Harden 3-pointers made, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2022_3pa",
+   "value": 448,
+   "label": "James Harden 3-point attempts, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2022_gp",
+   "value": 65,
+   "label": "James Harden games played, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2023_3pm",
+   "value": 161,
+   "label": "James Harden 3-pointers made, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2023_3pa",
+   "value": 418,
+   "label": "James Harden 3-point attempts, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2023_gp",
+   "value": 58,
+   "label": "James Harden games played, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2024_3pm",
+   "value": 186,
+   "label": "James Harden 3-pointers made, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2024_3pa",
+   "value": 488,
+   "label": "James Harden 3-point attempts, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2024_gp",
+   "value": 72,
+   "label": "James Harden games played, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2025_3pm",
+   "value": 235,
+   "label": "James Harden 3-pointers made, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2025_3pa",
+   "value": 668,
+   "label": "James Harden 3-point attempts, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2025_gp",
+   "value": 79,
+   "label": "James Harden games played, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2026_3pm",
+   "value": 215,
+   "label": "James Harden 3-pointers made, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2026_3pa",
+   "value": 573,
+   "label": "James Harden 3-point attempts, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2026_gp",
+   "value": 70,
+   "label": "James Harden games played, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2027_3pm",
+   "value": 56,
+   "label": "James Harden 3-pointers made, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2027_3pa",
+   "value": 144,
+   "label": "James Harden 3-point attempts, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_2027_gp",
+   "value": 20,
+   "label": "James Harden games played, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/3992/statistics"
+  },
+  {
+   "key": "harden_career_3pm",
+   "value": 3446,
+   "label": "James Harden career regular-season 3-pointers made",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/3992/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "harden_career_3pa",
+   "value": 9467,
+   "label": "James Harden career regular-season 3-point attempts",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/3992/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "harden_career_gp",
+   "value": 1241,
+   "label": "James Harden career regular-season games",
+   "source": "derived: sum of the 18 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/3992/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "harden_career_3pm_per_game",
+   "value": 2.78,
+   "label": "James Harden career 3-pointers made per game",
+   "source": "derived: harden_career_3pm / harden_career_gp (2.7768)"
+  },
+  {
+   "key": "harden_career_3p_pct",
+   "value": 36.4,
+   "label": "James Harden career 3-point percentage",
+   "source": "derived: harden_career_3pm / harden_career_3pa"
+  },
+  {
+   "key": "thompson_2012_3pm",
+   "value": 111,
+   "label": "Klay Thompson 3-pointers made, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2012_3pa",
+   "value": 268,
+   "label": "Klay Thompson 3-point attempts, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2012_gp",
+   "value": 66,
+   "label": "Klay Thompson games played, 2011-12 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2012/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2013_3pm",
+   "value": 211,
+   "label": "Klay Thompson 3-pointers made, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2013_3pa",
+   "value": 526,
+   "label": "Klay Thompson 3-point attempts, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2013_gp",
+   "value": 82,
+   "label": "Klay Thompson games played, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2014_3pm",
+   "value": 223,
+   "label": "Klay Thompson 3-pointers made, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2014_3pa",
+   "value": 535,
+   "label": "Klay Thompson 3-point attempts, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2014_gp",
+   "value": 81,
+   "label": "Klay Thompson games played, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2015_3pm",
+   "value": 239,
+   "label": "Klay Thompson 3-pointers made, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2015_3pa",
+   "value": 545,
+   "label": "Klay Thompson 3-point attempts, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2015_gp",
+   "value": 77,
+   "label": "Klay Thompson games played, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2016_3pm",
+   "value": 276,
+   "label": "Klay Thompson 3-pointers made, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2016_3pa",
+   "value": 650,
+   "label": "Klay Thompson 3-point attempts, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2016_gp",
+   "value": 80,
+   "label": "Klay Thompson games played, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2017_3pm",
+   "value": 268,
+   "label": "Klay Thompson 3-pointers made, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2017_3pa",
+   "value": 647,
+   "label": "Klay Thompson 3-point attempts, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2017_gp",
+   "value": 78,
+   "label": "Klay Thompson games played, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2018_3pm",
+   "value": 229,
+   "label": "Klay Thompson 3-pointers made, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2018_3pa",
+   "value": 521,
+   "label": "Klay Thompson 3-point attempts, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2018_gp",
+   "value": 73,
+   "label": "Klay Thompson games played, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2019_3pm",
+   "value": 241,
+   "label": "Klay Thompson 3-pointers made, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2019_3pa",
+   "value": 599,
+   "label": "Klay Thompson 3-point attempts, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2019_gp",
+   "value": 78,
+   "label": "Klay Thompson games played, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2022_3pm",
+   "value": 114,
+   "label": "Klay Thompson 3-pointers made, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2022_3pa",
+   "value": 296,
+   "label": "Klay Thompson 3-point attempts, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2022_gp",
+   "value": 32,
+   "label": "Klay Thompson games played, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2023_3pm",
+   "value": 301,
+   "label": "Klay Thompson 3-pointers made, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2023_3pa",
+   "value": 731,
+   "label": "Klay Thompson 3-point attempts, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2023_gp",
+   "value": 69,
+   "label": "Klay Thompson games played, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2024_3pm",
+   "value": 268,
+   "label": "Klay Thompson 3-pointers made, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2024_3pa",
+   "value": 692,
+   "label": "Klay Thompson 3-point attempts, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2024_gp",
+   "value": 77,
+   "label": "Klay Thompson games played, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2025_3pm",
+   "value": 216,
+   "label": "Klay Thompson 3-pointers made, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2025_3pa",
+   "value": 553,
+   "label": "Klay Thompson 3-point attempts, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2025_gp",
+   "value": 72,
+   "label": "Klay Thompson games played, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2026_3pm",
+   "value": 202,
+   "label": "Klay Thompson 3-pointers made, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2026_3pa",
+   "value": 527,
+   "label": "Klay Thompson 3-point attempts, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2026_gp",
+   "value": 69,
+   "label": "Klay Thompson games played, 2025-26 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2026/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2027_3pm",
+   "value": 76,
+   "label": "Klay Thompson 3-pointers made, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2027_3pa",
+   "value": 187,
+   "label": "Klay Thompson 3-point attempts, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_2027_gp",
+   "value": 20,
+   "label": "Klay Thompson games played, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/6475/statistics"
+  },
+  {
+   "key": "thompson_career_3pm",
+   "value": 2975,
+   "label": "Klay Thompson career regular-season 3-pointers made",
+   "source": "derived: sum of the 14 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/6475/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "thompson_career_3pa",
+   "value": 7277,
+   "label": "Klay Thompson career regular-season 3-point attempts",
+   "source": "derived: sum of the 14 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/6475/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "thompson_career_gp",
+   "value": 954,
+   "label": "Klay Thompson career regular-season games",
+   "source": "derived: sum of the 14 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/6475/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "thompson_career_3pm_per_game",
+   "value": 3.12,
+   "label": "Klay Thompson career 3-pointers made per game",
+   "source": "derived: thompson_career_3pm / thompson_career_gp (3.1184)"
+  },
+  {
+   "key": "thompson_career_3p_pct",
+   "value": 40.9,
+   "label": "Klay Thompson career 3-point percentage",
+   "source": "derived: thompson_career_3pm / thompson_career_3pa"
+  },
+  {
+   "key": "lillard_2013_3pm",
+   "value": 185,
+   "label": "Damian Lillard 3-pointers made, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2013_3pa",
+   "value": 503,
+   "label": "Damian Lillard 3-point attempts, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2013_gp",
+   "value": 82,
+   "label": "Damian Lillard games played, 2012-13 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2013/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2014_3pm",
+   "value": 218,
+   "label": "Damian Lillard 3-pointers made, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2014_3pa",
+   "value": 554,
+   "label": "Damian Lillard 3-point attempts, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2014_gp",
+   "value": 82,
+   "label": "Damian Lillard games played, 2013-14 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2014/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2015_3pm",
+   "value": 196,
+   "label": "Damian Lillard 3-pointers made, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2015_3pa",
+   "value": 572,
+   "label": "Damian Lillard 3-point attempts, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2015_gp",
+   "value": 82,
+   "label": "Damian Lillard games played, 2014-15 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2015/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2016_3pm",
+   "value": 229,
+   "label": "Damian Lillard 3-pointers made, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2016_3pa",
+   "value": 610,
+   "label": "Damian Lillard 3-point attempts, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2016_gp",
+   "value": 75,
+   "label": "Damian Lillard games played, 2015-16 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2016/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2017_3pm",
+   "value": 214,
+   "label": "Damian Lillard 3-pointers made, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2017_3pa",
+   "value": 579,
+   "label": "Damian Lillard 3-point attempts, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2017_gp",
+   "value": 75,
+   "label": "Damian Lillard games played, 2016-17 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2017/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2018_3pm",
+   "value": 227,
+   "label": "Damian Lillard 3-pointers made, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2018_3pa",
+   "value": 629,
+   "label": "Damian Lillard 3-point attempts, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2018_gp",
+   "value": 73,
+   "label": "Damian Lillard games played, 2017-18 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2018/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2019_3pm",
+   "value": 237,
+   "label": "Damian Lillard 3-pointers made, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2019_3pa",
+   "value": 643,
+   "label": "Damian Lillard 3-point attempts, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2019_gp",
+   "value": 80,
+   "label": "Damian Lillard games played, 2018-19 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2019/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2020_3pm",
+   "value": 270,
+   "label": "Damian Lillard 3-pointers made, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2020_3pa",
+   "value": 674,
+   "label": "Damian Lillard 3-point attempts, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2020_gp",
+   "value": 66,
+   "label": "Damian Lillard games played, 2019-20 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2020/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2021_3pm",
+   "value": 275,
+   "label": "Damian Lillard 3-pointers made, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2021_3pa",
+   "value": 704,
+   "label": "Damian Lillard 3-point attempts, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2021_gp",
+   "value": 67,
+   "label": "Damian Lillard games played, 2020-21 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2021/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2022_3pm",
+   "value": 92,
+   "label": "Damian Lillard 3-pointers made, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2022_3pa",
+   "value": 284,
+   "label": "Damian Lillard 3-point attempts, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2022_gp",
+   "value": 29,
+   "label": "Damian Lillard games played, 2021-22 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2022/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2023_3pm",
+   "value": 244,
+   "label": "Damian Lillard 3-pointers made, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2023_3pa",
+   "value": 658,
+   "label": "Damian Lillard 3-point attempts, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2023_gp",
+   "value": 58,
+   "label": "Damian Lillard games played, 2022-23 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2023/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2024_3pm",
+   "value": 220,
+   "label": "Damian Lillard 3-pointers made, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2024_3pa",
+   "value": 622,
+   "label": "Damian Lillard 3-point attempts, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2024_gp",
+   "value": 73,
+   "label": "Damian Lillard games played, 2023-24 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2024/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2025_3pm",
+   "value": 197,
+   "label": "Damian Lillard 3-pointers made, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2025_3pa",
+   "value": 524,
+   "label": "Damian Lillard 3-point attempts, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2025_gp",
+   "value": 58,
+   "label": "Damian Lillard games played, 2024-25 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2025/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2027_3pm",
+   "value": 56,
+   "label": "Damian Lillard 3-pointers made, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2027_3pa",
+   "value": 164,
+   "label": "Damian Lillard 3-point attempts, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_2027_gp",
+   "value": 18,
+   "label": "Damian Lillard games played, 2026-27 regular season",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/2027/types/2/athletes/6606/statistics"
+  },
+  {
+   "key": "lillard_career_3pm",
+   "value": 2860,
+   "label": "Damian Lillard career regular-season 3-pointers made",
+   "source": "derived: sum of the 14 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/6606/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "lillard_career_3pa",
+   "value": 7720,
+   "label": "Damian Lillard career regular-season 3-point attempts",
+   "source": "derived: sum of the 14 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/6606/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "lillard_career_gp",
+   "value": 918,
+   "label": "Damian Lillard career regular-season games",
+   "source": "derived: sum of the 14 regular-season rows above (https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/seasons/{season}/types/2/athletes/6606/statistics); matches ESPN's career row"
+  },
+  {
+   "key": "lillard_career_3pm_per_game",
+   "value": 3.12,
+   "label": "Damian Lillard career 3-pointers made per game",
+   "source": "derived: lillard_career_3pm / lillard_career_gp (3.1155)"
+  },
+  {
+   "key": "lillard_career_3p_pct",
+   "value": 37,
+   "label": "Damian Lillard career 3-point percentage",
+   "source": "derived: lillard_career_3pm / lillard_career_3pa"
+  },
+  {
+   "key": "thompson_seasons",
+   "value": 14,
+   "label": "Thompson regular seasons with games played, 2011-12 through 2026-27",
+   "source": "derived: count of thompson_*_gp rows above"
+  },
+  {
+   "key": "games_fewer",
+   "value": 346,
+   "label": "Games fewer than Allen that Thompson needed (1,300 - 954)",
+   "source": "derived: allen_career_gp - thompson_career_gp"
+  },
+  {
+   "key": "attempts_fewer",
+   "value": 152,
+   "label": "Fewer 3-point attempts than Allen (7,429 - 7,277)",
+   "source": "derived: allen_career_3pa - thompson_career_3pa"
+  },
+  {
+   "key": "lillard_behind_allen",
+   "value": 113,
+   "label": "Lillard 3-pointers behind Allen (2,973 - 2,860)",
+   "source": "derived: allen_career_3pm - lillard_career_3pm"
+  },
+  {
+   "key": "thompson_2027_per_game",
+   "value": 3.8,
+   "label": "Thompson 3-pointers made per game, 2026-27 (76 in 20)",
+   "source": "derived: thompson_2027_3pm / thompson_2027_gp"
+  },
+  {
+   "key": "thompson_game_3pm",
+   "value": 3,
+   "label": "Thompson 3-pointers made vs Washington, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910086"
+  },
+  {
+   "key": "thompson_game_3pa",
+   "value": 11,
+   "label": "Thompson 3-point attempts vs Washington, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910086"
+  },
+  {
+   "key": "mia_pts",
+   "value": 125,
+   "label": "Heat points vs Washington, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910086"
+  },
+  {
+   "key": "wsh_pts",
+   "value": 121,
+   "label": "Wizards points vs Miami, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910086"
+  },
+  {
+   "key": "career_rank",
+   "value": 3,
+   "label": "Thompson place on the NBA career 3-pointers list after passing Allen (behind Curry and Harden)",
+   "source": "https://www.espn.com/nba/story/_/id/50680914/klay-thompson-passes-ray-allen-3rd-career-3-pointers"
+  },
+  {
+   "key": "players_charted",
+   "value": 5,
+   "label": "Players in the per-game chart (Curry, Harden, Thompson, Allen, Lillard)",
+   "source": "derived: count of players above"
+  },
+  {
+   "key": "pct_gap",
+   "value": 0.9,
+   "label": "Thompson career 3-point percentage minus Allen career (40.9 - 40.0)",
+   "source": "derived: thompson_career_3p_pct - allen_career_3p_pct (40.88 - 40.02 = 0.86, 0.9 to one place)"
+  }
+ ]
+}
