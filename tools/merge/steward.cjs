@@ -33,6 +33,22 @@ function prFromApi(api, files, checkRuns, behindBy, headCommit) {
     };
 }
 
+function ghPages(base) {
+    const sep = base.includes('?') ? '&' : '?';
+    const all = [];
+    for (let page = 1; ; page++) {
+        const rows = ghJson(`${base}${sep}per_page=100&page=${page}`);
+        all.push(...rows);
+        if (rows.length < 100) return all;
+    }
+}
+
+// GitHub caps a PR file list; a short list must not let a protected path slip through unclassified.
+function completeFiles(files, changedFiles) {
+    if (files.length >= changedFiles) return files;
+    return [...files, { filename: '<incomplete file list>', status: 'modified', additions: 0, deletions: 0, patch: '' }];
+}
+
 const etToday = now => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(now));
 
 async function cmdDecide() {
@@ -40,11 +56,11 @@ async function cmdDecide() {
     const now = Date.now();
     const today = etToday(now);
     const r = repo();
-    const open = ghJson(`repos/${r}/pulls?state=open&per_page=100`);
+    const open = ghPages(`repos/${r}/pulls?state=open`);
     const agent = open.filter(p => policy.branches.some(b => p.head.ref.startsWith(b)) && p.head.repo && p.head.repo.full_name === r);
     const prs = agent.map(p => prFromApi(
         p,
-        ghJson(`repos/${r}/pulls/${p.number}/files?per_page=100`),
+        completeFiles(ghPages(`repos/${r}/pulls/${p.number}/files`), ghJson(`repos/${r}/pulls/${p.number}`).changed_files),
         ghJson(`repos/${r}/commits/${p.head.sha}/check-runs?per_page=100`).check_runs,
         ghJson(`repos/${r}/compare/main...${p.head.sha}`).behind_by,
         ghJson(`repos/${r}/commits/${p.head.sha}`),
@@ -110,7 +126,7 @@ function cmdFail(pr, msg) {
     }
 }
 
-module.exports = { prFromApi, etToday };
+module.exports = { prFromApi, completeFiles, etToday };
 
 if (require.main === module) {
     const [cmd, a, b] = process.argv.slice(2);

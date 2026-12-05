@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { prFromApi } = require('../tools/merge/steward.cjs');
+const { prFromApi, completeFiles } = require('../tools/merge/steward.cjs');
+const { loadPolicy, classify } = require('../tools/merge/tiers.cjs');
 const { previewUrl } = require('../tools/merge/wait-deploy.cjs');
 
 test('a GitHub PR becomes the steward shape; CI green means the "checks" run succeeded', () => {
@@ -22,4 +23,17 @@ test('the deploy URL is read from the Cloudflare Pages summary', () => {
 test('with a commit URL and a branch alias in the summary, the commit URL wins', () => {
     const s = "<a href='https://81161e05.zohn-sports-stats.pages.dev'>x</a> <a href='https://feat-x.zohn-sports-stats.pages.dev'>y</a>";
     assert.equal(previewUrl(s), 'https://81161e05.zohn-sports-stats.pages.dev');
+});
+
+test('completeFiles adds a sentinel only when GitHub returned fewer files than changed', () => {
+    const two = [{ filename: 'a' }, { filename: 'b' }];
+    const out = completeFiles(two, 3);
+    assert.equal(out.length, 3);
+    assert.equal(out[2].filename, '<incomplete file list>');
+    assert.equal(completeFiles([...two, { filename: 'c' }], 3).length, 3);
+});
+
+test('planted fault: a PR with more files than GitHub returned is classified protected', () => {
+    const files = completeFiles([{ filename: 'js/a.js', status: 'modified', additions: 1, deletions: 0, patch: '+x' }], 2);
+    assert.equal(classify(files, loadPolicy(), { branch: 'parity/1-x' }).tier, 'protected');
 });
