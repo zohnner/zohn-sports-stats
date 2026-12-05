@@ -1,0 +1,17 @@
+{
+  "story": "mlb/2026-12-05-past-strikes-cost-1724-games-lockouts-none",
+  "caption": "MLB strikes cut 1,724 regular-season games from the 1972, 1981, 1994 and 1995 seasons. The last 2 MLB lockouts, in 1990 and 2022, ended with full 162-game seasons.",
+  "hashtags": ["#MLBLockout", "#MLB", "#BaseballHistory"],
+  "beats": [
+    { "type": "hook", "text": "MLB strikes erased whole months. Its last 2 lockouts erased *nothing*." },
+    { "type": "stat", "kicker": "Strike-shortened seasons", "value": "1,724", "label": "regular-season games never played" },
+    { "type": "bars", "title": "Games never played, by season", "rows": [
+      { "label": "1981", "value": 717, "hi": true },
+      { "label": "1994", "value": 669 },
+      { "label": "1995", "value": 252 },
+      { "label": "1972", "value": 86 }
+    ] },
+    { "type": "text", "text": "After the last lockout, the 2022 season played all *2,430* games." },
+    { "type": "text", "text": "1990 finished 1 game short. A normal 1973 finished 2 short." }
+  ]
+}
