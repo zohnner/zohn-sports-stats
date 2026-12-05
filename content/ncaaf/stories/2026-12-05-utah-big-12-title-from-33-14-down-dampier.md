@@ -5,7 +5,7 @@ date: 2026-12-05
 season: 2026
 week: 14
 teams: [UTAH, TTU]
-players: [5105849, 4871040, 4900351]
+players: [5105849, 4869422, 4900351, 5173431]
 hero_stat: 1.8%, Utah's lowest win probability on ESPN's model, before it scored the last 20 points
 accent: #be0000
 ---
