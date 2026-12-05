@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-05T17:00:53.777Z",
+  "ranAt": "2026-12-05T18:30:58.153Z",
   "dryRun": false,
-  "itemCount": 452,
+  "itemCount": 441,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,70 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|remarks|2026-12-05",
-      "firedAt": "2026-12-05T17:00:53.777Z",
+      "id": "justin-herbert|benched|2026-12-05",
+      "firedAt": "2026-12-05T18:30:58.153Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
+        "name": "Justin Herbert",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
       },
-      "event": "remarks",
-      "headline": "Nick Saban uses expletive, calls out Kirby Smart & Steve Sarkisian ahead of SEC Championship game",
+      "event": "benched",
+      "headline": "Justin Herbert (concussion) will start at quarterback in Week 13 - FantasyPros",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-05T16:40:27.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-05T18:18:37.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Nick Saban uses expletive, calls out Kirby Smart & Steve Sarkisian ahead of SEC Championship game",
-          "url": "https://sports.yahoo.com/college-football/articles/nick-saban-uses-expletive-calls-164027338.html",
-          "at": "2026-12-05T16:40:27.000Z"
+          "family": "google_news",
+          "title": "Justin Herbert (concussion) will start at quarterback in Week 13 - FantasyPros",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPV19ZUWVDLTdwWUswa1pZMktLV0RfbFlDZE1ZckR4aWRBUzdmLWVaUWNjci1Dc3QwbWtvZ3pMdF93XzExS2d0bDY1djZMWnFCTktiOS1DcnRQVm5yMDNHRjZFUERBUTR5d29yWjVJN2dVeTB4VllBZUlFSzRrZXlaVHVycGk5WUdlbW1DQVR5YnFieC13TlRxYXZJejA0d09aSmdPVTFQNNIBrAFBVV95cUxOcVNpbm9PaF8wSHdFemZXdlNUNjJQNy0zS2czYXZtb01ZeVBPUEFhUm80eDhJT1ItV3FZVVdrVUhYalZxSVhaQTJmcl96b2U3bm9meU1GX2ZnRHVsbkQwUnhCOWpPVmVvRUw5bzBLa1RGLWhjMU1Qek1KRi0xUTN0OWxNZ3cyWHcyMXgwa3RJN2hWS1ZMM1ktd3k0Z2JqdW9EUGxZT0tIMlh4b24t?oc=5",
+          "at": "2026-12-05T18:18:37.000Z"
         },
         {
           "family": "google_news",
-          "title": "Nick Saban uses expletive, calls out Kirby Smart & Steve Sarkisian ahead of SEC Championship game - The Big Lead",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxON2tIcUxyQmh0eVB1dlN6OURYTjFlR1UzWU5nd0hpRzlQNXhOMlNkRUZXbHlqdEVtNmc5T0Vsb3ZjSi1hVjh6bUZCd2hyc2V5R0VPWUJoMExGM05pWFN6cVpvRlZJdllHeUhobHVmM2R2U2pLVnZ3ZFN1NUxGbjJ5TVBJcnZ4TENaZ19oX0pBZFJIVDYycEo4WFBWalRDUlU?oc=5",
-          "at": "2026-12-05T16:46:48.000Z"
+          "title": "Chargers QB Justin Herbert reportedly will start Sunday vs. Bucs after being cleared from concussion protocol - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQRDdhNU5WdXhRcTFyMk9pMjFtN2dBZHUxV1RSdFltbVpiWHhfWWVTeWlWWko2c1JkaDd1N3UzdW9OMzRfZnlkTndlYV8xN1Z5TG5SVXZoWU4tTjlpTDBwMU1SazJudEI3bHIxWm5seW02NnR1Y29CN0dwWGlpQ0lfbENXdnVaNGRrVmxXNFI0OXRSd0hXc1FhZGFBemhfdlBUaWIyTzZpRU94T1hfcHRiS0JJSlBYVmhuSm1oQTR6NWI3VUM4TlJlOVBycDlCTjhodkVfeG5OSHpwaHFqQ1JLVEdzVGY5clBfSGkzbg?oc=5",
+          "at": "2026-12-05T18:19:57.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "NFL Network: Justin Herbert clears concussion protocol, will start for Chargers vs. Buccaneers - NFL.com",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOdWZMMkxDOERqZGpSZWJocVk2VzYzT09zSkVIdWwtM2R2RXFEMzZySHJXUGV5ZEpCaVlQUE52ZlZsZlVRUWlmNmx2SjFucG1HN1dQRGU2OWQ0MjZXajZZRFZvem5kNzdHVklRc25GR09WUkw3VzJ5TXZlR1JPMExZTURqSXJjaDRBeFlCS0gzQXlyejZPTFAtREZnUnZKVzdXdG1vWWJLaw?oc=5",
+          "at": "2026-12-05T18:21:25.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Report: Chargers' Justin Herbert to start against Buccaneers - Sportsnet.ca",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNYXpVcHNMNy1IZVBUcGlMZU1TN1hsLWxNQUNieDQ0NHlYdWYxWEs3V003OV9ocnMxSGxlaTlaWm9qZTIwd2JENnVOSTVaUmVvNzRBcGVieWJRc0RuOGRZTWNfTW93WE9EM1h1M1N0VVpPNkotQl9FeUZ1TWU5Ulp5RHdFYVZFUk9mZnJvVE5GWlNTOEwxb2NsYkpTSi0?oc=5",
+          "at": "2026-12-05T18:22:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Chargers QB Justin Herbert expected to start vs. Buccaneers despite questionable injury status - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTUZHcnlGbFlVMlBSemRGd3ZONHpvSW05ekFGcmFqUzZUSWt1Y0UzOVFUcmtxWGZ2LXhaSUJVdjE4VF9jNmwzS1Y1UU95OXZ1NnNYaERXRXpLZVV4UzBkQXNOQW45amF4SmZmTExJZ1dvU0hTYU9Ec0k0VG1pU2VWVkEyQlRpSVV2cVh2SVJZX3NDdk5sUU9uUURSUUNjdDZwUUVRV3RfWWJlVERUejVBZVFoT1psakY3RWlSUmQ1ZjBtX1Fuc2hiWkVIVjIyWk1uMGhlVHJSNkt6eFZNUmc?oc=5",
+          "at": "2026-12-05T18:26:41.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Sources: Chargers QB Justin Herbert ready for return, to start vs. Buccaneers",
+          "url": "https://www.espn.com/nfl/story/_/id/50693557/sources-chargers-qb-herbert-return-buccaneers",
+          "at": "2026-12-05T18:26:49.000Z"
         }
       ],
       "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart remarks",
-        "Kirby Smart locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert benched",
+        "Justin Herbert locker room"
       ]
     }
   ]
