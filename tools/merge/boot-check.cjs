@@ -26,12 +26,26 @@ function accessHeaders(env) {
     return id && secret ? { 'CF-Access-Client-Id': id, 'CF-Access-Client-Secret': secret } : {};
 }
 
+// Playwright's extraHTTPHeaders go to every origin a page requests, and the
+// page is PR code, so the token is attached to same-origin requests only.
+function headersFor(requestUrl, base, env) {
+    try {
+        return new URL(requestUrl).origin === new URL(base).origin ? accessHeaders(env) : {};
+    } catch { return {}; }
+}
+
 async function visitAll(base) {
     const { chromium } = require('playwright');
     const browser = await chromium.launch();
     const visits = [];
     try {
-        const context = await browser.newContext({ extraHTTPHeaders: accessHeaders(process.env) });
+        const context = await browser.newContext();
+        if (Object.keys(accessHeaders(process.env)).length) {
+            await context.route('**/*', route => {
+                const h = headersFor(route.request().url(), base, process.env);
+                return Object.keys(h).length ? route.continue({ headers: { ...route.request().headers(), ...h } }) : route.continue();
+            });
+        }
         for (const path of LANDINGS) {
             const page = await context.newPage();
             await blockTracking(page);
@@ -49,7 +63,7 @@ async function visitAll(base) {
     return visits;
 }
 
-module.exports = { judgeBoot, visitAll, accessHeaders, LANDINGS };
+module.exports = { judgeBoot, visitAll, accessHeaders, headersFor, LANDINGS };
 
 if (require.main === module) {
     const base = (process.argv[2] || '').replace(/\/$/, '');

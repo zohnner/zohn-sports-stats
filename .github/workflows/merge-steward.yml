@@ -272,7 +272,9 @@ jobs:
         run: |
           for wait in 5 15 30 60 0; do
             if out=$(gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f sha="$STAMPED" -f merge_method=merge 2>&1); then
-              echo "merge_sha=$(printf '%s' "$out" | node -e "process.stdout.write(JSON.parse(require('fs').readFileSync(0,'utf8')).sha)")" >> "$GITHUB_OUTPUT"
+              sha=$(printf '%s' "$out" | node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(0,'utf8')).sha||''))")
+              [ -n "$sha" ] || { echo "::error::merge response had no sha"; exit 1; }
+              echo "merge_sha=$sha" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "$out"
@@ -294,7 +296,8 @@ jobs:
       - name: Clear the error label
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node main/tools/merge/steward.cjs ok ${{ needs.decide.outputs.land_pr }}
+          PR: ${{ needs.decide.outputs.land_pr }}
+        run: node main/tools/merge/steward.cjs ok "$PR"
 
   report-failure:
     needs: [decide, stamp, test, land]
@@ -313,5 +316,6 @@ jobs:
           node-version: '20'
       - env:
           GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: node tools/merge/steward.cjs fail ${{ needs.decide.outputs.land_pr }} "A steward job failed. Log: $RUN_URL"
+          PR: ${{ needs.decide.outputs.land_pr }}
+          MSG: "A steward job failed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: node tools/merge/steward.cjs fail "$PR" "$MSG"

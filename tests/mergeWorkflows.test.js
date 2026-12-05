@@ -40,4 +40,9 @@ test('planted fault: the preview walk fails closed without the Access token', ()
     assert.match(land, /secrets\.CF_ACCESS_CLIENT_ID/);
     assert.match(land, /secrets\.CF_ACCESS_CLIENT_SECRET/);
     assert.match(land, /-z "\$CF_ACCESS_CLIENT_ID"/);
+    assert.match(land, /-z "\$CF_ACCESS_CLIENT_SECRET"/);
+    const start = land.indexOf('name: Preview walk');
+    const step = land.slice(start, land.indexOf('- name:', start + 1));
+    assert.match(step, /exit 1/);
+    assert.doesNotMatch(step, /route-crawl/);
 });

@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { judgeBoot, LANDINGS, accessHeaders } = require('../tools/merge/boot-check.cjs');
+const { judgeBoot, LANDINGS, accessHeaders, headersFor } = require('../tools/merge/boot-check.cjs');
 const { touchedContracts } = require('../tools/merge/checks.cjs');
 
 test('every landing that renders without errors passes', () => {
@@ -35,4 +35,12 @@ test('accessHeaders sends the Cloudflare Access token only when both halves are 
     assert.deepEqual(accessHeaders({ CF_ACCESS_CLIENT_ID: 'id' }), {});
     assert.deepEqual(accessHeaders({ CF_ACCESS_CLIENT_ID: 'id', CF_ACCESS_CLIENT_SECRET: '' }), {});
     assert.deepEqual(accessHeaders({}), {});
+});
+
+test('planted fault: the Access token goes only to the base origin', () => {
+    const env = { CF_ACCESS_CLIENT_ID: 'id', CF_ACCESS_CLIENT_SECRET: 'secret' };
+    const base = 'https://pr-1.sportstrata.pages.dev';
+    assert.deepEqual(headersFor(base + '/nba', base, env), { 'CF-Access-Client-Id': 'id', 'CF-Access-Client-Secret': 'secret' });
+    assert.deepEqual(headersFor('https://evil.example/x.png', base, env), {});
+    assert.deepEqual(headersFor(base + '/nba', base, {}), {});
 });
