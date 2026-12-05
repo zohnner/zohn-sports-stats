@@ -1,0 +1,120 @@
+#!/usr/bin/env node
+// The merge steward's GitHub side (spec §2). Gathers PRs, the queue, the pause
+// flag and the game window, asks pick.cjs what to do, and does the housekeeping
+// that needs no PR code: stale closes, owner hand-offs, deadline alerts.
+//   node tools/merge/steward.cjs decide | housekeep <plan.json> | fail <pr> <msg> | ok <pr>
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const { execFileSync } = require('node:child_process');
+const { loadPolicy } = require('./tiers.cjs');
+const { decide, linkedIssue } = require('./pick.cjs');
+const { readWindow, fetchJsonLive } = require('./windows.cjs');
+const { parseQueue, atRisk } = require('./queue.cjs');
+
+const ROOT = path.join(__dirname, '..', '..');
+const repo = () => process.env.GITHUB_REPOSITORY;
+const owner = () => process.env.GITHUB_REPOSITORY_OWNER;
+const gh = (...a) => execFileSync('gh', ['api', ...a], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const ghJson = (...a) => JSON.parse(gh(...a) || 'null');
+
+function prFromApi(api, files, checkRuns, behindBy, headCommit) {
+    return {
+        number: api.number,
+        branch: api.head.ref,
+        draft: Boolean(api.draft),
+        headSha: api.head.sha,
+        headDate: Date.parse(headCommit.commit.committer.date),
+        ciGreen: checkRuns.some(r => r.name === 'checks' && r.conclusion === 'success'),
+        labels: (api.labels || []).map(l => l.name),
+        files,
+        body: api.body || '',
+        current: behindBy === 0,
+    };
+}
+
+const etToday = now => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(now));
+
+async function cmdDecide() {
+    const policy = loadPolicy();
+    const now = Date.now();
+    const today = etToday(now);
+    const r = repo();
+    const open = ghJson(`repos/${r}/pulls?state=open&per_page=100`);
+    const agent = open.filter(p => policy.branches.some(b => p.head.ref.startsWith(b)) && p.head.repo && p.head.repo.full_name === r);
+    const prs = agent.map(p => prFromApi(
+        p,
+        ghJson(`repos/${r}/pulls/${p.number}/files?per_page=100`),
+        ghJson(`repos/${r}/commits/${p.head.sha}/check-runs?per_page=100`).check_runs,
+        ghJson(`repos/${r}/compare/main...${p.head.sha}`).behind_by,
+        ghJson(`repos/${r}/commits/${p.head.sha}`),
+    ));
+    const reverts = ghJson(`repos/${r}/issues?state=open&labels=auto-revert&per_page=50`)
+        .filter(i => !(i.labels || []).some(l => l.name === 'revert-confirmed'));
+    const { items, errors } = parseQueue(fs.readFileSync(path.join(ROOT, 'GOALS.md'), 'utf8'));
+    errors.forEach(e => console.log(`queue: ${e}`));
+    const nums = [...new Set(items.flatMap(i => (i.after ? [i.issue, i.after] : [i.issue])))];
+    const closed = new Set(nums.filter(n => ghJson(`repos/${r}/issues/${n}`).state === 'closed'));
+    const window = prs.length ? await readWindow(fetchJsonLive, now, policy.gameLeadMinutes) : { blocked: false, reason: 'no agent PRs' };
+    const actions = decide(prs, { policy, now, today, queueItems: items, paused: reverts[0] ? reverts[0].number : null, window });
+    const linked = new Set(open.map(p => linkedIssue(p.body)).filter(Boolean));
+    const plan = { actions, window, atRisk: atRisk(items, { today, closed, linked }).map(i => i.issue) };
+    fs.writeFileSync('plan.json', JSON.stringify(plan, null, 2));
+    console.log(JSON.stringify(plan, null, 2));
+    const land = actions.find(a => a.type === 'land');
+    if (land && process.env.GITHUB_OUTPUT) {
+        fs.appendFileSync(process.env.GITHUB_OUTPUT, [`land_pr=${land.pr}`, `land_branch=${land.branch}`, `land_sha=${land.headSha}`,
+            `land_tier=${land.tier}`, `land_auto=${land.auto}`].join('\n') + '\n');
+    }
+}
+
+const comment = (pr, body) => gh('-X', 'POST', `repos/${repo()}/issues/${pr}/comments`, '-f', `body=${body}`);
+const label = (pr, name) => gh('-X', 'POST', `repos/${repo()}/issues/${pr}/labels`, '-f', `labels[]=${name}`);
+const unlabel = (pr, name) => { try { gh('-X', 'DELETE', `repos/${repo()}/issues/${pr}/labels/${name}`); } catch (_) { /* already gone */ } };
+
+function openIssue(title, body, labels = []) {
+    const args = ['-X', 'POST', `repos/${repo()}/issues`, '-f', `title=${title}`, '-f', `body=${body}`];
+    labels.forEach(l => args.push('-f', `labels[]=${l}`));
+    gh(...args);
+}
+
+function cmdHousekeep(planPath) {
+    const plan = JSON.parse(fs.readFileSync(planPath, 'utf8'));
+    for (const a of plan.actions) {
+        if (a.type === 'stale') {
+            comment(a.pr, 'Closed by the merge steward: no new commits in 5 days. The work goes back to the queue; a later run can start it again on a fresh branch.');
+            gh('-X', 'PATCH', `repos/${repo()}/pulls/${a.pr}`, '-f', 'state=closed');
+        } else if (a.type === 'owner') {
+            label(a.pr, 'needs-owner');
+            comment(a.pr, `Left for @${owner()} (protected tier):\n\n${a.reasons.map(x => `- ${x}`).join('\n')}`);
+        } else if (a.type === 'unlabel') {
+            unlabel(a.pr, a.label);
+        } else if (a.type === 'wait') {
+            console.log(`#${a.pr} waits: ${a.reason}`);
+        }
+    }
+    const existing = ghJson(`repos/${repo()}/issues?state=open&labels=deadline-at-risk&per_page=50`).map(i => i.title);
+    for (const n of plan.atRisk) {
+        const title = `deadline-at-risk: #${n}`;
+        if (!existing.includes(title)) openIssue(title, `@${owner()} #${n} has a queue deadline within 48 hours and no open PR.`, ['deadline-at-risk']);
+    }
+}
+
+function cmdFail(pr, msg) {
+    const labels = ghJson(`repos/${repo()}/issues/${pr}`).labels.map(l => l.name);
+    if (labels.includes('steward-error')) {
+        openIssue(`merge steward failed twice on #${pr}`, `@${owner()} The steward failed two passes in a row on #${pr}.\n\n${msg}`);
+    } else {
+        label(pr, 'steward-error');
+        comment(pr, `Merge steward pass failed; not merged.\n\n${msg}`);
+    }
+}
+
+module.exports = { prFromApi, etToday };
+
+if (require.main === module) {
+    const [cmd, a, b] = process.argv.slice(2);
+    const run = { decide: () => cmdDecide(), housekeep: () => cmdHousekeep(a), fail: () => cmdFail(a, b || ''), ok: () => unlabel(a, 'steward-error') }[cmd];
+    if (!run) { console.error('usage: steward.cjs decide | housekeep <plan.json> | fail <pr> <msg> | ok <pr>'); process.exitCode = 2; }
+    else Promise.resolve().then(run).catch(e => { console.error(e.message); process.exitCode = 1; });
+}
