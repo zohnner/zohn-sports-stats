@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-05T16:00:58.872Z",
+  "ranAt": "2026-12-05T17:00:53.777Z",
   "dryRun": false,
-  "itemCount": 454,
+  "itemCount": 452,
   "watching": 35,
   "health": [
     {
@@ -121,52 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|remarks|2026-12-05",
-      "firedAt": "2026-12-05T16:00:58.872Z",
+      "id": "kirby-smart|remarks|2026-12-05",
+      "firedAt": "2026-12-05T17:00:53.777Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "PIT",
-        "teamId": null
+        "name": "Kirby Smart",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UGA",
+        "teamId": 61
       },
       "event": "remarks",
-      "headline": "Mike Tomlin says Steelers need to rely on veterans amidst team drama - Behind the Steel Curtain",
+      "headline": "Nick Saban uses expletive, calls out Kirby Smart & Steve Sarkisian ahead of SEC Championship game",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-05T15:41:20.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-05T16:40:27.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Mike Tomlin says Steelers need to rely on veterans amidst team drama - Behind the Steel Curtain",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOSXVxYXhvSkhBQ2FJRVJHQ3lrUXJBQ0cxVkdLUHFrLVVNT0RCWFVwd2pkcjFCWWNKWnNzR1YybVM1djdQaDlwV2d4STJUaDVTR0NJdHlZQ1l0LXBGSGc2QTZ2ZVlpLXFiYkNfVExieWlBSW1jNTFTNlMtSUtsaWVCTVdzWVVBSXZCTWxXS2ZDaFVvN3JRSDBkdVFiSUtUMkJlRUV2Ry1RSkhtX3RTRzc1S0dtRUY2Tm5Ea3ZqZUVaSzVxdEs5VnMzQVY5R3F4YjVXc2s1SA?oc=5",
-          "at": "2026-12-05T15:41:20.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Mike Tomlin says Steelers need to rely on veterans amidst team drama",
-          "url": "https://sports.yahoo.com/nfl/articles/mike-tomlin-says-steelers-rely-154120758.html",
-          "at": "2026-12-05T15:41:20.000Z"
+          "title": "Nick Saban uses expletive, calls out Kirby Smart & Steve Sarkisian ahead of SEC Championship game",
+          "url": "https://sports.yahoo.com/college-football/articles/nick-saban-uses-expletive-calls-164027338.html",
+          "at": "2026-12-05T16:40:27.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steelers cut Aaron Rodgers after his Pat McAfee rant - Sports! with Rodger Sherman",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOOGRFVlR2dnRqeWwtRFliaGdIVm15djM5eVBvdm0tUmVzUUV6bl9HWXI1bHlIWnNiSnFnUDRKNHpzQmQwZVlVNDd5M1NYYWRzc1hQdVdTakQxWFRuLVpDRnJTWWxzY0RLQ1FFRWFsZVlybGtaU3JjSm5ZZ3VJUjB4UkdoWQ?oc=5",
-          "at": "2026-12-05T15:49:47.000Z"
+          "title": "Nick Saban uses expletive, calls out Kirby Smart & Steve Sarkisian ahead of SEC Championship game - The Big Lead",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxON2tIcUxyQmh0eVB1dlN6OURYTjFlR1UzWU5nd0hpRzlQNXhOMlNkRUZXbHlqdEVtNmc5T0Vsb3ZjSi1hVjh6bUZCd2hyc2V5R0VPWUJoMExGM05pWFN6cVpvRlZJdllHeUhobHVmM2R2U2pLVnZ3ZFN1NUxGbjJ5TVBJcnZ4TENaZ19oX0pBZFJIVDYycEo4WFBWalRDUlU?oc=5",
+          "at": "2026-12-05T16:46:48.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers remarks",
-        "Pittsburgh Steelers locker room"
+        "Kirby Smart press conference",
+        "Kirby Smart remarks",
+        "Kirby Smart locker room"
       ]
     }
   ]
