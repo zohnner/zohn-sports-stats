@@ -46,3 +46,11 @@ test('planted fault: the preview walk fails closed without the Access token', ()
     assert.match(step, /exit 1/);
     assert.doesNotMatch(step, /route-crawl/);
 });
+
+test('planted fault: post-deploy reverts at most once and escalates on a second failure', () => {
+    const yml = fs.readFileSync('.github/workflows/post-deploy.yml', 'utf8');
+    assert.equal((yml.match(/git revert /g) || []).length, 1, 'exactly one revert command');
+    assert.match(yml, /compare\.cjs confirm/);
+    assert.match(yml, /escalate/);
+    assert.match(yml, /asset-version\.cjs --bump/, 'the revert bumps the version so the edge drops the bad files');
+});
