@@ -238,6 +238,26 @@ test('planted fault: an NCAAB team record whose summary disagrees with its wins/
     assert.equal(cov.classify('https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule?season=2027', sports.find(s => s.sport === 'ncaab').contracts).contract, 'ncaab-team-schedule');
 });
 
+test('planted fault: NCAAB play-by-play leads that disagree with ESPN largestLead (#258)', async () => {
+    const summary = (plays, homeLead, awayLead) => ({
+        header: { competitions: [{ status: { type: { state: 'post' } }, competitors: [
+            { homeAway: 'home', score: '65', team: { id: '24', abbreviation: 'STAN' } },
+            { homeAway: 'away', score: '70', team: { id: '38', abbreviation: 'COLO' } }] }] },
+        boxscore: { teams: [
+            { team: { id: '24', abbreviation: 'STAN' }, statistics: [{ name: 'largestLead', displayValue: String(homeLead) }] },
+            { team: { id: '38', abbreviation: 'COLO' }, statistics: [{ name: 'largestLead', displayValue: String(awayLead) }] }] },
+        plays,
+    });
+    const p = (h, a) => ({ homeScore: h, awayScore: a });
+    const comeback = [p(0, 0), p(20, 0), p(40, 34), p(65, 70)];
+    assert.equal((await run('ncaab-summary', summary(comeback, 20, 5))).status, 'pass');
+    assert.equal((await run('ncaab-summary', summary([p(0, 0), p(0, 3), p(10, 30)], 0, 20))).status, 'pass', 'a side that never led reads 0');
+    assert.equal((await run('ncaab-summary', summary([], 0, 0))).status, 'pass', 'a game with no play-by-play has nothing to compare');
+    assert.match((await run('ncaab-summary', summary(comeback, 19, 5))).failures.join('\n'), /home biggest lead 20 from plays, ESPN largestLead 19/);
+    const renamed = comeback.map(x => ({ home: x.homeScore, away: x.awayScore }));
+    assert.match((await run('ncaab-summary', summary(renamed, 20, 5))).failures.join('\n'), /plays\[0\]\.homeScore|none carries a numeric homeScore/);
+});
+
 test('planted fault: nflverse games.csv renames a score column', async () => {
     const header = 'game_id,season,game_type,week,gameday,away_team,away_score,home_team,home_score';
     const rows = [];
