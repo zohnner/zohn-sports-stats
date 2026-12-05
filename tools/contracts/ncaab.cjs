@@ -137,6 +137,23 @@ module.exports = {
             invariants: [L.minCount('events', 20), L.completedScores()],
         },
         {
+            id: 'ncaab-team',
+            mirrors: 'story source: ESPN single-team record (opponent W-L in the Indiana 10-0 story)',
+            sources: [/mens-college-basketball\/teams\/\d+\/?(\s|$|\?)/],
+            route: () => '/api/ncaab?path=/teams/150',
+            paths: ['team.id', 'team.abbreviation', 'team.record.items[].type', 'team.record.items[].stats[].name'],
+            invariants: [
+                L.predicate('the total record has wins and losses matching its summary', data => {
+                    const total = (data?.team?.record?.items || []).find(i => i.type === 'total');
+                    if (!total) return 'no total record item';
+                    const stat = n => total.stats?.find(s => s.name === n)?.value;
+                    const w = stat('wins'), l = stat('losses');
+                    if (!Number.isFinite(w) || !Number.isFinite(l)) return `wins/losses not numeric (${w}/${l})`;
+                    return total.summary === `${w}-${l}` ? null : `summary ${total.summary} != ${w}-${l}`;
+                }),
+            ],
+        },
+        {
             id: 'ncaab-standings',
             mirrors: 'js/ncaab.js fetchNCAABStandings',
             sources: [/mens-college-basketball\/standings/, /\/api\/ncaabstandings/],
