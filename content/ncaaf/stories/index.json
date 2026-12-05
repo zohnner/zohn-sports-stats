@@ -1,6 +1,27 @@
 {
   "stories": [
     {
+      "slug": "2026-12-05-utah-big-12-title-from-33-14-down-dampier",
+      "title": "Utah won the Big 12 from 33-14 down. Devon Dampier had all 5 of its TDs",
+      "dek": "ESPN's win probability had the Utes at 1.8% late in the 3rd quarter; they scored the last 20 points and won 34-33.",
+      "date": "2026-12-05",
+      "season": 2026,
+      "week": 14,
+      "teams": [
+        "UTAH",
+        "TTU"
+      ],
+      "players": [
+        "5105849",
+        "4869422",
+        "4900351",
+        "5173431"
+      ],
+      "hero_stat": "1.8%, Utah's lowest win probability on ESPN's model, before it scored the last 20 points",
+      "url": "/ncaaf/stories/2026-12-05-utah-big-12-title-from-33-14-down-dampier",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-11-22-michigan-beats-no-4-ucla-triple-overtime",
       "title": "6-5 Michigan ended No. 4 UCLA's unbeaten run 18-16 in triple overtime",
       "dek": "The Wolverines beat the highest-ranked team they have faced this season; UCLA had been 10-0.",
