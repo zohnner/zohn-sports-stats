@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "asOf": "2026-11-29",
+ "asOf": "2026-12-05",
  "teams": {
   "2": {
    "name": "Auburn Tigers",
@@ -90,13 +90,13 @@
    "name": "San Diego State Aztecs",
    "abbr": "SDSU",
    "conference": "Pac-12 Conference",
-   "overall": "6-6",
+   "overall": "6-7",
    "conf": "5-2",
    "home": "5-1",
-   "away": "1-5",
-   "streak": "L1",
-   "pf": "304",
-   "pa": "362"
+   "away": "1-6",
+   "streak": "L2",
+   "pf": "321",
+   "pa": "390"
   },
   "23": {
    "name": "San José State Spartans",
@@ -222,13 +222,13 @@
    "name": "Jacksonville State Gamecocks",
    "abbr": "JXST",
    "conference": "Conference USA",
-   "overall": "9-3",
+   "overall": "10-3",
    "conf": "7-1",
    "home": "6-0",
-   "away": "3-3",
-   "streak": "W2",
-   "pf": "339",
-   "pa": "241"
+   "away": "4-3",
+   "streak": "W3",
+   "pf": "359",
+   "pa": "258"
   },
   "57": {
    "name": "Florida Gators",
@@ -306,13 +306,13 @@
    "name": "Boise State Broncos",
    "abbr": "BOIS",
    "conference": "Pac-12 Conference",
-   "overall": "10-2",
+   "overall": "11-2",
    "conf": "6-1",
-   "home": "5-1",
+   "home": "6-1",
    "away": "5-1",
-   "streak": "W1",
-   "pf": "466",
-   "pa": "318"
+   "streak": "W2",
+   "pf": "494",
+   "pa": "335"
   },
   "77": {
    "name": "Northwestern Wildcats",
@@ -594,13 +594,13 @@
    "name": "New Mexico Lobos",
    "abbr": "UNM",
    "conference": "Mountain West Conference",
-   "overall": "10-2",
+   "overall": "11-2",
    "conf": "7-1",
-   "home": "5-1",
+   "home": "6-1",
    "away": "5-1",
-   "streak": "W2",
-   "pf": "394",
-   "pa": "155"
+   "streak": "W3",
+   "pf": "424",
+   "pa": "182"
   },
   "183": {
    "name": "Syracuse Orange",
@@ -870,13 +870,13 @@
    "name": "Utah Utes",
    "abbr": "UTAH",
    "conference": "Big 12 Conference",
-   "overall": "12-0",
+   "overall": "13-0",
    "conf": "9-0",
    "home": "7-0",
    "away": "5-0",
-   "streak": "W12",
-   "pf": "469",
-   "pa": "231"
+   "streak": "W13",
+   "pf": "503",
+   "pa": "264"
   },
   "256": {
    "name": "James Madison Dukes",
@@ -990,13 +990,13 @@
    "name": "Georgia Southern Eagles",
    "abbr": "GASO",
    "conference": "Sun Belt Conference",
-   "overall": "8-4",
+   "overall": "9-4",
    "conf": "7-1",
-   "home": "4-2",
+   "home": "5-2",
    "away": "4-2",
-   "streak": "W6",
-   "pf": "359",
-   "pa": "204"
+   "streak": "W7",
+   "pf": "400",
+   "pa": "221"
   },
   "295": {
    "name": "Old Dominion Monarchs",
@@ -1326,25 +1326,25 @@
    "name": "Liberty Flames",
    "abbr": "LIB",
    "conference": "Conference USA",
-   "overall": "11-1",
+   "overall": "11-2",
    "conf": "8-0",
-   "home": "6-0",
+   "home": "6-1",
    "away": "5-1",
-   "streak": "W11",
-   "pf": "425",
-   "pa": "188"
+   "streak": "L1",
+   "pf": "442",
+   "pa": "208"
   },
   "2348": {
    "name": "Louisiana Tech Bulldogs",
    "abbr": "LT",
    "conference": "Sun Belt Conference",
-   "overall": "9-3",
+   "overall": "9-4",
    "conf": "7-1",
    "home": "6-0",
-   "away": "3-3",
-   "streak": "L1",
-   "pf": "416",
-   "pa": "259"
+   "away": "3-4",
+   "streak": "L2",
+   "pf": "433",
+   "pa": "300"
   },
   "2390": {
    "name": "Miami Hurricanes",
@@ -1434,13 +1434,13 @@
    "name": "North Dakota State Bison",
    "abbr": "NDSU",
    "conference": "Mountain West Conference",
-   "overall": "10-2",
+   "overall": "10-3",
    "conf": "6-2",
    "home": "6-0",
-   "away": "4-2",
-   "streak": "W4",
-   "pf": "343",
-   "pa": "176"
+   "away": "4-3",
+   "streak": "L1",
+   "pf": "370",
+   "pa": "206"
   },
   "2459": {
    "name": "Northern Illinois Huskies",
@@ -1590,13 +1590,13 @@
    "name": "Texas Tech Red Raiders",
    "abbr": "TTU",
    "conference": "Big 12 Conference",
-   "overall": "11-1",
+   "overall": "11-2",
    "conf": "8-1",
    "home": "7-0",
    "away": "4-1",
-   "streak": "W5",
-   "pf": "458",
-   "pa": "281"
+   "streak": "L1",
+   "pf": "491",
+   "pa": "315"
   },
   "2649": {
    "name": "Toledo Rockets",
