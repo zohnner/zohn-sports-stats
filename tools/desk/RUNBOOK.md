@@ -78,6 +78,13 @@ It is timed after the morning's other jobs (ET): Contract Check 06:00, sitemap r
 - <merge, relabel, failure, unanswered question, or an agent with no trace>, with a link
 (or "Nothing.")
 
+Always include these rows with a link each, writing "none" for an empty one:
+- PRs labelled `needs-owner` (protected tier), and while `tools/merge/policy.json` has `mode: "batch"`, PRs labelled `ready-to-merge`.
+- Open `auto-revert` issues, and whether each has `revert-confirmed`.
+- Open `deadline-at-risk` issues.
+- Usage: one line on whether any routine log since yesterday shows a rate-limit or usage stop.
+The steward already @-mentions the owner for reverts and deadline risk; this list is the daily summary, not a second alert.
+
 ### What happened
 - Stories: <N published> (<sport list>), <N open>, <N closed>
 - Build: <PRs opened or updated>

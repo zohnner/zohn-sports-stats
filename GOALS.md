@@ -107,10 +107,11 @@ Build runs take work from the queue above; `+1` counts only break ties among `[p
 ## How the work runs
 
 - **Muse** (scheduled agent) writes Stories daily, one PR per sport, auto-merged when CI passes (D-187). It files `[muse-found]`, `[parity]` and `[derived-stat]` issues (D-197).
-- **Parity / build run** (scheduled Claude Code) builds `[parity]` issues, one open PR at a time. The owner merges (D-198).
+- **Parity / build run** (scheduled Claude Code) builds the next queue item, at most two open PRs; the merge steward merges by tier.
+- **Responder** (scheduled Claude Code) diagnoses red Contract Check, audit and auto-revert issues and opens at most one fix PR each, three a day.
 - **Desk run** posts one daily brief issue, read-only (D-202).
 - **Audit run** (Mondays) looks for gaps and faults on purpose and files up to three `[audit]` issues (D-199).
-- **The owner** merges every code PR. Nothing but Stories merges itself.
+- **The owner** merges protected-tier PRs, and every PR while `tools/merge/policy.json` is in batch mode.
 
 ---
 
