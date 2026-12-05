@@ -1,0 +1,244 @@
+{
+  "facts": [
+    {
+      "key": "threshold",
+      "value": 40,
+      "label": "Points threshold for a 40-point game",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "wemby_pts_dal",
+      "value": 40,
+      "label": "Wembanyama points at Dallas, Dec 4 (regular-season gamelog row, event 401909451)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "sa_pts",
+      "value": 129,
+      "label": "Spurs points at Dallas",
+      "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261204"
+    },
+    {
+      "key": "dal_pts",
+      "value": 122,
+      "label": "Mavericks points vs Spurs",
+      "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261204"
+    },
+    {
+      "key": "forty_2027",
+      "value": 7,
+      "label": "derived: Wembanyama regular-season games with 40+ points in 2026-27, counted from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "games_2027",
+      "value": 22,
+      "label": "Wembanyama regular-season games played in 2026-27, from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "forty_first3",
+      "value": 9,
+      "label": "derived: 40+ point regular-season games in his first 3 seasons (1 + 3 + 5), counted from his 2023-24, 2024-25 and 2025-26 gamelogs (also seasons 2024 and 2025 of the same gamelog route)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "seasons_before",
+      "value": 3,
+      "label": "Seasons played before this one",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "games_first3",
+      "value": 186,
+      "label": "derived: regular-season games in his first 3 seasons (71 + 48 + 67), from his gamelogs (also seasons 2024 and 2025 of the same gamelog route)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "forty_2024",
+      "value": 1,
+      "label": "derived: 40+ point games, 2023-24 regular season (rookie), from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2024"
+    },
+    {
+      "key": "forty_2025",
+      "value": 3,
+      "label": "derived: 40+ point games, 2024-25 regular season, from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2025"
+    },
+    {
+      "key": "forty_2026",
+      "value": 5,
+      "label": "derived: 40+ point games, 2025-26 regular season, from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "rate_2027",
+      "value": 32,
+      "label": "derived: share of his 2026-27 games with 40+ points, 7 of 22, rounded percent",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "rate_first3",
+      "value": 5,
+      "label": "derived: share of his games with 40+ points in his first 3 seasons, 9 of 186 (4.8%), rounded percent (also seasons 2024 and 2025 of the same gamelog route)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "ppg_2027",
+      "value": 31.4,
+      "label": "Wembanyama points per game, 2026-27",
+      "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/nba/leaders?season=2027&seasontype=2"
+    },
+    {
+      "key": "ppg_2026",
+      "value": 24.6,
+      "label": "derived: points per game in 2025-26 regular season (1651 points in 67 games), from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "fga_2027",
+      "value": 21.4,
+      "label": "derived: field-goal attempts per game, 2026-27, summed from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "fga_2026",
+      "value": 16.6,
+      "label": "derived: field-goal attempts per game, 2025-26 regular season, from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "fgpct_2027",
+      "value": 54.1,
+      "label": "derived: field-goal percentage, 2026-27 (made / attempted summed from his gamelog)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "fgpct_2026",
+      "value": 51.4,
+      "label": "derived: field-goal percentage, 2025-26 regular season (made / attempted summed from his gamelog)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "min_2027",
+      "value": 31.2,
+      "label": "derived: minutes per game, 2026-27, from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "min_2026",
+      "value": 28.6,
+      "label": "derived: minutes per game, 2025-26 regular season, from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2026"
+    },
+    {
+      "key": "ppg_rank",
+      "value": 3,
+      "label": "Wembanyama rank in NBA points per game",
+      "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/nba/leaders?season=2027&seasontype=2"
+    },
+    {
+      "key": "doncic_ppg",
+      "value": 36.3,
+      "label": "Luka Doncic points per game, 1st in the NBA",
+      "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/nba/leaders?season=2027&seasontype=2"
+    },
+    {
+      "key": "sga_ppg",
+      "value": 32,
+      "label": "Shai Gilgeous-Alexander points per game, 2nd in the NBA",
+      "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/nba/leaders?season=2027&seasontype=2"
+    },
+    {
+      "key": "doncic_40",
+      "value": 8,
+      "label": "derived: Luka Doncic 40+ point games in 2026-27, counted from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+    },
+    {
+      "key": "doncic_games",
+      "value": 20,
+      "label": "Luka Doncic games played in 2026-27, from his gamelog",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3945274/gamelog?season=2027"
+    },
+    {
+      "key": "sa_w_40",
+      "value": 6,
+      "label": "derived: Spurs wins in Wembanyama 40-point games this season, from his gamelog results",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "sa_l_40",
+      "value": 1,
+      "label": "derived: Spurs losses in Wembanyama 40-point games this season (116-111 at Portland, Nov 26, 44 points)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "por_pts",
+      "value": 116,
+      "label": "Portland points vs Spurs, Nov 26",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "sa_pts_por",
+      "value": 111,
+      "label": "Spurs points at Portland, Nov 26",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "wemby_pts_por",
+      "value": 44,
+      "label": "Wembanyama points at Portland, Nov 26",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "sa_w",
+      "value": 19,
+      "label": "Spurs wins, 2026-27, after Dec 4",
+      "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261204"
+    },
+    {
+      "key": "sa_l",
+      "value": 5,
+      "label": "Spurs losses, 2026-27, after Dec 4",
+      "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261204"
+    },
+    {
+      "key": "career_high",
+      "value": 52,
+      "label": "Wembanyama points vs Dallas, Nov 5: his season high, above his previous best of 50 in 2024-25",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "fga_gain",
+      "value": 4.8,
+      "label": "derived: field-goal attempts per game gained, 21.4 this season minus 16.6 last season",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "year2",
+      "value": 2,
+      "label": "His 2nd NBA season, 2024-25",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2025"
+    },
+    {
+      "key": "por_day",
+      "value": 26,
+      "label": "Day of month of the loss at Portland (2026-11-26 game date in gamelog)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "dal_day",
+      "value": 5,
+      "label": "Day of month of his 52-point game vs Dallas (2026-11-05 game date in gamelog)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+    },
+    {
+      "key": "prev_best",
+      "value": 50,
+      "label": "Wembanyama previous career high, 50 points in the 2024-25 regular season (max of his gamelog)",
+      "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2025"
+    }
+  ]
+}
