@@ -79,6 +79,9 @@ function storySports(root) {
 // sports: the loaded contract modules ({ sport, contracts }).
 function storyCoverage(root, sports, stories = null, reviewed = REVIEWED) {
     const bySport = Object.fromEntries(sports.map(s => [s.sport, s.contracts]));
+    // A route is under contract whichever sport's file checks it: a story that
+    // compares leagues (MLB parity vs NFL/NBA standings) cites other sports' feeds.
+    const everyContract = sports.flatMap(s => s.contracts || []);
     const all = stories || storySports(root).flatMap(s => readStories(root, s));
     const report = { published: 0, underContract: 0, uncovered: 0, externalFacts: 0, blocked: 0, sports: {}, uncoveredStories: [], externalStories: [], blockedStories: [], hosts: {} };
     for (const st of all) {
@@ -91,7 +94,8 @@ function storyCoverage(root, sports, stories = null, reviewed = REVIEWED) {
         else if (!st.facts) missing.add('no readable .facts.json');
         else {
             for (const f of st.facts) {
-                const c = classify(f.source, contracts);
+                let c = classify(f.source, contracts);
+                if (c.state === 'uncovered') c = classify(f.source, everyContract);
                 if (c.state === 'uncovered') missing.add(String(f.source || '').replace(/\s+/g, ' ').slice(0, 140));
                 if (c.state === 'external') external[c.host] = (external[c.host] || 0) + 1;
             }

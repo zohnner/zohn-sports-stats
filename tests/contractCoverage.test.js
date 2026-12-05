@@ -62,6 +62,16 @@ test('planted fault: a story citing a route no contract checks is uncovered', ()
     assert.match(cov.format(r), /FAIL nba\/plant\n\s+no contract for: https:\/\/site\.web\.api\.espn\.com\/apis\/site\/v2\/sports\/basketball\/nba\/injuries/);
 });
 
+test('a story citing another sport\'s contracted feed is covered; a route no sport checks still fails', () => {
+    const nfl = 'https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2024&seasontype=2';
+    const r = cov.storyCoverage(ROOT, sports, [
+        story('mlb', 'cross-league', [nfl]),
+        story('mlb', 'plant', [nfl, 'https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/injuries']),
+    ]);
+    assert.deepEqual(r.sports.mlb, { published: 2, underContract: 1, uncovered: 1 });
+    assert.equal(r.uncoveredStories[0].slug, 'plant');
+});
+
 test('planted fault: a story in a sport with no contract file is uncovered', () => {
     const r = cov.storyCoverage(ROOT, sports, [story('wnba', 'plant', ['https://site.web.api.espn.com/apis/site/v2/sports/basketball/wnba/scoreboard'])]);
     assert.equal(r.uncovered, 1);
@@ -217,6 +227,15 @@ test('planted fault: a finished game on a team schedule with no score', async ()
     assert.equal((await run('nba-team-schedule', sched(full))).status, 'pass');
     const r = await run('nba-team-schedule', sched([...full.slice(1), ev('plant', {})]));
     assert.match(r.failures.join('\n'), /1 completed event\(s\) without numeric scores, e\.g\. plant/);
+});
+
+test('planted fault: an NCAAB team record whose summary disagrees with its wins/losses', async () => {
+    const team = (summary, w = 2, l = 8) => ({ team: { id: '2197', abbreviation: 'EIU', record: { items: [{ type: 'total', summary, stats: [{ name: 'wins', value: w }, { name: 'losses', value: l }] }] } } });
+    assert.equal((await run('ncaab-team', team('2-8'))).status, 'pass');
+    assert.match((await run('ncaab-team', team('3-8'))).failures.join('\n'), /summary 3-8 != 2-8/);
+    assert.match((await run('ncaab-team', { team: { id: '1', abbreviation: 'X', record: { items: [{ type: 'home', stats: [{ name: 'wins' }] }] } } })).failures.join('\n'), /no total record item/);
+    assert.equal(cov.classify('https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96', sports.find(s => s.sport === 'ncaab').contracts).contract, 'ncaab-team');
+    assert.equal(cov.classify('https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/96/schedule?season=2027', sports.find(s => s.sport === 'ncaab').contracts).contract, 'ncaab-team-schedule');
 });
 
 test('planted fault: nflverse games.csv renames a score column', async () => {
