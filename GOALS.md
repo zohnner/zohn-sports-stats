@@ -91,7 +91,16 @@ In order:
 4. **NBA Playoff Picture before April.**
 5. **Keep the integrity layer green.** A red Contract Check or Integrity Audit is fixed before new features.
 
-The scheduled parity run builds `[parity]` issues in +1 order (D-198). Where that order and this list disagree, this list wins for anything with a calendar deadline.
+The machine-readable order below is what agents follow (agent automation spec, 2026-12-05). Edit it to reorder work. `deadline:` moves an item to the front within 7 days of the date; `after:` waits for another issue to close.
+
+<!-- queue:start -->
+1. #167 build deadline:2026-12-06
+2. #116 build
+3. #117 build after:#116
+4. #148 build
+<!-- queue:end -->
+
+Build runs take work from the queue above; `+1` counts only break ties among `[parity]` issues the queue doesn't list.
 
 ---
 
