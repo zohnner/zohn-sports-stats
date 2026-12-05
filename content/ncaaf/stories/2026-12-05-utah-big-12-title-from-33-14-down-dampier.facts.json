@@ -1,0 +1,274 @@
+{
+ "facts": [
+  {
+   "key": "wp_401869533855_from",
+   "value": 56,
+   "label": "UTAH win probability before the play (Q4 0:03)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533855_to",
+   "value": 99,
+   "label": "UTAH win probability after: Wayshawn Parker 5 Yd pass from Devon Dampier (  Run for Two-Point Conversion)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533855_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:03)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533855_clock_sec",
+   "value": 3,
+   "label": "game clock seconds at the play (Q4 0:03)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533839_from",
+   "value": 27,
+   "label": "UTAH win probability before the play (Q4 0:13)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533839_to",
+   "value": 48,
+   "label": "UTAH win probability after: (00:24) No Huddle-Shotgun #4 D.Dampier pass complete short middle to #89 N.Benne",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533839_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:13)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533839_clock_sec",
+   "value": 13,
+   "label": "game clock seconds at the play (Q4 0:13)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533818_from",
+   "value": 25,
+   "label": "UTAH win probability before the play (Q4 1:04)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533818_to",
+   "value": 41,
+   "label": "UTAH win probability after: (01:08) No Huddle-Shotgun #4 D.Dampier pass complete short right to #7 B.Pegan c",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533818_clock_min",
+   "value": 1,
+   "label": "game clock minutes at the play (Q4 1:04)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533818_clock_sec",
+   "value": 4,
+   "label": "game clock seconds at the play (Q4 1:04)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533795_from",
+   "value": 16,
+   "label": "UTAH win probability before the play (Q4 1:51)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533795_to",
+   "value": 29,
+   "label": "UTAH win probability after: (01:58) No Huddle-Shotgun #4 D.Dampier rush right for 25 yards gain to the TTU33",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533795_clock_min",
+   "value": 1,
+   "label": "game clock minutes at the play (Q4 1:51)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "wp_401869533795_clock_sec",
+   "value": 51,
+   "label": "game clock seconds at the play (Q4 1:51)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "ttu_lead",
+   "value": 33,
+   "label": "Texas Tech points after its touchdown with 1:48 left in the 3rd quarter (scoringPlays); also its final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "utah_trail",
+   "value": 14,
+   "label": "Utah points at that moment (33-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "q3_min",
+   "value": 1,
+   "label": "Game clock minutes at Texas Tech's last touchdown, 3rd quarter (1:48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "q3_sec",
+   "value": 48,
+   "label": "Game clock seconds at Texas Tech's last touchdown, 3rd quarter (1:48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "utah_min_wp",
+   "value": 1.8,
+   "label": "Utah's lowest home win probability in winprobability[] (0.0181, kickoff after the 33-14 touchdown)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "utah_final",
+   "value": 34,
+   "label": "Utah final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "utah_run",
+   "value": 20,
+   "label": "derived: Utah's points after trailing 33-14 (34 minus 14), with no Texas Tech points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "utah_record_w",
+   "value": 13,
+   "label": "Utah wins (13-0), header record",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "utah_record_l",
+   "value": 0,
+   "label": "Utah losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "ttu_w",
+   "value": 11,
+   "label": "Texas Tech wins (11-2), header record",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "ttu_l",
+   "value": 2,
+   "label": "Texas Tech losses (11-2); also the 2-point conversion",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "td_total",
+   "value": 5,
+   "label": "derived: Utah touchdowns, all by Dampier (4 passing + 1 rushing, scoringPlays); also Parker's TD catch distance in yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "pass_td",
+   "value": 4,
+   "label": "Devon Dampier passing touchdowns",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "rush_td",
+   "value": 1,
+   "label": "Devon Dampier rushing touchdowns; also the yards on his TD run (1 Yd Run)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "pass_yds",
+   "value": 401,
+   "label": "Devon Dampier passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "rush_yds",
+   "value": 94,
+   "label": "Devon Dampier rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "tot_yds",
+   "value": 495,
+   "label": "derived: Dampier 401 passing + 94 rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "score_28",
+   "value": 28,
+   "label": "Utah points after Dampier's 1-yard run in the 4th quarter (33-28)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "q4_min",
+   "value": 8,
+   "label": "Game clock minutes at Dampier's 1-yard TD run, 4th quarter (8:15)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "q4_sec",
+   "value": 15,
+   "label": "Game clock seconds at Dampier's 1-yard TD run, 4th quarter (8:15)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "run25",
+   "value": 25,
+   "label": "Dampier rush right for 25 yards on the final drive (drives[].plays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "pegan18",
+   "value": 18,
+   "label": "Braden Pegan 18-yard catch on the final drive (drives[].plays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "bennee14",
+   "value": 14,
+   "label": "Noah Bennee 14-yard catch to the TTU06 on the final drive (drives[].plays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "ttu6",
+   "value": 6,
+   "label": "Yard line where Bennee was down, Texas Tech 6",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "pegan_rec",
+   "value": 10,
+   "label": "Braden Pegan receptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "pegan_yds",
+   "value": 244,
+   "label": "Braden Pegan receiving yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "pegan_td",
+   "value": 2,
+   "label": "Braden Pegan receiving touchdowns",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "final_mins",
+   "value": 2,
+   "label": "Minutes, for 'the last 2 minutes' (Dampier's 25-yard run came with 1:51 left)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401869533"
+  },
+  {
+   "key": "big12",
+   "value": 12,
+   "label": "Big 12 conference (name; game note 'Edward Jones Big 12 Championship')",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80"
+  }
+ ]
+}
