@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-05T19:41:03.910Z",
+  "ranAt": "2026-12-05T20:20:54.774Z",
   "dryRun": false,
-  "itemCount": 416,
+  "itemCount": 432,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,128 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|signed|2026-12-05",
-      "firedAt": "2026-12-05T19:41:03.910Z",
+      "id": "seattle-seahawks|injury|2026-12-05",
+      "firedAt": "2026-12-05T20:20:54.774Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
+        "name": "Seattle Seahawks",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "SEA",
+        "teamId": null
       },
-      "event": "signed",
-      "headline": "4-star defender suddenly flips commitment to Georgia football in big move",
+      "event": "injury",
+      "headline": "Seahawks QB Drew Lock Faces New Free Agency Outlook After Injury - Heavy.com",
       "sourceFamilies": [
         "google_news",
+        "trends",
         "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 7,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-05T19:13:22.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-05T19:51:08.000Z",
+      "score": 40,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "'College GameDay' Recap: Nick Saban Calls Out Kirby Smart and Steve Sarkisian, Pat McAfee Fires Up Fans - Men's Journal",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQQ2dqZzlDeC1xMUU5ODNObkVEbkpzUTNVLXVLUjdJZkZfNkwxV01VekdaRVJVYzRwMDZQMWoyUzFIRFdMWGV1WXAzV2NlVDJjRnVmeXFSeUZRNnZUeWotMjhBQ0dlLXR4TXBGSDFkcGh0M21sd242dWlUeVV6cjl6czM3UzBqZWl5TEl1NjNoVl8wakxibWRMRjhTdmE4ZkNPY09YaEJ6a0lFbGpVYmNTSTFzcUstWnEyRzJrd2c2UlRSZFUzSHpIR0NKQmE?oc=5",
-          "at": "2026-12-05T19:13:22.000Z"
+          "title": "Seahawks QB Drew Lock Faces New Free Agency Outlook After Injury - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTUh3dDBaZmNEN2pUeUltMzZ3NE9WS005SFlfYWRJTjRZV1pkUzBLMEFGeTJRQWlWZWw2TGh5a1hfaExEdTRaSmRvV0JhYzM1LVNva0VBWXpoNXNXc2ZBMnYyTzZ5MDlmVXhkYUxOdVE4ejVZWDlNOXRtS0pVYmc3RUVJb2dPNDB4Slg2QlloQXRlYmg5RzdNdw?oc=5",
+          "at": "2026-12-05T19:51:08.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "jadarian price",
+          "url": "https://www.seahawks.com/news/week-13-injury-report-seahawks-vs-cowboys",
+          "at": "2026-12-05T20:00:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "4-star defender suddenly flips commitment to Georgia football in big move",
-          "url": "https://sports.yahoo.com/college-football/articles/4-star-defender-suddenly-flips-192733492.html",
-          "at": "2026-12-05T19:27:33.000Z"
+          "title": "Seahawks rookie RB Jadarian Price reportedly suffers torn ACL, out for the season",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/seahawks-rookie-rb-jadarian-price-reportedly-suffers-torn-acl-out-for-the-season-200700854.html",
+          "at": "2026-12-05T20:07:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jadarian Price Injury Update: Seahawks Lose First-Round RB for Season With Torn ACL - Athlon Sports",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQWTkzR0ppU3NVZEh5ZGJJRWdJVjNvREVBU3NlYkdxTVlwdkMyWlRJUTBOTjl5SWlTNFRSTVpfMFp1QnBFQzJ5WHpxbjRsTFdodmg1QUNJLTlQUVBObmJ2LUJpREpHandFOXBWZWRZZlRZTHNLSlVhdXhGSHl5ZWozTA?oc=5",
+          "at": "2026-12-05T20:07:19.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Report: Seahawks RB Jadarian Price out for season after tearing ACL in practice - Sportsnet.ca",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPTFQ2QV9fVVE2VVJqYjVRSFBpTnJqQmNIZEd1aW0wUW1fc2YwN0E0Q08xWHZZaXFjRWtQRlN6VmNhWF9tTGYwNFEzenFUX1lIOFpIVmV6SXI5enhjU0NFWlJacG93VnJqTHY2clo3anVEemttSGwzT2wwNjVBUVVjS2ZfUnJVdDdicUszeS1ZOTRlcUNRU0tNbmJaTUZwZnlsRUlZdURTVkd2VFNzUS1qNnZ5MG9wV00?oc=5",
+          "at": "2026-12-05T20:12:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Another devastating injury: Seahawks rookie Jadarian Price out for season - Field Gulls",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNNnEzeXdfckZwY0FHa0M3TjIzc2s3dklhdElnVnJSRW9QdW02aVJwYnlOYkwwM2tUaWZ3WGIwN1VOZ2M0eDVSZzNQZWdkdlFyc2ExOEt3WWpJOUhSd1JtYnp6anFIcDB4WEI3Szk5dVdFT0ZoV1ItQnZuNWhVTzBDNkozdktPTjNmVE9XTTdYQ3VlcTdibmJDNDRkUlNfWnVDaDVRblB0Wnk1WkhnbFhmRzJ0Y0JQb0tybWxYejRWckRWemlldVk0X3F2SUhXZw?oc=5",
+          "at": "2026-12-05T20:13:09.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Seahawks Lose Jadarian Price for Season After Practice Injury, per Report - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQRXJua3NLYXZYX1lKM2NTa2s2QjY3bmNiM21ESjZtZnhwbGRKeXB3NXV5cG9GaFA0elRqVHpSeUllWGpIY2VYcmdIbW9wOFBpaG9XU0tfdEI4N19xbjA4TVNJTW10MUNURWRoSEFOaUVFUHJhSjJFUW5xem13OFROVGU3TnYtS0ZLZTFGNHhlOA?oc=5",
+          "at": "2026-12-05T20:16:23.000Z"
         }
       ],
       "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart signed",
-        "Kirby Smart locker room"
+        "Seattle Seahawks press conference",
+        "Seattle Seahawks injury",
+        "Seattle Seahawks locker room"
+      ]
+    },
+    {
+      "id": "deshaun-watson|injury|2026-12-05",
+      "firedAt": "2026-12-05T20:20:54.774Z",
+      "update": false,
+      "entity": {
+        "name": "Deshaun Watson",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Rich Eisen on Shedeur Sanders’ Big Browns Opportunity in the Wake of Deshaun Watson’s Injury",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-05T20:00:04.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Rich Eisen on Shedeur Sanders’ Big Browns Opportunity in the Wake of Deshaun Watson’s Injury",
+          "url": "https://www.youtube.com/watch?v=YagbC4lgzYY",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
+      "sources": [
+        {
+          "family": "shows",
+          "title": "Rich Eisen on Shedeur Sanders’ Big Browns Opportunity in the Wake of Deshaun Watson’s Injury",
+          "url": "https://www.youtube.com/watch?v=YagbC4lgzYY",
+          "at": "2026-12-05T20:00:04.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Deshaun Watson Career Takes Severe Hit After Browns QB’s Season Ending Injury - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNbUl3cHYwN1hSQ1Bma0t3LVRqbnpCN01rT3pYb0NrQkVweVRqQ2RkZzJYRTg1SkkybUZNcU1hUFlQSGVrX2x3VnBJd0ZSTS1TNzFCUkk2ck15aUJFWm5zb0c1R1JfV1hyQ2QxMXZIUWJ6SUtXMjN5OS1ZclRUTzVDdXMwZkpvc1hxanNOZWFTVFBZTkdSdllJZlF0T241S0dqVkZ2S3hCOVBzc2RyMzRlSnQwYnNMOU5ZZkdJcE8tbTlqVV9ZNjBpVjhET1MwSHc?oc=5",
+          "at": "2026-12-05T20:15:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Deshaun Watson press conference",
+        "Deshaun Watson injury",
+        "Deshaun Watson locker room"
       ]
     }
   ]
