@@ -1,5 +1,47 @@
 'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
 const L = require('../contract-lib.cjs');
+
+// Same loader as nba.cjs: run the real js/bballGameMath.js so the contract
+// checks the math readers get, not a copy of it.
+let _site = null;
+function siteMath() {
+    if (!_site) {
+        const ctx = {};
+        ctx.globalThis = ctx;
+        vm.createContext(ctx);
+        vm.runInContext(fs.readFileSync(path.join(__dirname, '..', '..', 'js', 'bballGameMath.js'), 'utf8'), ctx);
+        _site = vm.runInContext('BballMath', ctx);
+    }
+    return _site;
+}
+
+// Biggest lead per side from the play-by-play (BballMath.leads, the Game
+// Center's numbers and the largest-deficit stat in #258) must equal ESPN's own
+// boxscore largestLead. A side that never led reads 0 on ESPN, null in leads().
+function leadsMatchBox(data) {
+    const plays = data?.plays || [];
+    if (!plays.length) return null;
+    if (!plays.some(p => Number.isFinite(p.homeScore) && Number.isFinite(p.awayScore))) return `${plays.length} plays but none carries a numeric homeScore/awayScore`;
+    const comp = data?.header?.competitions?.[0];
+    const side = ha => comp?.competitors?.find(c => c.homeAway === ha)?.team?.id;
+    const box = id => {
+        const t = (data?.boxscore?.teams || []).find(x => String(x.team?.id) === String(id));
+        const s = (t?.statistics || []).find(x => x.name === 'largestLead');
+        return s ? Number(s.displayValue) : NaN;
+    };
+    const l = siteMath().leads(plays);
+    const bad = [];
+    for (const ha of ['home', 'away']) {
+        const want = box(side(ha));
+        const got = l[ha] ? l[ha].lead : 0;
+        if (!Number.isFinite(want)) bad.push(`${ha} has no boxscore largestLead`);
+        else if (got !== want) bad.push(`${ha} biggest lead ${got} from plays, ESPN largestLead ${want}`);
+    }
+    return bad.length ? bad.join('; ') : null;
+}
 
 const SITE = 'https://site.web.api.espn.com/apis';
 
@@ -49,8 +91,13 @@ module.exports = {
                 'header.competitions[0].competitors[].team.abbreviation',
                 'header.competitions[0].competitors[].score',
                 'boxscore.teams[].team.abbreviation',
+                'plays[].homeScore',
+                'plays[].awayScore',
             ],
-            invariants: [L.exactCount('boxscore.teams', 2)],
+            invariants: [
+                L.exactCount('boxscore.teams', 2),
+                L.predicate('biggest lead per side from the plays matches ESPN largestLead (#258)', leadsMatchBox),
+            ],
         },
         {
             id: 'ncaab-rankings',
