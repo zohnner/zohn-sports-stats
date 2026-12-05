@@ -1,0 +1,18 @@
+{
+  "story": "ncaab/2026-12-05-uconn-22-point-loss-illinois-worst-since-2019",
+  "team": "CONN",
+  "teamName": "UConn Huskies",
+  "caption": "The UConn Huskies lost 90-68 to No. 4 Illinois, their worst loss in 226 games, since March 2019. UConn made 4 of 30 3-pointers; Illinois made 11 of 24.",
+  "hashtags": ["#UConnHuskies", "#IllinoisFightingIllini", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "UConn's worst loss in 7 seasons came down to the *3-pointer*." },
+    { "type": "stat", "kicker": "UConn vs No. 4 Illinois", "value": "90-68", "label": "its widest loss since March 2019" },
+    { "type": "bars", "title": "UConn's widest losses since March 2019", "rows": [
+      { "label": "Illinois, Friday", "value": 22, "hi": true },
+      { "label": "St. John's", "value": 20 },
+      { "label": "Creighton", "value": 19 }
+    ] },
+    { "type": "stat", "kicker": "UConn from 3-point range", "value": "4 of 30", "label": "13% shooting" },
+    { "type": "text", "text": "Illinois made 11 of 24. That gap alone was *21* points." }
+  ]
+}
