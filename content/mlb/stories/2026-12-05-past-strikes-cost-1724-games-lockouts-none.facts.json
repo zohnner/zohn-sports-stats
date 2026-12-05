@@ -1,0 +1,208 @@
+{
+ "facts": [
+  {
+   "key": "lost_1981",
+   "value": 717,
+   "label": "derived: scheduled games (teams x 162 / 2) minus games played (sum of wins + losses over all teams / 2) in that season's final standings; 1981: 2,106 - 1,389",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "lost_1994",
+   "value": 669,
+   "label": "derived: scheduled games (teams x 162 / 2) minus games played (sum of wins + losses over all teams / 2) in that season's final standings; 1994: 2,268 - 1,599",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "lost_1995",
+   "value": 252,
+   "label": "derived: scheduled games (teams x 162 / 2) minus games played (sum of wins + losses over all teams / 2) in that season's final standings; 1995: 2,268 - 2,016",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1995"
+  },
+  {
+   "key": "lost_1972",
+   "value": 86,
+   "label": "derived: scheduled games (teams x 162 / 2) minus games played (sum of wins + losses over all teams / 2) in that season's final standings; 1972: 1,944 - 1,858",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1972"
+  },
+  {
+   "key": "lost_total",
+   "value": 1724,
+   "label": "derived: 717 + 669 + 252 + 86",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "lost_1990",
+   "value": 1,
+   "label": "derived: scheduled games (teams x 162 / 2) minus games played (sum of wins + losses over all teams / 2) in that season's final standings; 1990: 2,106 - 2,105",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1990"
+  },
+  {
+   "key": "lost_2022",
+   "value": 0,
+   "label": "derived: scheduled games (teams x 162 / 2) minus games played (sum of wins + losses over all teams / 2) in that season's final standings; 2022: 2,430 - 2,430",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=2022"
+  },
+  {
+   "key": "lost_1973",
+   "value": 2,
+   "label": "derived: scheduled games (teams x 162 / 2) minus games played (sum of wins + losses over all teams / 2) in that season's final standings; 1973: 1,944 - 1,942",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1973"
+  },
+  {
+   "key": "seasons_lost",
+   "value": 4,
+   "label": "Seasons shortened by a stoppage: 1972, 1981, 1994, 1995",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "lockouts",
+   "value": 2,
+   "label": "Most recent lockouts counted (1990, 2021-22)",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1990"
+  },
+  {
+   "key": "sched",
+   "value": 162,
+   "label": "Games per team in a full schedule",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=2022"
+  },
+  {
+   "key": "min_1981",
+   "value": 102,
+   "label": "Fewest games played by a team in 1981",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "max_1981",
+   "value": 111,
+   "label": "Most games played by a team in 1981",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "min_1994",
+   "value": 112,
+   "label": "Fewest games played by a team in 1994",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "max_1994",
+   "value": 117,
+   "label": "Most games played by a team in 1994",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "min_1995",
+   "value": 143,
+   "label": "Fewest games played by a team in 1995",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1995"
+  },
+  {
+   "key": "max_1995",
+   "value": 145,
+   "label": "Most games played by a team in 1995",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1995"
+  },
+  {
+   "key": "min_1990",
+   "value": 161,
+   "label": "Fewest games played by a team in 1990",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1990"
+  },
+  {
+   "key": "teams_2022",
+   "value": 30,
+   "label": "Teams in 2022, all with 162 games played",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=2022"
+  },
+  {
+   "key": "games_2022",
+   "value": 2430,
+   "label": "Games played in 2022 (30 x 162 / 2)",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=2022"
+  },
+  {
+   "key": "sched_1981",
+   "value": 2106,
+   "label": "derived: 1981 scheduled games, 26 teams x 162 / 2; same in 1990",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "played_1981",
+   "value": 1389,
+   "label": "Games played in 1981",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "sched_1994",
+   "value": 2268,
+   "label": "derived: 1994 scheduled games, 28 teams x 162 / 2",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "played_1994",
+   "value": 1599,
+   "label": "Games played in 1994",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "played_1990",
+   "value": 2105,
+   "label": "Games played in 1990",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1990"
+  },
+  {
+   "key": "over_650",
+   "value": 650,
+   "label": "Threshold in the dek: 1981 (717) and 1994 (669) each lost more than 650",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "over_700",
+   "value": 700,
+   "label": "Threshold: 1981 lost more than 700 games (717)",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "y1972",
+   "value": 1972,
+   "label": "Season year 1972",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1972"
+  },
+  {
+   "key": "y1973",
+   "value": 1973,
+   "label": "Season year 1973",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1973"
+  },
+  {
+   "key": "y1981",
+   "value": 1981,
+   "label": "Season year 1981",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1981"
+  },
+  {
+   "key": "y1990",
+   "value": 1990,
+   "label": "Season year 1990",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1990"
+  },
+  {
+   "key": "y1994",
+   "value": 1994,
+   "label": "Season year 1994",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1994"
+  },
+  {
+   "key": "y1995",
+   "value": 1995,
+   "label": "Season year 1995",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=1995"
+  },
+  {
+   "key": "y2022",
+   "value": 2022,
+   "label": "Season year 2022",
+   "source": "https://statsapi.mlb.com/api/v1/standings?leagueId=103,104&standingsTypes=regularSeason&season=2022"
+  }
+ ]
+}
