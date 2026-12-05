@@ -37,7 +37,7 @@ test('editing a planted-fault test body without dropping its title stays anytime
     assert.equal(classify([f('tests/a.test.js', { patch })], policy, B).tier, 'anytime');
 });
 
-test('planted fault: a responder PR editing contract invariants escalates', () => {
+test('planted fault: a responder PR removing or editing contract lines escalates', () => {
     const patch = "@@\n-        invariants: [L.minCount('events', 40)],\n+        invariants: [L.minCount('events', 1)],";
     assert.equal(classify([f('tools/contracts/ncaaf.cjs', { patch })], policy, { branch: 'responder/12-x' }).tier, 'protected');
     assert.equal(classify([f('tools/contracts/ncaaf.cjs', { patch })], policy, B).tier, 'anytime');
@@ -52,4 +52,51 @@ test('CLAUDE.md table-row edits are anytime; prose edits are protected; a missin
     assert.equal(classify([f('CLAUDE.md', { patch: rows })], policy, B).tier, 'anytime');
     assert.equal(classify([f('CLAUDE.md', { patch: '@@\n-- Never push\n+- Push freely' })], policy, B).tier, 'protected');
     assert.equal(classify([f('CLAUDE.md', { patch: undefined })], policy, B).tier, 'protected');
+});
+
+test('planted fault: renaming tools/merge/tiers.cjs to docs escalates', () => {
+    const r = f('docs/tiers.md', { status: 'renamed', previous_filename: 'tools/merge/tiers.cjs' });
+    assert.equal(classify([r], policy, B).tier, 'protected');
+});
+
+test('renaming protected paths out to docs is protected', () => {
+    for (const from of ['.github/workflows/x.yml', '_headers', 'CLAUDE.md']) {
+        const r = f('docs/x.md', { status: 'renamed', previous_filename: from, patch: '@@\n-| a |\n+| b |' });
+        assert.equal(classify([r], policy, B).tier, 'protected', from);
+    }
+});
+
+test('a rename from tests/ to docs/ is a test deletion', () => {
+    const r = f('docs/a.js', { status: 'renamed', previous_filename: 'tests/a.test.js', patch: '@@\n-a();\n+b();' });
+    const out = classify([r], policy, B);
+    assert.equal(out.tier, 'protected');
+    assert.ok(out.reasons.includes('test file moved out of tests/'));
+});
+
+test('a rename within tests/ with no title loss stays anytime', () => {
+    const r = f('tests/b.test.js', { status: 'renamed', previous_filename: 'tests/a.test.js',
+        patch: "@@\n test('planted fault: x is caught', () => {\n-    a();\n+    b();" });
+    assert.equal(classify([r], policy, B).tier, 'anytime');
+});
+
+test('a markdown rule line added to CLAUDE.md is protected, not table-only', () => {
+    assert.equal(classify([f('CLAUDE.md', { patch: '@@\n+---' })], policy, B).tier, 'protected');
+});
+
+test('responder deleting a single path-list entry is protected', () => {
+    const patch = "@@\n-        paths: ['/nba/team/sa', '/nba/team/ny'],\n+        paths: ['/nba/team/sa'],";
+    assert.equal(classify([f('tools/contracts/nba.cjs', { patch })], policy, { branch: 'responder/13-x' }).tier, 'protected');
+});
+
+test('a responder PR touching tools/contract-lib.cjs is protected', () => {
+    const patch = '@@\n+const x = 1;';
+    const out = classify([f('tools/contract-lib.cjs', { patch })], policy, { branch: 'responder/13-x' });
+    assert.equal(out.tier, 'protected');
+    assert.ok(out.reasons.includes('responder changed the contract helpers'));
+});
+
+test('a responder pure-addition contract stays anytime', () => {
+    const patch = '@@\n+module.exports = { id: "nba-new", sources: [/^\/api\/nba/] };\n+';
+    assert.equal(classify([f('tools/contracts/nba-new.cjs', { status: 'added', additions: 2, deletions: 0, patch })],
+        policy, { branch: 'responder/13-x' }).tier, 'anytime');
 });
