@@ -18,14 +18,17 @@ const owner = () => process.env.GITHUB_REPOSITORY_OWNER;
 const gh = (...a) => execFileSync('gh', ['api', ...a], { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const ghJson = (...a) => JSON.parse(gh(...a) || 'null');
 
-function prFromApi(api, files, checkRuns, behindBy, headCommit) {
+// A stamped head carries the steward's own `merge-steward/tested` status: its
+// test job ran on that exact commit, and CI never runs on a GITHUB_TOKEN push.
+function prFromApi(api, files, checkRuns, behindBy, headCommit, statuses = []) {
     return {
         number: api.number,
         branch: api.head.ref,
         draft: Boolean(api.draft),
         headSha: api.head.sha,
         headDate: Date.parse(headCommit.commit.committer.date),
-        ciGreen: checkRuns.some(r => r.name === 'checks' && r.conclusion === 'success'),
+        ciGreen: checkRuns.some(r => r.name === 'checks' && r.conclusion === 'success')
+            || statuses.some(st => st.context === 'merge-steward/tested' && st.state === 'success'),
         labels: (api.labels || []).map(l => l.name),
         files,
         body: api.body || '',
@@ -49,6 +52,19 @@ function completeFiles(files, changedFiles) {
     return [...files, { filename: '<incomplete file list>', status: 'modified', additions: 0, deletions: 0, patch: '' }];
 }
 
+// Before post-deploy.yml reaches main the runs lookup 404s; that means none is running.
+function postDeployRuns(r) {
+    let n = 0;
+    for (const status of ['in_progress', 'queued']) {
+        try {
+            n += ghJson(`repos/${r}/actions/workflows/post-deploy.yml/runs?status=${status}&per_page=1`).total_count || 0;
+        } catch (e) {
+            if (!/HTTP 404|Not Found/.test(`${e.message}${e.stderr || ''}`)) throw e;
+        }
+    }
+    return n;
+}
+
 const etToday = now => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(now));
 
 async function cmdDecide() {
@@ -64,6 +80,7 @@ async function cmdDecide() {
         ghJson(`repos/${r}/commits/${p.head.sha}/check-runs?per_page=100`).check_runs,
         ghJson(`repos/${r}/compare/main...${p.head.sha}`).behind_by,
         ghJson(`repos/${r}/commits/${p.head.sha}`),
+        ghJson(`repos/${r}/commits/${p.head.sha}/status`).statuses,
     ));
     const reverts = ghJson(`repos/${r}/issues?state=open&labels=auto-revert&per_page=50`)
         .filter(i => !(i.labels || []).some(l => l.name === 'revert-confirmed'));
@@ -72,7 +89,8 @@ async function cmdDecide() {
     const nums = [...new Set(items.flatMap(i => (i.after ? [i.issue, i.after] : [i.issue])))];
     const closed = new Set(nums.filter(n => ghJson(`repos/${r}/issues/${n}`).state === 'closed'));
     const window = prs.length ? await readWindow(fetchJsonLive, now, policy.gameLeadMinutes) : { blocked: false, reason: 'no agent PRs' };
-    const actions = decide(prs, { policy, now, today, queueItems: items, paused: reverts[0] ? reverts[0].number : null, window });
+    const deployCheckRunning = postDeployRuns(r) > 0;
+    const actions = decide(prs, { policy, now, today, queueItems: items, paused: reverts[0] ? reverts[0].number : null, window, deployCheckRunning });
     const linked = new Set(open.map(p => linkedIssue(p.body)).filter(Boolean));
     const plan = { actions, window, atRisk: atRisk(items, { today, closed, linked }).map(i => i.issue) };
     fs.writeFileSync('plan.json', JSON.stringify(plan, null, 2));

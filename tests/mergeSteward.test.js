@@ -14,6 +14,16 @@ test('a GitHub PR becomes the steward shape; CI green means the "checks" run suc
     assert.equal(prFromApi(api, [], [], 3, commit).current, false);
 });
 
+test('a stamped head counts as green when the steward posted merge-steward/tested on it', () => {
+    const api = { number: 7, draft: false, body: '', head: { ref: 'parity/116-x', sha: 'abc' }, labels: [] };
+    const commit = { commit: { committer: { date: '2026-12-04T10:00:00Z' } } };
+    const ok = [{ context: 'merge-steward/tested', state: 'success' }];
+    assert.equal(prFromApi(api, [], [], 0, commit, ok).ciGreen, true);
+    assert.equal(prFromApi(api, [], [], 0, commit, [{ context: 'merge-steward/tested', state: 'pending' }]).ciGreen, false);
+    assert.equal(prFromApi(api, [], [], 0, commit, [{ context: 'other', state: 'success' }]).ciGreen, false);
+    assert.equal(prFromApi(api, [], [], 0, commit).ciGreen, false);
+});
+
 test('the deploy URL is read from the Cloudflare Pages summary', () => {
     const s = "<strong>Preview URL:</strong></td><td>\n<a href='https://81161e05.zohn-sports-stats.pages.dev'>https://81161e05.zohn-sports-stats.pages.dev</a>";
     assert.equal(previewUrl(s), 'https://81161e05.zohn-sports-stats.pages.dev');

@@ -55,3 +55,15 @@ test('stale PRs close; batch mode lands without auto; ready-and-current PRs are 
     assert.equal(decide([pr(1)], ctx({ policy: autoPolicy(['anytime']) }))[0].auto, true);
     assert.equal(decide([pr(1, { files: [file('js/nba.js')] })], ctx({ policy: autoPolicy(['anytime']) }))[0].auto, false);
 });
+
+test('a ready-to-merge PR that fell behind main loses the label and is re-stamped', () => {
+    const batch = ctx({ policy: { ...loadPolicy(), mode: 'batch', autoTiers: [] } });
+    const acts = decide([pr(1, { labels: ['ready-to-merge'], current: false })], batch);
+    assert.deepEqual(acts.map(a => a.type), ['unlabel', 'land']);
+    assert.equal(acts[0].label, 'ready-to-merge');
+});
+
+test('while post-deploy is still checking the last merge, nothing lands; the candidate waits', () => {
+    const acts = decide([pr(1), pr(2, { body: 'Refs #167' })], ctx({ deployCheckRunning: true }));
+    assert.deepEqual(acts, [{ type: 'wait', pr: 2, reason: 'previous merge still being checked' }]);
+});

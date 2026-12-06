@@ -22,17 +22,25 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check:
+  # Only the revert job holds a write token, and it runs only git, gh and
+  # tools/merge/ from main: checks.cjs loads tools/contracts/ (anytime tier),
+  # so the checks run in the read-only verify and confirm jobs.
+  verify:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     permissions:
-      contents: write
-      issues: write
+      contents: read
       checks: read
+      issues: write
+    outputs:
+      live: ${{ steps.deploy.outputs.live }}
+      revert: ${{ steps.verdict.outputs.revert }}
+      regressions: ${{ steps.verdict.outputs.regressions }}
     steps:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
@@ -49,7 +57,8 @@ jobs:
         run: |
           if ! node tools/merge/wait-deploy.cjs "$SHA" --timeout-min 20; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="post-deploy: deploy of ${SHA:0:7} not live in 20 minutes" \
-              -f body="@$GITHUB_REPOSITORY_OWNER The merge of #$PR did not finish deploying. Nothing was checked and nothing was reverted."
+              -f body="@$GITHUB_REPOSITORY_OWNER The merge of #$PR did not finish deploying. Nothing was checked and nothing was reverted. Site-code merges are paused until you add revert-confirmed." \
+              -f 'labels[]=auto-revert'
             echo "live=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ -n "$VERSION" ]; then
@@ -73,20 +82,41 @@ jobs:
           echo "$v"
           echo "revert=$(printf '%s' "$v" | node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(0,'utf8')).revert))")" >> "$GITHUB_OUTPUT"
           echo "regressions=$(printf '%s' "$v" | node -e "process.stdout.write(JSON.parse(require('fs').readFileSync(0,'utf8')).regressions.join(', '))")" >> "$GITHUB_OUTPUT"
+
+  revert:
+    needs: verify
+    if: needs.verify.outputs.revert == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      issues: write
+    outputs:
+      revert_sha: ${{ steps.revert.outputs.revert_sha }}
+      issue: ${{ steps.revert.outputs.issue }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # The version goes past both the bad merge's and main's, so the edge never
+      # serves the bad files under a ?v= the revert reuses.
       - name: Revert once
         id: revert
-        if: steps.verdict.outputs.revert == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ inputs.merge_sha }}
           PR: ${{ inputs.pr }}
-          BROKE: ${{ steps.verdict.outputs.regressions }}
+          BROKE: ${{ needs.verify.outputs.regressions }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email 'github-actions[bot]@users.noreply.github.com'
           git pull -q --ff-only origin main
           git revert -m 1 --no-commit "$SHA"
-          node tools/asset-version.cjs --bump
+          node tools/merge/revert-version.cjs "$SHA"
           git commit -q -m "revert: #$PR broke $BROKE [auto-revert]"
           pushed=0
           for i in 1 2 3; do
@@ -96,7 +126,8 @@ jobs:
           if [ "$pushed" = 1 ] && [ "$(git ls-remote origin refs/heads/main | cut -f1)" != "$(git rev-parse HEAD)" ]; then pushed=0; fi
           if [ "$pushed" != 1 ]; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="post-deploy: revert of #$PR could not be pushed" \
-              -f body="@$GITHUB_REPOSITORY_OWNER escalate: #$PR broke $BROKE after merging (${SHA:0:7}), and the automatic revert could not be pushed to main. Nothing was reverted. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+              -f body="@$GITHUB_REPOSITORY_OWNER escalate: #$PR broke $BROKE after merging (${SHA:0:7}), and the automatic revert could not be pushed to main. Nothing was reverted. Site-code merges are paused until you add revert-confirmed. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              -f 'labels[]=auto-revert'
             exit 1
           fi
           echo "revert_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
@@ -105,14 +136,36 @@ jobs:
             -f body="@$GITHUB_REPOSITORY_OWNER Merged #$PR (${SHA:0:7}); these checks went from passing to failing: $BROKE. Reverted in $(git rev-parse --short HEAD). Site-code merges are paused until the revert is confirmed. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             -f 'labels[]=auto-revert' --jq .number)
           echo "issue=$issue" >> "$GITHUB_OUTPUT"
+
+  confirm:
+    needs: [verify, revert]
+    if: needs.revert.outputs.revert_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+      checks: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
       - name: Confirm the revert
-        if: steps.revert.outputs.revert_sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
+          BASELINE: ${{ inputs.baseline }}
           CONTRACTS: ${{ inputs.contracts }}
-          ISSUE: ${{ steps.revert.outputs.issue }}
-          REVERT_SHA: ${{ steps.revert.outputs.revert_sha }}
+          ISSUE: ${{ needs.revert.outputs.issue }}
+          REVERT_SHA: ${{ needs.revert.outputs.revert_sha }}
         run: |
+          printf '%s' "$BASELINE" > "$RUNNER_TEMP/baseline.json"
           if ! node tools/merge/wait-deploy.cjs "$REVERT_SHA" --timeout-min 20; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body="@$GITHUB_REPOSITORY_OWNER the revert commit did not finish deploying within 20 minutes; site-code merges stay paused until you add revert-confirmed."
             exit 1
@@ -127,3 +180,21 @@ jobs:
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" \
               -f body="@$GITHUB_REPOSITORY_OWNER escalate: the checks still fail after the revert, so the merge was not the cause or the revert did not take. No second revert. Site-code merges stay paused until you add the revert-confirmed label."
           fi
+
+  # Any job above failing means the merge went unchecked or half-handled; the
+  # auto-revert label pauses site merges until the owner looks.
+  escalate:
+    needs: [verify, revert, confirm]
+    if: failure()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ inputs.pr }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="post-deploy for #$PR failed" \
+            -f body="@$GITHUB_REPOSITORY_OWNER post-deploy for #$PR failed; site-code merges are paused until you add revert-confirmed. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            -f 'labels[]=auto-revert'
