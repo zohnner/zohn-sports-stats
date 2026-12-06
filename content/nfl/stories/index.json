@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-06-steelers-13-a-game-at-home-texans-better-on-road",
+      "title": "Pittsburgh wins by 13.0 a game at home and loses by 7.2 on the road",
+      "dek": "That 20.2-point gap is the NFL's widest through Week 12, and Sunday night's visitor, Houston, has the league's best margin in true road games.",
+      "date": "2026-12-06",
+      "season": 2026,
+      "week": 13,
+      "teams": [
+        "PIT",
+        "HOU"
+      ],
+      "players": [],
+      "hero_stat": "+13.0 points a game at home, -7.2 on the road: a 20.2-point gap, the NFL's widest through Week 12",
+      "url": "/nfl/stories/2026-12-06-steelers-13-a-game-at-home-texans-better-on-road",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-03-no-turnovers-two-takeaways-11-losses",
       "title": "NFL teams with no turnovers and 2+ takeaways have lost 11 times through Week 13",
       "dek": "No full season since 1999 had more than 10, and the Rams added the 11th on Thursday, losing 17-10 to Kansas City after intercepting Patrick Mahomes 2 times.",

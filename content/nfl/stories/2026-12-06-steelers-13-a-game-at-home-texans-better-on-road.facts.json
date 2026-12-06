@@ -1,0 +1,304 @@
+{
+ "facts": [
+  {
+   "key": "pit_home_margin",
+   "value": 13,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT average point margin in home games (138-73 over 5 games)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_road_margin",
+   "value": 7.2,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT average points outscored by in true road games (87-123 over 5 games), i.e. -7.2",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_road_margin_signed",
+   "value": -7.2,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT average point margin in true road games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_gap",
+   "value": 20.2,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT home margin minus true road margin per game, largest of 32 teams",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "jax_gap",
+   "value": 19.6,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. JAX home margin minus true road margin per game, 2nd largest",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_home_pf",
+   "value": 138,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT points scored in home games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_home_pa",
+   "value": 73,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT points allowed in home games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_road_pf",
+   "value": 87,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT points scored in true road games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_road_pa",
+   "value": 123,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT points allowed in true road games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_home_games",
+   "value": 5,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT home games played",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_road_w",
+   "value": 1,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT true road wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_road_l",
+   "value": 4,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT true road losses (5 true road games)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_neutral_pf",
+   "value": 16,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. PIT points in neutral-site win over NO (Week 7)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_neutral_pa",
+   "value": 10,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. NO points in that game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_home_w",
+   "value": 2,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU home wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_home_l",
+   "value": 4,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU home losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_home_pf",
+   "value": 140,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU points scored at home",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_home_pa",
+   "value": 143,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU points allowed at home",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_home_margin",
+   "value": 0.5,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU average points outscored by at home (140-143 over 6 games), i.e. -0.5",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_home_margin_signed",
+   "value": -0.5,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU average point margin at home",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_trueroad_games",
+   "value": 4,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU true road games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_trueroad_w",
+   "value": 2,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU true road wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_trueroad_l",
+   "value": 2,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU true road losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_trueroad_pf",
+   "value": 111,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU points scored in true road games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_trueroad_pa",
+   "value": 71,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU points allowed in true road games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_trueroad_margin",
+   "value": 10,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU average point margin in true road games, best of 32 teams",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "la_road_margin",
+   "value": 9.8,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. LA average point margin in true road games, 2nd best",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_road_win1",
+   "value": 23,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU margin in 26-3 win at TEN (Week 5)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_road_win2",
+   "value": 22,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU margin in 44-22 win at LAC (Week 9)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_neutral_pf",
+   "value": 34,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. HOU points in neutral-site win over JAX (Week 6)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_neutral_pa",
+   "value": 31,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. JAX points in that game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "league_home_w",
+   "value": 88,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. home-team wins in non-neutral 2026 games through Week 13 Thursday",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "league_away_w",
+   "value": 82,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. road-team wins in those games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "league_ties",
+   "value": 1,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. ties in those games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "league_games",
+   "value": 171,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. non-neutral games played",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nfl_teams",
+   "value": 32,
+   "label": "derived: nflverse games.csv, 2026 regular season, games through Week 12 (Week 13 Thursday for league totals), location Home only; neutral-site games excluded. NFL teams",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_record_w",
+   "value": 5,
+   "label": "HOU record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_record_l",
+   "value": 6,
+   "label": "HOU record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_road_w",
+   "value": 3,
+   "label": "HOU road record before the game (ESPN, includes neutral site), wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_road_l",
+   "value": 2,
+   "label": "HOU road record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_totalPointsPerGame",
+   "value": 25.9,
+   "label": "HOU points per game, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_totalPointsPerGameAllowed",
+   "value": 22.3,
+   "label": "HOU points allowed, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "hou_espn_projection",
+   "value": 46.6,
+   "label": "HOU win chance, ESPN Matchup Predictor (2026-12-06 10:25 ET)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_record_w",
+   "value": 7,
+   "label": "PIT record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_record_l",
+   "value": 4,
+   "label": "PIT record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_home_w",
+   "value": 5,
+   "label": "PIT home record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_home_l",
+   "value": 0,
+   "label": "PIT home record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_totalPointsPerGame",
+   "value": 21.9,
+   "label": "PIT points per game, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_totalPointsPerGameAllowed",
+   "value": 18.7,
+   "label": "PIT points allowed, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  },
+  {
+   "key": "pit_espn_projection",
+   "value": 53,
+   "label": "PIT win chance, ESPN Matchup Predictor (2026-12-06 10:25 ET)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873107"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+  "story": "nfl/2026-12-06-steelers-13-a-game-at-home-texans-better-on-road",
+  "team": "PIT",
+  "teamName": "Pittsburgh Steelers",
+  "name": "HOU at PIT",
+  "caption": "The Pittsburgh Steelers win by 13.0 a game at home and lose by 7.2 on the road. The Houston Texans, their Sunday night visitors, play better away from home.",
+  "hashtags": ["#PittsburghSteelers", "#HoustonTexans", "#SundayNightFootball", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Pittsburgh is a different team at *home*. Houston is the reverse." },
+    { "type": "bars", "title": "Point margin per game, Steelers", "rows": [
+      { "label": "At home", "value": 13.0, "hi": true },
+      { "label": "True road", "value": -7.2 }
+    ] },
+    { "type": "matchup", "event": "401873107", "away": "HOU", "home": "PIT", "kicker": "Sunday night in Pittsburgh",
+      "records": { "away": "5-6", "home": "7-4" },
+      "splits": { "away": "3-2", "home": "5-0" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "25.9", "home": "21.9" },
+        { "stat": "totalPointsPerGameAllowed", "away": "22.3", "home": "18.7" }
+      ],
+      "predictor": { "away": "46.6", "home": "53" } }
+  ]
+}
