@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T12:40:53.478Z",
+  "ranAt": "2026-12-06T13:10:55.415Z",
   "dryRun": false,
-  "itemCount": 423,
+  "itemCount": 431,
   "watching": 35,
   "health": [
     {
@@ -121,46 +121,89 @@
   ],
   "candidates": [
     {
-      "id": "deshaun-watson|injury|2026-12-06",
-      "firedAt": "2026-12-06T12:40:53.478Z",
+      "id": "daniel-jones|injury|2026-12-06",
+      "firedAt": "2026-12-06T13:10:55.415Z",
       "update": false,
       "entity": {
-        "name": "Deshaun Watson",
+        "name": "Daniel Jones",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Deshaun Watson set for March surgery after LCL repair, but QB's future in doubt - ESPN",
+      "headline": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T12:30:00.000Z",
+      "firstSeenAt": "2026-12-06T12:53:14.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Deshaun Watson set for March surgery after LCL repair, but QB's future in doubt - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNR2MwQVNnOU1Bc1ZLX3NCRkNrSnIzTGxOWFNjSUQweWthZlRIdE1DT2NPSkdUR2FWYWIyWWptY0RiU0Y0cWtBQk1kaXZPTjRmd2FlSjRWSVp2Vng2THhFMVZLVnNyaklFRkdyTmtQWnotTEltMzcwenlBaXlxbUo0T09VNk02cDlCenBsMjRxRjZDOWF2d1NZ?oc=5",
-          "at": "2026-12-06T12:30:00.000Z"
+          "family": "yahoo",
+          "title": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
+          "url": "https://sports.yahoo.com/nfl/articles/report-daniel-jones-turned-down-125314071.html",
+          "at": "2026-12-06T12:53:14.000Z"
         },
         {
-          "family": "espn",
-          "title": "Deshaun Watson set for March surgery after LCL repair, but QB's future in doubt",
-          "url": "https://www.espn.com/nfl/story/_/id/50691775/deshaun-watson-set-2nd-surgery-march-lcl-repair",
-          "at": "2026-12-06T12:30:04.000Z"
+          "family": "google_news",
+          "title": "Daniel Jones Declines Seahawks Offer, Report Says - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQjl4VkdCSWZLTzVrekt6bWRmNGhsUG1Zcy1Wd0dka0ZnQXdmUDZaUlhzcnUwaFY0S3VrbVBXQkc3ZjJFYkY4VU1Lei1ac1c0ODBRb2hqd3ZPRG5TMVZuZTFNNlp0S2Q3MkNFZEJmWVdoWENjdDhXTWRwVjN0d0NUQTNvOA?oc=5",
+          "at": "2026-12-06T13:04:00.000Z"
         }
       ],
       "searchHints": [
-        "Deshaun Watson press conference",
-        "Deshaun Watson injury",
-        "Deshaun Watson locker room"
+        "Daniel Jones press conference",
+        "Daniel Jones injury",
+        "Daniel Jones locker room"
+      ]
+    },
+    {
+      "id": "seattle-seahawks|injury|2026-12-06",
+      "firedAt": "2026-12-06T13:10:55.415Z",
+      "update": false,
+      "entity": {
+        "name": "Seattle Seahawks",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "SEA",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-06T12:53:14.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
+          "url": "https://sports.yahoo.com/nfl/articles/report-daniel-jones-turned-down-125314071.html",
+          "at": "2026-12-06T12:53:14.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Daniel Jones Declines Seahawks Offer, Report Says - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQjl4VkdCSWZLTzVrekt6bWRmNGhsUG1Zcy1Wd0dka0ZnQXdmUDZaUlhzcnUwaFY0S3VrbVBXQkc3ZjJFYkY4VU1Lei1ac1c0ODBRb2hqd3ZPRG5TMVZuZTFNNlp0S2Q3MkNFZEJmWVdoWENjdDhXTWRwVjN0d0NUQTNvOA?oc=5",
+          "at": "2026-12-06T13:04:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Seattle Seahawks press conference",
+        "Seattle Seahawks injury",
+        "Seattle Seahawks locker room"
       ]
     }
   ]
