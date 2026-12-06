@@ -444,3 +444,132 @@ test('planted fault: a script naming an off-limits topic is refused, like a stor
     bad.beats[3].text = 'The defense is fine despite the injury report.';
     assert.ok(videoPlan.checkScript(bad, f.storyText, f.factsDoc, 'nfl').some(p => /off-limits topic/.test(p)));
 });
+
+// ---- interview clips: dashboard-only, never public ------------------
+const uploadClipMod = require('../tools/videos/upload-clip.cjs');
+const os = require('node:os');
+const CLIP = { id: 'clip-2026-12-05-mcguire-let-this-hurt', kind: 'clip', visibility: 'private', status: 'ready', title: 'Joey McGuire — "Let this hurt"', date: '2026-12-05' };
+const PACKET_MD = 'STATUS: DONE\n\n# Packet: Joey McGuire — "Let this hurt"\n\n## Speaker\nJoey McGuire — Head Coach.\n';
+
+test('validateMeta: an interview clip is stored only while private', () => {
+    assert.deepEqual(core.validateMeta(CLIP), []);
+    assert.ok(core.validateMeta({ ...CLIP, visibility: 'public' }).some(e => /dashboard-only/.test(e)));
+    assert.ok(core.validateMeta({ ...CLIP, story: 'nfl/2026-12-05-x' }).some(e => /no story/.test(e)));
+    assert.ok(core.validateMeta({ ...CLIP, id: 'mcguire-let-this-hurt' }).some(e => /clip-<packet id>/.test(e)));
+    assert.ok(core.validateMeta({ ...DATA, id: 'clip-2026-12-05-not-a-clip' }).some(e => /reserved/.test(e)), 'a data video cannot take a clip id');
+    assert.ok(core.validateMeta(FOOTAGE).some(e => /footage stays on your computer/.test(e)), 'ad hoc footage is still refused');
+});
+
+test('isPublic never passes a clip, whatever its stored visibility says', () => {
+    assert.equal(core.isPublic(CLIP), false);
+    assert.equal(core.isPublic({ ...CLIP, visibility: 'public' }), false);
+});
+
+test('admin API: a clip is created private, downloads as an attachment, and cannot be made public', async () => {
+    const env = envWith();
+    assert.equal((await admin(env, `/${CLIP.id}`, putJson(CLIP))).status, 201);
+    assert.equal((await admin(env, `/${CLIP.id}/file`, putBytes(new Uint8Array(40).fill(3), 'video/mp4'))).status, 200);
+    assert.equal((await admin(env, `/${CLIP.id}`, patchJson({ visibility: 'public' }))).status, 422);
+    assert.equal((await admin(env, `/${CLIP.id}`, putJson({ ...CLIP, visibility: 'public' }))).status, 422);
+    const dl = await admin(env, `/${CLIP.id}/file`);
+    assert.match(dl.headers.get('Content-Disposition'), /attachment; filename="sportstrata-clip-2026-12-05-mcguire-let-this-hurt\.mp4"/);
+    assert.equal((await (await admin(env, `/${CLIP.id}`)).json()).video.visibility, 'private');
+});
+
+test('planted fault: a clip written public straight into the index reaches no public surface', async () => {
+    const env = await seeded();
+    // Bypass the API's validation, as a hand edit or a future bug might.
+    const idx = JSON.parse(new TextDecoder().decode(env.VIDEOS.store.get('index').bytes));
+    const forced = { ...CLIP, visibility: 'public', sport: 'ncaaf', bytes: 100, posterBytes: 10 };
+    idx.videos.push(forced);
+    await env.VIDEOS.put('index', JSON.stringify(idx));
+    await env.VIDEOS.put(core.fileKey(CLIP.id), new Uint8Array(100));
+    await env.VIDEOS.put(core.posterKey(CLIP.id), new Uint8Array(10));
+    assert.equal((await media(env, `${CLIP.id}.mp4`)).status, 404, '/media file');
+    assert.equal((await media(env, `${CLIP.id}.jpg`)).status, 404, '/media poster');
+    const list = await (await media(env, 'videos.json')).text();
+    assert.doesNotMatch(list, /clip-2026/, 'the rails list');
+    const { publicVideos } = await fnImport('_videos.js');
+    assert.deepEqual((await publicVideos(env)).map(v => v.id), [DATA.id], '/videos, /follow, story pages, the feed');
+    const page = await fnImport('videos/[id].js');
+    assert.equal((await page.onRequestGet({ env, params: { id: CLIP.id }, request: new Request(`https://sportstrata.cc/videos/${CLIP.id}`) })).status, 404, 'watch page');
+    const sitemap = await (await page.onRequestGet({ env, params: { id: 'sitemap.xml' }, request: new Request('https://sportstrata.cc/videos/sitemap.xml') })).text();
+    assert.doesNotMatch(sitemap, /clip-2026/, 'video sitemap');
+    const { queueable } = require('../tools/videos/post-queue.cjs');
+    assert.equal(queueable({ ...forced, status: 'ready' }), false, 'the public post-queue issue');
+});
+
+test('upload-clip: no upload until Muse\'s QA passes', () => {
+    const r = uploadClipMod.clipMeta({ packetId: '2026-12-05-mcguire-let-this-hurt', packetMd: PACKET_MD, caption: 'Q?' });
+    assert.ok(r.problems.some(p => /QA: PASS/.test(p)));
+    assert.equal(r.meta, undefined);
+});
+
+test('upload-clip: a QA-passed packet becomes a private clip named after the packet', () => {
+    const { meta, problems } = uploadClipMod.clipMeta({
+        packetId: '2026-12-05-mcguire-let-this-hurt',
+        packetMd: `${PACKET_MD}\nSPORT: ncaaf\nQA: PASS (Muse, 2026-12-06)\n`,
+        caption: 'Joey McGuire let this hurt\nWas this on him? via @TexasTechRedRaiders #TexasTech #Big12 #CFB\n',
+    });
+    assert.deepEqual(problems, []);
+    assert.equal(meta.id, CLIP.id);
+    assert.equal(meta.kind, 'clip');
+    assert.equal(meta.visibility, 'private');
+    assert.equal(meta.title, 'Joey McGuire — "Let this hurt"');
+    assert.equal(meta.date, '2026-12-05');
+    assert.equal(meta.sport, 'ncaaf');
+    assert.match(meta.caption, /^Joey McGuire let this hurt\n/);
+    assert.equal(core.isPublic(meta), false);
+});
+
+test('upload-clip never replaces a clip already posted or archived', () => {
+    assert.match(uploadClipMod.existingBlocks({ id: CLIP.id, status: 'posted' }), /already posted/);
+    assert.match(uploadClipMod.existingBlocks({ id: CLIP.id, status: 'archived' }), /archived/);
+    assert.equal(uploadClipMod.existingBlocks({ id: CLIP.id, status: 'ready' }), null);
+    assert.equal(uploadClipMod.existingBlocks(null), null);
+});
+
+function packetDir(md) {
+    const dir = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'clip-')), '2026-12-05-mcguire-let-this-hurt');
+    fs.mkdirSync(dir);
+    fs.writeFileSync(path.join(dir, 'packet.md'), md);
+    fs.writeFileSync(path.join(dir, 'caption.txt'), 'Joey McGuire let this hurt\nWas this on him? via @TexasTechRedRaiders #TexasTech #Big12 #CFB\n');
+    fs.writeFileSync(path.join(dir, 'final.mp4'), new Uint8Array(32));
+    return dir;
+}
+function fakeApi(videos = []) {
+    const calls = [];
+    return {
+        calls,
+        list: async () => videos,
+        putMeta: async m => { calls.push(['meta', m]); },
+        putFile: async (id, buf) => { calls.push(['file', id, buf.length]); },
+        putPoster: async id => { calls.push(['poster', id]); },
+    };
+}
+
+test('upload-clip end to end: uploads the final, then leaves a STUDIO receipt for Muse', async () => {
+    const dir = packetDir(`${PACKET_MD}QA: PASS\n`);
+    const api = fakeApi();
+    await uploadClipMod.uploadClip(dir, api, { mark: true, log: () => {}, now: () => '2026-12-06T18:00:00.000Z' });
+    assert.deepEqual(api.calls.map(c => c[0]), ['meta', 'file']);
+    assert.equal(api.calls[0][1].kind, 'clip');
+    assert.equal(api.calls[1][2], 32);
+    assert.match(fs.readFileSync(path.join(dir, 'packet.md'), 'utf8'), /\nSTUDIO: uploaded clip-2026-12-05-mcguire-let-this-hurt 2026-12-06T18:00:00\.000Z \(dashboard only\)\n$/);
+});
+
+test('upload-clip refuses an unpassed packet and touches nothing', async () => {
+    const dir = packetDir(PACKET_MD);
+    const api = fakeApi();
+    await assert.rejects(uploadClipMod.uploadClip(dir, api, { mark: true, log: () => {} }), /QA: PASS/);
+    assert.deepEqual(api.calls, []);
+    assert.equal(fs.readFileSync(path.join(dir, 'packet.md'), 'utf8'), PACKET_MD, 'no receipt without an upload');
+});
+
+test('upload-clip leaves a posted clip alone', async () => {
+    const dir = packetDir(`${PACKET_MD}QA: PASS\n`);
+    const api = fakeApi([{ ...CLIP, status: 'posted' }]);
+    const r = await uploadClipMod.uploadClip(dir, api, { mark: true, log: () => {} });
+    assert.equal(r.skipped, true);
+    assert.deepEqual(api.calls, []);
+});

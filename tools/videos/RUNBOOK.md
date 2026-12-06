@@ -1,13 +1,13 @@
-# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229)
+# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229, interview clips D-NEXT)
 
-| | Data video | Footage clip |
-|---|---|---|
-| What | Vertical 1080x1920, 15-30s, rendered from a published story | A cut of someone else's video (presser, show segment) |
-| Made by | `render-story.cjs`, automatically for every new story | `cut-clip.cjs`, from a source file you have |
-| Numbers | Only the story's own, which passed the story number checker | None added |
-| Stored | Workers KV, on the free plan | Your computer only. Never uploaded |
-| On sportstrata.cc | `/videos`, `/videos/<id>`, the top of its story, and the "Latest videos" rail (home, sport and team pages, stories, `/follow`) | Never |
-| In the dashboard | Yes: download, captions, mark posted | No |
+| | Data video | Interview clip | Footage clip |
+|---|---|---|---|
+| What | Vertical 1080x1920, 15-30s, rendered from a published story | A presser/postgame moment built from a Muse packet: karaoke captions, Data and Verdict cards | A cut of someone else's video (presser, show segment) |
+| Made by | `render-story.cjs`, automatically for every new story | A Claude build session, from a packet in the private `zohnner/sportstrata-clips` repo | `cut-clip.cjs`, from a source file you have |
+| Numbers | Only the story's own, which passed the story number checker | Only the packet's, each with Muse's citation | None added |
+| Stored | Workers KV, on the free plan | Workers KV, private, only after Muse's QA passes (`upload-clip.cjs`) | Your computer only. Never uploaded |
+| On sportstrata.cc | `/videos`, `/videos/<id>`, the top of its story, and the "Latest videos" rail (home, sport and team pages, stories, `/follow`) | **Never.** `isPublic` refuses every clip, and a clip can't be set public | Never |
+| In the dashboard | Yes: download, captions, mark posted | Yes: download, caption, mark posted, tagged "clip · dashboard only" | No |
 
 ## Why KV on the free plan
 
@@ -75,6 +75,20 @@ Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (
 Muse writes a script with every story it drafts, in the same PR, and auto-merge publishes the pair together (D-229; the rules Muse follows are in `tools/stories/PLAYBOOK.md`, *Video scripts*). A script added or changed later re-renders its video on the next render run, as long as the video isn't posted or archived yet; your visibility and notes carry over.
 
 Every number in a script, chart values and ranks included, must be in the story's `.facts.json`, the same rule the story itself passed. Check with `node tools/videos/check-scripts.cjs`; a PR touching `content/videos/` runs it and renders the scripted stories as `sample-videos`.
+
+## Interview clips (D-NEXT)
+
+Muse scouts a moment and puts a packet (`segment.mp4`, word-level transcript, `packet.md` with the verified quote, stat and verdict) in `packets/<packet-id>/` of the private repo `zohnner/sportstrata-clips`. Claude builds `final.mp4`, `caption.txt` and `keywords.md` into the same folder and sets `STATUS: DONE`. Muse QAs the bytes and adds `QA: PASS` to `packet.md`. Then:
+
+```
+ADMIN_KEY=... node tools/videos/upload-clip.cjs <path to packets/<packet-id>> --mark
+```
+
+uploads it as `clip-<packet-id>` (private) and appends a `STUDIO: uploaded ...` line, which tells Muse the packet can be pruned. The hourly clips check runs this for every QA-passed packet. Without `QA: PASS` nothing uploads, and a clip you already posted or archived is never replaced.
+
+To post: `/admin/videos` → **Not posted yet** → the clip → **Download** and **Copy caption** (line 1 is the search phrase, then the question, `via @Source`, 3 hashtags). Use the packet's `keywords.md` in TikTok's Manage keywords. Then **Mark posted** with the TikTok link. Clips follow the same 60-day retention as data videos once posted.
+
+Clips never reach the public site: no `/videos` page, no rail, no `/media` file, no video sitemap entry, no post-queue issue (that issue is public). `tests/videos.test.js` plants a clip marked public straight into the index and checks every one of those surfaces still refuses it.
 
 ## Footage clips
 
