@@ -616,6 +616,7 @@ const _NAV_META = {
     'ncaaf-standings': { label: 'College Standings' },
     'ncaaf-teams':     { label: 'College Teams' },
     'ncaaf-rankings':  { label: 'CFB Rankings' },
+    'ncaaf-playoff':   { label: 'College Football Playoff' },
     'ncaaf-leaders':   { label: 'CFB Leaders' },
     'mlb-home':        { label: 'MLB' },
     'ncaaf-home':      { label: 'College Football' },
@@ -1327,7 +1328,7 @@ function _loadFromHash() {
         const mlbViews = ['mlb-home', 'mlb-players', 'mlb-leaders', 'mlb-teams', 'mlb-games', 'mlb-standings', 'mlb-builder', 'mlb-prep', 'mlb-compare', 'mlb-highlight-card'];
         const nflViews = ['nfl-home', 'nfl-players', 'nfl-rankings', 'nfl-draftkit', 'nfl-sos', 'nfl-leaders', 'nfl-powerrankings', 'nfl-trending', 'nfl-injuries', 'nfl-waivers', 'nfl-pickem', 'nfl-teams', 'nfl-games', 'nfl-standings', 'nfl-mock', 'nfl-mydrafts', 'nfl-myleague', 'nfl-compare', 'nfl-highlight-card'];
         const nhlViews = ['nhl-players', 'nhl-leaders', 'nhl-teams', 'nhl-games', 'nhl-standings'];
-        const ncaafViews = ['ncaaf-home', 'ncaaf-scores', 'ncaaf-standings', 'ncaaf-teams', 'ncaaf-rankings', 'ncaaf-leaders', 'ncaaf-powerrankings'];
+        const ncaafViews = ['ncaaf-home', 'ncaaf-scores', 'ncaaf-standings', 'ncaaf-teams', 'ncaaf-rankings', 'ncaaf-playoff', 'ncaaf-leaders', 'ncaaf-powerrankings'];
         const ncaabViews = ['ncaab-home', 'ncaab-scores', 'ncaab-standings', 'ncaab-teams', 'ncaab-rankings', 'ncaab-leaders', 'ncaab-powerrankings'];
         const wnbaViews = ['wnba-home', 'wnba-scores', 'wnba-standings', 'wnba-teams', 'wnba-leaders', 'wnba-playoffs', 'wnba-powerrankings'];
         // nba-* array added D-161 follow-up (2026-09-14) -- this was missing
@@ -1450,6 +1451,7 @@ const SUB_NAV_TABS = {
         { v: 'ncaaf-standings', l: 'Standings' },
         { v: 'ncaaf-teams', l: 'Teams' },
         { v: 'ncaaf-rankings', l: 'Rankings' },
+        { v: 'ncaaf-playoff', l: 'Playoff' },
         { v: 'ncaaf-leaders', l: 'Leaders' },
         { v: 'ncaaf-powerrankings', l: 'Power Rankings' },
         { href: '/ncaaf/stories', l: 'Stories' },
@@ -1611,6 +1613,7 @@ const MENU_TABS = {
         { group:'College Football' },
         { v:'ncaaf-scores', l:'Scores', i:'scores' }, { v:'ncaaf-standings', l:'Standings', i:'standings' },
         { v:'ncaaf-teams', l:'Teams', i:'teams' }, { v:'ncaaf-rankings', l:'Rankings', i:'leaders' },
+        { v:'ncaaf-playoff', l:'Playoff', i:'standings' },
         { v:'ncaaf-leaders', l:'Leaders', i:'leaders' }, { v:'ncaaf-powerrankings', l:'Power Rankings', i:'leaders' },
         { href:'/ncaaf/stories', l:'Stories', i:'extra' }, { v:'news', l:'News', i:'extra' },
     ],
@@ -2055,6 +2058,7 @@ const _PAGE_META = {
     'ncaaf-standings': { title: 'SportStrata — College Football Standings', desc: 'NCAA college football standings by conference.' },
     'ncaaf-teams':     { title: 'SportStrata — College Football Teams', desc: 'Browse NCAA college football teams by conference.' },
     'ncaaf-rankings':  { title: 'SportStrata — College Football Rankings', desc: 'AP, Coaches, and CFP Top 25 for NCAA college football.' },
+    'ncaaf-playoff':   { title: 'SportStrata — College Football Playoff Bracket', desc: 'The 12-team College Football Playoff: projected field from the committee ranking, then the official bracket with live scores.' },
     'ncaaf-leaders':   { title: 'SportStrata — College Football Leaders', desc: 'NCAA college football statistical leaders by category.' },
 };
 
@@ -2075,7 +2079,7 @@ function _canonicalUrl(serverCanon, host, pathname) {
 // inverted), or null. Navigation only rewrites the hash, so without this every
 // view reached in-app would keep the canonical of the page the visit began on.
 const _PATH_SINGLE_VIEWS = new Set(['mlb-leaders', 'mlb-standings', 'nfl-leaders', 'nfl-standings', 'nfl-pickem',
-    'ncaaf-standings', 'ncaaf-rankings', 'ncaab-standings', 'ncaab-leaders', 'wnba-standings', 'wnba-leaders', 'nba-standings', 'nba-leaders']);
+    'ncaaf-standings', 'ncaaf-rankings', 'ncaaf-playoff', 'ncaab-standings', 'ncaab-leaders', 'wnba-standings', 'wnba-leaders', 'nba-standings', 'nba-leaders']);
 function _viewPath(view) {
     const v = String(view || '');
     if (v === 'home') return '/';

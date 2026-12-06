@@ -1,0 +1,954 @@
+{
+ "events": [
+  {
+   "id": "401869533",
+   "date": "2026-12-05T01:00Z",
+   "name": "Texas Tech Red Raiders at Utah Utes",
+   "shortName": "TTU VS UTAH",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869533",
+     "date": "2026-12-05T01:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "AT&T Stadium",
+      "address": {
+       "city": "Arlington",
+       "state": "TX",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Edward Jones Big 12 Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": "34",
+       "curatedRank": {
+        "current": 2
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "13-0"
+        }
+       ],
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "location": "Utah",
+        "displayName": "Utah Utes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
+        "color": "be0000"
+       }
+      },
+      {
+       "id": "2641",
+       "homeAway": "away",
+       "winner": false,
+       "score": "33",
+       "curatedRank": {
+        "current": 9
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "2641",
+        "abbreviation": "TTU",
+        "location": "Texas Tech",
+        "displayName": "Texas Tech Red Raiders",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png",
+        "color": "da291c"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869535",
+   "date": "2026-12-04T23:00Z",
+   "name": "Jacksonville State Gamecocks at Liberty Flames",
+   "shortName": "JXST @ LIB",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869535",
+     "date": "2026-12-04T23:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Williams Stadium (VA)",
+      "address": {
+       "city": "Lynchburg",
+       "state": "VA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Conference USA Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2335",
+       "homeAway": "home",
+       "winner": false,
+       "score": "17",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "2335",
+        "abbreviation": "LIB",
+        "location": "Liberty",
+        "displayName": "Liberty Flames",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png",
+        "color": "0a254e"
+       }
+      },
+      {
+       "id": "55",
+       "homeAway": "away",
+       "winner": true,
+       "score": "20",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "10-3"
+        }
+       ],
+       "team": {
+        "id": "55",
+        "abbreviation": "JXST",
+        "location": "Jacksonville State",
+        "displayName": "Jacksonville State Gamecocks",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
+        "color": "cc0000"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869546",
+   "date": "2026-12-05T00:00Z",
+   "name": "Louisiana Tech Bulldogs at Georgia Southern Eagles",
+   "shortName": "LT @ GASO",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869546",
+     "date": "2026-12-05T00:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Allen E. Paulson Stadium",
+      "address": {
+       "city": "Statesboro",
+       "state": "GA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Sun Belt Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "290",
+       "homeAway": "home",
+       "winner": true,
+       "score": "41",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "9-4"
+        }
+       ],
+       "team": {
+        "id": "290",
+        "abbreviation": "GASO",
+        "location": "Georgia Southern",
+        "displayName": "Georgia Southern Eagles",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
+        "color": "041e42"
+       }
+      },
+      {
+       "id": "2348",
+       "homeAway": "away",
+       "winner": false,
+       "score": "17",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "9-4"
+        }
+       ],
+       "team": {
+        "id": "2348",
+        "abbreviation": "LT",
+        "location": "Louisiana Tech",
+        "displayName": "Louisiana Tech Bulldogs",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+        "color": "003087"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869542",
+   "date": "2026-12-05T01:00Z",
+   "name": "San Diego State Aztecs at Boise State Broncos",
+   "shortName": "SDSU @ BOIS",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869542",
+     "date": "2026-12-05T01:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Albertsons Stadium",
+      "address": {
+       "city": "Boise",
+       "state": "ID",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Pac-12 Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "68",
+       "homeAway": "home",
+       "winner": true,
+       "score": "28",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "68",
+        "abbreviation": "BOIS",
+        "location": "Boise State",
+        "displayName": "Boise State Broncos",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
+        "color": "0033a0"
+       }
+      },
+      {
+       "id": "21",
+       "homeAway": "away",
+       "winner": false,
+       "score": "17",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "6-7"
+        }
+       ],
+       "team": {
+        "id": "21",
+        "abbreviation": "SDSU",
+        "location": "San Diego State",
+        "displayName": "San Diego State Aztecs",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png",
+        "color": "a6192e"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874049",
+   "date": "2026-12-05T02:00Z",
+   "name": "North Dakota State Bison at New Mexico Lobos",
+   "shortName": "NDSU @ UNM",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874049",
+     "date": "2026-12-05T02:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "University Stadium (NM)",
+      "address": {
+       "city": "Albuquerque",
+       "state": "NM",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Mountain West Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "167",
+       "homeAway": "home",
+       "winner": true,
+       "score": "30",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "167",
+        "abbreviation": "UNM",
+        "location": "New Mexico",
+        "displayName": "New Mexico Lobos",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
+        "color": "ba0c2f"
+       }
+      },
+      {
+       "id": "2449",
+       "homeAway": "away",
+       "winner": false,
+       "score": "27",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "10-3"
+        }
+       ],
+       "team": {
+        "id": "2449",
+        "abbreviation": "NDSU",
+        "location": "North Dakota State",
+        "displayName": "North Dakota State Bison",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
+        "color": "01402A"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869545",
+   "date": "2026-12-05T21:00Z",
+   "name": "Texas Longhorns at Georgia Bulldogs",
+   "shortName": "TEX VS UGA",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869545",
+     "date": "2026-12-05T21:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Mercedes-Benz Stadium",
+      "address": {
+       "city": "Atlanta",
+       "state": "GA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "SEC Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "61",
+       "homeAway": "home",
+       "winner": true,
+       "score": "34",
+       "curatedRank": {
+        "current": 1
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-1"
+        }
+       ],
+       "team": {
+        "id": "61",
+        "abbreviation": "UGA",
+        "location": "Georgia",
+        "displayName": "Georgia Bulldogs",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+        "color": "ba0c2f"
+       }
+      },
+      {
+       "id": "251",
+       "homeAway": "away",
+       "winner": false,
+       "score": "17",
+       "curatedRank": {
+        "current": 3
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "10-3"
+        }
+       ],
+       "team": {
+        "id": "251",
+        "abbreviation": "TEX",
+        "location": "Texas",
+        "displayName": "Texas Longhorns",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+        "color": "af5c37"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401858318",
+   "date": "2026-12-05T17:00Z",
+   "name": "Wake Forest Demon Deacons at Miami Hurricanes",
+   "shortName": "WAKE VS MIA",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401858318",
+     "date": "2026-12-05T17:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Bank of America Stadium",
+      "address": {
+       "city": "Charlotte",
+       "state": "NC",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "ACC Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2390",
+       "homeAway": "home",
+       "winner": false,
+       "score": "31",
+       "curatedRank": {
+        "current": 6
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "2390",
+        "abbreviation": "MIA",
+        "location": "Miami",
+        "displayName": "Miami Hurricanes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+        "color": "f47423"
+       }
+      },
+      {
+       "id": "154",
+       "homeAway": "away",
+       "winner": true,
+       "score": "34",
+       "curatedRank": {
+        "current": 7
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-1"
+        }
+       ],
+       "team": {
+        "id": "154",
+        "abbreviation": "WAKE",
+        "location": "Wake Forest",
+        "displayName": "Wake Forest Demon Deacons",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+        "color": "ceb888"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869534",
+   "date": "2026-12-06T01:00Z",
+   "name": "UCLA Bruins at Indiana Hoosiers",
+   "shortName": "UCLA VS IU",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869534",
+     "date": "2026-12-06T01:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Lucas Oil Stadium",
+      "address": {
+       "city": "Indianapolis",
+       "state": "IN",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "Big Ten Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "84",
+       "homeAway": "home",
+       "winner": true,
+       "score": "31",
+       "curatedRank": {
+        "current": 11
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "84",
+        "abbreviation": "IU",
+        "location": "Indiana",
+        "displayName": "Indiana Hoosiers",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+        "color": "970310"
+       }
+      },
+      {
+       "id": "26",
+       "homeAway": "away",
+       "winner": false,
+       "score": "21",
+       "curatedRank": {
+        "current": 14
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "10-3"
+        }
+       ],
+       "team": {
+        "id": "26",
+        "abbreviation": "UCLA",
+        "location": "UCLA",
+        "displayName": "UCLA Bruins",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+        "color": "2774ae"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869536",
+   "date": "2026-12-05T17:00Z",
+   "name": "Toledo Rockets at Buffalo Bulls",
+   "shortName": "TOL VS BUFF",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869536",
+     "date": "2026-12-05T17:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Ford Field",
+      "address": {
+       "city": "Detroit",
+       "state": "MI",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "MAC Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2084",
+       "homeAway": "home",
+       "winner": false,
+       "score": "16",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "9-4"
+        }
+       ],
+       "team": {
+        "id": "2084",
+        "abbreviation": "BUFF",
+        "location": "Buffalo",
+        "displayName": "Buffalo Bulls",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2084.png",
+        "color": "005bbb"
+       }
+      },
+      {
+       "id": "2649",
+       "homeAway": "away",
+       "winner": true,
+       "score": "17",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "2649",
+        "abbreviation": "TOL",
+        "location": "Toledo",
+        "displayName": "Toledo Rockets",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
+        "color": "0b2240"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869532",
+   "date": "2026-12-06T01:00Z",
+   "name": "North Texas Mean Green at UTSA Roadrunners",
+   "shortName": "UNT @ UTSA",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final/OT"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401869532",
+     "date": "2026-12-06T01:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Alamodome",
+      "address": {
+       "city": "San Antonio",
+       "state": "TX",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "American Championship"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final/OT"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2636",
+       "homeAway": "home",
+       "winner": true,
+       "score": "39",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "2636",
+        "abbreviation": "UTSA",
+        "location": "UTSA",
+        "displayName": "UTSA Roadrunners",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png",
+        "color": "0c2340"
+       }
+      },
+      {
+       "id": "249",
+       "homeAway": "away",
+       "winner": false,
+       "score": "38",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "8-5"
+        }
+       ],
+       "team": {
+        "id": "249",
+        "abbreviation": "UNT",
+        "location": "North Texas",
+        "displayName": "North Texas Mean Green",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+        "color": "068f33"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

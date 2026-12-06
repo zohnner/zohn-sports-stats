@@ -80,7 +80,8 @@ const _SPORT_LANDING = {
         ['nfl-standings', 'table', 'Standings', 'Divisions, seeds, playoff picture'],
         ['nfl-games', 'scores', 'Scores', 'Live scoreboard + game viewer'] ] },
     ncaaf: { tag: 'College football, the whole board — free, no login.', cards: [
-        ['ncaaf-rankings', 'trophy', 'Rankings', 'AP · Coaches · CFP polls'],
+        ['ncaaf-playoff', 'trophy', 'Playoff', 'Projected field, then the live bracket'],
+        ['ncaaf-rankings', 'bars', 'Rankings', 'AP · Coaches · CFP polls'],
         ['ncaaf-standings', 'table', 'Standings', 'Every conference, one page'],
         ['ncaaf-leaders', 'bars', 'Leaders', 'Passing · rushing · receiving · defense'],
         ['ncaaf-scores', 'scores', 'Scores', 'Top 25 scoreboard'] ] },
@@ -573,6 +574,8 @@ setupNavigation();
                 // feeds it (mirrors displayNCAAFScores' own ticker rule).
                 if (AppState.currentView !== 'home' && !_ncaafScoresFilter && typeof updateNCAAFTicker === 'function') updateNCAAFTicker(games);
             }
+            if (AppState.currentView === 'ncaaf-playoff' && (AppState.ncaafGames || []).some(g => g.isLive)
+                && typeof displayNCAAFPlayoff === 'function') await displayNCAAFPlayoff({ fresh: true });
             _lastFetchAt = Date.now();
             const liveCount = (AppState.ncaafGames || []).filter(g => g.isLive).length;
             if (liveCount > 0 && window.Logger) Logger.info(`NCAAF live poll: ${liveCount} live`, undefined, 'POLL');
