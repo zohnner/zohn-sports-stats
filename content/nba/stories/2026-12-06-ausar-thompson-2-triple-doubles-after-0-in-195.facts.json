@@ -1,0 +1,136 @@
+{
+"facts": [
+{
+"key": "thompson_pts",
+"value": 18,
+"label": "Ausar Thompson points at Boston",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+},
+{
+"key": "thompson_reb",
+"value": 13,
+"label": "Ausar Thompson rebounds at Boston",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+},
+{
+"key": "thompson_ast",
+"value": 10,
+"label": "Ausar Thompson assists at Boston; also his 10+ assist threshold",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+},
+{
+"key": "thompson_to",
+"value": 2,
+"label": "Ausar Thompson turnovers at Boston; also his triple-doubles this season (derived: games with 10+ in 3 of pts/reb/ast/stl/blk, 2026-27 game log)",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2027"
+},
+{
+"key": "bos_score",
+"value": 117,
+"label": "Boston final score",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+},
+{
+"key": "det_score",
+"value": 103,
+"label": "Detroit final score",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+},
+{
+"key": "prior_seasons",
+"value": 3,
+"label": "Thompson seasons before 2026-27 (2023-24, 2024-25, 2025-26); also games with 10+ assists this season (12, 11, 10)",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2027"
+},
+{
+"key": "prior_games",
+"value": 195,
+"label": "derived: regular-season games in his first 3 seasons (63+59+73), from each season's game log",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2026"
+},
+{
+"key": "prior_td",
+"value": 0,
+"label": "derived: triple-doubles and 10+ assist games in his first 3 seasons (0 in each season's game log)",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2026"
+},
+{
+"key": "games_2027",
+"value": 21,
+"label": "Thompson regular-season games in 2026-27 through Dec 5, game log",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2027"
+},
+{
+"key": "apg_2027",
+"value": 5.7,
+"label": "derived: 120 assists / 21 games, 2026-27 game log",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2027"
+},
+{
+"key": "apg_2026",
+"value": 3.1,
+"label": "derived: 228 assists / 73 games, 2025-26 game log",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2026"
+},
+{
+"key": "apg_2025",
+"value": 2.3,
+"label": "derived: 134 assists / 59 games, 2024-25 game log",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2025"
+},
+{
+"key": "apg_2024",
+"value": 1.9,
+"label": "derived: 120 assists / 63 games, 2023-24 game log",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2024"
+},
+{
+"key": "ast_2027",
+"value": 120,
+"label": "derived: Thompson assists in 2026-27 (21 games); equals his 2023-24 total (63 games)",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2027"
+},
+{
+"key": "rookie_games",
+"value": 63,
+"label": "Thompson regular-season games, 2023-24",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2024"
+},
+{
+"key": "prior_max_ast",
+"value": 9,
+"label": "Thompson's most assists in a regular-season game in his first 3 seasons (2025-26, event 401810970)",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2026"
+},
+{
+"key": "ast_wsh",
+"value": 11,
+"label": "Thompson assists in the 144-140 double-overtime win over Washington (event 401909977), his first triple-double (17 pts, 11 reb)",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2027"
+},
+{
+"key": "ast_sa",
+"value": 12,
+"label": "Thompson assists in the 105-93 win over San Antonio (event 401910004)",
+"source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4684742/gamelog?season=2027"
+},
+{
+"key": "tatum_pts",
+"value": 27,
+"label": "Jayson Tatum points vs Detroit",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+},
+{
+"key": "bos_q3",
+"value": 38,
+"label": "Boston 3rd-quarter points",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+},
+{
+"key": "det_q3",
+"value": 23,
+"label": "Detroit 3rd-quarter points",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909452"
+}
+]
+}

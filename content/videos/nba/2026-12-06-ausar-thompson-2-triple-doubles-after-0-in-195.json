@@ -1,0 +1,20 @@
+{
+  "story": "nba/2026-12-06-ausar-thompson-2-triple-doubles-after-0-in-195",
+  "team": "DET",
+  "teamName": "Detroit Pistons",
+  "name": "Ausar Thompson",
+  "caption": "Ausar Thompson of the Detroit Pistons had 0 triple-doubles in his first 195 NBA games. He has 2 in 21 games this season, and 120 assists already.",
+  "hashtags": ["#AusarThompson", "#DetroitPistons", "#BostonCeltics", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Ausar Thompson has turned into a *passer*." },
+    { "type": "stat", "kicker": "Assists per game, this season", "value": "5.7", "label": "after 3.1 last season" },
+    { "type": "bars", "title": "Thompson assists per game", "rows": [
+      { "label": "Rookie", "value": 1.9 },
+      { "label": "Year 2", "value": 2.3 },
+      { "label": "Year 3", "value": 3.1 },
+      { "label": "This season", "value": 5.7, "hi": true }
+    ] },
+    { "type": "text", "text": "First 3 seasons: 195 games, 0 triple-doubles." },
+    { "type": "stat", "kicker": "This season, in 21 games", "value": "2", "label": "triple-doubles" }
+  ]
+}

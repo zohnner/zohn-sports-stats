@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-06-ausar-thompson-2-triple-doubles-after-0-in-195",
+      "title": "Ausar Thompson has 2 triple-doubles in 21 games, after 0 in his first 195",
+      "dek": "The Detroit forward is averaging 5.7 assists a game this season, up from 3.1 last season and 1.9 as a rookie.",
+      "date": "2026-12-06",
+      "season": 2027,
+      "teams": [
+        "DET",
+        "BOS"
+      ],
+      "players": [
+        "4684742"
+      ],
+      "hero_stat": "120 assists in 21 games this season, as many as in all 63 games of his rookie year",
+      "url": "/nba/stories/2026-12-06-ausar-thompson-2-triple-doubles-after-0-in-195",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-05-gafford-3-threes-after-0-in-7-seasons",
       "title": "Daniel Gafford made 3 threes on Friday. He made 0 in his first 7 NBA seasons",
       "dek": "The Dallas center also set a career high with 32 points, 1 more than his previous best.",
