@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T23:00:52.882Z",
+  "ranAt": "2026-12-06T23:50:56.686Z",
   "dryRun": false,
-  "itemCount": 698,
+  "itemCount": 645,
   "watching": 65,
   "health": [
     {
@@ -175,157 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|injury|2026-12-06",
-      "firedAt": "2026-12-06T23:00:52.882Z",
+      "id": "caleb-williams|injury|2026-12-06",
+      "firedAt": "2026-12-06T23:50:56.686Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
+        "name": "Caleb Williams",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Browns News: Carson Schwesinger Out for Season as Shedeur Sanders Shines - Chat Sports",
+      "headline": "Chicago Bears’ Caleb Williams Reveals New Injury Update - Yardbarker",
       "sourceFamilies": [
-        "cbs",
         "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 3,
-      "mentionCount": 5,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T22:31:02.000Z",
-      "score": 35,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "yahoo",
-          "title": "Shedeur Sanders' career-best day gives Browns reason to believe | Opinion",
-          "url": "https://sports.yahoo.com/nfl/articles/shedeur-sanders-career-best-day-223102321.html",
-          "at": "2026-12-06T22:31:02.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "‘Capable of Being a Starting NFL QB,’ ‘I'd Hardly Put This Victory on His Shoulders’ — NFL Analysts React As Shedeur Sanders Leads Browns Past Bengals - Pro Football Network",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOZU80QTQ1d2hFdVBvMmtucGI3ZDNmSVJfa3RwQThiOWZfbkljQkhYcjZ0dG9ueTBLaTVXYUlFTjhzbnN6UmFvR29XTmhlMDM4S2ZWbDBxdmRzQThLSkN6SkM1dGJMVFVxdlg4ZEN4UDdvSVU5WTdXMmJ1VXFTdWkyRW9sM1VRUQ?oc=5",
-          "at": "2026-12-06T22:34:50.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Browns News: Carson Schwesinger Out for Season as Shedeur Sanders Shines - Chat Sports",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOR1hHeDl5SDF4Y09fTTQ1UTNCUF9XRENwZUt4dkh6a29WMHhjaWVzS0FXZlA5SloxZy1lOVZwRXlVVHZWdUlJSjhXeGstOU5SLUZZQnRnWkhQNU1tMXdNTHEtd0ZfRlM2Rk5OUy1RSFpZQlc2X2tYUXFpcDdpM0pTcVpGRjdBRHBMbE1wUjZnQ0hMMlcyelNsVDhGRkx4cldVc3RpMk5rNzItRzdzamwzQnFqYXp2R2U5ZW5Oa1JsdU4?oc=5",
-          "at": "2026-12-06T22:40:05.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Shedeur Sanders high-steps into Browns history in upset of Bengals",
-          "url": "https://www.cbssports.com/nfl/news/shedeur-sanders-browns-history-bengals-upset-nfl-playoffs/",
-          "at": "2026-12-06T22:41:50.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "How Shedeur Sanders Kept Browns Playoff Dream Alive in Statement Win vs. Bengals - 247Sports",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSVZXR3lqUGdQaUV3Wnp1YkY2UGNyWmNCQ0VtTGtmYlp6VU1EeWlHRk1EVEtsUzJhSGJSMno4N29qUVdVT0QxZWJ0RWZhOWNwU085djd4RjR6ZmpBb05EeTc2UEpCc29DQXdGaGxNcmFFNWxST1hjQzFac0E4dTdMRVpCTTZkWUsxTEdRakMtaC1NcGx0alJEd3pxVThzLVViRnROOGFQLWhBelkzR0dMOUcxVXVTSS14TVNsXzBEMXJBXzhmc0VVdlNlOA?oc=5",
-          "at": "2026-12-06T22:43:03.000Z"
-        }
-      ],
-      "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders injury",
-        "Shedeur Sanders locker room"
-      ]
-    },
-    {
-      "id": "cam-ward|injury|2026-12-06",
-      "firedAt": "2026-12-06T23:00:52.882Z",
-      "update": false,
-      "entity": {
-        "name": "Cam Ward",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "NFL Week 13 winners and losers: Cam Ward gives Titans bright future, Jaguars stack injuries and losses - CBS Sports",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T22:40:23.000Z",
-      "score": 23,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Titans QB Cam Ward Calls Out Commanders’ ‘Dirty Players’ After Upset Win - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOVG1xZFRvLUhBaEFTNlFKRERhS1ByenhEd0dUcEc0TXFhbnRxbjhBaEV6ZUVjb0RjYWN0UjE4dE1QeDZ1M2NDbVVzNnVyLVFCbG42eUZmTVREdUdUY1liR05STjIyQ2Zha01UbHhpOHdKWWs3NERfa3RxLWc1YzgzaWxzS0FLQk1SNDJJdw?oc=5",
-          "at": "2026-12-06T22:40:23.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NFL Week 13 winners and losers: Cam Ward gives Titans bright future, Jaguars stack injuries and losses - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNdXFwbHlRT3c1SG9lZXNkekhxRVBZLXlZMXpVSS1xcG1WVXRNenhveVV6LUo0QW5JTXBaYmdVVnhjS3lWWFVyVnEwLUNvcDJIMll3ZWp6RDk4ZWVaTWIyRG5hUXpOd3YtT1hHUk1uNXIwR1dCTWFhNlhEQ09maWxFbWlFbHV3X0Vqa0puUjVLeXpOWGVRbVBDZkI3cEluZw?oc=5",
-          "at": "2026-12-06T22:46:25.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "NFL Week 13 winners and losers: Cam Ward gives Titans bright future, Jaguars stack injuries and losses",
-          "url": "https://www.cbssports.com/nfl/news/nfl-week-13-winners-and-losers-cam-ward-titans-bright-jaguars/",
-          "at": "2026-12-06T22:46:25.000Z"
-        }
-      ],
-      "searchHints": [
-        "Cam Ward press conference",
-        "Cam Ward injury",
-        "Cam Ward locker room"
-      ]
-    },
-    {
-      "id": "deshaun-watson|fired|2026-12-06",
-      "firedAt": "2026-12-06T23:00:52.882Z",
-      "update": false,
-      "entity": {
-        "name": "Deshaun Watson",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "fired",
-      "headline": "Shedeur Sanders' career-best day gives Browns reason to believe | Opinion",
-      "sourceFamilies": [
-        "cbs",
         "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T22:31:02.000Z",
+      "firstSeenAt": "2026-12-06T23:31:16.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "yahoo",
-          "title": "Shedeur Sanders' career-best day gives Browns reason to believe | Opinion",
-          "url": "https://sports.yahoo.com/nfl/articles/shedeur-sanders-career-best-day-223102321.html",
-          "at": "2026-12-06T22:31:02.000Z"
+          "title": "Bears’ Caleb Williams confirms he has mallet finger; doesn’t bother him",
+          "url": "https://sports.yahoo.com/nfl/articles/bears-caleb-williams-confirms-mallet-233116196.html",
+          "at": "2026-12-06T23:31:16.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Shedeur Sanders high-steps into Browns history in upset of Bengals",
-          "url": "https://www.cbssports.com/nfl/news/shedeur-sanders-browns-history-bengals-upset-nfl-playoffs/",
-          "at": "2026-12-06T22:41:50.000Z"
+          "family": "google_news",
+          "title": "Chicago Bears’ Caleb Williams Reveals New Injury Update - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQXzc2RjJFOFFJMGdtWlZQaS13SkNBX3lFWDFSMVUyMzhMNkt0QXBMVmtnMjN3a3dHcmdqNnZqRnZNbm5QSUpJY18zN09IMWVZSlFBNDhPOWhMOFFUZ0lhWTN3Rm05R3VoV2tSMU9nbkdNXy0zY2ZGSG9BTVdGWEM2SHFhajQxaHNrZkFFMHl2ODhhWDA0LWM5dW8zQkkycV9MTHdRVDRFVW1xZFhzRnVpWDBn?oc=5",
+          "at": "2026-12-06T23:44:20.000Z"
         }
       ],
       "searchHints": [
-        "Deshaun Watson press conference",
-        "Deshaun Watson fired",
-        "Deshaun Watson locker room"
+        "Caleb Williams press conference",
+        "Caleb Williams injury",
+        "Caleb Williams locker room"
       ]
     }
   ]
