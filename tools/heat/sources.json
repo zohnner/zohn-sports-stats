@@ -12,9 +12,13 @@
     { "id": "yahoo-cfb", "family": "yahoo", "format": "rss", "url": "https://sports.yahoo.com/college-football/rss/" },
     { "id": "cbs-nfl", "family": "cbs", "format": "rss", "url": "https://www.cbssports.com/rss/headlines/nfl/" },
     { "id": "cbs-cfb", "family": "cbs", "format": "rss", "url": "https://www.cbssports.com/rss/headlines/college-football/" },
+    { "id": "espn-nba", "family": "espn", "format": "espn-json", "url": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/news?limit=50", "_note": "Added 2026-12-06 (NBA is the focus sport, D-243); this and the Yahoo/CBS NBA feeds verified live that day." },
+    { "id": "yahoo-nba", "family": "yahoo", "format": "rss", "url": "https://sports.yahoo.com/nba/rss/" },
+    { "id": "cbs-nba", "family": "cbs", "format": "rss", "url": "https://www.cbssports.com/rss/headlines/nba/" },
     { "id": "trends-us", "family": "trends", "format": "trends", "url": "https://trends.google.com/trending/rss?geo=US" },
     { "id": "reddit-nfl", "family": "reddit", "format": "reddit", "url": "https://www.reddit.com/r/nfl/hot.json?limit=50", "oauthUrl": "https://oauth.reddit.com/r/nfl/hot?limit=50", "_note": "Unauthenticated reads return 403/429 from this machine (2026-11-30). Works when REDDIT_CLIENT_ID and REDDIT_CLIENT_SECRET (a free Reddit script app, owner-created) are set." },
-    { "id": "reddit-cfb", "family": "reddit", "format": "reddit", "url": "https://www.reddit.com/r/CFB/hot.json?limit=50", "oauthUrl": "https://oauth.reddit.com/r/CFB/hot?limit=50" }
+    { "id": "reddit-cfb", "family": "reddit", "format": "reddit", "url": "https://www.reddit.com/r/CFB/hot.json?limit=50", "oauthUrl": "https://oauth.reddit.com/r/CFB/hot?limit=50" },
+    { "id": "reddit-nba", "family": "reddit", "format": "reddit", "url": "https://www.reddit.com/r/nba/hot.json?limit=50", "oauthUrl": "https://oauth.reddit.com/r/nba/hot?limit=50" }
   ],
   "_espnRss": "https://www.espn.com/espn/rss/nfl/news answers 202 with an HTML bot challenge (2026-11-30); the site API JSON above carries the same headlines."
 }

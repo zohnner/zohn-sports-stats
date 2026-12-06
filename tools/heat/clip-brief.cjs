@@ -19,9 +19,13 @@
 const fs = require('node:fs');
 
 const SEARCH = 'https://site.web.api.espn.com/apis/search/v2';
+// byAbbr: ESPN's /teams/{x} takes the abbreviation (pro leagues); college needs
+// the team id. endYear: ESPN labels the season by the year it ends (NBA's
+// 2026-27 is season=2027, checked live 2026-12-06).
 const LEAGUE = {
-    nfl: { uid: 'l:28', path: 'football/nfl', seasonStartMonth: 9 },
+    nfl: { uid: 'l:28', path: 'football/nfl', seasonStartMonth: 9, byAbbr: true },
     ncaaf: { uid: 'l:23', path: 'football/college-football', seasonStartMonth: 8 },
+    nba: { uid: 'l:46', path: 'basketball/nba', seasonStartMonth: 10, byAbbr: true, endYear: true, perGame: true },
 };
 const FAMILY = {
     google_news: 'Google News', espn: 'ESPN', yahoo: 'Yahoo Sports', cbs: 'CBS Sports',
@@ -43,7 +47,8 @@ function etParts(now) {
 }
 function seasonFor(sport, now) {
     const { y, m } = etParts(now);
-    return m >= LEAGUE[sport].seasonStartMonth ? y : y - 1;
+    const start = m >= LEAGUE[sport].seasonStartMonth ? y : y - 1;
+    return LEAGUE[sport].endYear ? start + 1 : start;
 }
 
 // ---------- why it's spreading ----------
@@ -94,7 +99,17 @@ async function findAthlete(fetchImpl, name, sport) {
 // Counting stats only: a rate (completion %, rating, average) can't be summed.
 const SUM = ['completions', 'passingAttempts', 'passingYards', 'passingTouchdowns', 'interceptions',
     'rushingAttempts', 'rushingYards', 'rushingTouchdowns', 'receptions', 'receivingYards', 'receivingTouchdowns',
-    'totalTackles', 'sacks', 'passesDefended', 'fumblesForced'];
+    'totalTackles', 'sacks', 'passesDefended', 'fumblesForced',
+    'points', 'totalRebounds', 'assists', 'steals', 'blocks'];
+
+// Basketball reads as per-game averages over the season, and a box-score line
+// for the last game.
+function bballLine(t, games) {
+    const avg = k => fmt(Math.round((t[k] || 0) / Math.max(1, games) * 10) / 10);
+    return games === 1
+        ? `${fmt(t.points || 0)} pts, ${fmt(t.totalRebounds || 0)} reb, ${fmt(t.assists || 0)} ast`
+        : `${avg('points')} PPG, ${avg('totalRebounds')} RPG, ${avg('assists')} APG`;
+}
 
 function groupLine(t, isPasser) {
     const out = [];
@@ -110,7 +125,7 @@ function groupLine(t, isPasser) {
 }
 
 // The regular-season game log: games, summed counting stats, the last game.
-function summarizeGamelog(g) {
+function summarizeGamelog(g, sport = 'nfl') {
     const names = g.names || [];
     const events = g.events || {};
     const games = [];
@@ -129,8 +144,11 @@ function summarizeGamelog(g) {
     if (!games.length) return null;
     games.sort((a, b) => (a.date < b.date ? -1 : 1));
     const total = Object.fromEntries(SUM.map(k => [k, games.reduce((s, x) => s + (x.row[k] || 0), 0)]));
-    const isPasser = total.passingAttempts >= games.length * 5;
     const last = games[games.length - 1];
+    if (LEAGUE[sport] && LEAGUE[sport].perGame) {
+        return { games: games.length, total, isPasser: false, season: bballLine(total, games.length), last: { ...last, line: bballLine(last.row, 1) } };
+    }
+    const isPasser = total.passingAttempts >= games.length * 5;
     return { games: games.length, total, isPasser, season: groupLine(total, isPasser), last: { ...last, line: groupLine(last.row, isPasser) } };
 }
 
@@ -141,15 +159,16 @@ async function playerStat(fetchImpl, entity, now) {
     if (!who.id) return { reason: who.reason };
     const season = seasonFor(entity.sport, now);
     const url = `https://site.web.api.espn.com/apis/common/v3/sports/${league.path}/athletes/${who.id}/gamelog?season=${season}`;
-    const s = summarizeGamelog(await getJson(fetchImpl, url));
-    if (!s || !s.season) return { reason: `${entity.name} has no ${season} regular-season stats in ESPN's game log` };
+    const s = summarizeGamelog(await getJson(fetchImpl, url), entity.sport);
+    const label = league.endYear ? `${season - 1}-${String(season).slice(2)}` : String(season);
+    if (!s || !s.season) return { reason: `${entity.name} has no ${label} regular-season stats in ESPN's game log` };
     const lastWhen = s.last.date ? s.last.date.slice(0, 10) : '';
     return {
-        line: `${season} regular season, ${s.games} game${s.games === 1 ? '' : 's'}: ${s.season}`,
+        line: `${label} regular season, ${s.games} game${s.games === 1 ? '' : 's'}: ${s.season}`,
         last: s.last.line ? `Last game${lastWhen ? ` (${lastWhen}` : ''}${s.last.opp ? `, ${s.last.atVs} ${s.last.opp}` : ''}${s.last.res ? `, ${s.last.res} ${s.last.score}` : ''}${lastWhen ? ')' : ''}: ${s.last.line}` : '',
         team: who.team,
         source: url,
-        note: 'Season totals summed from the per-game rows (counting stats only).',
+        note: league.perGame ? 'Per-game averages from the game log\'s rows.' : 'Season totals summed from the per-game rows (counting stats only).',
     };
 }
 
@@ -159,10 +178,11 @@ async function playerStat(fetchImpl, entity, now) {
 async function teamStat(fetchImpl, abbr, sport, teamId) {
     const league = LEAGUE[sport];
     if (!league || !/^[A-Z]{2,5}$/.test(String(abbr || ''))) return { reason: 'no team to read a record for' };
-    if (sport !== 'nfl' && !/^\d{1,6}$/.test(String(teamId || ''))) return { reason: `college team ${abbr} needs "teamId" in the watch list (abbreviations collide)` };
-    const url = `https://site.api.espn.com/apis/site/v2/sports/${league.path}/teams/${sport === 'nfl' ? abbr : teamId}`;
+    if (!league.byAbbr && !/^\d{1,6}$/.test(String(teamId || ''))) return { reason: `college team ${abbr} needs "teamId" in the watch list (abbreviations collide)` };
+    const key = league.byAbbr ? abbr : teamId;
+    const url = `https://site.api.espn.com/apis/site/v2/sports/${league.path}/teams/${key}`;
     const t = (await getJson(fetchImpl, url)).team || {};
-    if (t.abbreviation && t.abbreviation !== abbr) return { reason: `ESPN team ${sport === 'nfl' ? abbr : teamId} is ${t.abbreviation}, not ${abbr}; check the watch list` };
+    if (t.abbreviation && t.abbreviation !== abbr) return { reason: `ESPN team ${key} is ${t.abbreviation}, not ${abbr}; check the watch list` };
     const items = (t.record && t.record.items) || [];
     const pick = type => (items.find(i => i.type === type) || {}).summary;
     if (!pick('total')) return { reason: `ESPN has no record for ${abbr}` };
