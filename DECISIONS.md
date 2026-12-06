@@ -4519,7 +4519,7 @@ Tests: `tests/gameKit.test.js`.
 
 **Measures.** Stories per day per sport against the cap, from the run log; days with zero stories in an in-season sport.
 
-## D-NEXT — Agent PRs merge themselves by risk tier, with a single auto-revert (2026-12-05)
+## D-245 — Agent PRs merge themselves by risk tier, with a single auto-revert (2026-12-05)
 
 **Why.** Three things stalled the agents. The build lane deadlocked on #219: WIP was 1 and every PR conflicted with every other on the `sw.js` `CACHE_NAME`, the `index.html` `?v=` tags and the next D-number, so it sat open 17 days while the daily run spent its slot re-resolving them. Build runs ranked work by `[parity]` +1 counts, not by GOALS.md, and picked #117 over GOALS' #1, #167 (inferred from run logs). Red contract and audit signals were detected and reported, but nothing scheduled acted on them, so the owner did. Every merge waited on the owner.
 
