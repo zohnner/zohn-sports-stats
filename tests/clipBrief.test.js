@@ -205,3 +205,57 @@ test('planted fault: a show clip that names the person only in its description i
     assert.match(body, /1 show clip mentions them only in the description/);
     assert.doesNotMatch(alertComment({ candidates: [c] }), /shorts\/x/, 'nor in an alert without a brief');
 });
+
+// ---- NBA (2026-12-06: NBA is the focus sport, D-243) ----------------------
+const NBA_NAMES = ['minutes', 'fieldGoalsMade-fieldGoalsAttempted', 'fieldGoalPct', 'totalRebounds', 'assists', 'blocks', 'steals', 'fouls', 'turnovers', 'points'];
+const NBA_GAMELOG = {
+    names: NBA_NAMES,
+    events: {
+        1: { gameDate: '2026-11-28T01:00Z', opponent: { abbreviation: 'PHX' }, atVs: 'vs', gameResult: 'W', score: '120-101' },
+        2: { gameDate: '2026-11-30T01:00Z', opponent: { abbreviation: 'DAL' }, atVs: '@', gameResult: 'W', score: '118-110' },
+        3: { gameDate: '2026-10-10T01:00Z', opponent: { abbreviation: 'GS' }, atVs: 'vs', gameResult: 'L', score: '99-104' },
+    },
+    seasonTypes: [
+        { displayName: '2026-27 Regular Season', categories: [{ events: [
+            { eventId: '1', stats: ['25', '15-22', '68.2', '11', '3', '9', '1', '2', '3', '40'] },
+            { eventId: '2', stats: ['34', '9-20', '45.0', '13', '4', '4', '2', '3', '2', '25'] },
+        ] }] },
+        { displayName: '2026-27 Preseason', categories: [{ events: [{ eventId: '3', stats: ['20', '5-9', '55.6', '6', '1', '2', '0', '1', '1', '12'] }] }] },
+    ],
+};
+const WEMBY = { displayName: 'Victor Wembanyama', subtitle: 'San Antonio Spurs', uid: 's:40~l:46~a:5104157' };
+
+test('NBA seasons are labeled by the year they end, from October', () => {
+    assert.equal(B.seasonFor('nba', new Date('2026-12-06T12:00:00Z')), 2027);
+    assert.equal(B.seasonFor('nba', new Date('2026-09-20T12:00:00Z')), 2026);
+});
+
+test('an NBA player gets per-game averages over the regular season and a last-game box line', async () => {
+    const f = fakeFetch({ 'search/v2': search(WEMBY), 'basketball/nba/athletes/5104157/gamelog?season=2027': NBA_GAMELOG });
+    const st = await B.statLine(cand({ entity: { name: 'Victor Wembanyama', kind: 'player', sport: 'nba', team: null } }), { fetchImpl: f, now: NOW });
+    assert.equal(st.line, '2026-27 regular season, 2 games: 32.5 PPG, 12 RPG, 3.5 APG', 'preseason game excluded');
+    assert.equal(st.last, 'Last game (2026-11-30, @ DAL, W 118-110): 25 pts, 13 reb, 4 ast');
+    assert.match(st.note, /Per-game averages/);
+});
+
+test('planted fault: an NFL athlete with the same name never answers for an NBA entry', async () => {
+    const f = fakeFetch({ 'search/v2': search({ ...WEMBY, uid: 's:20~l:28~a:77' }) });
+    const st = await B.statLine(cand({ entity: { name: 'Victor Wembanyama', kind: 'player', sport: 'nba', team: null } }), { fetchImpl: f, now: NOW });
+    assert.equal(st.line, undefined);
+    assert.match(st.reason, /no NBA athlete named Victor Wembanyama/);
+});
+
+test('an NBA team reads its record by abbreviation, like the NFL', async () => {
+    const f = fakeFetch({ 'basketball/nba/teams/SA': { team: { abbreviation: 'SA', displayName: 'San Antonio Spurs', record: { items: [{ type: 'total', summary: '19-5' }, { type: 'home', summary: '10-3' }, { type: 'road', summary: '9-2' }] } } } });
+    const st = await B.teamStat(f, 'SA', 'nba');
+    assert.equal(st.line, 'San Antonio Spurs: 19-5 (home 10-3, road 9-2)');
+});
+
+test('the watch list and sources cover the NBA', () => {
+    const wl = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'heat', 'watchlist.json'), 'utf8'));
+    const nba = wl.names.filter(n => n.sport === 'nba');
+    assert.ok(nba.length >= 20, `${nba.length} NBA names`);
+    assert.equal(new Set(wl.names.map(n => n.name)).size, wl.names.length, 'no duplicate names');
+    const src = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'tools', 'heat', 'sources.json'), 'utf8'));
+    for (const fam of ['espn', 'yahoo', 'cbs']) assert.ok(src.feeds.some(f => f.family === fam && /nba/.test(f.url)), `an NBA ${fam} feed`);
+});

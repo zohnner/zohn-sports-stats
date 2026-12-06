@@ -18,12 +18,12 @@ Polls free public signals and fires when a watched name and an event co-spike in
 | Family | Source | Status 2026-11-30 |
 |---|---|---|
 | `google_news` | Google News RSS, watch-list names OR'ed 6 per query, `when:1h` | works |
-| `espn` | ESPN site API news JSON (NFL, CFB). ESPN's RSS serves a bot challenge | works (a UA containing a URL gets 403) |
-| `yahoo` | Yahoo NFL / CFB RSS | works |
-| `cbs` | CBS NFL / CFB RSS | works |
+| `espn` | ESPN site API news JSON (NFL, CFB, NBA). ESPN's RSS serves a bot challenge | works (a UA containing a URL gets 403) |
+| `yahoo` | Yahoo NFL / CFB / NBA RSS | works |
+| `cbs` | CBS NFL / CFB / NBA RSS | works |
 | `trends` | Google Trends daily RSS (US) | works |
 | `shows` | The four Tier-2 shows' YouTube RSS (`tools/scan-registry/shows.json`) | works |
-| `reddit` | r/nfl, r/CFB hot | **403/429 unauthenticated.** Set `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (a free Reddit "script" app the owner creates) and it reads `oauth.reddit.com` instead |
+| `reddit` | r/nfl, r/CFB, r/nba hot | **403/429 unauthenticated.** Set `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` (a free Reddit "script" app the owner creates) and it reads `oauth.reddit.com` instead |
 
 Rules: a mention is a watched name (whole phrase) in a title (or a description,
 except Reddit). Most families also need an event word (fired, benched, injury,
