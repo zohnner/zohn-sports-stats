@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T16:00:53.808Z",
+  "ranAt": "2026-12-06T16:20:53.261Z",
   "dryRun": false,
-  "itemCount": 457,
+  "itemCount": 464,
   "watching": 35,
   "health": [
     {
@@ -121,8 +121,8 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|trade|2026-12-06",
-      "firedAt": "2026-12-06T16:00:53.808Z",
+      "id": "pittsburgh-steelers|injury|2026-12-06",
+      "firedAt": "2026-12-06T16:20:53.261Z",
       "update": false,
       "entity": {
         "name": "Pittsburgh Steelers",
@@ -131,17 +131,17 @@
         "team": "PIT",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Kalshi promo code CBSSPORTS55: Claim $55 bonus for Panthers-Vikings, Texans-Steelers, NFL Week 13 predictions",
+      "event": "injury",
+      "headline": "Steelers Week 13 injury report vs. Texans: Michael Pittman Jr., Pat Freiermuth get final SNF updates - ClutchPoints",
       "sourceFamilies": [
         "cbs",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-06T15:54:00.000Z",
-      "score": 17,
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
@@ -155,12 +155,61 @@
           "title": "Kalshi promo code CBSSPORTS55: Claim $55 bonus for Panthers-Vikings, Texans-Steelers, NFL Week 13 predictions",
           "url": "https://www.cbssports.com/prediction/news/kalshi-promo-code-cbssports55-claim-55-bonus-for-panthers-vikings-texans-steelers-nfl-week-13-predictions/",
           "at": "2026-12-06T15:56:06.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Week 13 injury report vs. Texans: Michael Pittman Jr., Pat Freiermuth get final SNF updates - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOaER5SnNpVV9iVEFTNzRvcFpiblhlbUgwb19EcE1jcmQtNzlpRTJ5b1prd1hGdVpLdTBfZFZ6UElkNGlVYVVEalNDOG5RXzRvbmVlOW9mRzhJb2tsc2dyV2JkbUphVGtWdS1DWmVFOXJhNC1XT3FvbDlEYkNYZm50Rl9qVEJHN2taWWxsaUxJOUFQYkU1SkZ0bjB6VWQyOVZ1Y2c0TnRyOGw3WVdWelB0WkE1WllwMmVJblVyQXBLR3FZNmgxcWlLZkNvZjZtaWlTdEoxbA?oc=5",
+          "at": "2026-12-06T16:12:18.000Z"
         }
       ],
       "searchHints": [
         "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers trade",
+        "Pittsburgh Steelers injury",
         "Pittsburgh Steelers locker room"
+      ]
+    },
+    {
+      "id": "houston-texans|injury|2026-12-06",
+      "firedAt": "2026-12-06T16:20:53.261Z",
+      "update": false,
+      "entity": {
+        "name": "Houston Texans",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "HOU",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Steelers Week 13 injury report vs. Texans: Michael Pittman Jr., Pat Freiermuth get final SNF updates - ClutchPoints",
+      "sourceFamilies": [
+        "cbs",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-06T15:56:06.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "cbs",
+          "title": "Kalshi promo code CBSSPORTS55: Claim $55 bonus for Panthers-Vikings, Texans-Steelers, NFL Week 13 predictions",
+          "url": "https://www.cbssports.com/prediction/news/kalshi-promo-code-cbssports55-claim-55-bonus-for-panthers-vikings-texans-steelers-nfl-week-13-predictions/",
+          "at": "2026-12-06T15:56:06.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Week 13 injury report vs. Texans: Michael Pittman Jr., Pat Freiermuth get final SNF updates - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOaER5SnNpVV9iVEFTNzRvcFpiblhlbUgwb19EcE1jcmQtNzlpRTJ5b1prd1hGdVpLdTBfZFZ6UElkNGlVYVVEalNDOG5RXzRvbmVlOW9mRzhJb2tsc2dyV2JkbUphVGtWdS1DWmVFOXJhNC1XT3FvbDlEYkNYZm50Rl9qVEJHN2taWWxsaUxJOUFQYkU1SkZ0bjB6VWQyOVZ1Y2c0TnRyOGw3WVdWelB0WkE1WllwMmVJblVyQXBLR3FZNmgxcWlLZkNvZjZtaWlTdEoxbA?oc=5",
+          "at": "2026-12-06T16:12:18.000Z"
+        }
+      ],
+      "searchHints": [
+        "Houston Texans press conference",
+        "Houston Texans injury",
+        "Houston Texans locker room"
       ]
     }
   ]
