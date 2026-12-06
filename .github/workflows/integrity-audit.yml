@@ -14,11 +14,16 @@ permissions:
   issues: read
 
 jobs:
+  # The audit runs tools/contracts/ (anytime tier), and code in a job can read
+  # that job's token, so it holds no write permission. The report job files the
+  # issue and runs no repo code.
   audit:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -37,3 +42,31 @@ jobs:
       - name: Publish the report
         if: always()
         run: if [ -f integrity-audit.md ]; then cat integrity-audit.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+  # One open audit-failure issue at a time: opened with its label (the responder
+  # starts on issues.opened), commented on while the audit keeps failing, closed
+  # when it passes again.
+  report:
+    needs: audit
+    if: always() && (needs.audit.result == 'failure' || needs.audit.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ needs.audit.result }}
+        run: |
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          open=$(gh api "repos/$GITHUB_REPOSITORY/issues?labels=audit-failure&state=open&per_page=1" --jq '.[0].number // empty')
+          if [ "$RESULT" = failure ]; then
+            if [ -n "$open" ]; then
+              gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$open/comments" -f body="The integrity audit failed again. Report: $run_url"
+            else
+              gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="audit-failure: integrity audit failed $(date -u +%Y-%m-%d)"                 -f body="The weekly integrity audit failed. The report is the run summary: $run_url"                 -f 'labels[]=audit-failure'
+            fi
+          elif [ -n "$open" ]; then
+            gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$open/comments" -f body="The integrity audit passes again: $run_url"
+            gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$open" -f state=closed
+          fi
