@@ -1,0 +1,250 @@
+{
+ "facts": [
+  {
+   "key": "pitt_w",
+   "value": 10,
+   "label": "Pitt wins, 2026-27 season (10-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "pitt_l",
+   "value": 0,
+   "label": "Pitt losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "tar_pts",
+   "value": 70,
+   "label": "Pitt points vs Tarleton State 2026-12-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "tar_opp",
+   "value": 50,
+   "label": "Tarleton State points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "streak_2014",
+   "value": 10,
+   "label": "Pitt opening win streak, 2013-14 season (10 wins, lost 11th game 44-43 to Cincinnati on 2013-12-18)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2014"
+  },
+  {
+   "key": "cin_44",
+   "value": 44,
+   "label": "Cincinnati points, 2013-12-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2014"
+  },
+  {
+   "key": "pitt_43",
+   "value": 43,
+   "label": "Pitt points, 2013-12-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2014"
+  },
+  {
+   "key": "seasons_between",
+   "value": 12,
+   "label": "derived: seasons between 2013-14 and 2026-27 (2014-15 through 2025-26)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "max_between",
+   "value": 6,
+   "label": "derived: longest Pitt opening win streak 2014-15 through 2025-26, from ESPN team 221 schedules season=2015..2026 (streaks 2,4,2,0,6,1,0,0,1,4,6,3); 6 in 2018-19 and 2024-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2019"
+  },
+  {
+   "key": "nd_ppg",
+   "value": 18.5,
+   "label": "Baye Ndongo points per game",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/athletes/5142356/statistics"
+  },
+  {
+   "key": "nd_rpg",
+   "value": 10.6,
+   "label": "Baye Ndongo rebounds per game",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/athletes/5142356/statistics"
+  },
+  {
+   "key": "nd_dd",
+   "value": 5,
+   "label": "Baye Ndongo double-doubles",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/athletes/5142356/statistics"
+  },
+  {
+   "key": "nd_gp",
+   "value": 10,
+   "label": "Baye Ndongo games played",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/athletes/5142356/statistics"
+  },
+  {
+   "key": "nd_fg",
+   "value": 61.5,
+   "label": "Baye Ndongo field goal pct (61.54)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/athletes/5142356/statistics"
+  },
+  {
+   "key": "nd_pts",
+   "value": 185,
+   "label": "Baye Ndongo points",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/athletes/5142356/statistics"
+  },
+  {
+   "key": "nd_reb_rank",
+   "value": 7,
+   "label": "Ndongo rebounds per game rank on ESPN Division I leader board, tied with Chris Fields Jr. at 10.6 (listed 8th)",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/basketball/mens-college-basketball/leaders?season=2027&seasontype=2"
+  },
+  {
+   "key": "nd_share",
+   "value": 22.8,
+   "label": "derived: 185 of Pitt 812 points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "pitt_pts",
+   "value": 812,
+   "label": "derived: sum of Pitt points in 10 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "opp_pts",
+   "value": 644,
+   "label": "derived: sum of opponent points in 10 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin",
+   "value": 16.8,
+   "label": "derived: (812-644)/10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "foster_ppg",
+   "value": 13.9,
+   "label": "Chase Foster points per game",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/teams/221/leaders"
+  },
+  {
+   "key": "foster_rpg",
+   "value": 7,
+   "label": "Chase Foster rebounds per game",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/teams/221/leaders"
+  },
+  {
+   "key": "george_ppg",
+   "value": 13.3,
+   "label": "Naithan George points per game",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/teams/221/leaders"
+  },
+  {
+   "key": "george_apg",
+   "value": 7.8,
+   "label": "Naithan George assists per game",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball/seasons/2027/types/2/teams/221/leaders"
+  },
+  {
+   "key": "away_games",
+   "value": 5,
+   "label": "Pitt games away from home (2 road: Butler, Missouri; 3 neutral: Penn State, Oklahoma, DePaul), all wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "road_games",
+   "value": 2,
+   "label": "Pitt true road games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "neutral_games",
+   "value": 3,
+   "label": "Pitt neutral-site games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "opp_w",
+   "value": 56,
+   "label": "derived: Pitt opponents combined wins, team records from site/v2 teams/{id} on 2026-12-06 (none beat Pitt)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/213"
+  },
+  {
+   "key": "opp_l_other",
+   "value": 28,
+   "label": "derived: Pitt opponents combined losses (38) minus their 10 losses to Pitt",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/213"
+  },
+  {
+   "key": "margin_rider",
+   "value": 38,
+   "label": "derived: Pitt margin of victory vs rider",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_buffalo",
+   "value": 19,
+   "label": "derived: Pitt margin of victory vs buffalo",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_psu",
+   "value": 6,
+   "label": "derived: Pitt margin of victory vs psu",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_butler",
+   "value": 12,
+   "label": "derived: Pitt margin of victory vs butler",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_villanova",
+   "value": 20,
+   "label": "derived: Pitt margin of victory vs villanova",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_cmu",
+   "value": 22,
+   "label": "derived: Pitt margin of victory vs cmu",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_ou",
+   "value": 11,
+   "label": "derived: Pitt margin of victory vs ou",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_depaul",
+   "value": 7,
+   "label": "derived: Pitt margin of victory vs depaul",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_mizzou",
+   "value": 13,
+   "label": "derived: Pitt margin of victory vs mizzou",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "margin_tarleton",
+   "value": 20,
+   "label": "derived: Pitt margin of victory vs tarleton",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "games10",
+   "value": 10,
+   "label": "Pitt games played",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2027"
+  },
+  {
+   "key": "game11",
+   "value": 11,
+   "label": "11th game of 2013-14",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/221/schedule?season=2014"
+  }
+ ]
+}
