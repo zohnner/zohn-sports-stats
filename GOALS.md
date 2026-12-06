@@ -85,7 +85,7 @@ The sports calendar sets the deadlines. Dates are approximate and should be chec
 
 In order:
 
-1. **NCAAF before CFP selection:** ship #167, the only item left with a deadline inside a month. (#169, the ranked-games list on NCAAF and NCAAB Rankings, shipped 2026-11-18.)
+1. **NCAAF during the College Football Playoff:** ship #167 before the first round (deadline set to 2026-12-18; selection day passed without it). (#169, the ranked-games list on NCAAF and NCAAB Rankings, shipped 2026-11-18.)
 2. **NCAAB before March:** team pages (#116), then player pages (#117), then the player game log. The tournament is NCAAB's biggest traffic window, and NCAAB has the most `no` cells in the audit matrix.
 3. **NFL history before the playoffs:** #148, which also clears a group of open `derived-stat` issues.
 4. **NBA Playoff Picture before April.**
@@ -94,7 +94,7 @@ In order:
 The machine-readable order below is what agents follow (agent automation spec, 2026-12-05). Edit it to reorder work. `deadline:` moves an item to the front within 7 days of the date; `after:` waits for another issue to close.
 
 <!-- queue:start -->
-1. #167 build deadline:2026-12-06
+1. #167 build deadline:2026-12-18
 2. #116 build
 3. #117 build after:#116
 4. #148 build
