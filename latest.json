@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T13:10:55.415Z",
+  "ranAt": "2026-12-06T16:00:53.808Z",
   "dryRun": false,
-  "itemCount": 431,
+  "itemCount": 457,
   "watching": 35,
   "health": [
     {
@@ -121,89 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "daniel-jones|injury|2026-12-06",
-      "firedAt": "2026-12-06T13:10:55.415Z",
+      "id": "pittsburgh-steelers|trade|2026-12-06",
+      "firedAt": "2026-12-06T16:00:53.808Z",
       "update": false,
       "entity": {
-        "name": "Daniel Jones",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T12:53:14.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "yahoo",
-          "title": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
-          "url": "https://sports.yahoo.com/nfl/articles/report-daniel-jones-turned-down-125314071.html",
-          "at": "2026-12-06T12:53:14.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Daniel Jones Declines Seahawks Offer, Report Says - Wisevoter",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQjl4VkdCSWZLTzVrekt6bWRmNGhsUG1Zcy1Wd0dka0ZnQXdmUDZaUlhzcnUwaFY0S3VrbVBXQkc3ZjJFYkY4VU1Lei1ac1c0ODBRb2hqd3ZPRG5TMVZuZTFNNlp0S2Q3MkNFZEJmWVdoWENjdDhXTWRwVjN0d0NUQTNvOA?oc=5",
-          "at": "2026-12-06T13:04:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Daniel Jones press conference",
-        "Daniel Jones injury",
-        "Daniel Jones locker room"
-      ]
-    },
-    {
-      "id": "seattle-seahawks|injury|2026-12-06",
-      "firedAt": "2026-12-06T13:10:55.415Z",
-      "update": false,
-      "entity": {
-        "name": "Seattle Seahawks",
+        "name": "Pittsburgh Steelers",
         "kind": "team",
         "sport": "nfl",
-        "team": "SEA",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
+      "event": "trade",
+      "headline": "Kalshi promo code CBSSPORTS55: Claim $55 bonus for Panthers-Vikings, Texans-Steelers, NFL Week 13 predictions",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T12:53:14.000Z",
+      "firstSeenAt": "2026-12-06T15:54:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Report: Daniel Jones turned down offer to leave Falcons' practice squad for Seahawks",
-          "url": "https://sports.yahoo.com/nfl/articles/report-daniel-jones-turned-down-125314071.html",
-          "at": "2026-12-06T12:53:14.000Z"
+          "family": "google_news",
+          "title": "Florio Says Rodgers Could Return to Spite Steelers - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxORmN5cllqLVRrbkZnVkV3MnNaOHdZcm1Dc0cxbzhwRnlTQTBTamVaTVRUc1pUQXhzN0hfUzl3dUE4dTg1ZkFVUnVFTWVTYUwydFNhUUlqeS1JTVlpYUNSS1R5UzV2NzFtaTQ3U0NVLVk0bWVUcVdCd0xXVWljeGpJVEJFY0w3WFk?oc=5",
+          "at": "2026-12-06T15:54:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Daniel Jones Declines Seahawks Offer, Report Says - Wisevoter",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPQjl4VkdCSWZLTzVrekt6bWRmNGhsUG1Zcy1Wd0dka0ZnQXdmUDZaUlhzcnUwaFY0S3VrbVBXQkc3ZjJFYkY4VU1Lei1ac1c0ODBRb2hqd3ZPRG5TMVZuZTFNNlp0S2Q3MkNFZEJmWVdoWENjdDhXTWRwVjN0d0NUQTNvOA?oc=5",
-          "at": "2026-12-06T13:04:00.000Z"
+          "family": "cbs",
+          "title": "Kalshi promo code CBSSPORTS55: Claim $55 bonus for Panthers-Vikings, Texans-Steelers, NFL Week 13 predictions",
+          "url": "https://www.cbssports.com/prediction/news/kalshi-promo-code-cbssports55-claim-55-bonus-for-panthers-vikings-texans-steelers-nfl-week-13-predictions/",
+          "at": "2026-12-06T15:56:06.000Z"
         }
       ],
       "searchHints": [
-        "Seattle Seahawks press conference",
-        "Seattle Seahawks injury",
-        "Seattle Seahawks locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers trade",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
