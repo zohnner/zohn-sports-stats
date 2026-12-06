@@ -46,8 +46,8 @@ function classify(files, policy, { branch }) {
         }
         if (!prev && (policy.tableOnly || []).includes(p)) {
             if (typeof f.patch !== 'string') raise('protected', `${p}: no patch to check`);
-            else if (changedLines(f.patch).every(l => /^[+-]\|/.test(l))) raise('anytime');
-            else raise('protected', `${p}: changes outside table rows`);
+            else if (changedLines(f.patch).every(l => /^\+\|/.test(l))) raise('anytime');
+            else raise('protected', `${p}: changes other than added table rows`);
             continue;
         }
         let pairRank = 0;

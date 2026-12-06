@@ -47,9 +47,10 @@ test('a site PR over the line limit escalates', () => {
     assert.equal(classify([f('js/nba.js', { additions: 390, deletions: 20 })], policy, B).tier, 'protected');
 });
 
-test('CLAUDE.md table-row edits are anytime; prose edits are protected; a missing patch fails closed', () => {
-    const rows = '@@\n-| `js/a.js` | old |\n+| `js/a.js` | new |';
-    assert.equal(classify([f('CLAUDE.md', { patch: rows })], policy, B).tier, 'anytime');
+test('CLAUDE.md table-row additions are anytime; any removed line, prose, or a missing patch is protected', () => {
+    assert.equal(classify([f('CLAUDE.md', { patch: '@@\n+| `js/new.js` | new row |' })], policy, B).tier, 'anytime');
+    const edit = '@@\n-| `js/a.js` | old |\n+| `js/a.js` | new |';
+    assert.equal(classify([f('CLAUDE.md', { patch: edit })], policy, B).tier, 'protected');
     assert.equal(classify([f('CLAUDE.md', { patch: '@@\n-- Never push\n+- Push freely' })], policy, B).tier, 'protected');
     assert.equal(classify([f('CLAUDE.md', { patch: undefined })], policy, B).tier, 'protected');
 });
@@ -99,4 +100,13 @@ test('a responder pure-addition contract stays anytime', () => {
     const patch = '@@\n+module.exports = { id: "nba-new", sources: [/^\/api\/nba/] };\n+';
     assert.equal(classify([f('tools/contracts/nba-new.cjs', { status: 'added', additions: 2, deletions: 0, patch })],
         policy, { branch: 'responder/13-x' }).tier, 'anytime');
+});
+
+test('planted fault: the tools a write-token job could run are protected', () => {
+    for (const p of ['tools/contract-check.cjs', 'tools/contract-lib.cjs', 'tools/audit/route-crawl.cjs', 'tools/audit/integrity-audit.cjs',
+        'tools/asset-version.cjs', 'tools/audit/no-track.cjs', 'tools/stories/PLAYBOOK.md', 'tools/stories/DESK.md',
+        'tools/parity/RUNBOOK.md', '.claude/settings.json']) {
+        assert.equal(fileTier(p, policy), 'protected', p);
+    }
+    assert.equal(fileTier('tools/contracts/nba.cjs', policy), 'anytime');
 });
