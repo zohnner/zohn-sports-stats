@@ -203,6 +203,7 @@ test('teamStats: per-game scoring, rating rank, schedule strength, record vs ran
     const s = C.teamStats(SEASON, RATINGS);
     const r = (x) => Math.round(x * 100) / 100;
     assert.equal(s.A.gp, 3);
+    eq([s.A.record, s.B.record, s.C.record], ['2-1', '1-1', '1-1']);
     assert.equal(r(s.A.ppg), 28.67);
     assert.equal(r(s.A.oppg), 10.33);
     assert.equal(r(s.A.margin), 18.33);

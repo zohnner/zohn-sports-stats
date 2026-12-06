@@ -263,11 +263,12 @@ const CFP = (() => {
         const out = { ranked: rated.length };
         if (!rated.length) return out;
         const rating = new Map(rated.map(r => [r.team, r.rating]));
-        const acc = new Map(rated.map(r => [r.team, { gp: 0, pf: 0, pa: 0, opp: [], w: 0, l: 0 }]));
+        const acc = new Map(rated.map(r => [r.team, { gp: 0, pf: 0, pa: 0, opp: [], w: 0, l: 0, tw: 0, tl: 0 }]));
         const side = (team, pf, pa, oppTeam, oppRank) => {
             const a = acc.get(team);
             if (!a) return;
             a.gp++; a.pf += pf; a.pa += pa;
+            if (pf !== pa) pf > pa ? a.tw++ : a.tl++;
             if (rating.has(oppTeam)) a.opp.push(rating.get(oppTeam));
             if (oppRank >= 1 && oppRank <= 25 && pf !== pa) pf > pa ? a.w++ : a.l++;
         };
@@ -281,6 +282,7 @@ const CFP = (() => {
         for (const [team, a] of acc) {
             out[team] = {
                 gp: a.gp,
+                record: `${a.tw}-${a.tl}`,
                 ppg: a.gp ? a.pf / a.gp : null,
                 oppg: a.gp ? a.pa / a.gp : null,
                 margin: a.gp ? (a.pf - a.pa) / a.gp : null,

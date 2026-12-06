@@ -839,7 +839,7 @@ function _cfpRange(r) {
     return a === b ? a : `${a} – ${b}`;
 }
 
-const _CFP_ROUNDS = [['r1', 'First round'], ['qf', 'Quarterfinals'], ['sf', 'Semifinals'], ['final', 'Championship']];
+const _CFP_ROUNDS = [['r1', 'First round'], ['qf', 'Quarters'], ['sf', 'Semis'], ['final', 'Final']];
 
 function _cfpSlots(b) {
     return [
@@ -869,7 +869,7 @@ function _cfpTeamRow(t, slot, wide) {
     const lost = slot.winner && !won;
     const right = slot.state !== 'pre' && t.score != null
         ? `<span class="cfp-score">${t.score}</span>`
-        : `<span class="cfp-rec">${_escHtml(t.record || '')}</span>`;
+        : `<span class="cfp-rec">${_escHtml(_cfpRec(t))}</span>`;
     return `<div class="cfp-team${won ? ' cfp-team--won' : ''}${lost ? ' cfp-team--lost' : ''}"${t.color ? ` style="--tc:#${_escHtml(t.color)}"` : ''}>
         <span class="cfp-seed">${t.seed || ''}</span>
         ${t.logo ? `<img class="cfp-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : '<span class="cfp-logo"></span>'}
@@ -923,6 +923,13 @@ function _cfpRoundsHtml(b) {
         ${range ? `<p class="cfp-round-dates">${_escHtml(range)}</p>` : ''}<div class="cfp-round-list">${list}</div></div>`;
 }
 
+// Season results are current; the committee ranking's record can predate
+// the conference title games.
+function _cfpRec(t) {
+    const s = t && _cfpUI.stats ? _cfpUI.stats[t.abbr] : null;
+    return (s && s.record) || (t && t.record) || '';
+}
+
 function _cfpStatOf(team, key) {
     const s = team && !team.tbd && _cfpUI.stats ? _cfpUI.stats[team.abbr] : null;
     if (!s) return null;
@@ -969,7 +976,7 @@ function _cfpMatchupHtml(b) {
         return `<div class="cfp-mu-team cfp-mu-team--${align}">
             ${t.logo ? `<img class="cfp-mu-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
             <div><span class="cfp-mu-name">${_escHtml(t.name || t.abbr)}</span>
-            <span class="cfp-mu-meta">${t.seed ? `Seed ${t.seed}` : ''}${t.record ? ` · ${_escHtml(t.record)}` : ''}${rk ? ` · Committee No. ${rk}` : ''}</span></div>
+            <span class="cfp-mu-meta">${t.seed ? `Seed ${t.seed}` : ''}${_cfpRec(t) ? ` · ${_escHtml(_cfpRec(t))}` : ''}${rk ? ` · Committee No. ${rk}` : ''}</span></div>
         </div>`;
     };
     const colors = (t) => t && t.color ? { primary: '#' + t.color, secondary: t.alt ? '#' + t.alt : null } : null;
@@ -1027,7 +1034,7 @@ function _cfpFieldHtml(proj) {
                 ${small ? `<span class="cfp-why-sm">${_escHtml(small)}</span>` : ''}
             </td>
             <td class="standings-num cfp-col-wide">${t ? _escHtml((CFP.CONFS[t.confId] && CFP.CONFS[t.confId].name) || t.conf || '') : ''}</td>
-            <td class="standings-num">${t ? _escHtml(t.record || '') : ''}</td>
+            <td class="standings-num">${t ? _escHtml(_cfpRec(t)) : ''}</td>
             <td class="standings-num">${e.rank != null ? `${e.rank} ${_cfpMove(t)}` : '—'}</td>
             <td class="cfp-col-wide cfp-mcell">${mBar}</td>
             <td class="standings-num cfp-col-wide">${st ? `${st.rating > 0 ? '+' : ''}${st.rating.toFixed(1)}` : '—'}</td>
@@ -1139,7 +1146,10 @@ async function _cfpLoadStats() {
         marginCap: cfg.marginCap, homeAdvantage: cfg.homeAdvantage, recencyHalfLifeDays: cfg.recencyHalfLifeDays,
         priorRatings, priorWeight: cfg.priorWeight || 0,
     });
-    return CFP.teamStats(games, ratings);
+    // computeSRS also returns FCS opponents seen in the results; ranks and
+    // schedule strength are FBS-only.
+    const fbs = new Set(Object.keys(meta));
+    return CFP.teamStats(games, ratings.filter(r => fbs.has(r.team)));
 }
 
 async function displayNCAAFPlayoff({ fresh = false } = {}) {
