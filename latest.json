@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T05:50:53.704Z",
+  "ranAt": "2026-12-06T11:20:53.719Z",
   "dryRun": false,
-  "itemCount": 392,
+  "itemCount": 406,
   "watching": 35,
   "health": [
     {
@@ -121,52 +121,132 @@
   ],
   "candidates": [
     {
-      "id": "arch-manning|remarks|2026-12-06",
-      "firedAt": "2026-12-06T05:50:53.704Z",
+      "id": "justin-herbert|injury|2026-12-06",
+      "firedAt": "2026-12-06T11:20:53.719Z",
       "update": false,
       "entity": {
-        "name": "Arch Manning",
+        "name": "Justin Herbert",
         "kind": "qb",
-        "sport": "ncaaf",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Texas’ Arch Manning Admits Physical Toll of SEC Championship Loss to Georgia - Yahoo Sports",
+      "event": "injury",
+      "headline": "Is Justin Herbert playing today? Chargers QB concussion update - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T05:24:00.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-06T11:05:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Texas’ Arch Manning Admits Physical Toll of SEC Championship Loss to Georgia - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxON1dnS1hkNTZmdEFEekhTckRtMmMydmFnb1JGNENaa2lCaWVkOGNnZEFmdHJESHJJZkk4VUFoQnFnUmdwQVhJRzlmR0VTT0FTVHB0VFgwZmdIdk9XdU1xa0FNMndxMzVZSFpMXzFLd0tnOU1wUHlsRmdMZXpyaWRyOC1qUlJpNjhfOGNMMU9fYlJjSW5GUXNwUGt6NWkxYlcwOUE?oc=5",
-          "at": "2026-12-06T05:24:00.000Z"
+          "title": "Is Justin Herbert playing today? Chargers QB concussion update - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxOVFBVMjJIWnJXeDZBSW52TzBkZ080azBYalM5Qjd2cDNqLXN3eEdlRWE4d2s1cGtEZzNVNEtEY1NUZi1UNGl5TThDR1MwaGxyNkM2ZkZGZTJMYXJ1Z1dCTXQ4dTh5LWM3VDhpSHVlZFVWaWFOd3A2TkVuOVBUbUlmMnhhNjZJUDRwbGhFNnhlcjF6V3cxalRkeUNobFZ5YWtMZEFQTlVSRnRIb1drMlV6T01hdmFQUVlOaEZTTlp2LXNzS3cyY1NaVTVHb1E?oc=5",
+          "at": "2026-12-06T11:05:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Texas’ Arch Manning Admits Physical Toll of SEC Championship Loss to Georgia",
-          "url": "https://sports.yahoo.com/college-football/articles/texas-arch-manning-admits-physical-052425273.html",
-          "at": "2026-12-06T05:24:25.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Arch Manning hit hard by Georgia in SEC title game loss. 'He battled,' Sarkisian says - Times Union",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOREJiOUF5SUFmQXFrdTFpVFZId3M0ZENYRHg5TU95LW0tUE5pVjVvM3MxYnBRN3FEcWIwUkZ1UW1xWEdnWVpzc2QxVjY1X09pNnI4Z0ttb25rOGJuc2JWcVlxZFZzTUpLMHlvTk96TF9CZHFTeTZ4VGV1RnJrc0lqUVR6ZXR2V0tJczBlMnQ5NnVRc3FBQlNVYUhCc0VBd3pvV2c?oc=5",
-          "at": "2026-12-06T05:26:15.000Z"
+          "title": "Is Justin Herbert playing today? Chargers QB concussion update",
+          "url": "https://sports.yahoo.com/nfl/articles/justin-herbert-playing-today-chargers-110521655.html",
+          "at": "2026-12-06T11:05:21.000Z"
         }
       ],
       "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning remarks",
-        "Arch Manning locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert injury",
+        "Justin Herbert locker room"
+      ]
+    },
+    {
+      "id": "drake-maye|injury|2026-12-06",
+      "firedAt": "2026-12-06T11:20:53.719Z",
+      "update": false,
+      "entity": {
+        "name": "Drake Maye",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "How long is Drake Maye out? Latest injury update for Patriots QB - USA Today",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-06T11:04:00.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "How long is Drake Maye out? Latest injury update for Patriots QB - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOUjU3NzZXR0stVFdqQThnNmVUcVBaNDR2YmZEMkN5VXFaSXhocmtXRlJ4ZnFXZGVOcENnelFSTUtfeWlpbXpxV3F2bGZBTzM4S3lFR3Q2MUVzWlAtd3A4Vlk5SUtWRzZfdmo5Nm03WkdJN2NOOEFpT1hmbVp5U2pKT1Qta0NYRGhuQ3hwSUF4VHFRMjBhOGNCSVE1Q3E5VWdVTVdzbHg4S0FNeXBIcVlNeQ?oc=5",
+          "at": "2026-12-06T11:04:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "How long is Drake Maye out? Latest injury update for Patriots QB",
+          "url": "https://sports.yahoo.com/nfl/articles/long-drake-maye-latest-injury-110442278.html",
+          "at": "2026-12-06T11:04:42.000Z"
+        }
+      ],
+      "searchHints": [
+        "Drake Maye press conference",
+        "Drake Maye injury",
+        "Drake Maye locker room"
+      ]
+    },
+    {
+      "id": "dallas-cowboys|injury|2026-12-06",
+      "firedAt": "2026-12-06T11:20:53.719Z",
+      "update": false,
+      "entity": {
+        "name": "Dallas Cowboys",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Is Saquon Barkley playing today? Injury update for Eagles RB",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-06T11:00:02.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Cowboys owe Dak Prescott an apology for failing him once again in 2026 - The Landry Hat",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNd3Z0WVFMYVcyMl8zak5qblEtVXFJS3h0WnhNbkY3aTdMYmltRldEN3RYVk02TmJuWUtkSFVtdHo3anl3aHptMkV5US01UWdkYzFHN1NhM2UwemY0NE55T2hybHVTeWMtM3hoLUpFZUx6dkFDRkExR284bHZYMXI3MndZbXphejlOdG1TMVZLdnpwMkh2UlpnNi0tOA?oc=5",
+          "at": "2026-12-06T11:00:02.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Is Saquon Barkley playing today? Injury update for Eagles RB",
+          "url": "https://sports.yahoo.com/nfl/articles/saquon-barkley-playing-today-injury-110623473.html",
+          "at": "2026-12-06T11:06:23.000Z"
+        }
+      ],
+      "searchHints": [
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys injury",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
