@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "asOf": "2026-12-05",
+ "asOf": "2026-12-06",
  "teams": {
   "2": {
    "name": "Auburn Tigers",
@@ -138,13 +138,13 @@
    "name": "UCLA Bruins",
    "abbr": "UCLA",
    "conference": "Big Ten Conference",
-   "overall": "10-2",
+   "overall": "10-3",
    "conf": "7-2",
    "home": "6-1",
    "away": "4-1",
-   "streak": "L2",
-   "pf": "350",
-   "pa": "204"
+   "streak": "L3",
+   "pf": "371",
+   "pa": "235"
   },
   "30": {
    "name": "USC Trojans",
@@ -270,13 +270,13 @@
    "name": "Georgia Bulldogs",
    "abbr": "UGA",
    "conference": "Southeastern Conference",
-   "overall": "11-1",
+   "overall": "12-1",
    "conf": "8-1",
    "home": "6-1",
    "away": "4-0",
-   "streak": "W5",
-   "pf": "515",
-   "pa": "153"
+   "streak": "W6",
+   "pf": "549",
+   "pa": "170"
   },
   "62": {
    "name": "Hawai'i Rainbow Warriors",
@@ -330,13 +330,13 @@
    "name": "Indiana Hoosiers",
    "abbr": "IU",
    "conference": "Big Ten Conference",
-   "overall": "10-2",
+   "overall": "11-2",
    "conf": "7-2",
    "home": "7-1",
    "away": "3-1",
-   "streak": "W1",
-   "pf": "384",
-   "pa": "166"
+   "streak": "W2",
+   "pf": "415",
+   "pa": "187"
   },
   "87": {
    "name": "Notre Dame Fighting Irish",
@@ -546,13 +546,13 @@
    "name": "Wake Forest Demon Deacons",
    "abbr": "WAKE",
    "conference": "Atlantic Coast Conference",
-   "overall": "11-1",
+   "overall": "12-1",
    "conf": "8-1",
    "home": "5-1",
    "away": "6-0",
-   "streak": "W9",
-   "pf": "520",
-   "pa": "186"
+   "streak": "W10",
+   "pf": "554",
+   "pa": "217"
   },
   "158": {
    "name": "Nebraska Cornhuskers",
@@ -834,25 +834,25 @@
    "name": "North Texas Mean Green",
    "abbr": "UNT",
    "conference": "American Conference",
-   "overall": "8-4",
+   "overall": "8-5",
    "conf": "6-2",
    "home": "6-0",
-   "away": "2-4",
-   "streak": "W1",
-   "pf": "465",
-   "pa": "349"
+   "away": "2-5",
+   "streak": "L1",
+   "pf": "503",
+   "pa": "388"
   },
   "251": {
    "name": "Texas Longhorns",
    "abbr": "TEX",
    "conference": "Southeastern Conference",
-   "overall": "10-2",
+   "overall": "10-3",
    "conf": "7-2",
    "home": "6-1",
    "away": "4-0",
-   "streak": "W6",
-   "pf": "363",
-   "pa": "187"
+   "streak": "L1",
+   "pf": "380",
+   "pa": "221"
   },
   "252": {
    "name": "BYU Cougars",
@@ -1182,13 +1182,13 @@
    "name": "Buffalo Bulls",
    "abbr": "BUFF",
    "conference": "Mid-American Conference",
-   "overall": "9-3",
+   "overall": "9-4",
    "conf": "7-1",
    "home": "5-1",
    "away": "4-2",
-   "streak": "W7",
-   "pf": "300",
-   "pa": "271"
+   "streak": "L1",
+   "pf": "316",
+   "pa": "288"
   },
   "2116": {
    "name": "UCF Knights",
@@ -1350,13 +1350,13 @@
    "name": "Miami Hurricanes",
    "abbr": "MIA",
    "conference": "Atlantic Coast Conference",
-   "overall": "11-1",
+   "overall": "11-2",
    "conf": "9-0",
    "home": "7-0",
    "away": "4-1",
-   "streak": "W3",
-   "pf": "514",
-   "pa": "229"
+   "streak": "L1",
+   "pf": "545",
+   "pa": "263"
   },
   "2393": {
    "name": "Middle Tennessee Blue Raiders",
@@ -1566,13 +1566,13 @@
    "name": "UTSA Roadrunners",
    "abbr": "UTSA",
    "conference": "American Conference",
-   "overall": "10-2",
+   "overall": "11-2",
    "conf": "7-1",
-   "home": "6-0",
+   "home": "7-0",
    "away": "4-2",
-   "streak": "W3",
-   "pf": "379",
-   "pa": "323"
+   "streak": "W4",
+   "pf": "418",
+   "pa": "361"
   },
   "2638": {
    "name": "UTEP Miners",
@@ -1602,13 +1602,13 @@
    "name": "Toledo Rockets",
    "abbr": "TOL",
    "conference": "Mid-American Conference",
-   "overall": "10-2",
+   "overall": "11-2",
    "conf": "7-1",
    "home": "6-1",
    "away": "4-1",
-   "streak": "W6",
-   "pf": "396",
-   "pa": "251"
+   "streak": "W7",
+   "pf": "413",
+   "pa": "267"
   },
   "2653": {
    "name": "Troy Trojans",
