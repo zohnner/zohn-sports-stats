@@ -1627,6 +1627,7 @@ function displayNCAAFTeamDetail(team, roster, sched, stats, stdRow) {
     }
 
     let scheduleHtml;
+    const gameLog = _espnTeamGames(sched, team.id).log;
     const nowMs = Date.now();
     const upcoming = (sched || []).map(ev => {
         const comp = ev.competitions && ev.competitions[0];
@@ -1646,8 +1647,10 @@ function displayNCAAFTeamDetail(team, roster, sched, stats, stdRow) {
             <span class="team-next-card__matchup">${home ? 'vs' : '@'} ${(ot.logos && ot.logos[0]) ? `<img src="${_escHtml(ot.logos[0].href)}" alt="" loading="lazy" data-hide-on-error>` : ''}<strong>${_escHtml(ot.abbreviation || ot.displayName || 'TBD')}</strong></span>
             ${dateStr ? `<span class="team-next-card__date">${_escHtml(dateStr)}</span>` : ''}</div></section>`;
     } else {
-        scheduleHtml = `<section class="stats-card" style="grid-column:1/-1"><h3 class="detail-section-title">Schedule</h3><div class="team-empty">The ${_ncaaf.season} schedule appears here once released.</div></section>`;
+        const empty = gameLog.length ? 'No upcoming games on the regular-season schedule.' : `The ${_ncaaf.season} schedule appears here once released.`;
+        scheduleHtml = `<section class="stats-card" style="grid-column:1/-1"><h3 class="detail-section-title">Schedule</h3><div class="team-empty">${empty}</div></section>`;
     }
+    if (gameLog.length) scheduleHtml += _teamGameLogCard(gameLog, { gamePrefix: 'ncaaf-game-' });
 
     // Team Record card (mirrors MLB's Team Batting/Pitching card) — only built
     // when the standings lookup found this team AND at least one game's worth
