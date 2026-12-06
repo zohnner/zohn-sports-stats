@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T02:30:56.107Z",
+  "ranAt": "2026-12-06T02:51:07.276Z",
   "dryRun": false,
-  "itemCount": 416,
+  "itemCount": 423,
   "watching": 35,
   "health": [
     {
@@ -121,52 +121,46 @@
   ],
   "candidates": [
     {
-      "id": "arch-manning|remarks|2026-12-05",
-      "firedAt": "2026-12-06T02:30:56.107Z",
+      "id": "daniel-jones|benched|2026-12-05",
+      "firedAt": "2026-12-06T02:51:07.276Z",
       "update": false,
       "entity": {
-        "name": "Arch Manning",
+        "name": "Daniel Jones",
         "kind": "qb",
-        "sport": "ncaaf",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "“Arch Manning Is a Complete Bust,” “Worst QB in College Football”: CFB Fans React to Texas QB’s Struggles vs. Georgia in SEC Championship Game - College Sports Network",
+      "event": "benched",
+      "headline": "The Falcoholic Reacts: Belief in Daniel Jones as the short-term option",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T02:20:01.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-06T02:34:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "The Falcoholic Reacts: Belief in Daniel Jones as the short-term option - The Falcoholic",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNM25tWWdCenBHUEY4RmNlZHVtMGNtM0pwQ0ZoQTNVVEVjVW45SUtRUE9JRTlSZXNXYm9nUFRHXzNEclRWNkh5RXhCTHhyd1c3Nm9nWGpPSFRyTzlyb05VaW5hSGM0aHJpelhYbEppa2ZjUVk1bjJmeVM0aFlrdEFBQjhLTGpQN2pLS3pjaTNPMjk0b3ZfandYSWdNLUpwcnRvQ1lMZUV3eHpZRmZmS2lLQUNlSVNacG5fUUpGNEpiTEI?oc=5",
+          "at": "2026-12-06T02:34:00.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Kirby Smart does best Stephen Curry impression with ‘night night’ celebration vs. Texas",
-          "url": "https://sports.yahoo.com/college-football/articles/kirby-smart-does-best-stephen-022001058.html",
-          "at": "2026-12-06T02:20:01.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "“Arch Manning Is a Complete Bust,” “Worst QB in College Football”: CFB Fans React to Texas QB’s Struggles vs. Georgia in SEC Championship Game - College Sports Network",
-          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQYlppa2VsNG9WSzdqQUpJWWJWWGc1LTZMbDI5emxPbTFpNnpXY3Q2VkF6WEo4cklrU1RZaWRXLXdpT0lWZExJMVJJdUdFRDhqaWFfNkppVThfYkdTV1FRLUx5QnA4U3FEWmdmVmdHUjRSQ2pHNVBxeDlucVVLZFJiVG5uUWg4MGN5X0RSSkdSdEJvNjJvbFlrM29xTldoWUxDdDJYVzNPRUlzNnJWTkJ1WXA1YVJpdVNVZzBLN1FqUEVvMUNhWHZ1U20zZDVjSFMyZFc1MWN6UWNHRW4zT0RpenQycWJVdlAzbnNpU2doNWwtQWRYd2tlSW50QlFjQUE?oc=5",
-          "at": "2026-12-06T02:21:53.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Texas’ Arch Manning Admits Physical Toll of SEC Championship Loss to Georgia - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeXdid2J4YVlZbUJfZE51Q1htX1JtSGp0VG40eXBMYWlGdWNJdWxnSnh1dk00ZElEZS1leHZIWlh1WDNsRWk1bjFTaDVwdnFvbW1WRGc5MGxMTE95VFlxNmh4NlNaSmpQcHB5bHl1c25pMVVjc1FjRjdWNmljMmIxSWZ3MnhKdC03VmZfXzRySDlMTE9uVm1fOWZyVWNpV0xhRkpPQnNLNA?oc=5",
-          "at": "2026-12-06T02:24:00.000Z"
+          "title": "The Falcoholic Reacts: Belief in Daniel Jones as the short-term option",
+          "url": "https://sports.yahoo.com/nfl/articles/falcoholic-reacts-belief-daniel-jones-023430202.html",
+          "at": "2026-12-06T02:34:30.000Z"
         }
       ],
       "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning remarks",
-        "Arch Manning locker room"
+        "Daniel Jones press conference",
+        "Daniel Jones benched",
+        "Daniel Jones locker room"
       ]
     }
   ]
