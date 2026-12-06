@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-05T22:10:56.461Z",
+  "ranAt": "2026-12-06T02:30:56.107Z",
   "dryRun": false,
-  "itemCount": 453,
+  "itemCount": 416,
   "watching": 35,
   "health": [
     {
@@ -121,76 +121,52 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-05",
-      "firedAt": "2026-12-05T22:10:56.461Z",
+      "id": "arch-manning|remarks|2026-12-05",
+      "firedAt": "2026-12-06T02:30:56.107Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DAL",
+        "name": "Arch Manning",
+        "kind": "qb",
+        "sport": "ncaaf",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "The Cowboys are struggling: Schottenheimer announces two injury-related absences against the Seahawks - MARCA",
+      "event": "remarks",
+      "headline": "“Arch Manning Is a Complete Bust,” “Worst QB in College Football”: CFB Fans React to Texas QB’s Struggles vs. Georgia in SEC Championship Game - College Sports Network",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 7,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-05T21:48:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-06T02:20:01.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Manning Says Cowboys Record Hurts Prescott MVP Chances - Demokratis.co.id",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9PYmlDN20tRUJBZllXXzFYZ190TFFVLTc0Vm12WEg5enBYZEdkaVBXd1NUbE1fSXI3Y3puVjYwOGNWWnQ5bU9jMjhhaFFGOU8ydkM1VldsWTdLM0JEbEpYUldBQUJ0RDViNHZ5RnYxRGc?oc=5",
-          "at": "2026-12-05T21:48:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "The Cowboys are struggling: Schottenheimer announces two injury-related absences against the Seahawks - MARCA",
-          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxNekNiWVBuMEp1ZDFhUUhEYmxlOW9CTmhKMUlvYmdtM2NVdTU5YkpXa0dzRFFrb3RpVU50cVJ1VWVJN2VOQjlleTUwZXVxUVcxZUxxMzNaTlFIMXFrWEpLUUpOdjdwOVFXNzNLbUVoOGN1YThMWWlXaU5Sd2JQdVJUQ05MdTNPc2xrS0xqWlg2SnpWTG5EdS1YcWpzTkNYNXplMHhmZmtGb0R0TUdPek1xWFZMVDlXWVdoNUJ6MUwyUEpyUGh5QjlZejVabGJFRXNseEI5ODRYZFI1Q0VlMjhPeFNubEZUbDh4MUtXNWsxakl2QdIB8gFBVV95cUxQamJ0aTJCcnlaQVpJM3lMV202R0JmVUh2cnFFR2Z1d2Q1ZlpYaVlMRVJTTW5UUXF1cS1vMHR1T0hadFpOV2tsMDN3MzJURUpQb2FDSG1fT0pUbC1vNjRuQ0VITnVhZ3dpbndiOFVZcE90MHkzaDNBLVBteXhoVm1MWTJMUzNsQ25qampFc192NVF3bFBna2VBd1doVUZSNXNaLW10MUpXX1JWRWtWcFFkd1M1bUhhUmx4bXg1VXFtb01GSDFkUHhQWHdZNlF2Y24xM2tLdTRkTExHWmdjRTN5bmRpOTBwMmZjUmV6RWFxcW1ZZw?oc=5",
-          "at": "2026-12-05T21:50:25.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Manning Says Cowboys Hold Prescott Back From MVP Lead - cwibc.co.id",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9pMkk3Vkt6aDNaMkRHYnl0WkctQlBMVHRTdFRCb1l1VHA4Nk51cE5NdnRwbzFwR3VuWHNwMXZ4R3d4d3Vubmlfd1l1YUJVdUFFQXVIOHVhd25YZV9ZZ0MzMTZZNVFBdmVJOEE?oc=5",
-          "at": "2026-12-05T21:53:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Manning Says Cowboys Record Hurts Prescott MVP Chances - Peradaban.id",
-          "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5zcjdmbXZJNi1HX3ZaZ205OFdxTE1vVzd3OF9maUtsTU12U09LWk9NYXNocWNhRDFLeFN2QUVFRHVWWFM0V3JESThYUVZDekxCSzJYYlUwbHh3NV9USU1maWtOcUdCUy1OYUN6Rw?oc=5",
-          "at": "2026-12-05T21:54:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Cowboys Injury Report: Jake Ferguson Out, Tyler Booker Questionable - Dallas Hoops Journal",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPU25VM3BmNmtKUEgyVTBoajFQdVhmOXJRd3E3WXdQNkEwNTdPNlpDbzNOd0lHT3ZlUHF6ZWFwQ0FSTXFfQVo4R25xQ2pXSzc4V0dhWEJLR0FtQnRKVVJWTlVTc3pnbFdUNmJJQ1MweklveEpONzROcXNiSk1aYTRSUEpJQVZMWEI2aDQxSXRZVGZLMUNmN1lMdjBwaXI?oc=5",
-          "at": "2026-12-05T21:54:52.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Cowboys injuries: Tyler Booker, Malachi Lawrence get final injury status - Blogging The Boys",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVktnOWNHRGZ5d3lhcXlja2o1aXJBR3J2RFZKTGNKTmd0c3Y0d2FUT21mRERzeFM0aXJXZTlrZFByWjZXVkdQQ3VRcDVaNlBGT3EtR1ppcm4zOVNEcWhweEF5b3gzbnZ3TFl1TEYxdVVMeVl0R1ZlelJPYmNLTzZuTjNETUlqTlFzb1BTcF9xbHFkQk14NmN0LW5QeVJlRzVLVFE3OGdESkVPWnhFaXRXNXRB?oc=5",
-          "at": "2026-12-05T22:03:00.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Cowboys injuries: Tyler Booker, Malachi Lawrence get final injury status",
-          "url": "https://sports.yahoo.com/nfl/articles/cowboys-injuries-tyler-booker-malachi-220300832.html",
-          "at": "2026-12-05T22:03:00.000Z"
+          "title": "Kirby Smart does best Stephen Curry impression with ‘night night’ celebration vs. Texas",
+          "url": "https://sports.yahoo.com/college-football/articles/kirby-smart-does-best-stephen-022001058.html",
+          "at": "2026-12-06T02:20:01.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "“Arch Manning Is a Complete Bust,” “Worst QB in College Football”: CFB Fans React to Texas QB’s Struggles vs. Georgia in SEC Championship Game - College Sports Network",
+          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxQYlppa2VsNG9WSzdqQUpJWWJWWGc1LTZMbDI5emxPbTFpNnpXY3Q2VkF6WEo4cklrU1RZaWRXLXdpT0lWZExJMVJJdUdFRDhqaWFfNkppVThfYkdTV1FRLUx5QnA4U3FEWmdmVmdHUjRSQ2pHNVBxeDlucVVLZFJiVG5uUWg4MGN5X0RSSkdSdEJvNjJvbFlrM29xTldoWUxDdDJYVzNPRUlzNnJWTkJ1WXA1YVJpdVNVZzBLN1FqUEVvMUNhWHZ1U20zZDVjSFMyZFc1MWN6UWNHRW4zT0RpenQycWJVdlAzbnNpU2doNWwtQWRYd2tlSW50QlFjQUE?oc=5",
+          "at": "2026-12-06T02:21:53.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Texas’ Arch Manning Admits Physical Toll of SEC Championship Loss to Georgia - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOeXdid2J4YVlZbUJfZE51Q1htX1JtSGp0VG40eXBMYWlGdWNJdWxnSnh1dk00ZElEZS1leHZIWlh1WDNsRWk1bjFTaDVwdnFvbW1WRGc5MGxMTE95VFlxNmh4NlNaSmpQcHB5bHl1c25pMVVjc1FjRjdWNmljMmIxSWZ3MnhKdC03VmZfXzRySDlMTE9uVm1fOWZyVWNpV0xhRkpPQnNLNA?oc=5",
+          "at": "2026-12-06T02:24:00.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
+        "Arch Manning press conference",
+        "Arch Manning remarks",
+        "Arch Manning locker room"
       ]
     }
   ]
