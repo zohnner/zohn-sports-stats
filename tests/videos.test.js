@@ -522,6 +522,15 @@ test('upload-clip: a QA-passed packet becomes a private clip named after the pac
     assert.equal(core.isPublic(meta), false);
 });
 
+test('upload-clip: a title without `Packet:` still names the clip, a `##` heading does not', () => {
+    const qa = '\nQA: PASS (Muse, 2026-12-06)\n';
+    const bare = uploadClipMod.clipMeta({ packetId: '2026-12-05-mcguire-let-this-hurt', packetMd: PACKET_MD.replace('# Packet: ', '# ') + qa, caption: 'Q?' });
+    assert.deepEqual(bare.problems, []);
+    assert.equal(bare.meta.title, 'Joey McGuire — "Let this hurt"');
+    const none = uploadClipMod.clipMeta({ packetId: '2026-12-05-mcguire-let-this-hurt', packetMd: 'STATUS: DONE\n\n## Speaker\nJoey McGuire\n' + qa, caption: 'Q?' });
+    assert.ok(none.problems.some(p => /title/.test(p)));
+});
+
 test('upload-clip never replaces a clip already posted or archived', () => {
     assert.match(uploadClipMod.existingBlocks({ id: CLIP.id, status: 'posted' }), /already posted/);
     assert.match(uploadClipMod.existingBlocks({ id: CLIP.id, status: 'archived' }), /archived/);

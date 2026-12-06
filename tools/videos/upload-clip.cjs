@@ -17,7 +17,9 @@ const { client, siteArg } = require('./upload.cjs');
 
 const PACKET_ID_RE = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 const QA_PASS_RE = /^QA:\s*PASS\b/m;
-const TITLE_RE = /^#\s*Packet:\s*(.+?)\s*$/m;
+// The first H1. `# Packet: ` is the documented form; a bare `# <speaker> — "<quote>"`
+// blocked two uploads on 2026-12-06, so it is accepted too.
+const TITLE_RE = /^#(?!#)\s*(?:Packet:\s*)?(.+?)\s*$/m;
 const SPORT_RE = /^SPORT:\s*([a-z]+)\s*$/m;
 
 // Pure: the studio meta for a packet, or the reasons it can't go up yet.
@@ -26,7 +28,7 @@ function clipMeta({ packetId, packetMd, caption }) {
     if (!PACKET_ID_RE.test(packetId)) problems.push(`packet id "${packetId}" must be YYYY-MM-DD-<slug>`);
     if (!QA_PASS_RE.test(packetMd)) problems.push('packet.md has no `QA: PASS` line yet: clips upload only after Muse\'s QA passes');
     const title = (packetMd.match(TITLE_RE) || [])[1];
-    if (!title) problems.push('packet.md has no `# Packet: <speaker> — "<quote>"` title');
+    if (!title) problems.push('packet.md has no `# Packet: <speaker> — "<quote>"` title line');
     const text = String(caption || '').trim();
     if (!text) problems.push('caption.txt is missing or empty');
     if (problems.length) return { problems };
