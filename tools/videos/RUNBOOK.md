@@ -1,4 +1,4 @@
-# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229, interview clips D-NEXT)
+# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229, interview clips D-246)
 
 | | Data video | Interview clip | Footage clip |
 |---|---|---|---|
@@ -76,7 +76,7 @@ Muse writes a script with every story it drafts, in the same PR, and auto-merge 
 
 Every number in a script, chart values and ranks included, must be in the story's `.facts.json`, the same rule the story itself passed. Check with `node tools/videos/check-scripts.cjs`; a PR touching `content/videos/` runs it and renders the scripted stories as `sample-videos`.
 
-## Interview clips (D-NEXT)
+## Interview clips (D-246)
 
 Muse scouts a moment and puts a packet (`segment.mp4`, word-level transcript, `packet.md` with the verified quote, stat and verdict) in `packets/<packet-id>/` of the private repo `zohnner/sportstrata-clips`. Claude builds `final.mp4`, `caption.txt` and `keywords.md` into the same folder and sets `STATUS: DONE`. Muse QAs the bytes and adds `QA: PASS` to `packet.md`. Then:
 

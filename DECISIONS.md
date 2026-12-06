@@ -4545,7 +4545,7 @@ Tests: `tests/gameKit.test.js`.
 
 **Owner setup.** Confirm branch protection lets workflows push to main as `sitemap-refresh.yml` does; approve creating the responder routine; commit the first queue block in GOALS.md; add the Access service token secrets. This PR is owner-merged, so replace `D-NEXT` here by hand with the next free number on `origin/main` after re-checking open PRs.
 
-## D-NEXT — Interview clips go in the video studio, dashboard-only (2026-12-06)
+## D-246 — Interview clips go in the video studio, dashboard-only (2026-12-06)
 
 **Why.** The interview-clip loop (Muse scouts and preps packets in the private `zohnner/sportstrata-clips` repo, Claude builds, Zohn posts) produces finished vertical videos, and the owner wants to post them the way he posts data videos: from `/admin/videos` on his phone. D-225 kept footage out of the studio entirely, because studio videos can go public on sportstrata.cc, and putting someone else's broadcast footage on the site is the D-137 pattern. The owner chose to reverse that for interview clips only, on the condition that a clip can never be public.
 

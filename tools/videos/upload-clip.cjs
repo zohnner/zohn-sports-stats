@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Upload a QA-passed interview clip from the sportstrata-clips packet loop to
-// the video studio, dashboard-only (D-NEXT).
+// the video studio, dashboard-only (D-246).
 //
 //   ADMIN_KEY=... node tools/videos/upload-clip.cjs <packet dir> [--mark] [--dry-run] [--site URL]
 //

@@ -4,7 +4,7 @@
 // Two kinds are stored. Data videos are rendered by tools/videos/render-story.cjs
 // from a published story, so every number on screen comes from the story's own
 // frontmatter or charts, which passed the story number checker. Interview clips
-// (D-NEXT) are finals from the sportstrata-clips packet loop, uploaded only after
+// (D-246) are finals from the sportstrata-clips packet loop, uploaded only after
 // Muse's QA passes, so the owner can post them from the dashboard. A clip is
 // someone else's footage, so it is private, always: validateMeta refuses a
 // public clip, and isPublic, which every public route checks before serving a
