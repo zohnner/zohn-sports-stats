@@ -4555,7 +4555,7 @@ Tests: `tests/gameKit.test.js`.
 
 **Tests.** `tests/videos.test.js`: a clip is valid only while private; the admin API refuses making one public; a planted fault writes a clip marked public straight into the index and checks `/media` (file and poster), `videos.json`, `publicVideos`, the watch page, the video sitemap and the post queue all refuse it; `upload-clip` refuses an unpassed packet and leaves a posted clip alone. Breaking the guard fails four of them.
 
-## D-246 — College Football Playoff page: rules-based projection, then the live bracket (2026-12-06)
+## D-247 — College Football Playoff page: rules-based projection, then the live bracket (2026-12-06)
 
 **Why.** SportStrata had no CFP surface during the six weeks college football draws the most attention. The committee ranking was a third tab on Rankings, rendered like the AP poll: no seeds, no reason a team is in, no bracket. A competitor scan (ESPN, CBS, Bleacher Report, Covers projections; playoffpicture.org's "if it ended today" bracket; PFN, FantasyHQ, CFB Labs and A to Z Sports simulators; bracket makers) showed nobody pairing a projection that names the rule behind every seed with a live bracket. Owner scope call: projection plus live bracket now; simulator and Monte Carlo odds next season, since they matter for one weekend at this point.
 

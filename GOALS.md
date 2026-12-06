@@ -70,7 +70,7 @@ The sports calendar sets the deadlines. Dates are approximate and should be chec
 
 | When (approx.) | What happens | What SportStrata needs ready |
 |---|---|---|
-| Early–mid December | Conference championships, CFP selection, bowls begin | NCAAF team-page results (#167). The ranked-games list (#169) shipped 2026-11-18. CFP page (projection + live bracket, D-246) built 2026-12-06, live through the Jan 25 title game |
+| Early–mid December | Conference championships, CFP selection, bowls begin | NCAAF team-page results (#167). The ranked-games list (#169) shipped 2026-11-18. CFP page (projection + live bracket, D-247) built 2026-12-06, live through the Jan 25 title game |
 | Mid December | Fantasy football playoffs | In-season fantasy tools working. Nothing new required |
 | January – mid February | NFL playoffs and Super Bowl | NFL team-season history (#148) so Stories can verify historical claims |
 | Mid February | MLB spring training | Confirm the MLB season rollover (D-206) |
