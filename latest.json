@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T02:51:07.276Z",
+  "ranAt": "2026-12-06T03:00:53.183Z",
   "dryRun": false,
-  "itemCount": 423,
+  "itemCount": 421,
   "watching": 35,
   "health": [
     {
@@ -121,8 +121,8 @@
   ],
   "candidates": [
     {
-      "id": "daniel-jones|benched|2026-12-05",
-      "firedAt": "2026-12-06T02:51:07.276Z",
+      "id": "daniel-jones|remarks|2026-12-05",
+      "firedAt": "2026-12-06T03:00:53.183Z",
       "update": false,
       "entity": {
         "name": "Daniel Jones",
@@ -131,23 +131,29 @@
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "The Falcoholic Reacts: Belief in Daniel Jones as the short-term option",
+      "event": "remarks",
+      "headline": "The Falcoholic Reacts: Belief in Daniel Jones as the short-term option - The Falcoholic",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-06T02:34:00.000Z",
-      "score": 22,
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
           "title": "The Falcoholic Reacts: Belief in Daniel Jones as the short-term option - The Falcoholic",
           "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNM25tWWdCenBHUEY4RmNlZHVtMGNtM0pwQ0ZoQTNVVEVjVW45SUtRUE9JRTlSZXNXYm9nUFRHXzNEclRWNkh5RXhCTHhyd1c3Nm9nWGpPSFRyTzlyb05VaW5hSGM0aHJpelhYbEppa2ZjUVk1bjJmeVM0aFlrdEFBQjhLTGpQN2pLS3pjaTNPMjk0b3ZfandYSWdNLUpwcnRvQ1lMZUV3eHpZRmZmS2lLQUNlSVNacG5fUUpGNEpiTEI?oc=5",
+          "at": "2026-12-06T02:34:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "The Falcoholic Reacts: Belief in Daniel Jones as the short-term option - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcVhDOXRaZmxNam5CeE1tRmtjWDFQQjc1NHByTVVLTFpjeUUwLTJoMEdNU2NzWTNrYWJhekpOWDQ4dUtOTEFWOTJaVmlMSGpMMXh4bG1sRGtIT3Y3M1VTVkU5MERuOWNfUk8wbEZmZlFLd2VZN3JIUmFUbnVOSkg4bWhpZjktTTNsMVcxTzc3cXNrZ0M0?oc=5",
           "at": "2026-12-06T02:34:00.000Z"
         },
         {
@@ -159,7 +165,7 @@
       ],
       "searchHints": [
         "Daniel Jones press conference",
-        "Daniel Jones benched",
+        "Daniel Jones remarks",
         "Daniel Jones locker room"
       ]
     }
