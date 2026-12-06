@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T17:20:55.956Z",
+  "ranAt": "2026-12-06T17:40:53.688Z",
   "dryRun": false,
-  "itemCount": 473,
+  "itemCount": 448,
   "watching": 35,
   "health": [
     {
@@ -121,194 +121,95 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|benched|2026-12-06",
-      "firedAt": "2026-12-06T17:20:55.956Z",
+      "id": "jalen-hurts|suspended|2026-12-06",
+      "firedAt": "2026-12-06T17:40:53.688Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Jalen Hurts",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee",
+      "event": "suspended",
+      "headline": "What to know about Jalen Hurts' blood clots as NFL, NFLPA launch investigation - USA Today",
       "sourceFamilies": [
-        "cbs",
         "google_news",
         "yahoo"
       ],
-      "sourceCount": 3,
-      "mentionCount": 4,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T16:51:44.000Z",
-      "score": 29,
+      "firstSeenAt": "2026-12-06T17:29:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Kalshi promo code CBSSPORTS55: Claim $55 bonus for Panthers-Vikings, Texans-Steelers, NFL Week 13 predictions",
-          "url": "https://www.cbssports.com/prediction/news/kalshi-promo-code-cbssports55-claim-55-bonus-vikings-panthers-texans-steelers-nfl-week-13-predictions/",
-          "at": "2026-12-06T16:51:44.000Z"
-        },
-        {
           "family": "google_news",
-          "title": "Pittsburgh Steelers big injury news on two star players - PennLive.com",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPV2txQUs2a3lPdU11a1ZjellfWmJSbmwyUlI1NmlSUl9YTGdBc3lDVkJuNlkyTG8yaWNKN3Q1YUFwbkgwU1gyeDJZNUxEUGZpZ05XYXU0T1JuekFBdVJOaGYwX25XeHltVmw1MVdjYlpJbXBKY0hRcjlIOERMempiQWxyVWcyS2o5Y1dNS3dxdnZVZDdvNGwzeDFIQnBDd0pDTnZ3dw?oc=5",
-          "at": "2026-12-06T16:57:00.000Z"
+          "title": "What to know about Jalen Hurts' blood clots as NFL, NFLPA launch investigation - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxONTdTOTA4NEFtVTM1cVhPamFpTUEtWW9JSzJEMzdqbEprV09QU0RyV2RTbmlDYXdPaXY0d1NmVmU3MW5wSTNuV3hkSGRFSk5qU2J2M1VPYWpIUm51R3FYX3ZsSmFuX0RUM2tpR0g5SVJMSk1ILTRlZ2tJaGhXZlUtNzZEcjhka0EtMzItREtfQl9KRy1BSzZ4OXAydEpaTnZaUWUzdE9lLXM3NWV3Ump0OTBKUlE4aDEwLTN4VjVB?oc=5",
+          "at": "2026-12-06T17:29:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee",
-          "url": "https://sports.yahoo.com/nfl/articles/happened-aaron-rodgers-mike-mccarthy-170650986.html",
-          "at": "2026-12-06T17:06:50.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "“They Didn't Defend None of That”: Ex-Steelers Player Calls Out Steelers for Addressing Only One Allegation Against Mike McCarthy - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1UUEFSTUZyYTFHOEFQSmE1YTc3T0MwZWRwdDdKRDNlcTM3ZFV0d0I4U1lPR3N5RWt3WTNZNVdNZ0NGZUZtZURjam5hSUZnQlZVXzBv?oc=5",
-          "at": "2026-12-06T17:17:38.000Z"
+          "title": "What to know about Jalen Hurts' blood clots as NFL, NFLPA launch investigation",
+          "url": "https://sports.yahoo.com/nfl/articles/know-jalen-hurts-blood-clots-172958934.html",
+          "at": "2026-12-06T17:29:58.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers benched",
-        "Pittsburgh Steelers locker room"
+        "Jalen Hurts press conference",
+        "Jalen Hurts suspended",
+        "Jalen Hurts locker room"
       ]
     },
     {
-      "id": "mike-mccarthy|benched|2026-12-06",
-      "firedAt": "2026-12-06T17:20:55.956Z",
+      "id": "houston-texans|trade|2026-12-06",
+      "firedAt": "2026-12-06T17:40:53.688Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Houston Texans",
+        "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "HOU",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee - USA Today",
+      "event": "trade",
+      "headline": "Best Kalshi promo code CBSSPORTS55: Score $55 bonus for Browns-Bengals, Patriots-Bills, Steelers-Texans, NFL",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T17:06:00.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-06T17:22:56.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUGQzSFFrRXhPMFVYZFhzN1VOYWlkdEtSbnoxMVJoMTNSakFjQk90X3FSMlFRbGhDNGdVNndwa2dMRDNWUmxyVXFXNlFaUzczOG5XOFFCcVNuMWlxdUNheHVSQkdFRDBPVFBUQTA2cm9HTDZmMFNFVDRrRk1CbDdDalZYWVNDMmczSEpBZTZJdjRxVzF4Rm9FM1Azb3JfQmxfR3JiaW9HSW10aWZRazAwQXNhbGxDSFBHYnJPWHdVM1BZaUU?oc=5",
-          "at": "2026-12-06T17:06:00.000Z"
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Score $55 bonus for Browns-Bengals, Patriots-Bills, Steelers-Texans, NFL",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-score-55-bonus-for-browns-bengals-patriots-bills-steelers-texans-nfl/",
+          "at": "2026-12-06T17:22:56.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee",
-          "url": "https://sports.yahoo.com/nfl/articles/happened-aaron-rodgers-mike-mccarthy-170650986.html",
-          "at": "2026-12-06T17:06:50.000Z"
+          "family": "cbs",
+          "title": "Kalshi promo code CBSSPORTS55: Earn $55 bonus for Panthers-Vikings, Texans-Steelers, NFL Week 13 predictions",
+          "url": "https://www.cbssports.com/prediction/news/kalshi-promo-code-cbssports55-earn-55-bonus-vikings-panthers-texans-steelers-nfl-week-13-predictions/",
+          "at": "2026-12-06T17:26:50.000Z"
         },
         {
           "family": "google_news",
-          "title": "“They Didn't Defend None of That”: Ex-Steelers Player Calls Out Steelers for Addressing Only One Allegation Against Mike McCarthy - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1UUEFSTUZyYTFHOEFQSmE1YTc3T0MwZWRwdDdKRDNlcTM3ZFV0d0I4U1lPR3N5RWt3WTNZNVdNZ0NGZUZtZURjam5hSUZnQlZVXzBv?oc=5",
-          "at": "2026-12-06T17:17:38.000Z"
+          "title": "Texans Get Huge Injury Boost vs. Steelers - Steelers Now",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1ZT05BUUNjV2J6T2VyNU8ycVZGMk03Sk5YQWlReUpSR1JCc3FQcTdVTGEyZ3hZUm4zbl9FNS1pamlqVmdUUjZXTE5MSkFodDNpQkVRdEtiVDhNZ3N1TnlaRFZzYVRTYXJ1WmQ2NVVJNVdDdlE?oc=5",
+          "at": "2026-12-06T17:31:44.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy benched",
-        "Mike McCarthy locker room"
-      ]
-    },
-    {
-      "id": "aaron-rodgers|benched|2026-12-06",
-      "firedAt": "2026-12-06T17:20:55.956Z",
-      "update": false,
-      "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "benched",
-      "headline": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee - USA Today",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T17:06:00.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQUGQzSFFrRXhPMFVYZFhzN1VOYWlkdEtSbnoxMVJoMTNSakFjQk90X3FSMlFRbGhDNGdVNndwa2dMRDNWUmxyVXFXNlFaUzczOG5XOFFCcVNuMWlxdUNheHVSQkdFRDBPVFBUQTA2cm9HTDZmMFNFVDRrRk1CbDdDalZYWVNDMmczSEpBZTZJdjRxVzF4Rm9FM1Azb3JfQmxfR3JiaW9HSW10aWZRazAwQXNhbGxDSFBHYnJPWHdVM1BZaUU?oc=5",
-          "at": "2026-12-06T17:06:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "What happened with Aaron Rodgers and Mike McCarthy? From benching to McAfee",
-          "url": "https://sports.yahoo.com/nfl/articles/happened-aaron-rodgers-mike-mccarthy-170650986.html",
-          "at": "2026-12-06T17:06:50.000Z"
-        }
-      ],
-      "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers benched",
-        "Aaron Rodgers locker room"
-      ]
-    },
-    {
-      "id": "arch-manning|injury|2026-12-06",
-      "firedAt": "2026-12-06T17:20:55.956Z",
-      "update": false,
-      "entity": {
-        "name": "Arch Manning",
-        "kind": "qb",
-        "sport": "ncaaf",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Texas QB Arch Manning blows off any injury concerns after getting beaten to a pulp by Georgia - Yahoo Sports",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T17:09:30.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Texas QB Arch Manning blows off any injury concerns after getting beaten to a pulp by Georgia - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPWV9kcTgzcC1ZOGdUcWJUNi1DWTN3YW9iWkpEOVB6bi1hcUJ4ZXUyajhBemVhS3ZFZGdpYXlzaTNFME5meFNiWS0weWJKOU9LYW5EcV93WkpvQldxSHhISkhYSXNFenRTc0tkbEZMUUc5Q29fRVhNUXJ0cmE1Z1hDYjhzakRWemRSVDctSms5UU4xOElIMFdVMg?oc=5",
-          "at": "2026-12-06T17:09:30.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Texas QB Arch Manning blows off any injury concerns after getting beaten to a pulp by Georgia",
-          "url": "https://sports.yahoo.com/college-football/articles/texas-qb-arch-manning-blows-170930304.html",
-          "at": "2026-12-06T17:09:30.000Z"
-        }
-      ],
-      "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning injury",
-        "Arch Manning locker room"
+        "Houston Texans press conference",
+        "Houston Texans trade",
+        "Houston Texans locker room"
       ]
     }
   ]
