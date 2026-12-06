@@ -1,6 +1,6 @@
 // Owner-only video studio API (D-225, KV storage D-226). Every call needs
 // X-Admin-Key = env.ADMIN_KEY. Data videos, plus QA-passed interview clips
-// (D-NEXT), which validateMeta keeps private; other footage is never uploaded.
+// (D-246), which validateMeta keeps private; other footage is never uploaded.
 //
 //   GET    /api/admin/videos                 all videos + storage use
 //   GET    /api/admin/videos/:id             one video's meta
