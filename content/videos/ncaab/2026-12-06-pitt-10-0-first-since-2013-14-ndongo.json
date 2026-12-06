@@ -1,0 +1,24 @@
+{
+  "story": "ncaab/2026-12-06-pitt-10-0-first-since-2013-14-ndongo",
+  "team": "PITT",
+  "teamName": "Pittsburgh Panthers",
+  "name": "Baye Ndongo",
+  "caption": "The Pittsburgh Panthers are 10-0 for the first time since the 2013-14 season. Baye Ndongo is averaging 18.5 points and 10.6 rebounds.",
+  "hashtags": ["#PittsburghPanthers", "#BayeNdongo", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "Pitt hasn't started a season like this in over a *decade*." },
+    { "type": "stat", "kicker": "Pittsburgh Panthers", "value": "10-0", "label": "first since the 2013-14 season" },
+    { "type": "stat", "kicker": "Baye Ndongo, per game", "value": "18.5", "label": "points, with 10.6 rebounds" },
+    { "type": "bars", "title": "Pitt's margin of victory, game by game", "rows": [
+      { "label": "Penn State", "value": 6 },
+      { "label": "DePaul", "value": 7 },
+      { "label": "Oklahoma", "value": 11 },
+      { "label": "Missouri", "value": 13 },
+      { "label": "Villanova", "value": 20 },
+      { "label": "Tarleton St.", "value": 20, "hi": true },
+      { "label": "C. Michigan", "value": 22 },
+      { "label": "Rider", "value": 38 }
+    ] },
+    { "type": "text", "text": "Its opponents are *56-28* in their other games." }
+  ]
+}

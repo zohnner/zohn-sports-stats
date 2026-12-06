@@ -1,6 +1,26 @@
 {
   "stories": [
     {
+      "slug": "2026-12-06-pitt-10-0-first-since-2013-14-ndongo",
+      "title": "Pitt is 10-0 for the first time since the 2013-14 season, behind Baye Ndongo",
+      "dek": "Ndongo averages 18.5 points and 10.6 rebounds, and the Panthers have won all 5 of their games away from home.",
+      "date": "2026-12-06",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "PITT",
+        "TAR"
+      ],
+      "players": [
+        "5142356",
+        "5174557",
+        "5144530"
+      ],
+      "hero_stat": "10-0, Pitt's first 10-game opening win streak since the 2013-14 season",
+      "url": "/ncaab/stories/2026-12-06-pitt-10-0-first-since-2013-14-ndongo",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-05-uconn-22-point-loss-illinois-worst-since-2019",
       "title": "UConn's 22-point loss to Illinois was its worst since March 2019",
       "dek": "The Huskies made 4 of 30 3-pointers; No. 4 Illinois made 11 of 24 and won 90-68.",
