@@ -40,7 +40,7 @@ textarea{padding:var(--space-2) var(--space-3);min-height:6rem;width:100%}
 .tag{font-size:var(--text-2xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:var(--radius);border:1px solid var(--border-mid);color:var(--text-secondary)}
 .tag--public{color:var(--color-win);border-color:currentColor}
 .tag--posted{color:var(--accent);border-color:currentColor}
-.tag--clip{color:var(--text-primary);border-color:var(--border-strong)}
+.tag--clip{color:var(--text-on-accent);background:var(--accent);border-color:var(--accent)}
 .meta{font-size:var(--text-xs);color:var(--text-muted)}
 .acts{display:flex;flex-wrap:wrap;gap:var(--space-1)}
 .acts .btn{min-height:34px;font-size:var(--text-xs)}
@@ -70,6 +70,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
 <div class="bar row">
 <select id="filter" aria-label="Filter">
 <option value="todo">Not posted yet</option>
+<option value="clips">Interview clips</option>
 <option value="all">All videos</option>
 <option value="posted">Posted</option>
 <option value="archived">Archived</option>
@@ -122,12 +123,17 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
 
   function visible() {
     var f = $('filter').value;
-    return videos.filter(function (v) {
+    var list = videos.filter(function (v) {
+      if (f === 'clips') return v.kind === 'clip' && v.status !== 'archived';
       if (f === 'all') return v.status !== 'archived';
       if (f === 'archived') return v.status === 'archived';
       if (f === 'posted') return v.status === 'posted';
       return v.status === 'ready';
     });
+    var first = function (v) { return v.kind === 'clip' && v.status === 'ready' ? 0 : 1; };
+    return list.map(function (v, i) { return [v, i]; })
+      .sort(function (a, b) { return first(a[0]) - first(b[0]) || a[1] - b[1]; })
+      .map(function (p) { return p[0]; });
   }
 
   function syncBar() {
