@@ -33,10 +33,10 @@ function assetVersionProblems(html, sw) {
     return out;
 }
 
-function bump(html, sw) {
+function setVersion(html, sw, n) {
     const v = swVersion(sw);
     if (!v) throw new Error('sw.js has no CACHE_NAME of the form sportstrata-v<N>');
-    const next = String(Number(v) + 1);
+    const next = String(n);
     return {
         version: next,
         sw: sw.replace(CACHE_RE, m => m.replace(`v${v}'`, `v${next}'`)),
@@ -44,7 +44,13 @@ function bump(html, sw) {
     };
 }
 
-module.exports = { assetVersionProblems, bump, swVersion };
+function bump(html, sw) {
+    const v = swVersion(sw);
+    if (!v) throw new Error('sw.js has no CACHE_NAME of the form sportstrata-v<N>');
+    return setVersion(html, sw, Number(v) + 1);
+}
+
+module.exports = { assetVersionProblems, bump, setVersion, swVersion };
 
 if (require.main === module) {
     const htmlPath = path.join(ROOT, 'index.html');

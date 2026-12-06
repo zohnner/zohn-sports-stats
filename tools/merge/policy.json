@@ -1,0 +1,23 @@
+{
+  "mode": "batch",
+  "autoTiers": [],
+  "branches": ["build/", "responder/", "parity/"],
+  "staleDays": 5,
+  "siteMaxLines": 400,
+  "gameLeadMinutes": 60,
+  "responderDailyCap": 3,
+  "tableOnly": ["CLAUDE.md"],
+  "tiers": {
+    "protected": ["_headers", "functions/api/auth/**", "functions/api/me.js", "functions/api/follows.js",
+      "functions/api/prefs.js", "functions/api/newsletter.js", "worker/**", "migrations/**", "wrangler*.toml",
+      ".github/**", "tools/merge/**", "CLAUDE.md", "GOALS.md", "DESIGN.md", "assets/brand/**",
+      "functions/about.js", "package.json", "package-lock.json",
+      "tools/asset-version.cjs", "tools/contract-check.cjs", "tools/contract-lib.cjs",
+      "tools/audit/integrity-audit.cjs", "tools/audit/route-crawl.cjs", "tools/audit/no-track.cjs",
+      "tools/*/RUNBOOK.md", "tools/stories/PLAYBOOK.md", "tools/stories/DESK.md", ".claude/**"],
+    "content": ["content/*/stories/**", "content/videos/**"],
+    "anytime": ["tests/**", "tools/contracts/**", "tools/audit/**", "docs/**", "content/**", "**/*.md"],
+    "site": ["js/**", "css/**", "functions/**", "index.html", "sw.js", "_routes.json", "tools/**",
+      "*.html", "assets/**", "robots.txt", "manifest.json", "sitemap.xml", "data/**"]
+  }
+}

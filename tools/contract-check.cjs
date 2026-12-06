@@ -298,13 +298,19 @@ async function main(argv) {
     const jsonIdx = argv.indexOf('--json');
     const jsonOut = jsonIdx >= 0 ? argv[jsonIdx + 1] : null;
     if (!base || base.startsWith('--')) {
-        console.error('usage: node tools/contract-check.cjs <site-base-url> [--json <file>]');
+        console.error('usage: node tools/contract-check.cjs <site-base-url> [--json <file>] [--only id,id]');
         return 2;
     }
     let sports;
     try {
         sports = SPORT_FILES.map(f => require(path.join(__dirname, 'contracts', `${f}.cjs`)));
         validateSports(sports);
+        const onlyIdx = argv.indexOf('--only');
+        if (onlyIdx >= 0) {
+            const only = new Set(String(argv[onlyIdx + 1] || '').split(',').filter(Boolean));
+            sports = sports.map(s => ({ ...s, contracts: s.contracts.filter(c => only.has(c.id)) }))
+                .filter(s => s.contracts.length);
+        }
     } catch (e) {
         console.error(`malformed contract: ${e.message}`);
         return 2;
@@ -325,9 +331,11 @@ async function main(argv) {
     printReport(reports);
     // Story coverage is read from the repo, not the network: an uncovered
     // story fails the run even when every contract passed.
-    const cov = coverage.storyCoverage(path.join(__dirname, '..'), sports);
-    console.log('\n' + coverage.format(cov));
-    const exitCode = cov.uncovered > 0 || cov.blocked > 0 ? 2 : exitCodeFor(reports);
+    // --only is the merge steward's check of the contracts one PR touched;
+    // story coverage is a whole-repo question and stays with the nightly run.
+    const cov = argv.includes('--only') ? null : coverage.storyCoverage(path.join(__dirname, '..'), sports);
+    if (cov) console.log('\n' + coverage.format(cov));
+    const exitCode = cov && (cov.uncovered > 0 || cov.blocked > 0) ? 2 : exitCodeFor(reports);
     if (jsonOut) {
         fs.writeFileSync(jsonOut, JSON.stringify({ generatedAt: today.toISOString(), base, exitCode, sports: reports, coverage: cov }, null, 2));
     }

@@ -37,9 +37,7 @@ This run never waits for Muse. If today's filings aren't there, work from the ex
 
 ## Run procedure
 
-1. **WIP limit.** List open PRs on `parity/*` branches. If one is open:
-   - CI red → fix it on that branch, push, and stop.
-   - Otherwise, don't build. Do triage only (step 2), post the plan for the next ready item (step 3b), and stop.
+1. **WIP limit.** List open PRs on `parity/*` branches. One labelled `needs-rebase` comes first: rebase it on main, keep `D-NEXT`, leave versions alone, push, and stop. If two PRs are open, don't build: do triage only (step 2) and stop.
 2. **Triage** every open `[parity]` issue without `parity-ready`/`parity-plan`, plus new comments on labelled ones:
    - **Ready** when it has all four parts: the reader need; a data line marked *proven* (URL + field path, which you re-fetch to confirm); a named reference page on another sport; and "done" in reader terms. Label it `parity-ready`.
    - **Question** when a part is missing or the data line says *unknown*. Check the data yourself first. You aren't on Cloudflare, so ESPN answers you directly; use the routes in `tools/stories/PLAYBOOK.md`. If it resolves, add the evidence and label it. If not, ask one specific question in the issue.
@@ -49,18 +47,18 @@ This run never waits for Muse. If today's filings aren't there, work from the ex
    - When **three or more** issues (open, or already labelled `derived-logged`) need the same capability, and it fits a page the site has or a parity gap: open one `[parity]` issue for it. Write it in the usual four parts and list the derived-stat issues it covers. Label each of them `derived-grouped` and comment with the new issue's link. It then goes through triage like any other `[parity]` issue. A new data route or edge template still means a plan and `parity-plan`, never a direct build.
    - Otherwise label it `derived-logged` and comment with the capability name, so a later run can count it. Never close a derived-stat issue.
 3. **Pick and build.**
-   a. Order `parity-ready` issues by the count of `+1` comments, highest first. Among equals, prefer the sport in or nearest its season. **WNBA** never gets Muse filings (it isn't a Stories sport): in a week with no ready filings, take the top gap from the WNBA list in the D-198 entry in `DECISIONS.md`.
+   a. Take the next `build` item from the queue in `GOALS.md` (`node -e "const q=require('./tools/merge/queue.cjs');const {items}=q.parseQueue(require('fs').readFileSync('GOALS.md','utf8'));console.log(items)"`, then skip items whose issue is closed or whose `after:` issue is still open): deadlines inside 7 days first, then queue order. Only when the queue has no open `build` item, order `parity-ready` issues by `+1` count, highest first. Among equals, prefer the sport in or nearest its season. **WNBA** never gets Muse filings (it isn't a Stories sport): in a week with no ready filings, take the top gap from the WNBA list in the D-198 entry in `DECISIONS.md`.
    b. Before writing code, check current code, not docs (CLAUDE.md's own warning). The gap may already be closed. If it is, comment with the proof (URL, commit) and close.
    c. Build it by reusing the reference sport's components (`detailHeader`, the sport registry tables, `_BLG_SPORTS`, etc.), never by forking a template. Verify every field you read against a live response first. Write that response's shape into a test fixture.
 4. **Verify before the PR.**
    - `node --test tests/*.test.js`, `node tools/check-manifest.cjs`, `node tools/check-themes.cjs --strict`, `node tools/stories/build-index.cjs --check` all pass.
-   - A new js/css file is in **both** `index.html` and `sw.js` `STATIC_ASSETS`. Any shipped js/css change bumps `CACHE_NAME` in `sw.js`; re-check `origin/main` for a newer number first.
+   - A new js/css file is in **both** `index.html` and `sw.js` `STATIC_ASSETS`. Never edit `CACHE_NAME`, any `?v=`, or a decision number. Write `D-NEXT` (or `D-NEXT-a`, `-b`) for a new decision; the merge steward stamps all of these right before it merges. It stamps only lines the PR adds, and never in `tests/` or `tools/merge/`.
    - New logic has a test that fails without the change (break it once and watch it fail).
    - A new path URL is in `_routes.json`. A new top-level file or folder is classified in `functions/_private-paths.cjs`.
    - Run the page locally if the environment allows. Say plainly which checks ran and which didn't.
    - CLAUDE.md is updated in the same commit when the change alters key files, routes or rules (its doc-sync rule).
 5. **Open the PR** from `parity/<issue#>-<short-name>`, titled `Parity: <sport> <feature> (#<issue>)`, body per the template below. Don't open it as a draft. Comment on the issue with the PR link.
-6. **After the owner merges** (seen on a later run): fetch the live page on sportstrata.cc and read what a reader sees. Then close the issue naming the commit, the live URL, and the story angles it unblocks. Never close on the merge alone.
+6. **After the PR merges** (by the steward or the owner) (seen on a later run): fetch the live page on sportstrata.cc and read what a reader sees. Then close the issue naming the commit, the live URL, and the story angles it unblocks. Never close on the merge alone.
 7. **Report** in the run's final message: what was triaged (counts per outcome, derived stats included), what was built or planned, checks run and not run, and how long the run took.
 
 ## Live-game windows (for the PR body)
@@ -70,7 +68,7 @@ Merging deploys the site. Fetch today's scoreboards directly from ESPN for every
 ## PR body template
 
 ```
-Refs #<issue>. (Never "Closes"/"Fixes": GitHub would close the issue on merge, before the live check in step 6.)
+Refs #<issue>. (Never "Closes"/"Fixes": GitHub would close the issue on merge, before the live check in step 6.) The steward ranks PRs by the `Refs #<issue>` issue's place in the queue, so the line is required.
 
 ### What a reader gets
 <the issue's "done", and whether this meets it>

@@ -1,0 +1,394 @@
+name: Merge Steward
+
+# Agent automation spec (2026-12-05). One agent PR per pass: pick by tier and
+# queue, merge main in, stamp version numbers and D-NEXT, run the tests on the
+# stamped code in a read-only job, walk a site PR's preview, record a
+# production baseline, merge, and hand off to post-deploy.yml.
+# PR code never runs in a job that holds a write token. No pull_request
+# trigger: that event runs the PR's own copy of this file.
+
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  workflow_run:
+    workflows: ['SportStrata CI']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: merge-steward
+  cancel-in-progress: false
+
+jobs:
+  decide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+      checks: read
+      statuses: read
+      actions: read
+    outputs:
+      land_pr: ${{ steps.d.outputs.land_pr }}
+      land_branch: ${{ steps.d.outputs.land_branch }}
+      land_sha: ${{ steps.d.outputs.land_sha }}
+      land_tier: ${{ steps.d.outputs.land_tier }}
+      land_auto: ${{ steps.d.outputs.land_auto }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - id: d
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/merge/steward.cjs decide
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plan
+          path: plan.json
+
+  housekeep:
+    needs: decide
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: actions/download-artifact@v4
+        with:
+          name: plan
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/merge/steward.cjs housekeep plan.json
+
+  stamp:
+    needs: decide
+    if: needs.decide.outputs.land_pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      outcome: ${{ steps.s.outputs.outcome }}
+      stamped_sha: ${{ steps.s.outputs.stamped_sha }}
+      version: ${{ steps.s.outputs.version }}
+      files: ${{ steps.s.outputs.files }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: main
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.decide.outputs.land_sha }}
+          path: pr
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      # GITHUB_TOKEN cannot push a commit that changes .github/workflows/, so a
+      # merge of main that brings a workflow change in goes back for a rebase.
+      - id: s
+        env:
+          HEAD_SHA: ${{ needs.decide.outputs.land_sha }}
+        run: |
+          cd pr
+          git config user.name 'github-actions[bot]'
+          git config user.email 'github-actions[bot]@users.noreply.github.com'
+          git fetch -q origin main
+          git -c merge.conflictstyle=merge merge --no-edit origin/main || true
+          set +e
+          out=$(node ../main/tools/merge/stamp.cjs . ../main)
+          code=$?
+          set -e
+          if [ "$code" = 3 ] || [ "$code" = 4 ]; then echo "outcome=needs-rebase" >> "$GITHUB_OUTPUT"; exit 0; fi
+          [ "$code" = 0 ] || exit "$code"
+          git add -A
+          git diff --cached --quiet || git commit -q -m "chore: stamp for merge [merge-steward]"
+          if git diff --name-only "$HEAD_SHA" HEAD | grep -q '^\.github/workflows/'; then echo "outcome=needs-rebase" >> "$GITHUB_OUTPUT"; exit 0; fi
+          echo "outcome=stamped" >> "$GITHUB_OUTPUT"
+          echo "stamped_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "version=$(printf '%s' "$out" | node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(0,'utf8')).version||''))")" >> "$GITHUB_OUTPUT"
+          echo "files=$(git diff --name-only origin/main...HEAD | paste -sd, -)" >> "$GITHUB_OUTPUT"
+          git bundle create ../stamped.bundle HEAD "^$HEAD_SHA" ^origin/main || git bundle create ../stamped.bundle HEAD
+      - if: steps.s.outputs.outcome == 'stamped'
+        uses: actions/upload-artifact@v4
+        with:
+          name: stamped
+          path: stamped.bundle
+
+  test:
+    needs: [decide, stamp]
+    if: needs.stamp.outputs.outcome == 'stamped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.decide.outputs.land_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: stamped
+          path: ${{ runner.temp }}
+      - env:
+          STAMPED: ${{ needs.stamp.outputs.stamped_sha }}
+        run: |
+          git fetch -q origin main
+          git fetch -q "$RUNNER_TEMP/stamped.bundle" HEAD
+          git checkout -q "$STAMPED"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: node --test tests/*.test.js
+      - run: node tools/check-manifest.cjs
+      - run: node tools/stories/build-index.cjs --check
+      - run: node tools/asset-version.cjs
+
+  conflict:
+    needs: [decide, stamp]
+    if: needs.stamp.outputs.outcome == 'needs-rebase'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.decide.outputs.land_pr }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/labels" -f 'labels[]=needs-rebase'
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body='Merge steward: main conflicts with this branch outside the version lines, or a decision number is duplicated, or main changed a workflow file since this branch was cut. Rebase on main (keep `D-NEXT`, leave versions alone) and push. The label comes off once the branch contains main.'
+
+  # The land is four jobs so the two that hold write tokens run only git, gh
+  # and tools/merge/ from main. checks.cjs spawns route-crawl and contract-check,
+  # which load tools/contracts/ (anytime tier), so it runs in read-only jobs.
+  push:
+    needs: [decide, stamp, test]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      statuses: write
+      pull-requests: write
+      issues: write
+    outputs:
+      stamped_sha: ${{ steps.p.outputs.stamped_sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.decide.outputs.land_sha }}
+          path: pr
+          fetch-depth: 0
+      - uses: actions/download-artifact@v4
+        with:
+          name: stamped
+          path: ${{ runner.temp }}
+      - name: Push the stamped head to the PR branch
+        id: p
+        env:
+          BRANCH: ${{ needs.decide.outputs.land_branch }}
+          HEAD_SHA: ${{ needs.decide.outputs.land_sha }}
+          STAMPED: ${{ needs.stamp.outputs.stamped_sha }}
+        run: |
+          cd pr
+          git fetch -q origin main
+          git fetch -q "$RUNNER_TEMP/stamped.bundle" HEAD
+          test "$(git rev-parse FETCH_HEAD)" = "$STAMPED"
+          git push --force-with-lease="refs/heads/$BRANCH:$HEAD_SHA" origin "$STAMPED:refs/heads/$BRANCH"
+          echo "stamped_sha=$STAMPED" >> "$GITHUB_OUTPUT"
+      # CI does not run on a GITHUB_TOKEN push, so the next pass reads this
+      # status as the stamped head's green check.
+      - name: Mark the stamped head tested
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAMPED: ${{ needs.stamp.outputs.stamped_sha }}
+        run: gh api -X POST "repos/$GITHUB_REPOSITORY/statuses/$STAMPED" -f state=success -f context=merge-steward/tested -f description="steward test job passed on the stamped head"
+      - name: Batch mode stops here
+        if: needs.decide.outputs.land_auto != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.decide.outputs.land_pr }}
+          TIER: ${{ needs.decide.outputs.land_tier }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/labels" -f 'labels[]=ready-to-merge'
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$PR/comments" -f body="Merge steward: stamped and tested ($TIER tier). Would merge; left for the owner because this tier isn't auto yet."
+
+  # Preview deploys sit behind Cloudflare Access; boot-check sends this service
+  # token as CF-Access headers. Without it the walk would only see the login
+  # redirect, so the step fails closed. Route-crawl is not run here (it has no
+  # Access headers); the production baseline covers it.
+  preview:
+    needs: [decide, stamp, test, push]
+    if: needs.decide.outputs.land_auto == 'true' && needs.decide.outputs.land_tier == 'site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      checks: read
+      statuses: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Preview walk (site tier)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STAMPED: ${{ needs.push.outputs.stamped_sha }}
+          CF_ACCESS_CLIENT_ID: ${{ secrets.CF_ACCESS_CLIENT_ID }}
+          CF_ACCESS_CLIENT_SECRET: ${{ secrets.CF_ACCESS_CLIENT_SECRET }}
+        run: |
+          if [ -z "$CF_ACCESS_CLIENT_ID" ] || [ -z "$CF_ACCESS_CLIENT_SECRET" ]; then echo "::error::Cloudflare Access service token secrets are not set; site tier cannot auto-merge"; exit 1; fi
+          url=$(node tools/merge/wait-deploy.cjs "$STAMPED" --timeout-min 20)
+          node tools/merge/boot-check.cjs "$url"
+
+  baseline:
+    needs: [decide, stamp, test, push, preview]
+    if: always() && needs.decide.outputs.land_auto == 'true' && needs.push.result == 'success' && (needs.preview.result == 'success' || needs.preview.result == 'skipped')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    outputs:
+      contracts: ${{ steps.base.outputs.contracts }}
+      baseline: ${{ steps.base.outputs.baseline }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright
+        run: |
+          npm install --no-save --no-package-lock playwright@1.48.2
+          npx playwright install --with-deps chromium
+      - name: Re-check the game window and pause flag
+        if: needs.decide.outputs.land_tier == 'site'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node -e "
+            const w = require('./tools/merge/windows.cjs');
+            w.readWindow(w.fetchJsonLive, Date.now(), require('./tools/merge/policy.json').gameLeadMinutes)
+              .then(v => { console.log(v.reason); process.exitCode = v.blocked ? 1 : 0; });"
+          n=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&labels=auto-revert" --jq '[.[] | select([.labels[].name] | index("revert-confirmed") | not)] | length')
+          test "$n" = 0
+      - name: Production baseline
+        id: base
+        env:
+          FILES: ${{ needs.stamp.outputs.files }}
+        run: |
+          ids=$(node -e "console.log(require('./tools/merge/checks.cjs').touchedContracts(process.env.FILES.split(',')).join(','))")
+          node tools/merge/checks.cjs https://sportstrata.cc --contracts "$ids" --json "$RUNNER_TEMP/baseline.json"
+          echo "contracts=$ids" >> "$GITHUB_OUTPUT"
+          echo "baseline=$(cat "$RUNNER_TEMP/baseline.json")" >> "$GITHUB_OUTPUT"
+
+  merge:
+    needs: [decide, stamp, test, push, preview, baseline]
+    if: always() && needs.baseline.result == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+      actions: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Merge
+        id: merge
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.decide.outputs.land_pr }}
+          STAMPED: ${{ needs.push.outputs.stamped_sha }}
+        # Same 405 "Base branch was modified" retry as story-automerge.yml.
+        run: |
+          for wait in 5 15 30 60 0; do
+            if out=$(gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$PR/merge" -f sha="$STAMPED" -f merge_method=merge 2>&1); then
+              sha=$(printf '%s' "$out" | node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(0,'utf8')).sha||''))")
+              [ -n "$sha" ] || { echo "::error::merge response had no sha"; exit 1; }
+              echo "merge_sha=$sha" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "$out"
+            if ! printf '%s' "$out" | grep -q 'Base branch was modified' || [ "$wait" = 0 ]; then exit 1; fi
+            sleep "$wait"
+          done
+      - name: Hand off to post-deploy
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGE_SHA: ${{ steps.merge.outputs.merge_sha }}
+          PR: ${{ needs.decide.outputs.land_pr }}
+          VERSION: ${{ needs.stamp.outputs.version }}
+          CONTRACTS: ${{ needs.baseline.outputs.contracts }}
+          BASELINE: ${{ needs.baseline.outputs.baseline }}
+        run: |
+          gh workflow run post-deploy.yml --ref main -f merge_sha="$MERGE_SHA" -f pr="$PR" \
+            -f version="$VERSION" -f contracts="$CONTRACTS" -f baseline="$BASELINE"
+      - name: Clear the error label
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.decide.outputs.land_pr }}
+        run: node tools/merge/steward.cjs ok "$PR"
+
+  report-failure:
+    needs: [decide, stamp, test, push, preview, baseline, merge]
+    if: failure() && needs.decide.outputs.land_pr != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ needs.decide.outputs.land_pr }}
+          MSG: "A steward job failed. Log: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+        run: node tools/merge/steward.cjs fail "$PR" "$MSG"

@@ -4518,3 +4518,29 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** The cap is a ceiling, not a quota: the desk still drafts zero when no angle holds up, so a quiet slate stays quiet. One run a day at 10:00 ET.
 
 **Measures.** Stories per day per sport against the cap, from the run log; days with zero stories in an in-season sport.
+
+## D-NEXT — Agent PRs merge themselves by risk tier, with a single auto-revert (2026-12-05)
+
+**Why.** Three things stalled the agents. The build lane deadlocked on #219: WIP was 1 and every PR conflicted with every other on the `sw.js` `CACHE_NAME`, the `index.html` `?v=` tags and the next D-number, so it sat open 17 days while the daily run spent its slot re-resolving them. Build runs ranked work by `[parity]` +1 counts, not by GOALS.md, and picked #117 over GOALS' #1, #167 (inferred from run logs). Red contract and audit signals were detected and reported, but nothing scheduled acted on them, so the owner did. Every merge waited on the owner.
+
+**Decision.** `tools/merge/` plus `merge-steward.yml` and `post-deploy.yml` (spec: `docs/superpowers/specs/2026-12-05-agent-automation-design.md`).
+- Merge authority: auto-merge with revert on regression. A protected list stays with the owner.
+- Fallback: `mode` in `tools/merge/policy.json` flips every lane to "owner approves a daily batch".
+- Timing: the `anytime` tier merges anytime. `site` code merges only outside live-game windows, read from the ESPN scoreboards, failing closed if one is unreadable.
+- Revert trigger: hard signals only (boot, route crawl, touched contracts), and only for checks that passed in the pre-merge baseline and fail after the merge. One revert per merge; a failure after the revert escalates to the owner instead of reverting again.
+- Version numbers: the steward stamps the asset version and `D-NEXT` right before merging, one PR at a time. Agents never write them.
+- Work order: the queue block in `GOALS.md`; a deadline inside 7 days jumps the line; +1 counts only break ties.
+- Red signals: a responder routine diagnoses and opens at most one fix PR per issue, three a day. The desk brief gains a "Needs you" list, and the steward @-mentions the owner for a revert or a deadline at risk.
+- Architecture: deterministic GitHub Actions merge. Claude routines only write PRs.
+- Rollout, one week per step, each started by the owner: batch mode, then auto for `anytime`, then auto for `site` with the revert live.
+
+**Changed during implementation.**
+- Preview deploys sit behind Cloudflare Access, so the preview walk runs `boot-check.cjs` only (not route-crawl), with a service token stored as the repo secrets `CF_ACCESS_CLIENT_ID` and `CF_ACCESS_CLIENT_SECRET`. `boot-check.cjs` sends them to same-origin requests only, and the step fails closed without them. Setting up the token is owner work before site tier can auto-merge.
+- The stamper replaces `D-NEXT` only on lines a PR adds, and never in `tests/` or `tools/merge/`.
+- A PR whose file list GitHub returned incomplete is classified protected.
+- A rename is classified by both its old and new path.
+- A responder PR that removes any contract line escalates, not only one that edits `paths` or `invariants`.
+
+**Rejected.** A Claude routine that merges (a nondeterministic gate, and `gh pr` is refused in the cloud sandbox). GitHub merge queue (believed to need an organization account, and it would not bump versions anyway). Claude Approvals as the gate (untested here; may replace the tier step later). Soft revert signals such as page views and Lighthouse (too noisy at the site's current traffic). A fixed calendar for game windows (it would block nearly every evening once NBA and NCAAB are both in season).
+
+**Owner setup.** Confirm branch protection lets workflows push to main as `sitemap-refresh.yml` does; approve creating the responder routine; commit the first queue block in GOALS.md; add the Access service token secrets. This PR is owner-merged, so replace `D-NEXT` here by hand with the next free number on `origin/main` after re-checking open PRs.
