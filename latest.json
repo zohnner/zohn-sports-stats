@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T20:00:57.780Z",
+  "ranAt": "2026-12-06T21:20:56.223Z",
   "dryRun": false,
-  "itemCount": 680,
+  "itemCount": 645,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|released|2026-12-06",
-      "firedAt": "2026-12-06T20:00:57.780Z",
+      "id": "aaron-rodgers|released|2026-12-06",
+      "firedAt": "2026-12-06T21:20:56.223Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
       "event": "released",
-      "headline": "von miller",
+      "headline": "Aaron Rodgers' NFL future looks bleak 1 week after Steelers release | See link below ⬇️ 📸 Mitch Stringer, IMAGN IMAGES via Reuters Connect - Facebook",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T19:40:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-06T21:00:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "von miller",
-          "url": "https://www.dallascowboys.com/news/von-miller-released-by-cowboys-ahead-of-matchup-vs-seahawks",
-          "at": "2026-12-06T19:40:00.000Z"
+          "title": "liam coen",
+          "url": "https://www.nfl.com/news/i-m-the-best-in-the-world-abdul-carter-puts-on-a-show-in-giants-upset-of-jaguars",
+          "at": "2026-12-06T21:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Cowboys CB Joey Porter Jr. Rips Steelers Facilities While Comparing to Dallas - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVzVGV25XUjFQT1lQNEE1M2RHU1hWQjBEc3ZtcWl6c2J3bjRRVkRyNDRHRnJ5ckVVRjRfT2FZVHNYWC04UGl2R2ZVaEFYbFpXcnZiNHN1YUJ0YmFXVTU0Ql96M3M4SFI3YXd4TmYwQjZ3d2wtUFd3MVJqV3k2QmVlX3ZPeVhoTUxNSUMtR3BVYWdOWnNObjM5LXJKb21iVk1tbTl4LUw0T1NIUXdmSGlYQmJR?oc=5",
-          "at": "2026-12-06T19:58:16.000Z"
+          "title": "Aaron Rodgers' NFL future looks bleak 1 week after Steelers release | See link below ⬇️ 📸 Mitch Stringer, IMAGN IMAGES via Reuters Connect - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTGJhYkU1aWhwQmhFZ1d0V3h0SnU4eUhjd1pONmFfQnNtdkxjZnFEN0VqdVRwLUo0czZGZ09MbmluWkxpdXdzWklpNVg3N1dwSkpKQVZDQ2FnWUdfTnpkMFRSeHBhMkxHOEl2ejdjaDBjN0I2OEtCSzcta0h0Z3A0aGVWajMyRzlBOTF5cVY0YkRud3Ewc2dwdG15QmpzZ1c1NmlpVWp0NnJCS3ZzYlBLYmYxQkJnN3ViX1ljMmJTSWNsVlR4YVRFWS1YRXp1ZGI1RnZWVlkxanpsUQ?oc=5",
+          "at": "2026-12-06T21:00:19.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys released",
-        "Dallas Cowboys locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers released",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
