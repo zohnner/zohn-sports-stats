@@ -820,6 +820,10 @@ async function _cfpFillRankChips() {
     });
 }
 
+// View state: the loaded data, season stats (filled in after first paint),
+// the round tab shown on narrow screens and the game picked for the matchup card.
+const _cfpUI = { d: null, stats: null, statsErr: false, round: 'r1', pick: null };
+
 function _cfpWhen(iso) {
     const d = new Date(iso || NaN);
     if (isNaN(d)) return '';
@@ -835,71 +839,307 @@ function _cfpRange(r) {
     return a === b ? a : `${a} – ${b}`;
 }
 
-function _cfpTeamRow(t, slot) {
+const _CFP_ROUNDS = [['r1', 'First round'], ['qf', 'Quarterfinals'], ['sf', 'Semifinals'], ['final', 'Championship']];
+
+function _cfpSlots(b) {
+    return [
+        ...b.r1.map((s, i) => [`r1-${i}`, s]), ...b.qf.map((s, i) => [`qf-${i}`, s]),
+        ...b.sf.map((s, i) => [`sf-${i}`, s]), ['final-0', b.final],
+    ];
+}
+
+function _cfpSlot(b, key) {
+    const hit = _cfpSlots(b).find(([k]) => k === key);
+    return hit ? hit[1] : null;
+}
+
+function _cfpDefaultPick(b) {
+    const slots = _cfpSlots(b);
+    const live = slots.find(([, s]) => s.state === 'in');
+    if (live) return live[0];
+    const next = slots.find(([, s]) => s.state === 'pre' && s.teams.every(t => !t.tbd));
+    return next ? next[0] : 'r1-0';
+}
+
+function _cfpTeamRow(t, slot, wide) {
     if (!t || t.tbd) {
-        return `<div class="cfp-team cfp-team--tbd">${t && t.seed ? `<span class="cfp-seed">${t.seed}</span>` : '<span class="cfp-seed"></span>'}<span class="cfp-name">${_escHtml((t && t.label) || 'TBD')}</span></div>`;
+        return `<div class="cfp-team cfp-team--tbd"><span class="cfp-seed">${t && t.seed ? t.seed : ''}</span><span class="cfp-name">${_escHtml(wide ? ((t && t.label) || 'TBD') : 'TBD')}</span></div>`;
     }
     const won = slot.winner && slot.winner.id === t.id;
     const lost = slot.winner && !won;
-    const score = slot.state !== 'pre' && t.score != null ? `<span class="cfp-score">${t.score}</span>` : '';
+    const right = slot.state !== 'pre' && t.score != null
+        ? `<span class="cfp-score">${t.score}</span>`
+        : `<span class="cfp-rec">${_escHtml(t.record || '')}</span>`;
     return `<div class="cfp-team${won ? ' cfp-team--won' : ''}${lost ? ' cfp-team--lost' : ''}"${t.color ? ` style="--tc:#${_escHtml(t.color)}"` : ''}>
         <span class="cfp-seed">${t.seed || ''}</span>
-        ${t.logo ? `<img class="cfp-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
-        <span class="cfp-name" title="${_escHtml(t.name || t.abbr)}">${_escHtml(t.name || t.abbr)}</span>${score}
+        ${t.logo ? `<img class="cfp-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : '<span class="cfp-logo"></span>'}
+        <span class="cfp-name" title="${_escHtml(t.name || t.abbr)}">${_escHtml(wide ? (t.name || t.abbr) : (t.abbr || t.name))}</span>${right}
     </div>`;
 }
 
-function _cfpGameCard(slot, where) {
-    const status = slot.state === 'in' ? `<span class="cfp-live">LIVE</span> ${_escHtml(slot.detail)}`
-        : slot.state === 'post' ? _escHtml(slot.detail || 'Final')
-        : _escHtml(_cfpWhen(slot.date));
-    const head = where || slot.bowl || slot.venue || '';
-    const link = slot.gameId && slot.teams.some(t => !t.tbd);
-    const tag = link ? 'button' : 'div';
-    return `<${tag} class="cfp-game${link ? ' cfp-game--link' : ''}"${link ? ` type="button" data-cfp-game="${_escHtml(slot.gameId)}"` : ''}>
-        ${head ? `<div class="cfp-game-where">${_escHtml(head)}</div>` : ''}
-        ${slot.teams.map(t => _cfpTeamRow(t, slot)).join('')}
-        ${status ? `<div class="cfp-game-status">${status}</div>` : ''}
-    </${tag}>`;
+function _cfpStatus(slot) {
+    if (slot.state === 'in') return `<span class="cfp-live">LIVE</span> ${_escHtml(slot.detail)}`;
+    if (slot.state === 'post') return _escHtml(slot.detail || 'Final');
+    return _escHtml(_cfpWhen(slot.date));
 }
 
-function _cfpBracketHtml(b) {
-    const col = (title, range, cards) => `<section class="cfp-col"><h3 class="cfp-col-title">${title}${range ? `<span>${_escHtml(range)}</span>` : ''}</h3>${cards}</section>`;
-    const r1 = b.r1.map(s => {
-        const host = s.teams[0] && !s.teams[0].tbd ? `At ${s.teams[0].name || s.teams[0].abbr}` : `At the ${s.seeds[0]} seed`;
-        return _cfpGameCard(s, s.venue ? `${host} · ${s.venue}` : host);
-    }).join('');
-    return `<div class="cfp-bracket">
-        ${col('First round', _cfpRange(b.dates.r1), r1)}
-        ${col('Quarterfinals', _cfpRange(b.dates.qf), b.qf.map(s => _cfpGameCard(s)).join(''))}
-        ${col('Semifinals', _cfpRange(b.dates.sf), b.sf.map(s => _cfpGameCard(s)).join(''))}
-        ${col('Championship', _cfpRange(b.dates.final), _cfpGameCard(b.final, b.final.venue))}
+function _cfpCard(key, slot, wide) {
+    const where = slot.bowl || slot.venue || (key.startsWith('r1') && slot.teams[0] && !slot.teams[0].tbd ? `At ${slot.teams[0].name || slot.teams[0].abbr}` : '');
+    const status = _cfpStatus(slot);
+    return `<button type="button" class="cfp-game${_cfpUI.pick === key ? ' cfp-game--picked' : ''}" data-cfp-pick="${key}" title="${_escHtml(where)}" aria-pressed="${_cfpUI.pick === key}">
+        ${wide && where ? `<span class="cfp-game-where">${_escHtml(where)}</span>` : ''}
+        ${slot.teams.map(t => _cfpTeamRow(t, slot, wide)).join('')}
+        <span class="cfp-game-status">${status || '&nbsp;'}</span>
+    </button>`;
+}
+
+// Desktop tree: the 1/4 half left to right, the 2/3 half right to left, the
+// title game in the middle. Connector lines are CSS pseudo-elements keyed to
+// these cell classes (css/components.css, CFP section).
+function _cfpTreeHtml(b) {
+    const cell = (key, slot, col, cls) => `<div class="cfp-cell ${cls}" style="grid-column:${col}">${_cfpCard(key, slot, false)}</div>`;
+    const head = (label, range, col) => `<div class="cfp-tree-head" style="grid-column:${col}">${label}${range ? `<span>${_escHtml(range)}</span>` : ''}</div>`;
+    const d = b.dates;
+    return `<div class="cfp-tree" role="group" aria-label="Playoff bracket">
+        ${head('First round', _cfpRange(d.r1), 1)}${head('Quarterfinals', _cfpRange(d.qf), 2)}${head('Semifinals', _cfpRange(d.sf), 3)}
+        ${head('Championship', _cfpRange(d.final), 4)}${head('Semifinals', '', 5)}${head('Quarterfinals', '', 6)}${head('First round', '', 7)}
+        ${cell('r1-0', b.r1[0], 1, 'cfp-r1 cfp-l cfp-top')}${cell('r1-1', b.r1[1], 1, 'cfp-r1 cfp-l cfp-bot')}
+        ${cell('qf-0', b.qf[0], 2, 'cfp-qf cfp-l cfp-top')}${cell('qf-1', b.qf[1], 2, 'cfp-qf cfp-l cfp-bot')}
+        ${cell('sf-0', b.sf[0], 3, 'cfp-sf cfp-l cfp-span')}
+        ${cell('final-0', b.final, 4, 'cfp-fin cfp-span')}
+        ${cell('sf-1', b.sf[1], 5, 'cfp-sf cfp-r cfp-span')}
+        ${cell('qf-2', b.qf[2], 6, 'cfp-qf cfp-r cfp-top')}${cell('qf-3', b.qf[3], 6, 'cfp-qf cfp-r cfp-bot')}
+        ${cell('r1-2', b.r1[2], 7, 'cfp-r1 cfp-r cfp-top')}${cell('r1-3', b.r1[3], 7, 'cfp-r1 cfp-r cfp-bot')}
     </div>`;
+}
+
+// Narrow screens: one round at a time.
+function _cfpRoundsHtml(b) {
+    const tabs = _CFP_ROUNDS.map(([r, label]) =>
+        `<button type="button" class="standings-tab${_cfpUI.round === r ? ' active' : ''}" data-cfp-round="${r}">${label}</button>`).join('');
+    const list = _cfpSlots(b).filter(([k]) => k.startsWith(_cfpUI.round + '-')).map(([k, s]) => _cfpCard(k, s, true)).join('');
+    const range = _cfpRange(b.dates[_cfpUI.round]);
+    return `<div class="cfp-rounds"><div class="standings-tabs cfp-round-tabs">${tabs}</div>
+        ${range ? `<p class="cfp-round-dates">${_escHtml(range)}</p>` : ''}<div class="cfp-round-list">${list}</div></div>`;
+}
+
+function _cfpStatOf(team, key) {
+    const s = team && !team.tbd && _cfpUI.stats ? _cfpUI.stats[team.abbr] : null;
+    if (!s) return null;
+    if (key === 'vsRankedPct') { const n = s.vsRanked.w + s.vsRanked.l; return n ? s.vsRanked.w / n : null; }
+    return s[key];
+}
+
+// Scale for a stat across the 12 playoff teams, so a bar means the same thing
+// in every matchup. Lower-is-better stats are inverted.
+function _cfpScale(teams, key, lowerBetter) {
+    const vals = teams.map(t => _cfpStatOf(t, key)).filter(v => v != null);
+    if (!vals.length) return () => null;
+    const lo = Math.min(...vals), hi = Math.max(...vals);
+    return (v) => {
+        if (v == null) return null;
+        const f = hi === lo ? 1 : (v - lo) / (hi - lo);
+        return 12 + 88 * (lowerBetter ? 1 - f : f);
+    };
+}
+
+const _CFP_STATS = [
+    { key: 'ppg', label: 'Points per game', fmt: v => v.toFixed(1) },
+    { key: 'oppg', label: 'Points allowed per game', fmt: v => v.toFixed(1), lower: true },
+    { key: 'margin', label: 'Scoring margin per game', fmt: v => (v > 0 ? '+' : '') + v.toFixed(1) },
+    { key: 'rating', label: 'SportStrata rating', fmt: v => (v > 0 ? '+' : '') + v.toFixed(1), ours: true },
+    { key: 'sosRank', label: 'Schedule strength', fmt: v => `No. ${v}`, lower: true, ours: true },
+    { key: 'vsRankedPct', label: 'Record vs ranked teams', fmt: (v, t) => { const r = _cfpUI.stats[t.abbr].vsRanked; return `${r.w}-${r.l}`; } },
+];
+
+function _cfpFieldTeams() {
+    const d = _cfpUI.d;
+    return d && d.proj ? d.proj.field.filter(e => e.team).map(e => e.team) : [];
+}
+
+function _cfpMatchupHtml(b) {
+    const slot = _cfpSlot(b, _cfpUI.pick);
+    if (!slot) return '';
+    const [ta, tb] = slot.teams;
+    const known = [ta, tb].filter(t => t && !t.tbd);
+    const rankOf = (t) => { const r = _cfpUI.d.ranking && _cfpUI.d.ranking.teams.find(x => x.id === t.id); return r ? r.rank : null; };
+    const side = (t, align) => {
+        if (!t || t.tbd) return `<div class="cfp-mu-team cfp-mu-team--${align} cfp-mu-team--tbd"><span class="cfp-mu-name">${_escHtml((t && t.label) || 'To be decided')}</span></div>`;
+        const rk = rankOf(t);
+        return `<div class="cfp-mu-team cfp-mu-team--${align}">
+            ${t.logo ? `<img class="cfp-mu-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
+            <div><span class="cfp-mu-name">${_escHtml(t.name || t.abbr)}</span>
+            <span class="cfp-mu-meta">${t.seed ? `Seed ${t.seed}` : ''}${t.record ? ` · ${_escHtml(t.record)}` : ''}${rk ? ` · Committee No. ${rk}` : ''}</span></div>
+        </div>`;
+    };
+    const colors = (t) => t && t.color ? { primary: '#' + t.color, secondary: t.alt ? '#' + t.alt : null } : null;
+    const pair = typeof _matchupTeamColors === 'function' ? _matchupTeamColors(colors(ta), colors(tb)) : {};
+    const ca = pair.away || 'var(--accent)', cb = pair.home || 'var(--text-secondary)';
+
+    let body;
+    if (_cfpUI.statsErr) body = '<p class="cfp-mu-note">Season stats couldn\'t load right now.</p>';
+    else if (!_cfpUI.stats) body = '<div class="skeleton-line" style="height:160px;border-radius:var(--radius)"></div><p class="cfp-mu-note">Loading season stats…</p>';
+    else {
+        const field = _cfpFieldTeams();
+        body = _CFP_STATS.map(st => {
+            const scale = _cfpScale(field.length ? field : known, st.key, st.lower);
+            const va = _cfpStatOf(ta, st.key), vb = _cfpStatOf(tb, st.key);
+            const lead = va != null && vb != null && va !== vb ? ((st.lower ? va < vb : va > vb) ? 'a' : 'b') : null;
+            const val = (v, t, who) => v == null ? '<span class="cfp-mu-val">—</span>' : `<span class="cfp-mu-val${lead === who ? ' cfp-mu-val--lead' : ''}">${_escHtml(st.fmt(v, t))}</span>`;
+            const bar = (v, c, dir) => { const w = scale(v); return `<span class="cfp-mu-track cfp-mu-track--${dir}">${w == null ? '' : `<span class="cfp-mu-bar" style="width:${w.toFixed(0)}%;background:${c}"></span>`}</span>`; };
+            return `<div class="cfp-mu-row">${val(va, ta, 'a')}${bar(va, ca, 'l')}<span class="cfp-mu-label">${st.label}${st.ours ? ' <abbr title="SportStrata\'s own number; see the note below">*</abbr>' : ''}</span>${bar(vb, cb, 'r')}${val(vb, tb, 'b')}</div>`;
+        }).join('');
+    }
+    const n = _cfpUI.stats ? _cfpUI.stats.ranked : 0;
+    const center = slot.gameId && known.length ? `<button type="button" class="nfl-offseason-btn nfl-offseason-btn--ghost" data-cfp-game="${_escHtml(slot.gameId)}">Game Center</button>` : '';
+    return `<section class="cfp-matchup" aria-live="polite">
+        <div class="cfp-mu-head">${side(ta, 'a')}<span class="cfp-mu-vs">${_escHtml(slot.bowl || (_cfpUI.pick === 'final-0' ? 'Championship' : 'vs'))}<small>${_cfpStatus(slot)}</small></span>${side(tb, 'b')}</div>
+        <div class="cfp-mu-body">${body}</div>
+        <div class="cfp-mu-foot"><p class="cfp-mu-note">Regular-season games including conference title games. Bars compare against all 12 playoff teams. * SportStrata rating: opponent-adjusted scoring margin, the same model as Power Rankings. Schedule strength: average rating of FBS opponents played, ranked of ${n} FBS teams. Ranked = ranked at kickoff. Source: ESPN results.</p>${center}</div>
+    </section>`;
+}
+
+function _cfpMove(t) {
+    if (!t || t.previous == null) return '';
+    if (t.previous === 0 || t.previous > 25) return '<span class="standings-streak--win">NEW</span>';
+    if (t.previous > t.rank) return `<span class="standings-streak--win">▲${t.previous - t.rank}</span>`;
+    if (t.previous < t.rank) return `<span class="standings-streak--loss">▼${t.rank - t.previous}</span>`;
+    return '';
 }
 
 function _cfpFieldHtml(proj) {
+    const field = proj.field.filter(e => e.team).map(e => e.team);
+    const margins = field.map(t => _cfpStatOf(t, 'margin')).filter(v => v != null);
+    const mMax = margins.length ? Math.max(...margins.map(Math.abs)) : 1;
+    const s = (t) => (_cfpUI.stats && t ? _cfpUI.stats[t.abbr] : null);
     const rows = proj.field.map(e => {
-        const t = e.team;
+        const t = e.team, st = s(t);
+        const m = st && st.margin != null ? st.margin : null;
+        const mBar = m == null ? '—' : `<span class="cfp-mbar"><span class="cfp-mbar-fill${m < 0 ? ' cfp-mbar-fill--neg' : ''}" style="width:${Math.max(4, Math.abs(m) / mMax * 100).toFixed(0)}%"></span><span class="cfp-mbar-val">${m > 0 ? '+' : ''}${m.toFixed(1)}</span></span>`;
+        const small = st ? `Rating ${st.rating > 0 ? '+' : ''}${st.rating.toFixed(1)} · Schedule No. ${st.sosRank ?? '—'} · ${st.vsRanked.w}-${st.vsRanked.l} vs ranked` : '';
         return `<tr class="standings-row">
             <td class="standings-rank-cell"><span class="standings-rank">${e.seed}</span></td>
             <td class="standings-team-cell">
                 ${t && t.logo ? `<img class="standings-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
                 <span class="standings-team-name">${t ? _escHtml(t.name || t.abbr) : '<em>To be decided</em>'}</span>
                 ${e.bye ? '<span class="cfp-chip cfp-chip--bye">Bye</span>' : ''}
-                <span class="cfp-why-sm">${_escHtml(e.reason)}</span>
+                <span class="cfp-why-line">${_escHtml(e.reason)}</span>
+                ${small ? `<span class="cfp-why-sm">${_escHtml(small)}</span>` : ''}
             </td>
+            <td class="standings-num cfp-col-wide">${t ? _escHtml((CFP.CONFS[t.confId] && CFP.CONFS[t.confId].name) || t.conf || '') : ''}</td>
             <td class="standings-num">${t ? _escHtml(t.record || '') : ''}</td>
-            <td class="standings-num">${e.rank != null ? e.rank : '—'}</td>
-            <td class="cfp-why">${_escHtml(e.reason)}</td>
+            <td class="standings-num">${e.rank != null ? `${e.rank} ${_cfpMove(t)}` : '—'}</td>
+            <td class="cfp-col-wide cfp-mcell">${mBar}</td>
+            <td class="standings-num cfp-col-wide">${st ? `${st.rating > 0 ? '+' : ''}${st.rating.toFixed(1)}` : '—'}</td>
+            <td class="standings-num cfp-col-wide">${st && st.sosRank ? st.sosRank : '—'}</td>
+            <td class="standings-num cfp-col-wide">${st ? `${st.vsRanked.w}-${st.vsRanked.l}` : '—'}</td>
         </tr>`;
     }).join('');
-    const list = (title, items) => items.length ? `<div class="cfp-list"><h3 class="cfp-col-title">${title}</h3><ol>${items.map(x => `<li><span class="cfp-list-rank">${x.rank}</span> ${_escHtml(x.team.name || x.team.abbr)} <span class="cfp-list-rec">${_escHtml(x.team.record || '')}</span></li>`).join('')}</ol></div>` : '';
     return `<h3 class="cfp-section-title">The field</h3>
         <div class="standings-table-wrap"><table class="standings-table gk-std cfp-field">
-            <thead><tr><th class="standings-th-rank">Seed</th><th class="standings-th-team">Team</th><th>Record</th><th title="Committee ranking">Rank</th><th class="cfp-th-why">How they get in</th></tr></thead>
+            <thead><tr><th class="standings-th-rank">Seed</th><th class="standings-th-team">Team · how they get in</th>
+            <th class="cfp-col-wide">Conf</th><th>Record</th><th title="Committee ranking and movement since last week">Rank</th>
+            <th class="cfp-col-wide cfp-th-margin" title="Average points scored minus allowed">Margin</th>
+            <th class="cfp-col-wide" title="SportStrata opponent-adjusted rating">Rating</th>
+            <th class="cfp-col-wide" title="Schedule strength rank among FBS teams (1 = hardest)">Sched.</th>
+            <th class="cfp-col-wide" title="Record against teams ranked at kickoff">vs Ranked</th></tr></thead>
             <tbody>${rows}</tbody>
-        </table></div>
-        <div class="cfp-lists">${list('First four out', proj.firstOut)}${list('Bumped by an automatic bid', proj.bumped)}</div>`;
+        </table></div>`;
+}
+
+// Committee ranks 9-16 around the line: who is in, who is out, who an
+// automatic bid pushed out.
+function _cfpBubbleHtml(d) {
+    if (!d.proj || !d.ranking) return '';
+    const fieldBy = new Map(d.proj.field.filter(e => e.team).map(e => [e.team.id, e]));
+    const bumped = new Set(d.proj.bumped.map(x => x.team.id));
+    const near = d.ranking.teams.filter(t => t.rank >= 9 && t.rank <= 16);
+    const chip = (t) => {
+        const e = fieldBy.get(t.id);
+        const kind = e ? 'in' : bumped.has(t.id) ? 'bumped' : 'out';
+        const label = e ? `In · seed ${e.seed}` : kind === 'bumped' ? 'Bumped by an auto bid' : 'Out';
+        return `<li class="cfp-bub cfp-bub--${kind}"${t.color ? ` style="--tc:#${_escHtml(t.color)}"` : ''}>
+            <span class="cfp-bub-rank">${t.rank}</span>
+            ${t.logo ? `<img class="cfp-logo" src="${_escHtml(t.logo)}" alt="" loading="lazy" data-hide-on-error>` : ''}
+            <span class="cfp-bub-name">${_escHtml(t.abbr || t.name)}</span>
+            <span class="cfp-bub-status">${label}</span>
+        </li>`;
+    };
+    const items = [];
+    near.forEach(t => { items.push(chip(t)); if (t.rank === 12) items.push('<li class="cfp-bub-cut" aria-hidden="true"><span>Top 12</span></li>'); });
+    const below = d.proj.field.filter(e => e.rank == null || e.rank > 16);
+    const belowText = below.map(e => e.team ? `${e.team.name} (${e.rank ? 'No. ' + e.rank : 'unranked'})` : 'the highest-ranked Group of Six team').join(', ');
+    return `<h3 class="cfp-section-title">On the bubble</h3>
+        <ol class="cfp-bubble">${items.join('')}</ol>
+        <p class="cfp-mu-note">Committee ranks 9 to 16. ${belowText ? `Also in from below this window by automatic bid: ${_escHtml(belowText)}.` : ''}</p>`;
+}
+
+function _cfpRender() {
+    const grid = document.getElementById('playersGrid');
+    const d = _cfpUI.d;
+    if (!grid || !d || AppState.currentView !== 'ncaaf-playoff') return;
+    const b = CFP.bracket(d.proj ? d.proj.field : null, d.games, d.format || CFP.FORMATS[2026]);
+    if (b.unplaced.length) Logger.warn('CFP games not placed', b.unplaced.map(g => g.id), 'NCAAF');
+    if (!_cfpUI.pick || !_cfpSlot(b, _cfpUI.pick)) _cfpUI.pick = _cfpDefaultPick(b);
+
+    const fieldIds = d.proj ? new Set(d.proj.field.filter(e => e.team).map(e => e.team.id)) : null;
+    const bracketTeams = [...b.r1, ...b.qf].flatMap(s => s.teams).filter(t => !t.tbd);
+    const showField = d.proj && (!d.live || bracketTeams.every(t => fieldIds.has(t.id)));
+    const sub = d.live
+        ? 'Seeds and matchups as ESPN lists them. Scores update while games are live.'
+        : `The field the selection rules produce from the committee's ${_escHtml(d.proj.week)} ranking. The committee picks the real field, and this page switches to the official bracket once ESPN posts it.`;
+
+    grid.className = 'standings-container cfp-page';
+    grid.innerHTML = `
+        <div class="cfp-head">
+            <h2 class="cfp-title">College Football Playoff</h2>
+            <span class="cfp-mode cfp-mode--${d.live ? 'official' : 'proj'}">${d.live ? 'Official bracket' : 'Projection'}</span>
+        </div>
+        <p class="cfp-sub">${sub}</p>
+        ${!d.live && d.proj.pending.length ? d.proj.pending.map(n => `<p class="cfp-note">${_escHtml(n)}</p>`).join('') : ''}
+        <div id="cfpBracket">${_cfpTreeHtml(b)}${_cfpRoundsHtml(b)}</div>
+        <div id="cfpMatchup">${_cfpMatchupHtml(b)}</div>
+        ${showField ? _cfpBubbleHtml(d) + _cfpFieldHtml(d.proj) : ''}
+        <p class="cfp-legend">12 teams: the SEC, Big Ten, Big 12 and ACC champions, the highest-ranked Group of Six team, Notre Dame if it is ranked in the top 12, then at-large teams in committee order. Seeds follow the committee ranking; seeds 1-4 get first-round byes; automatic qualifiers ranked outside the top 12 are seeded last. No reseeding. Source: ESPN (committee ranking, conference title games, playoff schedule, season results).${freshnessHtml(fetchedAt('ncaaf/scoreboard'))}</p>`;
+
+    grid.onclick = (ev) => {
+        const pick = ev.target.closest('[data-cfp-pick]');
+        if (pick) {
+            _cfpUI.pick = pick.dataset.cfpPick;
+            grid.querySelectorAll('[data-cfp-pick]').forEach(el => {
+                const on = el.dataset.cfpPick === _cfpUI.pick;
+                el.classList.toggle('cfp-game--picked', on);
+                el.setAttribute('aria-pressed', String(on));
+            });
+            document.getElementById('cfpMatchup').innerHTML = _cfpMatchupHtml(b);
+            return;
+        }
+        const round = ev.target.closest('[data-cfp-round]');
+        if (round) {
+            _cfpUI.round = round.dataset.cfpRound;
+            const host = grid.querySelector('.cfp-rounds');
+            if (host) host.outerHTML = _cfpRoundsHtml(b);
+            return;
+        }
+        const game = ev.target.closest('[data-cfp-game]');
+        if (game) navigateTo('ncaaf-game-' + game.dataset.cfpGame);
+    };
+}
+
+// Season results → SportStrata ratings (the Power Rankings inputs, prior
+// blend included, so both pages show the same rating) → per-team stats.
+async function _cfpLoadStats() {
+    const cfg = typeof _PWR_SPORTS !== 'undefined' ? _PWR_SPORTS.ncaaf : null;
+    if (!cfg || typeof computeSRS !== 'function') throw new Error('power rankings not loaded');
+    const [games, meta, priorRatings] = await Promise.all([
+        cfg.fetchSeasonGames(), cfg.fetchTeamMeta(),
+        (typeof _prComputePriorRatings === 'function' ? _prComputePriorRatings(cfg) : Promise.resolve(new Map())).catch(() => new Map()),
+    ]);
+    const ratings = computeSRS(games, Object.keys(meta), {
+        marginCap: cfg.marginCap, homeAdvantage: cfg.homeAdvantage, recencyHalfLifeDays: cfg.recencyHalfLifeDays,
+        priorRatings, priorWeight: cfg.priorWeight || 0,
+    });
+    return CFP.teamStats(games, ratings);
 }
 
 async function displayNCAAFPlayoff({ fresh = false } = {}) {
@@ -923,28 +1163,12 @@ async function displayNCAAFPlayoff({ fresh = false } = {}) {
     }
     if (!d.live && !d.proj) { grid.innerHTML = _ncaafOffseasonState(); return; }
 
-    const fieldIds = d.proj ? new Set(d.proj.field.filter(e => e.team).map(e => e.team.id)) : null;
-    const b = CFP.bracket(d.proj ? d.proj.field : null, d.games, d.format || CFP.FORMATS[2026]);
-    if (b.unplaced.length) Logger.warn('CFP games not placed', b.unplaced.map(g => g.id), 'NCAAF');
-    const bracketTeams = [...b.r1, ...b.qf].flatMap(s => s.teams).filter(t => !t.tbd);
-    const fieldMatches = d.proj && bracketTeams.every(t => fieldIds.has(t.id));
-    const showField = d.proj && (!d.live || fieldMatches);
-
-    const sub = d.live
-        ? 'Seeds and matchups as ESPN lists them. Scores update while games are live.'
-        : `The field the selection rules produce from the committee's ${_escHtml(d.proj.week)} ranking. The committee picks the real field, and this page switches to the official bracket once ESPN posts it.`;
-    grid.className = 'standings-container cfp-page';
-    grid.innerHTML = `
-        <div class="cfp-head">
-            <h2 class="cfp-title">College Football Playoff</h2>
-            <span class="cfp-mode cfp-mode--${d.live ? 'official' : 'proj'}">${d.live ? 'Official bracket' : 'Projection'}</span>
-        </div>
-        <p class="cfp-sub">${sub}</p>
-        ${!d.live && d.proj.pending.length ? d.proj.pending.map(n => `<p class="cfp-note">${_escHtml(n)}</p>`).join('') : ''}
-        ${_cfpBracketHtml(b)}
-        ${showField ? _cfpFieldHtml(d.proj) : ''}
-        <p class="cfp-legend">12 teams: the SEC, Big Ten, Big 12 and ACC champions, the highest-ranked Group of Six team, Notre Dame if it is ranked in the top 12, then at-large teams in committee order. Seeds follow the committee ranking; seeds 1-4 get first-round byes. No reseeding. Source: ESPN (committee ranking, conference title games, playoff schedule).${freshnessHtml(fetchedAt('ncaaf/scoreboard'))}</p>`;
-    grid.querySelectorAll('[data-cfp-game]').forEach(el => el.addEventListener('click', () => navigateTo('ncaaf-game-' + el.dataset.cfpGame)));
+    _cfpUI.d = d;
+    _cfpRender();
+    if (_cfpUI.stats || _cfpUI.statsErr) return;
+    try { _cfpUI.stats = await _cfpLoadStats(); }
+    catch (err) { Logger.warn('CFP season stats failed', err, 'NCAAF'); _cfpUI.statsErr = true; }
+    _cfpRender();
 }
 
 // ── Standings + Teams (shared site.web.api conference tree) ────

@@ -4567,4 +4567,6 @@ Tests: `tests/gameKit.test.js`.
 
 **Unverified.** Live-bracket placement is tested against the real 2025 bracket; the 2026 games carry no teams until after selection.
 
+**Redesign (same day, owner request: the first version showed team names only, no visuals or statistics).** A mirrored bracket tree with connector lines (round tabs on narrow screens); a matchup card per game comparing points per game, points allowed, margin, SportStrata rating, schedule strength and record vs ranked teams as bars scaled across the 12 playoff teams; a bubble strip of committee ranks 9-16 around the top-12 line; a field table with conference, movement, margin bar, rating, schedule rank and vs-ranked record. Owner choice: raw stats plus our rating and schedule strength, labelled as ours, and no predicted winners. Ratings reuse the Power Rankings inputs and prior so the two pages agree; schedule strength is the mean rating of FBS opponents played (SRS returns no SOS). `CFP.teamStats`, tested on a hand-computed season.
+
 **Rejected.** Monte Carlo odds and a pick-every-game simulator this season (useful for one weekend). Re-implementing the rules at the edge (a second copy to keep in sync, and ESPN usually blocks Cloudflare anyway, D-176).

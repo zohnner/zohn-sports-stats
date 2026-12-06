@@ -5069,6 +5069,7 @@
 }
 
 /* ── College Football Playoff (js/ncaaf.js displayNCAAFPlayoff) ───────── */
+.cfp-page { --cfp-gap: var(--space-5); --cfp-line: var(--border-mid); }
 .cfp-head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
 .cfp-title { font-size: var(--text-2xl); font-weight: 700; margin: 0; }
 .cfp-mode {
@@ -5082,39 +5083,123 @@
     font-size: var(--text-sm); color: var(--text-secondary); margin: 0 0 var(--space-3);
     padding: var(--space-2) var(--space-3); border-left: 2px solid var(--accent); background: var(--bg-surface);
 }
-.cfp-bracket { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
-.cfp-col { display: flex; flex-direction: column; gap: var(--space-3); min-width: 0; }
-.cfp-col-title {
-    font-size: var(--text-xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase;
-    color: var(--text-muted); margin: 0; display: flex; justify-content: space-between; gap: var(--space-2);
+
+/* Bracket tree: 7 columns, the 1/4 half left, the 2/3 half mirrored right. */
+.cfp-tree {
+    display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: auto 1fr 1fr;
+    column-gap: var(--cfp-gap); margin-top: var(--space-2);
 }
-.cfp-col-title span { font-weight: 500; text-transform: none; letter-spacing: 0; }
+.cfp-tree-head {
+    grid-row: 1; font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label);
+    text-transform: uppercase; color: var(--text-muted); padding-bottom: var(--space-2); text-align: center;
+}
+.cfp-tree-head span { display: block; font-weight: 500; text-transform: none; letter-spacing: 0; }
+.cfp-cell { position: relative; display: flex; align-items: center; padding-block: var(--space-2); min-width: 0; }
+.cfp-top { grid-row: 2; }
+.cfp-bot { grid-row: 3; }
+.cfp-span { grid-row: 2 / 4; }
+.cfp-cell::before, .cfp-cell::after { content: ''; position: absolute; border: 0 solid var(--cfp-line); pointer-events: none; }
+.cfp-r1.cfp-l::after { left: 100%; top: 50%; width: var(--cfp-gap); border-top-width: 1px; }
+.cfp-r1.cfp-r::after { right: 100%; top: 50%; width: var(--cfp-gap); border-top-width: 1px; }
+.cfp-qf.cfp-l::after { left: 100%; width: calc(var(--cfp-gap) / 2); border-right-width: 1px; }
+.cfp-qf.cfp-r::after { right: 100%; width: calc(var(--cfp-gap) / 2); border-left-width: 1px; }
+.cfp-qf.cfp-top::after { top: 50%; height: 50%; border-top-width: 1px; }
+.cfp-qf.cfp-bot::after { top: 0; height: 50%; border-bottom-width: 1px; }
+.cfp-sf.cfp-l::before { right: 100%; top: 50%; width: calc(var(--cfp-gap) / 2); border-top-width: 1px; }
+.cfp-sf.cfp-r::before { left: 100%; top: 50%; width: calc(var(--cfp-gap) / 2); border-top-width: 1px; }
+.cfp-sf.cfp-l::after { left: 100%; top: 50%; width: var(--cfp-gap); border-top-width: 1px; }
+.cfp-sf.cfp-r::after { right: 100%; top: 50%; width: var(--cfp-gap); border-top-width: 1px; }
+.cfp-fin .cfp-game { border-color: var(--accent-border); }
+
 .cfp-game {
-    display: block; width: 100%; text-align: left; font: inherit; color: inherit;
+    display: block; width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer;
     background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius);
-    padding: var(--space-2) var(--space-3);
+    padding: var(--space-1) var(--space-2);
 }
-.cfp-game--link { cursor: pointer; }
-.cfp-game--link:hover, .cfp-game--link:focus-visible { background: var(--bg-card-hover); border-color: var(--border-mid); }
-.cfp-game-where { font-size: var(--text-2xs); color: var(--text-muted); margin-bottom: var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.cfp-game-status { font-size: var(--text-2xs); color: var(--text-muted); margin-top: var(--space-1); }
+.cfp-game:hover, .cfp-game:focus-visible { background: var(--bg-card-hover); border-color: var(--border-mid); }
+.cfp-game--picked, .cfp-game--picked:hover { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.cfp-game-where { display: block; font-size: var(--text-2xs); color: var(--text-muted); margin-bottom: var(--space-1); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cfp-game-status { display: block; font-size: var(--text-2xs); color: var(--text-muted); margin-top: var(--space-0-5); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .cfp-live { color: var(--color-live); font-weight: 700; }
 .cfp-team {
-    display: flex; align-items: center; gap: var(--space-2); min-height: 28px;
-    border-left: 3px solid var(--tc, transparent); padding-left: var(--space-2); margin-left: calc(-1 * var(--space-2));
+    display: flex; align-items: center; gap: var(--space-1); min-height: 26px;
+    border-left: 3px solid var(--tc, transparent); padding-left: var(--space-1); margin-left: calc(-1 * var(--space-1));
 }
 .cfp-team--tbd { color: var(--text-muted); font-size: var(--text-xs); border-left-color: transparent; }
 .cfp-team--won .cfp-name, .cfp-team--won .cfp-score { font-weight: 700; color: var(--text-primary); }
-.cfp-team--lost { opacity: 0.6; }
-.cfp-seed { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); width: 1.4em; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
-.cfp-logo { width: 20px; height: 20px; object-fit: contain; flex: none; }
-.cfp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); }
+.cfp-team--lost { opacity: 0.55; }
+.cfp-seed { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--text-muted); width: 1.3em; text-align: right; flex: none; font-variant-numeric: tabular-nums; }
+.cfp-logo { width: 18px; height: 18px; object-fit: contain; flex: none; }
+.cfp-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-sm); font-weight: 600; }
 .cfp-score { font-family: var(--font-mono); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.cfp-rec { font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+/* Narrow screens: round tabs instead of the tree. */
+.cfp-rounds { display: none; }
+.cfp-round-dates { font-size: var(--text-xs); color: var(--text-muted); margin: var(--space-2) 0; }
+.cfp-round-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); }
+.cfp-round-list .cfp-game { padding: var(--space-2) var(--space-3); }
+
+/* Matchup card */
+.cfp-matchup {
+    margin-top: var(--space-5); background: var(--bg-card); border: 1px solid var(--border-default);
+    border-radius: var(--radius); padding: var(--space-4);
+}
+.cfp-mu-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--space-3); margin-bottom: var(--space-4); }
+.cfp-mu-team { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.cfp-mu-team--b { flex-direction: row-reverse; text-align: right; }
+.cfp-mu-team--tbd { color: var(--text-muted); font-size: var(--text-sm); }
+.cfp-mu-logo { width: 44px; height: 44px; object-fit: contain; flex: none; }
+.cfp-mu-name { display: block; font-size: var(--text-lg); font-weight: 700; }
+.cfp-mu-meta { display: block; font-size: var(--text-xs); color: var(--text-muted); }
+.cfp-mu-vs { text-align: center; font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); max-width: 14rem; }
+.cfp-mu-vs small { display: block; font-weight: 500; letter-spacing: 0; text-transform: none; margin-top: var(--space-1); }
+.cfp-mu-row {
+    display: grid; grid-template-columns: 4.5rem 1fr minmax(10rem, auto) 1fr 4.5rem;
+    align-items: center; gap: var(--space-3); padding-block: var(--space-2);
+    border-top: 1px solid var(--border-default);
+}
+.cfp-mu-row:first-child { border-top: 0; }
+.cfp-mu-val { font-family: var(--font-mono); font-size: var(--text-sm); color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.cfp-mu-row > .cfp-mu-val:first-child { text-align: right; }
+.cfp-mu-val--lead { color: var(--text-primary); font-weight: 700; }
+.cfp-mu-label { font-size: var(--text-xs); color: var(--text-secondary); text-align: center; }
+.cfp-mu-label abbr { text-decoration: none; color: var(--accent); }
+.cfp-mu-track { display: flex; height: 8px; border-radius: var(--radius-full); background: var(--bg-interactive); overflow: hidden; }
+.cfp-mu-track--l { justify-content: flex-end; }
+.cfp-mu-bar { display: block; height: 100%; border-radius: var(--radius-full); }
+.cfp-mu-foot { display: flex; align-items: flex-end; justify-content: space-between; gap: var(--space-4); margin-top: var(--space-3); }
+.cfp-mu-note { font-size: var(--text-2xs); color: var(--text-muted); margin: var(--space-2) 0 0; max-width: 80ch; }
+
+/* Bubble strip */
 .cfp-section-title { font-size: var(--text-lg); font-weight: 700; margin: var(--space-6) 0 var(--space-3); }
-.gk-std.cfp-field td.cfp-why { font-size: var(--text-xs); color: var(--text-secondary); text-align: left; }
-.gk-std.cfp-field thead th.cfp-th-why:not(.standings-th-rank) { width: auto; min-width: 16rem; text-align: left; }
-.cfp-legend { font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-4); max-width: 80ch; }
-.cfp-legend .ss-fresh { margin-left: 0.4em; }
+.cfp-bubble { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); align-items: stretch; }
+.cfp-bub {
+    display: grid; grid-template-columns: auto auto 1fr; grid-template-rows: auto auto; column-gap: var(--space-2);
+    align-items: center; min-width: 8.5rem; padding: var(--space-2) var(--space-3);
+    background: var(--bg-card); border: 1px solid var(--border-default); border-left: 3px solid var(--tc, var(--border-mid));
+    border-radius: var(--radius);
+}
+.cfp-bub-rank { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
+.cfp-bub-name { font-weight: 700; font-size: var(--text-sm); }
+.cfp-bub-status { grid-column: 1 / -1; font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; margin-top: var(--space-1); }
+.cfp-bub--in .cfp-bub-status { color: var(--accent); }
+.cfp-bub--bumped .cfp-bub-status { color: var(--color-loss); }
+.cfp-bub--out { opacity: 0.7; }
+.cfp-bub--out .cfp-bub-status { color: var(--text-muted); }
+.cfp-bub-cut { display: flex; align-items: center; padding-inline: var(--space-1); border-left: 2px dashed var(--border-strong); }
+.cfp-bub-cut span { font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; color: var(--text-muted); writing-mode: vertical-rl; transform: rotate(180deg); }
+
+/* Field table */
+.gk-std.cfp-field td.standings-team-cell { white-space: normal; min-width: 15rem; }
+.cfp-why-line { display: block; font-size: var(--text-2xs); color: var(--text-secondary); margin-top: var(--space-0-5); }
+.cfp-why-sm { display: none; }
+.gk-std.cfp-field thead th.cfp-th-margin:not(.standings-th-rank) { width: 9rem; }
+.cfp-mcell { min-width: 9rem; }
+.cfp-mbar { display: grid; grid-template-columns: 5rem auto; align-items: center; gap: var(--space-2); }
+.cfp-mbar-fill { display: block; height: 6px; border-radius: var(--radius-full); background: var(--color-win); }
+.cfp-mbar-fill--neg { background: var(--color-loss); }
+.cfp-mbar-val { font-family: var(--font-mono); font-size: var(--text-xs); font-variant-numeric: tabular-nums; }
 .cfp-chip {
     display: inline-block; font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label);
     text-transform: uppercase; padding: var(--space-0-5) var(--space-2); border-radius: var(--radius-full);
@@ -5124,22 +5209,29 @@ td > .cfp-chip { margin-left: 0; }
 .cfp-chip--bye { background: var(--accent-subtle); color: var(--accent); }
 .cfp-chip--in { background: var(--bg-interactive); color: var(--text-primary); }
 .cfp-chip--out { color: var(--text-muted); }
-.cfp-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); margin-top: var(--space-4); }
-.cfp-list ol { list-style: none; margin: var(--space-2) 0 0; padding: 0; }
-.cfp-list li { display: flex; gap: var(--space-2); align-items: baseline; font-size: var(--text-sm); padding: var(--space-1) 0; }
-.cfp-list-rank { font-family: var(--font-mono); color: var(--text-muted); width: 1.6em; text-align: right; }
-.cfp-list-rec { color: var(--text-muted); font-size: var(--text-xs); }
 .cfp-rank-link { margin: 0 0 var(--space-3); }
-@media (max-width: 900px) {
-    .cfp-bracket { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.cfp-legend { font-size: var(--text-xs); color: var(--text-muted); margin-top: var(--space-4); max-width: 80ch; }
+.cfp-legend .ss-fresh { margin-left: 0.4em; }
+
+@media (max-width: 1100px) {
+    .cfp-tree { display: none; }
+    .cfp-rounds { display: block; }
 }
-@media (max-width: 560px) {
-    .cfp-bracket { grid-template-columns: 1fr; }
-}
-.cfp-why-sm { display: none; }
-@media (max-width: 560px) {
-    .gk-std.cfp-field td.cfp-why, .gk-std.cfp-field thead th.cfp-th-why:not(.standings-th-rank) { display: none; }
-    .gk-std.cfp-field td.standings-team-cell { white-space: normal; }
+@media (max-width: 760px) {
+    .gk-std.cfp-field .cfp-col-wide { display: none; }
     .standings-table.cfp-field { min-width: 0; }
-    .cfp-why-sm { display: block; flex-basis: 100%; font-size: var(--text-2xs); color: var(--text-muted); white-space: normal; }
+    .gk-std.cfp-field td.standings-team-cell { min-width: 0; }
+    .cfp-why-sm { display: block; font-size: var(--text-2xs); color: var(--text-muted); margin-top: var(--space-0-5); }
+}
+@media (max-width: 560px) {
+    .cfp-mu-head { grid-template-columns: 1fr 1fr; }
+    .cfp-mu-vs { grid-column: 1 / -1; grid-row: 1; max-width: none; }
+    .cfp-mu-logo { width: 32px; height: 32px; }
+    .cfp-mu-name { font-size: var(--text-sm); }
+    .cfp-mu-row { grid-template-columns: 3.2rem 1fr 1fr 3.2rem; gap: var(--space-2); }
+    .cfp-mu-label { grid-column: 1 / -1; grid-row: 1; }
+    .cfp-mu-foot { flex-direction: column; align-items: stretch; }
+    .cfp-bub { min-width: calc(50% - var(--space-1)); }
+    .cfp-bub-cut { flex-basis: 100%; border-left: 0; border-top: 2px dashed var(--border-strong); padding: var(--space-1) 0 0; }
+    .cfp-bub-cut span { writing-mode: horizontal-tb; transform: none; }
 }

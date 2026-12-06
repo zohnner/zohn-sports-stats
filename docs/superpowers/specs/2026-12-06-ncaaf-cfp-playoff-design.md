@@ -78,3 +78,14 @@ New file means `index.html` + `sw.js` STATIC_ASSETS, `node tools/asset-version.c
 ## Out of scope
 
 Monte Carlo odds, pick-every-game simulator, bowl projections, CFP chips on team pages, 24-team format (until its rules are published).
+
+
+## Redesign (2026-12-06, owner-approved)
+
+The first version showed team names only. Owner-approved additions, with raw stats plus our own rating and schedule strength (labelled as ours) and no predicted winners:
+
+- Drawn bracket: 7-column tree, the 1/4 half left to right and the 2/3 half right to left with the title game in the middle, connector lines as CSS pseudo-elements; round tabs at 1100px and below.
+- Matchup card for the picked game (default: a live game, else the next scheduled one with both teams known): points per game, points allowed per game, margin per game, SportStrata rating, schedule-strength rank, record vs teams ranked at kickoff. Bars are scaled across the 12 playoff teams so they mean the same thing in every matchup. Game Center link when ESPN has the game and a team is known.
+- Bubble strip: committee ranks 9 to 16 with in / out / bumped-by-auto-bid status and a top-12 divider; auto bids from below the window named underneath.
+- Field table: conference, rank movement, margin bar, rating, schedule rank, vs-ranked record; on phones the stat columns fold into a line under the team.
+- Data: `CFP.teamStats(games, ratings)` over the season results Power Rankings already fetches; ratings from `computeSRS` with the Power Rankings inputs and prior so the pages agree. Stats load after first paint and never block the bracket.

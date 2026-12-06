@@ -62,6 +62,8 @@ const CFP = (() => {
                 name: t.location || t.nickname || t.displayName || '',
                 logo: t.logo || (t.logos && t.logos[0] && t.logos[0].href) || '',
                 color: t.color || '',
+                alt: t.alternateColor || '',
+                previous: Number.isFinite(x.previous) ? x.previous : null,
                 confId,
                 conf: x.conference || confName(confId),
                 record: x.recordSummary || '',
@@ -102,6 +104,7 @@ const CFP = (() => {
                     name: t.location || t.displayName || '',
                     logo: t.logo || '',
                     color: t.color || '',
+                    alt: t.alternateColor || '',
                     score: state === 'pre' || c.score == null || c.score === '' ? null : Number(c.score),
                     winner: !!c.winner,
                     seed: rank >= 1 && rank <= 25 ? rank : null,
@@ -251,5 +254,49 @@ const CFP = (() => {
         return { r1, qf, sf, final, unplaced, dates };
     }
 
-    return { FORMATS, CONFS, parseRanking, parseGames, hasField, isTitleGame, champions, project, bracket };
+    // Season stats per team from final games ({home, away, homeScore,
+    // awayScore, homeRank, awayRank}, ranks at kickoff) and computeSRS
+    // output. Scoring counts every game; schedule strength is the mean rating
+    // of rated (FBS) opponents only. Ranks run 1 = best among rated teams.
+    function teamStats(games, ratings) {
+        const rated = (ratings || []).filter(r => r.gamesPlayed > 0);
+        const out = { ranked: rated.length };
+        if (!rated.length) return out;
+        const rating = new Map(rated.map(r => [r.team, r.rating]));
+        const acc = new Map(rated.map(r => [r.team, { gp: 0, pf: 0, pa: 0, opp: [], w: 0, l: 0 }]));
+        const side = (team, pf, pa, oppTeam, oppRank) => {
+            const a = acc.get(team);
+            if (!a) return;
+            a.gp++; a.pf += pf; a.pa += pa;
+            if (rating.has(oppTeam)) a.opp.push(rating.get(oppTeam));
+            if (oppRank >= 1 && oppRank <= 25 && pf !== pa) pf > pa ? a.w++ : a.l++;
+        };
+        for (const g of games || []) {
+            const hs = Number(g.homeScore), as = Number(g.awayScore);
+            if (!Number.isFinite(hs) || !Number.isFinite(as)) continue;
+            side(g.home, hs, as, g.away, g.awayRank);
+            side(g.away, as, hs, g.home, g.homeRank);
+        }
+        const round = (x) => Math.round(x * 1000) / 1000;
+        for (const [team, a] of acc) {
+            out[team] = {
+                gp: a.gp,
+                ppg: a.gp ? a.pf / a.gp : null,
+                oppg: a.gp ? a.pa / a.gp : null,
+                margin: a.gp ? (a.pf - a.pa) / a.gp : null,
+                rating: rating.get(team),
+                sos: a.opp.length ? round(a.opp.reduce((s, x) => s + x, 0) / a.opp.length) : null,
+                vsRanked: { w: a.w, l: a.l },
+            };
+        }
+        const rankBy = (key, field) => {
+            const list = [...acc.keys()].filter(t => out[t][key] != null).sort((x, y) => out[y][key] - out[x][key]);
+            list.forEach((t, i) => { out[t][field] = i + 1; });
+        };
+        rankBy('rating', 'ratingRank');
+        rankBy('sos', 'sosRank');
+        return out;
+    }
+
+    return { FORMATS, CONFS, parseRanking, parseGames, hasField, isTitleGame, champions, project, bracket, teamStats };
 })();

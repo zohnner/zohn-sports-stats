@@ -187,3 +187,43 @@ test('bracket 2026 before selection: projected seeds fill slots, dates come from
     assert.equal(b.dates.r1.from, '2026-12-19T01:00Z');
     assert.equal(b.dates.final.from, '2027-01-26T00:30Z');
 });
+
+// Hand-computable season: A beat B 30-10 (B No. 5 at kickoff), lost to C
+// 14-21 (C No. 10), beat FCS team D 42-0; B beat C 20-17. D has no rating
+// (not in the FBS list), so it counts for scoring but not for SOS.
+const SEASON = [
+    { home: 'A', away: 'B', homeScore: 30, awayScore: 10, awayRank: 5 },
+    { home: 'C', away: 'A', homeScore: 21, awayScore: 14, homeRank: 10 },
+    { home: 'A', away: 'D', homeScore: 42, awayScore: 0 },
+    { home: 'B', away: 'C', homeScore: 20, awayScore: 17, homeRank: 5, awayRank: 10 },
+];
+const RATINGS = [{ team: 'A', rating: 10, gamesPlayed: 3 }, { team: 'B', rating: 2, gamesPlayed: 2 }, { team: 'C', rating: -4, gamesPlayed: 2 }];
+
+test('teamStats: per-game scoring, rating rank, schedule strength, record vs ranked', () => {
+    const s = C.teamStats(SEASON, RATINGS);
+    const r = (x) => Math.round(x * 100) / 100;
+    assert.equal(s.A.gp, 3);
+    assert.equal(r(s.A.ppg), 28.67);
+    assert.equal(r(s.A.oppg), 10.33);
+    assert.equal(r(s.A.margin), 18.33);
+    assert.equal(s.A.rating, 10);
+    eq([s.A.ratingRank, s.B.ratingRank, s.C.ratingRank], [1, 2, 3]);
+    eq([s.A.sos, s.B.sos, s.C.sos], [-1, 3, 6]);
+    eq([s.C.sosRank, s.B.sosRank, s.A.sosRank], [1, 2, 3]);
+    eq(s.A.vsRanked, { w: 1, l: 1 });
+    eq(s.B.vsRanked, { w: 1, l: 0 });
+    eq(s.C.vsRanked, { w: 0, l: 1 });
+    assert.equal(s.ranked, 3);
+    assert.equal(s.D, undefined);
+});
+
+test('teamStats: no games or no ratings yields an empty result, not a throw', () => {
+    eq(C.teamStats([], []), { ranked: 0 });
+    eq(C.teamStats(null, null), { ranked: 0 });
+});
+
+test('parseRanking keeps last week\'s rank for movement', () => {
+    const t = ranking26().teams;
+    assert.equal(t[5].abbr, 'MIA');
+    assert.equal(t[5].previous, 7);
+});
