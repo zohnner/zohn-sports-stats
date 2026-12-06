@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-06-malachi-toney-16-catches-acc-title-power-4-record",
+      "title": "Malachi Toney caught 16 passes in the ACC title game, a Power 4 record",
+      "dek": "That was 16 of Miami's 28 completions and 152 of its 222 passing yards; the rest of the roster caught 12 for 70.",
+      "date": "2026-12-06",
+      "season": 2026,
+      "week": 14,
+      "teams": [
+        "MIA",
+        "WAKE"
+      ],
+      "players": [
+        "5159175",
+        "5121169"
+      ],
+      "hero_stat": "16 catches, the most in any Power 4 conference championship game, per ESPN",
+      "url": "/ncaaf/stories/2026-12-06-malachi-toney-16-catches-acc-title-power-4-record",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-12-05-utah-big-12-title-from-33-14-down-dampier",
       "title": "Utah won the Big 12 from 33-14 down. Devon Dampier had all 5 of its TDs",
       "dek": "ESPN's win probability had the Utes at 1.8% late in the 3rd quarter; they scored the last 20 points and won 34-33.",

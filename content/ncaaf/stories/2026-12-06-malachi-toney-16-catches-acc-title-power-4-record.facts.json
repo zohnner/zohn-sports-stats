@@ -1,0 +1,136 @@
+{
+"facts": [
+{
+"key": "toney_rec",
+"value": 16,
+"label": "Malachi Toney receptions vs Wake Forest",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "toney_yds",
+"value": 152,
+"label": "Malachi Toney receiving yards vs Wake Forest",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "power4",
+"value": 4,
+"label": "Power Four conferences (ESPN: Toney's 16 catches are the most across any Power Four conference championship game in college football history)",
+"source": "https://www.espn.com/ncf/recap?gameId=401858318"
+},
+{
+"key": "mensah_cmp",
+"value": 28,
+"label": "Darian Mensah completions (28/32)",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "mia_pass_yds",
+"value": 222,
+"label": "Miami passing yards (Mensah 222)",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "share_cmp",
+"value": 57,
+"label": "derived: 16 of 28 completions = 57.1%",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "share_yds",
+"value": 68,
+"label": "derived: 152 of 222 passing yards = 68.5%, stated as 68%",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "rest_rec",
+"value": 12,
+"label": "derived: Miami receptions by players other than Toney, 28 - 16",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "rest_yds",
+"value": 70,
+"label": "derived: Miami receiving yards by players other than Toney, 222 - 152",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "wake_pts",
+"value": 34,
+"label": "Wake Forest final score",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "mia_pts",
+"value": 31,
+"label": "Miami final score; also the tied score (31-31) when Miami's first 4th-quarter drive began",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "q4_rec",
+"value": 8,
+"label": "derived: Toney catches in the 4th quarter, counted from drives.previous plays (play ids 401858318539 to 401858318663)",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "q4_yds",
+"value": 60,
+"label": "derived: Toney 4th-quarter receiving yards (16+2+7+4+0+5+13+13), from play-by-play statYardage",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "mia_q4",
+"value": 0,
+"label": "Miami 4th-quarter points (linescore 7/17/7/0)",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "q3",
+"value": 3,
+"label": "3rd quarter (period 3); also Toney's quarters before the 4th",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "drive_rec",
+"value": 6,
+"label": "derived: Toney catches on Miami's first 4th-quarter drive (12:56 to 5:52, ended on downs after a fake field goal); also the most catches by any other player in the game (Carlos Hernandez, 6)",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "fg_spot",
+"value": 18,
+"label": "Miami fake field goal attempt on 4th-and-5 at the Wake Forest 18 (ESPN game story)",
+"source": "https://www.espn.com/ncf/recap?gameId=401858318"
+},
+{
+"key": "last_drive_rec",
+"value": 2,
+"label": "derived: Toney catches on Miami's final drive (0:55, 0:29); also his catches in Q1 and in Q3",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "q2_rec",
+"value": 4,
+"label": "derived: Toney 2nd-quarter catches from play-by-play",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "q1",
+"value": 1,
+"label": "1st quarter label (Q1)",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "lopez_cmp",
+"value": 13,
+"label": "Gio Lopez completions (13/19); Wake Forest team completions",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+},
+{
+"key": "lopez_att",
+"value": 19,
+"label": "Gio Lopez attempts",
+"source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401858318"
+}
+]
+}
