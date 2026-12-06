@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T21:20:56.223Z",
+  "ranAt": "2026-12-06T21:40:55.494Z",
   "dryRun": false,
-  "itemCount": 645,
+  "itemCount": 684,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|released|2026-12-06",
-      "firedAt": "2026-12-06T21:20:56.223Z",
+      "id": "shedeur-sanders|remarks|2026-12-06",
+      "firedAt": "2026-12-06T21:40:55.494Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
+        "name": "Shedeur Sanders",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "Aaron Rodgers' NFL future looks bleak 1 week after Steelers release | See link below ⬇️ 📸 Mitch Stringer, IMAGN IMAGES via Reuters Connect - Facebook",
+      "event": "remarks",
+      "headline": "joe burrow",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T21:00:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-06T21:20:00.000Z",
+      "score": 31,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "liam coen",
-          "url": "https://www.nfl.com/news/i-m-the-best-in-the-world-abdul-carter-puts-on-a-show-in-giants-upset-of-jaguars",
-          "at": "2026-12-06T21:00:00.000Z"
+          "title": "joe burrow",
+          "url": "https://bleacherreport.com/articles/25542167-watch-joe-burrow-slam-helmet-trending-video-bengals-losing-shedeur-sanders-browns",
+          "at": "2026-12-06T21:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Aaron Rodgers' NFL future looks bleak 1 week after Steelers release | See link below ⬇️ 📸 Mitch Stringer, IMAGN IMAGES via Reuters Connect - Facebook",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPTGJhYkU1aWhwQmhFZ1d0V3h0SnU4eUhjd1pONmFfQnNtdkxjZnFEN0VqdVRwLUo0czZGZ09MbmluWkxpdXdzWklpNVg3N1dwSkpKQVZDQ2FnWUdfTnpkMFRSeHBhMkxHOEl2ejdjaDBjN0I2OEtCSzcta0h0Z3A0aGVWajMyRzlBOTF5cVY0YkRud3Ewc2dwdG15QmpzZ1c1NmlpVWp0NnJCS3ZzYlBLYmYxQkJnN3ViX1ljMmJTSWNsVlR4YVRFWS1YRXp1ZGI1RnZWVlkxanpsUQ?oc=5",
-          "at": "2026-12-06T21:00:19.000Z"
+          "title": "Cleveland's Shedeur Sanders era starts with statement win over Cincinnati Bengals to keep Browns in playoff hunt - wtol.com",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxORndSWG9jM0lFVVE3VmpvNVFJVXdPOHhhZWRQYzh2eVVGNXpLUlNRc0JCSV9yYnd1WlBVZ1ctVEtCTE1sdDFoTXZGM2NsUXJnQk5IVWtIVEVROGx1RTU1eWZheTc5LUdZakNfcDVLZE5IV0lNVGE2YllhOXdhZlNTS0JHenk0d0VFcXlXZ25EV1BxamFrZVBTVlY2Zi0wbEFVaG5XSFh2S0FsM2RLcEJITUwtczN0NnFKaWpEcElYMHhyZ2VELXg3REVJQUJocXZ5RWdTUFpoSUpFT1FMV04xR0x1Sm1CZjh2emFNSTV1VWtFclVmZGc?oc=5",
+          "at": "2026-12-06T21:23:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "A big Shedeur Sanders-led Browns win over Bengals comes with costly injury - Canton Repository",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQazAwNHBJVWZfWTZOVXNnOUxVbUl4YmVzSjNwZGJybUlRc0dXb1NjTUVVenZkdWNGR08yVGxiQThXZ2Q1QjdEQV9kSjI4X0JnVXE2T1JSb0xtQVAxTjU1OXl4Z0RjU1FYeEhaYUJXQ3JtS185bHZKdms2SHZYWndUYmcxdjRCcUp4dnhWbzU0SWZadjhBWUxFWUphdVdRblMtSTRfSC1NSEItMURVRXMzS056dWpZelpzeXc?oc=5",
+          "at": "2026-12-06T21:28:00.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers released",
-        "Aaron Rodgers locker room"
+        "Shedeur Sanders press conference",
+        "Shedeur Sanders remarks",
+        "Shedeur Sanders locker room"
       ]
     }
   ]
