@@ -2250,6 +2250,89 @@ const _NFL_DIVISIONS = {
     ARI:'NFC West', LAR:'NFC West', SF:'NFC West', SEA:'NFC West',
 };
 
+// Shared team Game Log (NBA, NCAAF). Splits an ESPN /teams/{id}/schedule
+// event list into the last `nRecent` finished games (newest first), the next
+// `nNext` unfinished ones (live included), and a newest-first log of
+// regular-season finals with margin and running record.
+function _espnTeamGames(events, teamId, nRecent = 5, nNext = 3) {
+    const rows = (events || []).map(ev => {
+        const comp = ev.competitions && ev.competitions[0];
+        if (!comp) return null;
+        const comps = comp.competitors || [];
+        const me = comps.find(c => String(c.id || (c.team && c.team.id)) === String(teamId));
+        const opp = comps.find(c => c !== me);
+        if (!me || !opp) return null;
+        const st = (comp.status && comp.status.type) || {};
+        const ot = opp.team || {};
+        const score = c => (c.score && c.score.value != null) ? Number(c.score.value) : null;
+        return {
+            id: ev.id, date: ev.date, isHome: me.homeAway === 'home',
+            oppAbbr: ot.abbreviation || '', oppName: ot.displayName || '',
+            oppLogo: (ot.logos && ot.logos[0] && ot.logos[0].href) || '',
+            done: !!st.completed, live: st.state === 'in',
+            reg: !ev.seasonType || ev.seasonType.type === 2,
+            my: score(me), opp: score(opp), won: me.winner === true,
+        };
+    }).filter(Boolean);
+    const t = r => (r.date ? new Date(r.date).getTime() : 0);
+    let w = 0, l = 0;
+    const log = rows.filter(r => r.done && r.reg && r.my != null && r.opp != null).sort((a, b) => t(a) - t(b)).map(r => {
+        if (r.won) w++; else l++;
+        return { ...r, margin: r.my - r.opp, record: `${w}-${l}` };
+    }).reverse();
+    return {
+        recent: rows.filter(r => r.done).sort((a, b) => t(b) - t(a)).slice(0, nRecent),
+        upcoming: rows.filter(r => !r.done).sort((a, b) => t(a) - t(b)).slice(0, nNext),
+        log,
+    };
+}
+
+// W-L, per-game points for/against/margin, and high/low points scored and
+// allowed over the newest `n` games of a newest-first log (n = null: season).
+function _teamSplit(log, n) {
+    const g = n == null ? log : log.slice(0, n);
+    if (!g.length) return null;
+    const sum = f => g.reduce((s, r) => s + f(r), 0);
+    const per = v => Math.round((v / g.length) * 10) / 10;
+    const w = g.filter(r => r.won).length;
+    const my = g.map(r => r.my), opp = g.map(r => r.opp);
+    return {
+        n: g.length, w, l: g.length - w, pf: per(sum(r => r.my)), pa: per(sum(r => r.opp)), margin: per(sum(r => r.margin)),
+        pfHi: Math.max(...my), pfLo: Math.min(...my), paHi: Math.max(...opp), paLo: Math.min(...opp),
+    };
+}
+
+const _teamSigned = v => (v > 0 ? '+' : v < 0 ? '\u2212' : '') + Math.abs(v).toFixed(Number.isInteger(v) ? 0 : 1);
+
+function _teamGameLogCard(log, { gamePrefix }) {
+    if (!log.length) return `<div class="stats-card" style="grid-column:1/-1"><h2 class="detail-section-title">Game Log</h2><div class="team-empty">No games played yet this season.</div></div>`;
+    const spans = [['Last 5', 5], ['Last 10', 10], ['Season', null]]
+        .filter(([, n]) => n == null || log.length > n)
+        .map(([label, n]) => [label, _teamSplit(log, n)]);
+    const splitRows = spans.map(([label, s]) => `<tr><td class="gl-l">${label}</td><td>${s.w}-${s.l}</td><td>${s.pf.toFixed(1)}</td><td>${s.pa.toFixed(1)}</td><td style="color:${s.margin >= 0 ? 'var(--color-win)' : 'var(--color-loss)'}">${_teamSigned(s.margin)}</td></tr>`).join('');
+    const season = _teamSplit(log, null);
+    const row = g => {
+        let day = '';
+        try { day = new Date(g.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (_) {}
+        return `<tr class="roster-row--clickable" role="button" tabindex="0" onclick="navigateTo('${_escHtml(gamePrefix + String(g.id))}')" onkeydown="if(event.key==='Enter')this.click()">
+            <td class="gl-l">${_escHtml(day)}</td>
+            <td class="gl-l">${g.isHome ? 'vs' : '@'} <span title="${_escHtml(g.oppName)}">${_escHtml(g.oppAbbr)}</span></td>
+            <td style="font-family:var(--font-mono)"><span class="${g.won ? 'gl-res--w' : 'gl-res--l'}">${g.won ? 'W' : 'L'}</span> ${g.my}-${g.opp}</td>
+            <td style="font-family:var(--font-mono)">${_teamSigned(g.margin)}</td>
+            <td>${g.record}</td></tr>`;
+    };
+    const table = rows => `<div class="table-wrapper" style="overflow-x:auto"><table class="stats-table gl-table gl-table--compact" style="white-space:nowrap"><thead><tr><th class="gl-l">Date</th><th class="gl-l">Opp</th><th>Result</th><th>Margin</th><th>Record</th></tr></thead><tbody>${rows.map(row).join('')}</tbody></table></div>`;
+    const SHOWN = 10;
+    const rest = log.length > SHOWN
+        ? `<details style="margin-top:0.5rem"><summary style="cursor:pointer;color:var(--text-secondary);font-size:var(--text-sm)">All ${log.length} games</summary>${table(log.slice(SHOWN))}</details>`
+        : '';
+    return `<div class="stats-card" style="grid-column:1/-1"><h2 class="detail-section-title">Game Log</h2>
+        <div class="table-wrapper" style="overflow-x:auto;margin-bottom:0.5rem"><table class="stats-table gl-table gl-table--compact" style="white-space:nowrap"><thead><tr><th></th><th>W-L</th><th title="Points per game">PF/G</th><th title="Points allowed per game">PA/G</th><th title="Average margin">Margin</th></tr></thead><tbody>${splitRows}</tbody></table></div>
+        <p class="detail-note" style="margin:0 0 0.75rem">Season high/low: scored <span style="font-family:var(--font-mono)">${season.pfHi}/${season.pfLo}</span> · allowed <span style="font-family:var(--font-mono)">${season.paHi}/${season.paLo}</span></p>
+        ${table(log.slice(0, SHOWN))}${rest}
+        <p class="detail-note" style="margin-top:0.5rem">Regular season, newest first. Margin is points scored minus points allowed.</p></div>`;
+}
+
 // Generic, sport-agnostic team landing page (P3-030). Feed it a normalized model
 // and NHL/NBA can reuse it; team color drives accents via the --team custom prop.
 function _renderTeamPage(m) {

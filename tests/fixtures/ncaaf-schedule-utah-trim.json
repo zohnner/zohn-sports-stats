@@ -1,0 +1,639 @@
+{
+ "_source": "site.web.api.espn.com college-football /teams/254/schedule (2026 regular season, fetched 2026-12-06) plus one 2025 seasontype=3 bowl event, trimmed",
+ "team": {
+  "id": "254",
+  "abbreviation": "UTAH"
+ },
+ "events": [
+  {
+   "id": "401856768",
+   "date": "2026-09-04T01:00Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 66
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "70",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 14
+       },
+       "team": {
+        "id": "70",
+        "abbreviation": "IDHO",
+        "displayName": "Idaho Vandals"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856670",
+   "date": "2026-09-13T02:30Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 43
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "8",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 10
+       },
+       "team": {
+        "id": "8",
+        "abbreviation": "ARK",
+        "displayName": "Arkansas Razorbacks"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856801",
+   "date": "2026-09-19T19:30Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 33
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "328",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 0
+       },
+       "team": {
+        "id": "328",
+        "abbreviation": "USU",
+        "displayName": "Utah State Aggies"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856816",
+   "date": "2026-09-26T19:30Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "66",
+       "homeAway": "home",
+       "winner": false,
+       "score": {
+        "value": 17
+       },
+       "team": {
+        "id": "66",
+        "abbreviation": "ISU",
+        "displayName": "Iowa State Cyclones"
+       }
+      },
+      {
+       "id": "254",
+       "homeAway": "away",
+       "winner": true,
+       "score": {
+        "value": 31
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856827",
+   "date": "2026-10-11T00:00Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 41
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "2305",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 24
+       },
+       "team": {
+        "id": "2305",
+        "abbreviation": "KU",
+        "displayName": "Kansas Jayhawks"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856833",
+   "date": "2026-10-18T02:15Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "38",
+       "homeAway": "home",
+       "winner": false,
+       "score": {
+        "value": 24
+       },
+       "team": {
+        "id": "38",
+        "abbreviation": "COLO",
+        "displayName": "Colorado Buffaloes"
+       }
+      },
+      {
+       "id": "254",
+       "homeAway": "away",
+       "winner": true,
+       "score": {
+        "value": 27
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856837",
+   "date": "2026-10-25T02:15Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 21
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "248",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 13
+       },
+       "team": {
+        "id": "248",
+        "abbreviation": "HOU",
+        "displayName": "Houston Cougars"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856848",
+   "date": "2026-10-31T19:45Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2132",
+       "homeAway": "home",
+       "winner": false,
+       "score": {
+        "value": 25
+       },
+       "team": {
+        "id": "2132",
+        "abbreviation": "CIN",
+        "displayName": "Cincinnati Bearcats"
+       }
+      },
+      {
+       "id": "254",
+       "homeAway": "away",
+       "winner": true,
+       "score": {
+        "value": 49
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856849",
+   "date": "2026-11-07T17:00Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 28
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "252",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 20
+       },
+       "team": {
+        "id": "252",
+        "abbreviation": "BYU",
+        "displayName": "BYU Cougars"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856864",
+   "date": "2026-11-15T03:30Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "12",
+       "homeAway": "home",
+       "winner": false,
+       "score": {
+        "value": 39
+       },
+       "team": {
+        "id": "12",
+        "abbreviation": "ARIZ",
+        "displayName": "Arizona Wildcats"
+       }
+      },
+      {
+       "id": "254",
+       "homeAway": "away",
+       "winner": true,
+       "score": {
+        "value": 40
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856872",
+   "date": "2026-11-22T02:00Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2628",
+       "homeAway": "home",
+       "winner": false,
+       "score": {
+        "value": 17
+       },
+       "team": {
+        "id": "2628",
+        "abbreviation": "TCU",
+        "displayName": "TCU Horned Frogs"
+       }
+      },
+      {
+       "id": "254",
+       "homeAway": "away",
+       "winner": true,
+       "score": {
+        "value": 38
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401856880",
+   "date": "2026-11-28T02:00Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 52
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "277",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 28
+       },
+       "team": {
+        "id": "277",
+        "abbreviation": "WVU",
+        "displayName": "West Virginia Mountaineers"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401869533",
+   "date": "2026-12-05T01:00Z",
+   "seasonType": {
+    "type": 2
+   },
+   "competitions": [
+    {
+     "status": {
+      "type": {
+       "completed": true,
+       "state": "post"
+      }
+     },
+     "competitors": [
+      {
+       "id": "254",
+       "homeAway": "home",
+       "winner": true,
+       "score": {
+        "value": 34
+       },
+       "team": {
+        "id": "254",
+        "abbreviation": "UTAH",
+        "displayName": "Utah Utes"
+       }
+      },
+      {
+       "id": "2641",
+       "homeAway": "away",
+       "winner": false,
+       "score": {
+        "value": 33
+       },
+       "team": {
+        "id": "2641",
+        "abbreviation": "TTU",
+        "displayName": "Texas Tech Red Raiders"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "postseasonEvent": {
+  "id": "401778331",
+  "date": "2025-12-31T20:30Z",
+  "seasonType": {
+   "type": 3
+  },
+  "competitions": [
+   {
+    "status": {
+     "type": {
+      "completed": true,
+      "state": "post"
+     }
+    },
+    "competitors": [
+     {
+      "id": "254",
+      "homeAway": "home",
+      "winner": true,
+      "score": {
+       "value": 44
+      },
+      "team": {
+       "id": "254",
+       "abbreviation": "UTAH",
+       "displayName": "Utah Utes"
+      }
+     },
+     {
+      "id": "158",
+      "homeAway": "away",
+      "winner": false,
+      "score": {
+       "value": 22
+      },
+      "team": {
+       "id": "158",
+       "abbreviation": "NEB",
+       "displayName": "Nebraska Cornhuskers"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}
