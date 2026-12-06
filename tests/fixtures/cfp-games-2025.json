@@ -1,0 +1,1049 @@
+{
+ "events": [
+  {
+   "id": "401779840",
+   "date": "2025-12-20T01:00Z",
+   "name": "Alabama Crimson Tide at Oklahoma Sooners",
+   "shortName": "ALA @ OU",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401779840",
+     "date": "2025-12-20T01:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Memorial Stadium (Norman, OK)",
+      "address": {
+       "city": "Norman",
+       "state": "OK",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "201",
+       "homeAway": "home",
+       "winner": false,
+       "score": "24",
+       "curatedRank": {
+        "current": 8
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "10-3"
+        }
+       ],
+       "team": {
+        "id": "201",
+        "abbreviation": "OU",
+        "location": "Oklahoma",
+        "displayName": "Oklahoma Sooners",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
+        "color": "990000"
+       }
+      },
+      {
+       "id": "333",
+       "homeAway": "away",
+       "winner": true,
+       "score": "34",
+       "curatedRank": {
+        "current": 9
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-3"
+        }
+       ],
+       "team": {
+        "id": "333",
+        "abbreviation": "ALA",
+        "location": "Alabama",
+        "displayName": "Alabama Crimson Tide",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
+        "color": "9e1b32"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401779843",
+   "date": "2025-12-21T00:30Z",
+   "name": "James Madison Dukes at Oregon Ducks",
+   "shortName": "JMU @ ORE",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401779843",
+     "date": "2025-12-21T00:30Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Autzen Stadium",
+      "address": {
+       "city": "Eugene",
+       "state": "OR",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2483",
+       "homeAway": "home",
+       "winner": true,
+       "score": "51",
+       "curatedRank": {
+        "current": 5
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-1"
+        }
+       ],
+       "team": {
+        "id": "2483",
+        "abbreviation": "ORE",
+        "location": "Oregon",
+        "displayName": "Oregon Ducks",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+        "color": "00934b"
+       }
+      },
+      {
+       "id": "256",
+       "homeAway": "away",
+       "winner": false,
+       "score": "34",
+       "curatedRank": {
+        "current": 12
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-2"
+        }
+       ],
+       "team": {
+        "id": "256",
+        "abbreviation": "JMU",
+        "location": "James Madison",
+        "displayName": "James Madison Dukes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
+        "color": "450084"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401779842",
+   "date": "2025-12-20T20:30Z",
+   "name": "Tulane Green Wave at Ole Miss Rebels",
+   "shortName": "TULN @ MISS",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401779842",
+     "date": "2025-12-20T20:30Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Vaught-Hemingway Stadium",
+      "address": {
+       "city": "Oxford",
+       "state": "MS",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "145",
+       "homeAway": "home",
+       "winner": true,
+       "score": "41",
+       "curatedRank": {
+        "current": 6
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-1"
+        }
+       ],
+       "team": {
+        "id": "145",
+        "abbreviation": "MISS",
+        "location": "Ole Miss",
+        "displayName": "Ole Miss Rebels",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+        "color": "13294b"
+       }
+      },
+      {
+       "id": "2655",
+       "homeAway": "away",
+       "winner": false,
+       "score": "10",
+       "curatedRank": {
+        "current": 11
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-3"
+        }
+       ],
+       "team": {
+        "id": "2655",
+        "abbreviation": "TULN",
+        "location": "Tulane",
+        "displayName": "Tulane Green Wave",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2655.png",
+        "color": "006747"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401779841",
+   "date": "2025-12-20T17:00Z",
+   "name": "Miami Hurricanes at Texas A&M Aggies",
+   "shortName": "MIA @ TA&M",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401779841",
+     "date": "2025-12-20T17:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Kyle Field",
+      "address": {
+       "city": "College Station",
+       "state": "TX",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "245",
+       "homeAway": "home",
+       "winner": false,
+       "score": "3",
+       "curatedRank": {
+        "current": 7
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "245",
+        "abbreviation": "TA&M",
+        "location": "Texas A&M",
+        "displayName": "Texas A&M Aggies",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png",
+        "color": "500000"
+       }
+      },
+      {
+       "id": "2390",
+       "homeAway": "away",
+       "winner": true,
+       "score": "10",
+       "curatedRank": {
+        "current": 10
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-2"
+        }
+       ],
+       "team": {
+        "id": "2390",
+        "abbreviation": "MIA",
+        "location": "Miami",
+        "displayName": "Miami Hurricanes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+        "color": "f47423"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401769070",
+   "date": "2026-01-01T00:30Z",
+   "name": "Miami Hurricanes at Ohio State Buckeyes",
+   "shortName": "MIA VS OSU",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401769070",
+     "date": "2026-01-01T00:30Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "AT&T Stadium",
+      "address": {
+       "city": "Arlington",
+       "state": "TX",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "194",
+       "homeAway": "home",
+       "winner": false,
+       "score": "14",
+       "curatedRank": {
+        "current": 2
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-2"
+        }
+       ],
+       "team": {
+        "id": "194",
+        "abbreviation": "OSU",
+        "location": "Ohio State",
+        "displayName": "Ohio State Buckeyes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+        "color": "ba0c2f"
+       }
+      },
+      {
+       "id": "2390",
+       "homeAway": "away",
+       "winner": true,
+       "score": "24",
+       "curatedRank": {
+        "current": 10
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-2"
+        }
+       ],
+       "team": {
+        "id": "2390",
+        "abbreviation": "MIA",
+        "location": "Miami",
+        "displayName": "Miami Hurricanes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+        "color": "f47423"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401769072",
+   "date": "2026-01-01T21:00Z",
+   "name": "Alabama Crimson Tide at Indiana Hoosiers",
+   "shortName": "ALA VS IU",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401769072",
+     "date": "2026-01-01T21:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Rose Bowl",
+      "address": {
+       "city": "Pasadena",
+       "state": "CA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "84",
+       "homeAway": "home",
+       "winner": true,
+       "score": "38",
+       "curatedRank": {
+        "current": 1
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "14-0"
+        }
+       ],
+       "team": {
+        "id": "84",
+        "abbreviation": "IU",
+        "location": "Indiana",
+        "displayName": "Indiana Hoosiers",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+        "color": "970310"
+       }
+      },
+      {
+       "id": "333",
+       "homeAway": "away",
+       "winner": false,
+       "score": "3",
+       "curatedRank": {
+        "current": 9
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-4"
+        }
+       ],
+       "team": {
+        "id": "333",
+        "abbreviation": "ALA",
+        "location": "Alabama",
+        "displayName": "Alabama Crimson Tide",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
+        "color": "9e1b32"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401769073",
+   "date": "2026-01-02T01:00Z",
+   "name": "Ole Miss Rebels at Georgia Bulldogs",
+   "shortName": "MISS VS UGA",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401769073",
+     "date": "2026-01-02T01:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Caesars Superdome",
+      "address": {
+       "city": "New Orleans",
+       "state": "LA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Allstate Sugar Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "61",
+       "homeAway": "home",
+       "winner": false,
+       "score": "34",
+       "curatedRank": {
+        "current": 3
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-2"
+        }
+       ],
+       "team": {
+        "id": "61",
+        "abbreviation": "UGA",
+        "location": "Georgia",
+        "displayName": "Georgia Bulldogs",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+        "color": "ba0c2f"
+       }
+      },
+      {
+       "id": "145",
+       "homeAway": "away",
+       "winner": true,
+       "score": "39",
+       "curatedRank": {
+        "current": 6
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "13-1"
+        }
+       ],
+       "team": {
+        "id": "145",
+        "abbreviation": "MISS",
+        "location": "Ole Miss",
+        "displayName": "Ole Miss Rebels",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+        "color": "13294b"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401769071",
+   "date": "2026-01-01T17:00Z",
+   "name": "Oregon Ducks at Texas Tech Red Raiders",
+   "shortName": "ORE VS TTU",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401769071",
+     "date": "2026-01-01T17:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Hard Rock Stadium",
+      "address": {
+       "city": "Miami Gardens",
+       "state": "FL",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Capital One Orange Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "2641",
+       "homeAway": "home",
+       "winner": false,
+       "score": "0",
+       "curatedRank": {
+        "current": 4
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-2"
+        }
+       ],
+       "team": {
+        "id": "2641",
+        "abbreviation": "TTU",
+        "location": "Texas Tech",
+        "displayName": "Texas Tech Red Raiders",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png",
+        "color": "da291c"
+       }
+      },
+      {
+       "id": "2483",
+       "homeAway": "away",
+       "winner": true,
+       "score": "23",
+       "curatedRank": {
+        "current": 5
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "13-1"
+        }
+       ],
+       "team": {
+        "id": "2483",
+        "abbreviation": "ORE",
+        "location": "Oregon",
+        "displayName": "Oregon Ducks",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+        "color": "00934b"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401769075",
+   "date": "2026-01-09T00:30Z",
+   "name": "Miami Hurricanes at Ole Miss Rebels",
+   "shortName": "MIA VS MISS",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401769075",
+     "date": "2026-01-09T00:30Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "State Farm Stadium",
+      "address": {
+       "city": "Glendale",
+       "state": "AZ",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Semifinal at the Vrbo Fiesta Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "145",
+       "homeAway": "home",
+       "winner": false,
+       "score": "27",
+       "curatedRank": {
+        "current": 6
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "13-2"
+        }
+       ],
+       "team": {
+        "id": "145",
+        "abbreviation": "MISS",
+        "location": "Ole Miss",
+        "displayName": "Ole Miss Rebels",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+        "color": "13294b"
+       }
+      },
+      {
+       "id": "2390",
+       "homeAway": "away",
+       "winner": true,
+       "score": "31",
+       "curatedRank": {
+        "current": 10
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "13-2"
+        }
+       ],
+       "team": {
+        "id": "2390",
+        "abbreviation": "MIA",
+        "location": "Miami",
+        "displayName": "Miami Hurricanes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+        "color": "f47423"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401769074",
+   "date": "2026-01-10T00:30Z",
+   "name": "Oregon Ducks at Indiana Hoosiers",
+   "shortName": "ORE VS IU",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401769074",
+     "date": "2026-01-10T00:30Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Mercedes-Benz Stadium",
+      "address": {
+       "city": "Atlanta",
+       "state": "GA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Semifinal at the Chick-fil-A Peach Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "84",
+       "homeAway": "home",
+       "winner": true,
+       "score": "56",
+       "curatedRank": {
+        "current": 1
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "15-0"
+        }
+       ],
+       "team": {
+        "id": "84",
+        "abbreviation": "IU",
+        "location": "Indiana",
+        "displayName": "Indiana Hoosiers",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+        "color": "970310"
+       }
+      },
+      {
+       "id": "2483",
+       "homeAway": "away",
+       "winner": false,
+       "score": "22",
+       "curatedRank": {
+        "current": 5
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "13-2"
+        }
+       ],
+       "team": {
+        "id": "2483",
+        "abbreviation": "ORE",
+        "location": "Oregon",
+        "displayName": "Oregon Ducks",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+        "color": "00934b"
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401769076",
+   "date": "2026-01-20T00:30Z",
+   "name": "Miami Hurricanes at Indiana Hoosiers",
+   "shortName": "MIA @ IU",
+   "status": {
+    "type": {
+     "state": "post",
+     "name": "STATUS_FINAL",
+     "completed": true,
+     "shortDetail": "Final"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401769076",
+     "date": "2026-01-20T00:30Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Hard Rock Stadium",
+      "address": {
+       "city": "Miami Gardens",
+       "state": "FL",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff National Championship Presented by AT&T"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "post",
+       "name": "STATUS_FINAL",
+       "shortDetail": "Final"
+      }
+     },
+     "competitors": [
+      {
+       "id": "84",
+       "homeAway": "home",
+       "winner": true,
+       "score": "27",
+       "curatedRank": {
+        "current": 1
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "16-0"
+        }
+       ],
+       "team": {
+        "id": "84",
+        "abbreviation": "IU",
+        "location": "Indiana",
+        "displayName": "Indiana Hoosiers",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+        "color": "970310"
+       }
+      },
+      {
+       "id": "2390",
+       "homeAway": "away",
+       "winner": false,
+       "score": "21",
+       "curatedRank": {
+        "current": 10
+       },
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "13-3"
+        }
+       ],
+       "team": {
+        "id": "2390",
+        "abbreviation": "MIA",
+        "location": "Miami",
+        "displayName": "Miami Hurricanes",
+        "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+        "color": "f47423"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

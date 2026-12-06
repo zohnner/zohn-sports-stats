@@ -1,0 +1,819 @@
+{
+ "events": [
+  {
+   "id": "401874295",
+   "date": "2026-12-19T01:00Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD @ TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "12/18 - 8:00 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874295",
+     "date": "2026-12-19T01:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "12/18 - 8:00 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874296",
+   "date": "2026-12-19T17:00Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD @ TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "12/19 - 12:00 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874296",
+     "date": "2026-12-19T17:00Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "12/19 - 12:00 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874297",
+   "date": "2026-12-19T20:30Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD @ TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "12/19 - 3:30 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874297",
+     "date": "2026-12-19T20:30Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "12/19 - 3:30 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874298",
+   "date": "2026-12-20T00:30Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD @ TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "12/19 - 7:30 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874298",
+     "date": "2026-12-20T00:30Z",
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff First Round Game"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "12/19 - 7:30 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874299",
+   "date": "2026-12-31T00:30Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD VS TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "12/30 - 7:30 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874299",
+     "date": "2026-12-31T00:30Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "State Farm Stadium",
+      "address": {
+       "city": "Glendale",
+       "state": "AZ",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Vrbo Fiesta Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "12/30 - 7:30 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874320",
+   "date": "2027-01-01T05:00Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD VS TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "TBD"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874320",
+     "date": "2027-01-01T05:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "AT&T Stadium",
+      "address": {
+       "city": "Arlington",
+       "state": "TX",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Goodyear Cotton Bowl Classic"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874321",
+   "date": "2027-01-01T05:00Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD VS TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "TBD"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874321",
+     "date": "2027-01-01T05:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Rose Bowl",
+      "address": {
+       "city": "Pasadena",
+       "state": "CA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Rose Bowl Presented by Prudential"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874342",
+   "date": "2027-01-01T05:00Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD VS TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "TBD"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874342",
+     "date": "2027-01-01T05:00Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Mercedes-Benz Stadium",
+      "address": {
+       "city": "Atlanta",
+       "state": "GA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Quarterfinal at the Chick-fil-A Peach Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "TBD"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874300",
+   "date": "2027-01-15T00:30Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD VS TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "1/14 - 7:30 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874300",
+     "date": "2027-01-15T00:30Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Hard Rock Stadium",
+      "address": {
+       "city": "Miami Gardens",
+       "state": "FL",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Semifinal at the Capital One Orange Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "1/14 - 7:30 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874301",
+   "date": "2027-01-16T00:30Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD VS TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "1/15 - 7:30 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874301",
+     "date": "2027-01-16T00:30Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Caesars Superdome",
+      "address": {
+       "city": "New Orleans",
+       "state": "LA",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff Semifinal at the Allstate Sugar Bowl"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "1/15 - 7:30 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "401874322",
+   "date": "2027-01-26T00:30Z",
+   "name": "TBD at TBD",
+   "shortName": "TBD VS TBD",
+   "status": {
+    "type": {
+     "state": "pre",
+     "name": "STATUS_SCHEDULED",
+     "completed": false,
+     "shortDetail": "1/25 - 7:30 PM EST"
+    }
+   },
+   "competitions": [
+    {
+     "id": "401874322",
+     "date": "2027-01-26T00:30Z",
+     "neutralSite": true,
+     "conferenceCompetition": false,
+     "venue": {
+      "fullName": "Allegiant Stadium",
+      "address": {
+       "city": "Las Vegas",
+       "state": "NV",
+       "country": "USA"
+      }
+     },
+     "notes": [
+      {
+       "type": "event",
+       "headline": "College Football Playoff National Championship Presented by AT&T"
+      }
+     ],
+     "status": {
+      "type": {
+       "state": "pre",
+       "name": "STATUS_SCHEDULED",
+       "shortDetail": "1/25 - 7:30 PM EST"
+      }
+     },
+     "competitors": [
+      {
+       "id": "-1",
+       "homeAway": "home",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-1",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      },
+      {
+       "id": "-2",
+       "homeAway": "away",
+       "score": "0",
+       "curatedRank": {
+        "current": 99
+       },
+       "records": [],
+       "team": {
+        "id": "-2",
+        "abbreviation": "TBD",
+        "location": "TBD",
+        "displayName": "TBD",
+        "logo": ""
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

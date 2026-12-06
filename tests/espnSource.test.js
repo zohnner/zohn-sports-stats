@@ -79,7 +79,7 @@ const scoreboard = (state = 'in') => ({
 const FIX = {
     standings: { children: [{ name: 'East', standings: { entries: [{ team: { displayName: 'Alpha State', abbreviation: 'ALP' }, stats: [{ name: 'wins', displayValue: '5' }, { name: 'losses', displayValue: '1' }] }] } }] },
     leaders: { season: 2026, categories: [{ key: 'pts', label: 'Points', unit: 'PPG', leaders: [{ id: '7', name: 'Pat Leader', team: 'NYL', value: '25.1' }] }] },
-    rankings: { rankings: [{ name: 'AP Top 25', shortName: 'AP Poll', ranks: [{ current: 1, team: { displayName: 'Alpha State' }, recordSummary: '5-0' }] }] },
+    rankings: { rankings: [{ name: 'AP Top 25', shortName: 'AP Poll', ranks: [{ current: 1, team: { displayName: 'Alpha State' }, recordSummary: '5-0' }] }, { name: 'Playoff Committee Rankings', ranks: [{ current: 1, team: { displayName: 'Alpha State' }, recordSummary: '5-0' }] }] },
     athlete: { found: true, season: 2027, bio: { name: 'Pat Player', pos: 'G', team: 'NYK' } },
     coreAthlete: { id: '9', fullName: 'Pat Player', position: { displayName: 'Quarterback' } },
     summary: {
@@ -256,6 +256,7 @@ const TEMPLATES = [
     ['functions/ncaaf/team/[id]/[[slug]].js', '/ncaaf/team/1', { id: '1' }],
     ['functions/nfl/index.js', '/nfl', {}, 'All 32 NFL Teams'],
     ['functions/nfl/pickem.js', '/nfl/pickem', {}, 'Blended Confidence Rankings', 'pickem'],
+    ['functions/ncaaf/playoff.js', '/ncaaf/playoff', {}, "The committee's top 12"],
 ];
 const MODES = ['live', 'http403', 'http502', 'nonJson', 'errorIn200', 'emptyShape', 'network', 'staleCopy', 'tooOldCopy', 'noCopy'];
 

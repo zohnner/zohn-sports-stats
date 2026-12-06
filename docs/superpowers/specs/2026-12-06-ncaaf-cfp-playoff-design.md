@@ -4,13 +4,13 @@ Date: 2026-12-06 (Selection Day). Owner-approved scope: a rules-based projection
 
 ## Why
 
-SportStrata has no CFP surface. The committee ranking is a third tab on Rankings, rendered like the AP poll, with no seeding, no reason a team is in, and no bracket. Competitors split into four groups: hand-picked projection articles (ESPN, CBS, Bleacher Report, Covers), "if the season ended today" brackets built from the committee ranking (playoffpicture.org), pick-every-game simulators (PFN, FantasyHQ, CFB Labs, A to Z Sports), and bracket makers (Albert Master, CFB Maniac, Brackify). Our angle is the house one: every seed traces to the committee ranking and a named rule, and once the field is set, a real bracket with live scores that links into the existing game viewer through the title game (Jan 19).
+SportStrata has no CFP surface. The committee ranking is a third tab on Rankings, rendered like the AP poll, with no seeding, no reason a team is in, and no bracket. Competitors split into four groups: hand-picked projection articles (ESPN, CBS, Bleacher Report, Covers), "if the season ended today" brackets built from the committee ranking (playoffpicture.org), pick-every-game simulators (PFN, FantasyHQ, CFB Labs, A to Z Sports), and bracket makers (Albert Master, CFB Maniac, Brackify). Our angle is the house one: every seed traces to the committee ranking and a named rule, and once the field is set, a real bracket with live scores that links into the existing game viewer through the title game (Jan 25, 2027).
 
 ## Verified facts this design rests on (2026-12-05/06)
 
 - **Format, 2026 season** (multiple outlets; no official CFP document found, so treat as inferred and re-check against collegefootballplayoff.com before merge): 12 teams. Automatic bids go to the SEC, Big Ten, Big 12 and ACC champions, plus the highest-ranked team from the American, Conference USA, MAC, Mountain West, Pac-12 and Sun Belt *whether or not it won its conference*. Notre Dame gets an automatic bid if it is ranked 12th or better. The remaining spots are at-large, filled in ranking order. Seeds follow the committee ranking exactly; seeds 1-4 get byes; first round is 5v12, 6v11, 7v10, 8v9 on campus at the higher seed; no reseeding. 2027 reportedly expands to 24 teams (rules not published).
 - **ESPN `/rankings`** (verified): the "Playoff Committee Rankings" poll has 25 entries, each with `team.id`, `team.abbreviation`, `conference` (a string: `SEC`, `Big 12`, `FBS Indep.` …), `team.groups.id`, `recordSummary`, and a `firstRoundBye` boolean (all false in Week 14).
-- **Conference title games** (verified): on the `groups=80` scoreboard each has `notes[0].headline` like `SEC Championship` / `Edward Jones Big 12 Championship`, a `winner` flag, and `state: post`. All ten were final by Dec 6: UGA (SEC), UTAH (Big 12), WAKE (ACC), IU (Big Ten), plus the six G6 leagues. The exact `week`/`seasontype` that returns them must be pinned in plan step 1 (the default scoreboard returned them while reporting `week.number: 14`; a `dates=` range returned HTTP 400).
+- **Conference title games** (verified): on the `groups=80` scoreboard each has `notes[0].headline` like `SEC Championship` / `Edward Jones Big 12 Championship`, a `winner` flag, and `state: post`. All ten were final by Dec 6: UGA (SEC), UTAH (Big 12), WAKE (ACC), IU (Big Ten), plus the six G6 leagues. Championship week is not fixed (week 14 in 2026, week 15 in 2025), so the loader reads the last two regular-season weeks from ESPN's calendar. ESPN sends `conferenceCompetition: false` on title games, so they are matched by headline.
 - **CFP games** (verified on the 2025 season): `seasontype=3&week=999&dates=<season>&groups=80` returns all 11 games. Each has `notes[0].headline` naming the round and bowl ("College Football Playoff Quarterfinal at the Rose Bowl…"), and competitor `curatedRank.current` equals the seed (2025: JMU, committee #24, shows 12).
 - **Edge case already live:** no Group of Six team is in the Week 14 public Top 25.
 
@@ -34,7 +34,7 @@ Global `CFP`, loaded after `ncaaf.js`. Exports for tests via the same `module.ex
 ### 2. Data (in `js/ncaaf.js`)
 
 - `fetchNCAAFRankings` keeps `id` and `conference` on each rank entry (additive).
-- `fetchNCAAFTitleGames(season)` — the championship-week scoreboard (param pinned in step 1), cached SHORT in December, DAILY after.
+- `_cfpTitleGames(season, calendar)` — the last two regular-season weeks from ESPN's calendar, newest first, kept to title games (`CFP.isTitleGame`); memory-only cache.
 - `fetchNCAAFPlayoffGames(season)` — `fetchNCAAFScoreboard({ seasontype: 3, week: 999, season })`; the mapper gains `headline` and `seed` (additive).
 - All through `espnNCAAFFetch`, so the D-176 browser fallback applies.
 

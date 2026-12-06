@@ -112,6 +112,43 @@ module.exports = {
                     if (!ap) return 'no AP poll in the response';
                     return (ap.ranks || []).length === 25 ? null : `AP poll has ${(ap.ranks || []).length} teams`;
                 }, { severity: 'warn' }),
+                // js/cfpBracket.js parseRanking applies the playoff rules by
+                // team id and conference group id. No committee poll (spring,
+                // early fall) is not a failure.
+                L.predicate('committee poll entries carry team id and conference group id', data => {
+                    const cfp = (data?.rankings || []).find(r => /committee/i.test(r.name || ''));
+                    if (!cfp) return null;
+                    const bad = (cfp.ranks || []).filter(x => !x.team?.id || !(x.team?.groups?.id || x.conference));
+                    return bad.length ? `${bad.length} committee entries lack team.id or conference` : null;
+                }),
+            ],
+        },
+        {
+            id: 'ncaaf-cfp-games',
+            mirrors: 'js/ncaaf.js loadNCAAFPlayoffData; js/cfpBracket.js parseGames/bracket',
+            sources: [/\/api\/ncaaf\?path=\/scoreboard[^ ]*seasontype=3/],
+            // The season's games appear (teams TBD) around Selection Day; before
+            // that, check last season's real bracket so the shape stays covered.
+            route: c => `/api/ncaaf?path=/scoreboard&groups=80&seasontype=3&week=999&dates=${c.season == null ? 2025 : c.season}`,
+            paths: ['events[].id', 'events[].competitions[].notes[].headline', 'events[].competitions[].competitors[].team.id'],
+            invariants: [
+                L.predicate('playoff games each name their round', data => {
+                    const evs = data?.events || [];
+                    if (!evs.length) return null;
+                    const bad = evs.filter(e => !/College Football Playoff (First Round|Quarterfinal|Semifinal|National Championship)/i
+                        .test(e.competitions?.[0]?.notes?.[0]?.headline || ''));
+                    return bad.length ? `${bad.length} of ${evs.length} games have no CFP round headline` : null;
+                }),
+                L.predicate('a decided playoff team carries its seed as curatedRank 1-12', data => {
+                    const teams = (data?.events || []).flatMap(e => e.competitions?.[0]?.competitors || [])
+                        .filter(c => Number(c.team?.id) > 0);
+                    const bad = teams.filter(c => !(c.curatedRank?.current >= 1 && c.curatedRank.current <= 12));
+                    return bad.length ? `${bad.length} playoff teams without a 1-12 seed` : null;
+                }),
+                L.predicate('a full bracket has 11 games', data => {
+                    const n = (data?.events || []).length;
+                    return n === 0 || n === 11 ? null : `${n} playoff games (expected 11)`;
+                }, { severity: 'warn' }),
             ],
         },
         {
