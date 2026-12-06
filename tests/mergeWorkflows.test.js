@@ -38,6 +38,26 @@ test('planted fault: no write-token job runs non-protected tools', () => {
     assert.deepEqual(writers.sort(), ['merge', 'push', 'revert']);
 });
 
+// Code in a job can read that job's token (runners have passwordless sudo), so a
+// job that runs anytime-tier or PR code holds no write permission of any kind:
+// an issues: write token there could add revert-confirmed and lift the pause.
+test('planted fault: a job that runs contract or PR code holds no write permission at all', () => {
+    const runners = [];
+    for (const yml of [steward(), postDeploy()]) {
+        for (const [name, raw] of Object.entries(jobsOf(yml))) {
+            const body = raw.split('\n').filter(l => !/^\s*#/.test(l)).join('\n');
+            if (!NON_PROTECTED_TOOLS.test(body) && !/node --test/.test(body)) continue;
+            runners.push(name);
+            assert.doesNotMatch(body, /:\s*write/, `${name} runs repo code with a write token`);
+        }
+    }
+    for (const name of ['test', 'preview', 'baseline', 'verify', 'confirm']) assert.ok(runners.includes(name), name);
+    const p = jobsOf(postDeploy());
+    assert.match(p['confirm-report'], /labels\[\]=revert-confirmed/);
+    assert.doesNotMatch(p['confirm-report'], /actions\/checkout|node /, 'the report job runs no repo code');
+    assert.doesNotMatch(p['deploy-missing'], /actions\/checkout|node /, 'the report job runs no repo code');
+});
+
 test('the read-only checking jobs never persist git credentials', () => {
     const s = jobsOf(steward()), p = jobsOf(postDeploy());
     for (const [name, body] of [['preview', s.preview], ['baseline', s.baseline], ['verify', p.verify], ['confirm', p.confirm]]) {
@@ -103,6 +123,6 @@ test('planted fault: a failed post-deploy pauses site merges', () => {
     assert.match(esc, /if: failure\(\)/);
     assert.match(esc, /labels\[\]=auto-revert/);
     assert.match(esc, /@\$GITHUB_REPOSITORY_OWNER/);
-    assert.match(jobsOf(yml).verify, /not live in 20 minutes[\s\S]*labels\[\]=auto-revert/);
+    assert.match(jobsOf(yml)['deploy-missing'], /not live in 20 minutes[\s\S]*labels\[\]=auto-revert/);
     assert.match(jobsOf(yml).revert, /could not be pushed[\s\S]*labels\[\]=auto-revert/);
 });

@@ -63,6 +63,17 @@ test('a ready-to-merge PR that fell behind main loses the label and is re-stampe
     assert.equal(acts[0].label, 'ready-to-merge');
 });
 
+test('planted fault: batch mode never holds two stamped PRs at once (they would share a version)', () => {
+    const batch = ctx({ policy: { ...loadPolicy(), mode: 'batch', autoTiers: [] } });
+    const acts = decide([pr(1, { labels: ['ready-to-merge'], current: true }), pr(2)], batch);
+    assert.deepEqual(types(acts), ['wait:2']);
+    assert.match(acts[0].reason, /#1/);
+    const mixed = ctx({ policy: autoPolicy(['anytime']) });
+    const held = pr(1, { labels: ['ready-to-merge'], current: true, files: [file('js/nba.js')] });
+    assert.deepEqual(types(decide([held, pr(2)], mixed)), ['land:2'], 'an auto merge still lands; the held PR is re-stamped after');
+    assert.deepEqual(types(decide([held, pr(3, { files: [file('js/mlb.js')] })], mixed)), ['wait:3']);
+});
+
 test('while post-deploy is still checking the last merge, nothing lands; the candidate waits', () => {
     const acts = decide([pr(1), pr(2, { body: 'Refs #167' })], ctx({ deployCheckRunning: true }));
     assert.deepEqual(acts, [{ type: 'wait', pr: 2, reason: 'previous merge still being checked' }]);

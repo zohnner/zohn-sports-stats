@@ -22,16 +22,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  # Only the revert job holds a write token, and it runs only git, gh and
-  # tools/merge/ from main: checks.cjs loads tools/contracts/ (anytime tier),
-  # so the checks run in the read-only verify and confirm jobs.
+  # checks.cjs loads tools/contracts/ (anytime tier), and code in a job can read
+  # that job's token (runners have sudo), so verify and confirm hold no write
+  # permission at all. Issue writes happen in deploy-missing, confirm-report and
+  # escalate, which run no repo code; the revert job runs only git, gh and
+  # tools/merge/ from main.
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
       contents: read
       checks: read
-      issues: write
     outputs:
       live: ${{ steps.deploy.outputs.live }}
       revert: ${{ steps.verdict.outputs.revert }}
@@ -53,12 +54,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ inputs.merge_sha }}
           VERSION: ${{ inputs.version }}
-          PR: ${{ inputs.pr }}
         run: |
           if ! node tools/merge/wait-deploy.cjs "$SHA" --timeout-min 20; then
-            gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="post-deploy: deploy of ${SHA:0:7} not live in 20 minutes" \
-              -f body="@$GITHUB_REPOSITORY_OWNER The merge of #$PR did not finish deploying. Nothing was checked and nothing was reverted. Site-code merges are paused until you add revert-confirmed." \
-              -f 'labels[]=auto-revert'
             echo "live=false" >> "$GITHUB_OUTPUT"; exit 0
           fi
           if [ -n "$VERSION" ]; then
@@ -82,6 +79,23 @@ jobs:
           echo "$v"
           echo "revert=$(printf '%s' "$v" | node -e "process.stdout.write(String(JSON.parse(require('fs').readFileSync(0,'utf8')).revert))")" >> "$GITHUB_OUTPUT"
           echo "regressions=$(printf '%s' "$v" | node -e "process.stdout.write(JSON.parse(require('fs').readFileSync(0,'utf8')).regressions.join(', '))")" >> "$GITHUB_OUTPUT"
+
+  deploy-missing:
+    needs: verify
+    if: needs.verify.outputs.live == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          SHA: ${{ inputs.merge_sha }}
+          PR: ${{ inputs.pr }}
+        run: |
+          gh api -X POST "repos/$GITHUB_REPOSITORY/issues" -f title="post-deploy: deploy of ${SHA:0:7} not live in 20 minutes" \
+            -f body="@$GITHUB_REPOSITORY_OWNER The merge of #$PR did not finish deploying. Nothing was checked and nothing was reverted. Site-code merges are paused until you add revert-confirmed." \
+            -f 'labels[]=auto-revert'
 
   revert:
     needs: verify
@@ -145,7 +159,9 @@ jobs:
     permissions:
       contents: read
       checks: read
-      issues: write
+    outputs:
+      deployed: ${{ steps.deploy.outputs.deployed }}
+      verdict: ${{ steps.verdict.outputs.verdict }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -157,23 +173,47 @@ jobs:
       - run: |
           npm install --no-save --no-package-lock playwright@1.48.2
           npx playwright install --with-deps chromium
-      - name: Confirm the revert
+      - name: Wait for the revert deploy
+        id: deploy
         env:
           GH_TOKEN: ${{ github.token }}
-          BASELINE: ${{ inputs.baseline }}
-          CONTRACTS: ${{ inputs.contracts }}
-          ISSUE: ${{ needs.revert.outputs.issue }}
           REVERT_SHA: ${{ needs.revert.outputs.revert_sha }}
         run: |
-          printf '%s' "$BASELINE" > "$RUNNER_TEMP/baseline.json"
           if ! node tools/merge/wait-deploy.cjs "$REVERT_SHA" --timeout-min 20; then
+            echo "deployed=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          sleep 60
+          echo "deployed=true" >> "$GITHUB_OUTPUT"
+      - name: Hard checks after the revert
+        id: verdict
+        if: steps.deploy.outputs.deployed == 'true'
+        env:
+          BASELINE: ${{ inputs.baseline }}
+          CONTRACTS: ${{ inputs.contracts }}
+        run: |
+          printf '%s' "$BASELINE" > "$RUNNER_TEMP/baseline.json"
+          node tools/merge/checks.cjs https://sportstrata.cc --contracts "$CONTRACTS" --json "$RUNNER_TEMP/reverted.json"
+          echo "verdict=$(node tools/merge/compare.cjs confirm "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/reverted.json")" >> "$GITHUB_OUTPUT"
+
+  confirm-report:
+    needs: [revert, confirm]
+    if: needs.revert.outputs.revert_sha != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ needs.revert.outputs.issue }}
+          DEPLOYED: ${{ needs.confirm.outputs.deployed }}
+          VERDICT: ${{ needs.confirm.outputs.verdict }}
+        run: |
+          if [ "$DEPLOYED" != true ]; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body="@$GITHUB_REPOSITORY_OWNER the revert commit did not finish deploying within 20 minutes; site-code merges stay paused until you add revert-confirmed."
             exit 1
           fi
-          sleep 60
-          node tools/merge/checks.cjs https://sportstrata.cc --contracts "$CONTRACTS" --json "$RUNNER_TEMP/reverted.json"
-          verdict=$(node tools/merge/compare.cjs confirm "$RUNNER_TEMP/baseline.json" "$RUNNER_TEMP/reverted.json")
-          if [ "$verdict" = confirmed ]; then
+          if [ "$VERDICT" = confirmed ]; then
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/labels" -f 'labels[]=revert-confirmed'
             gh api -X POST "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -f body='Revert confirmed: the checks pass again and site-code merges resume. The responder works the fix from here.'
           else
@@ -184,7 +224,7 @@ jobs:
   # Any job above failing means the merge went unchecked or half-handled; the
   # auto-revert label pauses site merges until the owner looks.
   escalate:
-    needs: [verify, revert, confirm]
+    needs: [verify, deploy-missing, revert, confirm, confirm-report]
     if: failure()
     runs-on: ubuntu-latest
     timeout-minutes: 5

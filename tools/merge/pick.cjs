@@ -14,6 +14,7 @@ function linkedIssue(body) {
 function decide(prs, ctx) {
     const { policy, now, today, queueItems, paused, window, deployCheckRunning } = ctx;
     const actions = [], candidates = [];
+    let held = null;
     const agent = p => policy.branches.some(b => p.branch.startsWith(b));
     for (const p of prs) {
         if (!agent(p) || p.draft) continue;
@@ -28,7 +29,7 @@ function decide(prs, ctx) {
         if (tier === 'protected') { actions.push({ type: 'owner', pr: p.number, reasons }); continue; }
         const auto = policy.mode === 'auto' && policy.autoTiers.includes(tier);
         if (p.labels.includes('ready-to-merge')) {
-            if (p.current && !auto) continue;
+            if (p.current && !auto) { held = held || p.number; continue; }
             if (!p.current) actions.push({ type: 'unlabel', pr: p.number, label: 'ready-to-merge' });
         }
         if (tier === 'site' && paused) { actions.push({ type: 'wait', pr: p.number, reason: `site merges paused: open auto-revert #${paused}` }); continue; }
@@ -36,6 +37,11 @@ function decide(prs, ctx) {
         candidates.push({ p, tier, auto, r: rank(linkedIssue(p.body), queueItems, today) });
     }
     candidates.sort((a, b) => a.r - b.r || a.p.headDate - b.p.headDate);
+    // A second held PR would be stamped with the same version as the first.
+    if (held) {
+        for (const c of candidates.filter(c => !c.auto)) actions.push({ type: 'wait', pr: c.p.number, reason: `#${held} is ready to merge; merge it first` });
+        candidates.splice(0, candidates.length, ...candidates.filter(c => c.auto));
+    }
     if (candidates.length && deployCheckRunning) {
         actions.push({ type: 'wait', pr: candidates[0].p.number, reason: 'previous merge still being checked' });
     } else if (candidates.length) {
