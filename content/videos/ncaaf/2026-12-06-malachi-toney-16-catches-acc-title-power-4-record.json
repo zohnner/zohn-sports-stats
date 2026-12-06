@@ -1,0 +1,18 @@
+{
+  "story": "ncaaf/2026-12-06-malachi-toney-16-catches-acc-title-power-4-record",
+  "team": "MIA",
+  "teamName": "Miami Hurricanes",
+  "name": "Malachi Toney",
+  "caption": "Malachi Toney caught 16 passes for the Miami Hurricanes in the ACC title game, the most in any Power 4 title game per ESPN. Every other Miami receiver combined caught 12. Wake Forest still won 34-31.",
+  "hashtags": ["#MalachiToney", "#MiamiHurricanes", "#WakeForest", "#CollegeFootball"],
+  "beats": [
+    { "type": "hook", "text": "Miami's passing game was *one player*." },
+    { "type": "stat", "kicker": "Malachi Toney, ACC title game", "value": "16", "label": "catches, a Power 4 title-game record" },
+    { "type": "bars", "title": "Miami catches", "rows": [
+      { "label": "Malachi Toney", "value": 16, "hi": true },
+      { "label": "Everyone else", "value": 12 }
+    ] },
+    { "type": "text", "text": "8 came in the 4th quarter. Miami scored 0 points in it." },
+    { "type": "stat", "kicker": "Final", "value": "34-31", "label": "Wake Forest" }
+  ]
+}
