@@ -19,6 +19,7 @@
     <url><loc>https://sportstrata.cc/nfl/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/rankings</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/playoff</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/leaders</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/wnba/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -83,6 +84,7 @@
     <url><loc>https://sportstrata.cc/ncaaf/stories/2026-10-27-ranked-teams-road-losses-week-8</loc><lastmod>2026-10-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nba/stories</loc><lastmod>2026-12-06</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/nba/stories/2026-12-06-ausar-thompson-2-triple-doubles-after-0-in-195</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://sportstrata.cc/nba/stories/2026-12-06-kelel-ware-3-straight-double-doubles</loc><lastmod>2026-12-06</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nba/stories/2026-12-05-gafford-3-threes-after-0-in-7-seasons</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nba/stories/2026-12-05-wembanyama-7-forty-point-games-in-22</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nba/stories/2026-12-05-wiggins-18-in-4th-outscored-76ers</loc><lastmod>2026-12-05</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -455,16 +457,16 @@
     <url><loc>https://sportstrata.cc/ncaaf/team/2655/tulane-green-wave</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/team/2711/western-michigan-broncos</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/team/2751/wyoming-cowboys</loc><changefreq>weekly</changefreq><priority>0.6</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5219834</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5153708</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5085112</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5154962</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5121169</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5257815</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5219834</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5027925</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5085112</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5077226</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5226337</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5303953</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5300675</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5123219</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5257815</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5220739</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5152699</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5165011</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5219258</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -473,8 +475,8 @@
     <url><loc>https://sportstrata.cc/ncaaf/player/5079720</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5289510</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5225211</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5031157</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/4691315</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5229962</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5153074</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5301615</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5093334</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5224269</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
@@ -482,26 +484,25 @@
     <url><loc>https://sportstrata.cc/ncaaf/player/5302492</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5226853</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5156853</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5146811</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5158832</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5159964</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5300892</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5296381</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5152296</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5301349</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5156213</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/4878822</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/4869991</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/4685578</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/4899468</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/4870921</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/4685578</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5225902</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5079712</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5220473</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5079465</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5164332</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/4920163</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5156210</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/player/5442864</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/4914830</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
-    <url><loc>https://sportstrata.cc/ncaaf/player/5229962</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/4923226</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5085721</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/player/5223988</loc><changefreq>weekly</changefreq><priority>0.5</priority></url>
