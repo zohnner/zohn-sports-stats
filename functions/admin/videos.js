@@ -40,6 +40,7 @@ textarea{padding:var(--space-2) var(--space-3);min-height:6rem;width:100%}
 .tag{font-size:var(--text-2xs);font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:var(--radius);border:1px solid var(--border-mid);color:var(--text-secondary)}
 .tag--public{color:var(--color-win);border-color:currentColor}
 .tag--posted{color:var(--accent);border-color:currentColor}
+.tag--clip{color:var(--text-primary);border-color:var(--border-strong)}
 .meta{font-size:var(--text-xs);color:var(--text-muted)}
 .acts{display:flex;flex-wrap:wrap;gap:var(--space-1)}
 .acts .btn{min-height:34px;font-size:var(--text-xs)}
@@ -57,7 +58,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
 <body>
 <main>
 <h1>Video studio</h1>
-<p class="sub">Data videos rendered from published stories. Footage clips stay on your computer (tools/videos/cut-clip.cjs).</p>
+<p class="sub">Data videos rendered from published stories, plus QA-passed interview clips from the clip packets. Clips are dashboard-only: never on the site.</p>
 <p class="sub" id="usage"></p>
 
 <form id="login" class="row" style="margin-top:var(--space-6)">
@@ -159,7 +160,9 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
       var body = el('div', 'body');
       body.appendChild(el('div', 'title', v.title));
       var tags = el('div', 'tags');
-      tags.appendChild(el('span', 'tag' + (v.visibility === 'public' ? ' tag--public' : ''), v.visibility));
+      var isClip = v.kind === 'clip';
+      if (isClip) tags.appendChild(el('span', 'tag tag--clip', 'clip · dashboard only'));
+      else tags.appendChild(el('span', 'tag' + (v.visibility === 'public' ? ' tag--public' : ''), v.visibility));
       tags.appendChild(el('span', 'tag' + (v.status === 'posted' ? ' tag--posted' : ''), v.status));
       if (v.sport) tags.appendChild(el('span', 'tag', v.sport));
       body.appendChild(tags);
@@ -170,8 +173,8 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
       act('Download', function () { download([v]); }, 'btn--primary').disabled = !v.bytes;
       act('Copy caption', function () { copy(v.caption || v.title); });
       act(v.status === 'posted' ? 'Edit TikTok link' : 'Mark posted', function () { markPosted(v); });
-      act(v.visibility === 'public' ? 'Hide from site' : 'Show on site', function () { patch(v, { visibility: v.visibility === 'public' ? 'private' : 'public' }); });
-      if (v.visibility === 'public') { var a = el('a', 'btn', 'View page'); a.href = '/videos/' + v.id; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'inline-flex'; a.style.alignItems = 'center'; acts.appendChild(a); }
+      if (!isClip) act(v.visibility === 'public' ? 'Hide from site' : 'Show on site', function () { patch(v, { visibility: v.visibility === 'public' ? 'private' : 'public' }); });
+      if (!isClip && v.visibility === 'public') { var a = el('a', 'btn', 'View page'); a.href = '/videos/' + v.id; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'inline-flex'; a.style.alignItems = 'center'; acts.appendChild(a); }
       act(v.status === 'archived' ? 'Unarchive' : 'Archive', function () { patch(v, { status: v.status === 'archived' ? 'ready' : 'archived' }); });
       act('Delete', function () { if (confirm('Delete "' + v.title + '" for good?')) api('/' + v.id, { method: 'DELETE' }).then(jsonOrThrow).then(function () { selected.delete(v.id); load(); }).catch(function (e) { status(e.message, true); }); }, 'btn--danger');
       body.appendChild(acts);

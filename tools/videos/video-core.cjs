@@ -1,12 +1,15 @@
 // SportStrata video studio (D-225, storage D-226): rules shared by the
 // KV-backed admin API, the public /videos pages and the render/upload tools.
 //
-// Only data videos are stored: rendered by tools/videos/render-story.cjs from
-// a published story, so every number on screen comes from the story's own
-// frontmatter or charts, which passed the story number checker. Footage clips
-// (tools/videos/cut-clip.cjs) stay on the owner's computer and are never
-// uploaded: validateMeta refuses any other kind, and the public media route
-// checks isPublic again before serving a byte.
+// Two kinds are stored. Data videos are rendered by tools/videos/render-story.cjs
+// from a published story, so every number on screen comes from the story's own
+// frontmatter or charts, which passed the story number checker. Interview clips
+// (D-NEXT) are finals from the sportstrata-clips packet loop, uploaded only after
+// Muse's QA passes, so the owner can post them from the dashboard. A clip is
+// someone else's footage, so it is private, always: validateMeta refuses a
+// public clip, and isPublic, which every public route checks before serving a
+// byte, accepts data videos only. Ad hoc footage cuts (tools/videos/cut-clip.cjs)
+// still stay on the owner's computer.
 //
 // Storage is Workers KV on the free plan (D-226): over a limit, a call fails
 // instead of billing. Limits that shape this file: 25 MiB per value, 1 GB in
@@ -14,7 +17,8 @@
 // video's meta (no list calls), and uploads stop at STORAGE_LIMIT.
 
 const ID_RE = /^[a-z0-9][a-z0-9-]{2,96}$/;
-const KINDS = ['data'];
+const KINDS = ['data', 'clip'];
+const CLIP_ID_RE = /^clip-\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 const VISIBILITY = ['public', 'private'];
 const STATUS = ['ready', 'posted', 'archived'];
 const SPORTS = ['nfl', 'ncaaf', 'nba', 'ncaab', 'mlb', 'wnba'];
@@ -35,8 +39,15 @@ function validateMeta(m) {
     const errs = [];
     if (!m || typeof m !== 'object') return ['meta must be an object'];
     if (!ID_RE.test(String(m.id || ''))) errs.push('id must be lowercase letters, digits and dashes');
-    if (!KINDS.includes(m.kind)) errs.push('only data videos are stored; footage stays on your computer');
+    if (!KINDS.includes(m.kind)) errs.push('only data videos and QA-passed interview clips are stored; other footage stays on your computer');
     if (!VISIBILITY.includes(m.visibility)) errs.push(`visibility must be ${VISIBILITY.join('/')}`);
+    if (m.kind === 'clip') {
+        if (m.visibility !== 'private') errs.push('interview clips are dashboard-only: visibility must stay private');
+        if (!CLIP_ID_RE.test(String(m.id || ''))) errs.push('clip id must be clip-<packet id>');
+        if (m.story !== undefined && m.story !== null) errs.push('interview clips have no story');
+    } else if (CLIP_ID_RE.test(String(m.id || ''))) {
+        errs.push('the clip- id prefix is reserved for interview clips');
+    }
     if (m.status !== undefined && !STATUS.includes(m.status)) errs.push(`status must be ${STATUS.join('/')}`);
     if (typeof m.title !== 'string' || !m.title.trim() || m.title.length > 140) errs.push('title is required (140 chars max)');
     if (m.caption !== undefined && (typeof m.caption !== 'string' || m.caption.length > 2200)) errs.push('caption must be text, 2200 chars max');
@@ -59,6 +70,9 @@ function linkCode(id) {
     return (h % 2176782336).toString(36).padStart(6, '0');
 }
 
+// The one gate for every public surface (/media, /videos, the rails, the
+// sitemap, the post queue). Data videos only: an interview clip never passes,
+// whatever its stored visibility says.
 function isPublic(m) {
     return !!m && m.kind === 'data' && m.visibility === 'public' && m.status !== 'archived' && validateMeta(m).length === 0;
 }
@@ -93,7 +107,7 @@ function esc(s) {
 }
 
 module.exports = {
-    ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS,
+    ID_RE, CLIP_ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS,
     INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed, expired,
     esc, LINK_CODE_RE, linkCode,
 };
