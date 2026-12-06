@@ -17,7 +17,14 @@ async function waitDeploy(sha, timeoutMin) {
     const repo = process.env.GITHUB_REPOSITORY;
     const until = Date.now() + timeoutMin * 60e3;
     while (Date.now() < until) {
-        const runs = JSON.parse(execFileSync('gh', ['api', `repos/${repo}/commits/${sha}/check-runs?per_page=100`, '--jq', '.check_runs'], { encoding: 'utf8' }));
+        let runs;
+        try {
+            runs = JSON.parse(execFileSync('gh', ['api', `repos/${repo}/commits/${sha}/check-runs?per_page=100`, '--jq', '.check_runs'], { encoding: 'utf8' }));
+        } catch (e) {
+            console.error(`check-runs lookup failed, still polling: ${e.message}`);
+            await sleep(30000);
+            continue;
+        }
         const cf = runs.filter(r => r.name === 'Cloudflare Pages').sort((a, b) => Date.parse(b.started_at || 0) - Date.parse(a.started_at || 0))[0];
         if (cf && cf.status === 'completed') {
             if (cf.conclusion !== 'success') throw new Error(`Cloudflare Pages deploy ${cf.conclusion}`);

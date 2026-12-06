@@ -32,6 +32,8 @@ function mlbGames(json) {
 
 function windowVerdict(games, now, leadMinutes) {
     for (const g of games) {
+        if (!['pre', 'in', 'post'].includes(g.state)) return { blocked: true, reason: `${g.sport.toUpperCase()} game in an unknown state: ${g.name}` };
+        if (g.state === 'pre' && !Number.isFinite(g.start)) return { blocked: true, reason: `${g.sport.toUpperCase()} game has no start time: ${g.name}` };
         if (g.state === 'in') return { blocked: true, reason: `${g.sport.toUpperCase()} game live: ${g.name}` };
         const until = g.start - now;
         if (g.state === 'pre' && until <= leadMinutes * 60e3 && until > -3 * 3600e3) {
@@ -50,14 +52,20 @@ async function readWindow(fetchJson, now, leadMinutes) {
             try { json = await fetchJson(s.url(d)); } catch (e) {
                 return { blocked: true, reason: `could not read the ${s.sport} scoreboard (${e.message}); not merging site code` };
             }
-            games.push(...(s.mlb ? mlbGames(json) : espnGames(json, s.sport)));
+            const list = s.mlb ? 'dates' : 'events';
+            if (!json || typeof json !== 'object' || !Array.isArray(json[list])) {
+                return { blocked: true, reason: `the ${s.sport} scoreboard has no ${list} list; not merging site code` };
+            }
+            try { games.push(...(s.mlb ? mlbGames(json) : espnGames(json, s.sport))); } catch (e) {
+                return { blocked: true, reason: `could not parse the ${s.sport} scoreboard (${e.message}); not merging site code` };
+            }
         }
     }
     return windowVerdict(games, now, leadMinutes);
 }
 
 async function fetchJsonLive(url) {
-    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (SportStrata merge steward)' } });
+    const r = await fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (SportStrata merge steward)' }, signal: AbortSignal.timeout(15000) });
     if (!r.ok) throw new Error(`HTTP ${r.status}`);
     return r.json();
 }

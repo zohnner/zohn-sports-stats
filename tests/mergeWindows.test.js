@@ -31,3 +31,20 @@ test('all scoreboards empty means no window', async () => {
     const v = await readWindow(async () => ({ events: [], dates: [] }), NOW, 60);
     assert.deepEqual(v, { blocked: false, reason: 'no game live or starting within 60 minutes' });
 });
+
+test('planted fault: an ESPN payload without events blocks instead of reading as no games', async () => {
+    const v = await readWindow(async url => (url.includes('/football/nfl/') ? {} : { events: [], dates: [] }), NOW, 60);
+    assert.equal(v.blocked, true);
+    assert.match(v.reason, /nfl/);
+});
+
+test('a null body blocks without a TypeError', async () => {
+    const v = await readWindow(async url => (url.includes('statsapi') ? null : { events: [] }), NOW, 60);
+    assert.equal(v.blocked, true);
+    assert.match(v.reason, /mlb/);
+});
+
+test('a game in an unknown state, or pre with no start time, blocks', () => {
+    assert.equal(windowVerdict([{ sport: 'nba', name: 'x', state: undefined, start: NOW - 3600e3 }], NOW, 60).blocked, true);
+    assert.equal(windowVerdict([{ sport: 'nba', name: 'x', state: 'pre', start: NaN }], NOW, 60).blocked, true);
+});

@@ -44,3 +44,11 @@ test('planted fault: the Access token goes only to the base origin', () => {
     assert.deepEqual(headersFor('https://evil.example/x.png', base, env), {});
     assert.deepEqual(headersFor(base + '/nba', base, {}), {});
 });
+
+test('a check exit reads as pass, fail, or not run', () => {
+    const { outcome } = require('../tools/merge/checks.cjs');
+    assert.equal(outcome(0), true);
+    assert.equal(outcome(1), false);
+    assert.equal(outcome(2), false);
+    assert.equal(outcome(null), null);
+});
