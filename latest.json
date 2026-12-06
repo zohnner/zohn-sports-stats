@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T19:30:53.146Z",
+  "ranAt": "2026-12-06T20:00:57.780Z",
   "dryRun": false,
-  "itemCount": 674,
+  "itemCount": 680,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|released|2026-12-06",
-      "firedAt": "2026-12-06T19:30:53.146Z",
+      "id": "dallas-cowboys|released|2026-12-06",
+      "firedAt": "2026-12-06T20:00:57.780Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "DAL",
         "teamId": null
       },
       "event": "released",
-      "headline": "\"He's lurking\": Mike Florio floats the idea of Aaron Rodgers wanting to “cause chaos” after Steelers release - Sportskeeda",
+      "headline": "von miller",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T19:14:29.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-06T19:40:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Steelers Bold Predictions vs. Texans: Rudolph's Deep Ball Powers a Sunday Night Statement Win? - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPYlFOSXpiZDJyQnc2LW9MX3ZiMlhPVEpTNjVLWWZUT2MtWGthSDZpMEdHdmhkT292MUMtVk1FZzFfcktMTWppNGZacmhlMFg2ekdmZjNteENCYWwza3ROZzYzbEcxSWY1QTVITVhUSFhPcmpYcGZxNnBPU3Fwb0IxMmhLUWhJYllCTzFlUGlrc3FzLWNuYUtfWkFCZ3VTVGMyem1WSV95SnNSUkxTeGxJUlBIZzE5bE80UkZXM2lYQnBIaFhySUJOMVB2c1EySThOVVZkSlJsTUJVeU1lTXYyWktB?oc=5",
-          "at": "2026-12-06T19:14:29.000Z"
+          "family": "trends",
+          "title": "von miller",
+          "url": "https://www.dallascowboys.com/news/von-miller-released-by-cowboys-ahead-of-matchup-vs-seahawks",
+          "at": "2026-12-06T19:40:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "\"He's lurking\": Mike Florio floats the idea of Aaron Rodgers wanting to “cause chaos” after Steelers release - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPWUtiTFNTMGdYamZvUWRTb0xyOEROTnRwbHBsSGgtNTZZX0RnR2dyazJkSE5oVGxwS3FEWjJPQkZrQUxiSDVVNUtPYTU5QWhmUm9UWGRwRmc3cmk4d29JNFJkQ3dCRXhUR3cyRkVRWUd3eFRmaDRaRGlQUjhGZUNpLXJfTkFyM051VjI2M3dKRTdCeDdMU1VMeTkzcWM3SFM4c3U1VXRDNkQwdVZRODg1eDVuWGtPLUZIQ0MxckhYZlpUUQ?oc=5",
-          "at": "2026-12-06T19:15:00.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Score $55 bonus for Patriots-Bills, Steelers-Texans, NFL predictions",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-score-55-bonus-for-patriots-bills-steelers-texans-nfl-predictions/",
-          "at": "2026-12-06T19:27:32.000Z"
+          "title": "Cowboys CB Joey Porter Jr. Rips Steelers Facilities While Comparing to Dallas - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQVzVGV25XUjFQT1lQNEE1M2RHU1hWQjBEc3ZtcWl6c2J3bjRRVkRyNDRHRnJ5ckVVRjRfT2FZVHNYWC04UGl2R2ZVaEFYbFpXcnZiNHN1YUJ0YmFXVTU0Ql96M3M4SFI3YXd4TmYwQjZ3d2wtUFd3MVJqV3k2QmVlX3ZPeVhoTUxNSUMtR3BVYWdOWnNObjM5LXJKb21iVk1tbTl4LUw0T1NIUXdmSGlYQmJR?oc=5",
+          "at": "2026-12-06T19:58:16.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers released",
-        "Pittsburgh Steelers locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys released",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
