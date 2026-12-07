@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T16:00:58.528Z",
+  "ranAt": "2026-12-07T16:11:01.071Z",
   "dryRun": false,
-  "itemCount": 654,
+  "itemCount": 682,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-07",
-      "firedAt": "2026-12-07T16:00:58.528Z",
+      "id": "joe-burrow|remarks|2026-12-07",
+      "firedAt": "2026-12-07T16:11:01.071Z",
       "update": false,
       "entity": {
         "name": "Joe Burrow",
@@ -185,17 +185,17 @@
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Fantasy winners and losers: Jefferson, Tate, Odunze shine; Gibbs injury scare",
+      "event": "remarks",
+      "headline": "Joe Burrow Slams His Helmet Down in Rage During Bengals’ Frustrating Loss to Browns - People.com",
       "sourceFamilies": [
         "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-07T15:52:53.000Z",
-      "score": 22,
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
@@ -203,6 +203,12 @@
           "title": "Joe Burrow Slams His Helmet Down in Rage During Bengals’ Frustrating Loss to Browns - People.com",
           "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeS1NRHdkR0pqQUk5Qjh4bTlaRERsRjgtaEdROVpuTzNFTm9nbXQ2TEgyUTItMVE4bGh3djJZakhlZzJYdFdFcC1YcnhqOXNMSTR0Tzc4ZTZxR1hPelRWd2RIc3hpd0ZfRlJqT3BhWXhtNkpoQzZPejJ2bW1wenZkZU5PQmZFQ3l1cWVBejBxZE03M0N5aWNUeTFVNFRVUWNVR0pMUTZ1Y1lGQQ?oc=5",
           "at": "2026-12-07T15:52:53.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Joe Burrow Slams His Helmet Down in Rage During Bengals’ Frustrating Loss to Browns - شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9fNVZtMkNrRElmZnhoX3g3RlhWTkNRRHg2OW5CVTFfTHJRR010WUI3bGh6a3VUNFlSX2VkdklhMU5LSjZQR1pFeVpUM21pM0x0Snlz?oc=5",
+          "at": "2026-12-07T15:54:59.000Z"
         },
         {
           "family": "espn",
@@ -213,7 +219,7 @@
       ],
       "searchHints": [
         "Joe Burrow press conference",
-        "Joe Burrow injury",
+        "Joe Burrow remarks",
         "Joe Burrow locker room"
       ]
     }
