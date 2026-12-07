@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T02:10:54.177Z",
+  "ranAt": "2026-12-07T02:40:56.230Z",
   "dryRun": false,
-  "itemCount": 660,
+  "itemCount": 647,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-06",
-      "firedAt": "2026-12-07T02:10:54.177Z",
+      "id": "patrick-mahomes|trade|2026-12-06",
+      "firedAt": "2026-12-07T02:40:56.230Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "trade",
-      "headline": "anthony davis",
+      "headline": "Chiefs and Bills Agreed to a Trade Ahead of Patrick Mahomes Move - Athlon Sports",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T01:50:00.000Z",
+      "firstSeenAt": "2026-12-07T02:15:00.000Z",
       "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "anthony davis",
-          "url": "https://www.espn.com/nba/story/_/id/50645819/trade-deadline-anthony-davis-zion-embiid",
-          "at": "2026-12-07T01:50:00.000Z"
+          "family": "google_news",
+          "title": "Chiefs and Bills Agreed to a Trade Ahead of Patrick Mahomes Move - Athlon Sports",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQcGNxc0hkd0FXby1Gd3duNVl2YWd1b1locGFvdkVkQW1EMWttQ29PaGhVZmNXYkl3TUlpTWtKRW1vdjVhNGM5cm5Da1lvZF9lZmJ0TDBwWEJVYTU5a2hIX3FuOWVCRUZsZXZFNVRfT1FUZ2hnbG9jdWNRdjFSUjBnZ2JPMGROck94UDQwc0JLNnhrd3BXODgyX21wdzMzX0dYNTBn?oc=5",
+          "at": "2026-12-07T02:15:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Warriors Weigh Butler and Green Contracts in Anthony Davis Trade Talks - www.suaralandak.co.id",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1Ja1c1Qlo3NW9FMWNwU1EyY0R0WDVlR1ZkemxnTGxpbElLRnNFWTJ4OTZQamd0d2YwekI1QmNJVXpfbHFZTnQ3VnVTV0RDRG42UzRfdWRDRjFCVWFvQ25UNEhXenIxN1ZHMXJJ?oc=5",
-          "at": "2026-12-07T02:06:59.000Z"
+          "family": "trends",
+          "title": "patrick mahomes",
+          "url": "https://www.eonline.com/news/1438654/pregnant-brittany-mahomes-patrick-mahomes-have-red-carpet-date-night",
+          "at": "2026-12-07T02:20:00.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes trade",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
