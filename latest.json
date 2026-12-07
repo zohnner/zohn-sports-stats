@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T04:30:57.902Z",
+  "ranAt": "2026-12-07T05:40:56.803Z",
   "dryRun": false,
-  "itemCount": 627,
+  "itemCount": 640,
   "watching": 65,
   "health": [
     {
@@ -175,58 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jamal-murray|injury|2026-12-06",
-      "firedAt": "2026-12-07T04:30:57.902Z",
+      "id": "pittsburgh-steelers|injury|2026-12-07",
+      "firedAt": "2026-12-07T05:40:56.803Z",
       "update": false,
       "entity": {
-        "name": "Jamal Murray",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "PIT",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Jamal Murray Injury: Latest updates as Nuggets star exits Kings game - BasketNews.com",
+      "headline": "Steelers RB Rico Dowdle exits with concussion vs. Texans",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T04:09:00.000Z",
-      "score": 32,
+      "firstSeenAt": "2026-12-07T05:26:24.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Jamal Murray Injury: Latest updates as Nuggets star exits Kings game - BasketNews.com",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPS2dtODAxTVh1c0pkVlpvcnM3T0I4SlpMakFaNm9VSnpGM3dtLVJHSnM5SVVjMzVkdUtoUjF0TTFKc2F3MW91QlZIVlg4ZnBwYm5wMzZyZnlTT0JqYkhQQ1Z0UXJqc1RVLVo1a3VuQmdXTlY3ZmpxOTg5NlFicnQ2OUdpcTFWczRMRWprNS05dGQxRkFfUEhNUExIZ3A1cXVPcFYwQUREbngyUnc?oc=5",
-          "at": "2026-12-07T04:09:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "jamal murray",
-          "url": "https://www.si.com/nba/nuggets/onsi/david-adelman-admits-nuggets-stars-might-rest-for-pistons-game",
-          "at": "2026-12-07T04:10:00.000Z"
+          "family": "espn",
+          "title": "Steelers RB Rico Dowdle exits with concussion vs. Texans",
+          "url": "https://www.espn.com/nfl/story/_/id/50710493/steelers-rb-rico-dowdle-ruled-concussion-vs-texans",
+          "at": "2026-12-07T05:26:24.000Z"
         },
         {
           "family": "google_news",
-          "title": "What happened to Jamal Murray? Live injury updates for Nuggets vs. Kings on Sunday 12/6/26 - DraftKings Network",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcWZCcFBINmFONGJ6bmJlblhzSTFqQjhtUmhRLUhWa3ppUUIzaEprQUtIWVpMN1VvMzMtSEFqazFvNmM3dWVDVGxvc0oyOVdKbkF6YU0xNmxYTVFpUTFKWG00bDdaNXpmLWxiWTJZbmZiSENzVGtONEozRlp1dXpEcEx5Wm5DSFlKRTFrbzFPUExvQlg1amNPVEhzVlo0bnJsNThTdVh6TVM2VDMzNkpFU3BkVEZ1cmV3dnZhdnhmS255VUhObFVCQWZKcm1wd3Z6?oc=5",
-          "at": "2026-12-07T04:15:34.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Nuggets news: Jamal Murray leaves Kings game with painful-looking ankle injury - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOWl92SGktNUxOSjNSM1BtdkEyUDVNejNuWVRxcWEzeE9Rb2V1N3ZZczdVT3hZZ3ZMX0hkZ1haLUVQRkJMRnk0UkNlWkMyWGxPc2tha0VTQklMV2h3WUdYUDA3dUxoZTJ1bU4tSUFyX0U5anM0ZHkxMUpKb2p3TWlHSUhCeEYyWWg3U3RYMG11dGJJYms3YkRaclB1a3lZOUMwQXVFcEVpVS1tRERoTzZYUlc0NlFtM28?oc=5",
-          "at": "2026-12-07T04:24:00.000Z"
+          "title": "Rudolph Says He Trusts Wilson After Steelers Win - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQeldlbGlPaXpfZ1EzLW9WNDVHU3Ita29vLW9GQ0RWbS02Z2ltLVl1TE5QcmVuWmhETFRJX0t5dE1mVXNtVWwzVWxMX2swWGZoV25HdU1seElMTS1DbnJXRmkxdDYzclQ0V184VjhNdzFLdE9FOFIyN0VQZmJ5YlNVVDVsSzBoSWhzbVZab3RGdGZ5bHV1dEZhT3JDcW9tQlU?oc=5",
+          "at": "2026-12-07T05:33:00.000Z"
         }
       ],
       "searchHints": [
-        "Jamal Murray press conference",
-        "Jamal Murray injury",
-        "Jamal Murray locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
