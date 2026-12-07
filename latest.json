@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T00:10:53.450Z",
+  "ranAt": "2026-12-07T00:50:53.625Z",
   "dryRun": false,
-  "itemCount": 649,
+  "itemCount": 659,
   "watching": 65,
   "health": [
     {
@@ -175,58 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "cam-ward|remarks|2026-12-06",
-      "firedAt": "2026-12-07T00:10:53.450Z",
+      "id": "kansas-city-chiefs|remarks|2026-12-06",
+      "firedAt": "2026-12-07T00:50:53.625Z",
       "update": false,
       "entity": {
-        "name": "Cam Ward",
-        "kind": "qb",
+        "name": "Kansas City Chiefs",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "KC",
         "teamId": null
       },
       "event": "remarks",
-      "headline": "“Dirty Players Over There”: Cam Ward Calls Out Commanders’ Roster After Titans’ Win - شبكة تواصل الإخبارية",
+      "headline": "NFL Reacts To Myles Garrett's Wholesome Week 13 Postgame Exchange With Chiefs Star - Gridiron Heroics",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T23:45:38.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-07T00:30:00.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "“Dirty Players Over There”: Cam Ward Calls Out Commanders’ Roster After Titans’ Win - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PVDhjeFdqdjVvUzg1YkpIMjlSWnBvWlQwRzlvVHNTalRXWS0tU3gwUldVMnB2SDdmQVY2T3BMSmNMVXlPWGhhQ1J2NDBGaFhONDA4?oc=5",
-          "at": "2026-12-06T23:45:38.000Z"
+          "family": "trends",
+          "title": "afc west",
+          "url": "https://www.arrowheadpride.com/kansas-city-chiefs-nfl-playoffs/218537/chiefs-playoff-picture-afc-west-standings-week-13",
+          "at": "2026-12-07T00:30:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Titans' Cam Ward calls out Commanders defense, says Washington has 'dirty players' - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYWEwS3M3SU5hVTAxaTFiNEtoT2RtTW13cThzeGdTcjBDM1FvRXZseEdmTkdlQ2FJbUxSNGNQTU9zaXR6VmYyUmtNN2ZiNmZ5QnpoZGdYTXFadGdJd2RMa2ZKSmMzSnhxbElEWGF6WTI2Y2dMNlAwN2tnWndhck5nOF9TaFVoa2VoWWp6dm44WmZXblFzZ3U3YkRZZWNDeS03eExwb0h0R0w?oc=5",
-          "at": "2026-12-06T23:54:14.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Titans' Cam Ward calls out Commanders defense, says Washington has 'dirty players'",
-          "url": "https://www.cbssports.com/nfl/news/titans-cam-ward-calls-out-commanders-defense-washington-dirty-players/",
-          "at": "2026-12-06T23:54:14.000Z"
+          "title": "NFL Reacts To Myles Garrett's Wholesome Week 13 Postgame Exchange With Chiefs Star - Gridiron Heroics",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9SYk1xbjV1YUZwUDY1MFZMNFVwbjFhbXpOZEtSaXRXb1FFQUtKZVBBVlg3eEVsQzQzdVFlRHFxTGV6VmJzM0RMVThDZEIwdllkNGRveVNHdjNRaXFlUl9zZnV1QWdRQUhPNWZ1d2xRQTJDZ0lKX0E?oc=5",
+          "at": "2026-12-07T00:31:09.000Z"
         },
         {
           "family": "google_news",
-          "title": "'They've got some dirty players': Cam Ward calls out Commanders - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQVc4MUhCejYzZlFOcjZyVzYyb1AzS3l2UG1SRkZsUU93VmhWVVBaQXM0ZGtzZU53RFQ4eVN6MHYyei1sQkZYTllGS2wzMWctc29Zd1NmU25NSXJYOUt0X2Q2MTVGNWFiTzRPNmM4MXdQUWw0OGtkLW1TQkpwdldrdUNzcUdydnBQM29kSnVRUGQ1TWQ2ZDBaVUFVOVlDWmxDQjQ0Zm12MjNTQnMzWEhSekRBN1NHNXZrMUZWckxPUGFJbTQ?oc=5",
-          "at": "2026-12-06T23:59:54.000Z"
+          "title": "Patrick Mahomes Reacts To Chiefs' 'Hilarious' Week 13 Update On His Backup QB - Gridiron Heroics",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQMW5UbVNRckJFWDlLNWNORl84ZVJNVVdPZjJ0bGZLRzRHMmZDQ0ZZcWtyWHYzV1NIWU85UjlNMHBxN2N2WjRQSkh6cmVpakVuYk44emxsaFhBdG4xbkV1YmpRNFVsbDY5OGdlTzRiMzczOS05RWQ2eFNXOGEwOHhYVw?oc=5",
+          "at": "2026-12-07T00:31:32.000Z"
         }
       ],
       "searchHints": [
-        "Cam Ward press conference",
-        "Cam Ward remarks",
-        "Cam Ward locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs remarks",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
