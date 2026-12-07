@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T20:30:56.662Z",
+  "ranAt": "2026-12-07T22:30:56.124Z",
   "dryRun": false,
-  "itemCount": 658,
+  "itemCount": 660,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,102 +175,70 @@
   ],
   "candidates": [
     {
-      "id": "jayden-daniels|injury|2026-12-07",
-      "firedAt": "2026-12-07T20:30:56.662Z",
-      "update": true,
+      "id": "jalen-hurts|remarks|2026-12-07",
+      "firedAt": "2026-12-07T22:30:56.124Z",
+      "update": false,
       "entity": {
-        "name": "Jayden Daniels",
+        "name": "Jalen Hurts",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Jayden Daniels Injury: Will practice after MRI yields good news - RotoWire",
+      "event": "remarks",
+      "headline": "Jalen Hurts showing ‘positive progress' in recovery from blood clots, agent says - NBC10 Philadelphia",
       "sourceFamilies": [
-        "cbs",
         "espn",
-        "google_news",
-        "yahoo"
+        "google_news"
       ],
-      "sourceCount": 4,
-      "mentionCount": 11,
+      "sourceCount": 2,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T20:07:52.000Z",
-      "score": 50,
+      "firstSeenAt": "2026-12-07T22:11:37.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jayden Daniels Injury: Will practice after MRI yields good news - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPd0hyUXZvbVU2V3BnSU1hVU5uZmV6TDE4ZE0yOUVVNTBBUVo2cy1FZkN0V0JjSElsemQ1clVURVZ0dG1yaDhoVkVhazB3RnJDekdkM3dNQWhteW9fVGpRLVpteXh4bHBtZWxaS1A4ZTR0bmoyVUNkSFk5bFNfSWRhYkk5UEZrTndPdlFqdXBPU2VMWXVuWEkyME53YWNKY2pRZjNMN0J6dndUVnVMMFZMSHRtYw?oc=5",
-          "at": "2026-12-07T20:07:52.000Z"
+          "title": "Jalen Hurts showing ‘positive progress' in recovery from blood clots, agent says - NBC10 Philadelphia",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOVVRxSFZ1ZVpXd1NSX1ZLTDMtSXBYSjZnTmtFYktfblp2SGg4dGRyWWdSazhyNEFaWXVnbzVhdXF6aG16Tk9Pd04yQ0k5RWY1SjVRU3hwVGVoc2dJNHpWS01Xc1JiMXdTd1VjWnRnWUdrSzNoNDRiLUNMLUZzYXY0NVpjeGFQZHhqOHFVNWlibGNEcFpDWk5kd0xlZkh6NzJuRmctX2s2OWdSSWNtRENUc2NILXZxOXJaUkt3N195MXdoZV9BRkFGT3hYLXdZRTJNTFRBS0pzbFJxRFhSOGhCNGhVWHFvU2tFeGZiMUhtSlpBZ9IB-gFBVV95cUxQVFNOOVFUOUlVRXRPblVFRHBaWjdMbnlQYm94ejNNSmpkZHQxZEk1Wk5reW1kOF9BTE00eEVHdmpJejJ4ZEVwQTZ0Z3JxaXQ4dE9hWXNKbnVfWGp1dGVNMzZlZmdOeEFWOVQyT0FqQzUyMlFneUFpcnp0dHg5RlVxbjB2c3JPaTl3RGdJVHp2Y3EtRkZ1RWZRU1MyVjQ1UXdaNjN4Y2lIVng4UW1YU2IzeDBOV1NUWEh2STlwRlRQTVFpdXJmZGQ5V01hcDFYR0l1eGhoTE5OTGJjenA4Q2NJYUI3ZlgxR3FLVnF5UHR0M0czOERhdGp4Q1J3?oc=5",
+          "at": "2026-12-07T22:11:37.000Z"
         },
         {
           "family": "google_news",
-          "title": "Commanders Announce Huge Injury Update on QB Jayden Daniels - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTUpSV3puLWNENWN6RF9RRWFacHZuWXA2T3k4UWJSZFQ3b1lMMmVtRkNFcXoybU13WjdEWnQwcHBzNVJPZkt2Q0hKci1aVnBESHNPbVJCbnpIY1NXV1VlbTVGVUc5Zy1UYm04a2FaZGVFem1hWjluSjR6aGlxUlQ0c0EzaUV4NmVkUnkwNS1OUVVqQ0o4LVd2X2xvaw?oc=5",
-          "at": "2026-12-07T20:16:05.000Z"
+          "title": "Jalen Hurts Injury: Progressing in recovery from blood clots - RotoWire",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdHNOa3N6RzM4TkgtZmJfcnpsZWpkZGRWb2RIVEExWURValJySmlwZDlKRHp6cy1mV2V3eWcycEVOU21leWkwUkk5MG9TSnFwOWhuVm95WF9vMUFHdzdsdWpybk5ocWlnV3ppb2pRbkhDaEdaTmZlVkgzS255amRGbloxeHVYWmx6M3F5Mi1oamRfejdYM0xZNVZMXy1xaXJyZ3NPSDdoVm0zVWVzaUJn?oc=5",
+          "at": "2026-12-07T22:11:47.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jayden Daniels Injury Update: Is Commanders QB Playing This Week vs. Texans? - PrizePicks",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPZENhS00zOXM0bWtadVNBWF9uQXRqaVlmSmR3Yy1VMDE0S01vWWtIRTFRcmo2QVNZRkM2TXJnSTh6S05mSHBVcWl2RV9QZ0FSQ2V5UXFKM3FMSkRVcHRRdzhhUFJGT0I5TmRPYWd3NThQX3JoNUgwLW5uaXFmMV9YOWVEX241eUREMWRLcjdfdmF6MnNCeGJReW84VzZRemhGS3JWYUE5N0hmQ0VTSHZ3aVRRYjlvcXFL?oc=5",
-          "at": "2026-12-07T20:16:30.000Z"
+          "title": "Jalen Hurts is progressing in recovery and blood clots have 'decreased,' his agent says - Inquirer.com",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQQVBqdDBBZVNjbUlaSVh4Uno4R1BSdXZHRDQzQldfTERiUEJ4TmNjRW1oRmJQVDc1YzEzTjgxelJtVmpvdzFuUFhsS0drNWQxZjdOS3J2ZHFYaC1wczB0NDFTLWhSR3V0MWlqRFNJdXVGenFOclE2NkZfdHpzMkx6Vl92TzgzZUcwTDB0b3U3ZFI1UQ?oc=5",
+          "at": "2026-12-07T22:13:26.000Z"
         },
         {
           "family": "google_news",
-          "title": "Commanders reveal good news on Jayden Daniels after MRI on injured ankle - www.sportingnews.com",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNbTRVTnAzRlJ4cXV3MU5yRS1POF9Pb3c0V0FSQ0hlWlRVZ0lGazBMd3ZNc1JnemJ3X0FMQ3lDbGZOZ3RaWW5BcHFMWkVISmVWZkRkMlhuZTRDcjNfc2ZNeUxESkdCMFlMUi1TZG50VUpiRmpwb19QNGxVZGl4djk2MGJsUjlMb1E1Zkx1cVg4NG90MzNKN0Y2bDBkSWNHOUdYeFVDN09sWjRuU3dXRmpreVpHWnZELW03c3VXbktTWldxZ1lvc3E1OWFPa2twUHE0alRZZDhlS3FqYjZ5dTRVSg?oc=5",
-          "at": "2026-12-07T20:16:53.000Z"
+          "title": "New update emerges on Jalen Hurts’ injury - Larry Brown Sports",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaDlTR2lZSlA0RDVuVzVicDBZTGtuOThVcGNQOHNtaDg1bjFLdDFQRlJjelQ4dTFiSXUyODhpRHpQb3Z1UThCT3ZxWXMxdUx5a3J1YVJDQ29TVXJpUExKbnlZX1BzWkdsRVZsOGFEOTBrV0xEOWtBNlhacjYtWURZcEEzTlduRDRrUDZMMEFn?oc=5",
+          "at": "2026-12-07T22:18:45.000Z"
         },
         {
           "family": "google_news",
-          "title": "Commanders reveal good news on Jayden Daniels after MRI on injured ankle - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOZXMtLTdmZmdsSkdOREFtaVdQUlRvNjExbHl1WTkzNXBFTFhzcmZtXzJoVGt0dFFQMUVVTVdVNFJmREZQV2thQ21rWW9xbGttUzNlNVAxSTNtdG9BQUk4bnV5OUplRWx3N0JnWjFZb0I4ck1GY1BvY0Z1NXNkdkk2QVJnNVdvMFRSbnFvNXFPMFE?oc=5",
-          "at": "2026-12-07T20:16:53.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Jayden Daniels is expected to practice this week",
-          "url": "https://sports.yahoo.com/nfl/articles/jayden-daniels-expected-practice-week-201653392.html",
-          "at": "2026-12-07T20:16:53.000Z"
+          "title": "Eagles' Jalen Hurts is making progress in his recovery from blood clots, his agent says - WSLS",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOVUxXY1B3RS1KYWZmc2lTWFRwb2k4VVdCYUxUUFRSZUMzcU04RWV2TlhtTHA4VThYTzN1ajFhR05kZC1OS2p5U2pDUTVaM2hFSnFlZXdDMm5pUDNCYkYwOV9JanBfMnJHWFVUakFYUVY3X1FUcGxubXI5NVlmdlYwQzFwYzd5UEFOeWpEQTFUd0h3LV9xQWU1Q2N2Y3FFcTdXV0JMMjMzSTZlNHJZZWMwQlJ4dFlibnMyOGhtdDdPb3ZBZ2M?oc=5",
+          "at": "2026-12-07T22:25:23.000Z"
         },
         {
           "family": "espn",
-          "title": "Commanders' Dan Quinn: QB Jayden Daniels' MRI on ankle comes back clean",
-          "url": "https://www.espn.com/nfl/story/_/id/50716323/commanders-qb-daniels-mri-ankle-comes-back-clean",
-          "at": "2026-12-07T20:20:32.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jayden Daniels Eying Retun Sunday After Avoiding Serious Ankle Injury - TigerRag.com |",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQZHBTbTRkbjd4MGJvUzAwaUxYYjRCUnEtckZxNEJOQjhIRDhLUWlUVHh1Z0dBdTBnUmlSdklDZUVERmwwOW1zdXc2RzZvSTRaeENha3FZYUhkNHF5ZW9JLVNsTm10SUhpU1VTdlY4QUV0ekY3ZFRMRWotVkhlT3N4ZGd4QVhUc19ob0l5RUZ3eGp1SlVSdkpLOGxCcw?oc=5",
-          "at": "2026-12-07T20:25:38.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Jayden Daniels injury: Commanders QB aims to play in Week 14 after tests reveal no ankle damage",
-          "url": "https://www.cbssports.com/nfl/news/jayden-daniels-injury-update-commanders-titans/",
-          "at": "2026-12-07T20:25:49.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Commanders news: Jayden Daniels gets good news on ankle injury after leaving Titans game - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQanRlaXMwSm9MUXlZYUNGLVF5cU1LMTRuMl9wd3NRNm5XOGV2ZWJMWFRZTnRWd2JJTVZHSDh1ZUxScE01aHF4YTFtSlk3VlZRTDhSTGFYU3BlY3I0YTVWX2tPQWJBcERuZWtQZXJwNG16d3ZuMWJpNGNiMnVoeHFNYm16amxFYVNXVFFSQm42ak1xVjdteU5aSHlfeHh0S3lhMl8xUlAwY0VLRUlrYjUzckRORW81S01rMlBURmtodmJMS2FET2hjZUF3?oc=5",
-          "at": "2026-12-07T20:26:04.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jayden Daniels Avoids Major Injury, Will Practice This Week - www.washingtonsun.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONEZTYWdUNlZqekJaUkdFai1KTDBEb1NMVUVZOW5aYUowb2ZlazVGT0pOSjZ2Y3NXT2VOSG9TbHpZSTFxb0VVX0ZMaG9nS0t3VWJ2S1ItTnNjWi1NT243a2pUWnhDNjJidzdydk9PNFluMnFkN3RIOUh4MXJnOFpIMThiUVFuOTVRcGdkRDdWeElFSkhuRU5pRlZKOXhYeTZ5Tjh2dy1jQW5sdw?oc=5",
-          "at": "2026-12-07T20:28:28.000Z"
+          "title": "Testing shows Eagles QB Jalen Hurts' blood clots have decreased, agent says",
+          "url": "https://www.espn.com/nfl/story/_/id/50716959/agent-eagles-jalen-hurts-making-positive-progress-recovery",
+          "at": "2026-12-07T22:28:38.000Z"
         }
       ],
       "searchHints": [
-        "Jayden Daniels press conference",
-        "Jayden Daniels injury",
-        "Jayden Daniels locker room"
+        "Jalen Hurts press conference",
+        "Jalen Hurts remarks",
+        "Jalen Hurts locker room"
       ]
     }
   ]
