@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-07-kings-2-20-first-since-2023-24-pistons",
+      "title": "The Kings are 2-20, the first start that bad since the Pistons' 2023-24 season",
+      "dek": "Only 6 NBA teams since the 2002-03 season won 2 or fewer of their first 22 games, and none of them finished with more than 23 wins.",
+      "date": "2026-12-07",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "SAC",
+        "DEN"
+      ],
+      "players": [],
+      "hero_stat": "2-20, the 7th start that bad or worse in 24 NBA seasons",
+      "url": "/nba/stories/2026-12-07-kings-2-20-first-since-2023-24-pistons",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-06-ausar-thompson-2-triple-doubles-after-0-in-195",
       "title": "Ausar Thompson has 2 triple-doubles in 21 games, after 0 in his first 195",
       "dek": "The Detroit forward is averaging 5.7 assists a game this season, up from 3.1 last season and 1.9 as a rookie.",
