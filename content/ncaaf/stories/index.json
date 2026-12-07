@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-07-boise-state-first-cfp-team-outside-committee-top-25",
+      "title": "Boise State is the first of 76 CFP teams not in the committee's top 25",
+      "dek": "The 64 playoff teams before it were all ranked, and the lowest was James Madison at No. 24 last season.",
+      "date": "2026-12-07",
+      "season": 2026,
+      "week": 15,
+      "series": "First Since",
+      "teams": [
+        "BOIS",
+        "TEX"
+      ],
+      "players": [],
+      "hero_stat": "No. 12 seed, outside the committee's top 25",
+      "url": "/ncaaf/stories/2026-12-07-boise-state-first-cfp-team-outside-committee-top-25",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-12-06-malachi-toney-16-catches-acc-title-power-4-record",
       "title": "Malachi Toney caught 16 passes in the ACC title game, a Power 4 record",
       "dek": "That was 16 of Miami's 28 completions and 152 of its 222 passing yards; the rest of the roster caught 12 for 70.",

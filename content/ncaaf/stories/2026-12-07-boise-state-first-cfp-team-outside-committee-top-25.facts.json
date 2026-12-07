@@ -1,0 +1,202 @@
+{
+ "facts": [
+  {
+   "key": "cfp_teams_total",
+   "value": 76,
+   "label": "derived: CFP teams 2014-2026 = 10 four-team fields (40) + 3 twelve-team fields (36); each 4-team field matched the final committee top 4 and the semifinal games, each 12-team field read from the CFP Seedings ranking",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2025/types/2/weeks/16/rankings/22"
+  },
+  {
+   "key": "prior_teams",
+   "value": 64,
+   "label": "derived: CFP teams 2014-2025 (40 + 12 + 12), every one ranked in that season's final committee ranking (seasons/{year}/rankings/21, last week; 12-team fields from rankings/22)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2024/types/2/weeks/16/rankings/21"
+  },
+  {
+   "key": "cfp_first_year",
+   "value": 2014,
+   "label": "first College Football Playoff season (first season with Playoff Committee Rankings)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2014/rankings/21"
+  },
+  {
+   "key": "four_team_last",
+   "value": 2023,
+   "label": "last season of the 4-team field (final committee top 4 = semifinal teams)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?seasontype=3&week=1&dates=2023&groups=80&limit=300"
+  },
+  {
+   "key": "four_team_size",
+   "value": 4,
+   "label": "4-team field 2014-2023 (final committee top 4 every season, matched to semifinal games); also the 4 power conferences: SEC, Big Ten, Big 12, ACC",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2023/types/2/weeks/15/rankings/21"
+  },
+  {
+   "key": "top25",
+   "value": 25,
+   "label": "Teams in the 2026 final Playoff Committee Rankings (none is Boise State)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
+  },
+  {
+   "key": "twelve_team",
+   "value": 12,
+   "label": "Field size from 2024; Boise State seed 2026 (CFP Seedings, Week 15); USC rank 12 in final committee ranking",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
+  },
+  {
+   "key": "first_12_year",
+   "value": 2024,
+   "label": "first 12-team field (2024 CFP Seedings)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2024/types/2/weeks/16/rankings/22"
+  },
+  {
+   "key": "clem_2024",
+   "value": 16,
+   "label": "Clemson final committee rank 2024, lowest-ranked team in the 2024 field",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2024/types/2/weeks/16/rankings/21"
+  },
+  {
+   "key": "jmu_2025",
+   "value": 24,
+   "label": "James Madison final committee rank 2025, lowest-ranked team in the 2025 field",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2025/types/2/weeks/16/rankings/21"
+  },
+  {
+   "key": "jmu_year",
+   "value": 2025,
+   "label": "2025 season (James Madison in the field at No. 24)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2025/types/2/weeks/16/rankings/22"
+  },
+  {
+   "key": "power_teams",
+   "value": 24,
+   "label": "Teams in the 2026 final committee top 25 from the SEC, Big Ten, Big 12 and ACC (Notre Dame is the 25th, FBS Indep.)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
+  },
+  {
+   "key": "nd_one",
+   "value": 1,
+   "label": "Notre Dame, the 1 independent (FBS Indep.) in the 2026 final committee top 25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
+  },
+  {
+   "key": "rankings_in",
+   "value": 3,
+   "label": "Committee rankings of 2026 that included Boise State (Weeks 10, 11, 12)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/rankings/21"
+  },
+  {
+   "key": "bois_wk10",
+   "value": 25,
+   "label": "Boise State rank, committee Week 10 ranking 2026",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/weeks/10/rankings/21"
+  },
+  {
+   "key": "rankings_total",
+   "value": 6,
+   "label": "Playoff Committee Rankings released in 2026 (Weeks 10-15)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/rankings/21"
+  },
+  {
+   "key": "bois_wk11",
+   "value": 24,
+   "label": "Boise State rank, committee Week 11 ranking 2026",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/weeks/11/rankings/21"
+  },
+  {
+   "key": "bois_wk12",
+   "value": 17,
+   "label": "Boise State rank, committee Week 12 ranking (dated 2026-11-17)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/weeks/12/rankings/21"
+  },
+  {
+   "key": "nov17",
+   "value": 17,
+   "label": "Week 12 ranking date, Nov. 17",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2026/types/2/weeks/12/rankings/21"
+  },
+  {
+   "key": "sdsu_pts_nov21",
+   "value": 22,
+   "label": "San Diego State points at Boise State, Nov 21 (event 401860925)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "bois_pts_nov21",
+   "value": 20,
+   "label": "Boise State points vs San Diego State, Nov 21, at Albertsons Stadium",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "bois_title_pts",
+   "value": 28,
+   "label": "Boise State points vs San Diego State, Pac-12 Championship (event 401869542)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "sdsu_title_pts",
+   "value": 17,
+   "label": "San Diego State points, Pac-12 Championship",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "pac12",
+   "value": 12,
+   "label": "Pac-12 (conference name in the championship game note)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261204&groups=80"
+  },
+  {
+   "key": "bois_wins",
+   "value": 11,
+   "label": "Boise State wins in 2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "bois_losses",
+   "value": 2,
+   "label": "Boise State losses in 2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "ore_pts",
+   "value": 34,
+   "label": "Oregon points vs Boise State, Sep 5",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "bois_ore_pts",
+   "value": 27,
+   "label": "Boise State points vs Oregon, Sep 5",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/68/schedule?season=2026"
+  },
+  {
+   "key": "bois_2024_rank",
+   "value": 9,
+   "label": "Boise State final committee rank 2024",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2024/types/2/weeks/16/rankings/21"
+  },
+  {
+   "key": "bois_2024_seed",
+   "value": 3,
+   "label": "Boise State CFP seed 2024",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/college-football/seasons/2024/types/2/weeks/16/rankings/22"
+  },
+  {
+   "key": "tex_seed",
+   "value": 5,
+   "label": "Texas CFP seed 2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
+  },
+  {
+   "key": "tex_wins",
+   "value": 10,
+   "label": "Texas wins (recordSummary 10-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
+  },
+  {
+   "key": "tex_losses",
+   "value": 3,
+   "label": "Texas losses (recordSummary 10-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/rankings"
+  }
+ ]
+}

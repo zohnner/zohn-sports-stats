@@ -1,0 +1,18 @@
+{
+  "story": "ncaaf/2026-12-07-boise-state-first-cfp-team-outside-committee-top-25",
+  "team": "BOIS",
+  "teamName": "Boise State Broncos",
+  "caption": "The Boise State Broncos are the first of 76 College Football Playoff teams not in the committee's final top 25. Every playoff team before them was ranked, down to James Madison at No. 24 last season.",
+  "hashtags": ["#BoiseState", "#TexasLonghorns", "#CFP"],
+  "beats": [
+    { "type": "hook", "text": "The playoff let in a team the committee *didn't rank*." },
+    { "type": "stat", "kicker": "Boise State, playoff seed", "value": "12", "label": "and outside the final top 25" },
+    { "type": "bars", "title": "Lowest committee rank to make the playoff", "rows": [
+      { "label": "4-team field", "value": 4 },
+      { "label": "2024 Clemson", "value": 16 },
+      { "label": "2025 James Madison", "value": 24 }
+    ] },
+    { "type": "text", "text": "Boise State was No. 17 until a 22-20 loss to San Diego State." },
+    { "type": "text", "text": "It won the conference title anyway. Now it opens against Texas." }
+  ]
+}
