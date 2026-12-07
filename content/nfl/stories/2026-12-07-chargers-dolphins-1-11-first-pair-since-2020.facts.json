@@ -1,0 +1,238 @@
+{
+ "facts": [
+  {
+   "key": "lac_w",
+   "value": 1,
+   "label": "Los Angeles Chargers wins through 12 games, 2026 (1-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "lac_l",
+   "value": 11,
+   "label": "Los Angeles Chargers losses through 12 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "mia_w",
+   "value": 1,
+   "label": "Miami Dolphins wins through 12 games, 2026 (1-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "mia_l",
+   "value": 11,
+   "label": "Miami Dolphins losses through 12 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "games",
+   "value": 12,
+   "label": "Games played by each team through Week 13",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "den_41",
+   "value": 41,
+   "label": "Denver points vs Miami, Week 13 (2026-12-06)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "mia_10",
+   "value": 10,
+   "label": "Miami points at Denver, Week 13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "tb_20",
+   "value": 20,
+   "label": "Tampa Bay points vs Chargers, Week 13 (2026-12-06)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "lac_12",
+   "value": 12,
+   "label": "Chargers points at Tampa Bay, Week 13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?week=13&seasontype=2&dates=2026"
+  },
+  {
+   "key": "seasons_pair",
+   "value": 5,
+   "label": "derived: full seasons since 1999 with 2 or more teams at 1 win or fewer through their first 12 games (2001, 2008, 2009, 2016, 2020; first 12 games by week order, per nflverse)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "full_seasons",
+   "value": 27,
+   "label": "derived: full regular seasons 1999-2025 in nflverse games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nyj20_w",
+   "value": 0,
+   "label": "New York Jets wins through 12 games, 2020 (0-12)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "jax20_w",
+   "value": 1,
+   "label": "Jacksonville Jaguars wins through 12 games, 2020 (1-11)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "most_2009",
+   "value": 3,
+   "label": "derived: teams at 1 win or fewer through 12 games in 2009 (Browns, Buccaneers, Rams), the most in any season since 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "earlier_teams",
+   "value": 25,
+   "label": "derived: team-seasons 1999-2025 with 1 win or fewer through their first 12 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "max_final",
+   "value": 5,
+   "label": "derived: most final wins by any of those 25 teams (2009 Browns, 5-11)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "cle09_l",
+   "value": 11,
+   "label": "2009 Cleveland Browns final losses (5-11)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "cle09_win_after",
+   "value": 4,
+   "label": "derived: 2009 Browns wins in their last 4 games (1-11 to 5-11)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mia_pf",
+   "value": 179,
+   "label": "Miami points scored through 12 games, fewest in the NFL",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_pf",
+   "value": 190,
+   "label": "Chargers points scored through 12 games, 2nd-fewest in the NFL",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mia_pa",
+   "value": 314,
+   "label": "Miami points allowed through 12 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_pa",
+   "value": 321,
+   "label": "Chargers points allowed through 12 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nfl_teams",
+   "value": 32,
+   "label": "NFL teams",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "next_pf",
+   "value": 227,
+   "label": "Atlanta points scored through 12 games, 3rd-fewest",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_win_23",
+   "value": 23,
+   "label": "Chargers points at Baltimore, Week 10 (win)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_win_20",
+   "value": 20,
+   "label": "Baltimore points vs Chargers, Week 10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mia_win_28",
+   "value": 28,
+   "label": "Miami points at the Jets, Week 7 (win)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mia_win_25",
+   "value": 25,
+   "label": "Jets points vs Miami, Week 7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "meet_wk",
+   "value": 16,
+   "label": "Week of Chargers at Miami, 2026 schedule",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "games_left",
+   "value": 5,
+   "label": "derived: games left for each team (17 - 12)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "season_games",
+   "value": 17,
+   "label": "Regular-season games per team",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "yr_2020",
+   "value": 2020,
+   "label": "Most recent season before 2026 with 2 or more teams at 1 win or fewer through 12 games (Jets 0-12, Jaguars 1-11)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "yr_1999",
+   "value": 1999,
+   "label": "First season in nflverse games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "yr_2025",
+   "value": 2025,
+   "label": "Last full season counted",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "yr_2009",
+   "value": 2009,
+   "label": "Season with 3 teams at 1 win or fewer through 12 games; also the Browns season with 5 final wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pair",
+   "value": 2,
+   "label": "Teams at 1-11 in 2026 through 12 games (Chargers, Dolphins)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_rank",
+   "value": 2,
+   "label": "Chargers rank in fewest points scored (2nd)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "win_margin",
+   "value": 3,
+   "label": "Margin of each team's only win (23-20, 28-25)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "atl_rank",
+   "value": 3,
+   "label": "Atlanta rank in fewest points scored (3rd)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}
