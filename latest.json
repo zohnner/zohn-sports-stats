@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-06T23:50:56.686Z",
+  "ranAt": "2026-12-07T00:10:53.450Z",
   "dryRun": false,
-  "itemCount": 645,
+  "itemCount": 649,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "caleb-williams|injury|2026-12-06",
-      "firedAt": "2026-12-06T23:50:56.686Z",
+      "id": "cam-ward|remarks|2026-12-06",
+      "firedAt": "2026-12-07T00:10:53.450Z",
       "update": false,
       "entity": {
-        "name": "Caleb Williams",
+        "name": "Cam Ward",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Chicago Bears’ Caleb Williams Reveals New Injury Update - Yardbarker",
+      "event": "remarks",
+      "headline": "“Dirty Players Over There”: Cam Ward Calls Out Commanders’ Roster After Titans’ Win - شبكة تواصل الإخبارية",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-06T23:31:16.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-06T23:45:38.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Bears’ Caleb Williams confirms he has mallet finger; doesn’t bother him",
-          "url": "https://sports.yahoo.com/nfl/articles/bears-caleb-williams-confirms-mallet-233116196.html",
-          "at": "2026-12-06T23:31:16.000Z"
+          "family": "google_news",
+          "title": "“Dirty Players Over There”: Cam Ward Calls Out Commanders’ Roster After Titans’ Win - شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1PVDhjeFdqdjVvUzg1YkpIMjlSWnBvWlQwRzlvVHNTalRXWS0tU3gwUldVMnB2SDdmQVY2T3BMSmNMVXlPWGhhQ1J2NDBGaFhONDA4?oc=5",
+          "at": "2026-12-06T23:45:38.000Z"
         },
         {
           "family": "google_news",
-          "title": "Chicago Bears’ Caleb Williams Reveals New Injury Update - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQXzc2RjJFOFFJMGdtWlZQaS13SkNBX3lFWDFSMVUyMzhMNkt0QXBMVmtnMjN3a3dHcmdqNnZqRnZNbm5QSUpJY18zN09IMWVZSlFBNDhPOWhMOFFUZ0lhWTN3Rm05R3VoV2tSMU9nbkdNXy0zY2ZGSG9BTVdGWEM2SHFhajQxaHNrZkFFMHl2ODhhWDA0LWM5dW8zQkkycV9MTHdRVDRFVW1xZFhzRnVpWDBn?oc=5",
-          "at": "2026-12-06T23:44:20.000Z"
+          "title": "Titans' Cam Ward calls out Commanders defense, says Washington has 'dirty players' - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOYWEwS3M3SU5hVTAxaTFiNEtoT2RtTW13cThzeGdTcjBDM1FvRXZseEdmTkdlQ2FJbUxSNGNQTU9zaXR6VmYyUmtNN2ZiNmZ5QnpoZGdYTXFadGdJd2RMa2ZKSmMzSnhxbElEWGF6WTI2Y2dMNlAwN2tnWndhck5nOF9TaFVoa2VoWWp6dm44WmZXblFzZ3U3YkRZZWNDeS03eExwb0h0R0w?oc=5",
+          "at": "2026-12-06T23:54:14.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Titans' Cam Ward calls out Commanders defense, says Washington has 'dirty players'",
+          "url": "https://www.cbssports.com/nfl/news/titans-cam-ward-calls-out-commanders-defense-washington-dirty-players/",
+          "at": "2026-12-06T23:54:14.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "'They've got some dirty players': Cam Ward calls out Commanders - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNQVc4MUhCejYzZlFOcjZyVzYyb1AzS3l2UG1SRkZsUU93VmhWVVBaQXM0ZGtzZU53RFQ4eVN6MHYyei1sQkZYTllGS2wzMWctc29Zd1NmU25NSXJYOUt0X2Q2MTVGNWFiTzRPNmM4MXdQUWw0OGtkLW1TQkpwdldrdUNzcUdydnBQM29kSnVRUGQ1TWQ2ZDBaVUFVOVlDWmxDQjQ0Zm12MjNTQnMzWEhSekRBN1NHNXZrMUZWckxPUGFJbTQ?oc=5",
+          "at": "2026-12-06T23:59:54.000Z"
         }
       ],
       "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams injury",
-        "Caleb Williams locker room"
+        "Cam Ward press conference",
+        "Cam Ward remarks",
+        "Cam Ward locker room"
       ]
     }
   ]
