@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-07-vanderbilt-10-0-second-straight-season",
+      "title": "Vanderbilt is 10-0 for a 2nd straight season",
+      "dek": "Tyler Tanner leads the Commodores at 17.7 points a game, and Vanderbilt is winning by 26.7 points a game.",
+      "date": "2026-12-07",
+      "season": 2027,
+      "teams": [
+        "VAN"
+      ],
+      "players": [
+        "5187600"
+      ],
+      "hero_stat": "10-0, winning by 26.7 points a game",
+      "url": "/ncaab/stories/2026-12-07-vanderbilt-10-0-second-straight-season",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-06-pitt-10-0-first-since-2013-14-ndongo",
       "title": "Pitt is 10-0 for the first time since the 2013-14 season, behind Baye Ndongo",
       "dek": "Ndongo averages 18.5 points and 10.6 rebounds, and the Panthers have won all 5 of their games away from home.",
