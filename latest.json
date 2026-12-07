@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T19:10:56.827Z",
+  "ranAt": "2026-12-07T19:34:11.752Z",
   "dryRun": false,
-  "itemCount": 666,
+  "itemCount": 652,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "caleb-williams|remarks|2026-12-07",
-      "firedAt": "2026-12-07T19:10:56.827Z",
+      "id": "kansas-city-chiefs|injury|2026-12-07",
+      "firedAt": "2026-12-07T19:34:11.752Z",
       "update": false,
       "entity": {
-        "name": "Caleb Williams",
-        "kind": "qb",
+        "name": "Kansas City Chiefs",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "KC",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Caleb Williams’ statement after Bears win turns heads - ChiCitySports",
+      "event": "injury",
+      "headline": "Kansas City Chiefs HC Andy Reid provides the latest injury updates ahead of Week 14, including one on WR Tyquan Thornton - A to Z Sports",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T18:59:10.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "WEEK 13 REACTIONS: Steelers, Bills, Patriots, Browns, Bears | Colin Cowherd: THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=_JkTuo15nhE",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-07T19:21:19.000Z",
+      "score": 17,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "WEEK 13 REACTIONS: Steelers, Bills, Patriots, Browns, Bears | Colin Cowherd: THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=_JkTuo15nhE",
-          "at": "2026-12-07T18:59:10.000Z"
+          "family": "espn",
+          "title": "Justin Tucker likely to remain Chiefs' kicker, Andy Reid says",
+          "url": "https://www.espn.com/nfl/story/_/id/50715994/justin-tucker-likely-remain-chiefs-kicker-andy-reid-says",
+          "at": "2026-12-07T19:21:19.000Z"
         },
         {
           "family": "google_news",
-          "title": "Caleb Williams’ statement after Bears win turns heads - ChiCitySports",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcW8wTExuSVVIOUJnN1NEQlI1M1BoZkJuM01JSjZ6eTBPR2xEMFlpcHlyckNyTDdBQUV2OWswSnlSdTZQSlVIV3RWME51eFMwcEM0XzctZHk5VFkwUHowekhiSkRFMXh5aWxIYy1RQTAyVWhRVEgtblQyVEZuTDcycHFONA?oc=5",
-          "at": "2026-12-07T19:00:46.000Z"
+          "title": "Kansas City Chiefs HC Andy Reid provides the latest injury updates ahead of Week 14, including one on WR Tyquan Thornton - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM01POFF6S1MyV0szNzF6TjFHN09Jd3MxVk9hMklFaTIxLUlPTEhaQzFlWjVLcXJBc1Rncm16Y3hSOWVVeE1LaGhoSGVVWllrTHB5SzdiWXI2SE9RMGl2cTFaRVJ0YV8xcHlmR19OVFpNT0NpbUx6X0JDcjF3Z1cyblMxMHE3TWNYNVljZ0tDNk8ybEtPTGdlUkdvS1IycHVVOUFNY3Uyd28wVXJ0OFFQaGNkWGN6ajVlZnI1dy1TNzZWOTIwS2g3M0JpQU9KRzA3RDhYR2lTWDlwQlk?oc=5",
+          "at": "2026-12-07T19:21:49.000Z"
         }
       ],
       "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams remarks",
-        "Caleb Williams locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs injury",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
