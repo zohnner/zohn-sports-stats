@@ -1,6 +1,27 @@
 {
   "stories": [
     {
+      "slug": "2026-12-07-bears-10-2-first-time-since-2006",
+      "title": "The Bears are 10-2 for the first time since 2006",
+      "dek": "Chicago has won 7 straight games, and Caleb Williams has thrown 15 touchdown passes in 9 games.",
+      "date": "2026-12-07",
+      "season": 2026,
+      "week": 13,
+      "series": "First Since",
+      "teams": [
+        "CHI",
+        "JAX"
+      ],
+      "players": [
+        "4431611",
+        "4259545",
+        "4431299"
+      ],
+      "hero_stat": "10-2 through 12 games, Chicago's best start since 2006",
+      "url": "/nfl/stories/2026-12-07-bears-10-2-first-time-since-2006",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-07-chargers-dolphins-1-11-first-pair-since-2020",
       "title": "The Chargers and Dolphins are both 1-11, the first such pair since 2020",
       "dek": "In 27 full seasons since 1999, only 5 had 2 or more teams with 1 win or fewer through 12 games, and none of the 25 teams in that group finished with more than 5 wins.",
