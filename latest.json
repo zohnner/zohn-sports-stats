@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T19:34:11.752Z",
+  "ranAt": "2026-12-07T19:40:55.199Z",
   "dryRun": false,
-  "itemCount": 652,
+  "itemCount": 647,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,64 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|injury|2026-12-07",
-      "firedAt": "2026-12-07T19:34:11.752Z",
+      "id": "stephen-curry|injury|2026-12-07",
+      "firedAt": "2026-12-07T19:40:55.199Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "KC",
+        "name": "Stephen Curry",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Kansas City Chiefs HC Andy Reid provides the latest injury updates ahead of Week 14, including one on WR Tyquan Thornton - A to Z Sports",
+      "headline": "Warriors’ Draymond Green hypes up Stephen Curry’s injury return with prediction that will make fans thrilled - Yahoo Sports",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T19:21:19.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-07T19:12:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Justin Tucker likely to remain Chiefs' kicker, Andy Reid says",
-          "url": "https://www.espn.com/nfl/story/_/id/50715994/justin-tucker-likely-remain-chiefs-kicker-andy-reid-says",
-          "at": "2026-12-07T19:21:19.000Z"
+          "family": "google_news",
+          "title": "Stephen Curry Reacts After Wife Ayesha Lands Broadway Lead Role Despite No Theatre Experience - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxNUFJFMWtGdTdJQ2JTRkVQM1FfZ0kycFUxTFlSVFFpMkRUNkx5cFlyaUc4ZnhURHVhTElHRXVqNE5OYlpwN29YRGJuLTZPNHBjVENaNEhUUk9sQzYxSG81UmFoWE5QaEFiZzNRWmxLRkdXdUdvWWZCSlN4WVY5V1N0cEU0amdJMmttcUhOSFY5OXRwbTJGMFRoMGpDRHF0V2EzSXNrVV9MVU4xamM4alBKRWRsTWZmZHZwSVpSN0R2RE9XeDZiXzdZZHhqVnRELXFYamoyYXc0SkNnclM1QTZKdnB6VTkzWGJ0MFhV?oc=5",
+          "at": "2026-12-07T19:12:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Kansas City Chiefs HC Andy Reid provides the latest injury updates ahead of Week 14, including one on WR Tyquan Thornton - A to Z Sports",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxNM01POFF6S1MyV0szNzF6TjFHN09Jd3MxVk9hMklFaTIxLUlPTEhaQzFlWjVLcXJBc1Rncm16Y3hSOWVVeE1LaGhoSGVVWllrTHB5SzdiWXI2SE9RMGl2cTFaRVJ0YV8xcHlmR19OVFpNT0NpbUx6X0JDcjF3Z1cyblMxMHE3TWNYNVljZ0tDNk8ybEtPTGdlUkdvS1IycHVVOUFNY3Uyd28wVXJ0OFFQaGNkWGN6ajVlZnI1dy1TNzZWOTIwS2g3M0JpQU9KRzA3RDhYR2lTWDlwQlk?oc=5",
-          "at": "2026-12-07T19:21:49.000Z"
+          "title": "Warriors’ Draymond Green hypes up Stephen Curry’s injury return with prediction that will make fans thrilled - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQTXBkalNqZnZDc1RPR3NqRkVFTG5vdld0d0xkbEdRdnJENjVvYkY1Z1dVclBxUVU2bVN5V1ZtekcyUkNEeGVrV1ExdlhkMVFwaXhscFhheEV1UjFvU2Qwa3ZnRElVdUZTZlFtN2ZXZDhMRHpkdWxwTEZhSVQyUkFkOFhkNmdZbUlYY2lVU3dYXzA1dkp4?oc=5",
+          "at": "2026-12-07T19:13:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Stephen Curry Reacts After Wife Ayesha Lands Broadway Lead Role Despite No Theatre Experience - شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE41NkE4cUY2SmsxaE9wOVo1V3htc2U0UDVhYjQtQ2ZuVXVqTlNndUtySWRld2Fpajl1LUZ1ZnExelQ0bHlnaHQ3VmpLQkh0RnBveE0w?oc=5",
+          "at": "2026-12-07T19:16:38.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steph Curry’s wife Ayesha leaks his injury return status ahead of Warriors game - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNakF4cTI4emJ3S3ZHbTc3VTRHLV9sdHRiMm1sSDRXckpQVW5HWi1rX3JJOEw4ZkhWU1FwVDZDOUxYM3BZNGd6aml6LXQ3VWpIT1BuSmJ5QWZrdmdpZ3Z6a1VodzJMaWtnYlFpTndYN0lsSWhpSXFRNFpnY2ZNNDhpWmhWMHNuOFRrM3c?oc=5",
+          "at": "2026-12-07T19:25:34.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Steph Curry’s wife Ayesha leaks his injury return status ahead of Warriors game",
+          "url": "https://sports.yahoo.com/nba/articles/steph-curry-wife-ayesha-leaks-192534967.html",
+          "at": "2026-12-07T19:25:34.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
-        "Kansas City Chiefs locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
