@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-07-blazers-15-8-best-start-since-2014-15",
+      "title": "Portland is 15-8, its best start since the 2014-15 season",
+      "dek": "Deni Avdija is averaging 23.9 points, 7.2 rebounds and 6.0 assists a game, leading the Blazers in scoring.",
+      "date": "2026-12-07",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "POR"
+      ],
+      "players": [
+        "4683021"
+      ],
+      "hero_stat": "15-8 through 23 games, Portland's best start since the 2014-15 season",
+      "url": "/nba/stories/2026-12-07-blazers-15-8-best-start-since-2014-15",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-07-kings-2-20-first-since-2023-24-pistons",
       "title": "The Kings are 2-20, the first start that bad since the Pistons' 2023-24 season",
       "dek": "Only 6 NBA teams since the 2002-03 season won 2 or fewer of their first 22 games, and none of them finished with more than 23 wins.",
@@ -14,6 +31,23 @@
       "players": [],
       "hero_stat": "2-20, the 7th start that bad or worse in 24 NBA seasons",
       "url": "/nba/stories/2026-12-07-kings-2-20-first-since-2023-24-pistons",
+      "sport": "nba"
+    },
+    {
+      "slug": "2026-12-07-magic-10-4-road-1-6-home",
+      "title": "The Magic are 10-4 on the road and 1-6 at home",
+      "dek": "Franz Wagner averages 26.4 points a game on the road and 22.9 at home, and he leads Orlando in scoring and assists.",
+      "date": "2026-12-07",
+      "season": 2027,
+      "teams": [
+        "ORL",
+        "CLE"
+      ],
+      "players": [
+        "4566434"
+      ],
+      "hero_stat": "10-4 on the road, 1-6 at home",
+      "url": "/nba/stories/2026-12-07-magic-10-4-road-1-6-home",
       "sport": "nba"
     },
     {
