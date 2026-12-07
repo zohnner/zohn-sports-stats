@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T05:40:56.803Z",
+  "ranAt": "2026-12-07T07:50:56.812Z",
   "dryRun": false,
-  "itemCount": 640,
+  "itemCount": 553,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|injury|2026-12-07",
-      "firedAt": "2026-12-07T05:40:56.803Z",
+      "id": "pittsburgh-steelers|remarks|2026-12-07",
+      "firedAt": "2026-12-07T07:50:56.812Z",
       "update": false,
       "entity": {
         "name": "Pittsburgh Steelers",
@@ -185,8 +185,8 @@
         "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Steelers RB Rico Dowdle exits with concussion vs. Texans",
+      "event": "remarks",
+      "headline": "C.J. Stroud said he heard a whistle. Instead, Texans never got ball back in critical loss to Steelers - Yahoo Sports",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,27 +194,70 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T05:26:24.000Z",
+      "firstSeenAt": "2026-12-07T07:25:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Steelers RB Rico Dowdle exits with concussion vs. Texans",
-          "url": "https://www.espn.com/nfl/story/_/id/50710493/steelers-rb-rico-dowdle-ruled-concussion-vs-texans",
-          "at": "2026-12-07T05:26:24.000Z"
+          "family": "google_news",
+          "title": "C.J. Stroud said he heard a whistle. Instead, Texans never got ball back in critical loss to Steelers - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9lSjJlV2J2OGNzdTZzZjMydkhORDJyYUtvV3p6SEZnUU9oUVd1eVRxR01SV3NfT1dJekVyUVQtVHJHU0E0NVZVdlA1YnVrT0RFNFZZaHJMRFg4MENPbjVveXhld1REaU9raGg4QWhmSjdqQlFyNlkwQnBLd2tULXc?oc=5",
+          "at": "2026-12-07T07:25:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Rudolph Says He Trusts Wilson After Steelers Win - Wisevoter",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQeldlbGlPaXpfZ1EzLW9WNDVHU3Ita29vLW9GQ0RWbS02Z2ltLVl1TE5QcmVuWmhETFRJX0t5dE1mVXNtVWwzVWxMX2swWGZoV25HdU1seElMTS1DbnJXRmkxdDYzclQ0V184VjhNdzFLdE9FOFIyN0VQZmJ5YlNVVDVsSzBoSWhzbVZab3RGdGZ5bHV1dEZhT3JDcW9tQlU?oc=5",
-          "at": "2026-12-07T05:33:00.000Z"
+          "family": "espn",
+          "title": "Texans preach accountability after loss to Steelers further sinks playoff hopes",
+          "url": "https://www.espn.com/nfl/story/_/id/50712092/texans-preach-accountability-late-game-defeat-steelers-sinks-playoff-hopes",
+          "at": "2026-12-07T07:46:19.000Z"
         }
       ],
       "searchHints": [
         "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers remarks",
         "Pittsburgh Steelers locker room"
+      ]
+    },
+    {
+      "id": "houston-texans|remarks|2026-12-07",
+      "firedAt": "2026-12-07T07:50:56.812Z",
+      "update": false,
+      "entity": {
+        "name": "Houston Texans",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "HOU",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "C.J. Stroud said he heard a whistle. Instead, Texans never got ball back in critical loss to Steelers - Yahoo Sports",
+      "sourceFamilies": [
+        "espn",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-07T07:25:00.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "C.J. Stroud said he heard a whistle. Instead, Texans never got ball back in critical loss to Steelers - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9lSjJlV2J2OGNzdTZzZjMydkhORDJyYUtvV3p6SEZnUU9oUVd1eVRxR01SV3NfT1dJekVyUVQtVHJHU0E0NVZVdlA1YnVrT0RFNFZZaHJMRFg4MENPbjVveXhld1REaU9raGg4QWhmSjdqQlFyNlkwQnBLd2tULXc?oc=5",
+          "at": "2026-12-07T07:25:00.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Texans preach accountability after loss to Steelers further sinks playoff hopes",
+          "url": "https://www.espn.com/nfl/story/_/id/50712092/texans-preach-accountability-late-game-defeat-steelers-sinks-playoff-hopes",
+          "at": "2026-12-07T07:46:19.000Z"
+        }
+      ],
+      "searchHints": [
+        "Houston Texans press conference",
+        "Houston Texans remarks",
+        "Houston Texans locker room"
       ]
     }
   ]
