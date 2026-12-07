@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T15:00:53.757Z",
+  "ranAt": "2026-12-07T15:20:53.947Z",
   "dryRun": false,
-  "itemCount": 671,
+  "itemCount": 662,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-07",
-      "firedAt": "2026-12-07T15:00:53.757Z",
+      "id": "shedeur-sanders|remarks|2026-12-07",
+      "firedAt": "2026-12-07T15:20:53.947Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Shedeur Sanders",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Dallas Cowboys vs. Seattle Seahawks: Injury News, Matchups, Players To Watch | NFL Week 13 Preview - YouTube - Howl.Link",
+      "event": "remarks",
+      "headline": "Shedeur Sanders Showed His True Colors During Postgame Interview After Beating The Bengals [VIDEO] - TotalProSports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T14:34:06.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-07T14:53:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Von Miller is happy to be \"wanted and utilized\"",
-          "url": "https://sports.yahoo.com/nfl/articles/von-miller-happy-wanted-utilized-143406827.html",
-          "at": "2026-12-07T14:34:06.000Z"
+          "family": "google_news",
+          "title": "Shedeur Sanders Showed His True Colors During Postgame Interview After Beating The Bengals [VIDEO] - TotalProSports",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPcnhsb0FFa2kyMFZWejh3aEJlaktpN0Rubms1Z0dMVXdWUWhZS3liVnJwYjYyamd6cC1fSFQtc3kzdGdNT3NBaFVkYkNDcHk5eVMzS0RnWW0wdG5razlmWTZqUGZabUxCenp4YWZ2S1c2MmI0dFQzYjdLOV9XRE9KamQ5ZDJhcnBCeVdHYnRMWVhvVlpPNXZBYzY4ZEVRMmpkS1RKQVVlZ3g5WTQ?oc=5",
+          "at": "2026-12-07T14:53:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Dallas Cowboys vs. Seattle Seahawks: Injury News, Matchups, Players To Watch | NFL Week 13 Preview - YouTube - Howl.Link",
-          "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBybk9tWG1fano3MFpkZkZ0TldybS1SRG50alNyTFIwQUZtbENzY3h4NVF3NkRHWjdQdG1B?oc=5",
-          "at": "2026-12-07T14:39:10.000Z"
+          "family": "yahoo",
+          "title": "From gritty Lions to Shedeur Sanders, what stood out in NFL Week 12 | Monday Morning JB",
+          "url": "https://sports.yahoo.com/nfl/articles/gritty-lions-shedeur-sanders-stood-151221290.html",
+          "at": "2026-12-07T15:12:21.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
+        "Shedeur Sanders press conference",
+        "Shedeur Sanders remarks",
+        "Shedeur Sanders locker room"
       ]
     }
   ]
