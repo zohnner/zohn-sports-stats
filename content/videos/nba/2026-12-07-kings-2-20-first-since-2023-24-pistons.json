@@ -1,0 +1,21 @@
+{
+  "story": "nba/2026-12-07-kings-2-20-first-since-2023-24-pistons",
+  "team": "SAC",
+  "teamName": "Sacramento Kings",
+  "caption": "The Sacramento Kings are 2-20 after losing 115-102 at Denver. Only 6 NBA teams since the 2002-03 season started that badly, and none of them won more than 23 games.",
+  "hashtags": ["#SacramentoKings", "#DenverNuggets", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "The Kings are off to a start no recent team has *recovered* from." },
+    { "type": "stat", "kicker": "Sacramento, after 22 games", "value": "2-20", "label": "worst start since the Pistons" },
+    { "type": "bars", "title": "How the other starts like it ended", "rows": [
+      { "label": "Thunder", "value": 23 },
+      { "label": "76ers 2-20", "value": 18 },
+      { "label": "Hornets", "value": 18 },
+      { "label": "Pistons", "value": 14 },
+      { "label": "Nets", "value": 12 },
+      { "label": "76ers 1-21", "value": 10 }
+    ] },
+    { "type": "text", "text": "Those are final win totals. None of the 6 won more than 23." },
+    { "type": "rank", "rank": 30, "of": 30, "label": "in point differential" }
+  ]
+}

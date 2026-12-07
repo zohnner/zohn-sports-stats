@@ -1,0 +1,214 @@
+{
+ "facts": [
+  {
+   "key": "sac_w",
+   "value": 2,
+   "label": "Sacramento Kings wins through 22 games, 2026-27 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "sac_l",
+   "value": 20,
+   "label": "Sacramento Kings losses through 22 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "games",
+   "value": 22,
+   "label": "Games played by Sacramento",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "den_pts",
+   "value": 115,
+   "label": "Denver points vs Sacramento, 2026-12-06",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "sac_pts_den",
+   "value": 102,
+   "label": "Sacramento points at Denver, 2026-12-06",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "skid",
+   "value": 6,
+   "label": "Sacramento losses in a row since beating Boston 2026-11-22 (2-14 to 2-20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "bos_97",
+   "value": 97,
+   "label": "Sacramento points vs Boston 2026-11-22 (win)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "bos_96",
+   "value": 96,
+   "label": "Boston points at Sacramento 2026-11-22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "dal_115",
+   "value": 115,
+   "label": "Sacramento points at Dallas 2026-11-03 (win)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "dal_100",
+   "value": 100,
+   "label": "Dallas points vs Sacramento 2026-11-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "teams_matched",
+   "value": 6,
+   "label": "derived: team-seasons since the 2002-03 season with 2 or fewer wins in their first 22 regular-season games, excluding 2026-27 (ESPN team schedules, every team, seasons 2003-2026, first 22 completed games by date)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2003&seasontype=2"
+  },
+  {
+   "key": "team_seasons",
+   "value": 718,
+   "label": "derived: team-seasons checked, 2002-03 through 2025-26 (30 franchises x 24 seasons, minus Charlotte's 2 seasons before 2004-05)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/30/schedule?season=2005&seasontype=2"
+  },
+  {
+   "key": "phi16_w",
+   "value": 1,
+   "label": "Philadelphia 76ers wins through 22 games, 2015-16 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/20/schedule?season=2016&seasontype=2"
+  },
+  {
+   "key": "phi16_l",
+   "value": 21,
+   "label": "Philadelphia 76ers losses through 22 games, 2015-16 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/20/schedule?season=2016&seasontype=2"
+  },
+  {
+   "key": "phi16_final",
+   "value": 10,
+   "label": "Philadelphia 76ers final wins, 2015-16 season (10-72)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/20/schedule?season=2016&seasontype=2"
+  },
+  {
+   "key": "phi16_final_l",
+   "value": 72,
+   "label": "Philadelphia 76ers final losses, 2015-16 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/20/schedule?season=2016&seasontype=2"
+  },
+  {
+   "key": "nj10_final",
+   "value": 12,
+   "label": "New Jersey Nets final wins, 2009-10 season (12-70)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/17/schedule?season=2010&seasontype=2"
+  },
+  {
+   "key": "nj10_final_l",
+   "value": 70,
+   "label": "New Jersey Nets final losses, 2009-10 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/17/schedule?season=2010&seasontype=2"
+  },
+  {
+   "key": "phi15_final",
+   "value": 18,
+   "label": "Philadelphia 76ers final wins, 2014-15 season (18-64)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/20/schedule?season=2015&seasontype=2"
+  },
+  {
+   "key": "okc09_final",
+   "value": 23,
+   "label": "Oklahoma City Thunder final wins, 2008-09 season (23-59); the most of the 6",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/25/schedule?season=2009&seasontype=2"
+  },
+  {
+   "key": "no05_final",
+   "value": 18,
+   "label": "New Orleans Hornets final wins, 2004-05 season (18-64)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/3/schedule?season=2005&seasontype=2"
+  },
+  {
+   "key": "det24_final",
+   "value": 14,
+   "label": "Detroit Pistons final wins, 2023-24 season (14-68)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/8/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "det24_final_l",
+   "value": 68,
+   "label": "Detroit Pistons final losses, 2023-24 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/8/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "sac_diff",
+   "value": -13,
+   "label": "Sacramento point differential per game, worst in the NBA",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "sac_diff_abs",
+   "value": 13,
+   "label": "Sacramento margin of defeat per game",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "mil_diff",
+   "value": -9.5,
+   "label": "Milwaukee point differential per game, 2nd-worst",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "mil_diff_abs",
+   "value": 9.5,
+   "label": "Milwaukee margin of defeat per game",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "sac_ppg",
+   "value": 106,
+   "label": "Sacramento points per game",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "sac_oppg",
+   "value": 119,
+   "label": "Sacramento points allowed per game",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "nba_teams",
+   "value": 30,
+   "label": "NBA teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings?season=2027"
+  },
+  {
+   "key": "games_left",
+   "value": 60,
+   "label": "derived: Sacramento games remaining (82 - 22)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "season_games",
+   "value": 82,
+   "label": "NBA regular-season games per team",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "losses_13plus",
+   "value": 13,
+   "label": "derived: Sacramento losses by 13 or more points (of 20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "seasons_span",
+   "value": 24,
+   "label": "derived: seasons checked, 2002-03 through 2025-26",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2003&seasontype=2"
+  },
+  {
+   "key": "rank_7th",
+   "value": 7,
+   "label": "derived: Sacramento is the 7th team since the 2002-03 season at 2-20 or worse through 22 games (6 earlier + 2026-27 Kings)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2003&seasontype=2"
+  }
+ ]
+}
