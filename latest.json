@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T18:50:54.134Z",
+  "ranAt": "2026-12-07T19:10:56.827Z",
   "dryRun": false,
-  "itemCount": 630,
+  "itemCount": 666,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|retire|2026-12-07",
-      "firedAt": "2026-12-07T18:50:54.134Z",
+      "id": "caleb-williams|remarks|2026-12-07",
+      "firedAt": "2026-12-07T19:10:56.827Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
+        "name": "Caleb Williams",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "retire",
-      "headline": "Aaron Rodgers is preparing for retirement: He's putting three luxury properties up for sale to earn nearly $60 million - MARCA",
+      "event": "remarks",
+      "headline": "Caleb Williams’ statement after Bears win turns heads - ChiCitySports",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,35 +194,35 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T18:30:10.000Z",
+      "firstSeenAt": "2026-12-07T18:59:10.000Z",
       "score": 28,
       "showUploads": [
         {
-          "show": "The Rich Eisen Show",
-          "title": "Rich Eisen Reacts to the Steelers’ 2-Game Win Streak Following the Aaron Rodgers/Mike McCarthy Drama",
-          "url": "https://www.youtube.com/watch?v=Jq2YW8zLPxI",
+          "show": "The Herd with Colin Cowherd",
+          "title": "WEEK 13 REACTIONS: Steelers, Bills, Patriots, Browns, Bears | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=_JkTuo15nhE",
           "fullShow": false,
-          "namesEntity": true
+          "namesEntity": false
         }
       ],
       "sources": [
         {
           "family": "shows",
-          "title": "Rich Eisen Reacts to the Steelers’ 2-Game Win Streak Following the Aaron Rodgers/Mike McCarthy Drama",
-          "url": "https://www.youtube.com/watch?v=Jq2YW8zLPxI",
-          "at": "2026-12-07T18:30:10.000Z"
+          "title": "WEEK 13 REACTIONS: Steelers, Bills, Patriots, Browns, Bears | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=_JkTuo15nhE",
+          "at": "2026-12-07T18:59:10.000Z"
         },
         {
           "family": "google_news",
-          "title": "Aaron Rodgers is preparing for retirement: He's putting three luxury properties up for sale to earn nearly $60 million - MARCA",
-          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxNX05yQjgtbTdkUzdxR01FSGg2U1NtYjNuVGRhT2xfdWtKdVFJNlBlZEllQWRORmQxOFR3QWNMbG5ZaWdZcmg4bkp6c2stVjRKMWNIVmZNY3VUMzdkSWlKMnRqTWlNVy1jNmc5WTcwWDN1dlF3Q3RnLTY5SWFTWkZGeENIeURRS3ZIMVp1MkJMYVJQc0NUWmZ4RVBlZ2pCZkYyWVBNZkdpbmZaVzJMUzQzVHpNTUNUaW5jbjJpd25UbElNT29uc0F2ZllSaEdFdkVsbG5VUFZjZkJVOWNBb251OWh1Rkw4dTBOVDJLRzc2UnVTajNoa3hQYlJVRGxscERLd1I3MWtQMlhfT21FQXfSAY4CQVVfeXFMTmRveTZ6THJmWlNTbkNYWWdXdkFkbWN4c0tNSlhVaDV0Vm5GR0hob0NqeWt3aHNIbDlyTzJlTU0wNk53OXM2N2hmZy14dG5jRUJiSEtPaWlZbThHamtYM1FUSUNGYzRXLVBCWXhtU1QwdE5pd0NWallJRklnNTQxWmxrcFdCNGEwc3lvRHBRcERQQVd5NHktU3o2WFZIU01NeElpTVNZZVA3YmxOdW9RSUNROHlFWGFaWTB3Q1BPWmtvUWJzQ3ZtMVVZWTNBdjdETnp3WXJ5aUs1dFZRbkY0TWZIaUVmSkpNRDNLQVZOMUVHOUJKR2ZJYzJCc3cxLVdSdnJCSnlkMzhDd2Q2Y3pB?oc=5",
-          "at": "2026-12-07T18:33:03.000Z"
+          "title": "Caleb Williams’ statement after Bears win turns heads - ChiCitySports",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNcW8wTExuSVVIOUJnN1NEQlI1M1BoZkJuM01JSjZ6eTBPR2xEMFlpcHlyckNyTDdBQUV2OWswSnlSdTZQSlVIV3RWME51eFMwcEM0XzctZHk5VFkwUHowekhiSkRFMXh5aWxIYy1RQTAyVWhRVEgtblQyVEZuTDcycHFONA?oc=5",
+          "at": "2026-12-07T19:00:46.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers retire",
-        "Aaron Rodgers locker room"
+        "Caleb Williams press conference",
+        "Caleb Williams remarks",
+        "Caleb Williams locker room"
       ]
     }
   ]
