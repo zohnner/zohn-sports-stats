@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T15:30:56.807Z",
+  "ranAt": "2026-12-07T16:00:58.528Z",
   "dryRun": false,
-  "itemCount": 651,
+  "itemCount": 654,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|injury|2026-12-07",
-      "firedAt": "2026-12-07T15:30:56.807Z",
+      "id": "joe-burrow|injury|2026-12-07",
+      "firedAt": "2026-12-07T16:00:58.528Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
+        "name": "Joe Burrow",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
       },
       "event": "injury",
-      "headline": "Kirby Smart shares injury update on Georgia RB Nate Frazier",
+      "headline": "Fantasy winners and losers: Jefferson, Tate, Odunze shine; Gibbs injury scare",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T15:12:45.000Z",
+      "firstSeenAt": "2026-12-07T15:52:53.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Kirby Smart shares injury update on Georgia RB Nate Frazier",
-          "url": "https://sports.yahoo.com/college-football/articles/kirby-smart-shares-injury-georgia-151245029.html",
-          "at": "2026-12-07T15:12:45.000Z"
+          "family": "google_news",
+          "title": "Joe Burrow Slams His Helmet Down in Rage During Bengals’ Frustrating Loss to Browns - People.com",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOeS1NRHdkR0pqQUk5Qjh4bTlaRERsRjgtaEdROVpuTzNFTm9nbXQ2TEgyUTItMVE4bGh3djJZakhlZzJYdFdFcC1YcnhqOXNMSTR0Tzc4ZTZxR1hPelRWd2RIc3hpd0ZfRlJqT3BhWXhtNkpoQzZPejJ2bW1wenZkZU5PQmZFQ3l1cWVBejBxZE03M0N5aWNUeTFVNFRVUWNVR0pMUTZ1Y1lGQQ?oc=5",
+          "at": "2026-12-07T15:52:53.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Kirby Smart shares injury update on Georgia RB Nate Frazier - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPRkRuNktpT1BqRFc4QnRidzNxQzNmT1p0QVRXVXJpY2ZfZjhOM3JTTjc4ZndJUWRERGk2N2MyYTVrYmliT2lHYkJhTzNsNGlON2h5TjRQQU5JbnBnZ3lFeGpxSVB0WWZqWDl4amd0U3ktdjItdHRrczJZQWNPSlRQc2ZuMUpEREhVaEgzb0dsb29ybktpaWpqWm5Ea1RRRXZT?oc=5",
-          "at": "2026-12-07T15:12:45.000Z"
+          "family": "espn",
+          "title": "Fantasy winners and losers: Jefferson, Tate, Odunze shine; Gibbs injury scare",
+          "url": "https://www.espn.com/fantasy/football/story/_/page/FFSundayHighLows-50707586/nfl-week-13-fantasy-football-winners-losers-injuries-rankings-more",
+          "at": "2026-12-07T15:58:51.000Z"
         }
       ],
       "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart injury",
-        "Kirby Smart locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow injury",
+        "Joe Burrow locker room"
       ]
     }
   ]
