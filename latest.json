@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-07T02:50:54.919Z",
+  "ranAt": "2026-12-07T03:11:00.008Z",
   "dryRun": false,
-  "itemCount": 634,
+  "itemCount": 666,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|remarks|2026-12-06",
-      "firedAt": "2026-12-07T02:50:54.919Z",
+      "id": "luka-doncic|injury|2026-12-06",
+      "firedAt": "2026-12-07T03:11:00.008Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Cris Collinsworth uses SNF return to slam Aaron Rodgers after Steelers 'ultimatum' - The Mirror US - News, Sports, Celebrities and Showbiz",
+      "event": "injury",
+      "headline": "Luka Doncic overcomes leg injury to help lift Lakers to thrilling win over Thunder - Los Angeles Times",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T02:25:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-07T02:43:00.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cris Collinsworth uses SNF return to slam Aaron Rodgers after Steelers 'ultimatum' - The Mirror US - News, Sports, Celebrities and Showbiz",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPR2NGZ1NWYjlPTDZTSXByeWNiRHpSTjNmZTRGUjdjRlZ3ZWRmNXI0Q3lyWUxJZXh4a293M0ZiOHEtNklFWmwwMzRUX041VG1zOWd5WURzSnRlSzROZlZHQ0hfX01HemlDeHVEWXZHeDRWS1ZFaWtQYUY5VXBHMGpzVzFhRmQxMEVLYUpwRnlDSGNGYkRjWWpQY1RuYWFpdlXSAaQBQVVfeXFMTnpMcDlfRURnbm9DcUlkdGU2bXU4YmlBTGV5amNBV3ozSXpYN2xHcVE5YjF3MExsX3dsdWY2Rk9VSFptVHJpWjMwYlB0dk5IdG1TT2M3dXMzOWZWXzhZeFRYYllaaTVkSkl1MG1HT1N6cmU0Y09STmJQOENjLUJJbFRSeFBualV0amlHRmw0Tnh0QW5JazhkMFBOczNjYlRUSFZOS2I?oc=5",
-          "at": "2026-12-07T02:25:00.000Z"
+          "title": "Luka Doncic overcomes leg injury to help lift Lakers to thrilling win over Thunder - Los Angeles Times",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOV29fU29raURxSGxwS08zd05yUnpaSHRlb2JtSkZJYmpDaG00S1lvNU9vbE5qTEtJUWliZFM1bVFZazJ2VzdDWVhub2lEUDNTYVF4UWlIQ2VLbXNmeVhvLThVTEZEV2l3TDRndXZGclJTRG94TDlMMG1QSDRSVkwyYjBYNnZTTURUWV96OWg1WXowS0VhckNTQm1sYlQwQk9OLXhWODB4bGlqUVloa0Z3?oc=5",
+          "at": "2026-12-07T02:43:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "hurleman steelers",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-wr-jokes-joint-custody-155540053.html",
-          "at": "2026-12-07T02:30:00.000Z"
+          "family": "google_news",
+          "title": "Luka Doncic overcomes leg injury to help lift Lakers to thrilling win over Thunder - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPX2dPRVRROUlNUHFaNVRkQWM5WFF0TWY5WUYweHZFSDJGNkJMU2F0RUpnMDEyQ3BMdlRjQ0d1RDl1SjlqNGFFZU1GRW5GanJBYlowTldPTUJRWVhtb2l0MmNMdnktVXlBMXNxUGxUcldLQ3REUGZHcnRjRnpneWVDMVpBaFFGWERxWnIya2Fn?oc=5",
+          "at": "2026-12-07T02:43:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Luka Doncic overcomes leg injury to help lift Lakers to thrilling win over Thunder",
+          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-overcomes-leg-injury-024332609.html",
+          "at": "2026-12-07T02:43:32.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "JJ Redick shares tough Luka Doncic news after concerning injury vs OKC Thunder - BasketNews.com",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQZlV4bzFKS2xqenR5SVdNQmU0WnZwOTcwaU1lSFpUNzl5eFJFRzEzUWZSNlFUYS0xWDVRMGxwbFg2N3FWVHQ1WXpsYUJQMG5GNlgybmFYSlUtZjJPTUpWZzNlYTJ2UktPa1pHal9HNTJkUkVQZmc3TGhXZUg2TGNvVFZuaTRDQ2w1Rm12VFZTclhIWGRLR1hwYXIzdXZPamUtZ1RHRnVXQ0NHTGNEM2Z4UGdrNG9YWjV1Y0E?oc=5",
+          "at": "2026-12-07T02:54:34.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers remarks",
-        "Aaron Rodgers locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
