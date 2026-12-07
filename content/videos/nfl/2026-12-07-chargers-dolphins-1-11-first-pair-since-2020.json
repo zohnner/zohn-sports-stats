@@ -1,0 +1,18 @@
+{
+  "story": "nfl/2026-12-07-chargers-dolphins-1-11-first-pair-since-2020",
+  "team": "LAC",
+  "teamName": "Los Angeles Chargers",
+  "caption": "The Los Angeles Chargers and Miami Dolphins are both 1-11, the first season since 2020 with 2 teams that bad through 12 games. Of the 25 teams like them since 1999, none won more than 5 games.",
+  "hashtags": ["#LosAngelesChargers", "#MiamiDolphins", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "The Chargers and Dolphins share a start nobody has *escaped*." },
+    { "type": "stat", "kicker": "Each team", "value": "1-11", "label": "both of them, through 12 games" },
+    { "type": "bars", "title": "Fewest points scored through 12 games", "rows": [
+      { "label": "Dolphins", "value": 179 },
+      { "label": "Chargers", "value": 190, "hi": true },
+      { "label": "Falcons", "value": 227 }
+    ] },
+    { "type": "text", "text": "Last time 2 teams started like this: the Jets and Jaguars in 2020." },
+    { "type": "stat", "kicker": "Since 1999", "value": "5", "label": "most wins by any team after this start" }
+  ]
+}

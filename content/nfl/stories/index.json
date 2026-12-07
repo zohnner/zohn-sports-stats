@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-07-chargers-dolphins-1-11-first-pair-since-2020",
+      "title": "The Chargers and Dolphins are both 1-11, the first such pair since 2020",
+      "dek": "In 27 full seasons since 1999, only 5 had 2 or more teams with 1 win or fewer through 12 games, and none of the 25 teams in that group finished with more than 5 wins.",
+      "date": "2026-12-07",
+      "season": 2026,
+      "week": 13,
+      "series": "First Since",
+      "teams": [
+        "LAC",
+        "MIA"
+      ],
+      "players": [],
+      "hero_stat": "1-11 and 1-11: the first season since 2020 with 2 teams at 1 win or fewer through 12 games",
+      "url": "/nfl/stories/2026-12-07-chargers-dolphins-1-11-first-pair-since-2020",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-06-steelers-13-a-game-at-home-texans-better-on-road",
       "title": "Pittsburgh wins by 13.0 a game at home and loses by 7.2 on the road",
       "dek": "That 20.2-point gap is the NFL's widest through Week 12, and Sunday night's visitor, Houston, has the league's best margin in true road games.",
