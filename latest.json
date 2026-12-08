@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T16:20:56.896Z",
+  "ranAt": "2026-12-08T17:30:53.315Z",
   "dryRun": false,
-  "itemCount": 670,
+  "itemCount": 665,
   "watching": 65,
   "health": [
     {
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,73 +175,67 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|trade|2026-12-08",
-      "firedAt": "2026-12-08T16:20:56.896Z",
+      "id": "seattle-seahawks|remarks|2026-12-08",
+      "firedAt": "2026-12-08T17:30:53.315Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
+        "name": "Seattle Seahawks",
         "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "SEA",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
+      "event": "remarks",
+      "headline": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T15:51:43.000Z",
-      "score": 19,
+      "firstSeenAt": "2026-12-08T17:10:00.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cowboys' Jerry Jones says he won't make coaching change - Reuters",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdkNSSlVUNUZ4SGlpSV8wU1V2bXd1N2thNFI4eWljZDlHQXVHR09WT1RZcndzSC1sc0dHeU80QVhMMGtoUUUxd3BILUNXa1RSVmdwdWgwMGdzamRZYjlpMTI5WHpkY3VYTm4wQzNSUExkQXdubjkwcjZfZ1ZEa0cxY3JYT3lIUkJhOWp0V0pSODNPOGl1TWdfVk82Uk5ESG1POWJR?oc=5",
-          "at": "2026-12-08T15:51:43.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdVBlM0FmMlZQcmxZeWRuQkdNaGFYRjdBcjRtUWpBamFUYm5hbDlaVHg0OTdHdXRfcVBYRldLUVlDRVg5dVNVaERIRXI5WC0tRmU3am4wQ0Q1enFHd1VsSGpEZTBfOFIwSzcya3FOZ0Rva2xhTHpiUklmNXZSSWZ5Q3NiZndmTTUydWs4MkJOZUpXZWlrVDdJaWUtUDVXRzJQdmJBNlB3NGFBYmowbkhBTDVBUHlqb1lWZGhvRUN2RUlva1VScjhwM1QzOXJVdnNJNWNoaHRmN0h6cEE?oc=5",
-          "at": "2026-12-08T16:01:35.000Z"
+          "title": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOazFNSGI3Z05ZRmV2UHI2NHFnRHZNRFU3TU5rQi1wMFVnd0Y2Um5uWXVaOXk4VEF3b0pKNkhTcTZHLV9Dd041UlBWT0VTOXJjclpQLXYzdmlBUTlTVUM4anNoeS12RFFkQmRERG5OdmtFOXRJY0c5bmhBMWVONmhleFFBalFoNWpNM2diVHV4RDRLMVpjWHdHVEhoNUxjeW5xWFhtMmR3?oc=5",
+          "at": "2026-12-08T17:10:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-gm-omar-khan-looks-160135020.html",
-          "at": "2026-12-08T16:01:35.000Z"
+          "title": "Rams face a harsh playoff reality after Seahawks' statement win",
+          "url": "https://sports.yahoo.com/nfl/articles/rams-face-harsh-playoff-reality-171035521.html",
+          "at": "2026-12-08T17:10:35.000Z"
         },
         {
           "family": "google_news",
-          "title": "‘Fahrenheit 451’: Ben DiNucci Questions Midseason Firing Of Dallas Cowboys Coach Brian Schottenheimer - Dallas Hoops Journal",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeXRHNVFPcXkwZU14RmU0OFVTdFB0cndzTTNyRU9JdTlVM1FSVk9JWXJHU3Z2ZGN3NjBydTI0YTBMbHctNDdNVWg3VS1reGp4UmRBNTl0S01KSHZTcncxNmRBOFlXdWNpcVZJTy1nMjVYME04UWZ3dFU1SDl1Ri0yQk5IUDZXdVpkdTRQYkVxbjdaQ18w?oc=5",
-          "at": "2026-12-08T16:05:56.000Z"
+          "title": "Jerry Jones says why he didn't fire Brian Schottenheimer after Cowboys' massive loss to Seahawks - Sporting News",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZjJ2cnQ1Q3loQldSREdGcWt3eVRZVUtET0NUTWN4a0VWYlpkXzBialh3QTRGRzZ5SlkwQ25oOFpOb3NqMTFMaldCeGtCRnBIcWFaR1lyYlFoZzVaYTlFVm1ZcGJxWW9yRll4YnA2YTVVSVozVXZRaDlPV3d6czZGVXNWNGEwVEJCUEpXWExaU2xhV0c4ZnFEQ0VCWlgyZXhiSmZXRVNFNzVPMmdTX21fZklaTHFRM3pXYmJHVDI2c3YxUW1FMDgtZUxGWF9KUVFlZHRiWGc2NA?oc=5",
+          "at": "2026-12-08T17:18:23.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys trade",
-        "Dallas Cowboys locker room"
+        "Seattle Seahawks press conference",
+        "Seattle Seahawks remarks",
+        "Seattle Seahawks locker room"
       ]
     },
     {
-      "id": "pittsburgh-steelers|trade|2026-12-08",
-      "firedAt": "2026-12-08T16:20:56.896Z",
+      "id": "los-angeles-rams|remarks|2026-12-08",
+      "firedAt": "2026-12-08T17:30:53.315Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
+        "name": "Los Angeles Rams",
         "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "LAR",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
+      "event": "remarks",
+      "headline": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -249,27 +243,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T16:01:35.000Z",
+      "firstSeenAt": "2026-12-08T17:10:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdVBlM0FmMlZQcmxZeWRuQkdNaGFYRjdBcjRtUWpBamFUYm5hbDlaVHg0OTdHdXRfcVBYRldLUVlDRVg5dVNVaERIRXI5WC0tRmU3am4wQ0Q1enFHd1VsSGpEZTBfOFIwSzcya3FOZ0Rva2xhTHpiUklmNXZSSWZ5Q3NiZndmTTUydWs4MkJOZUpXZWlrVDdJaWUtUDVXRzJQdmJBNlB3NGFBYmowbkhBTDVBUHlqb1lWZGhvRUN2RUlva1VScjhwM1QzOXJVdnNJNWNoaHRmN0h6cEE?oc=5",
-          "at": "2026-12-08T16:01:35.000Z"
+          "title": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOazFNSGI3Z05ZRmV2UHI2NHFnRHZNRFU3TU5rQi1wMFVnd0Y2Um5uWXVaOXk4VEF3b0pKNkhTcTZHLV9Dd041UlBWT0VTOXJjclpQLXYzdmlBUTlTVUM4anNoeS12RFFkQmRERG5OdmtFOXRJY0c5bmhBMWVONmhleFFBalFoNWpNM2diVHV4RDRLMVpjWHdHVEhoNUxjeW5xWFhtMmR3?oc=5",
+          "at": "2026-12-08T17:10:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-gm-omar-khan-looks-160135020.html",
-          "at": "2026-12-08T16:01:35.000Z"
+          "title": "Rams face a harsh playoff reality after Seahawks' statement win",
+          "url": "https://sports.yahoo.com/nfl/articles/rams-face-harsh-playoff-reality-171035521.html",
+          "at": "2026-12-08T17:10:35.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers trade",
-        "Pittsburgh Steelers locker room"
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams remarks",
+        "Los Angeles Rams locker room"
       ]
     }
   ]
