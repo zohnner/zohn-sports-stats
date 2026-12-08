@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T03:10:53.655Z",
+  "ranAt": "2026-12-08T04:00:53.817Z",
   "dryRun": false,
-  "itemCount": 640,
+  "itemCount": 647,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jalen-hurts|signed|2026-12-07",
-      "firedAt": "2026-12-08T03:10:53.655Z",
+      "id": "luka-doncic|trade|2026-12-07",
+      "firedAt": "2026-12-08T04:00:53.817Z",
       "update": false,
       "entity": {
-        "name": "Jalen Hurts",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "signed",
-      "headline": "Eagles QB Jalen Hurts FAQ: Recovery, contract, NFLPA review and more",
+      "event": "trade",
+      "headline": "charles bassey",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T02:52:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-08T03:40:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Eagles’ Jalen Hurts is making progress in his recovery from blood clots, his agent says - Times Leader",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQzIxNW1YT2E4NFMzS2E1UEhMbDM4WjM4MDN2TGtRaklaT3pmNmRLMFlHdnBzclBORmVNY0E5OTMwa2FvWURUNFRRc1pYV1JNcThrY1NkTXkwbGF3WE1IMzhKVDVJbHVteEZLdUhYRzgwY3JZT3lKYXY4MVYwNjBqVURKZ2h6YzFBMjdYbGVMWl9kNExXT29XRE5tZ0hFcTZVbDVwT3hhUVNCb3dnYnRfVVBiLVQzSk5SNjdCWHoxbDlLV0xuVlhJ?oc=5",
-          "at": "2026-12-08T02:52:00.000Z"
+          "family": "trends",
+          "title": "charles bassey",
+          "url": "https://sports.yahoo.com/fantasy/article/fantasy-basketball-high-score-perfect-lineup-luka-doncic-far-ahead-of-the-pack-in-first-half-of-week-7-180223082.html",
+          "at": "2026-12-08T03:40:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Eagles QB Jalen Hurts FAQ: Recovery, contract, NFLPA review and more",
-          "url": "https://www.espn.com/nfl/story/_/id/50676285/eagles-jalen-hurts-faq-recovery-contract-nflpa-review",
-          "at": "2026-12-08T03:04:21.000Z"
+          "family": "google_news",
+          "title": "Luka Doncic said basketball gave him everything after his $165 million deal; he gave $5 million to 77 young athletes - Athlon Sports",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVGhwUFdUTXN4VDB0NmRPbkRQNGZFZ3ZaYnV5WTRzMmRFMG1FVHRxbF8yWFF4MHBaQWZZejRFRURLSWswV3Q4a2pVYWdiQ0hyZGtXd0ZCTHNCUkJyYm5KNHJ1empCalowelNLN3NydDByZ1N6U3MyOTZhRTREYm82VGtmdl9lMDUtbmpndTNMSW9qd19HS3lMSkZza1VCdDROSVdhT0Q1VWQzWDlmWHN4ZWRoTEVnQkdoNWVYR0kzZi0zMzE1N1huUm9TbjViT0JaSEs5TXRsYi01dw?oc=5",
+          "at": "2026-12-08T03:51:00.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Hurts press conference",
-        "Jalen Hurts signed",
-        "Jalen Hurts locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic trade",
+        "Luka Doncic locker room"
       ]
     }
   ]
