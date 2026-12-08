@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-06",
-  "gamesCounted": 336,
+  "throughDate": "2026-12-07",
+  "gamesCounted": 340,
   "source": "balldontlie",
   "sections": [
     {
@@ -22,11 +22,11 @@
         },
         {
           "name": "Toronto Raptors",
-          "record": "8-13"
+          "record": "9-13"
         },
         {
           "name": "Brooklyn Nets",
-          "record": "6-15"
+          "record": "7-15"
         }
       ]
     },
@@ -42,11 +42,11 @@
           "record": "10-13"
         },
         {
-          "name": "Chicago Bulls",
-          "record": "8-13"
+          "name": "Indiana Pacers",
+          "record": "9-14"
         },
         {
-          "name": "Indiana Pacers",
+          "name": "Chicago Bulls",
           "record": "8-14"
         },
         {
@@ -59,11 +59,11 @@
       "name": "Eastern Conference — Southeast",
       "teams": [
         {
-          "name": "Miami Heat",
-          "record": "14-7"
+          "name": "Atlanta Hawks",
+          "record": "14-8"
         },
         {
-          "name": "Atlanta Hawks",
+          "name": "Miami Heat",
           "record": "14-8"
         },
         {
@@ -76,7 +76,7 @@
         },
         {
           "name": "Charlotte Hornets",
-          "record": "5-15"
+          "record": "5-16"
         }
       ]
     },
@@ -114,7 +114,7 @@
         },
         {
           "name": "Golden State Warriors",
-          "record": "11-10"
+          "record": "12-10"
         },
         {
           "name": "Phoenix Suns",
@@ -151,7 +151,7 @@
         },
         {
           "name": "New Orleans Pelicans",
-          "record": "7-16"
+          "record": "7-17"
         }
       ]
     }
