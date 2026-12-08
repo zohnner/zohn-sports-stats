@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T01:51:07.273Z",
+  "ranAt": "2026-12-08T02:30:53.488Z",
   "dryRun": false,
-  "itemCount": 677,
+  "itemCount": 631,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-07",
-      "firedAt": "2026-12-08T01:51:07.273Z",
+      "id": "giannis-antetokounmpo|injury|2026-12-07",
+      "firedAt": "2026-12-08T02:30:53.488Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Giannis Antetokounmpo",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "NBA trade rumors 2026-27: In a market with teams looking for big men, will Anthony Davis be available?",
+      "event": "injury",
+      "headline": "Heat Announce Bad Klay Thompson Injury News Amid Giannis Antetokounmpo Absence - Heavy.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T01:29:42.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-08T02:08:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "NBA trade rumors 2026-27: In a market with teams looking for big men, will Anthony Davis be available?",
-          "url": "https://sports.yahoo.com/nba/articles/nba-trade-rumors-2026-27-012942249.html",
-          "at": "2026-12-08T01:29:42.000Z"
+          "family": "google_news",
+          "title": "Heat Announce Bad Klay Thompson Injury News Amid Giannis Antetokounmpo Absence - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQU1VySTFyMUpDVlFLVHVlLVRIdTI3ZXF0MzlpemhVTE1EU3JuVS1Gd3g4WFFGd1NEMllSRzhxX2JWb0NCRWNlMnl2UjVrX1pEQU5Sa2l1S2RJeG8tTGJQQ0JnRUNCUXhOYmp1NkV3X0NBNnBxOHpaYkRYckwyc2hvVElXY3lfZDhNdFZwdzhicw?oc=5",
+          "at": "2026-12-08T02:08:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "NBA trade rumors 2026-27: In a market with teams looking for big men, will Anthony Davis be available? - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPaS1fdlk0aFloSDg1X1BGXzhJeXRHSGpRRVRmMzJYSXl5ejUyVVJUT01SSC1SLWtmX3pBcE1BU2E0Y3RJUHB4NExPNExhZEd1aW10T0JHZm5XQ1FCek9jMHNjVUhuTkVZbFVLN2ZkUWRWZXBmaXZfTzB5VWxqYUlZRGxDQ1FnS3FEd3prd043THNyWlRfMnF2ZHRQSEFnajUtQ3JjSHJzXzhUX0VFMWFfVjhtbkxWMmJzeVhfeE9na205UnhHbnIyTVdhVnFvVWc?oc=5",
-          "at": "2026-12-08T01:31:19.000Z"
+          "family": "trends",
+          "title": "klay thompson",
+          "url": "https://bleacherreport.com/articles/25542839-klay-thompson-injured-latest-heat-stars-ankle-after-exiting-vs-pacers-amid-giannis-absence",
+          "at": "2026-12-08T02:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Giannis Antetokounmpo press conference",
+        "Giannis Antetokounmpo injury",
+        "Giannis Antetokounmpo locker room"
       ]
     }
   ]
