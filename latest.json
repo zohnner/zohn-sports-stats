@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T22:21:03.335Z",
+  "ranAt": "2026-12-08T22:50:56.773Z",
   "dryRun": false,
-  "itemCount": 658,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "bill-belichick|remarks|2026-12-08",
-      "firedAt": "2026-12-08T22:21:03.335Z",
+      "id": "kansas-city-chiefs|injury|2026-12-08",
+      "firedAt": "2026-12-08T22:50:56.773Z",
       "update": false,
       "entity": {
-        "name": "Bill Belichick",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UNC",
-        "teamId": 153
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
+        "teamId": null
       },
-      "event": "remarks",
-      "headline": "Bill Belichick responds to latest NFL return rumors as UNC deals with racial discrimination suit - Yahoo Sports",
+      "event": "injury",
+      "headline": "Chiefs designate cornerback L’Jarius Sneed to return from injured reserve",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T22:06:34.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-08T22:22:07.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Bill Belichick responds to latest NFL return rumors as UNC deals with racial discrimination suit - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQnQyVldHTjNHVnVRRHVhdGczcno2ZFZQTXJHa2M4MkxSQXhTX3Qza1NHcW9aelk5cnN6NFZLRWhVN1NoSHNNTzJWSG5lRmlLWDhBQ2d3SGloVHpnRFY3S2tnV3l6TU1FYWdmb3hENzBFeEg3aTg2RHpPcFJMalhfay1LZ293cVpGTjU3bW5XZms?oc=5",
-          "at": "2026-12-08T22:06:34.000Z"
+          "family": "yahoo",
+          "title": "Chiefs designate cornerback L’Jarius Sneed to return from injured reserve",
+          "url": "https://sports.yahoo.com/nfl/articles/chiefs-designate-cornerback-l-jarius-222207452.html",
+          "at": "2026-12-08T22:22:07.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Bill Belichick responds to latest NFL return rumors as UNC deals with racial discrimination suit",
-          "url": "https://sports.yahoo.com/nfl/articles/bill-belichick-responds-latest-nfl-220634449.html",
-          "at": "2026-12-08T22:06:34.000Z"
+          "family": "google_news",
+          "title": "Chiefs Get Key Veteran Back From Injured Reserve Ahead of Bengals Matchup - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQcE9mUG96TE5PMXFpemVQcDdTWVZwR2Vqb3FoUm9RSmRKdXR3YWlyT2VqTElnZmdlOFU4ZDJaR0NtRVNnQ3ZybEFBNGFHT0ZYOFN4Q3Z3ZWV0QTdDaTZzSFZZM1RfaUZ2MjMwZGFWeFVoZjFVV2hCMDdCNVNzUlRDTXRuRjQ5Q0hVcGF3NGw0bllQUmRxV0tCLTFVc0w?oc=5",
+          "at": "2026-12-08T22:46:23.000Z"
         }
       ],
       "searchHints": [
-        "Bill Belichick press conference",
-        "Bill Belichick remarks",
-        "Bill Belichick locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs injury",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
