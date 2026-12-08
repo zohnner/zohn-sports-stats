@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T19:00:53.122Z",
+  "ranAt": "2026-12-08T19:40:59.888Z",
   "dryRun": false,
-  "itemCount": 686,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -175,58 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "zion-williamson|trade|2026-12-08",
-      "firedAt": "2026-12-08T19:00:53.122Z",
+      "id": "tyrese-haliburton|injury|2026-12-08",
+      "firedAt": "2026-12-08T19:40:59.888Z",
       "update": false,
       "entity": {
-        "name": "Zion Williamson",
+        "name": "Tyrese Haliburton",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "NBA trade rumors 2026-27: Pelicans not talking Zion Williamson trade, will talk Trey Murphy, others",
+      "event": "injury",
+      "headline": "Pacers’ Tyrese Haliburton reveals when he could ditch minutes restriction after injury return - ClutchPoints",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T18:45:38.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-08T19:29:43.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "NBA trade rumors 2026-27: Pelicans not talking Zion Williamson trade, will talk Trey Murphy, others",
-          "url": "https://sports.yahoo.com/nba/articles/nba-trade-rumors-2026-27-184538933.html",
-          "at": "2026-12-08T18:45:38.000Z"
+          "family": "espn",
+          "title": "Haliburton to McAfee: Hopefully by end of the month, I can play normal minutes",
+          "url": "https://www.espn.com/video/clip/_/id/50723871/hopefully-end-month-play-normal-minutes",
+          "at": "2026-12-08T19:29:43.000Z"
         },
         {
           "family": "google_news",
-          "title": "NBA trade rumors 2026-27: Pelicans not talking Zion Williamson trade, will talk Trey Murphy, others - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZjN4TDdDQjlqUWZqYld2Z0hFcExBV2t3T2VCNU9hanN5R0VXTWdXXzU5Q3JOTEFNbDZ3dWs0NlZQcF9RVWRNdFp1M3NnNDFjaGJDVl9oTEREY1F0WExiWlVaa1AxdzhPYTc1QTJjVV9ybXBZaTZEaldUei1qRnRtd3dEU2hQanJENnFONHpaR2xhWDFxeWRvci1BRTRXWXkzMnRfRDhxaHd6SzhUYzAwS1V6Y0xYb3E2Z1VadHpPT1pvYzEtLW00ZnlZOA?oc=5",
-          "at": "2026-12-08T18:46:47.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Blazers should pivot to Anthony Davis as Pelicans take Zion Williamson off the table - Rip City Project",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ0VSNVc0WFk5QlIzeVV3NVRJUjVsVmVPeGwzR1BnTFpyem5jSkVKeGN0QmFOMHBsOHRKWUFMSXh2M2dhTGp0YlgyNXhydUYxTXZ1WmFfR3NjWm1GSEx6VF9EZS0wTy1OZTJoQkI1c0ZFY1RKaWNjT3VabFo3ZnFLTGtjdXdFcTBodWxtd1lDTk80TnFhRndzd1J3?oc=5",
-          "at": "2026-12-08T18:48:53.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Celtics Fans Hoping for Zion Williamson Trade Get Bad News - NESN",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaTNyWDZuTWh6M0otc0FvaDA3QV81VFk0RzFNeE0zUkJpQVlvM2Zfd3RFbHlvWnYzekxEV0xYWnByZVZiQzRycHJMbFRkNHdKLXQ1d19MUm40UkR0RTd4VllrTk53Wl80MEQyRVVpOFhqUmhWX1dpaTJ2NVhzYmROeExMT3A4RXRZN1Q1WEVJTEFHR3QxdF9DNzJrQmloQlUyNzJ1bm9kN0NYNDJLbjlWdGVB?oc=5",
-          "at": "2026-12-08T18:52:51.000Z"
+          "title": "Pacers’ Tyrese Haliburton reveals when he could ditch minutes restriction after injury return - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQZW14YUpsUlMybTBFV1NlMEJEdjlzV2xtSlRaVjZkdUhrNlpCbU1MbVVpazBPd1dRR0d3dWt3NkNvajZVS0xvWGJHNUhOVXVVZ2JyTDd6YzNpd085WHA3ZXl0RDhqTnY0eldKMlJmbHNLYmdleFBtQ0E2YmpWQlJNOUhOc3NOSDhwRGR1bVpwS09RaFVNVzRFaW5EUm84RVhUZWlueXVrRHlDYXcyV1FHcVhXVQ?oc=5",
+          "at": "2026-12-08T19:30:19.000Z"
         }
       ],
       "searchHints": [
-        "Zion Williamson press conference",
-        "Zion Williamson trade",
-        "Zion Williamson locker room"
+        "Tyrese Haliburton press conference",
+        "Tyrese Haliburton injury",
+        "Tyrese Haliburton locker room"
       ]
     }
   ]
