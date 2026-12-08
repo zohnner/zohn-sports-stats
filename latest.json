@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T20:30:54.202Z",
+  "ranAt": "2026-12-08T20:50:56.407Z",
   "dryRun": false,
-  "itemCount": 673,
+  "itemCount": 648,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "evan-mobley|injury|2026-12-08",
-      "firedAt": "2026-12-08T20:30:54.202Z",
+      "id": "bill-belichick|fired|2026-12-08",
+      "firedAt": "2026-12-08T20:50:56.407Z",
       "update": false,
       "entity": {
-        "name": "Evan Mobley",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
+        "name": "Bill Belichick",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UNC",
+        "teamId": 153
       },
-      "event": "injury",
-      "headline": "Cavs Injury Update: Evan Mobley nearing return after participating in practice - Fear The Sword",
+      "event": "fired",
+      "headline": "bill belichick",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T20:08:02.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-08T20:25:16.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cavs Injury Update: Evan Mobley nearing return after participating in practice - Fear The Sword",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPRTFUUUdYeDFNUXQ0Z1NUcmp4eGE5alNxdHhybE1BaDh3ZU5nUktVaTJQNjU5Y0wxdllLeFNWVVlRZWxxS1F0MFU3QVpQSThSR2RpY2NFWHFsZENoc2NsNTBuSzV6TDZMZnNHNDlJVWxJbjFxUnJTcUhpQWtzUVZ2c3NTbENFcXNlZ3lCTWdEV3VvNC16YXBuNzVaNTVUM0UzU2RqQTNhYlpIT3Y1TGNELXM2SU1NNjFTSk9vakh2WXVMMzV3UHNRN2ViWQ?oc=5",
-          "at": "2026-12-08T20:08:02.000Z"
+          "title": "Video: Bill Belichick Tuesday Pre-Mayo Bowl Press Conference - Tar Heel Times",
+          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15LXZBNU51aGZFZzdzR3hsOVNDUU5oRW1WT0ctcHJoQVRpNVNjMmhDbnZtN0Q1MU4yWUpKNk45NjVhTVpMU21saERWZTRCWTVMM3g4WlptcG0tNFk?oc=5",
+          "at": "2026-12-08T20:25:16.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Cavs Injury Update: Evan Mobley nearing return after participating in practice",
-          "url": "https://sports.yahoo.com/nba/articles/cavs-injury-evan-mobley-nearing-200802737.html",
-          "at": "2026-12-08T20:08:02.000Z"
+          "family": "trends",
+          "title": "bill belichick",
+          "url": "https://www.espn.com/college-football/story/_/id/50723743/ex-unc-staffer-files-lawsuit-claiming-racial-discrimination",
+          "at": "2026-12-08T20:30:00.000Z"
         }
       ],
       "searchHints": [
-        "Evan Mobley press conference",
-        "Evan Mobley injury",
-        "Evan Mobley locker room"
+        "Bill Belichick press conference",
+        "Bill Belichick fired",
+        "Bill Belichick locker room"
       ]
     }
   ]
