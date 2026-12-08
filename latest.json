@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T22:10:54.500Z",
+  "ranAt": "2026-12-08T22:21:03.335Z",
   "dryRun": false,
-  "itemCount": 665,
+  "itemCount": 658,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|injury|2026-12-08",
-      "firedAt": "2026-12-08T22:10:54.500Z",
+      "id": "bill-belichick|remarks|2026-12-08",
+      "firedAt": "2026-12-08T22:21:03.335Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
+        "name": "Bill Belichick",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UNC",
+        "teamId": 153
       },
-      "event": "injury",
-      "headline": "Lakers provide injury updates on key players who missed practice",
+      "event": "remarks",
+      "headline": "Bill Belichick responds to latest NFL return rumors as UNC deals with racial discrimination suit - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T21:50:28.000Z",
+      "firstSeenAt": "2026-12-08T22:06:34.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Lakers provide injury updates on key players who missed practice",
-          "url": "https://sports.yahoo.com/nba/articles/lakers-injury-updates-key-players-215028816.html",
-          "at": "2026-12-08T21:50:28.000Z"
+          "family": "google_news",
+          "title": "Bill Belichick responds to latest NFL return rumors as UNC deals with racial discrimination suit - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQQnQyVldHTjNHVnVRRHVhdGczcno2ZFZQTXJHa2M4MkxSQXhTX3Qza1NHcW9aelk5cnN6NFZLRWhVN1NoSHNNTzJWSG5lRmlLWDhBQ2d3SGloVHpnRFY3S2tnV3l6TU1FYWdmb3hENzBFeEg3aTg2RHpPcFJMalhfay1LZ293cVpGTjU3bW5XZms?oc=5",
+          "at": "2026-12-08T22:06:34.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Lakers’ JJ Redick Shares Injury Updates on Luka Doncic, Austin Reaves - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOU3R2VFllUjFhWWlNOXhCUU9oaXo2WXBONFhQanAzdlNWUWw2RGlBYmhWT3ZMM0g1M1J4Q0thVVQ4SDd0YWVCajUzeVhxcnJvMkhxbThWMEUzR3oxZ1BxRHpsUlpSMGFzRVVOeHVYSjNiTXNKOHpnLUoyUFRpUzAyOEE4cTRqbld2Ujd5X1VSM0VYODBudUZVdDJCUVU3SXdGSDZpWg?oc=5",
-          "at": "2026-12-08T22:08:38.000Z"
+          "family": "yahoo",
+          "title": "Bill Belichick responds to latest NFL return rumors as UNC deals with racial discrimination suit",
+          "url": "https://sports.yahoo.com/nfl/articles/bill-belichick-responds-latest-nfl-220634449.html",
+          "at": "2026-12-08T22:06:34.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Bill Belichick press conference",
+        "Bill Belichick remarks",
+        "Bill Belichick locker room"
       ]
     }
   ]
