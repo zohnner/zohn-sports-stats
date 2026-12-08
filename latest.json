@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T00:10:52.948Z",
+  "ranAt": "2026-12-08T01:00:56.267Z",
   "dryRun": false,
-  "itemCount": 668,
+  "itemCount": 673,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|benched|2026-12-07",
-      "firedAt": "2026-12-08T00:10:52.948Z",
+      "id": "tyrese-haliburton|injury|2026-12-07",
+      "firedAt": "2026-12-08T01:00:56.267Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Tyrese Haliburton",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Watch Shedeur Sanders proves he is a legitimate NFL starting quarterback - First Things First: OT - FOX One",
+      "event": "injury",
+      "headline": "Haliburton Returns as Pacers Manage Injury and Schedule - cwibc.co.id",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-07T23:45:47.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Nobody Enjoyed Shedeur Sanders' Week 13 Breakout Performance vs Bengals More Than Rich Eisen",
-          "url": "https://www.youtube.com/shorts/bT7mk6YBkxM",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-08T00:40:00.000Z",
+      "score": 30,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Nobody Enjoyed Shedeur Sanders' Week 13 Breakout Performance vs Bengals More Than Rich Eisen",
-          "url": "https://www.youtube.com/shorts/bT7mk6YBkxM",
-          "at": "2026-12-07T23:45:47.000Z"
+          "family": "trends",
+          "title": "tyrese haliburton",
+          "url": "https://www.forbes.com/sites/tonyeast/2026/12/07/tyrese-haliburton-ramp-up-will-come-as-pacers-play-busy-odd-schedule/",
+          "at": "2026-12-08T00:40:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Watch Shedeur Sanders proves he is a legitimate NFL starting quarterback - First Things First: OT - FOX One",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPMjhGbWJoUWlRcmlsUnRwN0pRbG5GTTk1ZVQyRzNrUUxINGI3Q1NzNFhsRk82WnFGV21zeWllWXJlTjE0N0dPLW1FVlFDX3IyVVMwVzRQblZBOVNrQ2JKemlUa3Z2cnc4Z1paQ2Fma2NqUGFWald2Y256RWg2cFpzTXBfek40aEJ5cGlKMWVscVl5QW9hN1RlWWxGSi1zMldqWF9YYko4T3F2bnRCU0JCN1dMVGFod1RoMlE?oc=5",
-          "at": "2026-12-07T23:54:27.000Z"
+          "title": "Haliburton Returns as Pacers Manage Injury and Schedule - cwibc.co.id",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE82eGZwZzlCT0J3OXJGSW80bjVLQTJMRXBmM1dfLXZwQ2RSb1V0UUowUFVCcTdIVnZSSWN4NGJFTTRDVHhDdW0wWGxQejRmWlpPVzd6djJxZGM0bWZhTDF0VnpwWWQ?oc=5",
+          "at": "2026-12-08T00:51:59.000Z"
         }
       ],
       "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders benched",
-        "Shedeur Sanders locker room"
+        "Tyrese Haliburton press conference",
+        "Tyrese Haliburton injury",
+        "Tyrese Haliburton locker room"
       ]
     }
   ]
