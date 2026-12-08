@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T10:00:53.891Z",
+  "ranAt": "2026-12-08T11:51:07.349Z",
   "dryRun": false,
-  "itemCount": 569,
+  "itemCount": 597,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|released|2026-12-08",
-      "firedAt": "2026-12-08T10:00:53.891Z",
+      "id": "dak-prescott|fired|2026-12-08",
+      "firedAt": "2026-12-08T11:51:07.349Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Dak Prescott",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "Dallas Cowboys release linebacker Von Miller | 'The NFL Report' - NFL.com",
+      "event": "fired",
+      "headline": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T09:35:48.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-08T11:25:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Jerry Jones: I won't make a coaching change, I don't owe you an answer about why",
-          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-wont-coaching-change-093548096.html",
-          "at": "2026-12-08T09:35:48.000Z"
+          "family": "google_news",
+          "title": "‘I don’t blame him’ - Cowboys fans react to what Dak Prescott admitted after loss to Seahawks - HITC",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZUhjN2JabUtJTF9xb1lkVG9iLThzRE5wS3hNTWRHYUpid1czZ2JOTUJSY250OTF4VGZpTU9fTkZiUTBzN084U011LXR2T0pyVm5lZERKQWFadzgtdjZrSWtUd0RTTWFJNHNMTXRpaFFEb2lGYk92NmZuSWtDblhHNEQzbURDNFhCQnp3Y0ZrYTFpSTJiVTVIU2tCblE0MVFwaUdzaDBFVXBaQkJ5NUVV?oc=5",
+          "at": "2026-12-08T11:25:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Dallas Cowboys release linebacker Von Miller | 'The NFL Report' - NFL.com",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1GTmxyZ0ZNMXk4U3Fua2w2bXNXdEdxWWlWZEFQaEs2dEM3MEJGQlZiV3lBYm5LRUtPbkVRNU5pNzIzbDRvalpaWXNhLXJKVTlPeVhlRDlLMkNWeVdjdUk3WFVLSnNWQTJZMTV5OFBMMlg4UUJvQTQ0?oc=5",
-          "at": "2026-12-08T09:52:53.000Z"
+          "family": "espn",
+          "title": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
+          "url": "https://www.espn.com/nfl/story/_/id/50716537/week-14-seven-things-solak-thinks-chargers-cowboys",
+          "at": "2026-12-08T11:48:00.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys released",
-        "Dallas Cowboys locker room"
+        "Dak Prescott press conference",
+        "Dak Prescott fired",
+        "Dak Prescott locker room"
       ]
     }
   ]
