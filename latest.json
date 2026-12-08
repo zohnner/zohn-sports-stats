@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T15:20:55.655Z",
+  "ranAt": "2026-12-08T15:30:59.341Z",
   "dryRun": false,
-  "itemCount": 669,
+  "itemCount": 667,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|injury|2026-12-08",
-      "firedAt": "2026-12-08T15:20:55.655Z",
+      "id": "seattle-seahawks|fired|2026-12-08",
+      "firedAt": "2026-12-08T15:30:59.341Z",
       "update": false,
       "entity": {
         "name": "Seattle Seahawks",
@@ -185,17 +185,17 @@
         "team": "SEA",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Seahawks’ Zach Charbonnet Fires Strong Message on Injured Jadarian Price - Heavy.com",
+      "event": "fired",
+      "headline": "Jerry Jones explains not firing Brian Schottenheimer after Cowboys' blowout loss to Seahawks, wanting 'to stop the pain' - Yardbarker",
       "sourceFamilies": [
         "google_news",
         "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T14:52:16.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-08T15:12:14.000Z",
+      "score": 23,
       "showUploads": [
         {
           "show": "The Dan Patrick Show",
@@ -207,27 +207,21 @@
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Jerry Jones fires back after Cowboys get humiliated in MNF loss to Seahawks - The Sun",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNRTRVT1NCaWdua21lbFFka0dWNWNHY0lUdXNfaW04UUczellqZE81cFFaeWZpOTZ0UU1TUHhCN0N1S2NHMGd3bDNkejJOVTg3M2NyYnZEM04ycWw5WU4xc2JkRGF1czM3dVo5MUdpaDkyeGFLV2ZTeDRfUURrRUJCX2l3VHhKV0E4WVptMFo4dw?oc=5",
-          "at": "2026-12-08T14:52:16.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Seahawks’ Zach Charbonnet Fires Strong Message on Injured Jadarian Price - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOVEwyWWlzdlI3bWRxNF96dEhhMkpNcmlwVml3SVpXdUFFdGVzZm04V01xNU5XQ29fclBlNGo5UUpWdGFIa3RVYzhONXY2WlBTX2dGemYzR1pqaDlkdEZOWXkxaHJ6LWdxV0ZQdnZmdEhKWmZCSk0yT1RLTThWeENPazVydE44cWZ6SW1KSUFjR3pfUDI3X1hMNEFvMjhZbjZwVVE?oc=5",
-          "at": "2026-12-08T14:58:48.000Z"
-        },
-        {
           "family": "shows",
           "title": "Devon Witherspoon Picks Off Dak Prescott In The End Zone",
           "url": "https://www.youtube.com/watch?v=JnpWl0GRQD0",
           "at": "2026-12-08T15:12:14.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jerry Jones explains not firing Brian Schottenheimer after Cowboys' blowout loss to Seahawks, wanting 'to stop the pain' - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPS2R6OUptRDRtWVc3V0tEbElqSHU0Yi1IdkZmYzE1dWNrdGtIenRFLWQ3UU9IYm55VjNFc2dGdU9MSmtMakVHTlRHbHJ5MWQ1N1FhcE5vRHJpVkNWS09ka3dlM3lvMW5vZkpiVmR6aGFCS1RHY1JNelZ6c01sMXoyb0lLWXhHUGpzTVBIdFBpOWVianRxNlB5bm9DOEkxYkNfUzQ3RnB2N29UdDE4bWJzYzNLY1NkQU9IUkVZSUVpU3pqMXpwM21OSWJvY25nWkgtX0xoZFM5UXVkUV9ZcFUyenptajB6MUxGbUpQbG5EY0FLOG9IQjRqZXYzb1hSN3ZVTlVNOQ?oc=5",
+          "at": "2026-12-08T15:20:31.000Z"
         }
       ],
       "searchHints": [
         "Seattle Seahawks press conference",
-        "Seattle Seahawks injury",
+        "Seattle Seahawks fired",
         "Seattle Seahawks locker room"
       ]
     }
