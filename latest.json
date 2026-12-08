@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T22:50:56.773Z",
+  "ranAt": "2026-12-08T23:40:55.686Z",
   "dryRun": false,
-  "itemCount": 644,
+  "itemCount": 600,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|injury|2026-12-08",
-      "firedAt": "2026-12-08T22:50:56.773Z",
+      "id": "dallas-cowboys|injury|2026-12-08",
+      "firedAt": "2026-12-08T23:40:55.686Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "KC",
+        "team": "DAL",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Chiefs designate cornerback L’Jarius Sneed to return from injured reserve",
+      "headline": "Dallas Cowboys Announce Brutal Season-Ending Injury Update - Yardbarker",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T22:22:07.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-08T23:19:19.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Steelers DT Cam Heyward: Mike Tomlin Won’t Be Lured by Cowboys…or Michigan | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=imTSNvFzzRc",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Chiefs designate cornerback L’Jarius Sneed to return from injured reserve",
-          "url": "https://sports.yahoo.com/nfl/articles/chiefs-designate-cornerback-l-jarius-222207452.html",
-          "at": "2026-12-08T22:22:07.000Z"
+          "family": "google_news",
+          "title": "Dallas Cowboys Announce Brutal Season-Ending Injury Update - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTGYxNHJ1d3l1dGQzTHVKRWV6Z181dzhlUEl3M2Z2OU9TMDBCSkFNckQyblJkclRnTHh5MXpIRnM0NWlSUXI4TTVVaHhWSVN1cEstaVQ3YVdBT2lhc1dOcUkwR3J5ZWZlWW5xU3RkNDhKcGFkZUJMQklnLXAxYTBoR1drdE1qN0htR2lDYm5TaHpFV0Ffa2tQdXJkRWN6VUhOUVotUGlUMTZKMDItMVdCVmExNlctT2M?oc=5",
+          "at": "2026-12-08T23:19:19.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Chiefs Get Key Veteran Back From Injured Reserve Ahead of Bengals Matchup - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQcE9mUG96TE5PMXFpemVQcDdTWVZwR2Vqb3FoUm9RSmRKdXR3YWlyT2VqTElnZmdlOFU4ZDJaR0NtRVNnQ3ZybEFBNGFHT0ZYOFN4Q3Z3ZWV0QTdDaTZzSFZZM1RfaUZ2MjMwZGFWeFVoZjFVV2hCMDdCNVNzUlRDTXRuRjQ5Q0hVcGF3NGw0bllQUmRxV0tCLTFVc0w?oc=5",
-          "at": "2026-12-08T22:46:23.000Z"
+          "family": "shows",
+          "title": "Steelers DT Cam Heyward: Mike Tomlin Won’t Be Lured by Cowboys…or Michigan | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=imTSNvFzzRc",
+          "at": "2026-12-08T23:30:01.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
-        "Kansas City Chiefs locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys injury",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
