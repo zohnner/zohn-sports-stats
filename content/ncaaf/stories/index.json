@@ -1,6 +1,26 @@
 {
   "stories": [
     {
+      "slug": "2026-12-08-utah-13-0-first-since-2008",
+      "title": "Utah is 13-0 for the first time since 2008",
+      "dek": "Devon Dampier threw for 401 yards and ran for 94 in a 34-33 Big 12 title win over Texas Tech, and he has 45 total touchdowns this season.",
+      "date": "2026-12-08",
+      "season": 2026,
+      "week": 14,
+      "series": "First Since",
+      "teams": [
+        "UTAH",
+        "TTU"
+      ],
+      "players": [
+        "5105849",
+        "4869422"
+      ],
+      "hero_stat": "13-0 for the first time since 2008",
+      "url": "/ncaaf/stories/2026-12-08-utah-13-0-first-since-2008",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-12-07-boise-state-first-cfp-team-outside-committee-top-25",
       "title": "Boise State is the first of 76 CFP teams not in the committee's top 25",
       "dek": "The 64 playoff teams before it were all ranked, and the lowest was James Madison at No. 24 last season.",
