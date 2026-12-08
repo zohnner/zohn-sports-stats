@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T20:50:56.407Z",
+  "ranAt": "2026-12-08T21:20:58.133Z",
   "dryRun": false,
-  "itemCount": 648,
+  "itemCount": 656,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,105 @@
   ],
   "candidates": [
     {
-      "id": "bill-belichick|fired|2026-12-08",
-      "firedAt": "2026-12-08T20:50:56.407Z",
+      "id": "josh-allen|fired|2026-12-08",
+      "firedAt": "2026-12-08T21:20:58.133Z",
       "update": false,
       "entity": {
-        "name": "Bill Belichick",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UNC",
-        "teamId": 153
+        "name": "Josh Allen",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
       },
       "event": "fired",
-      "headline": "bill belichick",
+      "headline": "Josh Allen Is in the Worst Sustained Stretch Since Ken Dorsey's Firing, Chris Long Says After Bills Loss to Patriots - Pro Football Network",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T20:25:16.000Z",
-      "score": 30,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-08T20:51:12.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Nick Wright DEBATE: Cowboys DISASTER, Caleb Williams OVER Josh Allen? | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=Pomb7zI8GIE",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Video: Bill Belichick Tuesday Pre-Mayo Bowl Press Conference - Tar Heel Times",
-          "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE15LXZBNU51aGZFZzdzR3hsOVNDUU5oRW1WT0ctcHJoQVRpNVNjMmhDbnZtN0Q1MU4yWUpKNk45NjVhTVpMU21saERWZTRCWTVMM3g4WlptcG0tNFk?oc=5",
-          "at": "2026-12-08T20:25:16.000Z"
+          "title": "Josh Allen Is in the Worst Sustained Stretch Since Ken Dorsey's Firing, Chris Long Says After Bills Loss to Patriots - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOTExKX1lfY1I2SFpHb21HazV6dzN6ckVqSC1OQ0Y3UDkzTkRqeXVRVV9nYkpOd0loaWNEQXZ4WFNoU3l3clB3WjVkQV9CemZ6MFJlWGdlSUM2dEVLSVFZN2FqaDdORkM1NXlkLWhyb3o3RzNWLTRuU3hMWU9tNFRKQmtBek8?oc=5",
+          "at": "2026-12-08T20:51:12.000Z"
         },
         {
-          "family": "trends",
-          "title": "bill belichick",
-          "url": "https://www.espn.com/college-football/story/_/id/50723743/ex-unc-staffer-files-lawsuit-claiming-racial-discrimination",
-          "at": "2026-12-08T20:30:00.000Z"
+          "family": "shows",
+          "title": "Nick Wright DEBATE: Cowboys DISASTER, Caleb Williams OVER Josh Allen? | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=Pomb7zI8GIE",
+          "at": "2026-12-08T21:13:24.000Z"
         }
       ],
       "searchHints": [
-        "Bill Belichick press conference",
-        "Bill Belichick fired",
-        "Bill Belichick locker room"
+        "Josh Allen press conference",
+        "Josh Allen fired",
+        "Josh Allen locker room"
+      ]
+    },
+    {
+      "id": "pittsburgh-steelers|released|2026-12-08",
+      "firedAt": "2026-12-08T21:20:58.133Z",
+      "update": false,
+      "entity": {
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "PIT",
+        "teamId": null
+      },
+      "event": "released",
+      "headline": "Steelers Release Edge Rusher Before Jaguars Game - Sports Illustrated",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-08T21:13:24.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Nick Wright DEBATE: Cowboys DISASTER, Caleb Williams OVER Josh Allen? | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=Pomb7zI8GIE",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
+      "sources": [
+        {
+          "family": "shows",
+          "title": "Nick Wright DEBATE: Cowboys DISASTER, Caleb Williams OVER Josh Allen? | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=Pomb7zI8GIE",
+          "at": "2026-12-08T21:13:24.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Release Edge Rusher Before Jaguars Game - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQUVhMUzNHY21JcjdxallXUmVVdUlTTVE5cXZVRDZJNG5YY0NuX282ZDdsdW5Rajg3TkcyRk9FdUFFYXdmRG9zMFM0TndlaHl5eEtKRUlsalVtMnBmOWhVeFhadUFobTVjc3pWa214M0I2VTdjYm5oenVQQ3UwZHFfVnZtX0VfRGRxdFJHclVXOA?oc=5",
+          "at": "2026-12-08T21:15:52.000Z"
+        }
+      ],
+      "searchHints": [
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers released",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
