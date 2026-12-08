@@ -1,6 +1,49 @@
 {
   "stories": [
     {
+      "slug": "2026-12-08-curry-47-return-nine-game-absence",
+      "title": "Stephen Curry scored 47 in his return from a 9-game absence",
+      "dek": "It is his season high, his 3rd 40-point game, and Golden State is 8-3 with him and 4-7 without him.",
+      "date": "2026-12-08",
+      "season": 2027,
+      "teams": [
+        "GS",
+        "NO",
+        "MIN",
+        "LAL",
+        "ORL"
+      ],
+      "players": [
+        "3975"
+      ],
+      "hero_stat": "47 points in his return",
+      "url": "/nba/stories/2026-12-08-curry-47-return-nine-game-absence",
+      "sport": "nba"
+    },
+    {
+      "slug": "2026-12-08-knicks-five-game-skid-defense",
+      "title": "The Knicks have lost 5 straight, and the defense is the reason",
+      "dek": "New York allowed 118.4 points a game in the skid, 11.9 more than its season rate, while scoring at its usual pace.",
+      "date": "2026-12-08",
+      "season": 2027,
+      "teams": [
+        "NY",
+        "MIA",
+        "ATL",
+        "CHI",
+        "MIL",
+        "WSH"
+      ],
+      "players": [
+        "3934672",
+        "3136195",
+        "6583"
+      ],
+      "hero_stat": "118.4 points allowed per game in the skid",
+      "url": "/nba/stories/2026-12-08-knicks-five-game-skid-defense",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-07-blazers-15-8-best-start-since-2014-15",
       "title": "Portland is 15-8, its best start since the 2014-15 season",
       "dek": "Deni Avdija is averaging 23.9 points, 7.2 rebounds and 6.0 assists a game, leading the Blazers in scoring.",
