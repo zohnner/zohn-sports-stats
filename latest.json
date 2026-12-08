@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T02:30:53.488Z",
+  "ranAt": "2026-12-08T03:10:53.655Z",
   "dryRun": false,
-  "itemCount": 631,
+  "itemCount": 640,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "giannis-antetokounmpo|injury|2026-12-07",
-      "firedAt": "2026-12-08T02:30:53.488Z",
+      "id": "jalen-hurts|signed|2026-12-07",
+      "firedAt": "2026-12-08T03:10:53.655Z",
       "update": false,
       "entity": {
-        "name": "Giannis Antetokounmpo",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Jalen Hurts",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Heat Announce Bad Klay Thompson Injury News Amid Giannis Antetokounmpo Absence - Heavy.com",
+      "event": "signed",
+      "headline": "Eagles QB Jalen Hurts FAQ: Recovery, contract, NFLPA review and more",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T02:08:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-08T02:52:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Heat Announce Bad Klay Thompson Injury News Amid Giannis Antetokounmpo Absence - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQU1VySTFyMUpDVlFLVHVlLVRIdTI3ZXF0MzlpemhVTE1EU3JuVS1Gd3g4WFFGd1NEMllSRzhxX2JWb0NCRWNlMnl2UjVrX1pEQU5Sa2l1S2RJeG8tTGJQQ0JnRUNCUXhOYmp1NkV3X0NBNnBxOHpaYkRYckwyc2hvVElXY3lfZDhNdFZwdzhicw?oc=5",
-          "at": "2026-12-08T02:08:00.000Z"
+          "title": "Eagles’ Jalen Hurts is making progress in his recovery from blood clots, his agent says - Times Leader",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQQzIxNW1YT2E4NFMzS2E1UEhMbDM4WjM4MDN2TGtRaklaT3pmNmRLMFlHdnBzclBORmVNY0E5OTMwa2FvWURUNFRRc1pYV1JNcThrY1NkTXkwbGF3WE1IMzhKVDVJbHVteEZLdUhYRzgwY3JZT3lKYXY4MVYwNjBqVURKZ2h6YzFBMjdYbGVMWl9kNExXT29XRE5tZ0hFcTZVbDVwT3hhUVNCb3dnYnRfVVBiLVQzSk5SNjdCWHoxbDlLV0xuVlhJ?oc=5",
+          "at": "2026-12-08T02:52:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "klay thompson",
-          "url": "https://bleacherreport.com/articles/25542839-klay-thompson-injured-latest-heat-stars-ankle-after-exiting-vs-pacers-amid-giannis-absence",
-          "at": "2026-12-08T02:10:00.000Z"
+          "family": "espn",
+          "title": "Eagles QB Jalen Hurts FAQ: Recovery, contract, NFLPA review and more",
+          "url": "https://www.espn.com/nfl/story/_/id/50676285/eagles-jalen-hurts-faq-recovery-contract-nflpa-review",
+          "at": "2026-12-08T03:04:21.000Z"
         }
       ],
       "searchHints": [
-        "Giannis Antetokounmpo press conference",
-        "Giannis Antetokounmpo injury",
-        "Giannis Antetokounmpo locker room"
+        "Jalen Hurts press conference",
+        "Jalen Hurts signed",
+        "Jalen Hurts locker room"
       ]
     }
   ]
