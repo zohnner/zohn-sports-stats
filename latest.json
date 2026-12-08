@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T16:01:03.053Z",
+  "ranAt": "2026-12-08T16:20:56.896Z",
   "dryRun": false,
-  "itemCount": 701,
+  "itemCount": 670,
   "watching": 65,
   "health": [
     {
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,96 +175,101 @@
   ],
   "candidates": [
     {
-      "id": "los-angeles-rams|injury|2026-12-08",
-      "firedAt": "2026-12-08T16:01:03.053Z",
+      "id": "dallas-cowboys|trade|2026-12-08",
+      "firedAt": "2026-12-08T16:20:56.896Z",
       "update": false,
       "entity": {
-        "name": "Los Angeles Rams",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "LAR",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Rams to sign P Bryce Baringer to active roster",
+      "event": "trade",
+      "headline": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
       "sourceFamilies": [
-        "espn",
         "google_news",
         "yahoo"
       ],
-      "sourceCount": 3,
-      "mentionCount": 3,
+      "sourceCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T15:35:04.000Z",
-      "score": 28,
+      "firstSeenAt": "2026-12-08T15:51:43.000Z",
+      "score": 19,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Rams to sign P Bryce Baringer to active roster",
-          "url": "https://sports.yahoo.com/nfl/articles/rams-sign-p-bryce-baringer-153504035.html",
-          "at": "2026-12-08T15:35:04.000Z"
+          "family": "google_news",
+          "title": "Cowboys' Jerry Jones says he won't make coaching change - Reuters",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOdkNSSlVUNUZ4SGlpSV8wU1V2bXd1N2thNFI4eWljZDlHQXVHR09WT1RZcndzSC1sc0dHeU80QVhMMGtoUUUxd3BILUNXa1RSVmdwdWgwMGdzamRZYjlpMTI5WHpkY3VYTm4wQzNSUExkQXdubjkwcjZfZ1ZEa0cxY3JYT3lIUkJhOWp0V0pSODNPOGl1TWdfVk82Uk5ESG1POWJR?oc=5",
+          "at": "2026-12-08T15:51:43.000Z"
         },
         {
           "family": "google_news",
-          "title": "Rams Sign Former Patriots Draft Pick After Key Injury: Report - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTEcydjR4cVJON19TWXBFNVFVTFZFdFFHOWh2Z0w4QlU4Y2haVk96MTBrakdHaVF4ZXFVNlhDQ3N1VHVkaTU3SERyTmdNM3V2c0VqUEtqRWNoc2pUN2IzdWt3R2Z5dVJMY2NCTmkzdTJzRmtYMXdjcXZzRXl1dmlDdlkyek9DYTN1a2VQd1ppTnZMVDNuVXNhQg?oc=5",
-          "at": "2026-12-08T15:51:18.000Z"
+          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdVBlM0FmMlZQcmxZeWRuQkdNaGFYRjdBcjRtUWpBamFUYm5hbDlaVHg0OTdHdXRfcVBYRldLUVlDRVg5dVNVaERIRXI5WC0tRmU3am4wQ0Q1enFHd1VsSGpEZTBfOFIwSzcya3FOZ0Rva2xhTHpiUklmNXZSSWZ5Q3NiZndmTTUydWs4MkJOZUpXZWlrVDdJaWUtUDVXRzJQdmJBNlB3NGFBYmowbkhBTDVBUHlqb1lWZGhvRUN2RUlva1VScjhwM1QzOXJVdnNJNWNoaHRmN0h6cEE?oc=5",
+          "at": "2026-12-08T16:01:35.000Z"
         },
         {
-          "family": "espn",
-          "title": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
-          "url": "https://www.espn.com/nfl/story/_/id/50716537/week-14-seven-things-solak-thinks-chargers-cowboys",
-          "at": "2026-12-08T15:53:20.000Z"
+          "family": "yahoo",
+          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades",
+          "url": "https://sports.yahoo.com/nfl/articles/steelers-gm-omar-khan-looks-160135020.html",
+          "at": "2026-12-08T16:01:35.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "‘Fahrenheit 451’: Ben DiNucci Questions Midseason Firing Of Dallas Cowboys Coach Brian Schottenheimer - Dallas Hoops Journal",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeXRHNVFPcXkwZU14RmU0OFVTdFB0cndzTTNyRU9JdTlVM1FSVk9JWXJHU3Z2ZGN3NjBydTI0YTBMbHctNDdNVWg3VS1reGp4UmRBNTl0S01KSHZTcncxNmRBOFlXdWNpcVZJTy1nMjVYME04UWZ3dFU1SDl1Ri0yQk5IUDZXdVpkdTRQYkVxbjdaQ18w?oc=5",
+          "at": "2026-12-08T16:05:56.000Z"
         }
       ],
       "searchHints": [
-        "Los Angeles Rams press conference",
-        "Los Angeles Rams injury",
-        "Los Angeles Rams locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys trade",
+        "Dallas Cowboys locker room"
       ]
     },
     {
-      "id": "justin-herbert|fired|2026-12-08",
-      "firedAt": "2026-12-08T16:01:03.053Z",
+      "id": "pittsburgh-steelers|trade|2026-12-08",
+      "firedAt": "2026-12-08T16:20:56.896Z",
       "update": false,
       "entity": {
-        "name": "Justin Herbert",
-        "kind": "qb",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Is Jim Harbaugh running out of answers for Justin Herbert after the Chargers fired Mike McDaniel - The Times of India",
+      "event": "trade",
+      "headline": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T15:39:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-08T16:01:35.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Is Jim Harbaugh running out of answers for Justin Herbert after the Chargers fired Mike McDaniel - The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNenl1eEJ5QWtuejFYRjVrdnhSdmoxQnZGQWZDM3lCd3lkVTJvWEk2OTBFT0R1aVp2ZVk1QUtpQkRIZlNVUmtrU3VIcGg5WmFoX25LNDBrUHVaODhzQl9ndURHbFlFQWwyUkNmVjA0VTBERWx2MzN2T0thVzZZZmtCVnFrb1BJdkc5ZHZGclBJRHVRZGFvYVpaYy0zaWhVdmE0LThvWlM4dFVQV2NLLUNkWFBFekViVWxVMmpkbFVzNG9FcHVNSjFrTHlYMnM0Q3VUUWZHRlFuekFHanBpVWNndS10UU1zdDJMSzBmekxkMEdzczNBRlk1dzI4U0J1cVZlRU1mONIBigJBVV95cUxNRnM1aUF4T2F4eVpja2I2ZUpjSGdzLUt1YzBQREpjd1lDZ1BHQWlONWh0SGR0bnFOR2JCd1RUWEZJWDB5RnRITVNXc3VFcHBVenlXaGpNdlU1X09hY3JJODVSb1lsMG96ekdyTTQ5N0JPdE1kOWxqWDhJUFNaRTZqWTNQMzZuM01GME85MVJNS29yTllsVlhodHVtcXBGMFltdFlUakNwejFjeEhrYjJXemp1dGVzcC1IdkprUGs1UDZBczl3VFQtUjJtR1dZelp4TllxWjBUeThjMHJnR18zZUtPUTdJZm9nUUIxN1l1Tk9VSXZyNzd5amo3aS1iY1l3TVctQjdIMlMzdw?oc=5",
-          "at": "2026-12-08T15:39:00.000Z"
+          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades - Behind the Steel Curtain",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdVBlM0FmMlZQcmxZeWRuQkdNaGFYRjdBcjRtUWpBamFUYm5hbDlaVHg0OTdHdXRfcVBYRldLUVlDRVg5dVNVaERIRXI5WC0tRmU3am4wQ0Q1enFHd1VsSGpEZTBfOFIwSzcya3FOZ0Rva2xhTHpiUklmNXZSSWZ5Q3NiZndmTTUydWs4MkJOZUpXZWlrVDdJaWUtUDVXRzJQdmJBNlB3NGFBYmowbkhBTDVBUHlqb1lWZGhvRUN2RUlva1VScjhwM1QzOXJVdnNJNWNoaHRmN0h6cEE?oc=5",
+          "at": "2026-12-08T16:01:35.000Z"
         },
         {
-          "family": "espn",
-          "title": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
-          "url": "https://www.espn.com/nfl/story/_/id/50716537/week-14-seven-things-solak-thinks-chargers-cowboys",
-          "at": "2026-12-08T15:53:20.000Z"
+          "family": "yahoo",
+          "title": "Steelers GM Omar Khan looks pretty smart after pair of Cowboys trades",
+          "url": "https://sports.yahoo.com/nfl/articles/steelers-gm-omar-khan-looks-160135020.html",
+          "at": "2026-12-08T16:01:35.000Z"
         }
       ],
       "searchHints": [
-        "Justin Herbert press conference",
-        "Justin Herbert fired",
-        "Justin Herbert locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers trade",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
