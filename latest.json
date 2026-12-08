@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T07:10:56.588Z",
+  "ranAt": "2026-12-08T10:00:53.891Z",
   "dryRun": false,
-  "itemCount": 600,
+  "itemCount": 569,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|fired|2026-12-08",
-      "firedAt": "2026-12-08T07:10:56.588Z",
+      "id": "dallas-cowboys|released|2026-12-08",
+      "firedAt": "2026-12-08T10:00:53.891Z",
       "update": false,
       "entity": {
         "name": "Dallas Cowboys",
@@ -185,8 +185,8 @@
         "team": "DAL",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Cowboys Embarrassed by Seahawks: Jerry Jones & Firing Calls - NGSC Sports -",
+      "event": "released",
+      "headline": "Dallas Cowboys release linebacker Von Miller | 'The NFL Report' - NFL.com",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,26 +194,26 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T06:57:40.000Z",
+      "firstSeenAt": "2026-12-08T09:35:48.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Cowboys Embarrassed by Seahawks: Jerry Jones & Firing Calls - NGSC Sports -",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQMEM2S3MyTDF3cGpjcmFXMXVMRnVVMnNvQ01qdWxpektXcHJuY0ZnV2hXMDhjQndIa1FEUjNMZXpFeUlRTU9YaV9TMXFCZjZnNXl2ZWZqd21PelNqYnZ5Tnc5VHAyejh2R0hPeGNWbWVUZVlHVE91TjVEaGFCR1ZlcGVsMEhlQQ?oc=5",
-          "at": "2026-12-08T06:57:40.000Z"
+          "family": "yahoo",
+          "title": "Jerry Jones: I won't make a coaching change, I don't owe you an answer about why",
+          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-wont-coaching-change-093548096.html",
+          "at": "2026-12-08T09:35:48.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Jerry Jones on Cowboys' latest wipeout: 'This game was a very clear notice of what we aren't'",
-          "url": "https://sports.yahoo.com/nfl/article/jerry-jones-on-cowboys-latest-wipeout-this-game-was-a-very-clear-notice-of-what-we-arent-070751382.html",
-          "at": "2026-12-08T07:07:51.000Z"
+          "family": "google_news",
+          "title": "Dallas Cowboys release linebacker Von Miller | 'The NFL Report' - NFL.com",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1GTmxyZ0ZNMXk4U3Fua2w2bXNXdEdxWWlWZEFQaEs2dEM3MEJGQlZiV3lBYm5LRUtPbkVRNU5pNzIzbDRvalpaWXNhLXJKVTlPeVhlRDlLMkNWeVdjdUk3WFVLSnNWQTJZMTV5OFBMMlg4UUJvQTQ0?oc=5",
+          "at": "2026-12-08T09:52:53.000Z"
         }
       ],
       "searchHints": [
         "Dallas Cowboys press conference",
-        "Dallas Cowboys fired",
+        "Dallas Cowboys released",
         "Dallas Cowboys locker room"
       ]
     }
