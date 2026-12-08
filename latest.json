@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T04:00:53.817Z",
+  "ranAt": "2026-12-08T04:21:08.514Z",
   "dryRun": false,
-  "itemCount": 647,
+  "itemCount": 631,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|trade|2026-12-07",
-      "firedAt": "2026-12-08T04:00:53.817Z",
+      "id": "zion-williamson|injury|2026-12-07",
+      "firedAt": "2026-12-08T04:21:08.514Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
+        "name": "Zion Williamson",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "charles bassey",
+      "event": "injury",
+      "headline": "Stephen Curry scores 47 in his return from injury and the Warriors hold off the Pelicans 120-119",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T03:40:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-08T03:59:15.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "charles bassey",
-          "url": "https://sports.yahoo.com/fantasy/article/fantasy-basketball-high-score-perfect-lineup-luka-doncic-far-ahead-of-the-pack-in-first-half-of-week-7-180223082.html",
-          "at": "2026-12-08T03:40:00.000Z"
+          "family": "google_news",
+          "title": "Why a Zion Williamson Trade Would Be a Risky Move for the Celtics - SSBCrack",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWx6dFBsWTNFV1BlaGRXU01DMm9UblliaElsYzhUU3JaOWwwVHhfREYzaTZXMVZyanhXZUFHWU0yYm5ibFBTZWEyTlNNY084UkQ2VDBCVVdpZVBsVjVMVk9ZYXRyVTR5OFoyamcybWxyWVpqRTVlYmFlM0VYenhKbHhQcmlQdk5hcFNZQy1LWkE3bmtsczNR?oc=5",
+          "at": "2026-12-08T03:59:15.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Luka Doncic said basketball gave him everything after his $165 million deal; he gave $5 million to 77 young athletes - Athlon Sports",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPVGhwUFdUTXN4VDB0NmRPbkRQNGZFZ3ZaYnV5WTRzMmRFMG1FVHRxbF8yWFF4MHBaQWZZejRFRURLSWswV3Q4a2pVYWdiQ0hyZGtXd0ZCTHNCUkJyYm5KNHJ1empCalowelNLN3NydDByZ1N6U3MyOTZhRTREYm82VGtmdl9lMDUtbmpndTNMSW9qd19HS3lMSkZza1VCdDROSVdhT0Q1VWQzWDlmWHN4ZWRoTEVnQkdoNWVYR0kzZi0zMzE1N1huUm9TbjViT0JaSEs5TXRsYi01dw?oc=5",
-          "at": "2026-12-08T03:51:00.000Z"
+          "family": "espn",
+          "title": "Stephen Curry scores 47 in his return from injury and the Warriors hold off the Pelicans 120-119",
+          "url": "http://www.espn.com/nba/recap?gameId=401937106",
+          "at": "2026-12-08T04:14:48.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic trade",
-        "Luka Doncic locker room"
+        "Zion Williamson press conference",
+        "Zion Williamson injury",
+        "Zion Williamson locker room"
       ]
     }
   ]
