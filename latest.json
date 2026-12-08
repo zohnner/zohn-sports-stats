@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T11:51:07.349Z",
+  "ranAt": "2026-12-08T12:10:53.322Z",
   "dryRun": false,
-  "itemCount": 597,
+  "itemCount": 612,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "dak-prescott|fired|2026-12-08",
-      "firedAt": "2026-12-08T11:51:07.349Z",
+      "id": "anthony-davis|trade|2026-12-08",
+      "firedAt": "2026-12-08T12:10:53.322Z",
       "update": false,
       "entity": {
-        "name": "Dak Prescott",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Anthony Davis",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
+      "event": "trade",
+      "headline": "Shams' Inside Pass: NBA buzz on Anthony Davis, Pelicans, expansion, trades - ESPN",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T11:25:00.000Z",
+      "firstSeenAt": "2026-12-08T12:00:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "‘I don’t blame him’ - Cowboys fans react to what Dak Prescott admitted after loss to Seahawks - HITC",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOZUhjN2JabUtJTF9xb1lkVG9iLThzRE5wS3hNTWRHYUpid1czZ2JOTUJSY250OTF4VGZpTU9fTkZiUTBzN084U011LXR2T0pyVm5lZERKQWFadzgtdjZrSWtUd0RTTWFJNHNMTXRpaFFEb2lGYk92NmZuSWtDblhHNEQzbURDNFhCQnp3Y0ZrYTFpSTJiVTVIU2tCblE0MVFwaUdzaDBFVXBaQkJ5NUVV?oc=5",
-          "at": "2026-12-08T11:25:00.000Z"
+          "title": "Shams' Inside Pass: NBA buzz on Anthony Davis, Pelicans, expansion, trades - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxOVDlfSTBja2xid1dtYWlNQWRRVTNzS0pxYzQzNEVjSW9QV0NPTnV1YkdINklubXFPMHE4M2ZJUDd4VVlQNDROUUQ4LXRRbUpkWGw5bUVscEpSVXI5ZF91c0I2cWZYUzFrMFdGZ25uZ1p6MGhmM2hqMkhlLXF4c2FhRWRtS2tKQk0?oc=5",
+          "at": "2026-12-08T12:00:00.000Z"
         },
         {
           "family": "espn",
-          "title": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
-          "url": "https://www.espn.com/nfl/story/_/id/50716537/week-14-seven-things-solak-thinks-chargers-cowboys",
-          "at": "2026-12-08T11:48:00.000Z"
+          "title": "Shams' Inside Pass: NBA buzz on Anthony Davis, Pelicans, expansion, trades",
+          "url": "https://www.espn.com/nba/story/_/id/50700327/shams-nba-pass-trade-buzz-expansion",
+          "at": "2026-12-08T12:03:04.000Z"
         }
       ],
       "searchHints": [
-        "Dak Prescott press conference",
-        "Dak Prescott fired",
-        "Dak Prescott locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis trade",
+        "Anthony Davis locker room"
       ]
     }
   ]
