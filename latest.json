@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T04:21:08.514Z",
+  "ranAt": "2026-12-08T05:00:53.622Z",
   "dryRun": false,
-  "itemCount": 631,
+  "itemCount": 686,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,73 @@
   ],
   "candidates": [
     {
-      "id": "zion-williamson|injury|2026-12-07",
-      "firedAt": "2026-12-08T04:21:08.514Z",
+      "id": "jerry-jones|remarks|2026-12-08",
+      "firedAt": "2026-12-08T05:00:53.622Z",
       "update": false,
       "entity": {
-        "name": "Zion Williamson",
+        "name": "Jerry Jones",
+        "kind": "owner",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Jerry Jones says Dallas Cowboys will not make head coach change right now - Blogging The Boys",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 4,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-08T04:36:00.000Z",
+      "score": 24,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "‘I just…’ - Jerry Jones confirms his stance on firing Cowboys' head coach after another big loss - www.hitc.com",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNUmUzelNQYThIVWN2dDg2WGhiUkNMMUtGem9CYVgzalpOS3VWem50ZkdxMkpUWnNTS0FYVXlCUDFnZHphYXZHVWNXUmVmcTM4ZjNsYkRicjVXUWJ3ZlA2ZHpIVUhZblBXN1RidUdsUGNNbmJ3MTdtZ0UtVzlxU0VlUC1pZ05VWU1HY2F2UFRjdGZ5ME9kN1FyZFB1bzRTemFoalo2SjNlRFBZWWlsR1VPV0xR?oc=5",
+          "at": "2026-12-08T04:36:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jerry Jones says Dallas Cowboys will not make head coach change right now - Blogging The Boys",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbHdKWXJwX0U1SWFiMmdrdWc2QVBIV3E2Z0dyZHpqQlhMbVpwdUtTUUJDVk5PcGVZMzIyNGpiWU10VEdlUDZ5MGVFckRKRmt6OXlxSHNUMHQ1bkdvMDg4aUVBcWc1bHJpUHJFR1V5YmRIT2FNVGl3N3NHcHh2aEZ4YXU0VGc1U0VESXo0WXZuZG1QTGdVZXNfNnI3WGoxWjRxYW9USTB2cVhIeUxEcWs4?oc=5",
+          "at": "2026-12-08T04:38:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jerry Jones says Dallas Cowboys will not make head coach change right now - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPN2g3c1JaSWVSOVNOb09CQ2ZpMFl2VzZ0TTRBYlYwSUZ3TEN1c0tQYzRUaU45TEYtWktkQUhsLUZMd0p4d3pjV3ZNcFFjU3djSHRuMkw0aVlIUUR0QnRmeGhJRDhPWDRSU2NtZHIzZEZLRW5XTktiMjFkalNxemJydnpXM2hLLVZkdHk5OQ?oc=5",
+          "at": "2026-12-08T04:38:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Jerry Jones says Dallas Cowboys will not make head coach change right now",
+          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-says-dallas-cowboys-043830371.html",
+          "at": "2026-12-08T04:38:30.000Z"
+        }
+      ],
+      "searchHints": [
+        "Jerry Jones press conference",
+        "Jerry Jones remarks",
+        "Jerry Jones locker room"
+      ]
+    },
+    {
+      "id": "stephen-curry|injury|2026-12-08",
+      "firedAt": "2026-12-08T05:00:53.622Z",
+      "update": false,
+      "entity": {
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Stephen Curry scores 47 in his return from injury and the Warriors hold off the Pelicans 120-119",
+      "headline": "Warriors' Stephen Curry back to vintage self, scores season-high 47 in return from injury - Yardbarker",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,27 +249,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T03:59:15.000Z",
+      "firstSeenAt": "2026-12-08T04:38:41.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Why a Zion Williamson Trade Would Be a Risky Move for the Celtics - SSBCrack",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOSWx6dFBsWTNFV1BlaGRXU01DMm9UblliaElsYzhUU3JaOWwwVHhfREYzaTZXMVZyanhXZUFHWU0yYm5ibFBTZWEyTlNNY084UkQ2VDBCVVdpZVBsVjVMVk9ZYXRyVTR5OFoyamcybWxyWVpqRTVlYmFlM0VYenhKbHhQcmlQdk5hcFNZQy1LWkE3bmtsczNR?oc=5",
-          "at": "2026-12-08T03:59:15.000Z"
+          "title": "Warriors' Stephen Curry back to vintage self, scores season-high 47 in return from injury - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPYjVLbndha2JoenFaSm45YkFTMW0tbTRGN2lWV01oUEJxbFpfa19IeFNWVXFMLUZnWEtiTkhlejZMd1cyZzlHQ0xfVWFhWkQwRzVia19Wd1JsSlpwOGIyMW5IamlUdkxQYUxrcVI1cXVqV3ZJUlFnR1JJY2ZFOWU1ai0xZGhOeEhPOFU3MUxQc3I5eVVhcElvQU0tbTdSMlBMdXIyQnUwSmx5QkNBRXFkZjE5NmwyQWxOcEhmakNHMzZZbjJkT3YtNmJJNk5kZUd5Ymo1SlJPZGdfbURJT0E?oc=5",
+          "at": "2026-12-08T04:38:41.000Z"
         },
         {
           "family": "espn",
-          "title": "Stephen Curry scores 47 in his return from injury and the Warriors hold off the Pelicans 120-119",
-          "url": "http://www.espn.com/nba/recap?gameId=401937106",
-          "at": "2026-12-08T04:14:48.000Z"
+          "title": "Stephen Curry returns from 9-game absence, nets 47 as Warriors outlast Pelicans",
+          "url": "https://www.espn.com/nba/story/_/id/50719655/stephen-curry-scores-47-return-warriors-top-pelicans",
+          "at": "2026-12-08T04:45:24.000Z"
         }
       ],
       "searchHints": [
-        "Zion Williamson press conference",
-        "Zion Williamson injury",
-        "Zion Williamson locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
