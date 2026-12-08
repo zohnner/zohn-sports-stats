@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T17:30:53.315Z",
+  "ranAt": "2026-12-08T19:00:53.122Z",
   "dryRun": false,
-  "itemCount": 665,
+  "itemCount": 686,
   "watching": 65,
   "health": [
     {
@@ -175,95 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|remarks|2026-12-08",
-      "firedAt": "2026-12-08T17:30:53.315Z",
+      "id": "zion-williamson|trade|2026-12-08",
+      "firedAt": "2026-12-08T19:00:53.122Z",
       "update": false,
       "entity": {
-        "name": "Seattle Seahawks",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "SEA",
+        "name": "Zion Williamson",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
+      "event": "trade",
+      "headline": "NBA trade rumors 2026-27: Pelicans not talking Zion Williamson trade, will talk Trey Murphy, others",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T17:10:00.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-08T18:45:38.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOazFNSGI3Z05ZRmV2UHI2NHFnRHZNRFU3TU5rQi1wMFVnd0Y2Um5uWXVaOXk4VEF3b0pKNkhTcTZHLV9Dd041UlBWT0VTOXJjclpQLXYzdmlBUTlTVUM4anNoeS12RFFkQmRERG5OdmtFOXRJY0c5bmhBMWVONmhleFFBalFoNWpNM2diVHV4RDRLMVpjWHdHVEhoNUxjeW5xWFhtMmR3?oc=5",
-          "at": "2026-12-08T17:10:00.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Rams face a harsh playoff reality after Seahawks' statement win",
-          "url": "https://sports.yahoo.com/nfl/articles/rams-face-harsh-playoff-reality-171035521.html",
-          "at": "2026-12-08T17:10:35.000Z"
+          "title": "NBA trade rumors 2026-27: Pelicans not talking Zion Williamson trade, will talk Trey Murphy, others",
+          "url": "https://sports.yahoo.com/nba/articles/nba-trade-rumors-2026-27-184538933.html",
+          "at": "2026-12-08T18:45:38.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jerry Jones says why he didn't fire Brian Schottenheimer after Cowboys' massive loss to Seahawks - Sporting News",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOZjJ2cnQ1Q3loQldSREdGcWt3eVRZVUtET0NUTWN4a0VWYlpkXzBialh3QTRGRzZ5SlkwQ25oOFpOb3NqMTFMaldCeGtCRnBIcWFaR1lyYlFoZzVaYTlFVm1ZcGJxWW9yRll4YnA2YTVVSVozVXZRaDlPV3d6czZGVXNWNGEwVEJCUEpXWExaU2xhV0c4ZnFEQ0VCWlgyZXhiSmZXRVNFNzVPMmdTX21fZklaTHFRM3pXYmJHVDI2c3YxUW1FMDgtZUxGWF9KUVFlZHRiWGc2NA?oc=5",
-          "at": "2026-12-08T17:18:23.000Z"
+          "title": "NBA trade rumors 2026-27: Pelicans not talking Zion Williamson trade, will talk Trey Murphy, others - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNZjN4TDdDQjlqUWZqYld2Z0hFcExBV2t3T2VCNU9hanN5R0VXTWdXXzU5Q3JOTEFNbDZ3dWs0NlZQcF9RVWRNdFp1M3NnNDFjaGJDVl9oTEREY1F0WExiWlVaa1AxdzhPYTc1QTJjVV9ybXBZaTZEaldUei1qRnRtd3dEU2hQanJENnFONHpaR2xhWDFxeWRvci1BRTRXWXkzMnRfRDhxaHd6SzhUYzAwS1V6Y0xYb3E2Z1VadHpPT1pvYzEtLW00ZnlZOA?oc=5",
+          "at": "2026-12-08T18:46:47.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Blazers should pivot to Anthony Davis as Pelicans take Zion Williamson off the table - Rip City Project",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ0VSNVc0WFk5QlIzeVV3NVRJUjVsVmVPeGwzR1BnTFpyem5jSkVKeGN0QmFOMHBsOHRKWUFMSXh2M2dhTGp0YlgyNXhydUYxTXZ1WmFfR3NjWm1GSEx6VF9EZS0wTy1OZTJoQkI1c0ZFY1RKaWNjT3VabFo3ZnFLTGtjdXdFcTBodWxtd1lDTk80TnFhRndzd1J3?oc=5",
+          "at": "2026-12-08T18:48:53.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Celtics Fans Hoping for Zion Williamson Trade Get Bad News - NESN",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQaTNyWDZuTWh6M0otc0FvaDA3QV81VFk0RzFNeE0zUkJpQVlvM2Zfd3RFbHlvWnYzekxEV0xYWnByZVZiQzRycHJMbFRkNHdKLXQ1d19MUm40UkR0RTd4VllrTk53Wl80MEQyRVVpOFhqUmhWX1dpaTJ2NVhzYmROeExMT3A4RXRZN1Q1WEVJTEFHR3QxdF9DNzJrQmloQlUyNzJ1bm9kN0NYNDJLbjlWdGVB?oc=5",
+          "at": "2026-12-08T18:52:51.000Z"
         }
       ],
       "searchHints": [
-        "Seattle Seahawks press conference",
-        "Seattle Seahawks remarks",
-        "Seattle Seahawks locker room"
-      ]
-    },
-    {
-      "id": "los-angeles-rams|remarks|2026-12-08",
-      "firedAt": "2026-12-08T17:30:53.315Z",
-      "update": false,
-      "entity": {
-        "name": "Los Angeles Rams",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "LAR",
-        "teamId": null
-      },
-      "event": "remarks",
-      "headline": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T17:10:00.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Rams face a harsh playoff reality after Seahawks' statement win - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOazFNSGI3Z05ZRmV2UHI2NHFnRHZNRFU3TU5rQi1wMFVnd0Y2Um5uWXVaOXk4VEF3b0pKNkhTcTZHLV9Dd041UlBWT0VTOXJjclpQLXYzdmlBUTlTVUM4anNoeS12RFFkQmRERG5OdmtFOXRJY0c5bmhBMWVONmhleFFBalFoNWpNM2diVHV4RDRLMVpjWHdHVEhoNUxjeW5xWFhtMmR3?oc=5",
-          "at": "2026-12-08T17:10:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Rams face a harsh playoff reality after Seahawks' statement win",
-          "url": "https://sports.yahoo.com/nfl/articles/rams-face-harsh-playoff-reality-171035521.html",
-          "at": "2026-12-08T17:10:35.000Z"
-        }
-      ],
-      "searchHints": [
-        "Los Angeles Rams press conference",
-        "Los Angeles Rams remarks",
-        "Los Angeles Rams locker room"
+        "Zion Williamson press conference",
+        "Zion Williamson trade",
+        "Zion Williamson locker room"
       ]
     }
   ]
