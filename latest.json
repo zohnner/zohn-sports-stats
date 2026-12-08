@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T15:30:59.341Z",
+  "ranAt": "2026-12-08T16:01:03.053Z",
   "dryRun": false,
-  "itemCount": 667,
+  "itemCount": 701,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,96 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|fired|2026-12-08",
-      "firedAt": "2026-12-08T15:30:59.341Z",
+      "id": "los-angeles-rams|injury|2026-12-08",
+      "firedAt": "2026-12-08T16:01:03.053Z",
       "update": false,
       "entity": {
-        "name": "Seattle Seahawks",
+        "name": "Los Angeles Rams",
         "kind": "team",
         "sport": "nfl",
-        "team": "SEA",
+        "team": "LAR",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Rams to sign P Bryce Baringer to active roster",
+      "sourceFamilies": [
+        "espn",
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 3,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-08T15:35:04.000Z",
+      "score": 28,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Rams to sign P Bryce Baringer to active roster",
+          "url": "https://sports.yahoo.com/nfl/articles/rams-sign-p-bryce-baringer-153504035.html",
+          "at": "2026-12-08T15:35:04.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Rams Sign Former Patriots Draft Pick After Key Injury: Report - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQTEcydjR4cVJON19TWXBFNVFVTFZFdFFHOWh2Z0w4QlU4Y2haVk96MTBrakdHaVF4ZXFVNlhDQ3N1VHVkaTU3SERyTmdNM3V2c0VqUEtqRWNoc2pUN2IzdWt3R2Z5dVJMY2NCTmkzdTJzRmtYMXdjcXZzRXl1dmlDdlkyek9DYTN1a2VQd1ppTnZMVDNuVXNhQg?oc=5",
+          "at": "2026-12-08T15:51:18.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
+          "url": "https://www.espn.com/nfl/story/_/id/50716537/week-14-seven-things-solak-thinks-chargers-cowboys",
+          "at": "2026-12-08T15:53:20.000Z"
+        }
+      ],
+      "searchHints": [
+        "Los Angeles Rams press conference",
+        "Los Angeles Rams injury",
+        "Los Angeles Rams locker room"
+      ]
+    },
+    {
+      "id": "justin-herbert|fired|2026-12-08",
+      "firedAt": "2026-12-08T16:01:03.053Z",
+      "update": false,
+      "entity": {
+        "name": "Justin Herbert",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
         "teamId": null
       },
       "event": "fired",
-      "headline": "Jerry Jones explains not firing Brian Schottenheimer after Cowboys' blowout loss to Seahawks, wanting 'to stop the pain' - Yardbarker",
+      "headline": "Is Jim Harbaugh running out of answers for Justin Herbert after the Chargers fired Mike McDaniel - The Times of India",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T15:12:14.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Dan Patrick Show",
-          "title": "Devon Witherspoon Picks Off Dak Prescott In The End Zone",
-          "url": "https://www.youtube.com/watch?v=JnpWl0GRQD0",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-08T15:39:00.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Devon Witherspoon Picks Off Dak Prescott In The End Zone",
-          "url": "https://www.youtube.com/watch?v=JnpWl0GRQD0",
-          "at": "2026-12-08T15:12:14.000Z"
+          "family": "google_news",
+          "title": "Is Jim Harbaugh running out of answers for Justin Herbert after the Chargers fired Mike McDaniel - The Times of India",
+          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNenl1eEJ5QWtuejFYRjVrdnhSdmoxQnZGQWZDM3lCd3lkVTJvWEk2OTBFT0R1aVp2ZVk1QUtpQkRIZlNVUmtrU3VIcGg5WmFoX25LNDBrUHVaODhzQl9ndURHbFlFQWwyUkNmVjA0VTBERWx2MzN2T0thVzZZZmtCVnFrb1BJdkc5ZHZGclBJRHVRZGFvYVpaYy0zaWhVdmE0LThvWlM4dFVQV2NLLUNkWFBFekViVWxVMmpkbFVzNG9FcHVNSjFrTHlYMnM0Q3VUUWZHRlFuekFHanBpVWNndS10UU1zdDJMSzBmekxkMEdzczNBRlk1dzI4U0J1cVZlRU1mONIBigJBVV95cUxNRnM1aUF4T2F4eVpja2I2ZUpjSGdzLUt1YzBQREpjd1lDZ1BHQWlONWh0SGR0bnFOR2JCd1RUWEZJWDB5RnRITVNXc3VFcHBVenlXaGpNdlU1X09hY3JJODVSb1lsMG96ekdyTTQ5N0JPdE1kOWxqWDhJUFNaRTZqWTNQMzZuM01GME85MVJNS29yTllsVlhodHVtcXBGMFltdFlUakNwejFjeEhrYjJXemp1dGVzcC1IdkprUGs1UDZBczl3VFQtUjJtR1dZelp4TllxWjBUeThjMHJnR18zZUtPUTdJZm9nUUIxN1l1Tk9VSXZyNzd5amo3aS1iY1l3TVctQjdIMlMzdw?oc=5",
+          "at": "2026-12-08T15:39:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Jerry Jones explains not firing Brian Schottenheimer after Cowboys' blowout loss to Seahawks, wanting 'to stop the pain' - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxPS2R6OUptRDRtWVc3V0tEbElqSHU0Yi1IdkZmYzE1dWNrdGtIenRFLWQ3UU9IYm55VjNFc2dGdU9MSmtMakVHTlRHbHJ5MWQ1N1FhcE5vRHJpVkNWS09ka3dlM3lvMW5vZkpiVmR6aGFCS1RHY1JNelZ6c01sMXoyb0lLWXhHUGpzTVBIdFBpOWVianRxNlB5bm9DOEkxYkNfUzQ3RnB2N29UdDE4bWJzYzNLY1NkQU9IUkVZSUVpU3pqMXpwM21OSWJvY25nWkgtX0xoZFM5UXVkUV9ZcFUyenptajB6MUxGbUpQbG5EY0FLOG9IQjRqZXYzb1hSN3ZVTlVNOQ?oc=5",
-          "at": "2026-12-08T15:20:31.000Z"
+          "family": "espn",
+          "title": "Seven things Solak thinks for NFL Week 14: Takes on Justin Herbert, Dak Prescott",
+          "url": "https://www.espn.com/nfl/story/_/id/50716537/week-14-seven-things-solak-thinks-chargers-cowboys",
+          "at": "2026-12-08T15:53:20.000Z"
         }
       ],
       "searchHints": [
-        "Seattle Seahawks press conference",
-        "Seattle Seahawks fired",
-        "Seattle Seahawks locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert fired",
+        "Justin Herbert locker room"
       ]
     }
   ]
