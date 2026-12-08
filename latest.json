@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T21:50:55.502Z",
+  "ranAt": "2026-12-08T22:00:53.827Z",
   "dryRun": false,
-  "itemCount": 628,
+  "itemCount": 666,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "los-angeles-rams|fired|2026-12-08",
-      "firedAt": "2026-12-08T21:50:55.502Z",
+      "id": "scottie-barnes|trade|2026-12-08",
+      "firedAt": "2026-12-08T22:00:53.827Z",
       "update": false,
       "entity": {
-        "name": "Los Angeles Rams",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "LAR",
+        "name": "Scottie Barnes",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Colorado State football dumps more details regarding Jim Mora’s firing amid lawsuit",
+      "event": "trade",
+      "headline": "With Scottie Barnes emerging as a superstar, should the Raptors trade for Anthony Davis? - Yahoo",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T21:27:05.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-08T21:45:42.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Ex-Los Angeles Rams Quarterback Signs With New England Patriots Before Week 14 - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNOHNqU1dYcnRhc0FzZlVTcEQzX2JyaG5lSUQ1UEVWQ0VQMnM3V0ExV3lvajR4S09hZjYzOHg2OHVhb3M5SzdETUtzU184VFktYkhVaDJYRmhhd2JjaVBxdnpqME5peWcxTjN3ZXBpOW5lVmJqdS1ZVnY1bWVfa01KRGw5V3hpbTFiYzFDdg?oc=5",
-          "at": "2026-12-08T21:27:05.000Z"
+          "title": "With Scottie Barnes emerging as a superstar, should the Raptors trade for Anthony Davis? - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQanljNlVQRWxpOTlpem9pUGFXQ2pTdEdTTk55QndqOTRwanVQNGg4TTFYYzkwd3hIdlIxVXVZWDNNUjFJazhWemNPWDJ3UW9YNXFGVXRRbWk5VFJNM3hNa2NMT2ZWRkNyaTE3azd4b1hnZGhEM1VscUdTTUZ2bUt4LTdneGRHbzJEZFlHZXNZZldxb01PT19lcHdpekc1emVWUDRzMWRjTmdKTWhXZXhhOTFYNVpuSjZvZUFkdkVHcWc2OTFPS2k1RWVMMFZEZUk?oc=5",
+          "at": "2026-12-08T21:45:42.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "With Scottie Barnes emerging as a superstar, should the Raptors trade for Anthony Davis? - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxNd2t0d3FmY295NlY0X0ZCSW5xTzFiQmU4TjNPY2pWY1gxdDBTRmxBbnB0UFMzZ2MzVXlfRmVfRHpTbEtnM000STFBZE4xYXBkZVlvQTFQN3g0b3piSEQxLXdqTEJ5QVNPUmFKRDJTVndiX1k5RC00U1hUS280OGY4aVZvT3JfbEU1cG9zZUJORVVLM0x6Q1kwYWFHSXV6b1NJaDRNRGN5amQ3NDhBcEtLM21TU2IyYzJVQ1o2b3JPdVgwZ0J5TVJOWldmT1RCVW41OTBLcw?oc=5",
+          "at": "2026-12-08T21:45:42.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Colorado State football dumps more details regarding Jim Mora’s firing amid lawsuit",
-          "url": "https://sports.yahoo.com/college-football/articles/colorado-state-football-dumps-more-213542981.html",
-          "at": "2026-12-08T21:35:42.000Z"
+          "title": "With Scottie Barnes emerging as a superstar, should the Raptors trade for Anthony Davis?",
+          "url": "https://sports.yahoo.com/nba/article/with-scottie-barnes-emerging-as-a-superstar-should-the-raptors-trade-for-anthony-davis-214542913.html",
+          "at": "2026-12-08T21:45:42.000Z"
         }
       ],
       "searchHints": [
-        "Los Angeles Rams press conference",
-        "Los Angeles Rams fired",
-        "Los Angeles Rams locker room"
+        "Scottie Barnes press conference",
+        "Scottie Barnes trade",
+        "Scottie Barnes locker room"
       ]
     }
   ]
