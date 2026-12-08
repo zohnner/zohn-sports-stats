@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-08-patriots-sweep-bills-both-losses",
+      "title": "New England has handed Buffalo both of its losses",
+      "dek": "The Patriots beat the Bills 29-26 in October and 26-24 on Sunday; since 1999 only 4 teams finished with 10 or more wins and every loss to one team.",
+      "date": "2026-12-08",
+      "season": 2026,
+      "week": 13,
+      "teams": [
+        "BUF",
+        "NE"
+      ],
+      "players": [],
+      "hero_stat": "Both of Buffalo's losses are to New England",
+      "url": "/nfl/stories/2026-12-08-patriots-sweep-bills-both-losses",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-07-bears-10-2-first-time-since-2006",
       "title": "The Bears are 10-2 for the first time since 2006",
       "dek": "Chicago has won 7 straight games, and Caleb Williams has thrown 15 touchdown passes in 9 games.",
