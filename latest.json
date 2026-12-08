@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T05:30:54.308Z",
+  "ranAt": "2026-12-08T06:30:56.454Z",
   "dryRun": false,
-  "itemCount": 662,
+  "itemCount": 569,
   "watching": 65,
   "health": [
     {
@@ -13,14 +13,14 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,14 +43,14 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,58 +175,70 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|fired|2026-12-08",
-      "firedAt": "2026-12-08T05:30:54.308Z",
+      "id": "dallas-cowboys|remarks|2026-12-08",
+      "firedAt": "2026-12-08T06:30:56.454Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Dallas Cowboys",
+        "kind": "team",
         "sport": "nfl",
         "team": "DAL",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "‘I just…’ – Jerry Jones confirms his stance on firing Cowboys’ head coach after another big loss - Yahoo",
+      "event": "remarks",
+      "headline": "Cowboys news: NFL Insider accuses Dallas of wasting Dak Prescott's prime - ClutchPoints",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T05:06:00.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-08T06:01:39.000Z",
+      "score": 21,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "‘I just…’ – Jerry Jones confirms his stance on firing Cowboys’ head coach after another big loss - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMmFSU1JncUY4cVdSTG5yNmdVMnBEY00xZzF4UUtYaWVHZjZfNjFCVWNONzFscGVUU2FIaXJaMG43TjI0ZUNBdzNkelJlTy1Ma3FtMGZGMWtEMjdmTGhFbE81VkEwdGxBdHBsRi1jcnUwc1lNaHZnYUE3R2VGZzJocVBWY2hFa1U?oc=5",
-          "at": "2026-12-08T05:06:00.000Z"
+          "title": "Cowboys news: NFL Insider accuses Dallas of wasting Dak Prescott's prime - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQbGJnTFF0VFlxV3hCS1U2ZlFxdTlRbXVBcDFJWTBvd0xmZmxFcllqQlNzeTc1RUZqV2liTGdGREZVUkxBbndTSFFJbmpBMjhuYjd2OUdDYk5LZXB0LTZDb1g4Wi1RQ2ZJM3hrcC1TbE1HcC1tM29MakVobThIQW1BQldZVnA5eUhvajA3T05SajJzVkl4bmJDc1pZWmREUTc0Zl9RRVNHaEZsN3VFbWV3?oc=5",
+          "at": "2026-12-08T06:01:39.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jerry Jones still says he’s not firing Schottenheimer, even after ugly Cowboys’ loss - The New York Times",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPSWNJVDNMb3hVQzBKZ1NKQ21qcDhwTURvMG5ZUzEzaUZId1Y4UVlFakFTVExKQV9ETURnRnFvTUx4cE5EVjAxNENBTE1xajNXNlFfbXNNeEt2bWxfcnktaFRaSzMtMGtGLTJMNW1fT3JsT2tuT0YyZHc0WmQzaWxKeG03VUNmOThxSlA4elpOZ3BsM2lVNTd6ek11YmpRZw?oc=5",
-          "at": "2026-12-08T05:10:43.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Jerry Jones has blunt answer for why he won't fire Brian Schottenheimer",
-          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-blunt-answer-why-051322503.html",
-          "at": "2026-12-08T05:13:22.000Z"
+          "title": "Christian Parker ‘Wowed’ Cowboys in Interview, Ex-Scout Says - dallassportsjournal.com",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVmRDelQxcE9BVGJBNjVFRzJRN1dGckVBaHg0SUcwTzNENFp3d0xhWlpWTUFoWC0zX01YdE5RVWVrdFE3d19xWDBxWGJnSVkxMmNVUmZHY1B0cDFINE5GT1E3SzJKY2Q0Y29ERFNrQ2p1OWxQSEZHUnExMjA0SC1JRV9DRWVlUHlsZ0trZmNCWkhBcE0?oc=5",
+          "at": "2026-12-08T06:13:24.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jerry Jones Frustrated After Cowboys' 36-10 Loss to Seahawks, Says ‘I Don’t Owe You An Answer’ - Pro Football Network",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOSDJFd1VoZFNYTHViay1sc2RLZ0VLUnNIQ20tQ1BfOS11b3pfaFhIcjlLNkxFMlJ5XzRvMzhyc3hibmxDVVRoN2lwVmJyc1lKMU00ck5jb0pDd2JCZElFZHNFTGNvM2stcFZCRHdwMmtNaWYtLTlyTTV6MUZCSDVSaGZiZUZjSXVEaWZTQzZfc0s5R2QyNW40cjlXdW1Sb2tjV1owTnNfaw?oc=5",
-          "at": "2026-12-08T05:13:42.000Z"
+          "title": "“No Reason to Keep the Coaching Staff”: NFL Fans React With Anger as Jerry Jones Confirms Plans for Cowboys Staff After Seahawks Loss - College Sports Network",
+          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPNlg1bU9kck04NjVlMDlDclB4ZFluX1hMaExNYkpwREFyWl9Ba29uZkF6d0IzaEM5a1pQako3ZGJ5SnJYcHM4ZzRTai0xNjVTenl5UGh5SThzQXJKVU9VOGkyOVh2eEhvbnhfekpCZzQzdEF2WDV4WnhkanRSalRPQW5CSmdSaFg3aHdHZDI1RWprMTBZTGNhU2VWdWpmc2REZFFwRmppRDViN1llYVBnaEFobXlVWDZEbG5YVU1OeUttdEE1MjdhTmN2eUwyWldFc1NaVnBTa2lneU9XUEFQRWU1TlBCSHNCRGY4MVFzZ1BXTWlWdy1NenJkNklGRTA?oc=5",
+          "at": "2026-12-08T06:14:07.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "What Troy Aikman said about Cowboys, Dak Prescott after 'Monday Night Football' blowout - Dallas News",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNeGwyU1ZzdjFMOWx1eGdsTWd5c2YxMlhybUhjbmU4bko1RGd6dmI3YThHQ0Z0RmlPUnBMOE83ZnhJR1VPWFZORDJLTzR1cTZwU0ZmOWdZQlNhdUNlcUdkVHkyeTlxbDBYU2FlS1pVb2pKQ0lOMTVOTDB1dkNBdHVweWQteWdnU0MwR2wwLXZkdEo5U3JnLWpLb0xaZnZLQ0lwckdzUV9NOWFTczRqWk41TQ?oc=5",
+          "at": "2026-12-08T06:22:14.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "SVP, McCourty rip 'embarrassing' Cowboys after blowout loss on MNF",
+          "url": "https://www.espn.com/video/clip/_/id/50720120/svp-mccourty-rip-embarrassing-cowboys-blowout-loss-mnf",
+          "at": "2026-12-08T06:22:18.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Joey Porter Jr. Says Cowboys Must Own Run Defense Failure - Dallas Hoops Journal",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNd1Z6RzJtNEx5djFPUW5iY0NvanFRY3hiall6Y0dsMFVUZDJRYWM1bmp0REl2Q2NOT0xkekJzTlNmQzRabHVQSnU0LUdteU5YaGFHNUdZb3A3czFwdkROaUFreHEweTJ1YWRsZG5qQ0VnSHBqN1pYR3VtRV9palNLc1JCTnRWV1pxXzZoQkJ0TFE5di1MeFE?oc=5",
+          "at": "2026-12-08T06:23:31.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones fired",
-        "Jerry Jones locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys remarks",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
