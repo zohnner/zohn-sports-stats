@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T19:10:54.727Z",
+  "ranAt": "2026-12-09T19:20:54.882Z",
   "dryRun": false,
-  "itemCount": 682,
+  "itemCount": 667,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "caleb-williams|benched|2026-12-09",
-      "firedAt": "2026-12-09T19:10:54.727Z",
+      "id": "pittsburgh-steelers|remarks|2026-12-09",
+      "firedAt": "2026-12-09T19:20:54.882Z",
       "update": false,
       "entity": {
-        "name": "Caleb Williams",
-        "kind": "qb",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Caleb Williams sparks romance rumors with English model after Bears game sighting",
+      "event": "remarks",
+      "headline": "Ben Roethlisberger Slams Officiating in Steelers Win Over Texans - SportsNet Pittsburgh",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T18:52:55.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-09T18:51:26.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Why Shedeur Sanders WILL lead Cleveland Browns to playoffs + 49ers | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=yD7O0dMH9mg",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Caleb Williams Dealing With Injury Amid Bears’ Pursuit Of NFC’s No. 1 Seed - The Spun",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZXlLSFExZVNCSG9iRnM2R2NxWXRtWm5UbVpiM3hkSTB2SG9yZ19STGhHazBqZ1JDRDRVU2ZNQ3ZReTRjeHBqaTNWcVh3S2ZBUjA2N1ZXNTRzUnk0R1FKQW1BZkI2aUJPUEdmMGdPdjQ2QTNfbzNJZFQ4XzR5R0NZdVFMQzZsM1N5UlZydDN3dF80RjNEZkdPdldzWQ?oc=5",
-          "at": "2026-12-09T18:52:55.000Z"
+          "title": "Ben Roethlisberger Slams Officiating in Steelers Win Over Texans - SportsNet Pittsburgh",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOMkdBY2t2bEloUmw0aHNNV1dEQ0ZILXcwQVRIdS1HZ0VXRWhKYVV6c1V0MU5FaEUzRks2RERwWGZoclRIaEcxdzdKMkI2T3VEYkJtaVc3ajF5Y3JXcVRvRERMR0toRHZCbDdoZXZEN3VfRDhKN3I1Z2Q1YlU5bVZTT3FhS2ttYXNueWxvQkVpcGQzYzRFLUROeXNLNEhxY1JIblpraDVsc09YSUlITzRjaDBONjFhUDkzR2lvTHpkN3l6bEFpNEJtLThwWXc1SDVDSHRybg?oc=5",
+          "at": "2026-12-09T18:51:26.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Caleb Williams sparks romance rumors with English model after Bears game sighting",
-          "url": "https://www.yahoo.com/entertainment/celebrity/articles/caleb-williams-sparks-romance-rumors-190120654.html",
-          "at": "2026-12-09T19:01:20.000Z"
+          "family": "shows",
+          "title": "Why Shedeur Sanders WILL lead Cleveland Browns to playoffs + 49ers | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=yD7O0dMH9mg",
+          "at": "2026-12-09T18:55:07.000Z"
         }
       ],
       "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams benched",
-        "Caleb Williams locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers remarks",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
