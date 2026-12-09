@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T03:20:56.277Z",
+  "ranAt": "2026-12-09T12:10:58.661Z",
   "dryRun": false,
-  "itemCount": 587,
+  "itemCount": 585,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "kawhi-leonard|injury|2026-12-08",
-      "firedAt": "2026-12-09T03:20:56.277Z",
+      "id": "kawhi-leonard|injury|2026-12-09",
+      "firedAt": "2026-12-09T12:10:58.661Z",
       "update": false,
       "entity": {
         "name": "Kawhi Leonard",
@@ -186,7 +186,7 @@
         "teamId": null
       },
       "event": "injury",
-      "headline": "Kawhi Leonard Says It's 'Very Frustrating' to Miss Raptors Games, Addresses Injury Return Timeline - Bleacher Report",
+      "headline": "Kawhi Leonard Delivers 'Very Frustrating' Verdict on Raptors Injury Return Timeline - Sportskeeda",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,21 +194,21 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T03:08:11.000Z",
+      "firstSeenAt": "2026-12-09T12:02:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Kawhi Leonard Says It's 'Very Frustrating' to Miss Raptors Games, Addresses Injury Return Timeline - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcElfZWRVUXVET0x6R2FlQWxsRmFSZnBZY0wyQnR0UkZ6VF9xSzJmcS1XSTJtLTdaXzI0cmNIRmhXWGlWdlRhRTBhZWZVNjNPajZiek9UXy00YUdQNWdjazdodzA4YURqaW52Zm5RenVmdDl6QWlBME1vcjFJeWhBWmdybkVDZ29mOTRNRXg0Q1c3RHNtaDVnUGhxaU1vTHMxYm83dzRCQlZObEVTNFB0bzdLb1R4WHAwQzd5a3FfQUpXZndVaFdXSEQzaWVoeUdkb3c?oc=5",
-          "at": "2026-12-09T03:08:11.000Z"
+          "title": "Kawhi Leonard Delivers 'Very Frustrating' Verdict on Raptors Injury Return Timeline - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd000OUg1c2paNjFmc3R5LTdzbmZyMU5sWkI2YUx6bW9XaTh4OEFXMTh6X1ZocGZXcmpYSUF3MjgxbDN3RVJfT1NzbXFzNlJVRmpjMEtaTlB6cFNwV21EUjVaQ18zV3ZySFZEb0RmQlhzU09HRFMxakpDWTg1R2xoeF9tWjljOWtiTVFIc0Y5NFZ6Y0g3U0Q5UzlySjBoS1Jsb3ozb0REb2czdnVxRy12LWR2MGpBSXNsc3drTy1Tcw?oc=5",
+          "at": "2026-12-09T12:02:00.000Z"
         },
         {
           "family": "espn",
           "title": "Raptors' Kawhi Leonard (knee) says not playing is 'frustrating'",
           "url": "https://www.espn.com/nba/story/_/id/50727843/raptors-kawhi-leonard-knee-says-not-playing-frustrating",
-          "at": "2026-12-09T03:13:32.000Z"
+          "at": "2026-12-09T12:09:36.000Z"
         }
       ],
       "searchHints": [
