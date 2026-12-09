@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T15:30:54.884Z",
+  "ranAt": "2026-12-09T17:10:54.682Z",
   "dryRun": false,
-  "itemCount": 623,
+  "itemCount": 651,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-09",
-      "firedAt": "2026-12-09T15:30:54.884Z",
+      "id": "pittsburgh-steelers|injury|2026-12-09",
+      "firedAt": "2026-12-09T17:10:54.682Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
+        "name": "Pittsburgh Steelers",
         "kind": "team",
         "sport": "nfl",
-        "team": "JAX",
+        "team": "PIT",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Jaguars Reacts Survey: Which injured player is missed the most right now? - Big Cat Country",
+      "headline": "texans depth chart",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T15:14:38.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-09T16:48:50.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jaguars Reacts Survey: Which injured player is missed the most right now? - Big Cat Country",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxORnRLeFBEbEtyYzJEa2FMMzYtdUxVdld0OGxkWkFpQmxnR3FxUGxJS05SZzdGNTZTVG5hbGhMbWNwdnNpUlV5UFZBTC0tZThjYmxQQ2RjVFZXdndNU3JialphYU1WSFphRjg5NUNvQnV6SkdSTktOQmZ4dDg4Zl93NWU5ZC1lOGYzRXNhUXpWMEs5Y0k3OUcydFBpakF3MUxZQmtGZWowaDZLT1lWWVpUOUN1blFOUHRQMXR5R0pDOWJyMFk1eTNV?oc=5",
-          "at": "2026-12-09T15:14:38.000Z"
+          "title": "Texans OT Calls Out Steelers' T.J. Watt After Loss: 'I Own Buddy' - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNDJpWTRIVEtYYzhYRnpNZFE3R05xTzZKLTI5SmR5QUhwUTlEQVFRNzVjWHk5Ni1IR1NZRHJ5ZmEyYVI2Q2NYLWpHeGt4SGpaTld5M2FtcEJQM2h6dERCbFdJd0NYX1A5Z1hfelRvbGdyTnhiWDMzeXUyanJZSWZzRGFjMTlrOHVCNnNhQ3c2Q24zODNpY0NSYVl1T2xIaDhO?oc=5",
+          "at": "2026-12-09T16:48:50.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Jaguars Reacts Survey: Which injured player is missed the most right now?",
-          "url": "https://sports.yahoo.com/nfl/articles/jaguars-reacts-survey-injured-player-151438093.html",
-          "at": "2026-12-09T15:14:38.000Z"
+          "family": "trends",
+          "title": "texans depth chart",
+          "url": "https://www.si.com/nfl/texans/onsi/texans-sign-another-lb-to-53-man-roster-to-alleviate-depth-concerns",
+          "at": "2026-12-09T16:50:00.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
