@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T23:00:56.855Z",
+  "ranAt": "2026-12-09T23:10:55.165Z",
   "dryRun": false,
-  "itemCount": 674,
+  "itemCount": 664,
   "watching": 65,
   "health": [
     {
@@ -175,107 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "buffalo-bills|injury|2026-12-09",
-      "firedAt": "2026-12-09T23:00:56.855Z",
+      "id": "new-england-patriots|signed|2026-12-09",
+      "firedAt": "2026-12-09T23:10:55.165Z",
       "update": false,
       "entity": {
-        "name": "Buffalo Bills",
+        "name": "New England Patriots",
         "kind": "team",
         "sport": "nfl",
-        "team": "BUF",
+        "team": "NE",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
+      "event": "signed",
+      "headline": "Signing a third quarterback was ‘a smart thing to do’ for the Patriots - Pats Pulpit",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T22:31:16.000Z",
-      "score": 19,
+      "firstSeenAt": "2026-12-09T22:57:13.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Bills' Josh Allen Says He Hasn't 'Been Myself' Amid Struggles, Needs to 'Get Back to Having Fun' - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXVuaUJTTTlqckkyT1VMYmNhemE2RVpaTmhjSzlCZTl6Z1dJOWczUFdkM0xqQnFlN0VSZWJ4akM0Wk1mWlJrSlJtcTVWSkd6SU5TT0otUG9KcUYteDZRbXlpYy1nMF9YRnNCdW0xa3VGVEg4bThlblM2SnJ5akpJcm9QaUV3ZjNJX1BocUU5dUdJOF9ua1lPMEdhaHVsNkgzTTVqdElReGN5T2hkRTZENi1ONXhHeHNNanBnaTZ1TlAyV2dXaW53?oc=5",
-          "at": "2026-12-09T22:31:16.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYVJETXFPWWlkOUxHbk15ZmlKTEt3ejFJRmduQURaTDRSaWtHeW9zZGZCNkQwUWVDVWNEcVA2ZkhFQTdER0Vvak5LZ3JpNFMwa19Yc21MaDJtanhFbFZMTzZzaTdQSUNMZ3BYZDJjLVRLUFNYSFRiZHlmZVRMMjlYeTlmOGF4NVJlbEVHSGtIMkpoLW9md0UyT3RkVmlONkJkcE1LMTgyMmUycmE2Nl9fcG5WV0s?oc=5",
-          "at": "2026-12-09T22:47:06.000Z"
+          "title": "Signing a third quarterback was ‘a smart thing to do’ for the Patriots - Pats Pulpit",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPQm5wNFNNa3pBbFBlUUlOaDZ1RmpIampLd1pwOWZ2M2thcGhaWElQS3pYTE0ySW1mVlJzSFVkMWNKUFhqaVdMSEZxY2hTSzBwQTdkczJxa1RFdzd6SEphV3RsTEU0TVF1VC1BYU5jcXZtQ2JFT3hWT0NwNXQ5aVJmbm92S284dFJhWFVFel9DekVFNDBYbTFsMGs5bDdPMW9sNllhdUd1cTJ2NURHdW9lUF9DcU1FdUtKLWc?oc=5",
+          "at": "2026-12-09T22:57:13.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin",
-          "url": "https://sports.yahoo.com/nfl/articles/bills-packers-injury-report-eyes-224706745.html",
-          "at": "2026-12-09T22:47:06.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Bills Lose Chance at WR Signing After 49ers Move - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPU3dBaHJxMnZ0aVp6YlUxQ2Y5X2VkMTA1QkZ2UU1QR1FjSGdJZGdYM0x5VVA0SDFsaldRYzhxQWdqQzNWN2d3N3dTSmJibVpKWXJqVGFzSmRPRnF2QmlsNEVMcW9xei1IMXJoNjNLOGZHZnB1cWxOUEkxQm5COXdRcFE0czNpaFl6S0pEVkhRcjdDa1k?oc=5",
-          "at": "2026-12-09T22:50:43.000Z"
+          "title": "Signing a third quarterback was ‘a smart thing to do’ for the Patriots",
+          "url": "https://sports.yahoo.com/nfl/articles/signing-third-quarterback-smart-thing-225713929.html",
+          "at": "2026-12-09T22:57:13.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills injury",
-        "Buffalo Bills locker room"
-      ]
-    },
-    {
-      "id": "green-bay-packers|injury|2026-12-09",
-      "firedAt": "2026-12-09T23:00:56.855Z",
-      "update": false,
-      "entity": {
-        "name": "Green Bay Packers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "GB",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T22:47:06.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYVJETXFPWWlkOUxHbk15ZmlKTEt3ejFJRmduQURaTDRSaWtHeW9zZGZCNkQwUWVDVWNEcVA2ZkhFQTdER0Vvak5LZ3JpNFMwa19Yc21MaDJtanhFbFZMTzZzaTdQSUNMZ3BYZDJjLVRLUFNYSFRiZHlmZVRMMjlYeTlmOGF4NVJlbEVHSGtIMkpoLW9md0UyT3RkVmlONkJkcE1LMTgyMmUycmE2Nl9fcG5WV0s?oc=5",
-          "at": "2026-12-09T22:47:06.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin",
-          "url": "https://sports.yahoo.com/nfl/articles/bills-packers-injury-report-eyes-224706745.html",
-          "at": "2026-12-09T22:47:06.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Packers Designate Collin Oliver and Jacob Monk to Return From Injured Reserve - Wisevoter",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeGZaWl9PQmI4VWJCS2wxRHlMS2hoaWpkVmhGSDhJWmJLeVl4cG81RGU0am1BTUkwdWFJTzFXeUNiMmI0cXdGc2pnZHJwc3FDcHZDSkdGNGNSTjBuUS03RGxoQWJDM3JZejZIc2NXUGhFT1lpeW44QUYwOE9HSHZxaE9SRGF6YU9JNzZnaGRWbTdoREFZMHE4Ry1JWTJlbUxETVJvLUxNMlJsTmM?oc=5",
-          "at": "2026-12-09T22:48:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
+        "New England Patriots press conference",
+        "New England Patriots signed",
+        "New England Patriots locker room"
       ]
     }
   ]
