@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T22:10:54.071Z",
+  "ranAt": "2026-12-09T23:00:56.855Z",
   "dryRun": false,
-  "itemCount": 659,
+  "itemCount": 674,
   "watching": 65,
   "health": [
     {
@@ -175,64 +175,107 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-09",
-      "firedAt": "2026-12-09T22:10:54.071Z",
+      "id": "buffalo-bills|injury|2026-12-09",
+      "firedAt": "2026-12-09T23:00:56.855Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
+        "name": "Buffalo Bills",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "BUF",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Bengals Injury Report: Opening Chiefs Practice Statuses Revealed, Joe Burrow Dealing With New Injury - Sports Illustrated",
+      "headline": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T21:44:33.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-09T22:31:16.000Z",
+      "score": 19,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Bengals Injury Report: Opening Chiefs Practice Statuses Revealed, Joe Burrow Dealing With New Injury - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxOY3YtbDg1REwwbktqMnlKN090STFsVG5Qc1h6d1dQRUlYcy15Y1I2M3I3R1A5Vk55R1N4cU1VYXlxeU10YzB6WFhqaEdjQThNN044WTlBb1BySzRPbnlVUHhlbDBOdGxrMXJ5dzUyUjJKNEpqR01idDhmMWlTRTZIOTJGR3NiSGF1SElQLUx2dG9nM2xnb1IxZnpQY0JRLWlTa3hBN0dKbjJleGZiOEhkQzVTX1AxeGp4QnVSLU15OFdGREtHc3U0SkZXRGE1aUllUzNJcXdDY2RzUnBKUFNPTw?oc=5",
-          "at": "2026-12-09T21:44:33.000Z"
+          "title": "Bills' Josh Allen Says He Hasn't 'Been Myself' Amid Struggles, Needs to 'Get Back to Having Fun' - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOLXVuaUJTTTlqckkyT1VMYmNhemE2RVpaTmhjSzlCZTl6Z1dJOWczUFdkM0xqQnFlN0VSZWJ4akM0Wk1mWlJrSlJtcTVWSkd6SU5TT0otUG9KcUYteDZRbXlpYy1nMF9YRnNCdW0xa3VGVEg4bThlblM2SnJ5akpJcm9QaUV3ZjNJX1BocUU5dUdJOF9ua1lPMEdhaHVsNkgzTTVqdElReGN5T2hkRTZENi1ONXhHeHNNanBnaTZ1TlAyV2dXaW53?oc=5",
+          "at": "2026-12-09T22:31:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYVJETXFPWWlkOUxHbk15ZmlKTEt3ejFJRmduQURaTDRSaWtHeW9zZGZCNkQwUWVDVWNEcVA2ZkhFQTdER0Vvak5LZ3JpNFMwa19Yc21MaDJtanhFbFZMTzZzaTdQSUNMZ3BYZDJjLVRLUFNYSFRiZHlmZVRMMjlYeTlmOGF4NVJlbEVHSGtIMkpoLW9md0UyT3RkVmlONkJkcE1LMTgyMmUycmE2Nl9fcG5WV0s?oc=5",
+          "at": "2026-12-09T22:47:06.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Joe Burrow limited in Wednesday's practice by injuries to his ankle, ribs",
-          "url": "https://sports.yahoo.com/nfl/articles/joe-burrow-limited-wednesdays-practice-215306010.html",
-          "at": "2026-12-09T21:53:06.000Z"
+          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin",
+          "url": "https://sports.yahoo.com/nfl/articles/bills-packers-injury-report-eyes-224706745.html",
+          "at": "2026-12-09T22:47:06.000Z"
         },
         {
           "family": "google_news",
-          "title": "Joe Burrow limited in Wednesday’s practice by injuries to his ankle, ribs - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZTJnalp0T2pWSVg1amZLNHE1Q3otVTZldW44aFdiMlBlVVNuSFdPdTYyX2lzb3pWWUQ3dDBrd19jVTlHX3RqVklpdXM2dkdSci1RUGw2MHRXM3Z3NzgwemktTjJGaldrLVRIbEtoY05PUHQyd2dfOHkzNlM3ZEs5UVZBVk5IN2JzS0E5TC15T21oQ3djLVdHbXF5VWM5Sm5XbzFsSm9CNVIzR29FWkYxamdKYlAxVVNuMGRfd2V2U3RicGV4WGJac0ZMWFI3UQ?oc=5",
-          "at": "2026-12-09T21:54:38.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NFL Week 14 injuries: Update on Jahmyr Gibbs, Joe Burrow, Cam Skattebo, more - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNldteFpSV21keWxPRGNGemg4YmU1TkVZZWVlTFFPRHZfMUhHbE14TUwtYjlhOWc4Tm84RWVBUEpoRDVHN3hEYmY5bUhRZ0xTdXd4Nk9vb2hkSEM3S2FoOFM2VU81Zks5N3RWd2dvNWVTNXoyQU1CNmdZMTVfakZsaFlBUXl1OU50c1RxMU02ZTRGUXRmVEJwRkhCMm9SWTlxeVplRktQeHlZTm9B?oc=5",
-          "at": "2026-12-09T22:01:03.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Joe Burrow Limited on Wednesday's Injury Report - NFL News | Fantasy Football - RotoBaller",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPaFRaLW1waXNRSjBXM2h4MGVXZmdWNlhZUU52Vmw4bTJXcXJ5U2E4dW9lRGhHSjZ1b1NibmgtdjEzLWJoQmIzaUFNNkc5V3ZlUXlmM3ZXTmZTT2hVNXhDaTNwOUZ4elZQQmdRalVfTVVIdmdlZEZ5T25SYVotVHVITUtOb0JBaXUwdXdKeG5iaVRyWDJDcmpZ?oc=5",
-          "at": "2026-12-09T22:03:00.000Z"
+          "title": "Bills Lose Chance at WR Signing After 49ers Move - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPU3dBaHJxMnZ0aVp6YlUxQ2Y5X2VkMTA1QkZ2UU1QR1FjSGdJZGdYM0x5VVA0SDFsaldRYzhxQWdqQzNWN2d3N3dTSmJibVpKWXJqVGFzSmRPRnF2QmlsNEVMcW9xei1IMXJoNjNLOGZHZnB1cWxOUEkxQm5COXdRcFE0czNpaFl6S0pEVkhRcjdDa1k?oc=5",
+          "at": "2026-12-09T22:50:43.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow injury",
-        "Joe Burrow locker room"
+        "Buffalo Bills press conference",
+        "Buffalo Bills injury",
+        "Buffalo Bills locker room"
+      ]
+    },
+    {
+      "id": "green-bay-packers|injury|2026-12-09",
+      "firedAt": "2026-12-09T23:00:56.855Z",
+      "update": false,
+      "entity": {
+        "name": "Green Bay Packers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "GB",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-09T22:47:06.000Z",
+      "score": 18,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin - Buffalo Rumblings",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNYVJETXFPWWlkOUxHbk15ZmlKTEt3ejFJRmduQURaTDRSaWtHeW9zZGZCNkQwUWVDVWNEcVA2ZkhFQTdER0Vvak5LZ3JpNFMwa19Yc21MaDJtanhFbFZMTzZzaTdQSUNMZ3BYZDJjLVRLUFNYSFRiZHlmZVRMMjlYeTlmOGF4NVJlbEVHSGtIMkpoLW9md0UyT3RkVmlONkJkcE1LMTgyMmUycmE2Nl9fcG5WV0s?oc=5",
+          "at": "2026-12-09T22:47:06.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Bills-Packers injury report: All eyes on Greg Rousseau as Week 14 practices begin",
+          "url": "https://sports.yahoo.com/nfl/articles/bills-packers-injury-report-eyes-224706745.html",
+          "at": "2026-12-09T22:47:06.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers Designate Collin Oliver and Jacob Monk to Return From Injured Reserve - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeGZaWl9PQmI4VWJCS2wxRHlMS2hoaWpkVmhGSDhJWmJLeVl4cG81RGU0am1BTUkwdWFJTzFXeUNiMmI0cXdGc2pnZHJwc3FDcHZDSkdGNGNSTjBuUS03RGxoQWJDM3JZejZIc2NXUGhFT1lpeW44QUYwOE9HSHZxaE9SRGF6YU9JNzZnaGRWbTdoREFZMHE4Ry1JWTJlbUxETVJvLUxNMlJsTmM?oc=5",
+          "at": "2026-12-09T22:48:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Green Bay Packers press conference",
+        "Green Bay Packers injury",
+        "Green Bay Packers locker room"
       ]
     }
   ]
