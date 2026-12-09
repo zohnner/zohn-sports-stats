@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T19:20:54.882Z",
+  "ranAt": "2026-12-09T19:50:58.825Z",
   "dryRun": false,
-  "itemCount": 667,
+  "itemCount": 640,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|remarks|2026-12-09",
-      "firedAt": "2026-12-09T19:20:54.882Z",
+      "id": "shedeur-sanders|remarks|2026-12-09",
+      "firedAt": "2026-12-09T19:50:58.825Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Shedeur Sanders",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
       "event": "remarks",
-      "headline": "Ben Roethlisberger Slams Officiating in Steelers Win Over Texans - SportsNet Pittsburgh",
+      "headline": "Browns' Shedeur Sanders, always confident, says Todd Monken's belief 'helpful'",
       "sourceFamilies": [
-        "google_news",
+        "espn",
         "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T18:51:26.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-09T19:43:41.000Z",
+      "score": 28,
       "showUploads": [
         {
           "show": "The Herd with Colin Cowherd",
-          "title": "Why Shedeur Sanders WILL lead Cleveland Browns to playoffs + 49ers | Colin Cowherd: THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=yD7O0dMH9mg",
+          "title": "Shedeur Sanders is playoff bound!?",
+          "url": "https://www.youtube.com/shorts/LILsKLkOGgQ",
           "fullShow": false,
-          "namesEntity": false
+          "namesEntity": true
         }
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Ben Roethlisberger Slams Officiating in Steelers Win Over Texans - SportsNet Pittsburgh",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOMkdBY2t2bEloUmw0aHNNV1dEQ0ZILXcwQVRIdS1HZ0VXRWhKYVV6c1V0MU5FaEUzRks2RERwWGZoclRIaEcxdzdKMkI2T3VEYkJtaVc3ajF5Y3JXcVRvRERMR0toRHZCbDdoZXZEN3VfRDhKN3I1Z2Q1YlU5bVZTT3FhS2ttYXNueWxvQkVpcGQzYzRFLUROeXNLNEhxY1JIblpraDVsc09YSUlITzRjaDBONjFhUDkzR2lvTHpkN3l6bEFpNEJtLThwWXc1SDVDSHRybg?oc=5",
-          "at": "2026-12-09T18:51:26.000Z"
+          "family": "shows",
+          "title": "Shedeur Sanders is playoff bound!?",
+          "url": "https://www.youtube.com/shorts/LILsKLkOGgQ",
+          "at": "2026-12-09T19:43:41.000Z"
         },
         {
-          "family": "shows",
-          "title": "Why Shedeur Sanders WILL lead Cleveland Browns to playoffs + 49ers | Colin Cowherd: THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=yD7O0dMH9mg",
-          "at": "2026-12-09T18:55:07.000Z"
+          "family": "espn",
+          "title": "Browns' Shedeur Sanders, always confident, says Todd Monken's belief 'helpful'",
+          "url": "https://www.espn.com/nfl/story/_/id/50734003/browns-sanders-always-confident-says-monken-belief-helpful",
+          "at": "2026-12-09T19:49:23.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers remarks",
-        "Pittsburgh Steelers locker room"
+        "Shedeur Sanders press conference",
+        "Shedeur Sanders remarks",
+        "Shedeur Sanders locker room"
       ]
     }
   ]
