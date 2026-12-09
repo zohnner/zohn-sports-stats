@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T17:41:08.518Z",
+  "ranAt": "2026-12-09T18:21:01.755Z",
   "dryRun": false,
-  "itemCount": 608,
+  "itemCount": 642,
   "watching": 65,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,58 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "deshaun-watson|injury|2026-12-09",
-      "firedAt": "2026-12-09T17:41:08.518Z",
+      "id": "jayden-daniels|injury|2026-12-09",
+      "firedAt": "2026-12-09T18:21:01.755Z",
       "update": false,
       "entity": {
-        "name": "Deshaun Watson",
+        "name": "Jayden Daniels",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Shedeur Sanders wins AFC offensive player of the week award in first start after Deshaun Watson's season-ending injury - Yahoo",
+      "headline": "Jayden Daniels Injury: Opening week as limited participant - RotoWire",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T17:29:40.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-09T17:56:41.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "What KC Concepcion said about Deshaun Watson award that had many fans up in arms - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNTGtkY0diTVhyU3NPdjZyX0xPUmt1YXU5ZGpNbVdOZmphWmI4QmJURHViamJYbGlGc28yamdfSHE3TmJJanc0YkVsa1Vyd19KVnVock02eXMzOVJFMUx2aEtNNUxzU29PQlBnRlVYSWE3MDltUGpPbGtJRHZEcWFucnkyRGlSYkUtUmtoU1p5ZFJyRFRDNHVIWV93MmNFTEt4VjB5N2d4UFFZWlhyN2c?oc=5",
-          "at": "2026-12-09T17:29:40.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Deshaun Watson's 2027 contract leaves Browns with salary cap headache - Akron Beacon Journal",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOeGdJTWpOMHc3cERyNlUzajFhVkhIakpBUXBFX2RpcksyTGtndW5lU2Z3UGZVS01oT05TN2NCaXE3NDhsUWxxU2xicEtFWWZrMnIwWnZMRHU3aXNCbDhkZWFmMm1GcXNMQVdiVnY3VFVOenQ2VUoyVEstTlI5bzd0T2F2SzF0VEtMaFZNMGpaYlc4RGRqbDdUNU5BeWNlMWh1dEF1N2g2a001MEsxbGQyc1BfdGxFVThOLS1XckJwNDJSZm5ROFZVMnkzWnp4NzZXbU55Z2V0bEw?oc=5",
-          "at": "2026-12-09T17:30:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Shedeur Sanders wins AFC offensive player of the week award in first start after Deshaun Watson's season-ending injury - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxOSXNZM3hFV2dqRGFEcWFPZVpIanZwdGQ1OGpLWVhfZkZBaDRLTWs4TzRVT1ZfZXRlS3FXQnRsWTZWWVd3WFhkUXhEMExTR0gtSWJjOG9QTWxOclg4ZkpmLUNMYVF2SmJlR3ZOU1MwZDZpMVFrM1M3emdRZG03RDg4elV3MWhkVDYzMG05aGQyYUdMYzNKUGxlMXhzUHJ3bGF5TmtKa3VsR1dOaXJQY1k5ZTRkSzZ5ang4eTNUSDY1VlA2Q0FuSER2aFZGYTJDM0FlaEhPUWl3NldDVi1MYjZDZDRpZlBPbGtma24xNXNWbTVEMUNRci1rOQ?oc=5",
-          "at": "2026-12-09T17:37:56.000Z"
+          "title": "Jayden Daniels Injury: Opening week as limited participant - RotoWire",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPYXE3eFZtLXB4TGwxeGVzM2VYRmJaQUExX243dzRITmdlRlJUTHd5R3pDSjc5MFFKWGdnbUNBRmZtSTBubm1uSnpLakcyTzNJa0dMUXNLRzBKMDdTZ1NJdGc0cnpoX0NzS1UxbDZFWVl0MDJ2S3FJMUxGQlh1b3VfdHFXZjlOV0luTlViYUR2QmVJVkF0RHgyc3NEbHdtZXBzTXA4QXlESHkyXzNZ?oc=5",
+          "at": "2026-12-09T17:56:41.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Shedeur Sanders wins AFC offensive player of the week award in first start after Deshaun Watson's season-ending injury",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/shedeur-sanders-wins-afc-offensive-player-of-the-week-award-in-first-start-after-deshaun-watsons-season-ending-injury-173756688.html",
-          "at": "2026-12-09T17:37:56.000Z"
+          "title": "Dan Quinn: “I’d love to see us improve upon third down”",
+          "url": "https://sports.yahoo.com/nfl/articles/dan-quinn-d-love-see-180155144.html",
+          "at": "2026-12-09T18:01:55.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Commanders' Jayden Daniels to Practice on Limited Basis This Week After Ankle Injury - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPRGRaVHBHUU8zNEN5UHpfUkRDRU9PRkkyTlJ3NEc0dl9kbndjQzU1bU9NQ3dnMkZHUjIxRGZkUFZMZ2RtTW0wbXAzYkc3eUw4X0F3aGtTWTRKWkN6UW4zamktMGh4OUdLejlTSURNZVFLallJdmJpTlZHUjVXZFBOVEhUTnB6cXd4ZVAxdmd2UVFLZHo0XzBkODhsT3NoTTJXRUE?oc=5",
+          "at": "2026-12-09T18:11:00.000Z"
         }
       ],
       "searchHints": [
-        "Deshaun Watson press conference",
-        "Deshaun Watson injury",
-        "Deshaun Watson locker room"
+        "Jayden Daniels press conference",
+        "Jayden Daniels injury",
+        "Jayden Daniels locker room"
       ]
     }
   ]
