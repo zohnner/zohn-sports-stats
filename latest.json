@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T17:10:54.682Z",
+  "ranAt": "2026-12-09T17:30:55.616Z",
   "dryRun": false,
-  "itemCount": 651,
+  "itemCount": 649,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,95 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|injury|2026-12-09",
-      "firedAt": "2026-12-09T17:10:54.682Z",
+      "id": "daniel-jones|injury|2026-12-09",
+      "firedAt": "2026-12-09T17:30:55.616Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Daniel Jones",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "texans depth chart",
+      "headline": "Falcons | Dalton and/or Daniel Jones ‘likely the rest of the way’ with Penix headed to IR - Fantasy Guru",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T16:48:50.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-09T17:15:09.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Texans OT Calls Out Steelers' T.J. Watt After Loss: 'I Own Buddy' - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPNDJpWTRIVEtYYzhYRnpNZFE3R05xTzZKLTI5SmR5QUhwUTlEQVFRNzVjWHk5Ni1IR1NZRHJ5ZmEyYVI2Q2NYLWpHeGt4SGpaTld5M2FtcEJQM2h6dERCbFdJd0NYX1A5Z1hfelRvbGdyTnhiWDMzeXUyanJZSWZzRGFjMTlrOHVCNnNhQ3c2Q24zODNpY0NSYVl1T2xIaDhO?oc=5",
-          "at": "2026-12-09T16:48:50.000Z"
+          "title": "Falcons | Dalton and/or Daniel Jones ‘likely the rest of the way’ with Penix headed to IR - Fantasy Guru",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxONi0xQ0REX2hhTUNkS2RtUWNGSnVfRzlhTEl1M1ktbUFxYUVINUdrYS16MHdlblFMUlpPcXdsbE11RHphRFVHalVVQndJVUtPSzJ2dDJBQ3NTa2VCbE9wbUFvQkNzTGdzM3JEbU9IMzdjbkpRNVRhdFpNTXBCVGJQajUzcWltd3dvdkFabUk2QmdqaE01c1FYaXhMdlRKZWVXZ09DY0hSZm9GTi1mM0xHS0RxSQ?oc=5",
+          "at": "2026-12-09T17:15:09.000Z"
         },
         {
-          "family": "trends",
-          "title": "texans depth chart",
-          "url": "https://www.si.com/nfl/texans/onsi/texans-sign-another-lb-to-53-man-roster-to-alleviate-depth-concerns",
-          "at": "2026-12-09T16:50:00.000Z"
+          "family": "yahoo",
+          "title": "Michael Penix Jr. injury update as Falcons QB's season may be over",
+          "url": "https://sports.yahoo.com/nfl/articles/michael-penix-jr-injury-falcons-172035703.html",
+          "at": "2026-12-09T17:20:35.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Daniel Jones’ Falcons role revealed following Michael Penix Jr. injury - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNSGtWbXh3dWxkelVQRnZRT09Ib1F5dDNyb1oxTnFiNEF6NGU5TUxkVWRnaGZacnRnR054azZ0al9lNFRPTV92SHNkaGdPQ3dRRUUtUDlhX1pxVnY0UEJ6b295akkxUmxkV1pEUGFwTlBXbm5qcFpiakp3Mjdtc0I0dk5URHJSWF9wa2FoUDZtTWVOUFB3UWdtTmVxd1c3OTl2OEZpcXZhdHU5QnBo?oc=5",
+          "at": "2026-12-09T17:23:32.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers injury",
-        "Pittsburgh Steelers locker room"
+        "Daniel Jones press conference",
+        "Daniel Jones injury",
+        "Daniel Jones locker room"
+      ]
+    },
+    {
+      "id": "shedeur-sanders|injury|2026-12-09",
+      "firedAt": "2026-12-09T17:30:55.616Z",
+      "update": false,
+      "entity": {
+        "name": "Shedeur Sanders",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Shedeur Sanders named the AFC offensive player of the week",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-09T17:07:08.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Shedeur Sanders named the AFC offensive player of the week",
+          "url": "https://sports.yahoo.com/nfl/articles/shedeur-sanders-named-afc-offensive-170708994.html",
+          "at": "2026-12-09T17:07:08.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Shedeur Sanders Press Conference: December 9th, 2026 - Cleveland Browns",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNVlkyTEZDS1hyRkkzOEVBWm4zQzhlbnJSTGlNcXBjXzZpRUp2RWIyV0R6cWRPZ2t1b0N4RDAwdW03dXpadk5xNXJqZEgyODAwYnR4YnhObUp4NGJPRTdTWl8zTE44d3FRUVkzZnh1eEJjZUhDazQ0UXJueE5jYU1weWpVN0FXLWFvU3JhX2d1UzhWUQ?oc=5",
+          "at": "2026-12-09T17:22:16.000Z"
+        }
+      ],
+      "searchHints": [
+        "Shedeur Sanders press conference",
+        "Shedeur Sanders injury",
+        "Shedeur Sanders locker room"
       ]
     }
   ]
