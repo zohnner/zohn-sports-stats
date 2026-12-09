@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T19:50:58.825Z",
+  "ranAt": "2026-12-09T20:40:54.389Z",
   "dryRun": false,
-  "itemCount": 640,
+  "itemCount": 646,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|remarks|2026-12-09",
-      "firedAt": "2026-12-09T19:50:58.825Z",
+      "id": "arch-manning|fired|2026-12-09",
+      "firedAt": "2026-12-09T20:40:54.389Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
+        "name": "Arch Manning",
         "kind": "qb",
-        "sport": "nfl",
+        "sport": "ncaaf",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Browns' Shedeur Sanders, always confident, says Todd Monken's belief 'helpful'",
+      "event": "fired",
+      "headline": "Colin Cowherd PREDICTS full CFP bracket, Georgia, Notre Dame, Miami, Texas | THE HERD",
       "sourceFamilies": [
-        "espn",
+        "google_news",
         "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T19:43:41.000Z",
+      "firstSeenAt": "2026-12-09T20:11:36.000Z",
       "score": 28,
       "showUploads": [
         {
           "show": "The Herd with Colin Cowherd",
-          "title": "Shedeur Sanders is playoff bound!?",
-          "url": "https://www.youtube.com/shorts/LILsKLkOGgQ",
+          "title": "Colin Cowherd PREDICTS full CFP bracket, Georgia, Notre Dame, Miami, Texas | THE HERD",
+          "url": "https://www.youtube.com/watch?v=l4rEsJb_Yd0",
           "fullShow": false,
-          "namesEntity": true
+          "namesEntity": false
         }
       ],
       "sources": [
         {
           "family": "shows",
-          "title": "Shedeur Sanders is playoff bound!?",
-          "url": "https://www.youtube.com/shorts/LILsKLkOGgQ",
-          "at": "2026-12-09T19:43:41.000Z"
+          "title": "Colin Cowherd PREDICTS full CFP bracket, Georgia, Notre Dame, Miami, Texas | THE HERD",
+          "url": "https://www.youtube.com/watch?v=l4rEsJb_Yd0",
+          "at": "2026-12-09T20:11:36.000Z"
         },
         {
-          "family": "espn",
-          "title": "Browns' Shedeur Sanders, always confident, says Todd Monken's belief 'helpful'",
-          "url": "https://www.espn.com/nfl/story/_/id/50734003/browns-sanders-always-confident-says-monken-belief-helpful",
-          "at": "2026-12-09T19:49:23.000Z"
+          "family": "google_news",
+          "title": "Arch Manning, Steve Sarkisian & Texas Longhorns Respond to SEC Championship LOSS vs. Georgia - Fanatics View",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZ2xadUdWd3FIdGtGNVNLMG01VERGbWZ2MG9oYWNzV0FOcmRsdDE0cWp1dFRzRVZkUEM1M2pYVTlJandFc0lJU1NBYThmQVNhRGNZSlhoN2xLN1Z2ckhDWmhsZmw1QTRVNDRvdnVJelM1djlKSWowVE1JbDJjWVB1Y3NZUDZ3RjVBYndHenhoT1J3a1dFa05aWlRBcU11TmlKQkJLMzhpSGk0S1ZWWkRpYnRQeVpHM3haa1VMaWVFNU8?oc=5",
+          "at": "2026-12-09T20:32:07.000Z"
         }
       ],
       "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders remarks",
-        "Shedeur Sanders locker room"
+        "Arch Manning press conference",
+        "Arch Manning fired",
+        "Arch Manning locker room"
       ]
     }
   ]
