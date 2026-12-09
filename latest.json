@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T12:10:58.661Z",
+  "ranAt": "2026-12-09T12:20:54.363Z",
   "dryRun": false,
-  "itemCount": 585,
+  "itemCount": 592,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "kawhi-leonard|injury|2026-12-09",
-      "firedAt": "2026-12-09T12:10:58.661Z",
+      "id": "new-england-patriots|remarks|2026-12-09",
+      "firedAt": "2026-12-09T12:20:54.363Z",
       "update": false,
       "entity": {
-        "name": "Kawhi Leonard",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Kawhi Leonard Delivers 'Very Frustrating' Verdict on Raptors Injury Return Timeline - Sportskeeda",
+      "event": "remarks",
+      "headline": "“I Backed Off”: Ex-Bills Player Says Team Rejected His Offer To Help Josh Allen & Co. After Loss to Patriots - شبكة تواصل الإخبارية",
       "sourceFamilies": [
-        "espn",
+        "cbs",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T12:02:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-09T11:51:32.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Kawhi Leonard Delivers 'Very Frustrating' Verdict on Raptors Injury Return Timeline - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQd000OUg1c2paNjFmc3R5LTdzbmZyMU5sWkI2YUx6bW9XaTh4OEFXMTh6X1ZocGZXcmpYSUF3MjgxbDN3RVJfT1NzbXFzNlJVRmpjMEtaTlB6cFNwV21EUjVaQ18zV3ZySFZEb0RmQlhzU09HRFMxakpDWTg1R2xoeF9tWjljOWtiTVFIc0Y5NFZ6Y0g3U0Q5UzlySjBoS1Jsb3ozb0REb2czdnVxRy12LWR2MGpBSXNsc3drTy1Tcw?oc=5",
-          "at": "2026-12-09T12:02:00.000Z"
+          "title": "“I Backed Off”: Ex-Bills Player Says Team Rejected His Offer To Help Josh Allen & Co. After Loss to Patriots - شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE1TTExBbFdGenZISDB3UHBTblJ3YlN6dF90dXlBbDFrdm1DVHJWV2Y2WUVhalNhbC13VlAzUVNPLUg4cmFXam5nMVJpT1lGMml1bHRB?oc=5",
+          "at": "2026-12-09T11:51:32.000Z"
         },
         {
-          "family": "espn",
-          "title": "Raptors' Kawhi Leonard (knee) says not playing is 'frustrating'",
-          "url": "https://www.espn.com/nba/story/_/id/50727843/raptors-kawhi-leonard-knee-says-not-playing-frustrating",
-          "at": "2026-12-09T12:09:36.000Z"
+          "family": "google_news",
+          "title": "“Numbers Don’t Lie”: Patriots Legend Claps Back at Fired FOX Analyst for Undermining Rodney Harrison’s Career After HOF Snub - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxNMjNnTHVIUjdZckswekJGU196SUZ4bFNlT0VvYUkzNWNkd2xkbTJSMWptLUo2Qng0a1FIWmZaenVONi0zNElBZ0FaRlk2dl84bFdhLWwyYmZaNlJmTDZPbGV6Rlp0OTdVR2U0aTNuQVZhZXd2MDNNWWFPTUpsMXR1LUpCUTVyZk43dUNyaVJyNzBpZTNnNXJoeWpHVFdfY3NwRU5UWHJENVYyNWg1U1BxYWpkLXpNV1JPSmp1U2ZNQ0lrdVA1ZFFPVHcxRWJTWFBNbkhfRThRam1yaHdrSzBGWmk0OWJxbm9XU3daUU1NelZCOV83ZVN0RlhNb2RBdUNv?oc=5",
+          "at": "2026-12-09T12:00:00.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "AFC playoff picture: Ranking wild card contenders as Patriots earn statement win, Texans tumble",
+          "url": "https://www.cbssports.com/nfl/news/afc-playoff-picture-ranking-wild-card-contenders-patriots-texans-steelers/",
+          "at": "2026-12-09T12:16:09.000Z"
         }
       ],
       "searchHints": [
-        "Kawhi Leonard press conference",
-        "Kawhi Leonard injury",
-        "Kawhi Leonard locker room"
+        "New England Patriots press conference",
+        "New England Patriots remarks",
+        "New England Patriots locker room"
       ]
     }
   ]
