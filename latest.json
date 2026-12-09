@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-09T01:00:53.414Z",
+  "ranAt": "2026-12-09T03:20:56.277Z",
   "dryRun": false,
-  "itemCount": 613,
+  "itemCount": 587,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "seattle-seahawks|signed|2026-12-08",
-      "firedAt": "2026-12-09T01:00:53.414Z",
+      "id": "kawhi-leonard|injury|2026-12-08",
+      "firedAt": "2026-12-09T03:20:56.277Z",
       "update": false,
       "entity": {
-        "name": "Seattle Seahawks",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "SEA",
+        "name": "Kawhi Leonard",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "signed",
-      "headline": "Grade the Signing: Seahawks Add Joe Mixon to Practice Squad - Sports Illustrated",
+      "event": "injury",
+      "headline": "Kawhi Leonard Says It's 'Very Frustrating' to Miss Raptors Games, Addresses Injury Return Timeline - Bleacher Report",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-09T00:47:08.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-09T03:08:11.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Grade the Signing: Seahawks Add Joe Mixon to Practice Squad - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQV2w2MFlyQUxJYVdJMVlXb1M1WExRb3pqYkUzVURtZVhvWU5SMlM2VTRpZHFRbmNOLTZBMjdCSU9LVTc2S0lLUURRWk9IQml6elVydWdXZVAwVlg5RFBoLVBlRXJRM2llajdDd043TTI1ajZzcENyenppay03THh4eGM1Tk9IQkZVMVpTWDBFSmF6cUh1QzBz?oc=5",
-          "at": "2026-12-09T00:47:08.000Z"
+          "title": "Kawhi Leonard Says It's 'Very Frustrating' to Miss Raptors Games, Addresses Injury Return Timeline - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNcElfZWRVUXVET0x6R2FlQWxsRmFSZnBZY0wyQnR0UkZ6VF9xSzJmcS1XSTJtLTdaXzI0cmNIRmhXWGlWdlRhRTBhZWZVNjNPajZiek9UXy00YUdQNWdjazdodzA4YURqaW52Zm5RenVmdDl6QWlBME1vcjFJeWhBWmdybkVDZ29mOTRNRXg0Q1c3RHNtaDVnUGhxaU1vTHMxYm83dzRCQlZObEVTNFB0bzdLb1R4WHAwQzd5a3FfQUpXZndVaFdXSEQzaWVoeUdkb3c?oc=5",
+          "at": "2026-12-09T03:08:11.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Seahawks reportedly signing former Pro Bowl RB Joe Mixon to practice squad",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/seahawks-reportedly-signing-former-pro-bowl-rb-joe-mixon-to-practice-squad-004901198.html",
-          "at": "2026-12-09T00:49:01.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Seahawks Signing 2-Time Pro Bowl RB After Price Injury Blow - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORXFoOE0xMVFzcjJKYi1PU2ZOSWlYZGw5dUZPOTFqN3g3RGFrcXpCVFVHeUJYVXRvdjRubUI2dFg4Skg0d1FscVZSUjBjSVJnVlBKSG4zWG1lMW12aDBTbXVtdy1DbEI0RVducjhXZTBzVmRfbTJYM2ROVXZiSFdwM3pqWlEzSVJJSklhUTFKUQ?oc=5",
-          "at": "2026-12-09T00:54:00.000Z"
+          "family": "espn",
+          "title": "Raptors' Kawhi Leonard (knee) says not playing is 'frustrating'",
+          "url": "https://www.espn.com/nba/story/_/id/50727843/raptors-kawhi-leonard-knee-says-not-playing-frustrating",
+          "at": "2026-12-09T03:13:32.000Z"
         }
       ],
       "searchHints": [
-        "Seattle Seahawks press conference",
-        "Seattle Seahawks signed",
-        "Seattle Seahawks locker room"
+        "Kawhi Leonard press conference",
+        "Kawhi Leonard injury",
+        "Kawhi Leonard locker room"
       ]
     }
   ]
