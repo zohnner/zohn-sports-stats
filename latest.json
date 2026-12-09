@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-08T23:40:55.686Z",
+  "ranAt": "2026-12-09T01:00:53.414Z",
   "dryRun": false,
-  "itemCount": 600,
+  "itemCount": 613,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,54 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-08",
-      "firedAt": "2026-12-08T23:40:55.686Z",
+      "id": "seattle-seahawks|signed|2026-12-08",
+      "firedAt": "2026-12-09T01:00:53.414Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
+        "name": "Seattle Seahawks",
         "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "SEA",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Dallas Cowboys Announce Brutal Season-Ending Injury Update - Yardbarker",
+      "event": "signed",
+      "headline": "Grade the Signing: Seahawks Add Joe Mixon to Practice Squad - Sports Illustrated",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-08T23:19:19.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Steelers DT Cam Heyward: Mike Tomlin Won’t Be Lured by Cowboys…or Michigan | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=imTSNvFzzRc",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-09T00:47:08.000Z",
+      "score": 18,
+      "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Dallas Cowboys Announce Brutal Season-Ending Injury Update - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNTGYxNHJ1d3l1dGQzTHVKRWV6Z181dzhlUEl3M2Z2OU9TMDBCSkFNckQyblJkclRnTHh5MXpIRnM0NWlSUXI4TTVVaHhWSVN1cEstaVQ3YVdBT2lhc1dOcUkwR3J5ZWZlWW5xU3RkNDhKcGFkZUJMQklnLXAxYTBoR1drdE1qN0htR2lDYm5TaHpFV0Ffa2tQdXJkRWN6VUhOUVotUGlUMTZKMDItMVdCVmExNlctT2M?oc=5",
-          "at": "2026-12-08T23:19:19.000Z"
+          "title": "Grade the Signing: Seahawks Add Joe Mixon to Practice Squad - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQV2w2MFlyQUxJYVdJMVlXb1M1WExRb3pqYkUzVURtZVhvWU5SMlM2VTRpZHFRbmNOLTZBMjdCSU9LVTc2S0lLUURRWk9IQml6elVydWdXZVAwVlg5RFBoLVBlRXJRM2llajdDd043TTI1ajZzcENyenppay03THh4eGM1Tk9IQkZVMVpTWDBFSmF6cUh1QzBz?oc=5",
+          "at": "2026-12-09T00:47:08.000Z"
         },
         {
-          "family": "shows",
-          "title": "Steelers DT Cam Heyward: Mike Tomlin Won’t Be Lured by Cowboys…or Michigan | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=imTSNvFzzRc",
-          "at": "2026-12-08T23:30:01.000Z"
+          "family": "yahoo",
+          "title": "Seahawks reportedly signing former Pro Bowl RB Joe Mixon to practice squad",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/seahawks-reportedly-signing-former-pro-bowl-rb-joe-mixon-to-practice-squad-004901198.html",
+          "at": "2026-12-09T00:49:01.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Seahawks Signing 2-Time Pro Bowl RB After Price Injury Blow - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxORXFoOE0xMVFzcjJKYi1PU2ZOSWlYZGw5dUZPOTFqN3g3RGFrcXpCVFVHeUJYVXRvdjRubUI2dFg4Skg0d1FscVZSUjBjSVJnVlBKSG4zWG1lMW12aDBTbXVtdy1DbEI0RVducjhXZTBzVmRfbTJYM2ROVXZiSFdwM3pqWlEzSVJJSklhUTFKUQ?oc=5",
+          "at": "2026-12-09T00:54:00.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
+        "Seattle Seahawks press conference",
+        "Seattle Seahawks signed",
+        "Seattle Seahawks locker room"
       ]
     }
   ]
