@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-07",
-  "gamesCounted": 340,
+  "throughDate": "2026-12-08",
+  "gamesCounted": 342,
   "source": "balldontlie",
   "sections": [
     {
@@ -14,7 +14,7 @@
         },
         {
           "name": "Boston Celtics",
-          "record": "15-8"
+          "record": "16-8"
         },
         {
           "name": "New York Knicks",
@@ -59,12 +59,12 @@
       "name": "Eastern Conference — Southeast",
       "teams": [
         {
-          "name": "Atlanta Hawks",
+          "name": "Miami Heat",
           "record": "14-8"
         },
         {
-          "name": "Miami Heat",
-          "record": "14-8"
+          "name": "Atlanta Hawks",
+          "record": "14-9"
         },
         {
           "name": "Orlando Magic",
@@ -135,7 +135,7 @@
       "teams": [
         {
           "name": "San Antonio Spurs",
-          "record": "19-5"
+          "record": "20-5"
         },
         {
           "name": "Houston Rockets",
@@ -143,7 +143,7 @@
         },
         {
           "name": "Memphis Grizzlies",
-          "record": "16-8"
+          "record": "16-9"
         },
         {
           "name": "Dallas Mavericks",
