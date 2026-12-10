@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T17:10:54.700Z",
+  "ranAt": "2026-12-10T19:50:56.317Z",
   "dryRun": false,
-  "itemCount": 660,
+  "itemCount": 619,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-10",
-      "firedAt": "2026-12-10T17:10:54.700Z",
+      "id": "victor-wembanyama|injury|2026-12-10",
+      "firedAt": "2026-12-10T19:50:56.317Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Victor Wembanyama",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "NBA trade rumors: Could Pacers take calls for Pascal Siakam? Plus more Anthony Davis, Domantas Sabonis chatter - CBS Sports",
+      "event": "injury",
+      "headline": "Spurs Receive Key Victor Wembanyama, Dylan Harper Injury News Before NBA Cup Championship vs. Celtics - Yardbarker",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T17:02:00.000Z",
+      "firstSeenAt": "2026-12-10T19:23:21.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "NBA trade rumors: Could Pacers take calls for Pascal Siakam? Plus more Anthony Davis, Domantas Sabonis chatter - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRDZTN0ZBV01ENVM3ZE44d2doVThSQzdaMmN2dThKRFp1NDJzbmlXWnNOTThmNURkd2RKNjNKeVZJTGNDMEVNZTFQRkZUYXZXenBXZld5VTN0bE52UUF2YmNGaG9Cd3k4cGROcGJ5RndzbjZ1YVowbzM4M2NWNTVISFl3M0pNOVdleHRZZXg5b0pFblI1R1paMWVMbUZGQ214d2dPSGp6cW5pck1iMnc?oc=5",
-          "at": "2026-12-10T17:02:00.000Z"
+          "title": "Spurs Receive Key Victor Wembanyama, Dylan Harper Injury News Before NBA Cup Championship vs. Celtics - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZFRqcUZfVWtrV0s3TkhoSF8tWmJ2NUVlZm1ZdjJ6Z0JFaWNvZjF5dmxvT1RVa0xIZW9RUjZwdkRYWE42VE96OWZJdUtxem83b3JWcHFHUVJpVTBqakM0ZkZtOW1BWjJGOFJQT0VKdUVkWTJWZ1ZaUTh1WjVreXdHV1dORVE2eTdUdWNTcWEtNkMyalNDQmNZYWtvV0FwRjJrQzNORDQ5eFVJSF9wVmFYLUN6MHNfNEJoM184WHpPaC0zUkZSS1VzZmtaWDEyblJFSWE5UUVnekFiRDlBUTByUTVSSE5KMFdNaTh4ajNB?oc=5",
+          "at": "2026-12-10T19:23:21.000Z"
         },
         {
-          "family": "cbs",
-          "title": "NBA trade rumors: Could Pacers take calls for Pascal Siakam? Plus more Anthony Davis, Domantas Sabonis chatter",
-          "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-pacers-pascal-siakam-plus-anthony-davis-domantas-sabonis/",
-          "at": "2026-12-10T17:06:49.000Z"
+          "family": "yahoo",
+          "title": "Victor Wembanyama, Dylan Harper questionable for NBA Cup final vs. Celtics",
+          "url": "https://sports.yahoo.com/nba/articles/victor-wembanyama-dylan-harper-questionable-193346873.html",
+          "at": "2026-12-10T19:33:46.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama injury",
+        "Victor Wembanyama locker room"
       ]
     }
   ]
