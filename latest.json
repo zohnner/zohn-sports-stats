@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T01:20:57.999Z",
+  "ranAt": "2026-12-10T11:20:57.126Z",
   "dryRun": false,
-  "itemCount": 590,
+  "itemCount": 580,
   "watching": 65,
   "health": [
     {
@@ -175,105 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "josh-allen|fired|2026-12-09",
-      "firedAt": "2026-12-10T01:20:57.999Z",
+      "id": "minnesota-vikings|injury|2026-12-10",
+      "firedAt": "2026-12-10T11:20:57.126Z",
       "update": false,
       "entity": {
-        "name": "Josh Allen",
-        "kind": "qb",
+        "name": "Minnesota Vikings",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "MIN",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Micah Hyde backs Josh Allen, dismisses collapse talk as Bills sit 10-2 atop AFC - WRGB",
+      "event": "injury",
+      "headline": "How Vikings unlocked Hockenson even before Cousins arrived",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T00:58:04.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "NFL Network’s Kurt Warner Talks Cowboys, Bills, 49ers & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=bKvt4DSb_3U",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-10T11:00:01.000Z",
+      "score": 17,
+      "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Micah Hyde backs Josh Allen, dismisses collapse talk as Bills sit 10-2 atop AFC - WRGB",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZkRlMk5lc0YwNDhXajByS19wQnB4b3YzckU1U2kwRUFuRlNqVDZ4My1nYzU3Wk5nN0NNZ1Ryc0lqY09jNmI5RUdiTksxOWxQQnY4anpIZ29OY0JLc2hGbk1ucXNIVm0xY05lOFBNUjQ2b3JsWlp5YnBsbDc1YndiWTI3b0p0X0JCLURPWno2M2dOdDV0M0hkMm5DTWNlOVZ3SHN3N2R3Tk9PNDk5TDBxcWJDQWs?oc=5",
-          "at": "2026-12-10T00:58:04.000Z"
+          "family": "espn",
+          "title": "How Vikings unlocked Hockenson even before Cousins arrived",
+          "url": "https://www.espn.com/nfl/story/_/id/50731339/vikings-tj-hockenson-kirk-cousins-free-agency",
+          "at": "2026-12-10T11:00:01.000Z"
         },
         {
-          "family": "shows",
-          "title": "NFL Network’s Kurt Warner Talks Cowboys, Bills, 49ers & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=bKvt4DSb_3U",
-          "at": "2026-12-10T01:00:01.000Z"
+          "family": "google_news",
+          "title": "Callahan: Christian Gonzalez must live up to mega Patriots contract vs. Vikings - Boston Herald",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORWFQRTk0RFBlYmZtOE94R1dJWW5sd1NUdEtwTzNpOGJDME95UkFzVFhZa2JobzF2Ym1QTEpHZXRqQTA4eU1VUVoxdVpnM3NZSERYUWUzSUhNYWE1RDEtM0NZSXNYclJfeXVWZGE0dXU4TG11MHUyZjJ6cW5UOVlqSUh4bU9femJ4QXpVSXdhcXZMUWd6enJTQ3JzRTlYRFpnU0lmQzRlLUlVb2xaWjJxNWVB?oc=5",
+          "at": "2026-12-10T11:15:42.000Z"
         }
       ],
       "searchHints": [
-        "Josh Allen press conference",
-        "Josh Allen fired",
-        "Josh Allen locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings injury",
+        "Minnesota Vikings locker room"
       ]
     },
     {
-      "id": "buffalo-bills|fired|2026-12-09",
-      "firedAt": "2026-12-10T01:20:57.999Z",
+      "id": "new-england-patriots|injury|2026-12-10",
+      "firedAt": "2026-12-10T11:20:57.126Z",
       "update": false,
       "entity": {
-        "name": "Buffalo Bills",
+        "name": "New England Patriots",
         "kind": "team",
         "sport": "nfl",
-        "team": "BUF",
+        "team": "NE",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Micah Hyde backs Josh Allen, dismisses collapse talk as Bills sit 10-2 atop AFC - WRGB",
+      "event": "injury",
+      "headline": "Bad luck or sign of things to come? A.J. Brown's first six months with Patriots",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T00:58:04.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "NFL Network’s Kurt Warner Talks Cowboys, Bills, 49ers & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=bKvt4DSb_3U",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-10T11:00:20.000Z",
+      "score": 17,
+      "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Micah Hyde backs Josh Allen, dismisses collapse talk as Bills sit 10-2 atop AFC - WRGB",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNZkRlMk5lc0YwNDhXajByS19wQnB4b3YzckU1U2kwRUFuRlNqVDZ4My1nYzU3Wk5nN0NNZ1Ryc0lqY09jNmI5RUdiTksxOWxQQnY4anpIZ29OY0JLc2hGbk1ucXNIVm0xY05lOFBNUjQ2b3JsWlp5YnBsbDc1YndiWTI3b0p0X0JCLURPWno2M2dOdDV0M0hkMm5DTWNlOVZ3SHN3N2R3Tk9PNDk5TDBxcWJDQWs?oc=5",
-          "at": "2026-12-10T00:58:04.000Z"
+          "family": "espn",
+          "title": "Bad luck or sign of things to come? A.J. Brown's first six months with Patriots",
+          "url": "https://www.espn.com/nfl/story/_/id/50726456/new-england-patriots-aj-brown-injury-return",
+          "at": "2026-12-10T11:00:20.000Z"
         },
         {
-          "family": "shows",
-          "title": "NFL Network’s Kurt Warner Talks Cowboys, Bills, 49ers & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=bKvt4DSb_3U",
-          "at": "2026-12-10T01:00:01.000Z"
+          "family": "google_news",
+          "title": "Callahan: Christian Gonzalez must live up to mega Patriots contract vs. Vikings - Boston Herald",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORWFQRTk0RFBlYmZtOE94R1dJWW5sd1NUdEtwTzNpOGJDME95UkFzVFhZa2JobzF2Ym1QTEpHZXRqQTA4eU1VUVoxdVpnM3NZSERYUWUzSUhNYWE1RDEtM0NZSXNYclJfeXVWZGE0dXU4TG11MHUyZjJ6cW5UOVlqSUh4bU9femJ4QXpVSXdhcXZMUWd6enJTQ3JzRTlYRFpnU0lmQzRlLUlVb2xaWjJxNWVB?oc=5",
+          "at": "2026-12-10T11:15:42.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills fired",
-        "Buffalo Bills locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
