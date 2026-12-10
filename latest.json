@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T20:10:54.977Z",
+  "ranAt": "2026-12-10T21:00:55.010Z",
   "dryRun": false,
-  "itemCount": 656,
+  "itemCount": 670,
   "watching": 65,
   "health": [
     {
@@ -175,60 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|remarks|2026-12-10",
-      "firedAt": "2026-12-10T20:10:54.977Z",
+      "id": "cade-cunningham|injury|2026-12-10",
+      "firedAt": "2026-12-10T21:00:55.010Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Cade Cunningham",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Aaron Rodgers accused of dumping borrowed SUV in hasty Pittsburgh exit - East Bay Times",
+      "event": "injury",
+      "headline": "Pistons news: Cade Cunningham's knee injury set to keep him out for at least a couple more weeks - ClutchPoints",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T19:54:33.000Z",
-      "score": 29,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-10T20:35:24.000Z",
+      "score": 24,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
-          "at": "2026-12-10T19:54:33.000Z"
+          "family": "google_news",
+          "title": "Pistons news: Cade Cunningham's knee injury set to keep him out for at least a couple more weeks - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWnh3Z2g4RDk5d1VUekI2QXd0bGQ4aDQ1eWIwbnk4SEtTRHh1SFF2YXFDOUxGUW5idWY5TjJKNHhNRVRQSHRPbndjcVR3SGxpSGgyUVUtbldINFBBMU0yV3ZrT0xXazVMT3laTUZrY0c3dHJ0Qk1PU2tuYUlGUlBaZ2xyenBYQmktejhPM2gyUVZNMC1kZmtFeG0ydkppTk5XUG1rc3ZUSjZjaS1CMm0tMkZpODhNTUJYSVRQd1pSOU0tTWR1WHFSYTZvNVBHLW16?oc=5",
+          "at": "2026-12-10T20:35:24.000Z"
         },
         {
           "family": "google_news",
-          "title": "Aaron Rodgers accused of dumping borrowed SUV in hasty Pittsburgh exit - East Bay Times",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5TWlZNX1FjMnNzdjVYVUtPbmdZSDNwUkJqNlN1XzVkd0ZTUDMzOGI3WHJLSmJLUEk0WDZhQjlHRjlXRm1zaVhXZ0pNcnQ5VTlyMXBjQmtidVlmc3RDOC1QMmQwVElOUDFVOFhFS0RValZVcUlRcnVma2sySi1uUdIBgwFBVV95cUxQX0s3djVSTm5CanhuLXpFNFQzbmtPUXROdWN6TVhBSmhEZEc2XzExM1RRMW5Lcm5QWWdTTUcwZ2JFNG8yckJ2c3JvUHR1Y2t5NDFfSjZjU2tYUmt2cEhmQUtoRXBiMlRyZkFXeG5vMXhMYzgxVm16bnc3N2ItOGRCN2RrWQ?oc=5",
-          "at": "2026-12-10T19:57:04.000Z"
+          "title": "Cade Cunningham injury update reveals recovery timeline - TalkBasket.net",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOS3ZDYWFUdVIzWFRIc0Q2Q1ZXQ3hObS1wVENSVW9BMXZCanZTT05fcENGczFNdXpqQ2RmWE1VRjJYVlJBSGFzNk1WM1lzUWs1QzRSRjNDS19MNGJGS2d3b2hHV3dCZjFjNU83RWVRYXIwc0QyY2M4cXQ2ck5uNWIzaGc2Ni1hZjRqZHBNQzhuQVVLaHM?oc=5",
+          "at": "2026-12-10T20:49:21.000Z"
         },
         {
           "family": "google_news",
-          "title": "Dianna Russini Rips Into Aaron Rodgers, Tells Him to ‘Go Away’ - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZmhlUzhmRFpMWllPVFVQOUhKR0ZuOElrU0I2YktJWE4zZm85bklmSDl5YVNCYVlqYmxvcmV6QUpWVEVKVzFBWm9nYlpRZUJXNUdjUlZjSTFvN1FYdk8za2dtaHpoNVlHbnpCbzExWkhXbUFrSHVleGNtbjM1QU5JRHFFdGV5ZnJ4WGdlUQ?oc=5",
-          "at": "2026-12-10T20:09:28.000Z"
+          "title": "Pistons Get New Cade Cunningham Injury Timeline - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdHZvQ21JQ08zU3JmcmxDTDlWRkN0NjlQVHR2TWhSTGVwWmNPNjVzZ1M2dXVyQ1NVSzVod21abWFuYzNjZXZ4VTlYTFVZb1Q1UHRxZ2tsbFNFWnpQMlRpUnQzd19NSmotYm5QdUVxU2tDWXZhSEJicUgyWDRIU3F1SmdRZnNEOXctUVduVDFCMDY2MTdJOVZZ?oc=5",
+          "at": "2026-12-10T20:56:56.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Sources: Cade Cunningham expected to miss two more weeks before knee reevaluated",
+          "url": "https://www.espn.com/nba/story/_/id/50744538/sources-pistons-cade-cunningham-set-miss-another-2-weeks",
+          "at": "2026-12-10T20:59:50.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers remarks",
-        "Aaron Rodgers locker room"
+        "Cade Cunningham press conference",
+        "Cade Cunningham injury",
+        "Cade Cunningham locker room"
       ]
     }
   ]
