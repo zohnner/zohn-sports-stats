@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T15:40:54.497Z",
+  "ranAt": "2026-12-10T17:10:54.700Z",
   "dryRun": false,
-  "itemCount": 634,
+  "itemCount": 660,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "bill-belichick|remarks|2026-12-10",
-      "firedAt": "2026-12-10T15:40:54.497Z",
+      "id": "anthony-davis|trade|2026-12-10",
+      "firedAt": "2026-12-10T17:10:54.700Z",
       "update": false,
       "entity": {
-        "name": "Bill Belichick",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UNC",
-        "teamId": 153
+        "name": "Anthony Davis",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
       },
-      "event": "remarks",
-      "headline": "\"Got Too Much Control\": NFL Legend James Harrison Calls Out Jerry Jones Amid Latest Bill Belichick Return Rumors - EssentiallySports",
+      "event": "trade",
+      "headline": "NBA trade rumors: Could Pacers take calls for Pascal Siakam? Plus more Anthony Davis, Domantas Sabonis chatter - CBS Sports",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T15:17:00.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-10T17:02:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "\"Got Too Much Control\": NFL Legend James Harrison Calls Out Jerry Jones Amid Latest Bill Belichick Return Rumors - EssentiallySports",
-          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNMUJQQTltdGUyVGQzZGZ4Snp4dGFoMkFBX1pFNktGZ0ZJLW0ybW1IYnRPU3NaajhsVE9oUGVyczhtdXZEeS00LUFKbUUxWDlKdEpSR0RTUFpXaTR2MjJJZnQxN0lTZXFnOEZFcmdXWnBpMjFwNGRITXVaM1VjQTY1Vk43ajRLNHdsdnpsdXBod1JmZGdETWphVUx3aUpHTGRKQUJVYl9tbldxNXhzUVJOaHdCR2RhUG4zdkhHY2h0alg2SDJYQzBrd28zRTRuVlEyUHJuVUlhaDVHNjhDRGtJRmxDS0VJQWtkaUJod3dnY1ZObjA?oc=5",
-          "at": "2026-12-10T15:17:00.000Z"
+          "title": "NBA trade rumors: Could Pacers take calls for Pascal Siakam? Plus more Anthony Davis, Domantas Sabonis chatter - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQRDZTN0ZBV01ENVM3ZE44d2doVThSQzdaMmN2dThKRFp1NDJzbmlXWnNOTThmNURkd2RKNjNKeVZJTGNDMEVNZTFQRkZUYXZXenBXZld5VTN0bE52UUF2YmNGaG9Cd3k4cGROcGJ5RndzbjZ1YVowbzM4M2NWNTVISFl3M0pNOVdleHRZZXg5b0pFblI1R1paMWVMbUZGQ214d2dPSGp6cW5pck1iMnc?oc=5",
+          "at": "2026-12-10T17:02:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Belichick Shuts Down NFL Noise Before UNC Bowl Clash",
-          "url": "https://sports.yahoo.com/college-football/articles/belichick-shuts-down-nfl-noise-152454582.html",
-          "at": "2026-12-10T15:24:54.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Bill Belichick Is Not a Jets Fit, Jason McCourty Says, Pointing to Cowboys as Better Landing Spot - Pro Football Network",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQ1JydFM3Tmg3eS1WVkprSUx2dUNxeFN6WG5nRUZsNFZ3MGVkWjlVN3NkeFNBR09oX1o1SERNT2ZEazE4SzZkNXhYX0dJVXBlbzJDY09FeTM5ejU0TTc2NC02LXJKVjAzMG9uWGJpZVNKM3ZaaVdBOC1mdmpkSEVKUVBRS1FhYXVyNFpLWmdES2o1MmpQ?oc=5",
-          "at": "2026-12-10T15:26:33.000Z"
+          "family": "cbs",
+          "title": "NBA trade rumors: Could Pacers take calls for Pascal Siakam? Plus more Anthony Davis, Domantas Sabonis chatter",
+          "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-pacers-pascal-siakam-plus-anthony-davis-domantas-sabonis/",
+          "at": "2026-12-10T17:06:49.000Z"
         }
       ],
       "searchHints": [
-        "Bill Belichick press conference",
-        "Bill Belichick remarks",
-        "Bill Belichick locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis trade",
+        "Anthony Davis locker room"
       ]
     }
   ]
