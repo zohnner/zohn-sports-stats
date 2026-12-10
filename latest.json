@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-10T22:50:57.075Z",
+  "ranAt": "2026-12-10T23:00:56.164Z",
   "dryRun": false,
   "itemCount": 640,
   "watching": 65,
@@ -175,67 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|injury|2026-12-10",
-      "firedAt": "2026-12-10T22:50:57.075Z",
+      "id": "justin-herbert|fired|2026-12-10",
+      "firedAt": "2026-12-10T23:00:56.164Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Justin Herbert",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "TE Darnell Washington misses Steelers practice with knee injury",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T22:32:55.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "yahoo",
-          "title": "TE Darnell Washington misses Steelers practice with knee injury",
-          "url": "https://sports.yahoo.com/nfl/articles/te-darnell-washington-misses-steelers-223255844.html",
-          "at": "2026-12-10T22:32:55.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "TE Darnell Washington misses Steelers practice with knee injury - Behind the Steel Curtain",
-          "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxPcjByRF9WX08xQjRfbzlmNWdOLXlCMHJiWFB5eHVGZjVweUFmdlF0ZTMwdWZVVG52VFBNek1KY3FlaGpSS2c4b1J2Y1cxSFl4Z0w4dl82dE1nUy0wRUl5RTdKcEprTGZEQmR2Yjd5VXFEY2xhQnNNczU2Z19zRDVVaS1GNER6eEtwSDJDUzY3dWJxcVd6Ny1jZ1BWbnU4bVpsbFQ4bE5VU3A0ekJLS19GT2piWnFqR3RfWlZsVlFNamdmalYtS2gtd0FrazlRZ1JXVEZZRkJZamoyQlo3ZWh1a3Z1ZEd6TzRDaVlOR1JZZDN6YzQ2Q0sxTkp2ZFN4QUozdUxwTTlQT3JRdS11T3Nlb19n?oc=5",
-          "at": "2026-12-10T22:33:59.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Steelers Injury Report Week 14: Darnell Washington out Thursday - Steel Curtain Network",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQaUZCWHV2eFpZTTRya2ZkSFRNdGtZNFczSV9JbVJKUzhYRTltU2FQaUthaTVmeHB5VURNRi1wMUo4c1VlTW9BOTZ1REFGOWRyTmkwTldWbzFWVy1oeE5aT3JyV0pROEtRWkNsNl9Vdk9yMGFoUlNvbHE4NnhBby1BR2ZOLUoxbXdGTFVKeTYwXzVUUF9KV3BudWF4TzhGYmRYcHJiOU9pQmF0RFpUc2gxdXFfMA?oc=5",
-          "at": "2026-12-10T22:38:06.000Z"
-        }
-      ],
-      "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers injury",
-        "Pittsburgh Steelers locker room"
-      ]
-    },
-    {
-      "id": "minnesota-vikings|trade|2026-12-10",
-      "firedAt": "2026-12-10T22:50:57.075Z",
-      "update": false,
-      "entity": {
-        "name": "Minnesota Vikings",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "MIN",
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "Best Kalshi promo code CBSSPORTS55: Get $55 bonus for Vikings vs. Patriots on Thursday Night Football",
+      "event": "fired",
+      "headline": "Can a midseason change save Justin Herbert? Why Mike McDaniel's firing might fuel a QB rebound - CBS Sports",
       "sourceFamilies": [
         "cbs",
         "google_news"
@@ -243,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T22:30:28.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-10T22:44:15.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Get $55 bonus for Vikings vs. Patriots on Thursday Night Football",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-get-55-bonus-for-vikings-vs-patriots-thursday-night-football/",
-          "at": "2026-12-10T22:30:28.000Z"
+          "family": "google_news",
+          "title": "Can a midseason change save Justin Herbert? Why Mike McDaniel's firing might fuel a QB rebound - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdjloWThOUUVRZWc1cWJvazQ2Zm9jTlZaOHp0a1JwT3hxZkctQUxMVUJVNGMzdFpQUThDQjJsdkt2LUFlcTZxNGMwVDlELXQ4bVl1TDZOUkxiMzNQc0dXSmRFVllIaTVYMEtOYk5kNkhCT0NUTzNTZHpKZEZKTzN5T0hPS1BSR1BPVW1RdmdnZVVybjNnT2E2MmlibVRENkIya3psZnVRUlMwM0VfdGdGclllZw?oc=5",
+          "at": "2026-12-10T22:44:15.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Ex-Vikings QB JJ McCarthy Predicted as Part of Another Trade - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOWWZMTl9TNmtaWlJnMHgzYTMxZnRzbXFSU3lpODZTdFVMOVZZVWhvVkgxNUwyMWsxUXJ2X3hIUnprbWJNS0lwRlZBWFhET3RHcFRaQlBhdFlvTF9QN1NBM0dzd3N6VHYxd1dCcVhiMXBwNUd6a2RQc1dnVVRyRUFEVjFPVE9HVE0wc3g3Q2hvWEdualdmeXdqRHRKWVhNUlhxOHZudkVQTG8?oc=5",
-          "at": "2026-12-10T22:47:10.000Z"
+          "family": "cbs",
+          "title": "Can a midseason change save Justin Herbert? Why Mike McDaniel's firing might fuel a QB rebound",
+          "url": "https://www.cbssports.com/nfl/news/can-offensive-coordinator-save-justin-herbert-mike-mcdaniel-firing-qb-rebound/",
+          "at": "2026-12-10T22:50:58.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings trade",
-        "Minnesota Vikings locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert fired",
+        "Justin Herbert locker room"
       ]
     }
   ]
