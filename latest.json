@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T23:10:56.862Z",
+  "ranAt": "2026-12-10T23:30:54.111Z",
   "dryRun": false,
-  "itemCount": 624,
+  "itemCount": 609,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|remarks|2026-12-10",
-      "firedAt": "2026-12-10T23:10:56.862Z",
+      "id": "green-bay-packers|injury|2026-12-10",
+      "firedAt": "2026-12-10T23:30:54.111Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Green Bay Packers",
+        "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "GB",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Louis Riddick Hopes Jerry Jones Makes Concessions for Bill Belichick, Says Cowboys Would Win a Lot of Games - Pro Football Network",
+      "event": "injury",
+      "headline": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T22:42:46.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "ESPN’s Stephen A. Smith Talks Cowboys, & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=R9W2V53u4Oo",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-10T23:17:56.000Z",
+      "score": 17,
+      "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Louis Riddick Hopes Jerry Jones Makes Concessions for Bill Belichick, Says Cowboys Would Win a Lot of Games - Pro Football Network",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQjl4WlRtQlRKelJIMVlITHB3YTZBNm5IWVgtakY1N1E1amFtdW1PQmYydmxoODZZY2d6VDRpcWpIVjNVSkkyR2NFSm8tcGVnSFFWZmJnTnZIbGlVRXpFX3VNaGtjaEt1aDdUcURXUXA2c1h0N0xGMlB0WjltdzRmYVpxX2Q?oc=5",
-          "at": "2026-12-10T22:42:46.000Z"
+          "title": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc2poWEF4c3hXZXZRTG9qOWxGeE1NZl9jdGw2aXRfNll1T3k5elQwZGJ4Uk92RGFzRURkN0dNd2tCSmttTmQ5SjJ4NnZjeXQyaUJHcHp3SEU4RmQwT1Bjd0VyWmtGMktjMTlkWE8tc0dEVFF5Q1RCTUZjR0dWNjFlTnhNdmt0UEFCSkN4VUFDZDZlSTJ3c0ZJZFU2X0piMDBRelFtQ3NOM092UTZfWHNNR3N1WjN5czFlOFZ2Vnkxa29WX1FEVGFxdQ?oc=5",
+          "at": "2026-12-10T23:17:56.000Z"
         },
         {
-          "family": "shows",
-          "title": "ESPN’s Stephen A. Smith Talks Cowboys, & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=R9W2V53u4Oo",
-          "at": "2026-12-10T23:00:37.000Z"
+          "family": "yahoo",
+          "title": "Packers – Bills Injury Report: Greg Rousseau misses another practice",
+          "url": "https://sports.yahoo.com/nfl/articles/packers-bills-injury-report-greg-231756110.html",
+          "at": "2026-12-10T23:17:56.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones remarks",
-        "Jerry Jones locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers injury",
+        "Green Bay Packers locker room"
+      ]
+    },
+    {
+      "id": "buffalo-bills|injury|2026-12-10",
+      "firedAt": "2026-12-10T23:30:54.111Z",
+      "update": false,
+      "entity": {
+        "name": "Buffalo Bills",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "BUF",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-10T23:17:56.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc2poWEF4c3hXZXZRTG9qOWxGeE1NZl9jdGw2aXRfNll1T3k5elQwZGJ4Uk92RGFzRURkN0dNd2tCSmttTmQ5SjJ4NnZjeXQyaUJHcHp3SEU4RmQwT1Bjd0VyWmtGMktjMTlkWE8tc0dEVFF5Q1RCTUZjR0dWNjFlTnhNdmt0UEFCSkN4VUFDZDZlSTJ3c0ZJZFU2X0piMDBRelFtQ3NOM092UTZfWHNNR3N1WjN5czFlOFZ2Vnkxa29WX1FEVGFxdQ?oc=5",
+          "at": "2026-12-10T23:17:56.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Packers – Bills Injury Report: Greg Rousseau misses another practice",
+          "url": "https://sports.yahoo.com/nfl/articles/packers-bills-injury-report-greg-231756110.html",
+          "at": "2026-12-10T23:17:56.000Z"
+        }
+      ],
+      "searchHints": [
+        "Buffalo Bills press conference",
+        "Buffalo Bills injury",
+        "Buffalo Bills locker room"
       ]
     }
   ]
