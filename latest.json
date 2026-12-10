@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T11:20:57.126Z",
+  "ranAt": "2026-12-10T12:00:58.355Z",
   "dryRun": false,
-  "itemCount": 580,
+  "itemCount": 578,
   "watching": 65,
   "health": [
     {
@@ -175,89 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|injury|2026-12-10",
-      "firedAt": "2026-12-10T11:20:57.126Z",
+      "id": "drake-maye|injury|2026-12-10",
+      "firedAt": "2026-12-10T12:00:58.355Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
-        "kind": "team",
+        "name": "Drake Maye",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "MIN",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "How Vikings unlocked Hockenson even before Cousins arrived",
+      "headline": "What happened to Drake Maye? Latest on Patriots QB's injury, potential return date - USA Today",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T11:00:01.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-10T11:45:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "How Vikings unlocked Hockenson even before Cousins arrived",
-          "url": "https://www.espn.com/nfl/story/_/id/50731339/vikings-tj-hockenson-kirk-cousins-free-agency",
-          "at": "2026-12-10T11:00:01.000Z"
+          "family": "google_news",
+          "title": "What happened to Drake Maye? Latest on Patriots QB's injury, potential return date - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNVzBLZEROdFZlUm5JNnlNdElLUHpOSDFNN0JhbHpqNURPVDgzTmxLNThPUjJ6ellvcklXTWF5QnczZkt6Nmxxa1cyaEpvMEJTRmpLREJ1S25FZWlCVnAwM000ZzIta1RpeXZ4VEJtVWVtMk4xY2JlS2hkQXBoTTlHLXd2NlJ2R2Rlc3hfWkI3T1lkOThJN2I2M3E1c2FEVGpCcWVmSUFadDFHWVF2b0xwMmd1a0xHWnlGV2dONEtONHdNLWc0Tmxj?oc=5",
+          "at": "2026-12-10T11:45:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Callahan: Christian Gonzalez must live up to mega Patriots contract vs. Vikings - Boston Herald",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORWFQRTk0RFBlYmZtOE94R1dJWW5sd1NUdEtwTzNpOGJDME95UkFzVFhZa2JobzF2Ym1QTEpHZXRqQTA4eU1VUVoxdVpnM3NZSERYUWUzSUhNYWE1RDEtM0NZSXNYclJfeXVWZGE0dXU4TG11MHUyZjJ6cW5UOVlqSUh4bU9femJ4QXpVSXdhcXZMUWd6enJTQ3JzRTlYRFpnU0lmQzRlLUlVb2xaWjJxNWVB?oc=5",
-          "at": "2026-12-10T11:15:42.000Z"
+          "family": "yahoo",
+          "title": "What happened to Drake Maye? Latest on Patriots QB's injury, potential return date",
+          "url": "https://sports.yahoo.com/nfl/articles/happened-drake-maye-latest-patriots-114548804.html",
+          "at": "2026-12-10T11:45:48.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings injury",
-        "Minnesota Vikings locker room"
-      ]
-    },
-    {
-      "id": "new-england-patriots|injury|2026-12-10",
-      "firedAt": "2026-12-10T11:20:57.126Z",
-      "update": false,
-      "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NE",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Bad luck or sign of things to come? A.J. Brown's first six months with Patriots",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T11:00:20.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "espn",
-          "title": "Bad luck or sign of things to come? A.J. Brown's first six months with Patriots",
-          "url": "https://www.espn.com/nfl/story/_/id/50726456/new-england-patriots-aj-brown-injury-return",
-          "at": "2026-12-10T11:00:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Callahan: Christian Gonzalez must live up to mega Patriots contract vs. Vikings - Boston Herald",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxORWFQRTk0RFBlYmZtOE94R1dJWW5sd1NUdEtwTzNpOGJDME95UkFzVFhZa2JobzF2Ym1QTEpHZXRqQTA4eU1VUVoxdVpnM3NZSERYUWUzSUhNYWE1RDEtM0NZSXNYclJfeXVWZGE0dXU4TG11MHUyZjJ6cW5UOVlqSUh4bU9femJ4QXpVSXdhcXZMUWd6enJTQ3JzRTlYRFpnU0lmQzRlLUlVb2xaWjJxNWVB?oc=5",
-          "at": "2026-12-10T11:15:42.000Z"
-        }
-      ],
-      "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Drake Maye press conference",
+        "Drake Maye injury",
+        "Drake Maye locker room"
       ]
     }
   ]
