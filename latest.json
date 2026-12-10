@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T23:00:56.164Z",
+  "ranAt": "2026-12-10T23:10:56.862Z",
   "dryRun": false,
-  "itemCount": 640,
+  "itemCount": 624,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "justin-herbert|fired|2026-12-10",
-      "firedAt": "2026-12-10T23:00:56.164Z",
+      "id": "jerry-jones|remarks|2026-12-10",
+      "firedAt": "2026-12-10T23:10:56.862Z",
       "update": false,
       "entity": {
-        "name": "Justin Herbert",
-        "kind": "qb",
+        "name": "Jerry Jones",
+        "kind": "owner",
         "sport": "nfl",
-        "team": null,
+        "team": "DAL",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Can a midseason change save Justin Herbert? Why Mike McDaniel's firing might fuel a QB rebound - CBS Sports",
+      "event": "remarks",
+      "headline": "Louis Riddick Hopes Jerry Jones Makes Concessions for Bill Belichick, Says Cowboys Would Win a Lot of Games - Pro Football Network",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T22:44:15.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-10T22:42:46.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "ESPN’s Stephen A. Smith Talks Cowboys, & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=R9W2V53u4Oo",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Can a midseason change save Justin Herbert? Why Mike McDaniel's firing might fuel a QB rebound - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOdjloWThOUUVRZWc1cWJvazQ2Zm9jTlZaOHp0a1JwT3hxZkctQUxMVUJVNGMzdFpQUThDQjJsdkt2LUFlcTZxNGMwVDlELXQ4bVl1TDZOUkxiMzNQc0dXSmRFVllIaTVYMEtOYk5kNkhCT0NUTzNTZHpKZEZKTzN5T0hPS1BSR1BPVW1RdmdnZVVybjNnT2E2MmlibVRENkIya3psZnVRUlMwM0VfdGdGclllZw?oc=5",
-          "at": "2026-12-10T22:44:15.000Z"
+          "title": "Louis Riddick Hopes Jerry Jones Makes Concessions for Bill Belichick, Says Cowboys Would Win a Lot of Games - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNQjl4WlRtQlRKelJIMVlITHB3YTZBNm5IWVgtakY1N1E1amFtdW1PQmYydmxoODZZY2d6VDRpcWpIVjNVSkkyR2NFSm8tcGVnSFFWZmJnTnZIbGlVRXpFX3VNaGtjaEt1aDdUcURXUXA2c1h0N0xGMlB0WjltdzRmYVpxX2Q?oc=5",
+          "at": "2026-12-10T22:42:46.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Can a midseason change save Justin Herbert? Why Mike McDaniel's firing might fuel a QB rebound",
-          "url": "https://www.cbssports.com/nfl/news/can-offensive-coordinator-save-justin-herbert-mike-mcdaniel-firing-qb-rebound/",
-          "at": "2026-12-10T22:50:58.000Z"
+          "family": "shows",
+          "title": "ESPN’s Stephen A. Smith Talks Cowboys, & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=R9W2V53u4Oo",
+          "at": "2026-12-10T23:00:37.000Z"
         }
       ],
       "searchHints": [
-        "Justin Herbert press conference",
-        "Justin Herbert fired",
-        "Justin Herbert locker room"
+        "Jerry Jones press conference",
+        "Jerry Jones remarks",
+        "Jerry Jones locker room"
       ]
     }
   ]
