@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T19:50:56.317Z",
+  "ranAt": "2026-12-10T20:00:54.424Z",
   "dryRun": false,
-  "itemCount": 619,
+  "itemCount": 650,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,180 @@
   ],
   "candidates": [
     {
-      "id": "victor-wembanyama|injury|2026-12-10",
-      "firedAt": "2026-12-10T19:50:56.317Z",
+      "id": "aaron-rodgers|released|2026-12-10",
+      "firedAt": "2026-12-10T20:00:54.424Z",
       "update": false,
       "entity": {
-        "name": "Victor Wembanyama",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Spurs Receive Key Victor Wembanyama, Dylan Harper Injury News Before NBA Cup Championship vs. Celtics - Yardbarker",
+      "event": "released",
+      "headline": "Aaron Rodgers Accused of Bizarre Behavior by Car Dealership Owner After Pittsburgh Steelers Release - Us Weekly",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T19:23:21.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-10T19:38:28.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Spurs Receive Key Victor Wembanyama, Dylan Harper Injury News Before NBA Cup Championship vs. Celtics - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQZFRqcUZfVWtrV0s3TkhoSF8tWmJ2NUVlZm1ZdjJ6Z0JFaWNvZjF5dmxvT1RVa0xIZW9RUjZwdkRYWE42VE96OWZJdUtxem83b3JWcHFHUVJpVTBqakM0ZkZtOW1BWjJGOFJQT0VKdUVkWTJWZ1ZaUTh1WjVreXdHV1dORVE2eTdUdWNTcWEtNkMyalNDQmNZYWtvV0FwRjJrQzNORDQ5eFVJSF9wVmFYLUN6MHNfNEJoM184WHpPaC0zUkZSS1VzZmtaWDEyblJFSWE5UUVnekFiRDlBUTByUTVSSE5KMFdNaTh4ajNB?oc=5",
-          "at": "2026-12-10T19:23:21.000Z"
+          "title": "Aaron Rodgers Accused of Bizarre Behavior by Car Dealership Owner After Pittsburgh Steelers Release - Us Weekly",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUFk2MEo4UnllazFpa1FIZU1qdnNkbHlHN1RXX0l4dEk4WWduWGM4RFEyRzlycG1Jel9CT1FpTGJ2QThPeEtveXo2SHV6eVVXbkU3bnZhcEFFNFVPTkxPZnEzOHRCTWU5dkpZV0xQTk1xaDY0MmFQX1BSWXB3cW1lWFRuMFIxRVVRSVRQX25rSEwzdnJxODIxM3RoR2dtdw?oc=5",
+          "at": "2026-12-10T19:38:28.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Victor Wembanyama, Dylan Harper questionable for NBA Cup final vs. Celtics",
-          "url": "https://sports.yahoo.com/nba/articles/victor-wembanyama-dylan-harper-questionable-193346873.html",
-          "at": "2026-12-10T19:33:46.000Z"
+          "family": "shows",
+          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
+          "at": "2026-12-10T19:54:33.000Z"
         }
       ],
       "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama injury",
-        "Victor Wembanyama locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers released",
+        "Aaron Rodgers locker room"
+      ]
+    },
+    {
+      "id": "pittsburgh-steelers|released|2026-12-10",
+      "firedAt": "2026-12-10T20:00:54.424Z",
+      "update": false,
+      "entity": {
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "PIT",
+        "teamId": null
+      },
+      "event": "released",
+      "headline": "Aaron Rodgers Accused of Bizarre Behavior by Car Dealership Owner After Pittsburgh Steelers Release - Us Weekly",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 4,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-10T19:38:28.000Z",
+      "score": 25,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Aaron Rodgers Accused of Bizarre Behavior by Car Dealership Owner After Pittsburgh Steelers Release - Us Weekly",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUFk2MEo4UnllazFpa1FIZU1qdnNkbHlHN1RXX0l4dEk4WWduWGM4RFEyRzlycG1Jel9CT1FpTGJ2QThPeEtveXo2SHV6eVVXbkU3bnZhcEFFNFVPTkxPZnEzOHRCTWU5dkpZV0xQTk1xaDY0MmFQX1BSWXB3cW1lWFRuMFIxRVVRSVRQX25rSEwzdnJxODIxM3RoR2dtdw?oc=5",
+          "at": "2026-12-10T19:38:28.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Ex-Harrisburg High star returns to Steelers practice after year-long absence from torn ACL - PennLive.com",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOZTRtNE55NzRIbzV6VUIwUFR1OTg5WjdncVBOM2xqaUdpOE5CQzBHdkhuLU8zV3FWUzVLUHgxcmhQZHpLU08tRE1YSlNyT3NybnVXOWJNTDNDVzVidDV2MWkzd1FXSjZXVzl0Ul9SR1oycTFZT2ljeWNYNUFfcnRfY2tQVDRnMm5aTThNalVxU1k4Y1dDcC00QTV0Skl5S0NyYjU5TkFvQ3lla1pzMk9DZ0dLZmdUMW92ay1UWVZpdVJnR3hORzhSbmlhZk1UX205bGRJ?oc=5",
+          "at": "2026-12-10T19:39:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Bring Back Recently Released Edge Rusher - Steelers Now",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE16SHRyNWVVSi1hV3BmUDFoQ3dJYzFIVlJ3TnlETTkzcTdiVFJWYUNmejRaem1wY0tXSFh3cm82anVwanZISXF0Tng0Zms5dDZIS1oydG5oVTdrVDZLUnlxdDVibENERzFTSHJzNEF5bUZpaTRrbllGNDFEdUlMWmM?oc=5",
+          "at": "2026-12-10T19:48:43.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
+          "at": "2026-12-10T19:54:33.000Z"
+        }
+      ],
+      "searchHints": [
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers released",
+        "Pittsburgh Steelers locker room"
+      ]
+    },
+    {
+      "id": "buffalo-bills|remarks|2026-12-10",
+      "firedAt": "2026-12-10T20:00:54.424Z",
+      "update": false,
+      "entity": {
+        "name": "Buffalo Bills",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "BUF",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Allen refuses to let coach take blame for Bills' shortcomings, says he hasn't been himself - 13wham.com",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 4,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-10T19:43:45.000Z",
+      "score": 25,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Allen refuses to let coach take blame for Bills' shortcomings, says he hasn't been himself - 13wham.com",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPWVYycDlBSnR5SUFZTjM1ZFhMQlpWRUstb3BGaGY2NlBJaENPbGo2T1RPVTZYaHB5MlRHemFNS29SNzBiN3Yyc3IzWWpUUnRlTWF6dkRpTTVNU0hLVUdMRjlwSDNjX2ZYM0RCcHh5cHprRkl4c3BWZkxLdVRTVWVCTWJGaDZrdHpoeE5HbnlGUVNCeVNTV0h3eXQzLUhIMU95eHZFRmU3RjVhRlJBcUp1VTBrd1A0NzNhVXBLaWI4d21Mc0pCcGFRUUZVcVoyQVptV0RR?oc=5",
+          "at": "2026-12-10T19:43:45.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Allen refuses to let coach take blame for Bills' shortcomings, says he hasn't been himself - 13wham.com",
+          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxOLTktUjhYMFFpUHN4QnNpeWsyV19vOUtjZFNXQmpobUdUX2hvX3NZNFhtSDNNUFhFRFEwaDRRTDVIU2MwMTBQdXNxWjRzNmlxcDhqWkNTMkxYVGVXdmF6ZEJQcmUwY0NuQTEzTU5PZlAyWVhPVExld01pNG5EZDFwREljSFVvMjVDN3VlTUxIZ3N0RmZZR3hGa04ybFRzUkFNSS1ia0MzdDRpYWJkSUVrR0VfU3cxbVgyZVVCbHh1TXZ5OGIxUTUtWVBVTXA4UHVBVFM5RWFlNzdEMnZRNllDaEpJVTkxR2FiZXRxT3kzS2Q?oc=5",
+          "at": "2026-12-10T19:44:10.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Colin Cowherd RANKS top SUPER BOWL contenders: Bears, 49ers, Chiefs, Bills | THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=JLjURVJIpV8",
+          "at": "2026-12-10T19:54:33.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "SHOCKER: Josh Allen says Something Is OFF—Is Buffalo Bills 1-seed DREAM in Jeopardy? | Buffalo Bills Podcast - kcentv.com",
+          "url": "https://news.google.com/rss/articles/CBMiuAJBVV95cUxOd01sQW1rUHVwTEU1dGs2QlgtX3ZsTGdFeURMOGV6NGhiWElNTkxSbF9ydXZHMWRpUDFfekJDUWpYU3plaXVtZUtYSVFuWnM1Mk03aFVILS14dWhraWFPOWo5REhUbmRaTkY1d1hORXVwU2ZmN1V4NU10UF9hcG9ZeGNRTFJTa3FQSTNhZ2N4OEpLdGRQZUphb1FQWEdRMTFaMGkzSjFDN29MTFZVSm04ME94WENkeXd6cUl1UjJYZlEzZUdoTy1tNG5FVlFRMVAwbTE4Wkp6Tl9qV2JhWHhwcGtaNjJLZTFKbHk5OGZYVVZuaThXcXFqS3VGSDh6LVJvNG9LVTlpMUJpeDlTOU5YUk05VEVJdlVpd1hENmxDOVB3OU9FU254R1ZHSElxX0FUa2V6SGVTVVY?oc=5",
+          "at": "2026-12-10T19:58:31.000Z"
+        }
+      ],
+      "searchHints": [
+        "Buffalo Bills press conference",
+        "Buffalo Bills remarks",
+        "Buffalo Bills locker room"
       ]
     }
   ]
