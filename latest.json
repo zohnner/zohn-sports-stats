@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T23:30:54.111Z",
+  "ranAt": "2026-12-10T23:50:57.448Z",
   "dryRun": false,
-  "itemCount": 609,
+  "itemCount": 621,
   "watching": 65,
   "health": [
     {
@@ -175,89 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2026-12-10",
-      "firedAt": "2026-12-10T23:30:54.111Z",
+      "id": "giannis-antetokounmpo|injury|2026-12-10",
+      "firedAt": "2026-12-10T23:50:57.448Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "GB",
+        "name": "Giannis Antetokounmpo",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
+      "headline": "cavaliers vs heat",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T23:17:56.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-10T23:30:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc2poWEF4c3hXZXZRTG9qOWxGeE1NZl9jdGw2aXRfNll1T3k5elQwZGJ4Uk92RGFzRURkN0dNd2tCSmttTmQ5SjJ4NnZjeXQyaUJHcHp3SEU4RmQwT1Bjd0VyWmtGMktjMTlkWE8tc0dEVFF5Q1RCTUZjR0dWNjFlTnhNdmt0UEFCSkN4VUFDZDZlSTJ3c0ZJZFU2X0piMDBRelFtQ3NOM092UTZfWHNNR3N1WjN5czFlOFZ2Vnkxa29WX1FEVGFxdQ?oc=5",
-          "at": "2026-12-10T23:17:56.000Z"
+          "family": "trends",
+          "title": "cavaliers vs heat",
+          "url": "https://www.fearthesword.com/cavs-injury-report/55260/cavs-at-heat-preview-how-to-watch-odds-and-injury-report",
+          "at": "2026-12-10T23:30:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Packers – Bills Injury Report: Greg Rousseau misses another practice",
-          "url": "https://sports.yahoo.com/nfl/articles/packers-bills-injury-report-greg-231756110.html",
-          "at": "2026-12-10T23:17:56.000Z"
+          "family": "google_news",
+          "title": "Latest Injury Update For Miami Heat's Giannis Antetokounmpo Vs. Cleveland Cavaliers - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORTZrZE9NZTViMzh0eFpCb2REM1NJbExvbGtxNDJCcHhoejVJM3Ixd1BMTDg0bDhLTUYwYlJvdkExVEQyUWt3eXQ4bzh6VFhMOGkxdWlXX09JRkhvb3phUlBnWnp3Zm43Umc2Q0hZcERtNDFrb0QwbU5veHZDSGFYazJCdUxncEJneE1ZdW5GaTFmejNwWlM1TThEbTdsaEllb1prOWw1QVlOSlMyMU1QUmhkSi1Bc3FPSVRpQjRIUUxfZw?oc=5",
+          "at": "2026-12-10T23:47:22.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
-      ]
-    },
-    {
-      "id": "buffalo-bills|injury|2026-12-10",
-      "firedAt": "2026-12-10T23:30:54.111Z",
-      "update": false,
-      "entity": {
-        "name": "Buffalo Bills",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "BUF",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T23:17:56.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Packers - Bills Injury Report: Greg Rousseau misses another practice - Acme Packing Company",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNc2poWEF4c3hXZXZRTG9qOWxGeE1NZl9jdGw2aXRfNll1T3k5elQwZGJ4Uk92RGFzRURkN0dNd2tCSmttTmQ5SjJ4NnZjeXQyaUJHcHp3SEU4RmQwT1Bjd0VyWmtGMktjMTlkWE8tc0dEVFF5Q1RCTUZjR0dWNjFlTnhNdmt0UEFCSkN4VUFDZDZlSTJ3c0ZJZFU2X0piMDBRelFtQ3NOM092UTZfWHNNR3N1WjN5czFlOFZ2Vnkxa29WX1FEVGFxdQ?oc=5",
-          "at": "2026-12-10T23:17:56.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Packers – Bills Injury Report: Greg Rousseau misses another practice",
-          "url": "https://sports.yahoo.com/nfl/articles/packers-bills-injury-report-greg-231756110.html",
-          "at": "2026-12-10T23:17:56.000Z"
-        }
-      ],
-      "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills injury",
-        "Buffalo Bills locker room"
+        "Giannis Antetokounmpo press conference",
+        "Giannis Antetokounmpo injury",
+        "Giannis Antetokounmpo locker room"
       ]
     }
   ]
