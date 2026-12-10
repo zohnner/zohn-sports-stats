@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T21:00:55.010Z",
+  "ranAt": "2026-12-10T21:30:55.740Z",
   "dryRun": false,
-  "itemCount": 670,
+  "itemCount": 659,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "cade-cunningham|injury|2026-12-10",
-      "firedAt": "2026-12-10T21:00:55.010Z",
+      "id": "jayden-daniels|injury|2026-12-10",
+      "firedAt": "2026-12-10T21:30:55.740Z",
       "update": false,
       "entity": {
-        "name": "Cade Cunningham",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Jayden Daniels",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Pistons news: Cade Cunningham's knee injury set to keep him out for at least a couple more weeks - ClutchPoints",
+      "headline": "Jayden Daniels Injury Update: Commanders QB \"On Track\" To Play Week 14 - Last Word On Sports",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,39 +194,39 @@
       "sourceCount": 2,
       "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T20:35:24.000Z",
+      "firstSeenAt": "2026-12-10T21:23:17.000Z",
       "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Pistons news: Cade Cunningham's knee injury set to keep him out for at least a couple more weeks - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNWnh3Z2g4RDk5d1VUekI2QXd0bGQ4aDQ1eWIwbnk4SEtTRHh1SFF2YXFDOUxGUW5idWY5TjJKNHhNRVRQSHRPbndjcVR3SGxpSGgyUVUtbldINFBBMU0yV3ZrT0xXazVMT3laTUZrY0c3dHJ0Qk1PU2tuYUlGUlBaZ2xyenBYQmktejhPM2gyUVZNMC1kZmtFeG0ydkppTk5XUG1rc3ZUSjZjaS1CMm0tMkZpODhNTUJYSVRQd1pSOU0tTWR1WHFSYTZvNVBHLW16?oc=5",
-          "at": "2026-12-10T20:35:24.000Z"
+          "title": "Jayden Daniels Injury Update: Commanders QB \"On Track\" To Play Week 14 - Last Word On Sports",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5FcHZSOEhWMGlvUjZSNGh4T3dKWVdjaV8yMHAwMC1NSTlTeHE0T2toWTVpQk9RNlFhOWwySnlwSE83OF9QWlZqSGx1MjVGbTZYdzVCVkwxMXJjWEN1VHZBcGJ2d0xBb1NmSFNvWm1zRDR6WWJEVGhsVndwZ1U?oc=5",
+          "at": "2026-12-10T21:23:17.000Z"
         },
         {
           "family": "google_news",
-          "title": "Cade Cunningham injury update reveals recovery timeline - TalkBasket.net",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOS3ZDYWFUdVIzWFRIc0Q2Q1ZXQ3hObS1wVENSVW9BMXZCanZTT05fcENGczFNdXpqQ2RmWE1VRjJYVlJBSGFzNk1WM1lzUWs1QzRSRjNDS19MNGJGS2d3b2hHV3dCZjFjNU83RWVRYXIwc0QyY2M4cXQ2ck5uNWIzaGc2Ni1hZjRqZHBNQzhuQVVLaHM?oc=5",
-          "at": "2026-12-10T20:49:21.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Pistons Get New Cade Cunningham Injury Timeline - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQdHZvQ21JQ08zU3JmcmxDTDlWRkN0NjlQVHR2TWhSTGVwWmNPNjVzZ1M2dXVyQ1NVSzVod21abWFuYzNjZXZ4VTlYTFVZb1Q1UHRxZ2tsbFNFWnpQMlRpUnQzd19NSmotYm5QdUVxU2tDWXZhSEJicUgyWDRIU3F1SmdRZnNEOXctUVduVDFCMDY2MTdJOVZZ?oc=5",
-          "at": "2026-12-10T20:56:56.000Z"
+          "title": "Commanders QB Jayden Daniels says ankle 'feels good,' he'll have no limitations - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQUGtrVlRYaGZzQkdqdFBXTGZMVjBodDVtcVVPVU5LRGNXR0lzaHhmZFR2ZUNXV3VsQ3lSb1ktRFJmQzZFQU40ZUMxdThVZm9Sb1NVS2hwUWNja3E2bDBPb3RNTFdzeXBZQmQybjVwWnNQZGtfRkkydzJxYTlJWUVEM0p4S1VoSDVwQ0s4QUY4X1Y5dGFXcWlwa0g1OA?oc=5",
+          "at": "2026-12-10T21:24:00.000Z"
         },
         {
           "family": "espn",
-          "title": "Sources: Cade Cunningham expected to miss two more weeks before knee reevaluated",
-          "url": "https://www.espn.com/nba/story/_/id/50744538/sources-pistons-cade-cunningham-set-miss-another-2-weeks",
-          "at": "2026-12-10T20:59:50.000Z"
+          "title": "Commanders QB Jayden Daniels says ankle 'feels good,' he'll have no limitations",
+          "url": "https://www.espn.com/nfl/story/_/id/50744979/commanders-qb-jayden-daniels-says-ankle-feels-good",
+          "at": "2026-12-10T21:24:56.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jayden Daniels Injured, Latest on Commanders QB's Status for Texans Game in NFL Week 14 - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNQWxrbVRyaFhaT2tpcGU5a1pmNGR6b0ZQS2hxMnlac2NMYTNrNFNWeUdxWWQ5dUJVSV9XbU1pWXZPc21WOVg2UjFoRHBISGN1MFlyYl8wYVdzQ0M2a25lRzFad25DVl9lZVh3aDhJa2dMTGxjbktlbjlMNFltUHBnMktQd1oyNHRucGxJeXZJOXRvVURrQUdFQnQwdzJ5V2xWcEMwc2twc1Jnck9CVzE1OXYyZGwySUdrU1RQSw?oc=5",
+          "at": "2026-12-10T21:30:13.000Z"
         }
       ],
       "searchHints": [
-        "Cade Cunningham press conference",
-        "Cade Cunningham injury",
-        "Cade Cunningham locker room"
+        "Jayden Daniels press conference",
+        "Jayden Daniels injury",
+        "Jayden Daniels locker room"
       ]
     }
   ]
