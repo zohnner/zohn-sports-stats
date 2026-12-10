@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-10T13:50:54.651Z",
+  "ranAt": "2026-12-10T15:40:54.497Z",
   "dryRun": false,
-  "itemCount": 601,
+  "itemCount": 634,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|fired|2026-12-10",
-      "firedAt": "2026-12-10T13:50:54.651Z",
+      "id": "bill-belichick|remarks|2026-12-10",
+      "firedAt": "2026-12-10T15:40:54.497Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
-        "sport": "nfl",
-        "team": "DAL",
-        "teamId": null
+        "name": "Bill Belichick",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UNC",
+        "teamId": 153
       },
-      "event": "fired",
-      "headline": "Jerry Jones Reportedly Plans to Retain Brian Schottenheimer for Next Season Despite Calls for His Firing - EssentiallySports",
+      "event": "remarks",
+      "headline": "\"Got Too Much Control\": NFL Legend James Harrison Calls Out Jerry Jones Amid Latest Bill Belichick Return Rumors - EssentiallySports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T13:27:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-10T15:17:00.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jerry Jones Reportedly Plans to Retain Brian Schottenheimer for Next Season Despite Calls for His Firing - EssentiallySports",
-          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOSVpXVlJFUlRoLVR2cXdwaFRDRjhHcFN2dnp5TWtLQ0d3cHJvd1g1RWJuT1JxeDBPUC04YmlqUWF4VnE3R2h3QWtYWGd6bjJNcDZhTnpFbVk1U0QxV3ZoMUtVcjVrRmk1eVlxME12Z3p3ZE1XNUg1bGZLdDg0Qzg4MWhiMllBeWFPSDlxYjVlMTdnakVlcWE5cVY2YWxVd2FtSzhDREVzVndhandlV09tNFo3aWdQcm9zSG5xRUdUS0pSUEZEdjMwUElKT2l2MWxFUFFhbWw2X2JTSC0zS21fb3RheXRJMXY5ZEpQcVUtV2pESzhHYWc?oc=5",
-          "at": "2026-12-10T13:27:00.000Z"
+          "title": "\"Got Too Much Control\": NFL Legend James Harrison Calls Out Jerry Jones Amid Latest Bill Belichick Return Rumors - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxNMUJQQTltdGUyVGQzZGZ4Snp4dGFoMkFBX1pFNktGZ0ZJLW0ybW1IYnRPU3NaajhsVE9oUGVyczhtdXZEeS00LUFKbUUxWDlKdEpSR0RTUFpXaTR2MjJJZnQxN0lTZXFnOEZFcmdXWnBpMjFwNGRITXVaM1VjQTY1Vk43ajRLNHdsdnpsdXBod1JmZGdETWphVUx3aUpHTGRKQUJVYl9tbldxNXhzUVJOaHdCR2RhUG4zdkhHY2h0alg2SDJYQzBrd28zRTRuVlEyUHJuVUlhaDVHNjhDRGtJRmxDS0VJQWtkaUJod3dnY1ZObjA?oc=5",
+          "at": "2026-12-10T15:17:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Jerry Jones: This is disappointing, I want to stop the pain",
-          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-disappointing-want-stop-132757818.html",
-          "at": "2026-12-10T13:27:57.000Z"
+          "title": "Belichick Shuts Down NFL Noise Before UNC Bowl Clash",
+          "url": "https://sports.yahoo.com/college-football/articles/belichick-shuts-down-nfl-noise-152454582.html",
+          "at": "2026-12-10T15:24:54.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Bill Belichick Is Not a Jets Fit, Jason McCourty Says, Pointing to Cowboys as Better Landing Spot - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOQ1JydFM3Tmg3eS1WVkprSUx2dUNxeFN6WG5nRUZsNFZ3MGVkWjlVN3NkeFNBR09oX1o1SERNT2ZEazE4SzZkNXhYX0dJVXBlbzJDY09FeTM5ejU0TTc2NC02LXJKVjAzMG9uWGJpZVNKM3ZaaVdBOC1mdmpkSEVKUVBRS1FhYXVyNFpLWmdES2o1MmpQ?oc=5",
+          "at": "2026-12-10T15:26:33.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones fired",
-        "Jerry Jones locker room"
+        "Bill Belichick press conference",
+        "Bill Belichick remarks",
+        "Bill Belichick locker room"
       ]
     }
   ]
