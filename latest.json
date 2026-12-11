@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T01:40:55.243Z",
+  "ranAt": "2026-12-11T05:10:56.303Z",
   "dryRun": false,
-  "itemCount": 616,
+  "itemCount": 631,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "nikola-jokic|injury|2026-12-10",
-      "firedAt": "2026-12-11T01:40:55.243Z",
+      "id": "stephen-curry|injury|2026-12-11",
+      "firedAt": "2026-12-11T05:10:56.303Z",
       "update": false,
       "entity": {
-        "name": "Nikola Jokic",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "donovan mitchell",
+      "headline": "warriors",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T01:20:00.000Z",
+      "firstSeenAt": "2026-12-11T04:45:12.000Z",
       "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "donovan mitchell",
-          "url": "https://www.nbcsports.com/pressbox/press-releases/victor-wembanyama-lebron-james-nikola-jokic-and-donovan-mitchell-headline-nbc-sports-star-studded-nba-coverage-next-week",
-          "at": "2026-12-11T01:20:00.000Z"
+          "family": "google_news",
+          "title": "Yaxel Lendeborg Acknowledges His Unrealistic Stephen Curry Demand and Says Warriors Need Help - SSBCrack",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOU1ptNDBEZDBDTVRLOEJfZVlGNmFveGUzWWs3VkdfVE9VaDRXdjBvR1lIZE1qR2FXSEUydzRFbzgzam52cVpzNDJZOWVZWXRweVBybURBXzZBbDlYd3VrODJJZTdjazJpeGtCeXUteXBKdTdzbnNnMHVEM2xNcGdNb3N5T0llU1JMclJ0YS1kUmlLZXo0LTNHM2FhMzJQa2M2VURiTTM0bUVEWHBETE1zSUNBMUZzVjlWZ01xZQ?oc=5",
+          "at": "2026-12-11T04:45:12.000Z"
         },
         {
-          "family": "google_news",
-          "title": "The Nuggets Traded Away Four-Time DPOY Rudy Gobert One Year Before Drafting Nikola Jokic - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNLWNRcGJFYXg4RHhKeEFaMS05dlVqbG9XWlZaUEc3cjRKWEVNZ2xUVW1iWHJOZVNNc1VVWUwwTUMxc0F1Yld1Z1MxaWpRdTVTVkxrcndYMXN5aUl6M3k3NkZLNTkwcVJ4OGkxZkpkbWlsai1vc05WOFNUYnE0bnhBVWdIUDZqRHN3MHc?oc=5",
-          "at": "2026-12-11T01:35:50.000Z"
+          "family": "trends",
+          "title": "warriors",
+          "url": "https://sports.yahoo.com/nba/articles/warriors-stephen-curry-injury-status-065156142.html",
+          "at": "2026-12-11T04:50:00.000Z"
         }
       ],
       "searchHints": [
-        "Nikola Jokic press conference",
-        "Nikola Jokic injury",
-        "Nikola Jokic locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
