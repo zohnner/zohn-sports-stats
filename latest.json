@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T19:20:54.406Z",
+  "ranAt": "2026-12-11T19:30:59.743Z",
   "dryRun": false,
-  "itemCount": 606,
+  "itemCount": 632,
   "watching": 65,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,54 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|trade|2026-12-11",
-      "firedAt": "2026-12-11T19:20:54.406Z",
+      "id": "green-bay-packers|injury|2026-12-11",
+      "firedAt": "2026-12-11T19:30:59.743Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
+        "name": "Green Bay Packers",
         "kind": "team",
         "sport": "nfl",
-        "team": "MIN",
+        "team": "GB",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Tom Pelissero shares ‘the reason’ the Vikings decided to trade for Kirk Cousins - www.hitc.com",
+      "event": "injury",
+      "headline": "Bills sack leader Greg Rousseau (knee) out for SNF vs. Packers",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T19:00:12.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Rich Eisen Weighs In on Vikings’ D Delivering Another W in Week 14 vs the Patriots on TNF",
-          "url": "https://www.youtube.com/watch?v=3utoXbjvYZE",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-11T19:06:42.000Z",
+      "score": 18,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Rich Eisen Weighs In on Vikings’ D Delivering Another W in Week 14 vs the Patriots on TNF",
-          "url": "https://www.youtube.com/watch?v=3utoXbjvYZE",
-          "at": "2026-12-11T19:00:12.000Z"
+          "family": "espn",
+          "title": "Bills sack leader Greg Rousseau (knee) out for SNF vs. Packers",
+          "url": "https://www.espn.com/nfl/story/_/id/50753779/bills-olb-greg-rousseau-knee-ruled-snf-vs-packers",
+          "at": "2026-12-11T19:06:42.000Z"
         },
         {
           "family": "google_news",
-          "title": "Tom Pelissero shares ‘the reason’ the Vikings decided to trade for Kirk Cousins - www.hitc.com",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdU12VjdYNXl5dlNabGE5bE9WeVI0MFBhNEVKdl9xRVJwaF9tQ25XNEptaDktcHdZc25yUlRHVmdfSHdNa3FGQ0d3OWpnajhkSnhULUZBSHVpTjdMV1F4N1VuQzdVMS1kR3F5Nm5uNEV4T3hqWV9saFZMR3NxSUN5c1Fia1pVOG11SHQ0dFJncVJOc2RwemgzWllxNUp2akhj?oc=5",
-          "at": "2026-12-11T19:15:00.000Z"
+          "title": "Bills rule out pass-rush leader Greg Rousseau from playing against Packers because of knee injury - FOX Sports",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdFFNRVFYTkJUT2lDOFZJWlZKLXVfMzJDZENjZ0Nia3h2U3pDYUJSUGtMVmQtZnJxZVZOb24yM0d2cDA4a3VEbUV1WlhOLUIzczVpR3NxclBzd0hKa2xReG9jZEVQOGFoMDBpTWIzYm1OWng4TGF1LW9fZmJUQjItQTJ2WU9Ub2l4X0hvamtQU2NwMWlDNUFqOFV3V0ZuVS00eHV0SkZjd05NNVZfR05vNFRwWHdEQUptbGJxMkZqZGVVbm1wR3dOcEozODFENm41?oc=5",
+          "at": "2026-12-11T19:10:27.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Bills rule out pass-rush leader Greg Rousseau from playing against Packers because of knee injury - Seattle Post-Intelligencer",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUGxvZml2cnVoSXJjVzYxZzJEWlBMRHZ1MUZqUndHLXMwVExHbXVOR2s4YlVnWlRDUlNPTkxrX2M5cGVJTmVzN3JWYlVZMmZ0NjhXeG9EcjM0X1N3ZjlLZV9uTFptcS1qS1ZNZVNjd1VzWkVJSktIdDg5WXZWYmpyMmIweDJZT2g0c3l5TEE4TGdDQQ?oc=5",
+          "at": "2026-12-11T19:16:36.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings trade",
-        "Minnesota Vikings locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers injury",
+        "Green Bay Packers locker room"
       ]
     }
   ]
