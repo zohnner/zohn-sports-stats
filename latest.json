@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T15:51:03.857Z",
+  "ranAt": "2026-12-11T17:00:58.620Z",
   "dryRun": false,
-  "itemCount": 630,
+  "itemCount": 670,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,101 @@
   ],
   "candidates": [
     {
-      "id": "buffalo-bills|remarks|2026-12-11",
-      "firedAt": "2026-12-11T15:51:03.857Z",
+      "id": "zion-williamson|trade|2026-12-11",
+      "firedAt": "2026-12-11T17:00:58.620Z",
       "update": false,
       "entity": {
-        "name": "Buffalo Bills",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "BUF",
+        "name": "Zion Williamson",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Josh Allen says he has \"vivid dreams\" of ending the Buffalo Bills' Super Bowl drought - CBS News",
+      "event": "trade",
+      "headline": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T15:34:16.000Z",
+      "firstSeenAt": "2026-12-11T16:39:25.000Z",
       "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Are the Bills Fraud Super Bowl Contenders?",
-          "url": "https://www.youtube.com/shorts/mC3cq50j5MM",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Are the Bills Fraud Super Bowl Contenders?",
-          "url": "https://www.youtube.com/shorts/mC3cq50j5MM",
-          "at": "2026-12-11T15:34:16.000Z"
+          "family": "google_news",
+          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVEY2UUJ1V3RBQ1hWdzFsT1ZWZjY1ajdQRmRQZk1jQjQwMWJyRlhIRlNUZmVxTHF6cEJ6TEpWLWZQMUlESWlhZUg3REJzeU1ZUWJHMTVncXZULVJHSmh3VzJrMEVMQkktWHEwMVh4SmRLMkdJaVNoMmdyanJHYnZKc01jUFZSemF1R3lMdmJobURPT2hlUkVXRzR4dDRtM2VQWDV0ZHdxbmNDMVFH?oc=5",
+          "at": "2026-12-11T16:39:25.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up",
+          "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-zion-williamson-evan-mobley-julius-randle/",
+          "at": "2026-12-11T16:39:25.000Z"
         },
         {
           "family": "google_news",
-          "title": "Josh Allen says he has \"vivid dreams\" of ending the Buffalo Bills' Super Bowl drought - CBS News",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTGNUZVBUS3I2eWx6RkF2UHRPSTJsSHRoazBxdEF2aGpGMk5JVG85X19aLVJXYVhlOXZwUjNXZy10amxnRjZxaUNxWHZXVUJrc1lMcDFRNkdLbzRibmFBMVRzUkpMSlVtcHhqUWRDenY0azJqUkFma2tDZi1xZm1SQXREaHY0czQ?oc=5",
-          "at": "2026-12-11T15:40:00.000Z"
+          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - NewsBreak: Local News & Alerts",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZVlDY0dteGJGSTNjVk9YNjRfeWU4WXRqQkhQdnNtU0NVVkR2VnFqUjBONzBaSU5SWWp5ODFfbDdzSkF1UGkydG5zaVlZZTRqMXM5ZWk3aGNtV3Ewc1FXTi1MdG1DSTcyTll0TnEzZmRGTExncFBVMm9GY3VYWV9femRNVXhZM2Fqa0RKV1Zsd3lXeEJXNm1kaXJHOGt0YWxQUFVhY1NoM2x3ZXh6YXVBNHJ5UktTQlVkM3Z0d2tUWlhtWHJMcVJRZjJKSDNPczQ3?oc=5",
+          "at": "2026-12-11T16:39:52.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills remarks",
-        "Buffalo Bills locker room"
+        "Zion Williamson press conference",
+        "Zion Williamson trade",
+        "Zion Williamson locker room"
+      ]
+    },
+    {
+      "id": "evan-mobley|trade|2026-12-11",
+      "firedAt": "2026-12-11T17:00:58.620Z",
+      "update": false,
+      "entity": {
+        "name": "Evan Mobley",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
+      },
+      "event": "trade",
+      "headline": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
+      "sourceFamilies": [
+        "cbs",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-11T16:39:25.000Z",
+      "score": 23,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVEY2UUJ1V3RBQ1hWdzFsT1ZWZjY1ajdQRmRQZk1jQjQwMWJyRlhIRlNUZmVxTHF6cEJ6TEpWLWZQMUlESWlhZUg3REJzeU1ZUWJHMTVncXZULVJHSmh3VzJrMEVMQkktWHEwMVh4SmRLMkdJaVNoMmdyanJHYnZKc01jUFZSemF1R3lMdmJobURPT2hlUkVXRzR4dDRtM2VQWDV0ZHdxbmNDMVFH?oc=5",
+          "at": "2026-12-11T16:39:25.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up",
+          "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-zion-williamson-evan-mobley-julius-randle/",
+          "at": "2026-12-11T16:39:25.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - NewsBreak: Local News & Alerts",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZVlDY0dteGJGSTNjVk9YNjRfeWU4WXRqQkhQdnNtU0NVVkR2VnFqUjBONzBaSU5SWWp5ODFfbDdzSkF1UGkydG5zaVlZZTRqMXM5ZWk3aGNtV3Ewc1FXTi1MdG1DSTcyTll0TnEzZmRGTExncFBVMm9GY3VYWV9femRNVXhZM2Fqa0RKV1Zsd3lXeEJXNm1kaXJHOGt0YWxQUFVhY1NoM2x3ZXh6YXVBNHJ5UktTQlVkM3Z0d2tUWlhtWHJMcVJRZjJKSDNPczQ3?oc=5",
+          "at": "2026-12-11T16:39:52.000Z"
+        }
+      ],
+      "searchHints": [
+        "Evan Mobley press conference",
+        "Evan Mobley trade",
+        "Evan Mobley locker room"
       ]
     }
   ]
