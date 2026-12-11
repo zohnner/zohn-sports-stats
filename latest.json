@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T05:10:56.303Z",
+  "ranAt": "2026-12-11T05:30:56.720Z",
   "dryRun": false,
-  "itemCount": 631,
+  "itemCount": 609,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|injury|2026-12-11",
-      "firedAt": "2026-12-11T05:10:56.303Z",
+      "id": "stephen-curry|remarks|2026-12-11",
+      "firedAt": "2026-12-11T05:30:56.720Z",
       "update": false,
       "entity": {
         "name": "Stephen Curry",
@@ -185,8 +185,8 @@
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "warriors",
+      "event": "remarks",
+      "headline": "brandin podziemski",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,26 +194,26 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T04:45:12.000Z",
+      "firstSeenAt": "2026-12-11T05:10:00.000Z",
       "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Yaxel Lendeborg Acknowledges His Unrealistic Stephen Curry Demand and Says Warriors Need Help - SSBCrack",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOU1ptNDBEZDBDTVRLOEJfZVlGNmFveGUzWWs3VkdfVE9VaDRXdjBvR1lIZE1qR2FXSEUydzRFbzgzam52cVpzNDJZOWVZWXRweVBybURBXzZBbDlYd3VrODJJZTdjazJpeGtCeXUteXBKdTdzbnNnMHVEM2xNcGdNb3N5T0llU1JMclJ0YS1kUmlLZXo0LTNHM2FhMzJQa2M2VURiTTM0bUVEWHBETE1zSUNBMUZzVjlWZ01xZQ?oc=5",
-          "at": "2026-12-11T04:45:12.000Z"
+          "family": "trends",
+          "title": "brandin podziemski",
+          "url": "https://sports.yahoo.com/nba/articles/dont-care-bp-says-steve-042502024.html",
+          "at": "2026-12-11T05:10:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "warriors",
-          "url": "https://sports.yahoo.com/nba/articles/warriors-stephen-curry-injury-status-065156142.html",
-          "at": "2026-12-11T04:50:00.000Z"
+          "family": "google_news",
+          "title": "Steve Kerr Says He’ll Take Stephen Curry on a Heater Despite Brandin Podziemski’s Concerns - SSBCrack",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZUJ0bE9OMnpMWnJ2aWd1XzdVM053eGxpQXE2c0hyRVNoaG1oc294V2k0dFVidlBOV2xiSXFMYVNYZVMtdmxyTWhSQ1huVkMwbEd2RnFQSjJ0MmtYbEVuall3TGtUSklhTUhpeHhOWmlJZnBOaVhkUDg4cnQwcDQ3aXFURkJvZUhWOEVkM293bVMwc0gyaTJCalJEbEp5WVBUeVVKQ1c3ay1EYWFqd3lWVF9oUUVlUQ?oc=5",
+          "at": "2026-12-11T05:24:15.000Z"
         }
       ],
       "searchHints": [
         "Stephen Curry press conference",
-        "Stephen Curry injury",
+        "Stephen Curry remarks",
         "Stephen Curry locker room"
       ]
     }
