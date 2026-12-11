@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T21:21:00.439Z",
+  "ranAt": "2026-12-11T22:10:54.118Z",
   "dryRun": false,
-  "itemCount": 572,
+  "itemCount": 628,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -43,26 +43,26 @@
     {
       "id": "google-news-7",
       "family": "google_news",
+      "ok": true,
+      "status": 200
+    },
+    {
+      "id": "google-news-8",
+      "family": "google_news",
       "ok": false,
       "status": 429
     },
     {
-      "id": "google-news-8",
+      "id": "google-news-9",
       "family": "google_news",
       "ok": true,
       "status": 200
     },
     {
-      "id": "google-news-9",
-      "family": "google_news",
-      "ok": false,
-      "status": 429
-    },
-    {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jayden-daniels|injury|2026-12-11",
-      "firedAt": "2026-12-11T21:21:00.439Z",
+      "id": "lane-kiffin|fired|2026-12-11",
+      "firedAt": "2026-12-11T22:10:54.118Z",
       "update": false,
       "entity": {
-        "name": "Jayden Daniels",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
+        "name": "Lane Kiffin",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "LSU",
+        "teamId": 99
       },
-      "event": "injury",
-      "headline": "Officially official: Jayden Daniels cleared to play Texans on Commanders injury report - Hogs Haven",
+      "event": "fired",
+      "headline": "Report: Alabama targeting LSU OC Charlie Weis Jr. as offensive coordinator",
       "sourceFamilies": [
-        "google_news",
+        "trends",
         "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T21:06:17.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-11T21:50:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Officially official: Jayden Daniels cleared to play Texans on Commanders injury report - Hogs Haven",
-          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxOTlBpUmY2c0s5Ym13d0RBZE9XUnV5NFhyRzBxanRQaXc2bTN2T1VoVkNLNUJkZlhibk11YmxEODlOZUU5SE1nclFFQUVaejdSQTljX1lqakt6UE1wZnZ5dWhDZVprUnNKY21ZMURvTmFCZmc1Rml3dk00b3VhS3VqUi13OVFLZ1pCcWhXWWdlaGFlVjBhcjVxOVJyNTl1QU01eWdTMXJvdlg5ZkFSY2xTQzZTSV80UVNRcTRDUkV3M01GN282T040cjQyWGZ5Sm9paWhhYmVZR0FYMEM3TGdVMVVTcGxJU2pUQXRZbXZzamw2LTNzZmc?oc=5",
-          "at": "2026-12-11T21:06:17.000Z"
+          "family": "trends",
+          "title": "charlie weis jr",
+          "url": "https://247sports.com/college/lsu/longformarticle/lsu-tigers-football-nagys-take-decision-time-for-lane-kiffin-amid-blake-baker-charlie-weis-jr-buzz-294243077/",
+          "at": "2026-12-11T21:50:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Officially official: Jayden Daniels cleared to play Texans on Commanders injury report",
-          "url": "https://sports.yahoo.com/nfl/articles/officially-official-jayden-daniels-cleared-210617693.html",
-          "at": "2026-12-11T21:06:17.000Z"
+          "title": "Report: Alabama targeting LSU OC Charlie Weis Jr. as offensive coordinator",
+          "url": "https://sports.yahoo.com/college-football/articles/report-alabama-targeting-lsu-oc-220141684.html",
+          "at": "2026-12-11T22:01:41.000Z"
         }
       ],
       "searchHints": [
-        "Jayden Daniels press conference",
-        "Jayden Daniels injury",
-        "Jayden Daniels locker room"
+        "Lane Kiffin press conference",
+        "Lane Kiffin fired",
+        "Lane Kiffin locker room"
       ]
     }
   ]
