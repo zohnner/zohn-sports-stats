@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T23:10:56.635Z",
+  "ranAt": "2026-12-11T23:40:55.135Z",
   "dryRun": false,
-  "itemCount": 602,
+  "itemCount": 589,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-11",
-      "firedAt": "2026-12-11T23:10:56.635Z",
+      "id": "aaron-rodgers|remarks|2026-12-11",
+      "firedAt": "2026-12-11T23:40:55.135Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "JAX",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "ESPN’s Jeremy Fowler: JK Dobbins Gave Up Guaranteed Money to Get Out of Denver | The Rich Eisen Show",
+      "event": "remarks",
+      "headline": "Stephen A. Smith Apologizes to Kyrie Irving and Aaron Rodgers Over COVID Vaccine Scrutiny - Wisevoter",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,35 +194,35 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T23:00:28.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-11T23:23:00.000Z",
+      "score": 28,
       "showUploads": [
         {
           "show": "The Rich Eisen Show",
-          "title": "ESPN’s Jeremy Fowler: JK Dobbins Gave Up Guaranteed Money to Get Out of Denver | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=_mgMbAx0o4I",
+          "title": "Sean McDermott: What Mike McCarthy Did Right in Wake of Rodgers’ Allegations | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=YhyV4bwX6Vs",
           "fullShow": false,
           "namesEntity": false
         }
       ],
       "sources": [
         {
-          "family": "shows",
-          "title": "ESPN’s Jeremy Fowler: JK Dobbins Gave Up Guaranteed Money to Get Out of Denver | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=_mgMbAx0o4I",
-          "at": "2026-12-11T23:00:28.000Z"
+          "family": "google_news",
+          "title": "Stephen A. Smith Apologizes to Kyrie Irving and Aaron Rodgers Over COVID Vaccine Scrutiny - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZHprS3hoTkUybTVXekduU2NHN2R1LW82eHNMOVVEd3dEdFk1WjRWbTNYNkpKVnFwRDF1S2FRMkN3WEZrODRlLTlSRHJYaHVITmdfRkVmZlRab0hUNFNtbWdncXRlVUZtRklsY2xWZ0NWTEY4QkJPSFl1WDBWUkpNMmJyZFE3Ylo5d3NF?oc=5",
+          "at": "2026-12-11T23:23:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Jaguars provide key update on newly signed RB ahead of Steelers matchup - Steelers Wire",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSkE5enVUaTBlejZUTmdZM2JlOVo2RjFpOTZuM2l3Zlg3NTdzQmpWdEc4OFI0YldkQWJoVE85cDhRdEx1aERoUmcxdGJfUEtkd1ItbklDakZ3MXJsZHVtVXJEUWQwUFJhVkx6SXNLTzR5T2tKNUJOeWJDcTZ3dXhCZWsxN2wyS1RIQ3dKcDhlMW56Q2VqUDFVeTFXRUJMeDRXdHBIY2tZUkhUbHlTWF9ZenNCX3oyREJudExGUm1tcEZ6Mi1mYlBRRXZWY1RGN0Vk?oc=5",
-          "at": "2026-12-11T23:01:00.000Z"
+          "family": "shows",
+          "title": "Sean McDermott: What Mike McCarthy Did Right in Wake of Rodgers’ Allegations | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=YhyV4bwX6Vs",
+          "at": "2026-12-11T23:30:39.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers remarks",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
