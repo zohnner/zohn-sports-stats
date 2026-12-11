@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-11T00:21:07.437Z",
+  "ranAt": "2026-12-11T01:40:55.243Z",
   "dryRun": false,
-  "itemCount": 622,
+  "itemCount": 616,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-10",
-      "firedAt": "2026-12-11T00:21:07.437Z",
+      "id": "nikola-jokic|injury|2026-12-10",
+      "firedAt": "2026-12-11T01:40:55.243Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "JAX",
+        "name": "Nikola Jokic",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Steelers vs. Jaguars Week 14, Thursday injury report: What fans should know - Steelers Wire",
+      "headline": "donovan mitchell",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T23:55:00.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-11T01:20:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Steelers vs. Jaguars Week 14, Thursday injury report: What fans should know - Steelers Wire",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQd1NvYlJCeXhRTG9YTk9Kb09DbVQ0bWVNd3JXSEhsd1Y5R0UzLXpQUWxfQkxzanVCdzlJcHRQMDFSSGI1dkNpMTA3VGhnLTR0blhZV0dFSzFtY0w2SFdXaERTVmJ6WUJoTFltR3JVTEd4S0VMQlpnQjBMQ29DLVJldFdsMXp1aVR0RTVXa0xnNFNKcklpcmpJaUxVYlBqRzBJWXlJZ3hFWFVsS0l5RFNpVHh6cG8wRFZuUlgwdnJVdmFXQmFoVkJwZFMwcw?oc=5",
-          "at": "2026-12-10T23:55:00.000Z"
+          "family": "trends",
+          "title": "donovan mitchell",
+          "url": "https://www.nbcsports.com/pressbox/press-releases/victor-wembanyama-lebron-james-nikola-jokic-and-donovan-mitchell-headline-nbc-sports-star-studded-nba-coverage-next-week",
+          "at": "2026-12-11T01:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steelers 'Can't Beat Anybody' Without Jaguars Win, Vince Williams Says In Emphatic Take - Steeler Nation",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQTI2Q283SG5pM3NVelV6TjlfQVlaODRwRzM3QTVaN3hzVEhreGJiNEpERDFIWEdfUTBXcmlpR0VmajZ4ZEU1dHlWak9RMDExc0pSYlYzQklfRGxYWE5XWS1pREFQRmhSWEFQeXFUSWJWOU1JRmJLTHgxLS01eEY1TlYzdENpRUVV?oc=5",
-          "at": "2026-12-10T23:58:16.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "J.K. Dobbins disputes claim he did anything ‘conduct detrimental’ in Denver",
-          "url": "https://sports.yahoo.com/nfl/articles/j-k-dobbins-disputes-claim-000000262.html",
-          "at": "2026-12-11T00:00:00.000Z"
+          "title": "The Nuggets Traded Away Four-Time DPOY Rudy Gobert One Year Before Drafting Nikola Jokic - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNLWNRcGJFYXg4RHhKeEFaMS05dlVqbG9XWlZaUEc3cjRKWEVNZ2xUVW1iWHJOZVNNc1VVWUwwTUMxc0F1Yld1Z1MxaWpRdTVTVkxrcndYMXN5aUl6M3k3NkZLNTkwcVJ4OGkxZkpkbWlsai1vc05WOFNUYnE0bnhBVWdIUDZqRHN3MHc?oc=5",
+          "at": "2026-12-11T01:35:50.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
+        "Nikola Jokic press conference",
+        "Nikola Jokic injury",
+        "Nikola Jokic locker room"
       ]
     }
   ]
