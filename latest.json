@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T05:30:56.720Z",
+  "ranAt": "2026-12-11T05:40:55.861Z",
   "dryRun": false,
-  "itemCount": 609,
+  "itemCount": 632,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|remarks|2026-12-11",
-      "firedAt": "2026-12-11T05:30:56.720Z",
+      "id": "anthony-davis|trade|2026-12-11",
+      "firedAt": "2026-12-11T05:40:55.861Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
+        "name": "Anthony Davis",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "brandin podziemski",
+      "event": "trade",
+      "headline": "NBA Trade Rumors Put Blazers on Alert Over Anthony Davis - Demokratis.co.id",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T05:10:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-11T05:15:25.000Z",
+      "score": 31,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "brandin podziemski",
-          "url": "https://sports.yahoo.com/nba/articles/dont-care-bp-says-steve-042502024.html",
-          "at": "2026-12-11T05:10:00.000Z"
+          "family": "google_news",
+          "title": "NBA Trade Rumors Put Blazers on Alert Over Anthony Davis - Demokratis.co.id",
+          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE01bk1qcEg4WDdWM184amZrVW5yeWZYR25yQmRHc1lvUVIyTG1uTW1xYWdqU3haWkg1QXo5ZllPeUc5T1RuRmtzcHhqaURmbkQwdHhITVh2Y3ZSOElRQkRWZzFTbEpPbEJQcC1XMHBZeko3Zw?oc=5",
+          "at": "2026-12-11T05:15:25.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steve Kerr Says He’ll Take Stephen Curry on a Heater Despite Brandin Podziemski’s Concerns - SSBCrack",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNZUJ0bE9OMnpMWnJ2aWd1XzdVM053eGxpQXE2c0hyRVNoaG1oc294V2k0dFVidlBOV2xiSXFMYVNYZVMtdmxyTWhSQ1huVkMwbEd2RnFQSjJ0MmtYbEVuall3TGtUSklhTUhpeHhOWmlJZnBOaVhkUDg4cnQwcDQ3aXFURkJvZUhWOEVkM293bVMwc0gyaTJCalJEbEp5WVBUeVVKQ1c3ay1EYWFqd3lWVF9oUUVlUQ?oc=5",
-          "at": "2026-12-11T05:24:15.000Z"
+          "title": "Blazers Face Anthony Davis Trade Concerns Over Long Term Deal - Limapagi",
+          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE45T3ZMengtZnNrSWZ0ZGllX01odVR0bFk5VWRrcU5EeDlsMXYtbGhVV2puY0M2b28yMWZ4SDU5Si1yaVNicnBQZHZEczVTMm5mTC1QYmRhcnVrd05CRnpUcEt2MGhZVjlDbi1FZEc4U2Y?oc=5",
+          "at": "2026-12-11T05:19:18.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "al horford",
+          "url": "https://sports.yahoo.com/nba/articles/warriors-good-news-ahead-nuggets-133425154.html",
+          "at": "2026-12-11T05:20:00.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry remarks",
-        "Stephen Curry locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis trade",
+        "Anthony Davis locker room"
       ]
     }
   ]
