@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T19:30:59.743Z",
+  "ranAt": "2026-12-11T20:30:53.945Z",
   "dryRun": false,
-  "itemCount": 632,
+  "itemCount": 613,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2026-12-11",
-      "firedAt": "2026-12-11T19:30:59.743Z",
+      "id": "aaron-rodgers|benched|2026-12-11",
+      "firedAt": "2026-12-11T20:30:53.945Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
-        "kind": "team",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "GB",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Bills sack leader Greg Rousseau (knee) out for SNF vs. Packers",
+      "event": "benched",
+      "headline": "‘Mason Rudolph Is Playing Better Than Aaron Rodgers’ — Hall of Famer Delivers Verdict on Steelers After Controversial QB Change - Pro Football Network",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T19:06:42.000Z",
-      "score": 18,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-11T20:13:15.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "WEEK 14 PREDICTIONS: Chiefs-Bengals, Bills-Packers, Giants-Seahawks | Colin Cowherd HERD Blazin’ 5",
+          "url": "https://www.youtube.com/watch?v=Up-vCqZWZYY",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "espn",
-          "title": "Bills sack leader Greg Rousseau (knee) out for SNF vs. Packers",
-          "url": "https://www.espn.com/nfl/story/_/id/50753779/bills-olb-greg-rousseau-knee-ruled-snf-vs-packers",
-          "at": "2026-12-11T19:06:42.000Z"
+          "family": "google_news",
+          "title": "‘Mason Rudolph Is Playing Better Than Aaron Rodgers’ — Hall of Famer Delivers Verdict on Steelers After Controversial QB Change - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZ1JvZU5COW0wamJCbVZ4ZFBaYXJSU052RVZRa1N6RUs2UUJFSTQ3RFFZRGx1N2hWS21maGxjZXRZVl8yZ2tGb1AwcTl0c3NWejRUMnFBM2IyUTdLYkRuZUVwdkZjS0hJcHo3UFM2OUNLRDZOdXhBYllkTF8zbl9sWQ?oc=5",
+          "at": "2026-12-11T20:13:15.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Bills rule out pass-rush leader Greg Rousseau from playing against Packers because of knee injury - FOX Sports",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdFFNRVFYTkJUT2lDOFZJWlZKLXVfMzJDZENjZ0Nia3h2U3pDYUJSUGtMVmQtZnJxZVZOb24yM0d2cDA4a3VEbUV1WlhOLUIzczVpR3NxclBzd0hKa2xReG9jZEVQOGFoMDBpTWIzYm1OWng4TGF1LW9fZmJUQjItQTJ2WU9Ub2l4X0hvamtQU2NwMWlDNUFqOFV3V0ZuVS00eHV0SkZjd05NNVZfR05vNFRwWHdEQUptbGJxMkZqZGVVbm1wR3dOcEozODFENm41?oc=5",
-          "at": "2026-12-11T19:10:27.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Bills rule out pass-rush leader Greg Rousseau from playing against Packers because of knee injury - Seattle Post-Intelligencer",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQUGxvZml2cnVoSXJjVzYxZzJEWlBMRHZ1MUZqUndHLXMwVExHbXVOR2s4YlVnWlRDUlNPTkxrX2M5cGVJTmVzN3JWYlVZMmZ0NjhXeG9EcjM0X1N3ZjlLZV9uTFptcS1qS1ZNZVNjd1VzWkVJSktIdDg5WXZWYmpyMmIweDJZT2g0c3l5TEE4TGdDQQ?oc=5",
-          "at": "2026-12-11T19:16:36.000Z"
+          "family": "shows",
+          "title": "WEEK 14 PREDICTIONS: Chiefs-Bengals, Bills-Packers, Giants-Seahawks | Colin Cowherd HERD Blazin’ 5",
+          "url": "https://www.youtube.com/watch?v=Up-vCqZWZYY",
+          "at": "2026-12-11T20:18:48.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers benched",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
