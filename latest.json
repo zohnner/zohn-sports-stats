@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T15:20:57.953Z",
+  "ranAt": "2026-12-11T15:51:03.857Z",
   "dryRun": false,
-  "itemCount": 645,
+  "itemCount": 630,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|remarks|2026-12-11",
-      "firedAt": "2026-12-11T15:20:57.953Z",
+      "id": "buffalo-bills|remarks|2026-12-11",
+      "firedAt": "2026-12-11T15:51:03.857Z",
       "update": false,
       "entity": {
-        "name": "New England Patriots",
+        "name": "Buffalo Bills",
         "kind": "team",
         "sport": "nfl",
-        "team": "NE",
+        "team": "BUF",
         "teamId": null
       },
       "event": "remarks",
-      "headline": "Watch Vikings locker room reacts after 10-9 win over Patriots - FOX LOCAL Minneapolis - FOX One",
+      "headline": "Josh Allen says he has \"vivid dreams\" of ending the Buffalo Bills' Super Bowl drought - CBS News",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,78 +194,35 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T15:00:00.000Z",
+      "firstSeenAt": "2026-12-11T15:34:16.000Z",
       "score": 23,
       "showUploads": [
         {
-          "show": "The Dan Patrick Show",
-          "title": "Vikings Beat The Patriots On Thursday Night Football",
-          "url": "https://www.youtube.com/watch?v=porZ03bEsB0",
+          "show": "The Rich Eisen Show",
+          "title": "Are the Bills Fraud Super Bowl Contenders?",
+          "url": "https://www.youtube.com/shorts/mC3cq50j5MM",
           "fullShow": false,
           "namesEntity": true
         }
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Watch Vikings locker room reacts after 10-9 win over Patriots - FOX LOCAL Minneapolis - FOX One",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOeDFOM192bF9GblRRd1MxclBaUml0dHpnLXVhZmhNSElmTTFNajZ3dHR1WEl6dHNOZTE3QjJuOF9MNG1XZWhlN2VpYmlaMEg4djlrTEZkdVNmeWE5NkNrdWFPMV90ZEtadjAzQk82b0V4QnJXYW1PTHpfSDV2MnN6VGxCMFZKTTlHc3lwS1UzNHo3aXBESzFxQV9FS0YyZWF3UHZRdXltZnlIWUU?oc=5",
-          "at": "2026-12-11T15:00:00.000Z"
-        },
-        {
           "family": "shows",
-          "title": "Vikings Beat The Patriots On Thursday Night Football",
-          "url": "https://www.youtube.com/watch?v=porZ03bEsB0",
-          "at": "2026-12-11T15:11:50.000Z"
-        }
-      ],
-      "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots remarks",
-        "New England Patriots locker room"
-      ]
-    },
-    {
-      "id": "victor-wembanyama|injury|2026-12-11",
-      "firedAt": "2026-12-11T15:20:57.953Z",
-      "update": false,
-      "entity": {
-        "name": "Victor Wembanyama",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Spurs vs. Celtics NBA Cup final picks: Dylan Harper, Victor Wembanyama headline injuries at Hinkle Fieldhouse - CBS Sports",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T14:54:52.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Spurs vs. Celtics NBA Cup final picks: Dylan Harper, Victor Wembanyama headline injuries at Hinkle Fieldhouse - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQVzZSSlZhNGhpTHNYRkE4SnNOTG0xcTUwaEpiVG9qanFOZ3pGMXR1Y3R6TnBLY2J4X1lkVkFrVHFmN1RVLXdhS3cyVHFzdHJEVzdnU0RGNFQzM2lYRUpnTy1UNE9GdWdad1REdG05ZHNqNHpLOFpaNDRaNzVCdGZfN2dYLVo5NXM3bjM1WmtuZ2xvZlZIVmRrcWQ3VTdaR0h5R3BtVThXbVZkTkhMRW5IQjlIejdUUm9GWGRtb3FYTC1rbFVmQkl0a015Z3FqT0VUNVdBdXYtOU85VE9rYU1r?oc=5",
-          "at": "2026-12-11T14:54:52.000Z"
+          "title": "Are the Bills Fraud Super Bowl Contenders?",
+          "url": "https://www.youtube.com/shorts/mC3cq50j5MM",
+          "at": "2026-12-11T15:34:16.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Spurs vs. Celtics NBA Cup final picks: Dylan Harper, Victor Wembanyama headline injuries at Hinkle Fieldhouse",
-          "url": "https://www.cbssports.com/betting/news/spurs-vs-celtics-nba-cup-final-picks-dylan-harper-victor-wembanyama-headline-injuries-at-hinkle-fieldhouse/",
-          "at": "2026-12-11T14:54:52.000Z"
+          "family": "google_news",
+          "title": "Josh Allen says he has \"vivid dreams\" of ending the Buffalo Bills' Super Bowl drought - CBS News",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQTGNUZVBUS3I2eWx6RkF2UHRPSTJsSHRoazBxdEF2aGpGMk5JVG85X19aLVJXYVhlOXZwUjNXZy10amxnRjZxaUNxWHZXVUJrc1lMcDFRNkdLbzRibmFBMVRzUkpMSlVtcHhqUWRDenY0azJqUkFma2tDZi1xZm1SQXREaHY0czQ?oc=5",
+          "at": "2026-12-11T15:40:00.000Z"
         }
       ],
       "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama injury",
-        "Victor Wembanyama locker room"
+        "Buffalo Bills press conference",
+        "Buffalo Bills remarks",
+        "Buffalo Bills locker room"
       ]
     }
   ]
