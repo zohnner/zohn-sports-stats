@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-10T23:50:57.448Z",
+  "ranAt": "2026-12-11T00:21:07.437Z",
   "dryRun": false,
-  "itemCount": 621,
+  "itemCount": 622,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "giannis-antetokounmpo|injury|2026-12-10",
-      "firedAt": "2026-12-10T23:50:57.448Z",
+      "id": "jacksonville-jaguars|injury|2026-12-10",
+      "firedAt": "2026-12-11T00:21:07.437Z",
       "update": false,
       "entity": {
-        "name": "Giannis Antetokounmpo",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Jacksonville Jaguars",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "JAX",
         "teamId": null
       },
       "event": "injury",
-      "headline": "cavaliers vs heat",
+      "headline": "Steelers vs. Jaguars Week 14, Thursday injury report: What fans should know - Steelers Wire",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-10T23:30:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-10T23:55:00.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "cavaliers vs heat",
-          "url": "https://www.fearthesword.com/cavs-injury-report/55260/cavs-at-heat-preview-how-to-watch-odds-and-injury-report",
-          "at": "2026-12-10T23:30:00.000Z"
+          "family": "google_news",
+          "title": "Steelers vs. Jaguars Week 14, Thursday injury report: What fans should know - Steelers Wire",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQd1NvYlJCeXhRTG9YTk9Kb09DbVQ0bWVNd3JXSEhsd1Y5R0UzLXpQUWxfQkxzanVCdzlJcHRQMDFSSGI1dkNpMTA3VGhnLTR0blhZV0dFSzFtY0w2SFdXaERTVmJ6WUJoTFltR3JVTEd4S0VMQlpnQjBMQ29DLVJldFdsMXp1aVR0RTVXa0xnNFNKcklpcmpJaUxVYlBqRzBJWXlJZ3hFWFVsS0l5RFNpVHh6cG8wRFZuUlgwdnJVdmFXQmFoVkJwZFMwcw?oc=5",
+          "at": "2026-12-10T23:55:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Latest Injury Update For Miami Heat's Giannis Antetokounmpo Vs. Cleveland Cavaliers - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxORTZrZE9NZTViMzh0eFpCb2REM1NJbExvbGtxNDJCcHhoejVJM3Ixd1BMTDg0bDhLTUYwYlJvdkExVEQyUWt3eXQ4bzh6VFhMOGkxdWlXX09JRkhvb3phUlBnWnp3Zm43Umc2Q0hZcERtNDFrb0QwbU5veHZDSGFYazJCdUxncEJneE1ZdW5GaTFmejNwWlM1TThEbTdsaEllb1prOWw1QVlOSlMyMU1QUmhkSi1Bc3FPSVRpQjRIUUxfZw?oc=5",
-          "at": "2026-12-10T23:47:22.000Z"
+          "title": "Steelers 'Can't Beat Anybody' Without Jaguars Win, Vince Williams Says In Emphatic Take - Steeler Nation",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNQTI2Q283SG5pM3NVelV6TjlfQVlaODRwRzM3QTVaN3hzVEhreGJiNEpERDFIWEdfUTBXcmlpR0VmajZ4ZEU1dHlWak9RMDExc0pSYlYzQklfRGxYWE5XWS1pREFQRmhSWEFQeXFUSWJWOU1JRmJLTHgxLS01eEY1TlYzdENpRUVV?oc=5",
+          "at": "2026-12-10T23:58:16.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "J.K. Dobbins disputes claim he did anything ‘conduct detrimental’ in Denver",
+          "url": "https://sports.yahoo.com/nfl/articles/j-k-dobbins-disputes-claim-000000262.html",
+          "at": "2026-12-11T00:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Giannis Antetokounmpo press conference",
-        "Giannis Antetokounmpo injury",
-        "Giannis Antetokounmpo locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars injury",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
