@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T17:40:55.635Z",
+  "ranAt": "2026-12-11T18:40:58.063Z",
   "dryRun": false,
-  "itemCount": 633,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,111 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|fired|2026-12-11",
-      "firedAt": "2026-12-11T17:40:55.635Z",
+      "id": "josh-allen|remarks|2026-12-11",
+      "firedAt": "2026-12-11T18:40:58.063Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
-        "kind": "team",
+        "name": "Josh Allen",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "MIN",
+        "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "\"It's hard to win in the NFL\": Emmanuel Acho dismisses Vikings' postseason seed after \"ugly\" game vs. Patriots - Sportskeeda",
+      "event": "remarks",
+      "headline": "Tom Brady Says Josh Allen's Confidence Ebbs and Flows in a Way Patrick Mahomes' Doesn't - Yardbarker",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T17:11:00.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-11T18:27:58.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Former Bills HC Sean McDermott on How to Get Josh Allen Over His Current Slump | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=L1h1rnOC3_M",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "\"It's hard to win in the NFL\": Emmanuel Acho dismisses Vikings' postseason seed after \"ugly\" game vs. Patriots - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRGR6ckVYZHl5S3RPVThvdHZ5YVNUWFJMajZwb1NnMjVNYk1yWHVtVWRPcVFiMzVINk9NVHpCVmtNOGFVcWVQX3hRdDlxWVVyTXN0aHhWTWNFSnllb2JxeFVHektDNUJhWTI1R25tcGE5UGRGYTdHdG9hMUJobGhtcDB0VEk1ZUF5Vl92SWt5UFBQbjMweF83Y1JwOWQ2SV9QZklNaW9IWDFuQ0sxZ1l6NFJEOVpVY2RxZDg1UVFfODNvdw?oc=5",
-          "at": "2026-12-11T17:11:00.000Z"
+          "title": "Tom Brady Says Josh Allen's Confidence Ebbs and Flows in a Way Patrick Mahomes' Doesn't - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQVzBWdVVkTjE1VlF6OVQ0WXhIcXY0RG14UG9WWGExUVZYdGFJWkhSQzg5LWlrX1hEQlhnNDE2UjNabGo1QXF2VGIyXzUtbWFBd2VQZFB6TTN0a3p0U2x1N1VrcV8xYjNyNWRLMW5FMHJ1N05zNXltNzZoakpSYXp0MDdCUXhHUWRkZjVHcFJiV2RfMTJBekZmZ21ZLV9QWnFrTE51NHRRR0F1S3B0Z3lsa0psaHZDVWhyejc2LVplTHJQRmVDdDFMYWJseFdHQ2dWT05HOS1RMzI2dw?oc=5",
+          "at": "2026-12-11T18:27:58.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Inside J.J. McCarthy's tumultuous Vikings tenure: Frostbite, immaturity concerns and a Giants reset",
-          "url": "https://www.cbssports.com/nfl/news/j-j-mccarthy-vikings-tenure-new-york-giants-qb/",
-          "at": "2026-12-11T17:18:43.000Z"
+          "family": "shows",
+          "title": "Former Bills HC Sean McDermott on How to Get Josh Allen Over His Current Slump | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=L1h1rnOC3_M",
+          "at": "2026-12-11T18:32:16.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings fired",
-        "Minnesota Vikings locker room"
+        "Josh Allen press conference",
+        "Josh Allen remarks",
+        "Josh Allen locker room"
+      ]
+    },
+    {
+      "id": "buffalo-bills|injury|2026-12-11",
+      "firedAt": "2026-12-11T18:40:58.063Z",
+      "update": false,
+      "entity": {
+        "name": "Buffalo Bills",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "BUF",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Buffalo Bills injury report vs. Packers | Week 14 - Buffalo Bills",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-11T18:27:58.000Z",
+      "score": 24,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Former Bills HC Sean McDermott on How to Get Josh Allen Over His Current Slump | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=L1h1rnOC3_M",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Buffalo Bills injury report vs. Packers | Week 14 - Buffalo Bills",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNeUJEZE5sT08zVThEN1lRZ2xWWVJXMk9Qd3RRZ2k3UG9IT2tWdjAwZzU1YXM5dHlPcFpVT0d6VXYta3YxOEFNZWUyTy1HbUJzM3lFVnpSREV6Y2JDME5hYmtIUndhZTUyeUtYS0YycjFFSjFSXzhRRXhrc3ZFNXVXaHZrVDIybVE?oc=5",
+          "at": "2026-12-11T18:27:58.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Former Bills HC Sean McDermott on How to Get Josh Allen Over His Current Slump | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=L1h1rnOC3_M",
+          "at": "2026-12-11T18:32:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Buffalo Bills Slammed With Brutal Prediction Before Facing Packers - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPTklKbWdXSF9OMFpfWjJvVmg4VjhZclFXVEdYZGZMSnljaWVaNUpKczN4OVFVOE03c2N2YlJHMVJnaU8zUGVZX1RhYUxVdVBjR2pKcVFzaXFqZmVuQ09XR0d1VlVEQVluaEp2MWxSRlZqZHliTHA2Qzd2WVdheDZJaV8ybHI0b1daYjNPeWVFeDJBRzc0a2wxRUc2eWF1WjM4RUFfNGZjeHE2cTZ3bTN1cjR1bFg1UHVZYXpuVXE4RTRTZw?oc=5",
+          "at": "2026-12-11T18:34:02.000Z"
+        }
+      ],
+      "searchHints": [
+        "Buffalo Bills press conference",
+        "Buffalo Bills injury",
+        "Buffalo Bills locker room"
       ]
     }
   ]
