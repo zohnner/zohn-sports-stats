@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T22:10:54.118Z",
+  "ranAt": "2026-12-11T23:10:56.635Z",
   "dryRun": false,
-  "itemCount": 628,
+  "itemCount": 602,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "lane-kiffin|fired|2026-12-11",
-      "firedAt": "2026-12-11T22:10:54.118Z",
+      "id": "jacksonville-jaguars|injury|2026-12-11",
+      "firedAt": "2026-12-11T23:10:56.635Z",
       "update": false,
       "entity": {
-        "name": "Lane Kiffin",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "LSU",
-        "teamId": 99
+        "name": "Jacksonville Jaguars",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "JAX",
+        "teamId": null
       },
-      "event": "fired",
-      "headline": "Report: Alabama targeting LSU OC Charlie Weis Jr. as offensive coordinator",
+      "event": "injury",
+      "headline": "ESPN’s Jeremy Fowler: JK Dobbins Gave Up Guaranteed Money to Get Out of Denver | The Rich Eisen Show",
       "sourceFamilies": [
-        "trends",
-        "yahoo"
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T21:50:00.000Z",
-      "score": 30,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-11T23:00:28.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "ESPN’s Jeremy Fowler: JK Dobbins Gave Up Guaranteed Money to Get Out of Denver | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=_mgMbAx0o4I",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "trends",
-          "title": "charlie weis jr",
-          "url": "https://247sports.com/college/lsu/longformarticle/lsu-tigers-football-nagys-take-decision-time-for-lane-kiffin-amid-blake-baker-charlie-weis-jr-buzz-294243077/",
-          "at": "2026-12-11T21:50:00.000Z"
+          "family": "shows",
+          "title": "ESPN’s Jeremy Fowler: JK Dobbins Gave Up Guaranteed Money to Get Out of Denver | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=_mgMbAx0o4I",
+          "at": "2026-12-11T23:00:28.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Report: Alabama targeting LSU OC Charlie Weis Jr. as offensive coordinator",
-          "url": "https://sports.yahoo.com/college-football/articles/report-alabama-targeting-lsu-oc-220141684.html",
-          "at": "2026-12-11T22:01:41.000Z"
+          "family": "google_news",
+          "title": "Jaguars provide key update on newly signed RB ahead of Steelers matchup - Steelers Wire",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQSkE5enVUaTBlejZUTmdZM2JlOVo2RjFpOTZuM2l3Zlg3NTdzQmpWdEc4OFI0YldkQWJoVE85cDhRdEx1aERoUmcxdGJfUEtkd1ItbklDakZ3MXJsZHVtVXJEUWQwUFJhVkx6SXNLTzR5T2tKNUJOeWJDcTZ3dXhCZWsxN2wyS1RIQ3dKcDhlMW56Q2VqUDFVeTFXRUJMeDRXdHBIY2tZUkhUbHlTWF9ZenNCX3oyREJudExGUm1tcEZ6Mi1mYlBRRXZWY1RGN0Vk?oc=5",
+          "at": "2026-12-11T23:01:00.000Z"
         }
       ],
       "searchHints": [
-        "Lane Kiffin press conference",
-        "Lane Kiffin fired",
-        "Lane Kiffin locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars injury",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
