@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T17:00:58.620Z",
+  "ranAt": "2026-12-11T17:40:55.635Z",
   "dryRun": false,
-  "itemCount": 670,
+  "itemCount": 633,
   "watching": 65,
   "health": [
     {
@@ -175,101 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "zion-williamson|trade|2026-12-11",
-      "firedAt": "2026-12-11T17:00:58.620Z",
+      "id": "minnesota-vikings|fired|2026-12-11",
+      "firedAt": "2026-12-11T17:40:55.635Z",
       "update": false,
       "entity": {
-        "name": "Zion Williamson",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Minnesota Vikings",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "MIN",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
+      "event": "fired",
+      "headline": "\"It's hard to win in the NFL\": Emmanuel Acho dismisses Vikings' postseason seed after \"ugly\" game vs. Patriots - Sportskeeda",
       "sourceFamilies": [
         "cbs",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T16:39:25.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-11T17:11:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVEY2UUJ1V3RBQ1hWdzFsT1ZWZjY1ajdQRmRQZk1jQjQwMWJyRlhIRlNUZmVxTHF6cEJ6TEpWLWZQMUlESWlhZUg3REJzeU1ZUWJHMTVncXZULVJHSmh3VzJrMEVMQkktWHEwMVh4SmRLMkdJaVNoMmdyanJHYnZKc01jUFZSemF1R3lMdmJobURPT2hlUkVXRzR4dDRtM2VQWDV0ZHdxbmNDMVFH?oc=5",
-          "at": "2026-12-11T16:39:25.000Z"
+          "title": "\"It's hard to win in the NFL\": Emmanuel Acho dismisses Vikings' postseason seed after \"ugly\" game vs. Patriots - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQRGR6ckVYZHl5S3RPVThvdHZ5YVNUWFJMajZwb1NnMjVNYk1yWHVtVWRPcVFiMzVINk9NVHpCVmtNOGFVcWVQX3hRdDlxWVVyTXN0aHhWTWNFSnllb2JxeFVHektDNUJhWTI1R25tcGE5UGRGYTdHdG9hMUJobGhtcDB0VEk1ZUF5Vl92SWt5UFBQbjMweF83Y1JwOWQ2SV9QZklNaW9IWDFuQ0sxZ1l6NFJEOVpVY2RxZDg1UVFfODNvdw?oc=5",
+          "at": "2026-12-11T17:11:00.000Z"
         },
         {
           "family": "cbs",
-          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up",
-          "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-zion-williamson-evan-mobley-julius-randle/",
-          "at": "2026-12-11T16:39:25.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - NewsBreak: Local News & Alerts",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZVlDY0dteGJGSTNjVk9YNjRfeWU4WXRqQkhQdnNtU0NVVkR2VnFqUjBONzBaSU5SWWp5ODFfbDdzSkF1UGkydG5zaVlZZTRqMXM5ZWk3aGNtV3Ewc1FXTi1MdG1DSTcyTll0TnEzZmRGTExncFBVMm9GY3VYWV9femRNVXhZM2Fqa0RKV1Zsd3lXeEJXNm1kaXJHOGt0YWxQUFVhY1NoM2x3ZXh6YXVBNHJ5UktTQlVkM3Z0d2tUWlhtWHJMcVJRZjJKSDNPczQ3?oc=5",
-          "at": "2026-12-11T16:39:52.000Z"
+          "title": "Inside J.J. McCarthy's tumultuous Vikings tenure: Frostbite, immaturity concerns and a Giants reset",
+          "url": "https://www.cbssports.com/nfl/news/j-j-mccarthy-vikings-tenure-new-york-giants-qb/",
+          "at": "2026-12-11T17:18:43.000Z"
         }
       ],
       "searchHints": [
-        "Zion Williamson press conference",
-        "Zion Williamson trade",
-        "Zion Williamson locker room"
-      ]
-    },
-    {
-      "id": "evan-mobley|trade|2026-12-11",
-      "firedAt": "2026-12-11T17:00:58.620Z",
-      "update": false,
-      "entity": {
-        "name": "Evan Mobley",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T16:39:25.000Z",
-      "score": 23,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOVEY2UUJ1V3RBQ1hWdzFsT1ZWZjY1ajdQRmRQZk1jQjQwMWJyRlhIRlNUZmVxTHF6cEJ6TEpWLWZQMUlESWlhZUg3REJzeU1ZUWJHMTVncXZULVJHSmh3VzJrMEVMQkktWHEwMVh4SmRLMkdJaVNoMmdyanJHYnZKc01jUFZSemF1R3lMdmJobURPT2hlUkVXRzR4dDRtM2VQWDV0ZHdxbmNDMVFH?oc=5",
-          "at": "2026-12-11T16:39:25.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up",
-          "url": "https://www.cbssports.com/nba/news/nba-trade-rumors-anthony-davis-zion-williamson-evan-mobley-julius-randle/",
-          "at": "2026-12-11T16:39:25.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NBA rumors: Latest on Anthony Davis, Zion Williamson, Evan Mobley, more as trade talks heat up - NewsBreak: Local News & Alerts",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOZVlDY0dteGJGSTNjVk9YNjRfeWU4WXRqQkhQdnNtU0NVVkR2VnFqUjBONzBaSU5SWWp5ODFfbDdzSkF1UGkydG5zaVlZZTRqMXM5ZWk3aGNtV3Ewc1FXTi1MdG1DSTcyTll0TnEzZmRGTExncFBVMm9GY3VYWV9femRNVXhZM2Fqa0RKV1Zsd3lXeEJXNm1kaXJHOGt0YWxQUFVhY1NoM2x3ZXh6YXVBNHJ5UktTQlVkM3Z0d2tUWlhtWHJMcVJRZjJKSDNPczQ3?oc=5",
-          "at": "2026-12-11T16:39:52.000Z"
-        }
-      ],
-      "searchHints": [
-        "Evan Mobley press conference",
-        "Evan Mobley trade",
-        "Evan Mobley locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings fired",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
