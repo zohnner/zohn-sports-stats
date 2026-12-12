@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-12T18:40:55.876Z",
+  "ranAt": "2026-12-12T20:10:55.514Z",
   "dryRun": false,
-  "itemCount": 603,
+  "itemCount": 597,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,72 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|injury|2026-12-12",
-      "firedAt": "2026-12-12T18:40:55.876Z",
+      "id": "pittsburgh-steelers|injury|2026-12-12",
+      "firedAt": "2026-12-12T20:10:55.514Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
         "team": "PIT",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Mike McCarthy offers positive update on Mason McCormick’s injury recovery - Behind the Steel Curtain",
+      "headline": "Steelers’ Week 14 Saturday Injury Report: Three Players Ruled Out - Steelers Depot",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-12T18:30:00.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-12T19:45:01.000Z",
+      "score": 26,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Steelers DT Cam Heyward: Roughing the Passer Rule Need More Clarity & Review | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=Z3OqjJzW_hQ",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Mike McCarthy offers positive update on Mason McCormick’s injury recovery - Behind the Steel Curtain",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQVA0cDQtdE1aRDBORFpJSWNvcW05TXBUTUZhUkNzZGg3cWlGY1FVN0o2VlNiMEZ1SEtaV2tMLVVoVGNqczh6SHRWRVRKcG03YmZXVDNCT1hFSmFmb0p2ZUhBTWNOei0zYWFwSUd1M2ZST01sR0tWTTA2ZUxYY0U0RE43VlRpY1oyREh3REtGR0EzOWFkVFhMN280UHkxTEVJWnpIbTV0Wm9JMmxSTmVMWnNpaEtiZnhJZjd3VTZrX1BieEVmUnBKemF4bWt3bk9mQ2VkQzhPblRpUQ?oc=5",
-          "at": "2026-12-12T18:30:00.000Z"
+          "title": "Former Steelers RB Assaults Boy, Arrested On Battery Charges (Breaking) - Gridiron Heroics",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1VRDI1eVdvMTVzU1kxQVZ4SWlSUlFtWVpQcXhhSDVIMkcycnJURmdPa0dHSWRpdTczdmd3VXlVOG9ZR1RCUTN1YXB6WWVCNlBURWlKUEJSSEZna0s2YURFWmRFVUphdmRpc0FFTzBveklDT2pLNHpBYw?oc=5",
+          "at": "2026-12-12T19:45:01.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Mike McCarthy offers positive update on Mason McCormick’s injury recovery",
-          "url": "https://sports.yahoo.com/nfl/articles/mike-mccarthy-offers-positive-mason-183000056.html",
-          "at": "2026-12-12T18:30:00.000Z"
+          "family": "google_news",
+          "title": "Steelers’ Week 14 Saturday Injury Report: Three Players Ruled Out - Steelers Depot",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNUjJrVXJ2MUdhZlNoemx3SUVQOENJTlBlQ2s1U0hxMFUta0stRDMwcGFiWHROWmNhbWdaWnVZTjIwbTVRaUl5LXFCeDJkd05HbFlhTm9wM24ydXhDSHdKVnhtVDFWeGhKaDhFNHJyMlg0VFUzM05pWmhpWWpIUS1CajgxVDkwWkVUM0NaZ1E2RWl3OEM5SFRLWi1XTno5Z0U?oc=5",
+          "at": "2026-12-12T19:45:46.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Injury Report Week 14: 3 Ruled out vs. the Jaguars - Steel Curtain Network",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPcm5uOGNuN3hRcFdPdThsUTVEbVBMc1JRc21uSFpuMXZkQUJOTUdiQnlXT3JVYUZTYXVQRURlTWphU0VUX29Tc3k2MzJZNmU5c0ZtR056ZGRhUjJqYkl2bUJZQTBmNGVjSnVvamt5TGtjcUFLTzBDM3dhWVNrRFl6NU84YlRpVWREMG55dDQzNHk0U3VQenYzTWx3?oc=5",
+          "at": "2026-12-12T19:48:25.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers Injury Report: Two Defenders Out, Rico Dowdle Questionable vs. Jags - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNTjRJb19FS2piS1VNSW5ZeFJYT1ExZVlkUGJTME9YUWZtNGZWRVdnclJQRVIxeExWWDBvSHdLWnVNQlpiX3JKa3dNSzNRQmZnQVRZd1M0aloxdVBtdWJVR1ZERlZwVC1udTNsQzZmV2ZHeDBlalNNaTVra3RVRVljelBsTUg4amg0dmRHek8xdDlpQUhTTDhmRWJQUDh6NWRobFRrWTF1OWg2WnRyRGJZX0x2TUJGUEp5V1E?oc=5",
+          "at": "2026-12-12T19:48:29.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Steelers DT Cam Heyward: Roughing the Passer Rule Need More Clarity & Review | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=Z3OqjJzW_hQ",
+          "at": "2026-12-12T20:00:09.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy injury",
-        "Mike McCarthy locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
