@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-12T00:20:55.357Z",
+  "ranAt": "2026-12-12T01:20:54.006Z",
   "dryRun": false,
-  "itemCount": 597,
+  "itemCount": 596,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|injury|2026-12-11",
-      "firedAt": "2026-12-12T00:20:55.357Z",
+      "id": "jacksonville-jaguars|fired|2026-12-11",
+      "firedAt": "2026-12-12T01:20:54.006Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
+        "name": "Jacksonville Jaguars",
         "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "JAX",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Jaguars-Steelers Friday Injury Updates For MNF - Big Cat Country",
+      "event": "fired",
+      "headline": "ESPN’s Jeremy Fowler Talks NFC North, Jags, NFL Hot Seats & More with Rich Eisen | Full Interview",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-12T00:09:00.000Z",
-      "score": 18,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-12T01:00:16.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "ESPN’s Jeremy Fowler Talks NFC North, Jags, NFL Hot Seats & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=AsplCQwmMQM",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jaguars-Steelers Friday Injury Updates For MNF - Big Cat Country",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYTYtTDdRT2t1YUhELXpWa21yanBIQl83N3RhMXh0WWxObmIwUkd6bm9IV2F0bl83LTdFYWJtbnRNV0lfVFdCajdHbVQ3Z1NVbWJBVDZhV2ZaRExUSzcxZjBUMHhxSU1aSU5sdmdYSXNwbDRXMWV5VG41c0YxMkZicTBnUXhLTGdGT2FIWk10TmdrMllLaHl2X0hjZmh1S1lJMmJLVVdtSGg0WXZ5Z1czaGxn?oc=5",
-          "at": "2026-12-12T00:09:00.000Z"
+          "title": "Jaguars get huge WR injury update ahead of Week 14 vs. Steelers | See link below ⬇️ 📸 Brad Penner, IMAGN IMAGES via Reuters Connect - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVnlMMkZvRlFFa3VfMzZhUUNDVUxSQWY0cExEYVQ3dFB5WDNoS04wRGZkcUlXYmF3RmJkWEUtamJrUVFGZkstUWxrdnJwSy03dzZVYlE5REhlVTVrTXhHRlFRVmR3aDF2NWtUbjdxcW9vbnpJM3k1Q256SmFVdnNyVXFwbXhiRlpYQ2NNNFdHQ0tDTXhvUnQzUGZ4TXk2YTRHS1JJV3NmY2pZSjJDZ1VDOXBQN1ZBam11dldZWWUtYTZSeWxRNWktWjQxdUNhTFJRVmF1c2k4dThGQkZ1UjNrajQteThUQQ?oc=5",
+          "at": "2026-12-12T01:00:16.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Jaguars-Steelers Friday Injury Updates For MNF - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdlc0OFVvOGtIYW11LVAzUGtNa0U5MTVuZi12R3Z6Y3BERHFrNTJyZzFvZUl2ZE5qVzAwbDJIRU10WmRpc3hJR3ppU2dlWlljb3ZyYWcwTUJoOFluWlRzRkRSVlc1UGRIWEFidXpmOXl2WW5yaWF5Nzl5TGpkalJrODVIY0hBZWkzSXZuaUl2VVN5VTlnaEE?oc=5",
-          "at": "2026-12-12T00:09:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Jaguars-Steelers Friday Injury Updates For MNF",
-          "url": "https://sports.yahoo.com/nfl/articles/jaguars-steelers-friday-injury-updates-000924015.html",
-          "at": "2026-12-12T00:09:24.000Z"
+          "family": "shows",
+          "title": "ESPN’s Jeremy Fowler Talks NFC North, Jags, NFL Hot Seats & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=AsplCQwmMQM",
+          "at": "2026-12-12T01:00:34.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers injury",
-        "Pittsburgh Steelers locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars fired",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
