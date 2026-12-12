@@ -23,7 +23,9 @@ Thumbs.db
 
 # Meta / prompting files — not project code
 reflection.md
-.claude/
+.claude/*
+!.claude/commands/
+!.claude/settings.json
 
 # Owner-private session checklists — contain operational security detail
 owner-checklist-*.md
