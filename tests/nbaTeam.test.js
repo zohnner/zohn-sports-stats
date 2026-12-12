@@ -41,7 +41,7 @@ function load(files, extra = {}) {
     return { ctx, els };
 }
 
-const { ctx } = load(['nba.js']);
+const { ctx } = load(['teamPage.js', 'nfl.js', 'nba.js']);
 
 test('team key: ESPN abbr is canonical, common long forms alias to it', () => {
     assert.equal(ctx._nbaTeamKey('sas'), 'SA');
@@ -105,7 +105,7 @@ test('roster: grouped Guards/Forwards/Centers with ESPN injury status', () => {
 });
 
 test('schedule: last five finals newest first, next three unfinished oldest first', () => {
-    const g = ctx._nbaTeamGames(FX.schedule.events, FX.roster.team.id);
+    const g = ctx._espnTeamGames(FX.schedule.events, FX.roster.team.id);
     assert.equal(g.recent.length, 5);
     assert.equal(g.upcoming.length, 3);
     const ts = r => new Date(r.date).getTime();
@@ -157,7 +157,7 @@ test('render: standings unavailable still renders identity, roster and games', (
 const NY = JSON.parse(fs.readFileSync(path.join(__dirname, 'fixtures', 'nba-schedule-ny-trim.json'), 'utf8'));
 
 test('game log: every final, newest first, with margin and running record', () => {
-    const { log } = ctx._nbaTeamGames(NY.events, NY.team.id);
+    const { log } = ctx._espnTeamGames(NY.events, NY.team.id);
     assert.equal(log.length, 11);
     assert.equal(log[0].record, '6-5');
     assert.equal(log[log.length - 1].record, '0-1');
@@ -169,26 +169,26 @@ test('game log: every final, newest first, with margin and running record', () =
 });
 
 test('game log splits: reproduce #114 (Knicks allowed 108.0 in the first 3, 99.9 in the next 7)', () => {
-    const { log } = ctx._nbaTeamGames(NY.events, NY.team.id);
-    assert.equal(ctx._nbaTeamSplit(log.slice(-3), null).pa, 108);
-    assert.equal(ctx._nbaTeamSplit(log.slice(1, 8), null).pa, 99.9);
-    const l5 = ctx._nbaTeamSplit(log, 5), l10 = ctx._nbaTeamSplit(log, 10), all = ctx._nbaTeamSplit(log, null);
+    const { log } = ctx._espnTeamGames(NY.events, NY.team.id);
+    assert.equal(ctx._teamSplit(log.slice(-3), null).pa, 108);
+    assert.equal(ctx._teamSplit(log.slice(1, 8), null).pa, 99.9);
+    const l5 = ctx._teamSplit(log, 5), l10 = ctx._teamSplit(log, 10), all = ctx._teamSplit(log, null);
     assert.deepEqual([l5.w, l5.l, l10.w, l10.l, all.w, all.l, all.n], [4, 1, 6, 4, 6, 5, 11]);
     assert.equal(all.margin, 6.8);
-    assert.equal(ctx._nbaTeamSplit([], null), null);
+    assert.equal(ctx._teamSplit([], null), null);
 });
 
 test('game log: non-regular-season finals are left out', () => {
     const pre = JSON.parse(JSON.stringify(NY.events[0]));
     pre.id = 'pre1'; pre.seasonType.type = 1; pre.date = '2026-10-10T23:30Z';
-    const { log } = ctx._nbaTeamGames([pre, ...NY.events], NY.team.id);
+    const { log } = ctx._espnTeamGames([pre, ...NY.events], NY.team.id);
     assert.equal(log.length, 11);
     assert.ok(!log.some(r => r.id === 'pre1'));
 });
 
 test('game log card: splits table, newest 10 rows, the rest behind a toggle', () => {
-    const { log } = ctx._nbaTeamGames(NY.events, NY.team.id);
-    const html = ctx._nbaTeamGameLogCard(log);
+    const { log } = ctx._espnTeamGames(NY.events, NY.team.id);
+    const html = ctx._teamGameLogCard(log, { gamePrefix: 'nba-game-' });
     assert.match(html, /Last 5<\/td><td>4-1/);
     assert.match(html, /Last 10<\/td><td>6-4/);
     assert.match(html, /Season<\/td><td>6-5/);
@@ -196,5 +196,5 @@ test('game log card: splits table, newest 10 rows, the rest behind a toggle', ()
     assert.equal((html.match(/navigateTo\('nba-game-/g) || []).length, 11);
     assert.match(html, /107-115/);
     assert.match(html, /\u22128/);
-    assert.match(ctx._nbaTeamGameLogCard([]), /No games played yet/);
+    assert.match(ctx._teamGameLogCard([], { gamePrefix: 'nba-game-' }), /No games played yet/);
 });
