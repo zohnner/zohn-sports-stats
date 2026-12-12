@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-12-kevin-durant-plus-103-rockets-seven-straight",
+  "team": "HOU",
+  "teamName": "Houston Rockets",
+  "name": "Kevin Durant",
+  "caption": "Kevin Durant is +103 in the Houston Rockets' 7 straight wins. Houston won those games by 97 points in all, so the Rockets were outscored when he sat. Is he the reason Houston is 19-5?",
+  "hashtags": ["#KevinDurant", "#HoustonRockets", "#AlperenSengun", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Houston's win streak lives in *Kevin Durant's* minutes." },
+    { "type": "stat", "kicker": "Rockets, Durant on the floor", "value": "+103", "label": "in 7 straight wins" },
+    { "type": "bars", "title": "Rockets margin in the streak", "rows": [
+      { "label": "Durant on", "value": 103, "hi": true },
+      { "label": "Whole games", "value": 97 },
+      { "label": "Durant off", "value": -6 }
+    ] },
+    { "type": "text", "text": "Before the streak, Houston won his bench minutes by *22*." },
+    { "type": "text", "text": "He's shooting 57.4% in the streak, up from 50.5%." }
+  ]
+}
