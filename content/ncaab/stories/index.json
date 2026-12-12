@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-12-jack-benter-8-threes-purdue-routs-tennessee",
+      "title": "Jack Benter made 8 threes, No. 17 Tennessee made 6, and 5-6 Purdue won by 27",
+      "dek": "It is the 2nd-widest loss by a ranked team to an unranked one this season, and 1 of only 2 such wins by a team with a losing record.",
+      "date": "2026-12-12",
+      "season": 2027,
+      "teams": [
+        "PUR",
+        "TENN"
+      ],
+      "players": [
+        "5102618"
+      ],
+      "hero_stat": "8 of 10 from 3 for Benter; Tennessee made 6 as a team",
+      "url": "/ncaab/stories/2026-12-12-jack-benter-8-threes-purdue-routs-tennessee",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-07-vanderbilt-10-0-second-straight-season",
       "title": "Vanderbilt is 10-0 for a 2nd straight season",
       "dek": "Tyler Tanner leads the Commodores at 17.7 points a game, and Vanderbilt is winning by 26.7 points a game.",
