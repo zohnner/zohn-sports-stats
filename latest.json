@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-12T06:00:54.566Z",
+  "ranAt": "2026-12-12T15:20:52.786Z",
   "dryRun": false,
-  "itemCount": 536,
+  "itemCount": 607,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -157,8 +157,8 @@
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
@@ -169,58 +169,52 @@
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "jayson-tatum|remarks|2026-12-12",
-      "firedAt": "2026-12-12T06:00:54.566Z",
+      "id": "green-bay-packers|injury|2026-12-12",
+      "firedAt": "2026-12-12T15:20:52.786Z",
       "update": false,
       "entity": {
-        "name": "Jayson Tatum",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Green Bay Packers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "GB",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "\"Paul George Got Robbed\" - NBA Fans Slam Voters After Jayson Tatum Wins Cup MVP Despite 5-21 Shooting in Final - College Sports Network",
+      "event": "injury",
+      "headline": "Greg Rousseau won't play in Week 14",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-12T05:48:28.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-12T15:03:18.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "\"Paul George Got Robbed\" - NBA Fans Slam Voters After Jayson Tatum Wins Cup MVP Despite 5-21 Shooting in Final - College Sports Network",
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPajZndnZfMkdxdXFIU0l2VzRVamxlcGtQaWptcUEwMjVxak5IZ2QzVlNiaUdzVHBsbWRURzJWYnNtN1gwcXE5Y3RIaUg5dzZ3TktLb0RRcUNjallscTFlMGhLUXJtYXhMLWpvSGNGRUF1Sng5ZFB5VXRESUhHYmVKeHhSVktKZjFHejVMNjk2dGdlV0JuWEpUZWowaDV3UGpPUkZSYmh4RGJ4TWV1TzJNS2k5NGJfWkRWRktBcXU1WFBOTlU1LTFSdTh6RVU2a3NmdXgxaTYxeFVJYWt1WnFJ?oc=5",
-          "at": "2026-12-12T05:48:28.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Celtics' Jayson Tatum says no to raising NBA Cup banner to TD Garden rafters",
-          "url": "https://www.espn.com/nba/story/_/id/50758195/celtics-jayson-tatum-says-no-nba-cup-banner-td-garden",
-          "at": "2026-12-12T05:57:15.000Z"
+          "family": "yahoo",
+          "title": "Greg Rousseau won't play in Week 14",
+          "url": "https://sports.yahoo.com/nfl/articles/greg-rousseau-wont-play-week-150318627.html",
+          "at": "2026-12-12T15:03:18.000Z"
         },
         {
           "family": "google_news",
-          "title": "Celtics' Jayson Tatum says no to raising NBA Cup banner to TD Garden rafters - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOOGl6MUVrNkFGVEJnNHdJWTg3QmpyamFlU2hsWkRBaDBCak00MnRIZU9fRlUyeHlwYkliMzYxZWNMYUVyUlpoYWcxN0ZTaDQxYVJNZU52TzV4d1ZmQ0lXc1NnWVFUWGVCNkdwWEFqMXBIdUFSUUNPQkNXaVl4V0FGM0VmSmZrZXdpSzFJSGxGVU5RSktESTZNTHp1Z2NBV0JQci1z?oc=5",
-          "at": "2026-12-12T06:00:07.000Z"
+          "title": "Packers’ First-Rounder Reveals He’s Playing Through Brutal Injury - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1tVXhtTFZQYTNmQ2tTU3JBUVk4T0EzSUQ1VWlKXzdMbktCc2JIb0cwb2M0MnQzM1ZwbnF3X3dDS0pHcU5Sc3k1LVlZOVhINUhFanlfN2prcVlDX1pWU2FNZUFmVWp6NWZQWlhtRHdqREpPZUhYYnRWVm1saWduUQ?oc=5",
+          "at": "2026-12-12T15:14:28.000Z"
         }
       ],
       "searchHints": [
-        "Jayson Tatum press conference",
-        "Jayson Tatum remarks",
-        "Jayson Tatum locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers injury",
+        "Green Bay Packers locker room"
       ]
     }
   ]
