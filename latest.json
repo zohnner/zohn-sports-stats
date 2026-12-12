@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-12T17:20:54.569Z",
+  "ranAt": "2026-12-12T18:40:55.876Z",
   "dryRun": false,
-  "itemCount": 622,
+  "itemCount": 603,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|remarks|2026-12-12",
-      "firedAt": "2026-12-12T17:20:54.569Z",
+      "id": "mike-mccarthy|injury|2026-12-12",
+      "firedAt": "2026-12-12T18:40:55.876Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
         "team": "PIT",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Ryan Clark says quiet part out loud about Aaron Rodgers after Steelers exit | See link below ⬇️ 📸 Eric Hartline, IMAGN IMAGES via Reuters Connect - Facebook",
+      "event": "injury",
+      "headline": "Mike McCarthy offers positive update on Mason McCormick’s injury recovery - Behind the Steel Curtain",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-12T17:00:02.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "The Rich Eisen Top 5: NFL Week 14’s Juiciest Matchups",
-          "url": "https://www.youtube.com/watch?v=jG-YfkMmgaQ",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-12T18:30:00.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "The Rich Eisen Top 5: NFL Week 14’s Juiciest Matchups",
-          "url": "https://www.youtube.com/watch?v=jG-YfkMmgaQ",
-          "at": "2026-12-12T17:00:02.000Z"
+          "family": "google_news",
+          "title": "Mike McCarthy offers positive update on Mason McCormick’s injury recovery - Behind the Steel Curtain",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQQVA0cDQtdE1aRDBORFpJSWNvcW05TXBUTUZhUkNzZGg3cWlGY1FVN0o2VlNiMEZ1SEtaV2tMLVVoVGNqczh6SHRWRVRKcG03YmZXVDNCT1hFSmFmb0p2ZUhBTWNOei0zYWFwSUd1M2ZST01sR0tWTTA2ZUxYY0U0RE43VlRpY1oyREh3REtGR0EzOWFkVFhMN280UHkxTEVJWnpIbTV0Wm9JMmxSTmVMWnNpaEtiZnhJZjd3VTZrX1BieEVmUnBKemF4bWt3bk9mQ2VkQzhPblRpUQ?oc=5",
+          "at": "2026-12-12T18:30:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Ryan Clark says quiet part out loud about Aaron Rodgers after Steelers exit | See link below ⬇️ 📸 Eric Hartline, IMAGN IMAGES via Reuters Connect - Facebook",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOTTEzazFrRC1kTUh6RFFpc0E5bHV4Vzhja0FmUlFyQjVTNlgzb2piZHdQRFBlYy1BLW4zc0x0NzJxbXV3c1NUTlhLWEZVRVFoMlA3bWRsdmhvVjVweWJVbjI5Q2tNNjJCenpYMlVwcGNFSlpPVEFRUjUwZnNIbHZqbnVONDJwVzlwd1RXTmo4TDg3OXl0VnJ0WmVvblZrWjY5UDR3NHFsa1lkMm01YVBIcXgtYjJMRDlZWmkwYjlhUlR5bC16ZGN1eS1rYlVWbGZKR3NVeWVxZGk?oc=5",
-          "at": "2026-12-12T17:00:11.000Z"
+          "family": "yahoo",
+          "title": "Mike McCarthy offers positive update on Mason McCormick’s injury recovery",
+          "url": "https://sports.yahoo.com/nfl/articles/mike-mccarthy-offers-positive-mason-183000056.html",
+          "at": "2026-12-12T18:30:00.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers remarks",
-        "Pittsburgh Steelers locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy injury",
+        "Mike McCarthy locker room"
       ]
     }
   ]
