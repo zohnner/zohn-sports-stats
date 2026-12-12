@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-12T01:20:54.006Z",
+  "ranAt": "2026-12-12T01:50:54.978Z",
   "dryRun": false,
-  "itemCount": 596,
+  "itemCount": 571,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|fired|2026-12-11",
-      "firedAt": "2026-12-12T01:20:54.006Z",
+      "id": "patrick-mahomes|remarks|2026-12-11",
+      "firedAt": "2026-12-12T01:50:54.978Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "JAX",
+        "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "ESPN’s Jeremy Fowler Talks NFC North, Jags, NFL Hot Seats & More with Rich Eisen | Full Interview",
+      "event": "remarks",
+      "headline": "Texas Tech HC Joey McGuire Talks CFP, Mahomes & More with Rich Eisen | Full Interview",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,35 +194,35 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-12T01:00:16.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-12T01:30:00.000Z",
+      "score": 28,
       "showUploads": [
         {
           "show": "The Rich Eisen Show",
-          "title": "ESPN’s Jeremy Fowler Talks NFC North, Jags, NFL Hot Seats & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=AsplCQwmMQM",
+          "title": "Texas Tech HC Joey McGuire Talks CFP, Mahomes & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=rQV3ywjo9MY",
           "fullShow": false,
-          "namesEntity": false
+          "namesEntity": true
         }
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Jaguars get huge WR injury update ahead of Week 14 vs. Steelers | See link below ⬇️ 📸 Brad Penner, IMAGN IMAGES via Reuters Connect - Facebook",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPVnlMMkZvRlFFa3VfMzZhUUNDVUxSQWY0cExEYVQ3dFB5WDNoS04wRGZkcUlXYmF3RmJkWEUtamJrUVFGZkstUWxrdnJwSy03dzZVYlE5REhlVTVrTXhHRlFRVmR3aDF2NWtUbjdxcW9vbnpJM3k1Q256SmFVdnNyVXFwbXhiRlpYQ2NNNFdHQ0tDTXhvUnQzUGZ4TXk2YTRHS1JJV3NmY2pZSjJDZ1VDOXBQN1ZBam11dldZWWUtYTZSeWxRNWktWjQxdUNhTFJRVmF1c2k4dThGQkZ1UjNrajQteThUQQ?oc=5",
-          "at": "2026-12-12T01:00:16.000Z"
+          "family": "shows",
+          "title": "Texas Tech HC Joey McGuire Talks CFP, Mahomes & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=rQV3ywjo9MY",
+          "at": "2026-12-12T01:30:00.000Z"
         },
         {
-          "family": "shows",
-          "title": "ESPN’s Jeremy Fowler Talks NFC North, Jags, NFL Hot Seats & More with Rich Eisen | Full Interview",
-          "url": "https://www.youtube.com/watch?v=AsplCQwmMQM",
-          "at": "2026-12-12T01:00:34.000Z"
+          "family": "google_news",
+          "title": "\"I Don't Think He's Been the Guy\": Steelers Super Bowl Champ Calls Out Patrick Mahomes For Being Carried by Kenneth Walker & Others Ahead of Bengals Game - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNS0dZbWxMSS1kOHBTWWNTX19nMm0yeXpVb2pLbVB6YnVwajZ5WGpfSGF4ckloNVZudk5jN0p1RGpHemdiVlBtbmFvUTNWU3pGVVVWOUJpQmwtT0VteklNd0NZNW5VQmpsWlhEdHdGY2tUbE84X0p1dVBibHhhVXhaRU9wNWc2ck9GYkxoR191WEpZczlReHAwZk1nY24yY01PUTBpZURUdDdOSDRvSWlORjdHSmd3dFdCLWdKT2Y5TWZuejRnckpqY2RaQjFOWEp0ZHVNbjEzQzNXSzQwaFFmLXd6elp4Xzl4eWpqYnN4OGlNYzE0al8xLXpLVXNvYVRSYXlQOTBVMW10eDRHVzduLVFVUjF2dnk0QkFESGdBc0NCNmlyQnktb2F5bXE?oc=5",
+          "at": "2026-12-12T01:35:00.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars fired",
-        "Jacksonville Jaguars locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes remarks",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
