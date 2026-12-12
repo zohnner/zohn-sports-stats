@@ -1,0 +1,19 @@
+{
+  "story": "ncaab/2026-12-12-jack-benter-8-threes-purdue-routs-tennessee",
+  "team": "PUR",
+  "teamName": "Purdue Boilermakers",
+  "name": "Jack Benter",
+  "caption": "Jack Benter made 8 of 10 threes off the bench, and No. 17 Tennessee made 6 as a team. The Purdue Boilermakers came in 5-6 and won 90-63.",
+  "hashtags": ["#JackBenter", "#PurdueBoilermakers", "#TennesseeVolunteers", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "One *Purdue* shooter outscored Tennessee from 3 by himself." },
+    { "type": "stat", "kicker": "Jack Benter from 3", "value": "8 of 10", "label": "28 points off the bench" },
+    { "type": "bars", "title": "Points from 3-pointers", "rows": [
+      { "label": "Benter", "value": 24, "hi": true },
+      { "label": "Rest of Purdue", "value": 21 },
+      { "label": "Tennessee", "value": 18 }
+    ] },
+    { "type": "text", "text": "Purdue came in *5-6*. It beat No. 17 Tennessee by 27." },
+    { "type": "text", "text": "Ranked teams are 191-18 against unranked teams this season." }
+  ]
+}
