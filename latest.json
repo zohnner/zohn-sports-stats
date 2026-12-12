@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-12T15:20:52.786Z",
+  "ranAt": "2026-12-12T16:31:05.280Z",
   "dryRun": false,
-  "itemCount": 607,
+  "itemCount": 615,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2026-12-12",
-      "firedAt": "2026-12-12T15:20:52.786Z",
+      "id": "arch-manning|remarks|2026-12-12",
+      "firedAt": "2026-12-12T16:31:05.280Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "GB",
+        "name": "Arch Manning",
+        "kind": "qb",
+        "sport": "ncaaf",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Greg Rousseau won't play in Week 14",
+      "event": "remarks",
+      "headline": "Skip Bayless Becomes College Football's Laughingstock After Bold Arch Manning Statement - EssentiallySports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-12T15:03:18.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-12T16:05:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Greg Rousseau won't play in Week 14",
-          "url": "https://sports.yahoo.com/nfl/articles/greg-rousseau-wont-play-week-150318627.html",
-          "at": "2026-12-12T15:03:18.000Z"
+          "family": "google_news",
+          "title": "Skip Bayless Becomes College Football's Laughingstock After Bold Arch Manning Statement - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPNFNkUnNfS3hTSjNLWVVFU1FoWE50MmV3a0ZpdE9WX3hLTTFXV1dlOXFlMmVUZ3ZIa0VVTWlYV0FhU25HM185cGhJUjExWjViZzdNZl9YdnRVamRsZ0FNaDBzVm1pZ3JvYVg3WF91V3Rad2p5QTIwQ0tvelQ0Q0x0eVFqN2RvRU0yUWZWR2RNM2VYM2FtcldSTWxfY2FLaVFvLXR2by1YTEZmclhOcXRiSzAyWkNRV29vbFkxRzVnUUNTUWN1Z1JqVlR4MjRmYTVhSm9pemtUbmNNU0p5WS1QMjJB?oc=5",
+          "at": "2026-12-12T16:05:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Packers’ First-Rounder Reveals He’s Playing Through Brutal Injury - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1tVXhtTFZQYTNmQ2tTU3JBUVk4T0EzSUQ1VWlKXzdMbktCc2JIb0cwb2M0MnQzM1ZwbnF3X3dDS0pHcU5Sc3k1LVlZOVhINUhFanlfN2prcVlDX1pWU2FNZUFmVWp6NWZQWlhtRHdqREpPZUhYYnRWVm1saWduUQ?oc=5",
-          "at": "2026-12-12T15:14:28.000Z"
+          "family": "yahoo",
+          "title": "Skip Bayless Becomes College Football's Laughingstock After Bold Arch Manning Statement",
+          "url": "https://sports.yahoo.com/college-football/articles/skip-bayless-becomes-college-footballs-160512476.html",
+          "at": "2026-12-12T16:05:12.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
+        "Arch Manning press conference",
+        "Arch Manning remarks",
+        "Arch Manning locker room"
       ]
     }
   ]
