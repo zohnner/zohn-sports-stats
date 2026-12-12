@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-11-vikings-two-wins-scoring-10-or-fewer-first-since-2016",
+  "team": "MIN",
+  "teamName": "Minnesota Vikings",
+  "caption": "The Minnesota Vikings beat the Patriots 10-9, their 2nd win this season scoring 10 or fewer. No team had done that since the 2016 Rams. Can a 10-3 team keep winning like this?",
+  "hashtags": ["#MinnesotaVikings", "#NewEnglandPatriots", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Minnesota keeps winning games it *barely* scores in." },
+    { "type": "stat", "kicker": "Wins scoring 10 or fewer", "value": "2", "label": "no other team has one" },
+    { "type": "bars", "title": "Wins for teams with 2 such wins", "rows": [{ "label": "Vikings, so far", "value": 10, "hi": true }, { "label": "Giants, 2002", "value": 10 }, { "label": "Packers, 2010", "value": 10 }, { "label": "Panthers, 2002", "value": 7 }, { "label": "Chiefs, 2011", "value": 7 }, { "label": "Rams, 2016", "value": 4 }] },
+    { "type": "stat", "kicker": "Points allowed a game", "value": "15.5", "label": "tied for fewest in the NFL" },
+    { "type": "text", "text": "The first team to do it since the *2016* Rams." }
+  ]
+}

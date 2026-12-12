@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-11-vikings-two-wins-scoring-10-or-fewer-first-since-2016",
+      "title": "Minnesota has 2 wins scoring 10 or fewer, the first team to do it since 2016",
+      "dek": "Of the 5 teams that did it before, only the 2010 Packers won a playoff game, and they won the Super Bowl.",
+      "date": "2026-12-11",
+      "season": 2026,
+      "week": 14,
+      "series": "First Since",
+      "teams": [
+        "MIN",
+        "NE"
+      ],
+      "players": [
+        "5082397"
+      ],
+      "hero_stat": "2 wins scoring 10 or fewer points this season, 6th team to do it since 1999",
+      "url": "/nfl/stories/2026-12-11-vikings-two-wins-scoring-10-or-fewer-first-since-2016",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-08-patriots-sweep-bills-both-losses",
       "title": "New England has handed Buffalo both of its losses",
       "dek": "The Patriots beat the Bills 29-26 in October and 26-24 on Sunday; since 1999 only 4 teams finished with 10 or more wins and every loss to one team.",

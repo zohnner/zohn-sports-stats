@@ -1,0 +1,280 @@
+{
+ "facts": [
+  {
+   "key": "min_score",
+   "value": 10,
+   "label": "Vikings points at New England, 2026-12-10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "ne_score",
+   "value": 9,
+   "label": "Patriots points vs Minnesota, 2026-12-10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "low_wins",
+   "value": 2,
+   "label": "derived: Minnesota regular-season wins in 2026 scoring 10 or fewer points (9-3 at CHI 2026-09-20, 10-9 at NE 2026-12-10); the only such wins by any team this season, per nflverse games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "cutoff",
+   "value": 10,
+   "label": "derived: points cutoff, 10 or fewer",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "chi_min",
+   "value": 9,
+   "label": "Vikings points at Chicago, 2026-09-20",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "chi_chi",
+   "value": 3,
+   "label": "Bears points vs Minnesota, 2026-09-20",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "chi_day",
+   "value": 20,
+   "label": "Day of the Chicago game, September 20, 2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_count",
+   "value": 6,
+   "label": "derived: team-seasons since 1999 with 2+ regular-season wins scoring 10 or fewer: 2002 CAR, 2002 NYG, 2010 GB, 2011 KC, 2016 LA, 2026 MIN",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "earlier",
+   "value": 5,
+   "label": "derived: earlier team-seasons on that list",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "since_year",
+   "value": 1999,
+   "label": "First season in nflverse games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "last_year",
+   "value": 2016,
+   "label": "derived: last team before Minnesota, the 2016 Los Angeles Rams",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rams_w",
+   "value": 4,
+   "label": "2016 Rams regular-season wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rams_l",
+   "value": 12,
+   "label": "2016 Rams regular-season losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "car_year",
+   "value": 2002,
+   "label": "Season of the Panthers and Giants entries",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "car_w",
+   "value": 7,
+   "label": "2002 Panthers wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "car_l",
+   "value": 9,
+   "label": "2002 Panthers losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_year",
+   "value": 2011,
+   "label": "Season of the Chiefs entry",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_w",
+   "value": 7,
+   "label": "2011 Chiefs wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_l",
+   "value": 9,
+   "label": "2011 Chiefs losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nyg_w",
+   "value": 10,
+   "label": "2002 Giants wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nyg_l",
+   "value": 6,
+   "label": "2002 Giants losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gb_year",
+   "value": 2010,
+   "label": "Season of the Packers entry",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gb_w",
+   "value": 10,
+   "label": "2010 Packers wins",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gb_l",
+   "value": 6,
+   "label": "2010 Packers losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gb_post",
+   "value": 4,
+   "label": "2010 Packers postseason games, all won (WC, DIV, CON, Super Bowl 31-25 over PIT)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "missed",
+   "value": 3,
+   "label": "derived: earlier teams on the list with no postseason game (2002 CAR, 2011 KC, 2016 LA)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_w",
+   "value": 10,
+   "label": "Vikings wins after 2026-12-10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_l",
+   "value": 3,
+   "label": "Vikings losses after 2026-12-10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "left",
+   "value": 4,
+   "label": "Vikings regular-season games left (17 minus 13 played)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_pa",
+   "value": 201,
+   "label": "derived: points allowed by Minnesota in 13 games, summed from games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_gp",
+   "value": 13,
+   "label": "Vikings games played",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_ppg",
+   "value": 15.5,
+   "label": "derived: Minnesota points allowed per game (201 / 13 = 15.46); Kansas City 186 in 12 = 15.5; next is Seattle 17.1",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ne_fg",
+   "value": 3,
+   "label": "Patriots field goals (scoring drives: 3 FG)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "devito_c",
+   "value": 16,
+   "label": "Tommy DeVito completions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "devito_a",
+   "value": 33,
+   "label": "Tommy DeVito attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "devito_y",
+   "value": 163,
+   "label": "Tommy DeVito passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "devito_int",
+   "value": 2,
+   "label": "Tommy DeVito interceptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "int_spot",
+   "value": 41,
+   "label": "Jacob Thomas interception at the MIN 41",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "int_sec",
+   "value": 47,
+   "label": "Seconds left in the 4th quarter at Jacob Thomas's interception (Q4 0:47)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "wp_from",
+   "value": 69,
+   "label": "Minnesota win probability before the interception, ESPN winprobability",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "wp_to",
+   "value": 100,
+   "label": "Minnesota win probability after the interception",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "cousins_y",
+   "value": 266,
+   "label": "Kirk Cousins passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "cousins_td",
+   "value": 0,
+   "label": "Kirk Cousins touchdown passes",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "cousins_int",
+   "value": 2,
+   "label": "Kirk Cousins interceptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "td_drive",
+   "value": 60,
+   "label": "Yards on Minnesota's touchdown drive, 3rd quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873109"
+  },
+  {
+   "key": "week",
+   "value": 14,
+   "label": "nflverse week of the game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}
