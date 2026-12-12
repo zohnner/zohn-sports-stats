@@ -1,0 +1,394 @@
+{
+ "facts": [
+  {
+   "key": "uta_pre_w",
+   "value": 6,
+   "label": "Jazz wins before Thursday's game (7-18 after the win)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "uta_pre_l",
+   "value": 18,
+   "label": "Jazz losses before Thursday's game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "lal_pre_w",
+   "value": 18,
+   "label": "Lakers wins before Thursday's game (18-6 after the loss)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "lal_pre_l",
+   "value": 5,
+   "label": "Lakers losses before Thursday's game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "sac_pre_w",
+   "value": 2,
+   "label": "Kings wins before Thursday's game (3-20 after the win)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "sac_pre_l",
+   "value": 20,
+   "label": "Kings losses before Thursday's game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "min_pre_w",
+   "value": 18,
+   "label": "Timberwolves wins before Thursday's game (18-7 after the loss)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "min_pre_l",
+   "value": 6,
+   "label": "Timberwolves losses before Thursday's game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "uta_score",
+   "value": 120,
+   "label": "Jazz points at Lakers, 2026-12-10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "lal_score",
+   "value": 119,
+   "label": "Lakers points vs Jazz, 2026-12-10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "sac_score",
+   "value": 109,
+   "label": "Kings points vs Timberwolves, 2026-12-10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "min_score",
+   "value": 106,
+   "label": "Timberwolves points at Kings, 2026-12-10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "low_cut",
+   "value": 0.25,
+   "label": "derived: cutoff, winner's win percentage at or below .250 before the game",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "high_cut",
+   "value": 0.75,
+   "label": "derived: cutoff, loser's win percentage at or above .750 before the game",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "min_games",
+   "value": 20,
+   "label": "derived: cutoff, both teams at least 20 games played before the game",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "teams_in",
+   "value": 4,
+   "label": "Teams in Thursday's two games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261210"
+  },
+  {
+   "key": "other_nights",
+   "value": 1,
+   "label": "derived: nights other than 2026-12-10 since 1993-94 with 2+ wins by a .250-or-worse team over a .750-or-better team (both 20+ games in): only 2013-01-07; regular-season games from every team's schedule, records rebuilt game by game",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "hero_wins",
+   "value": 2,
+   "label": "Wins by .250-or-worse teams over .750-or-better teams on 2026-12-10",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "last_day",
+   "value": 7,
+   "label": "derived: day of the only other such night, January 7, 2013",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "last_year",
+   "value": 2013,
+   "label": "derived: year of the only other such night, January 7, 2013",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "wsh13_w",
+   "value": 4,
+   "label": "Wizards wins before beating Oklahoma City on 2013-01-07 (101-99)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/27/schedule?season=2013"
+  },
+  {
+   "key": "wsh13_l",
+   "value": 28,
+   "label": "Wizards losses before 2013-01-07",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/27/schedule?season=2013"
+  },
+  {
+   "key": "okc13_w",
+   "value": 26,
+   "label": "Thunder wins before 2013-01-07",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/25/schedule?season=2013"
+  },
+  {
+   "key": "okc13_l",
+   "value": 7,
+   "label": "Thunder losses before 2013-01-07",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/25/schedule?season=2013"
+  },
+  {
+   "key": "no13_w",
+   "value": 8,
+   "label": "New Orleans wins before beating San Antonio on 2013-01-07 (95-88)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/3/schedule?season=2013"
+  },
+  {
+   "key": "no13_l",
+   "value": 25,
+   "label": "New Orleans losses before 2013-01-07",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/3/schedule?season=2013"
+  },
+  {
+   "key": "sa13_w",
+   "value": 27,
+   "label": "Spurs wins before 2013-01-07",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/24/schedule?season=2013"
+  },
+  {
+   "key": "sa13_l",
+   "value": 9,
+   "label": "Spurs losses before 2013-01-07",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/24/schedule?season=2013"
+  },
+  {
+   "key": "loose_low",
+   "value": 0.3,
+   "label": "derived: looser cutoff, winner at or below .300",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "loose_high",
+   "value": 0.7,
+   "label": "derived: looser cutoff, loser at or above .700",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "loose_extra",
+   "value": 1,
+   "label": "derived: extra night that qualifies under the .300/.700 cutoffs (20+ games in): 2019-12-25, Golden State over Houston and New Orleans over Denver",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "loose_year",
+   "value": 2019,
+   "label": "derived: year of the extra night under the looser cutoffs, Christmas Day 2019",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "total_upsets",
+   "value": 34,
+   "label": "derived: regular-season wins by a .250-or-worse team over a .750-or-better team (both 20+ games in), 1993-94 through 2026-12-10",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "this_season",
+   "value": 3,
+   "label": "derived: such wins in the 2026-27 season through 2026-12-10",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "most_season",
+   "value": 5,
+   "label": "derived: most such wins in one season since 1993-94 (2014-15)",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "last_season",
+   "value": 1,
+   "label": "derived: such wins in the 2025-26 season",
+   "source": "ESPN team schedules for all 30 teams, seasons 1994 through 2027 (https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/26/schedule?season=1994)"
+  },
+  {
+   "key": "mil_pre_w",
+   "value": 3,
+   "label": "Bucks wins before beating San Antonio on 2026-11-30",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/15/schedule?season=2027"
+  },
+  {
+   "key": "mil_pre_l",
+   "value": 18,
+   "label": "Bucks losses before 2026-11-30",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/15/schedule?season=2027"
+  },
+  {
+   "key": "sa_pre_w",
+   "value": 17,
+   "label": "Spurs wins before 2026-11-30",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/24/schedule?season=2027"
+  },
+  {
+   "key": "sa_pre_l",
+   "value": 4,
+   "label": "Spurs losses before 2026-11-30",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/24/schedule?season=2027"
+  },
+  {
+   "key": "mil_day",
+   "value": 30,
+   "label": "Day of Milwaukee's win over San Antonio, November 30, 2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/15/schedule?season=2027"
+  },
+  {
+   "key": "lal_max_lead",
+   "value": 18,
+   "label": "derived: Lakers' largest lead over Utah, from the play-by-play",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "uta_q4",
+   "value": 33,
+   "label": "Jazz 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "lal_q4",
+   "value": 18,
+   "label": "Lakers 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "george_clock",
+   "value": 1.2,
+   "label": "Seconds left when Keyonte George's 26-foot step-back 3-pointer put Utah ahead",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "george_dist",
+   "value": 26,
+   "label": "Keyonte George's game-winner distance in feet",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "george_pts",
+   "value": 26,
+   "label": "Keyonte George points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "george_ast",
+   "value": 13,
+   "label": "Keyonte George assists",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "markkanen_pts",
+   "value": 24,
+   "label": "Lauri Markkanen points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "reaves_pts",
+   "value": 34,
+   "label": "Austin Reaves points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937115"
+  },
+  {
+   "key": "min_max_lead",
+   "value": 14,
+   "label": "derived: Timberwolves' largest lead over Sacramento, from the play-by-play",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "sac_q4",
+   "value": 36,
+   "label": "Kings 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "min_q4",
+   "value": 25,
+   "label": "Timberwolves 4th-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "acuff_pts",
+   "value": 29,
+   "label": "Darius Acuff Jr. points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "acuff_fgm",
+   "value": 9,
+   "label": "Darius Acuff Jr. field goals made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "acuff_fga",
+   "value": 27,
+   "label": "Darius Acuff Jr. field goals attempted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "acuff_reb",
+   "value": 8,
+   "label": "Darius Acuff Jr. rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "acuff_ast",
+   "value": 7,
+   "label": "Darius Acuff Jr. assists",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "hunter_pts",
+   "value": 25,
+   "label": "De'Andre Hunter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "dosunmu_clock",
+   "value": 0.8,
+   "label": "Seconds left on Ayo Dosunmu's final basket",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "final_margin",
+   "value": 3,
+   "label": "Kings' final margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401937116"
+  },
+  {
+   "key": "uta_now_w",
+   "value": 7,
+   "label": "Jazz wins after Thursday",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+  },
+  {
+   "key": "uta_now_l",
+   "value": 18,
+   "label": "Jazz losses after Thursday",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+  },
+  {
+   "key": "sac_now_w",
+   "value": 3,
+   "label": "Kings wins after Thursday, fewest in the NBA",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+  },
+  {
+   "key": "sac_now_l",
+   "value": 20,
+   "label": "Kings losses after Thursday",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+  }
+ ]
+}

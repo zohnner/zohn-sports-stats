@@ -1,6 +1,27 @@
 {
   "stories": [
     {
+      "slug": "2026-12-11-two-250-teams-beat-750-teams-first-night-since-2013",
+      "title": "2 teams at .250 or worse beat .750 teams on one night, first since 2013",
+      "dek": "Keyonte George's step-back 3-pointer with 1.2 seconds left beat the 18-5 Lakers, and 2-20 Sacramento came from 14 down to beat 18-6 Minnesota.",
+      "date": "2026-12-11",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "UTA",
+        "SAC",
+        "LAL",
+        "MIN"
+      ],
+      "players": [
+        "4433627",
+        "5142620"
+      ],
+      "hero_stat": "1 other night like it since the 1993-94 season, January 7, 2013",
+      "url": "/nba/stories/2026-12-11-two-250-teams-beat-750-teams-first-night-since-2013",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-08-curry-47-return-nine-game-absence",
       "title": "Stephen Curry scored 47 in his return from a 9-game absence",
       "dek": "It is his season high, his 3rd 40-point game, and Golden State is 8-3 with him and 4-7 without him.",

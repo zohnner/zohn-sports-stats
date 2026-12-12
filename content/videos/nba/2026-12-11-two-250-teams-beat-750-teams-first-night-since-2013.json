@@ -1,0 +1,14 @@
+{
+  "story": "nba/2026-12-11-two-250-teams-beat-750-teams-first-night-since-2013",
+  "team": "UTA",
+  "teamName": "Utah Jazz",
+  "caption": "The 6-18 Utah Jazz beat the 18-5 Lakers and the 2-20 Sacramento Kings beat the 18-6 Timberwolves on the same night. The only other night like it since the 1993-94 season was in 2013.",
+  "hashtags": ["#UtahJazz", "#SacramentoKings", "#LosAngelesLakers", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "The bottom of the NBA beat the *top* in 2 games on one night." },
+    { "type": "stat", "kicker": "The last night like it", "value": "2013", "label": "January 7" },
+    { "type": "bars", "title": "Wins by .250 teams over .750 teams", "rows": [{ "label": "Most in a season", "value": 5 }, { "label": "This season", "value": 3, "hi": true }, { "label": "Last season", "value": 1 }] },
+    { "type": "text", "text": "Keyonte George won it in LA with *1.2* seconds left." },
+    { "type": "text", "text": "Sacramento, 2-20, came back from 14 down against Minnesota." }
+  ]
+}
