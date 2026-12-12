@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-11T23:40:55.135Z",
+  "ranAt": "2026-12-12T00:20:55.357Z",
   "dryRun": false,
-  "itemCount": 589,
+  "itemCount": 597,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|remarks|2026-12-11",
-      "firedAt": "2026-12-11T23:40:55.135Z",
+      "id": "pittsburgh-steelers|injury|2026-12-11",
+      "firedAt": "2026-12-12T00:20:55.357Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Stephen A. Smith Apologizes to Kyrie Irving and Aaron Rodgers Over COVID Vaccine Scrutiny - Wisevoter",
+      "event": "injury",
+      "headline": "Jaguars-Steelers Friday Injury Updates For MNF - Big Cat Country",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-11T23:23:00.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Sean McDermott: What Mike McCarthy Did Right in Wake of Rodgers’ Allegations | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=YhyV4bwX6Vs",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-12T00:09:00.000Z",
+      "score": 18,
+      "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Stephen A. Smith Apologizes to Kyrie Irving and Aaron Rodgers Over COVID Vaccine Scrutiny - Wisevoter",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQZHprS3hoTkUybTVXekduU2NHN2R1LW82eHNMOVVEd3dEdFk1WjRWbTNYNkpKVnFwRDF1S2FRMkN3WEZrODRlLTlSRHJYaHVITmdfRkVmZlRab0hUNFNtbWdncXRlVUZtRklsY2xWZ0NWTEY4QkJPSFl1WDBWUkpNMmJyZFE3Ylo5d3NF?oc=5",
-          "at": "2026-12-11T23:23:00.000Z"
+          "title": "Jaguars-Steelers Friday Injury Updates For MNF - Big Cat Country",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYTYtTDdRT2t1YUhELXpWa21yanBIQl83N3RhMXh0WWxObmIwUkd6bm9IV2F0bl83LTdFYWJtbnRNV0lfVFdCajdHbVQ3Z1NVbWJBVDZhV2ZaRExUSzcxZjBUMHhxSU1aSU5sdmdYSXNwbDRXMWV5VG41c0YxMkZicTBnUXhLTGdGT2FIWk10TmdrMllLaHl2X0hjZmh1S1lJMmJLVVdtSGg0WXZ5Z1czaGxn?oc=5",
+          "at": "2026-12-12T00:09:00.000Z"
         },
         {
-          "family": "shows",
-          "title": "Sean McDermott: What Mike McCarthy Did Right in Wake of Rodgers’ Allegations | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=YhyV4bwX6Vs",
-          "at": "2026-12-11T23:30:39.000Z"
+          "family": "google_news",
+          "title": "Jaguars-Steelers Friday Injury Updates For MNF - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNdlc0OFVvOGtIYW11LVAzUGtNa0U5MTVuZi12R3Z6Y3BERHFrNTJyZzFvZUl2ZE5qVzAwbDJIRU10WmRpc3hJR3ppU2dlWlljb3ZyYWcwTUJoOFluWlRzRkRSVlc1UGRIWEFidXpmOXl2WW5yaWF5Nzl5TGpkalJrODVIY0hBZWkzSXZuaUl2VVN5VTlnaEE?oc=5",
+          "at": "2026-12-12T00:09:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Jaguars-Steelers Friday Injury Updates For MNF",
+          "url": "https://sports.yahoo.com/nfl/articles/jaguars-steelers-friday-injury-updates-000924015.html",
+          "at": "2026-12-12T00:09:24.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers remarks",
-        "Aaron Rodgers locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
