@@ -1,0 +1,18 @@
+{
+  "story": "nba/2026-12-12-wembanyama-plus-4-spurs-lost-cup-final-on-bench",
+  "team": "SA",
+  "teamName": "San Antonio Spurs",
+  "name": "Victor Wembanyama",
+  "caption": "Victor Wembanyama played 39 minutes of the NBA Cup final and the San Antonio Spurs outscored the Boston Celtics 76-72. In the less than 9 minutes he sat, Boston won 22-8, and the Celtics took the Cup 94-84.",
+  "hashtags": ["#VictorWembanyama", "#SanAntonioSpurs", "#BostonCeltics", "#NBACup"],
+  "beats": [
+    { "type": "hook", "text": "The Spurs lost the Cup final in the minutes *Wembanyama* sat." },
+    { "type": "stat", "kicker": "Spurs vs Celtics, his minutes", "value": "76-72", "label": "in 39 minutes" },
+    { "type": "bars", "title": "Points while he sat on the bench", "rows": [
+      { "label": "Celtics", "value": 22 },
+      { "label": "Spurs", "value": 8, "hi": true }
+    ] },
+    { "type": "text", "text": "Less than 9 minutes on the bench. Boston won the Cup *94-84*." },
+    { "type": "text", "text": "The Spurs are the first team to lose 2 Cup finals." }
+  ]
+}

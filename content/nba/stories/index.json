@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-12-wembanyama-plus-4-spurs-lost-cup-final-on-bench",
+      "title": "The Spurs beat Boston by 4 with Wembanyama in the NBA Cup final and lost by 10",
+      "dek": "Boston won the less than 9 minutes he sat 22-8, and San Antonio is the first team to lose 2 of the 4 NBA Cup finals.",
+      "date": "2026-12-12",
+      "season": 2027,
+      "series": "Box Score Missed",
+      "teams": [
+        "SA",
+        "BOS"
+      ],
+      "players": [
+        "5104157"
+      ],
+      "hero_stat": "22-8 Boston, in the minutes Wembanyama sat",
+      "url": "/nba/stories/2026-12-12-wembanyama-plus-4-spurs-lost-cup-final-on-bench",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-11-two-250-teams-beat-750-teams-first-night-since-2013",
       "title": "2 teams at .250 or worse beat .750 teams on one night, first since 2013",
       "dek": "Keyonte George's step-back 3-pointer with 1.2 seconds left beat the 18-5 Lakers, and 2-20 Sacramento came from 14 down to beat 18-6 Minnesota.",
