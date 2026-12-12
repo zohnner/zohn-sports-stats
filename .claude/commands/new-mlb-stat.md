@@ -3,7 +3,7 @@ Add a new stat to the MLB leaderboards. The user will specify the stat name (e.g
 ## Steps
 
 **1. Find the API field name**
-Check the MLB Stats API field reference in CLAUDE.md. Map the stat to its exact field name in the `/stats` response (e.g. `babip`, `strikeOuts`, `whip`).
+Check the MLB Stats API field reference in `docs/claude/reference.md` (section "MLB Stats API Field Reference"). Map the stat to its exact field name in the `/stats` response (e.g. `babip`, `strikeOuts`, `whip`).
 
 If it's a computed/derived stat (ISO, BABIP, K%, BB%, FIP, K-BB%), it must be added to `_computeBattingRates(s)` or `_computePitchingRates(s)` in `mlb.js`, then stored on `AppState.mlbPlayerStats[id]` under a new key.
 
