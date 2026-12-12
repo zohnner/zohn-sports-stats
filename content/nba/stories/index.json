@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-12-kevin-durant-plus-103-rockets-seven-straight",
+      "title": "Kevin Durant is +103 in the Rockets' 7 straight wins; without him they're -6",
+      "dek": "Houston won those 7 games by 97 points in all, so the whole margin, and then some, came in the minutes Durant was on the floor.",
+      "date": "2026-12-12",
+      "season": 2027,
+      "series": "The Engine",
+      "teams": [
+        "HOU"
+      ],
+      "players": [
+        "3202",
+        "4871144"
+      ],
+      "hero_stat": "+103 with Durant on the floor, -6 with him on the bench",
+      "url": "/nba/stories/2026-12-12-kevin-durant-plus-103-rockets-seven-straight",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-12-wembanyama-plus-4-spurs-lost-cup-final-on-bench",
       "title": "The Spurs beat Boston by 4 with Wembanyama in the NBA Cup final and lost by 10",
       "dek": "Boston won the less than 9 minutes he sat 22-8, and San Antonio is the first team to lose 2 of the 4 NBA Cup finals.",
