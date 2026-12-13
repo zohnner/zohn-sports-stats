@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T21:30:57.063Z",
+  "ranAt": "2026-12-13T22:00:54.027Z",
   "dryRun": false,
-  "itemCount": 648,
+  "itemCount": 705,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|benched|2026-12-13",
-      "firedAt": "2026-12-13T21:30:57.063Z",
+      "id": "justin-herbert|fired|2026-12-13",
+      "firedAt": "2026-12-13T22:00:54.027Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
+        "name": "Justin Herbert",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Mason Rudolph Becomes Pittsburgh Steelers Starting Quarterback Over Aaron Rodgers - Wisevoter",
+      "event": "fired",
+      "headline": "Justin Herbert throws 2 quick TDs with old stance after Mike McDaniel firing - USA Today",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T21:01:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-13T21:48:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Mason Rudolph Becomes Pittsburgh Steelers Starting Quarterback Over Aaron Rodgers - Wisevoter",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdHBOYmZTOFJLVm1qaXRJb0pmcHZZeFdGY0RCTXJpX21XWE9adFZkTHVlaElQS1J4ak1YMEZIY1h2X0pnbGtLNmU1UTRyTzhJSE90ME80dl9ETlZDUlY2SFFPQ1NQRWZ6SW90SHJ2Q3UyVHB2bXo2bzdINGk4ZUhfajZkM2dVS0d1R3pVV2dqeHpmYTZqTEN5SVlwOU5FSlZ6?oc=5",
-          "at": "2026-12-13T21:01:00.000Z"
+          "title": "Justin Herbert throws 2 quick TDs with old stance after Mike McDaniel firing - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOOW1GbW84V0hFMDlwaU9mUWdqRUQ2OF9iMnZxS0xmZmFPVldsdnAwN0E3V0pXSkM5M0pFbG5NN0czVVBDOVNWNUN6VUVJamZzeVhUYjRrc3drd19SbmJvT2JKSm1JMTd0LTJMRE5OVjcxVDJIMk5YT2J4YWJPN1NsT3J6NmJQSDN4X1pQaE9zYjhialVhUk9qVEJHRG9kXzNxbGR4Z092V1ZldDBHOENybUwwb0cteUFHZzNJbA?oc=5",
+          "at": "2026-12-13T21:48:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "afc standings",
-          "url": "https://bleacherreport.com/articles/25543885-nfl-playoff-picture-2026-27-standings-bracket-scenarios-after-patriots-loss-vs-vikings",
-          "at": "2026-12-13T21:10:00.000Z"
+          "family": "yahoo",
+          "title": "Justin Herbert throws 2 quick TDs with old stance after Mike McDaniel firing",
+          "url": "https://sports.yahoo.com/nfl/articles/justin-herbert-throws-2-quick-214826052.html",
+          "at": "2026-12-13T21:48:26.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers benched",
-        "Aaron Rodgers locker room"
+        "Justin Herbert press conference",
+        "Justin Herbert fired",
+        "Justin Herbert locker room"
       ]
     }
   ]
