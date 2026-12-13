@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T18:30:54.280Z",
+  "ranAt": "2026-12-13T18:41:03.816Z",
   "dryRun": false,
-  "itemCount": 626,
+  "itemCount": 621,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-13",
-      "firedAt": "2026-12-13T18:30:54.280Z",
+      "id": "jayden-daniels|injury|2026-12-13",
+      "firedAt": "2026-12-13T18:41:03.816Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
+        "name": "Jayden Daniels",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "JAX",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Will Bhayshul Tuten play in Week 14? Injury update, fantasy advice for Jaguars RB - The Big Lead",
+      "headline": "Jayden Daniels' Commanders WR room takes another injury hit with Dyami Brown getting carted to locker room - ClutchPoints",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T18:05:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-13T18:20:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Will Bhayshul Tuten play in Week 14? Injury update, fantasy advice for Jaguars RB - The Big Lead",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPT3djZ3ZOd2hqc1BsS1hzMmNiamxjb085UkpOU0V5MDYtYWVjYVpIdXk2dWNQWFBDellOakVROFR2NnVKVGhEeC1yQVpSYkZQbjBPbUpLckdVTjRGZ0NHY0hIdEFGWW9PcXF3T19EZ2pBY1p5YmU4TFgxUmZwbWRwRHVrYVlJOVVxbzlJTkFjUnAxSWlvZDdR?oc=5",
-          "at": "2026-12-13T18:05:00.000Z"
+          "family": "trends",
+          "title": "dylan sampson",
+          "url": "https://sports.yahoo.com/fantasy/articles/dylan-sampson-gets-bigger-browns-143400509.html",
+          "at": "2026-12-13T18:20:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "iowa women's basketball",
-          "url": "https://247sports.com/college/iowa/article/three-keys-and-a-pick-iowa-hosts-struggling-southern-294299896/",
-          "at": "2026-12-13T18:10:00.000Z"
+          "family": "google_news",
+          "title": "Jayden Daniels' Commanders WR room takes another injury hit with Dyami Brown getting carted to locker room - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOejRtd0JiNS1mVDFWYklTMXh6ZC12LVpVcFo4VHl1Rlc5Y2F5TUNHbFRTU2dncHdvYU9qR2I0cG5IVVNsSXdaaFhyQkZlQW1URkZCU2t4d3pyNDlqUjJ6cVZkU3d5bTFaYW1xd0VMNTg4ZEdQQ0toWVlpNkxCc3AyeTg5a1otSjZKX0NxcW5PQmpTYlNlZnFLdFpteXFuUGVBcGoxQm5yWmI4cGszNDVRWkJJaFk1QVExbHpkY2dKbk1lcXpaZlpjYXB5Y0VaOGJIRnA2LTgyUmpKdw?oc=5",
+          "at": "2026-12-13T18:35:44.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
+        "Jayden Daniels press conference",
+        "Jayden Daniels injury",
+        "Jayden Daniels locker room"
       ]
     }
   ]
