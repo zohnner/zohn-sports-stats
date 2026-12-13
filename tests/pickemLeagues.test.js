@@ -128,3 +128,30 @@ test('parseScoreboard extracts frozen-spread inputs and final scores', () => {
 	assert.equal(parsed.games[0].status, 'final');
 	assert.equal(parsed.games[0].homeScore, 27);
 });
+
+test('parseScoreboard accepts the live top-level season shape', () => {
+	// Verified against site.web.api.espn.com on 2026-12-13: top-level
+	// season.type is a bare number, and an away favorite carries a positive
+	// spread (BUF -2.5 at GB => spread +2.5, home-team perspective).
+	const parsed = core.parseScoreboard({
+		season: { type: 2, year: 2026 },
+		week: { number: 14 },
+		events: [{
+			id: '402', date: '2026-12-14T01:20:00Z',
+			competitions: [{
+				status: { type: { state: 'pre', completed: false } },
+				odds: [{ spread: 2.5, details: 'BUF -2.5' }],
+				competitors: [
+					{ homeAway: 'home', score: '0', team: { abbreviation: 'GB', displayName: 'Green Bay Packers' } },
+					{ homeAway: 'away', score: '0', team: { abbreviation: 'BUF', displayName: 'Buffalo Bills' } },
+				],
+			}],
+		}],
+	});
+	assert.equal(parsed.season, 2026);
+	assert.equal(parsed.seasonType, 2);
+	assert.equal(parsed.week, 14);
+	assert.equal(parsed.games[0].spreadHome, 2.5);
+	assert.equal(parsed.games[0].status, 'scheduled');
+	assert.equal(parsed.games[0].homeScore, null);
+});

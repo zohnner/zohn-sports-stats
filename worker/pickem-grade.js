@@ -3,11 +3,21 @@
 // bound to the same USER_DB, syncing the current NFL scoreboard and grading
 // final games idempotently. Standings are computed from picks at read time,
 // so grading picks is the whole job — there is no standings table to drift.
-import { syncAndGrade } from '../functions/_pickemSync.js';
+import { gradeFinalGames, syncAndGrade } from '../functions/_pickemSync.js';
+
+async function run(env) {
+	try {
+		return await syncAndGrade(env.USER_DB);
+	} catch (error) {
+		// ESPN down must not block grading finals already stored.
+		console.error('pickem sync failed, grading stored finals', error);
+		return { syncError: String(error?.message || error), grading: await gradeFinalGames(env.USER_DB) };
+	}
+}
 
 export default {
 	async scheduled(event, env, ctx) {
-		ctx.waitUntil(syncAndGrade(env.USER_DB));
+		ctx.waitUntil(run(env));
 	},
 
 	// Manual trigger for local testing / incident recovery, secret-gated the
@@ -22,7 +32,7 @@ export default {
 		if (!_timingSafeEqual(request.headers.get('X-Pickem-Secret') || '', env.PICKEM_GRADE_SECRET)) {
 			return new Response('unauthorized', { status: 401 });
 		}
-		return Response.json(await syncAndGrade(env.USER_DB));
+		return Response.json(await run(env));
 	},
 };
 

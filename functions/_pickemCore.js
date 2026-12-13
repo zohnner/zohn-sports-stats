@@ -20,10 +20,11 @@ export function parseLeagueSettings(value) {
 	catch { return normalizeLeagueSettings({}); }
 }
 
-// ESPN's odds object exposes `spread` from the home team's perspective in the
-// scoreboard payload used by js/nflPickem.js (details reads e.g. "KC -3.5"
-// when Kansas City is home). Keep the sign convention explicit everywhere:
-// spreadHome < 0 means the home team is favored.
+// ESPN's odds object exposes `spread` from the home team's perspective.
+// Verified live 2026-12-13: BUF at GB, details "BUF -2.5" (away favored),
+// spread +2.5; PIT at JAX, details "JAX -6.5" (home favored), spread -6.5.
+// Keep the sign convention explicit everywhere: spreadHome < 0 means the
+// home team is favored.
 export function spreadHomeFromOdds(odds) {
 	if (!odds) return null;
 	const spread = Number(odds.spread);
@@ -32,7 +33,11 @@ export function spreadHomeFromOdds(odds) {
 
 export function parseScoreboard(data) {
 	const season = Number(data?.season?.year);
-	const seasonType = Number(data?.season?.type?.type);
+	// Live scoreboard shape (verified 2026-12-13): top-level
+	// `season: { type: 2, year: 2026 }` — type is a bare number here, while
+	// `leagues[0].season.type` is an object. Accept both.
+	const rawSeasonType = data?.season?.type;
+	const seasonType = Number(rawSeasonType && typeof rawSeasonType === 'object' ? rawSeasonType.type : rawSeasonType);
 	const week = Number(data?.week?.number);
 	if (!Number.isInteger(season) || !Number.isInteger(seasonType) || !Number.isInteger(week)) {
 		throw new Error('scoreboard missing season/week');

@@ -4,7 +4,7 @@
 // secret-gated rather than session-gated: set PICKEM_GRADE_SECRET in the
 // Pages environment and send it as X-Pickem-Secret. Without the secret
 // configured it refuses to run.
-import { syncAndGrade } from '../../_pickemSync.js';
+import { gradeFinalGames, syncAndGrade } from '../../_pickemSync.js';
 
 function timingSafeEqual(a, b) {
 	const left = new TextEncoder().encode(String(a || ''));
@@ -23,10 +23,17 @@ export async function onRequestPost(context) {
 		return Response.json({ error: 'unauthorized' }, { status: 401 });
 	}
 	const body = await context.request.json().catch(() => ({}));
-	const result = await syncAndGrade(context.env.USER_DB, {
-		season: Number.isInteger(body?.season) ? body.season : undefined,
-		seasonType: Number.isInteger(body?.seasonType) ? body.seasonType : undefined,
-		week: Number.isInteger(body?.week) ? body.week : undefined,
-	});
-	return Response.json(result);
+	try {
+		const result = await syncAndGrade(context.env.USER_DB, {
+			season: Number.isInteger(body?.season) ? body.season : undefined,
+			seasonType: Number.isInteger(body?.seasonType) ? body.seasonType : undefined,
+			week: Number.isInteger(body?.week) ? body.week : undefined,
+		});
+		return Response.json(result);
+	} catch (error) {
+		// ESPN down must not block grading finals already stored: grade what
+		// we have and name the sync failure in the response.
+		const grading = await gradeFinalGames(context.env.USER_DB);
+		return Response.json({ syncError: String(error?.message || error), grading });
+	}
 }
