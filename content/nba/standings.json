@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-10",
-  "gamesCounted": 355,
+  "throughDate": "2026-12-12",
+  "gamesCounted": 356,
   "source": "balldontlie",
   "sections": [
     {
@@ -51,7 +51,7 @@
         },
         {
           "name": "Milwaukee Bucks",
-          "record": "5-20"
+          "record": "5-21"
         }
       ]
     },
@@ -143,7 +143,7 @@
         },
         {
           "name": "Memphis Grizzlies",
-          "record": "16-9"
+          "record": "17-9"
         },
         {
           "name": "Dallas Mavericks",
