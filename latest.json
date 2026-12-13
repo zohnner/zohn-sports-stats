@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T03:50:53.324Z",
+  "ranAt": "2026-12-13T04:20:54.483Z",
   "dryRun": false,
-  "itemCount": 573,
+  "itemCount": 578,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|injury|2026-12-12",
-      "firedAt": "2026-12-13T03:50:53.324Z",
+      "id": "giannis-antetokounmpo|injury|2026-12-12",
+      "firedAt": "2026-12-13T04:20:54.483Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
+        "name": "Giannis Antetokounmpo",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Yaxel Lendeborg scores 27, Stephen Curry 24 as Warriors roll to 116-106 win over slumping Cavaliers",
+      "headline": "giannis",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T03:28:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-13T04:00:00.000Z",
+      "score": 31,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Stephen Curry Signs Deal With Li-Ning to Grow Curry Brand Globally - Wisevoter",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMmZEUTY3MmhsQmFlS2gxc19URjlzS0tHMWlXdGgyTVFGOGxCZUpFRkVVTFJjbjZXd19IZGxrWi1WeU5JMGxUN2Y3NnNOTGhTNF9yYjBBc1lsX25ob2RxR2NjZk1uTHM0d3Q3Rk9XWHlfMi0xR082Z3BnTjNNQ0d4MV9GazZsZ1E?oc=5",
-          "at": "2026-12-13T03:28:00.000Z"
+          "family": "trends",
+          "title": "giannis antetokounmpo",
+          "url": "https://www.nba.com/news/all-tournament-team-emirates-nba-cup-2026",
+          "at": "2026-12-13T04:00:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Yaxel Lendeborg scores 27, Stephen Curry 24 as Warriors roll to 116-106 win over slumping Cavaliers",
-          "url": "http://www.espn.com/nba/recap?gameId=401910093",
-          "at": "2026-12-13T03:48:32.000Z"
+          "family": "trends",
+          "title": "giannis",
+          "url": "https://www.nba.com/heat/videos/giannis-provides-an-update-on-his-injury-and-executing-better-on-switches",
+          "at": "2026-12-13T04:00:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Giannis powers statement victory over Knicks as Heat win for 13th time in last 15 - Sun Sentinel",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNZ3VrNENRX2NXME54ZUdoRDhCaTU1bVBjZHJwaU00ZmZQU2tUaHdsaXhTOWZ3cy1udU5aZTNlWUF3dWl2OG44QUFyMFhQOFZ0cTdZZE1VNWZMTXozcG1QUE8zbXZxMjNzYnc5UW4xdnZqRzlGd0o0T0RIOE1YS0hWU1daQXd6MUFna2dXeWlNbGh4NHNnOTlEVEt2bFZucHVpMzFUSGlqb3BJc1Q2QWl3UVJHNTNtSms?oc=5",
+          "at": "2026-12-13T04:12:20.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry injury",
-        "Stephen Curry locker room"
+        "Giannis Antetokounmpo press conference",
+        "Giannis Antetokounmpo injury",
+        "Giannis Antetokounmpo locker room"
       ]
     }
   ]
