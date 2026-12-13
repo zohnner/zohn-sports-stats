@@ -1,0 +1,19 @@
+{
+  "story": "ncaab/2026-12-13-illinois-52-point-win-penn-state-biggest-league-win-in-25-seasons",
+  "team": "ILL",
+  "teamName": "Illinois Fighting Illini",
+  "caption": "The Illinois Fighting Illini beat Penn State 115-63, a 52-point margin, the biggest Illinois win over a conference opponent in 25 seasons of ESPN records. The old mark was 43.",
+  "hashtags": ["#IllinoisBasketball", "#PennState", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "Illinois just posted its biggest *conference* win on record." },
+    { "type": "stat", "kicker": "Illinois 115, Penn State 63", "value": "52", "label": "point margin" },
+    { "type": "bars", "title": "Illinois' largest league wins on record", "rows": [
+      { "label": "Penn State, Saturday", "value": 52, "hi": true },
+      { "label": "Penn State, old mark", "value": 43 },
+      { "label": "Northwestern", "value": 40 },
+      { "label": "Penn State, again", "value": 39 }
+    ] },
+    { "type": "text", "text": "Penn State turned it over 19 times. Illinois scored 34 off them." },
+    { "type": "text", "text": "Penn State never held a lead. Not for a single possession." }
+  ]
+}
