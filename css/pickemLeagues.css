@@ -1,0 +1,101 @@
+/* Pick'em Leagues — `.pl-*` selectors only. Reuses the `.pk-*` pick-sheet
+   components from css/nflPickem.css; this file owns league chrome only. */
+.pl-wrap { max-width: 980px; }
+.pl-head {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-5);
+}
+.pl-head h2 { font-size: var(--text-2xl); line-height: 1.15; margin: var(--space-1) 0; }
+.pl-muted { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.5; }
+.pl-panel {
+    background: var(--bg-surface); border: 1px solid var(--border-default);
+    border-radius: var(--radius); padding: var(--space-4); box-shadow: var(--shadow-card);
+    margin-bottom: var(--space-4);
+}
+.pl-panel h3 { font-size: var(--text-lg); margin-bottom: var(--space-3); }
+.pl-panel h4 { font-size: var(--text-base); margin-bottom: var(--space-2); }
+.pl-empty { max-width: 72ch; }
+.pl-empty h2 { font-size: var(--text-2xl); line-height: 1.2; margin: var(--space-2) 0 var(--space-3); }
+.pl-empty p { color: var(--text-secondary); line-height: 1.6; margin-bottom: var(--space-3); }
+.pl-primary {
+    background: var(--accent); color: var(--text-on-accent); border: none;
+    border-radius: var(--radius); padding: var(--space-2) var(--space-4);
+    font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 700;
+    cursor: pointer; min-height: 44px;
+}
+.pl-primary:hover { background: var(--accent-light); }
+.pl-notice {
+    background: var(--accent-subtle); border: 1px solid var(--accent-border);
+    border-radius: var(--radius); color: var(--text-primary);
+    padding: var(--space-3) var(--space-4); margin-bottom: var(--space-4);
+    font-size: var(--text-sm);
+}
+.pl-league-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: var(--space-3); margin-bottom: var(--space-5);
+}
+.pl-league-card {
+    display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-1);
+    text-align: left; background: var(--bg-surface); color: var(--text-primary);
+    border: 1px solid var(--border-default); border-radius: var(--radius);
+    padding: var(--space-4); cursor: pointer; font-family: var(--font-sans);
+    box-shadow: var(--shadow-card); min-height: 44px;
+}
+.pl-league-card:hover { border-color: var(--accent-border); }
+.pl-league-name { font-size: var(--text-lg); font-weight: 700; }
+.pl-two-col {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--space-4); align-items: start;
+}
+.pl-form { display: flex; flex-direction: column; gap: var(--space-3); }
+.pl-form label {
+    display: flex; flex-direction: column; gap: var(--space-1);
+    color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600;
+}
+.pl-form input, .pl-form select {
+    background: var(--bg-raised); border: 1px solid var(--border-default);
+    color: var(--text-primary); border-radius: var(--radius);
+    padding: var(--space-2) var(--space-3); font-family: var(--font-sans);
+    font-size: var(--text-base); min-height: 44px;
+}
+.pl-form .pl-check { flex-direction: row; align-items: center; }
+.pl-form .pl-check input { min-height: auto; width: var(--space-4); height: var(--space-4); }
+.pl-back {
+    background: none; border: none; color: var(--accent); cursor: pointer;
+    font-family: var(--font-sans); font-size: var(--text-sm); font-weight: 700;
+    padding: var(--space-2) 0; min-height: 44px;
+}
+.pl-invite {
+    display: flex; flex-direction: column; gap: var(--space-0-5);
+    background: var(--bg-surface); border: 1px solid var(--border-default);
+    border-radius: var(--radius); padding: var(--space-3) var(--space-4);
+}
+.pl-invite span {
+    color: var(--text-muted); font-size: var(--text-2xs); font-weight: 700;
+    letter-spacing: var(--tracking-label); text-transform: uppercase;
+}
+.pl-invite strong { font-family: var(--font-mono); font-size: var(--text-xl); letter-spacing: var(--tracking-label); }
+.pl-game-row .pk-team {
+    background: transparent; color: var(--text-primary); font-family: var(--font-sans);
+    min-height: 44px;
+}
+.pl-game-row .pk-team:disabled { cursor: default; opacity: 0.72; }
+.pl-team-name { color: var(--text-muted); font-size: var(--text-xs); font-weight: 500; }
+.pl-save-row {
+    display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap;
+    margin: var(--space-4) 0 var(--space-5);
+}
+.pl-table-wrap { overflow-x: auto; }
+.pl-breakdown {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--space-4); margin-top: var(--space-3);
+}
+.pl-pick-list, .pl-members { list-style: none; margin: 0; padding: 0; }
+.pl-pick-list li, .pl-members li {
+    padding: var(--space-1) 0; border-bottom: 1px solid var(--border-default);
+    font-size: var(--text-sm);
+}
+@media (max-width: 640px) {
+    .pl-team-name { display: none; }
+    .pl-head { flex-direction: column; }
+}

@@ -4,7 +4,7 @@
 // Offline: navigation requests fall back to /offline.html
 // ============================================================
 
-const CACHE_NAME    = 'sportstrata-v404';
+const CACHE_NAME    = 'sportstrata-v405';
 // index.html loads every css/js file as `<path>?v=<this number>` (D-238), so a
 // deploy changes the URL and Cloudflare's 4h edge copy of the old file is never
 // served. Precache under the same URL the page asks for, or caches.match misses.
@@ -36,6 +36,7 @@ const STATIC_ASSETS = [
     '/css/bballGameCenter.css',
     '/css/auth.css',
     '/css/nflPickem.css',
+    '/css/pickemLeagues.css',
     '/css/tonightsStakes.css',
     '/css/teamPage.css',
     '/css/clips.css',
@@ -69,6 +70,7 @@ const STATIC_ASSETS = [
     '/js/nflLiveGame.js',
     '/js/fantasy.js',
     '/js/nflPickem.js',
+    '/js/pickemLeagues.js',
     '/js/sos.js',
     '/js/nhl.js',
     '/js/ncaaf.js',
