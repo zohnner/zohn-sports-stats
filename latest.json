@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T21:20:55.327Z",
+  "ranAt": "2026-12-13T21:30:57.063Z",
   "dryRun": false,
-  "itemCount": 634,
+  "itemCount": 648,
   "watching": 65,
   "health": [
     {
@@ -175,14 +175,14 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|benched|2026-12-13",
-      "firedAt": "2026-12-13T21:20:55.327Z",
+      "id": "aaron-rodgers|benched|2026-12-13",
+      "firedAt": "2026-12-13T21:30:57.063Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
       "event": "benched",
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T21:00:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-13T21:01:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
-        {
-          "family": "trends",
-          "title": "browns standings",
-          "url": "https://www.dawgsbynature.com/cleveland-browns-nfl-playoffs/140635/browns-week-14-rooting-guide-afc-north-playoffs-nfl-draft-rams",
-          "at": "2026-12-13T21:00:00.000Z"
-        },
         {
           "family": "google_news",
           "title": "Mason Rudolph Becomes Pittsburgh Steelers Starting Quarterback Over Aaron Rodgers - Wisevoter",
           "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdHBOYmZTOFJLVm1qaXRJb0pmcHZZeFdGY0RCTXJpX21XWE9adFZkTHVlaElQS1J4ak1YMEZIY1h2X0pnbGtLNmU1UTRyTzhJSE90ME80dl9ETlZDUlY2SFFPQ1NQRWZ6SW90SHJ2Q3UyVHB2bXo2bzdINGk4ZUhfajZkM2dVS0d1R3pVV2dqeHpmYTZqTEN5SVlwOU5FSlZ6?oc=5",
           "at": "2026-12-13T21:01:00.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "afc standings",
+          "url": "https://bleacherreport.com/articles/25543885-nfl-playoff-picture-2026-27-standings-bracket-scenarios-after-patriots-loss-vs-vikings",
+          "at": "2026-12-13T21:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers benched",
-        "Pittsburgh Steelers locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers benched",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
