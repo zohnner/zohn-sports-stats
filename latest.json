@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T17:20:53.499Z",
+  "ranAt": "2026-12-13T18:30:54.280Z",
   "dryRun": false,
-  "itemCount": 618,
+  "itemCount": 626,
   "watching": 65,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "buffalo-bills|injury|2026-12-13",
-      "firedAt": "2026-12-13T17:20:53.499Z",
+      "id": "jacksonville-jaguars|injury|2026-12-13",
+      "firedAt": "2026-12-13T18:30:54.280Z",
       "update": false,
       "entity": {
-        "name": "Buffalo Bills",
+        "name": "Jacksonville Jaguars",
         "kind": "team",
         "sport": "nfl",
-        "team": "BUF",
+        "team": "JAX",
         "teamId": null
       },
       "event": "injury",
-      "headline": "games today",
+      "headline": "Will Bhayshul Tuten play in Week 14? Injury update, fantasy advice for Jaguars RB - The Big Lead",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,70 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T17:00:00.000Z",
+      "firstSeenAt": "2026-12-13T18:05:00.000Z",
       "score": 25,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Will Bhayshul Tuten play in Week 14? Injury update, fantasy advice for Jaguars RB - The Big Lead",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPT3djZ3ZOd2hqc1BsS1hzMmNiamxjb085UkpOU0V5MDYtYWVjYVpIdXk2dWNQWFBDellOakVROFR2NnVKVGhEeC1yQVpSYkZQbjBPbUpLckdVTjRGZ0NHY0hIdEFGWW9PcXF3T19EZ2pBY1p5YmU4TFgxUmZwbWRwRHVrYVlJOVVxbzlJTkFjUnAxSWlvZDdR?oc=5",
+          "at": "2026-12-13T18:05:00.000Z"
+        },
+        {
           "family": "trends",
-          "title": "games today",
-          "url": "https://www.foxsports.com/stories/nfl/how-bet-todays-best-games-chiefs-bengals-bills-packers-more-dec-12",
-          "at": "2026-12-13T17:00:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Josh Allen is not the problem and needs more help from Buffalo Bills amid concerning form, says Neil Reynolds - Sky Sports",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQNGxBRnQxLXNGT2ViVlJWaDI4Z1hFbVZRSmNZbnUySHY0UXFDczF1a3VwZUdhN05XRFFWUmlJZmxEMmhyT2FDS0tKR2dvM295dXFXOFlBLXN6TmM0Ty0tZ1BEcVNrV0ZnSzM0U1N4Ry1OSlRaQzBCcDJ1QkpNV0Y2VXZZdnJucnZqS2lNcjAtOVFGTTJvQTY3N3RvUGJSWHh0bjZYcE5WYUF2WFAwZEdYTHZZWDYtampRTl9Zb1hIQ2JrSDFKRS1KVDFsSXVmZkRnNGdHRUdiMlB1T1pRUGRWMHhpX29RNzg?oc=5",
-          "at": "2026-12-13T17:08:53.000Z"
+          "title": "iowa women's basketball",
+          "url": "https://247sports.com/college/iowa/article/three-keys-and-a-pick-iowa-hosts-struggling-southern-294299896/",
+          "at": "2026-12-13T18:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills injury",
-        "Buffalo Bills locker room"
-      ]
-    },
-    {
-      "id": "pittsburgh-steelers|retire|2026-12-13",
-      "firedAt": "2026-12-13T17:20:53.499Z",
-      "update": false,
-      "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "PIT",
-        "teamId": null
-      },
-      "event": "retire",
-      "headline": "Steelers President Art Rooney II claims he won’t retire anytime soon - Behind the Steel Curtain",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T17:00:00.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Steelers President Art Rooney II claims he won’t retire anytime soon - Behind the Steel Curtain",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNMDQ2a1F6Zl9wY2NncDBqaU1YMUJYYnAzNGRzbUFObHlzdmJ5RjlQZXVEc25jbThnNUtPSUszaTdiM1pDa3VIU1B5NDFKQ2NtTkliT2ZTbDQxakdIMVFKVEZMbUstaFl1bkxibk9SR2pOcTFQblFlRDBWOEcxQXpVV2lkd1FKYU1VUWZGQTlvcDRNemU5RURDZjlCM2tjOUFPQ0RSQjVGN2VtR1ZyRFNmZ1dwUW9SOW9PR3JwT1c3bnVEX250OHEzOF9ZR1hrTk5DTXpv?oc=5",
-          "at": "2026-12-13T17:00:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Steelers President Art Rooney II claims he won’t retire anytime soon",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-president-art-rooney-ii-170000943.html",
-          "at": "2026-12-13T17:00:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers retire",
-        "Pittsburgh Steelers locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars injury",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
