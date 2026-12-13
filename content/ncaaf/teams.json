@@ -1,6 +1,6 @@
 {
  "season": 2026,
- "asOf": "2026-12-06",
+ "asOf": "2026-12-13",
  "teams": {
   "2": {
    "name": "Auburn Tigers",
@@ -1098,13 +1098,13 @@
    "name": "Army Black Knights",
    "abbr": "ARMY",
    "conference": "American Conference",
-   "overall": "6-5",
-   "conf": "5-3",
+   "overall": "7-5",
+   "conf": "6-3",
    "home": "3-3",
    "away": "3-2",
-   "streak": "W1",
-   "pf": "331",
-   "pa": "255"
+   "streak": "W2",
+   "pf": "358",
+   "pa": "279"
   },
   "356": {
    "name": "Illinois Fighting Illini",
@@ -1374,13 +1374,13 @@
    "name": "Navy Midshipmen",
    "abbr": "NAVY",
    "conference": "American Conference",
-   "overall": "5-6",
-   "conf": "4-4",
+   "overall": "5-7",
+   "conf": "4-5",
    "home": "4-1",
    "away": "1-4",
-   "streak": "W3",
-   "pf": "329",
-   "pa": "334"
+   "streak": "L1",
+   "pf": "353",
+   "pa": "361"
   },
   "2429": {
    "name": "Charlotte 49ers",
