@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T00:41:16.517Z",
+  "ranAt": "2026-12-13T03:50:53.324Z",
   "dryRun": false,
-  "itemCount": 586,
+  "itemCount": 573,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-12",
-      "firedAt": "2026-12-13T00:41:16.517Z",
+      "id": "stephen-curry|injury|2026-12-12",
+      "firedAt": "2026-12-13T03:50:53.324Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Philadelphia 76ers Trade Rumors: Is an Anthony Davis Blockbuster Deal in Play? - roundtable.io",
+      "event": "injury",
+      "headline": "Yaxel Lendeborg scores 27, Stephen Curry 24 as Warriors roll to 116-106 win over slumping Cavaliers",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T00:15:01.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-13T03:28:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Philadelphia 76ers Trade Rumors: Is an Anthony Davis Blockbuster Deal in Play? - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQUnR4ZThmS3NzX1hwYmE1TjRGY0Zpa3V2MldUZVVsc19aak9OcmZCSmtmWW8zZ3FCa0VBNHBTMDF1QkZzc0t1LXFlazBTSDEwb3dxS0M0OXBEenFyTGduVGF0QmZNcXdjYkJ1R1RpbHJwU1FEWjRvVU94QWpzMXRHRnJOU21KcU96am5GbGtTSTFmQjhIUFFvTWVkbmNLRGhPdGhaRTFXdm5uanEtbzZlZEI0VnlfcXF5SWNzNA?oc=5",
-          "at": "2026-12-13T00:15:01.000Z"
+          "title": "Stephen Curry Signs Deal With Li-Ning to Grow Curry Brand Globally - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNMmZEUTY3MmhsQmFlS2gxc19URjlzS0tHMWlXdGgyTVFGOGxCZUpFRkVVTFJjbjZXd19IZGxrWi1WeU5JMGxUN2Y3NnNOTGhTNF9yYjBBc1lsX25ob2RxR2NjZk1uTHM0d3Q3Rk9XWHlfMi0xR082Z3BnTjNNQ0d4MV9GazZsZ1E?oc=5",
+          "at": "2026-12-13T03:28:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "washington wizards",
-          "url": "https://bleacherreport.com/articles/25543987-new-anthony-davis-trade-rumors-reveal-mystery-teams-lurking-wizards-talks-amid-hawks-buzz",
-          "at": "2026-12-13T00:20:00.000Z"
+          "family": "espn",
+          "title": "Yaxel Lendeborg scores 27, Stephen Curry 24 as Warriors roll to 116-106 win over slumping Cavaliers",
+          "url": "http://www.espn.com/nba/recap?gameId=401910093",
+          "at": "2026-12-13T03:48:32.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
