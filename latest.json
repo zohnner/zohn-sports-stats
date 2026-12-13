@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T14:00:54.464Z",
+  "ranAt": "2026-12-13T14:20:56.349Z",
   "dryRun": false,
-  "itemCount": 593,
+  "itemCount": 597,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|remarks|2026-12-13",
-      "firedAt": "2026-12-13T14:00:54.464Z",
+      "id": "jayden-daniels|benched|2026-12-13",
+      "firedAt": "2026-12-13T14:20:56.349Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
+        "name": "Jayden Daniels",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "How the Browns & Shedeur Sanders respond with a huge game vs Falcons, key game in playoff standings - Audacy",
+      "event": "benched",
+      "headline": "Jayden Daniels Set to Start for Commanders vs. Texans After Ankle Injury - Yardbarker",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T13:34:48.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-13T14:03:02.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "How the Browns & Shedeur Sanders respond with a huge game vs Falcons, key game in playoff standings - Audacy",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPNFJKdWlCQ293UmxPN1diU0xURkVBNnlNZnprMlFPdGJFZ18tQlZhdjVoYTQ0dFVyaFoxRkVXdkFUYnR1MlJjYk1SSUxxTm5VUFg1QUFPdWtXM3pEcEoyWDNOQWtXUGFQdEo0eWdVQTBxZDJId2pUT0didEZmSFJCZkljM29GcDZKNXZ2MzR1aldBOXZmWGN6YUxkRWVsTjJKNzREQWhIRXM3d0VJbTJuOHNfRTR5N2JLVEFKMmo5TGptdDJVaF9INTJESjBsSElTbmdrNml2dHBJbjQ?oc=5",
-          "at": "2026-12-13T13:34:48.000Z"
+          "family": "yahoo",
+          "title": "Is Jayden Daniels playing? Commanders QB's Week 14 inury update, status",
+          "url": "https://sports.yahoo.com/nfl/articles/jayden-daniels-playing-commanders-qbs-140302039.html",
+          "at": "2026-12-13T14:03:02.000Z"
         },
         {
-          "family": "trends",
-          "title": "browns vs falcons",
-          "url": "https://www.cleveland.com/browns/2026/12/about-shedeur-sanders-kevin-stefanski-e-man-terry-plutos-pregame-browns-notes.html",
-          "at": "2026-12-13T13:40:00.000Z"
+          "family": "google_news",
+          "title": "Jayden Daniels Set to Start for Commanders vs. Texans After Ankle Injury - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQcDRsdGNBYW9sVmh4dzhXUnNxd0p2Z180dmNKNEVoNlJ0bHZ3UnE0cTFoNFIzM2F3RTJMTGZCY3ZfYW11RWZOS09fVElfelpNZ0s5NkE5bXdzUjBvZGt2T3VhVGp3QkVKUkNOWGlRcHNiZVhoT2N4UGQ2TjUxZEszRjBITmtYaVBFdmNvcjZmR2NFd1laSlp4ZC16V2d5Uks2RWNCZzlETExwMExtQ1VRNHozZzVxTmxlZFJVMExYdk4yMDdKTV9DNA?oc=5",
+          "at": "2026-12-13T14:13:46.000Z"
         }
       ],
       "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders remarks",
-        "Shedeur Sanders locker room"
+        "Jayden Daniels press conference",
+        "Jayden Daniels benched",
+        "Jayden Daniels locker room"
       ]
     }
   ]
