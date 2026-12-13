@@ -108,8 +108,14 @@ From the repo root, with dependencies installed (`npm install`):
 # Apply migrations to the local D1 (creates .wrangler state)
 npx wrangler d1 migrations apply USER_DB --local
 
-# Serve Pages + Functions with the local D1 binding from wrangler.toml
-npx wrangler pages dev . --d1 USER_DB=sportstrata-users
+# Serve Pages + Functions. Do NOT pass --d1: wrangler.toml already binds
+# USER_DB, and --d1 creates a separate empty local database that migrations
+# never touched. Env vars reach Functions via --binding, not the shell.
+npx wrangler pages dev . \
+  --binding AUTH_SECRET=local-test-secret \
+  --binding PICKEM_GRADE_SECRET=local-grade-secret \
+  --binding AUTH_BASE_URL=http://localhost:8788 \
+  --binding AUTH_TRUSTED_ORIGINS=http://localhost:8788
 ```
 
 Auth locally needs the same environment the auth runbook describes
@@ -121,10 +127,13 @@ not_signed_in`, which still smoke-tests routing and session gating.
 Manual grading against local D1:
 
 ```sh
-PICKEM_GRADE_SECRET=local-test npx wrangler pages dev . --d1 USER_DB=sportstrata-users
 curl -X POST localhost:8788/api/leagues/grade \
-  -H 'X-Pickem-Secret: local-test' -H 'Content-Type: application/json' -d '{}'
+  -H 'X-Pickem-Secret: local-grade-secret' -H 'Content-Type: application/json' -d '{}'
 ```
+
+If the ESPN sync fails (e.g. no egress from local workerd), the grade
+endpoint still grades finals already stored and returns a `syncError`
+field instead of failing.
 
 Tests:
 
