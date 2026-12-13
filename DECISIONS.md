@@ -4480,6 +4480,8 @@ Tests: `tests/gameKit.test.js`.
 
 **Measures.** `context.depthByChannel` second-page rate and pages per entry for `tiktok` (main), `byContext` second-page rate for `inapp-tiktok`, organic second-page rate on story entries (Up next). Guardrail: `storyPlays` plus `watchViews`. Owner merges 2026-12-09, after a week of D-237 baseline.
 
+**Changed after launch (2026-12-13).** Merged 2026-12-13. Measured live at phone width, the story body started at 648px, and a "Video page" caption under the row (a second link to the same watch page) took a line of the first screen, so it was removed. The caption now renders only for a video with a TikTok URL ("On TikTok").
+
 ## D-240 — MLB stories continue through the offseason, with a hook (2026-12-02)
 
 **Decision (owner, 2026-12-02):** MLB stays a Stories sport after the World Series, capped at 1 story per run, and only when a current MLB headline is the story's hook. The story answers it with data from contracted feeds (statsapi history, ESPN standings) and never reports or forecasts the news. Rules: `tools/stories/PLAYBOOK.md`, *MLB in the offseason*.

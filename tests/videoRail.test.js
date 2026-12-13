@@ -119,6 +119,10 @@ test('story page: its own video near the top, tap to play, never autoplay; the r
     assert.ok(parts.player.indexOf('class="ss-vrow"') < parts.player.indexOf('<video'), 'row before the player');
     assert.match(parts.player, /<a class="ss-vrow" href="\/videos\/nfl-2026-11-26-corum-184-rams-fifth-straight-win">/, 'without JS the row opens the watch page');
     assert.match(parts.player, new RegExp(`data-vplay="${core.linkCode(meta().id)}" data-sport="nfl"`));
+    // The row is the link to the watch page; a second "Video page" line pushed the body down.
+    assert.doesNotMatch(parts.player, /Video page|<figcaption/);
+    const tt = S.storyVideoParts(rail.publicList([meta({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7581234567890123456' })]), 'nfl', '2026-11-26-corum-184-rams-fifth-straight-win', ['LAR']);
+    assert.match(tt.player, /<figcaption><a href="https:\/\/www\.tiktok\.com\/@sportstrata\/video\/7581234567890123456" rel="noopener">On TikTok<\/a><\/figcaption>/);
     assert.match(parts.railHtml, /More videos/);
     assert.doesNotMatch(parts.railHtml, /\/videos\/nfl-2026-11-26-corum/);
     const none = S.storyVideoParts([], 'nfl', '2026-11-26-corum-184-rams-fifth-straight-win', ['LAR']);

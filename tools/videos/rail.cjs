@@ -110,7 +110,8 @@ function railHtml(videos, { heading = 'Latest videos', tiktok = false, footer = 
 // script the row is a link to the watch page. A full 9:16 player here used to
 // push the story's first sentence below a phone's first screen, and TikTok
 // arrivals had just watched it; the page hides the row for them
-// (ss-from-tiktok, functions/_stories.js).
+// (ss-from-tiktok, functions/_stories.js). No "Video page" caption: the row
+// already links there, and the extra line cost the body its first screen.
 function storyPlayerHtml(v) {
     if (!v) return '';
     const len = v.durationSec ? `${Math.round(v.durationSec)} seconds` : 'a short video';
@@ -122,9 +123,8 @@ function storyPlayerHtml(v) {
         `The story in ${len}</span><span class="ss-vrow__sub">Watch here</span></span></a>` +
         `<video controls playsinline preload="none" width="1080" height="1920"${v.poster ? ` poster="/media/${esc(v.id)}.jpg"` : ''}>` +
         `<source src="/media/${esc(v.id)}.mp4" type="video/mp4"></video>` +
-        `<figcaption><a href="${esc(watchHref(v))}">Video page</a>` +
-        (v.tiktokUrl ? ` · <a href="${esc(v.tiktokUrl)}" rel="noopener">On TikTok</a>` : '') +
-        `</figcaption></figure>`;
+        (v.tiktokUrl ? `<figcaption><a href="${esc(v.tiktokUrl)}" rel="noopener">On TikTok</a></figcaption>` : '') +
+        `</figure>`;
 }
 
 function isoDuration(sec) {
