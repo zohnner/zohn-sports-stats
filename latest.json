@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T16:10:53.143Z",
+  "ranAt": "2026-12-13T16:40:56.520Z",
   "dryRun": false,
-  "itemCount": 633,
+  "itemCount": 621,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|signed|2026-12-13",
-      "firedAt": "2026-12-13T16:10:53.143Z",
+      "id": "new-england-patriots|injury|2026-12-13",
+      "firedAt": "2026-12-13T16:40:56.520Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
+        "name": "New England Patriots",
         "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "NE",
         "teamId": null
       },
-      "event": "signed",
-      "headline": "Michigan reached out to Mike Tomlin as NFL teams face Steelers contract conundrum - New York Post",
+      "event": "injury",
+      "headline": "Report: Tommy DeVito has a rib injury",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T15:46:00.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-13T16:28:34.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
+          "family": "yahoo",
+          "title": "Report: Tommy DeVito has a rib injury",
+          "url": "https://sports.yahoo.com/nfl/articles/report-tommy-devito-rib-injury-162834174.html",
+          "at": "2026-12-13T16:28:34.000Z"
+        },
+        {
           "family": "google_news",
-          "title": "Michigan reached out to Mike Tomlin as NFL teams face Steelers contract conundrum - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOUVhnb0NoUnZGMjdUWDRrTGZBWEVSRUNlbktyMXdDTWh2LTlOVUpYTFBIY21uSmpYSk5IeE12SlljSHZBeTNlT0l6RWEtUTRLcXJQU2dPVWdnX2tHbUVLai02R3BqMGE5NUhYSkhtQXE1NUs0cllaOTFES0Zmd2pCUTR2M0ZGMnc0ejg1d2ZnUENzclBoR1NubmZHQTZ5QjI3ckhWYnljdEhQakpILWpj?oc=5",
-          "at": "2026-12-13T15:46:00.000Z"
+          "title": "Patriots' Tommy DeVito in doubt to play in Week 15 due to 'painful' ribs injury - Sporting News",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxQeDZXX1IyS0k5UC1hWk1JZ0treWJmcm1CeWJFYlplVUJrOTR3WFcwc3ZFYWdxSHgzNDhRMjVrZnRSQWY1SndQM2lrYlF0VlVzTHVFb3N5RVJiQmNIQ0lDLXZfUVpjV2J4OVNuYXJGaHV2LW9hY1ZqRUJORHpOSXVUaEJ1cEVHaUJ0TEpuTlZsdUFxTUtYMHJESjRldUFyMzNHMkJRWGdaajNXMXZTLUxxSm0tQWJSSWI1TkFmLVBPSFF1NHRWaXRJQ2JGV0JOR0xBLTBzdzBpbEFFRE12OUFz?oc=5",
+          "at": "2026-12-13T16:30:57.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Michigan reached out to Mike Tomlin as NFL teams face Steelers contract conundrum",
-          "url": "https://sports.yahoo.com/nfl/articles/michigan-reached-mike-tomlin-nfl-154647027.html",
-          "at": "2026-12-13T15:46:47.000Z"
+          "title": "Tommy DeVito in question for Chiefs game after hurting ribs",
+          "url": "https://sports.yahoo.com/nfl/articles/tommy-devito-chiefs-game-hurting-163113608.html",
+          "at": "2026-12-13T16:31:13.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers signed",
-        "Pittsburgh Steelers locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
