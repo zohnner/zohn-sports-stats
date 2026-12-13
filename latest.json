@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T21:10:59.253Z",
+  "ranAt": "2026-12-13T21:20:55.327Z",
   "dryRun": false,
-  "itemCount": 612,
+  "itemCount": 634,
   "watching": 65,
   "health": [
     {
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|injury|2026-12-13",
-      "firedAt": "2026-12-13T21:10:59.253Z",
+      "id": "pittsburgh-steelers|benched|2026-12-13",
+      "firedAt": "2026-12-13T21:20:55.327Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
-        "kind": "qb",
+        "name": "Pittsburgh Steelers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Chiefs Get Late Patrick Mahomes Injury Scare Against Bengals: What Happened? - Heavy.com",
+      "event": "benched",
+      "headline": "Mason Rudolph Becomes Pittsburgh Steelers Starting Quarterback Over Aaron Rodgers - Wisevoter",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T20:50:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-13T21:00:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "bryan cook",
-          "url": "https://arrowheadaddict.com/bryan-cook-is-giving-bengals-what-their-defense-desperately-needed",
-          "at": "2026-12-13T20:50:00.000Z"
+          "title": "browns standings",
+          "url": "https://www.dawgsbynature.com/cleveland-browns-nfl-playoffs/140635/browns-week-14-rooting-guide-afc-north-playoffs-nfl-draft-rams",
+          "at": "2026-12-13T21:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Chiefs Get Late Patrick Mahomes Injury Scare Against Bengals: What Happened? - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNNGdRREZLWndoOWV6TjJybmVOb2E2WXdUZGtTWF9fOWFVNE95MmlqSG1zb0xnbjhURmpnejZzQXd4RnFXUlh5U2ZmdzZnU19tWVpDRWI2aHhIZ2I4bExlWjJFdURvMHpGeWJoM1hmNGpaemFqTS0zVVR5aFZERkhKa3JOaXFDY2RnSDJmLXduWUxyWUdWamQySg?oc=5",
-          "at": "2026-12-13T21:06:21.000Z"
+          "title": "Mason Rudolph Becomes Pittsburgh Steelers Starting Quarterback Over Aaron Rodgers - Wisevoter",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNdHBOYmZTOFJLVm1qaXRJb0pmcHZZeFdGY0RCTXJpX21XWE9adFZkTHVlaElQS1J4ak1YMEZIY1h2X0pnbGtLNmU1UTRyTzhJSE90ME80dl9ETlZDUlY2SFFPQ1NQRWZ6SW90SHJ2Q3UyVHB2bXo2bzdINGk4ZUhfajZkM2dVS0d1R3pVV2dqeHpmYTZqTEN5SVlwOU5FSlZ6?oc=5",
+          "at": "2026-12-13T21:01:00.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes injury",
-        "Patrick Mahomes locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers benched",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
