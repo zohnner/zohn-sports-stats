@@ -1,0 +1,280 @@
+{
+ "facts": [
+  {
+   "key": "ill_pts",
+   "value": 115,
+   "label": "Illinois points vs Penn State 2026-12-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "psu_pts",
+   "value": 63,
+   "label": "Penn State points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "margin",
+   "value": 52,
+   "label": "derived: 115 minus 63; also boxscore largestLead 52",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "rank",
+   "value": 2,
+   "label": "Illinois AP rank (curatedRank.current) on the 2026-12-12 scoreboard",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261212&groups=50&limit=400"
+  },
+  {
+   "key": "games_b1g",
+   "value": 497,
+   "label": "derived: Illinois games vs teams now in its conference in ESPN schedules (method: every completed game on ESPN's Illinois schedule for seasons 2003 through 2027, i.e. 2002-03 through 2026-27, against current Big Ten members (conference membership as of 2026-27; earlier games vs MD, NEB, RUTG, USC, UCLA, ORE, WASH before they joined are included, none in the top 4) PSU, MICH, MSU, OSU, IU, PUR, IOWA, MINN, WIS, NU, NEB, MD, RUTG, USC, UCLA, ORE, WASH)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2027"
+  },
+  {
+   "key": "prev_margin",
+   "value": 43,
+   "label": "Illinois 80-37 over Penn State, 2004-01-22, previous largest margin vs a team now in its conference (method: every completed game on ESPN's Illinois schedule for seasons 2003 through 2027, i.e. 2002-03 through 2026-27, against current Big Ten members (conference membership as of 2026-27; earlier games vs MD, NEB, RUTG, USC, UCLA, ORE, WASH before they joined are included, none in the top 4) PSU, MICH, MSU, OSU, IU, PUR, IOWA, MINN, WIS, NU, NEB, MD, RUTG, USC, UCLA, ORE, WASH)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2004"
+  },
+  {
+   "key": "p04_ill",
+   "value": 80,
+   "label": "Illinois points vs Penn State 2004-01-22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2004"
+  },
+  {
+   "key": "p04_psu",
+   "value": 37,
+   "label": "Penn State points vs Illinois 2004-01-22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2004"
+  },
+  {
+   "key": "nu_40",
+   "value": 40,
+   "label": "Illinois 84-44 over Northwestern, 2026-02-05",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2026"
+  },
+  {
+   "key": "psu_39",
+   "value": 39,
+   "label": "Illinois 91-52 over Penn State, 2025-01-09",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2025"
+  },
+  {
+   "key": "prev_pts",
+   "value": 110,
+   "label": "Illinois 110 vs Rutgers, 2016-02-03, previous most points vs a team now in its conference (method: every completed game on ESPN's Illinois schedule for seasons 2003 through 2027, i.e. 2002-03 through 2026-27, against current Big Ten members (conference membership as of 2026-27; earlier games vs MD, NEB, RUTG, USC, UCLA, ORE, WASH before they joined are included, none in the top 4) PSU, MICH, MSU, OSU, IU, PUR, IOWA, MINN, WIS, NU, NEB, MD, RUTG, USC, UCLA, ORE, WASH)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2016"
+  },
+  {
+   "key": "pts_diff",
+   "value": 5,
+   "label": "derived: 115 minus 110",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2016"
+  },
+  {
+   "key": "psu_record",
+   "value": 7,
+   "label": "Penn State wins (7-4) after the game, scoreboard records",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261212&groups=50&limit=400"
+  },
+  {
+   "key": "psu_losses",
+   "value": 4,
+   "label": "Penn State losses (7-4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261212&groups=50&limit=400"
+  },
+  {
+   "key": "lead_changes",
+   "value": 0,
+   "label": "boxscore teams leadChanges 0; Penn State largestLead 0",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "half_ill",
+   "value": 49,
+   "label": "Illinois first-half points (linescore)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "half_psu",
+   "value": 25,
+   "label": "Penn State first-half points (linescore)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "ill_2h",
+   "value": 66,
+   "label": "Illinois second-half points (linescore)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "psu_to",
+   "value": 19,
+   "label": "Penn State turnovers (totalTurnovers)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "ill_stl",
+   "value": 13,
+   "label": "Illinois steals",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "ill_pot",
+   "value": 34,
+   "label": "Illinois points off turnovers (turnoverPoints)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "psu_pot",
+   "value": 10,
+   "label": "Penn State points off turnovers (turnoverPoints)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "ill_to",
+   "value": 10,
+   "label": "Illinois turnovers",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "pot_gap",
+   "value": 24,
+   "label": "derived: 34 minus 10",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "ill_fb",
+   "value": 23,
+   "label": "Illinois fast-break points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "psu_fb",
+   "value": 2,
+   "label": "Penn State fast-break points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "fgm",
+   "value": 44,
+   "label": "Illinois field goals made (44-69)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "fga",
+   "value": 69,
+   "label": "Illinois field goals attempted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "fgpct",
+   "value": 64,
+   "label": "Illinois field goal percentage (fieldGoalPct 64)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "tpm",
+   "value": 18,
+   "label": "Illinois 3-pointers made (18-38)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "tpa",
+   "value": 38,
+   "label": "Illinois 3-pointers attempted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "ast",
+   "value": 31,
+   "label": "Illinois assists",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "coleman",
+   "value": 24,
+   "label": "Quentin Coleman points (10-13 FG)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "coleman_fgm",
+   "value": 10,
+   "label": "Quentin Coleman field goals made",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "coleman_fga",
+   "value": 13,
+   "label": "Quentin Coleman field goals attempted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "coleman_share",
+   "value": 21,
+   "label": "derived: 24 of 115 points = 20.9%, rounded to 21%",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "mirkovic",
+   "value": 18,
+   "label": "David Mirkovic points; Stefan Vaaks also 18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "williams",
+   "value": 17,
+   "label": "Lincoln Williams points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "four",
+   "value": 4,
+   "label": "derived: Illinois players with 17 or more points (Coleman, Mirkovic, Vaaks, Williams)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921888"
+  },
+  {
+   "key": "fdu",
+   "value": 75,
+   "label": "Illinois 120-45 over Fairleigh Dickinson, 2026-11-03, its largest win this season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2027"
+  },
+  {
+   "key": "eiu",
+   "value": 62,
+   "label": "Illinois 114-52 over Eastern Illinois, 2026-11-21, its 2nd-largest win this season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2027"
+  },
+  {
+   "key": "second",
+   "value": 2,
+   "label": "derived: Illinois' 2 largest wins this season (75 and 62)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2027"
+  },
+  {
+   "key": "ill_w",
+   "value": 10,
+   "label": "Illinois wins (10-1) after the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261212&groups=50&limit=400"
+  },
+  {
+   "key": "ill_l",
+   "value": 1,
+   "label": "Illinois losses (10-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261212&groups=50&limit=400"
+  },
+  {
+   "key": "seasons",
+   "value": 24,
+   "label": "derived: seasons 2002-03 through 2025-26 before this one in ESPN's Illinois schedules",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2003"
+  },
+  {
+   "key": "seasons_all",
+   "value": 25,
+   "label": "derived: seasons 2002-03 through 2026-27 in ESPN's Illinois schedules (season=2003..2027)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/356/schedule?season=2003"
+  }
+ ]
+}
