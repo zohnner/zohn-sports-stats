@@ -1,0 +1,256 @@
+{
+ "facts": [
+  {
+   "key": "flemings_ast",
+   "value": 17,
+   "label": "Kingston Flemings assists at Portland (boxscore.players)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "flemings_pts",
+   "value": 16,
+   "label": "Kingston Flemings points at Portland (boxscore.players)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "atl_pts",
+   "value": 121,
+   "label": "Hawks final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "por_pts",
+   "value": 114,
+   "label": "Trail Blazers final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "atl_q4_fg",
+   "value": 7,
+   "label": "derived: Hawks made field goals in the 4th quarter, counted from plays[] (period 4, scoring, not free throws)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "flemings_q4_ast",
+   "value": 7,
+   "label": "derived: Hawks 4th-quarter field goals whose play text credits Kingston Flemings with the assist (all 7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "atl_q4_pts",
+   "value": 21,
+   "label": "Hawks 4th-quarter points (linescore)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "por_q4_pts",
+   "value": 30,
+   "label": "Trail Blazers 4th-quarter points (linescore)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "q4_assisted_pts",
+   "value": 17,
+   "label": "derived: points on the 7 Flemings-assisted 4th-quarter field goals (2+2+3+3+3+2+2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "q4_flemings_ft",
+   "value": 2,
+   "label": "derived: Flemings made free throws in the 4th quarter (2 of 2 at 0:16.7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "q4_others",
+   "value": 2,
+   "label": "derived: Hawks 4th-quarter points not assisted or scored by Flemings (Alexander-Walker 2 free throws at 0:10.3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "ft_clock",
+   "value": 16.7,
+   "label": "Game clock (seconds left) on Flemings free throws, plays[]",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "min_lead_clock",
+   "value": 25.3,
+   "label": "Game clock (seconds left) when Portland cut the lead to 5 (117-112), plays[]",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "atl_max_lead",
+   "value": 17,
+   "label": "derived: largest Hawks lead in the game (107-90, 110-93, 113-96 in the 4th quarter), from plays[]",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "atl_min_lead_late",
+   "value": 5,
+   "label": "derived: smallest Hawks lead after the 17-point lead (117-112), from plays[]",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "q4_threes",
+   "value": 3,
+   "label": "derived: Flemings-assisted 3-pointers in the 4th quarter (Kispert 1, Landale 2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "ejiofor_q4",
+   "value": 2,
+   "label": "derived: Zuby Ejiofor 4th-quarter baskets off Flemings assists (layup, dunk)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "okongwu_q4",
+   "value": 2,
+   "label": "derived: Onyeka Okongwu 4th-quarter baskets off Flemings assists, the Hawks last 2 field goals",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "games",
+   "value": 364,
+   "label": "derived: completed NBA games on the daily scoreboards from 2026-10-20 through 2026-12-12, each read via summary plays[] (method: plays[] of the ESPN /summary of every completed 2026-27 game listed by the daily NBA scoreboard, Oct 20 through Dec 12 ET, 364 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212"
+  },
+  {
+   "key": "team_q4s",
+   "value": 728,
+   "label": "derived: team 4th quarters in those 364 games (2 per game) (method: plays[] of the ESPN /summary of every completed 2026-27 game listed by the daily NBA scoreboard, Oct 20 through Dec 12 ET, 364 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212"
+  },
+  {
+   "key": "other_q4s",
+   "value": 727,
+   "label": "derived: team 4th quarters other than Atlanta at Portland (method: plays[] of the ESPN /summary of every completed 2026-27 game listed by the daily NBA scoreboard, Oct 20 through Dec 12 ET, 364 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212"
+  },
+  {
+   "key": "max_q4_ast",
+   "value": 7,
+   "label": "derived: most field goals assisted by one player in one team 4th quarter this season (Flemings and Isaiah Collier, 2 quarters) (method: plays[] of the ESPN /summary of every completed 2026-27 game listed by the daily NBA scoreboard, Oct 20 through Dec 12 ET, 364 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212"
+  },
+  {
+   "key": "collier_q4_ast",
+   "value": 7,
+   "label": "derived: Isaiah Collier assists on Utah 4th-quarter field goals vs Dallas, 2026-11-23",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910033"
+  },
+  {
+   "key": "utah_q4_fg",
+   "value": 14,
+   "label": "derived: Utah made field goals in the 4th quarter vs Dallas, 2026-11-23",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910033"
+  },
+  {
+   "key": "six_ast_players",
+   "value": 7,
+   "label": "derived: team 4th quarters this season in which one player assisted exactly 6 field goals (Shead, Green, Barnes, Harden, Giddey, Wagner, Young) (method: plays[] of the ESPN /summary of every completed 2026-27 game listed by the daily NBA scoreboard, Oct 20 through Dec 12 ET, 364 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212"
+  },
+  {
+   "key": "six_ast",
+   "value": 6,
+   "label": "derived: assist count for that next tier (method: plays[] of the ESPN /summary of every completed 2026-27 game listed by the daily NBA scoreboard, Oct 20 through Dec 12 ET, 364 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261212"
+  },
+  {
+   "key": "assisted_pts",
+   "value": 42,
+   "label": "derived: points on all 17 field goals Flemings assisted, from plays[]",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "assisted_threes",
+   "value": 8,
+   "label": "derived: 3-pointers among the 17 field goals Flemings assisted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "hand_in",
+   "value": 58,
+   "label": "derived: 42 points off his assists plus his own 16",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "giddey_22",
+   "value": 22,
+   "label": "Josh Giddey assists, Chicago team assist leader (competitors[].leaders), the season high for one game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261122"
+  },
+  {
+   "key": "mitchell_17",
+   "value": 17,
+   "label": "Davion Mitchell assists, MIA team assist leader",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261113"
+  },
+  {
+   "key": "rank_2nd",
+   "value": 2,
+   "label": "derived: 17 ties Davion Mitchell (2026-11-13) for 2nd-most assists in a game this season behind Giddey 22 (2026-11-22); max of competitors[].leaders assists on every daily scoreboard Oct 20 through Dec 12 ET",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261122"
+  },
+  {
+   "key": "age",
+   "value": 19,
+   "label": "Kingston Flemings age (athlete.age); experience.years 0",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/5149077"
+  },
+  {
+   "key": "draft_pick",
+   "value": 8,
+   "label": "Kingston Flemings draft selection, 2026 draft round 1 (athlete.draft.selection)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/5149077"
+  },
+  {
+   "key": "prior_games",
+   "value": 19,
+   "label": "derived: Flemings regular-season games before Saturday (2026-10-21 through 2026-12-09)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5149077/gamelog"
+  },
+  {
+   "key": "prior_high_ast",
+   "value": 9,
+   "label": "Flemings most assists in a game before Saturday (vs PHI, 2026-12-05)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5149077/gamelog"
+  },
+  {
+   "key": "minutes",
+   "value": 39,
+   "label": "Flemings minutes at Portland",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "plus_minus",
+   "value": 10,
+   "label": "Flemings plus-minus at Portland (+10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "deficit_atl",
+   "value": 28,
+   "label": "Hawks score at their largest deficit, 2nd quarter 10:45",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "deficit_por",
+   "value": 44,
+   "label": "Trail Blazers score at the Hawks largest deficit",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "deficit",
+   "value": 16,
+   "label": "derived: Hawks largest deficit (44-28), from plays[]",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  },
+  {
+   "key": "min_12",
+   "value": 12,
+   "label": "Minutes in an NBA quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910097"
+  }
+ ]
+}
