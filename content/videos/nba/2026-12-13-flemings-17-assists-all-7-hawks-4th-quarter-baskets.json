@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-13-flemings-17-assists-all-7-hawks-4th-quarter-baskets",
+  "team": "ATL",
+  "teamName": "Atlanta Hawks",
+  "name": "Kingston Flemings",
+  "caption": "Atlanta Hawks rookie Kingston Flemings assisted all 7 of Atlanta's 4th-quarter field goals in a 121-114 win at Portland. No other player has done that in any team's 4th quarter this season.",
+  "hashtags": ["#KingstonFlemings", "#AtlantaHawks", "#PortlandTrailBlazers", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Every Hawks basket in the 4th quarter came off *one* rookie's pass." },
+    { "type": "stat", "kicker": "Kingston Flemings, 4th quarter", "value": "7 of 7", "label": "Hawks baskets he assisted" },
+    { "type": "bars", "title": "Atlanta's 4th-quarter points at Portland", "rows": [
+      { "label": "Off Flemings assists", "value": 17, "hi": true },
+      { "label": "Flemings free throws", "value": 2 },
+      { "label": "Everyone else", "value": 2 }
+    ] },
+    { "type": "text", "text": "No one else has done it in any team's 4th quarter this season." },
+    { "type": "stat", "kicker": "His previous career high was 9", "value": "17", "label": "assists in Portland" }
+  ]
+}
