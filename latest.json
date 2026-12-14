@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T10:10:54.397Z",
+  "ranAt": "2026-12-14T12:10:58.024Z",
   "dryRun": false,
-  "itemCount": 585,
+  "itemCount": 622,
   "watching": 65,
   "health": [
     {
@@ -175,101 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|injury|2026-12-14",
-      "firedAt": "2026-12-14T10:10:54.397Z",
+      "id": "josh-allen|trade|2026-12-14",
+      "firedAt": "2026-12-14T12:10:58.024Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
+        "name": "Josh Allen",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Frustrated Patrick Mahomes assigns blame for Chiefs’ loss amid new injury scare - talkSPORT",
+      "event": "trade",
+      "headline": "Ed Oliver: Don't wake Josh Allen up if you're not ready to deal with him - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T09:49:40.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-14T11:57:58.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "“His Time Is Winding Down,” “Tired of His Excuses”: Fans React as Patrick Mahomes Admits Costly Mistake in Chiefs’ Loss to Bengals - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNQUdQbGJQT2t0X2ZLc3BydTJfSU0yQWNCTWlOLXkxbHR4TFBNbUdIaGZkNEpiUFAycHFYTmJYeDVON0YxYlhxeVpnTHZTQ3haVVJtaVRURmZIWHYyTE1NaEtOUnU2VERFVzZyQjNuWmYtYldlOXVURV81SU1MTENWS2VRQ3JoWWNoTk5Fdw?oc=5",
-          "at": "2026-12-14T09:49:40.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Frustrated Patrick Mahomes assigns blame for Chiefs’ loss amid new injury scare - talkSPORT",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPZmJvaHJEa2E4YXR1Z2xpT0lSWFJIWl92THRDM0l3SUg3cVpkMEdLX2ZKYy01cVp6WlNVZlkydU01ZU5pNnpqN3ViTWxpUktHN0NWd2FSS1VqQ3pOSTFOZmtndGhnSzRzdmh0dUpVMHE5Z1R1T2dCckctVDNCbWVhOXlkZ3RtdkZNMlFJTXNKTGE4cnJnTXlR?oc=5",
-          "at": "2026-12-14T09:58:21.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Chiefs QB Patrick Mahomes nursing hamstring injury ahead of Patriots game - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaWFtN1J3VTN0NF8zNm5iWmJKQktCYkZaS3hhX3NfUG9fdDF5T0NXV1puaTRBZ2QtVml6c1pRWWZOT0toM0RyUUhRS3QxYWhDdWl4NFhVbDhzeGItYkI1OHdEekpnZXpkUzdNb1JUZkNva2ozNDVJVnVaYk9KQXBnSFJjSzh2OHdhTnlkMUVDdw?oc=5",
-          "at": "2026-12-14T10:00:00.000Z"
+          "title": "Ed Oliver: Don't wake Josh Allen up if you're not ready to deal with him - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPV1BlTXZJVWxTVGt2ZVRxUXhtVHBBdWFnSTJGOVNnWTZnNWdBdGh2Y21ZNHNHd2xrZTNkSXkzY1dOdDRXcTZFLUlYTDRnV3dyYnV6OUo3VmdLRndrY1NLUXBDT18wR2hQdW9tNDZ2dC1fMFdXQTNzYW0ybkVOQlhZY1Ntbw?oc=5",
+          "at": "2026-12-14T11:57:58.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Chiefs QB Patrick Mahomes nursing hamstring injury ahead of Patriots game",
-          "url": "https://sports.yahoo.com/nfl/articles/chiefs-qb-patrick-mahomes-nursing-100000905.html",
-          "at": "2026-12-14T10:00:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes injury",
-        "Patrick Mahomes locker room"
-      ]
-    },
-    {
-      "id": "new-england-patriots|injury|2026-12-14",
-      "firedAt": "2026-12-14T10:10:54.397Z",
-      "update": false,
-      "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NE",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Chiefs QB Patrick Mahomes nursing hamstring injury ahead of Patriots game - Yahoo Sports",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T10:00:00.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Chiefs QB Patrick Mahomes nursing hamstring injury ahead of Patriots game - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQaWFtN1J3VTN0NF8zNm5iWmJKQktCYkZaS3hhX3NfUG9fdDF5T0NXV1puaTRBZ2QtVml6c1pRWWZOT0toM0RyUUhRS3QxYWhDdWl4NFhVbDhzeGItYkI1OHdEekpnZXpkUzdNb1JUZkNva2ozNDVJVnVaYk9KQXBnSFJjSzh2OHdhTnlkMUVDdw?oc=5",
-          "at": "2026-12-14T10:00:00.000Z"
+          "title": "Ed Oliver: Don't wake Josh Allen up if you're not ready to deal with him",
+          "url": "https://sports.yahoo.com/nfl/articles/ed-oliver-dont-wake-josh-115758717.html",
+          "at": "2026-12-14T11:57:58.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Chiefs QB Patrick Mahomes nursing hamstring injury ahead of Patriots game",
-          "url": "https://sports.yahoo.com/nfl/articles/chiefs-qb-patrick-mahomes-nursing-100000905.html",
-          "at": "2026-12-14T10:00:00.000Z"
+          "family": "google_news",
+          "title": "Ed Oliver: Don’t wake Josh Allen up if you’re not ready to deal with him - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxQeVNxWHlfdlhhV1hXei1nRTNmU3o2Mm5Pb2FhbmI2ZjNXOFdjZUlMN3hFWDB0UkdsZU1yR1dfc1Myc0NvNl9LM1FHZjhlQkFsWFhPaW5FdHFkcVVCSDFRUGtKRzM0RGpjMnZ1eHp2T1BnTXdwbldNWFlNMUJ1LS1BWVVhZ0Judkp6UGFQNU5QVGRmU2gwdVo1cWVoa3FiUEZNN0U3U3BBeUdNX05TcnRkZHhieGduSXdKVTlCWkFLb3N3aUVwQnJmTTNqQQ?oc=5",
+          "at": "2026-12-14T12:00:07.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Josh Allen press conference",
+        "Josh Allen trade",
+        "Josh Allen locker room"
       ]
     }
   ]
