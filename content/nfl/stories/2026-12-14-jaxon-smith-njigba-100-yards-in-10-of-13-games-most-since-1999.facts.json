@@ -1,0 +1,190 @@
+{
+ "facts": [
+  {
+   "key": "jsn_100yd_games",
+   "value": 10,
+   "label": "derived: Jaxon Smith-Njigba regular-season games with 100+ receiving yards in 2026 (Weeks 1,2,3,5,6,7,8,10,12,14), nflverse stats_player_week",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "jsn_games",
+   "value": 13,
+   "label": "derived: Jaxon Smith-Njigba 2026 regular-season games played through Week 14 (bye Week 11)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "threshold",
+   "value": 100,
+   "label": "100 receiving yards, the threshold counted",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "data_start",
+   "value": 1999,
+   "label": "first season in nflverse stats_player_week",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "next_through13",
+   "value": 9,
+   "label": "derived: most 100-yard receiving games in a player-season first 13 regular-season games, 1999-2025: 9 (Calvin Johnson 2012, Julio Jones 2018, Adam Thielen 2018)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "kupp_through13",
+   "value": 8,
+   "label": "derived: Cooper Kupp 2021 100-yard receiving games in his first 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "season_most_100yd",
+   "value": 11,
+   "label": "derived: most 100-yard receiving games in a regular season, 1999-2025: 11 (Calvin Johnson 2012, Cooper Kupp 2021)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "jsn_week14_rec",
+   "value": 7,
+   "label": "Smith-Njigba receptions vs NYG, 2026 Week 14",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873121"
+  },
+  {
+   "key": "jsn_week14_yds",
+   "value": 171,
+   "label": "Smith-Njigba receiving yards vs NYG, 2026 Week 14",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873121"
+  },
+  {
+   "key": "jsn_week14_td",
+   "value": 3,
+   "label": "Smith-Njigba receiving TDs vs NYG, 2026 Week 14",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873121"
+  },
+  {
+   "key": "sea_pts",
+   "value": 38,
+   "label": "Seattle points vs NYG, 2026 Week 14",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873121"
+  },
+  {
+   "key": "nyg_pts",
+   "value": 10,
+   "label": "New York Giants points at Seattle, 2026 Week 14",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873121"
+  },
+  {
+   "key": "sea_games_left",
+   "value": 4,
+   "label": "derived: Seattle regular-season games not yet played (Weeks 15-18), 17 scheduled, 13 completed",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/teams/26/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "jsn_yds",
+   "value": 1548,
+   "label": "Smith-Njigba 2026 receiving yards, NFL leader",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "lamb_yds",
+   "value": 1341,
+   "label": "CeeDee Lamb 2026 receiving yards, 2nd in NFL",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "jsn_lead",
+   "value": 207,
+   "label": "derived: 1548 minus 1341",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "jsn_rank_through13",
+   "value": 2,
+   "label": "derived: rank of Smith-Njigba 1548 among player-season receiving yards through first 13 games, 1999-2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "gordon_through13",
+   "value": 1564,
+   "label": "derived: Josh Gordon 2013 receiving yards in his first 13 games, most since 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "gordon_gap",
+   "value": 16,
+   "label": "derived: 1564 minus 1548",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "jsn_other_games",
+   "value": 3,
+   "label": "derived: 13 games minus 10 games of 100+ yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "johnson_season",
+   "value": 1964,
+   "label": "Calvin Johnson 2012 regular-season receiving yards, most in any season 1999-2025 in nflverse",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "jsn_needs",
+   "value": 417,
+   "label": "derived: 1964 minus 1548 plus 1, yards needed to pass Johnson",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "jsn_avg",
+   "value": 119.1,
+   "label": "derived: 1548 / 13 games, rounded",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "jsn_w4",
+   "value": 76,
+   "label": "Smith-Njigba receiving yards, 2026 Week 4",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "jsn_w9",
+   "value": 51,
+   "label": "Smith-Njigba receiving yards, 2026 Week 9",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "jsn_w13",
+   "value": 32,
+   "label": "Smith-Njigba receiving yards, 2026 Week 13 vs Dallas",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "y2012",
+   "value": 2012,
+   "label": "season: Calvin Johnson 2012",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "y2013",
+   "value": 2013,
+   "label": "season: Josh Gordon 2013",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "y2018",
+   "value": 2018,
+   "label": "season: Julio Jones and Adam Thielen 2018",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "y2021",
+   "value": 2021,
+   "label": "season: Cooper Kupp 2021",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "y2026",
+   "value": 2026,
+   "label": "season: Smith-Njigba 2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  }
+ ]
+}

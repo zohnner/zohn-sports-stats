@@ -1,0 +1,15 @@
+{
+  "story": "nfl/2026-12-14-jaxon-smith-njigba-100-yards-in-10-of-13-games-most-since-1999",
+  "team": "SEA",
+  "teamName": "Seattle Seahawks",
+  "name": "Jaxon Smith-Njigba",
+  "caption": "Jaxon Smith-Njigba has 100+ receiving yards in 10 of 13 games for the Seattle Seahawks, the most through 13 games since 1999. The full-season most is 11. Does he get there?",
+  "hashtags": ["#JaxonSmithNjigba", "#SeattleSeahawks", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "No receiver this century has started a season *like this*." },
+    { "type": "stat", "kicker": "100-yard games", "value": "10", "label": "in 13 played" },
+    { "type": "bars", "title": "100-yard games through 13, since 1999", "rows": [{ "label": "Smith-Njigba, 2026", "value": 10, "hi": true }, { "label": "Calvin Johnson, 2012", "value": 9 }, { "label": "Julio Jones, 2018", "value": 9 }, { "label": "Adam Thielen, 2018", "value": 9 }, { "label": "Cooper Kupp, 2021", "value": 8 }] },
+    { "type": "stat", "kicker": "Full-season most since 1999", "value": "11", "label": "Johnson and Kupp" },
+    { "type": "text", "text": "Seattle has *4* games left." }
+  ]
+}
