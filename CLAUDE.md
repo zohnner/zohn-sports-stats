@@ -59,7 +59,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `js/nflLiveGame.js` | NFL game viewer (D-080): pregame preview vs live tabs re-chosen every poll; break card; WP chart. Tests: `tests/nflBreakCard`, `nflGameParity` |
 | `js/fieldViewer.js` | NFL live field in real pixels (D-174). Tests: `tests/fieldViewer` |
 | `js/nhl.js` | NHL preview only |
-| `js/ncaaf.js` | NCAAF: scores (**always `groups: 80`**, D-135), rankings, standings, teams, leaders + player detail, playoff page. Team Game Log uses the shared `_espnTeamGames`/`_teamGameLogCard` in `js/nfl.js` (NBA too); bowls aren't in the schedule route. Tests: `tests/ncaafTeamGameLog` |
+| `js/ncaaf.js` | NCAAF: scores (**always `groups: 80`**, D-135), rankings, standings, teams, leaders + player detail, playoff page |
 | `js/cfpBracket.js` | CFP rules, pure, keyed by season (D-247). Tests: `tests/cfpBracket` |
 | `js/ncaafLiveGame.js` | NCAAF game viewer, cloned from NFL's; header rank from `/summary` `c.rank` |
 | `js/ncaab.js` | NCAAB: scores (**always `groups: 50`**), standings, teams, rankings, leaders (D-210), game via shared viewer |
