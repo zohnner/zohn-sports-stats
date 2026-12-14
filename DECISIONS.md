@@ -4687,3 +4687,19 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** The MLB Scores page is unchanged: the lead line has no baseball version. Sport landing pages keep their compact cards.
 
 **Tests.** `daySections` in `tests/scorebug.test.js`, card links and extra rows in `tests/gameStrata.test.js`. Live updates were checked by replaying Week 14 games through the real 60-second refresh.
+
+## D-256 — The lead line for baseball, and live MLB scores that refresh (2026-12-14)
+
+**Why.** MLB was the one sport without the lead line on Home or a Scores page in the shared card (limits of D-253 and D-255).
+
+**What.** The strip counts outs: six an inning, nine innings wide, wider in extras. The score moves at the end of each half inning, read from the `linescore.innings` the schedule already carries, so there is no extra request. Only one team bats at a time, so inning scores hold every lead change and the biggest lead exactly; only the out a run scored on is lost. Headlines, first match wins: no-hitter, comeback from 4 or more, walk-off, shutout, go-ahead in the ninth or later, called early, 4 lead changes, a 6-run inning, a lead of 8. Margins of one run are too common to say. The MLB Scores page uses `GameDay.renderSlate`, keeps its date buttons, weather and scorecard button, and the old card is deleted. Cards show season records and team nicknames.
+
+**Checked on the whole 2026 season:** innings added up to the final score in 2,394 of 2,394 games, every game drew a line, and 43% got a headline. `hydrate=scoringplays` was the alternative: 3 of those games missed the final score, and it makes the response much larger.
+
+**Bugs fixed on the way.** `ApiCache.invalidate('/schedule')` matched nothing, because `invalidate` takes a key prefix and the key starts `mlb/api/v1`; live MLB scores on Home and the Scores page moved about every 5 minutes instead of 30 seconds. The same poll sent a reader on a past date back to today, and never noticed the first game starting on a page left open.
+
+**All sports.** A team color too dark for the card is lightened until it shows before falling back to gray.
+
+**Limits.** MLB game pages have no lead-line share card. Built in the offseason, so live behavior was checked by replaying a September game.
+
+**Tests.** `tests/gameStrata.test.js`, `tests/scorebug.test.js`.

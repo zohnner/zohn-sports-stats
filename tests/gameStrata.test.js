@@ -189,3 +189,54 @@ test('score card: extra rows sit between headline and status, team names link wh
     assert.match(html, /<a class="hgc-name" href="#nfl-team-GB"/);
     assert.doesNotMatch(S.renderScoreCard(bufgb(), { strata: true }), /hgc-extra|<a /);
 });
+
+// ── Baseball (D-256) ──
+const mlb = (a, h, o = {}) => {
+    const at = (arr, i) => (arr[i] == null ? {} : { runs: arr[i] });
+    const side = (ab, arr, hits) => ({ team: { id: 1, abbreviation: ab, name: ab + ' Long', teamName: ab + 's' }, score: total(arr.map(Number)), leagueRecord: { wins: 80, losses: 70 }, hits });
+    return S.normalizeMLBGame({
+        gamePk: ++id, gameType: 'R', gameDate: '2026-09-19T23:00:00Z', status: { abstractGameState: 'Final', detailedState: 'Final' },
+        teams: { away: side('BOS', a), home: side('TB', h) },
+        linescore: { innings: a.map((_, i) => ({ num: i + 1, away: at(a, i), home: at(h, i) })), teams: { away: { hits: o.ah ?? 8 }, home: { hits: o.hh ?? 8 } }, ...o.ls },
+        ...o.game,
+    });
+};
+const Z = [0, 0, 0, 0, 0, 0, 0, 0];
+test('mlb headlines', () => {
+    const say = (a, h, o) => text(mlb(a, h, o));
+    assert.equal(say([0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 1]), 'TBs walked it off');
+    assert.equal(say([4, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 0, 0, 0, 0, 4]), 'TBs trailed by 4, walked it off');
+    assert.equal(say([0, 0, 0, 0, 0, 2, 3, 0, 0], [4, 0, 0, 0, 0, 0, 0, 0, 0]), 'BOSs trailed by 4, won anyway');
+    assert.equal(say([...Z, 0, 0, 2], [...Z, 0, 0, 1]), 'BOSs won it in the 11th');
+    assert.equal(say([...Z, 0], [1, 0, 0, 0, 0, 0, 0, 0, null], { ah: 0 }), 'No-hitter');
+    assert.equal(say([...Z, 0], [1, 0, 0, 0, 0, 0, 0, 0, null]), 'Shutout');
+    assert.equal(say([1, 0, 0, 0, 0, 0], [0, 0, 2, 0, 0, null]), 'Called after 6 innings');
+    assert.equal(say([1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 7, 0, 0, 0, 0, 0, null]), 'TBs scored 7 in the 3rd');
+    assert.equal(say([1, 0, 0, 0, 0, 0, 0, 0, 0], [0, 0, 2, 0, 0, 0, 0, 0, null]), null, 'an ordinary game says nothing');
+});
+test('mlb line: no fetch, half-inning steps, a short game stops early', () => {
+    assert.equal(G.needsPlays('mlb'), false);
+    const m = mlb([0, 0, 1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 5, 0, 0, 0, 0, null]);
+    const l = G.line(m, null);
+    assert.equal(l.ticks.length, 8);
+    assert.deepEqual([l.dot.x, l.dot.side, l.peak.side, l.peak.lead], [100, 'home', 'home', 4]);
+    assert.equal(G.readAt(m, null, 0.24), 'Top 3rd · BOS 1, TB 0');
+    assert.equal(G.line(mlb([1, 0, 0, 0, 0, 0], [0, 0, 2, 0, 0, null]), null).dot.x, 66.67);
+    assert.equal(G.line(mlb([...Z, 0, 1], [...Z, 0, 0]), null).ticks.length, 9);
+});
+test('mlb live: the line ends at the current out', () => {
+    const live = { status: { abstractGameState: 'Live', detailedState: 'In Progress' } };
+    const m = mlb([0, 2, 0], [0, 0, 1], { game: live, ls: { currentInning: 3, inningState: 'Bottom', outs: 1 } });
+    assert.equal(m.outsGone, 16);
+    assert.equal(G.line(m, null).dot.x, 29.63);
+    assert.equal(mlb([0], [null], { game: live, ls: { currentInning: 1, inningState: 'Middle', outs: 3 } }).outsGone, 3);
+    assert.equal(text(m), null);
+});
+test('colors: a navy that vanishes on a dark card is lightened, not grayed', () => {
+    const m = mlb([...Z, 1], [...Z, 0]);
+    m.away.colors = { primary: '#0E3386' }; m.home.colors = { primary: '#C6011F' };
+    const c = G.colors(m, '#0f182a').away.fill;
+    assert.notEqual(c, '#8fa3bf');
+    const [r, , b] = [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16));
+    assert.ok(b > r, 'still blue');
+});

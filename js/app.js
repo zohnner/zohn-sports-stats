@@ -457,6 +457,7 @@ setupNavigation();
     // 30s satisfies the ≤30s live-refresh target (D-046 P1). The poll early-returns
     // when no games are live, so idle ticks cost nothing.
     const INTERVAL = 30_000;
+    let _lastFetchAt = 0;
 
     async function _poll() {
         try {
@@ -464,17 +465,16 @@ setupNavigation();
             if (AppState.currentSport !== 'mlb') return;
             const cached = AppState.mlbGames || [];
             const hasLive = cached.some(g => g.status?.abstractGameState === 'Live');
-            if (cached.length > 0 && !hasLive) return;
-            ApiCache.invalidate('/schedule');
+            // A page left open before first pitch still has to notice the game start.
+            if (cached.length > 0 && !hasLive && Date.now() - _lastFetchAt < 5 * 60 * 1000) return;
+            _lastFetchAt = Date.now();
+            ApiCache.invalidate('mlb/api/v1/schedule'); // invalidate matches key prefixes (mlbFetch)
             const games = await fetchMLBSchedule(7);
             AppState.mlbGames = games;
             // Home owns #scoreTicker via setupHomeTickerPolling's merged render while
             // the user is there — this loop would otherwise stomp it with MLB-only.
             if (AppState.currentView !== 'home') updateMLBTicker(games);
-            // If user is on the games view, refresh via loadMLBGames so date nav stays intact
-            if (AppState.currentView === 'mlb-games' && typeof loadMLBGames === 'function') {
-                loadMLBGames();
-            }
+            if (AppState.currentView === 'mlb-games') refreshMLBGames();
             // If user is on the home view, refresh today's game cards
             if (AppState.currentView === 'home' && document.getElementById('homeTodayGrid')) {
                 _loadHomeTodayGames();
@@ -802,7 +802,7 @@ function _homeGuestGames() {
 async function _updateHomeTicker({ live = false, force = false } = {}) {
     const ticker = document.getElementById('scoreTicker');
     if (!ticker || typeof Scorebug === 'undefined') return;
-    if (force) ApiCache.invalidate('/schedule');
+    if (force) ApiCache.invalidate('mlb/api/v1/schedule');
     const freshSports = new Set(force ? _homeTabSports().filter(sp => !_homeSportIsOff(sp)) : live && typeof HomeLive !== 'undefined' ? HomeLive.liveSports(_homeGuestGames()) : []);
     const guestFetch = (sport, cacheKey, fetchFn) => freshSports.has(sport)
         ? _homeInflightFetch(cacheKey + ':fresh', () => fetchFn({ fresh: true }))
@@ -1920,7 +1920,7 @@ async function _loadHomeTodayGames(opts = {}) {
     const _favStar = (abbr) => (typeof renderFollowStar === 'function')
         ? renderFollowStar('mlb', 'team', abbr, { extraClass: 'auth-follow-star--hgc' }) : '';
     const _gameCard = (g) => (typeof Scorebug !== 'undefined')
-        ? Scorebug.renderScoreCard(Scorebug.normalizeMLBGame(g), { favStar: _favStar, strata: true })
+        ? Scorebug.renderScoreCard(Scorebug.normalizeMLBGame(g), { favStar: _favStar, strata: true, pointsOf: typeof GameDay !== 'undefined' ? GameDay.pointsOf : null })
         : '';
 
     try {

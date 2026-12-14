@@ -119,6 +119,7 @@ const GameDay = (() => {
     // Scoring points for a card: undefined = not loaded yet, null = none to be had.
     function pointsOf(m, opts) {
         if (opts) _drawn.set(m.key, { m, opts });
+        if (!GameStrata.needsPlays(m.sport)) return null;
         let f = _flow.get(m.key);
         if (!f && m.status === 'final') {
             const pts = ApiCache.get('flow_' + m.key);
@@ -133,6 +134,7 @@ const GameDay = (() => {
         return f.pts;
     }
     function loadPoints(m) {
+        if (!GameStrata.needsPlays(m.sport)) return Promise.resolve(null);
         const f = _flow.get(m.key);
         if (f && f.status === m.status && (f.pts && m.status === 'final' || Date.now() - f.at < REFETCH)) return Promise.resolve(f.pts);
         if (_loading.has(m.key)) return _loading.get(m.key);
@@ -168,7 +170,7 @@ const GameDay = (() => {
     function watchFlow(grid) {
         if (_io) _io.disconnect();
         const go = key => { const d = _drawn.get(key); if (d) loadPoints(d.m).then(() => redraw(key)); };
-        const cards = [...grid.querySelectorAll('.home-game-card--strata')].filter(c => c.querySelector('.hgc-flow'));
+        const cards = [...grid.querySelectorAll('.home-game-card--strata')].filter(c => c.querySelector('.hgc-flow') && !c.dataset.gameKey.startsWith('mlb-'));
         if (typeof IntersectionObserver === 'undefined') { cards.forEach(c => go(c.dataset.gameKey)); return; }
         _io = new IntersectionObserver((seen, io) => seen.forEach(e => {
             if (e.isIntersecting) { io.unobserve(e.target); go(e.target.dataset.gameKey); }
@@ -199,7 +201,7 @@ const GameDay = (() => {
 
     // ── A Scores page: every game in the card Home uses, by day ──
     // o.normalize(g) → model; o.card(g, m): extra renderScoreCard options;
-    // o.picked: a week chosen by hand; o.slateHigh: say so when a game was the week's highest.
+    // o.picked: a week chosen by hand, or 'day' for a page of one date; o.slateHigh: say so when a game was the week's highest.
     function renderSlate(host, games, o) {
         const models = new Map(games.map(g => [g, o.normalize(g)]));
         const slateHigh = o.slateHigh ? GameStrata.slateHigh([...models.values()]) : null;

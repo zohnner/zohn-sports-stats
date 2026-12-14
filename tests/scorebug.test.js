@@ -219,3 +219,13 @@ test('daySections: no heading when today is all there is; undated games go last'
     assert.deepEqual(sections([{ id: 'a', date: '2026-12-14T23:00:00Z' }], '2026-12-14T17:00:00Z'), [['', 'a']]);
     assert.deepEqual(sections([{ id: 'x' }, { id: 'a', date: '2026-12-14T23:00:00Z' }], '2026-12-14T17:00:00Z').at(-1), ['Date to be set', 'x']);
 });
+test('daySections: a page of one date has no day heading, only live and the rest', () => {
+    const day = [{ id: 'l', date: '2026-09-20T02:00:00Z', isLive: true }, { id: 'f', date: '2026-09-19T23:00:00Z', isFinal: true }];
+    assert.deepEqual(sections(day, '2026-09-20T04:30:00Z', 'day'), [['1 game in progress', 'l'], ['Other games', 'f']]);
+    assert.deepEqual(sections(day.slice(1), '2026-12-01T12:00:00Z', 'day'), [['', 'f']]);
+});
+test('the live polls clear the key mlbFetch really uses', () => {
+    const app = fs.readFileSync(path.join(__dirname, '..', 'js', 'app.js'), 'utf8');
+    assert.doesNotMatch(app, /invalidate\('\/schedule'\)/);
+    assert.equal(app.match(/invalidate\('mlb\/api\/v1\/schedule'\)/g).length, 2);
+});

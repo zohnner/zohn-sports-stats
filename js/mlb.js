@@ -3117,7 +3117,17 @@ async function loadMLBGames() {
     await _loadMLBGamesForOffset(0);
 }
 
+let _mlbGamesOffset = 0;
+// The live poll's refresh: today only, drawn in place. A past date is done.
+async function refreshMLBGames() {
+    if (_mlbGamesOffset !== 0) return;
+    const dateStr = _mlbDateString(0);
+    const games = await _fetchMLBGamesForDate(dateStr);
+    if (AppState.currentView === 'mlb-games' && _mlbGamesOffset === 0) displayMLBGames(games, dateStr, 0);
+}
+
 async function _loadMLBGamesForOffset(offset) {
+    _mlbGamesOffset = offset;
     const grid = document.getElementById('playersGrid');
     // Restores state when called directly (e.g. the game detail view's "Back to
     // Scores" button) rather than through navigateTo(), which normally sets this.
@@ -3139,6 +3149,7 @@ async function _loadMLBGamesForOffset(offset) {
     try {
         const dateStr = _mlbDateString(offset);
         const games   = await _fetchMLBGamesForDate(dateStr);
+        if (AppState.currentView !== 'mlb-games' || _mlbGamesOffset !== offset) return;
         if (offset === 0) AppState.mlbGames = games;
         displayMLBGames(games, dateStr, offset);
     } catch (error) {
@@ -3180,7 +3191,7 @@ function displayMLBGames(games, dateStr, offset) {
                 : new Date(dateStr + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
 
     const navRow = document.createElement('div');
-    navRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0 1rem;max-width:900px;margin:0 auto;';
+    navRow.style.cssText = 'display:flex;align-items:center;justify-content:space-between;padding:0.6rem 0 1rem;';
     const todayBtn = offset < 0
         ? `<button class="mlb-date-nav-btn mlb-date-nav-btn--today" onclick="_mlbGamesGoTo(0)">Today</button>`
         : '';
@@ -3196,20 +3207,46 @@ function displayMLBGames(games, dateStr, offset) {
     `;
 
     const gamesWrap = document.createElement('div');
-    gamesWrap.className = 'games-grid';
-    gamesWrap.style.cssText = 'max-width:900px;margin:0 auto;';
-
-    if (!games || games.length === 0) {
+    if (!games?.length) {
         gamesWrap.innerHTML = GameKit.empty({ title: `No MLB games scheduled for ${label}`, detail: 'Pick another date above. In the offseason the schedule stays empty until spring training.' });
-    } else {
-        games.forEach(game => gamesWrap.appendChild(_createMLBGameCard(game)));
     }
+    grid.replaceChildren(navRow, gamesWrap);
+    if (!games?.length) return;
 
-    grid.innerHTML = '';
-    grid.appendChild(navRow);
-    grid.appendChild(gamesWrap);
-
+    // daySections reads the ESPN-shaped fields, so each game is wrapped with them.
+    const byKey = new Map();
+    GameDay.renderSlate(gamesWrap, games.map(raw => {
+        const m = Scorebug.normalizeMLBGame(raw);
+        byKey.set(m.key, raw);
+        return { raw, m, date: raw.gameDate, isLive: m.status === 'live', isFinal: m.status === 'final' };
+    }), {
+        normalize: g => g.m, picked: 'day',
+        card: ({ raw, m }) => ({
+            go: '', teamGo: s => s.id ? 'mlb-team-' + s.id : '', extra: _mlbScorecardBtn(raw, m),
+            badge: m.status === 'final' ? '' : `<span class="game-weather" data-weather-team="${_escHtml(raw.teams?.home?.team?.id)}"></span>`,
+        }),
+    });
+    gamesWrap.querySelectorAll('.home-game-card').forEach(card => {
+        const open = () => _openMLBScoresGame(byKey.get(card.dataset.gameKey));
+        card.addEventListener('click', open);
+        card.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target === card) open(); });
+    });
     _injectGameWeather(gamesWrap);
+}
+
+// A game not yet started opens the live page too: its preview has the
+// probable pitchers, key hitters and form.
+function _openMLBScoresGame(game) {
+    if (!game?.gamePk) return;
+    if (game.status?.abstractGameState === 'Final') { showMLBGameDetail(game.gamePk, game); return; }
+    AppState.mlbLiveGame = game;
+    navigateTo('mlb-live-' + game.gamePk);
+}
+
+function _mlbScorecardBtn(game, m) {
+    if (m.status === 'upcoming') return '';
+    const live = m.status === 'live', open = live ? 'startLiveScorecard' : 'loadMLBScorecard';
+    return `<button type="button" class="game-card-scorecard-btn${live ? ' game-card-scorecard-btn--live' : ''}" onclick="event.stopPropagation();${open}(${Number(game.gamePk)},null)">${live ? 'Live scorecard' : 'Scorecard'}</button>`;
 }
 
 function _mlbGamesGoTo(offset) {
@@ -3217,133 +3254,6 @@ function _mlbGamesGoTo(offset) {
     _loadMLBGamesForOffset(offset);
 }
 if (typeof window !== 'undefined') window._mlbGamesGoTo = _mlbGamesGoTo;
-
-function _createMLBGameCard(game) {
-    const card      = document.createElement('div');
-    card.className  = 'game-card';
-
-    // Preview games route to the live-game page too, not just Live/Final —
-    // showMLBLiveGame's Preview state (probable-pitcher stat cards, key
-    // hitters, form) is real, clickable content now, not the bare-names
-    // placeholder it used to be. Before this, a scheduled game had NO click
-    // handler at all, so on any morning before the day's first pitch every
-    // single card on the Scores page was unclickable (found live 2026-09-02).
-    const gameState     = game.status?.abstractGameState;
-    const clickable     = gameState === 'Final' || gameState === 'Live' || gameState === 'Preview';
-    const opensLivePage = gameState === 'Live' || gameState === 'Preview';
-    if (clickable && game.gamePk) {
-        card.style.cursor = 'pointer';
-        card.addEventListener('click', () => {
-            if (opensLivePage) {
-                AppState.mlbLiveGame = game;
-                navigateTo('mlb-live-' + game.gamePk);
-            } else {
-                showMLBGameDetail(game.gamePk, game);
-            }
-        });
-    }
-
-    const homeTeam  = game.teams?.home?.team  || {};
-    const awayTeam  = game.teams?.away?.team  || {};
-    const homeScore = game.teams?.home?.score ?? null;
-    const awayScore = game.teams?.away?.score ?? null;
-    const hasScore  = homeScore != null && awayScore != null;
-    const homeWon   = hasScore && homeScore > awayScore;
-    const awayWon   = hasScore && awayScore > homeScore;
-
-    const homeColors = getMLBTeamColors(homeTeam.abbreviation);
-    const awayColors = getMLBTeamColors(awayTeam.abbreviation);
-
-    const status    = game.status?.detailedState || 'Scheduled';
-    const isFinal   = status === 'Final';
-    const isLive    = game.status?.abstractGameState === 'Live';
-
-    // Enrich status label: inning for live, ET time for scheduled
-    let statusLabel = status;
-    if (isLive && game.linescore?.currentInning) {
-        const half = game.linescore.isTopInning ? '▲' : '▼';
-        statusLabel = `${half}${game.linescore.currentInning}`;
-    } else if (!isFinal && !isLive && game.gameDate && typeof Scorebug !== 'undefined') {
-        statusLabel = Scorebug.startLabel(game.gameDate);
-    }
-
-    let dateStr = '';
-    if (game.gameDate) {
-        try {
-            dateStr = new Date(game.gameDate).toLocaleDateString('en-US', {
-                weekday: 'short', month: 'short', day: 'numeric'
-            });
-        } catch (_) { dateStr = game.gameDate.split('T')[0]; }
-    }
-
-    const homeLogo = getMLBTeamLogoUrl(homeTeam.id);
-    const awayLogo = getMLBTeamLogoUrl(awayTeam.id);
-    const homeAbbr = _mlbTeamAbbr(homeTeam);
-    const awayAbbr = _mlbTeamAbbr(awayTeam);
-
-    const awayPP = game.teams?.away?.probablePitcher?.fullName;
-    const homePP = game.teams?.home?.probablePitcher?.fullName;
-    const ppLastName = n => n ? n.split(' ').slice(-1)[0] : 'TBD';
-    const ppLine = !isFinal && (awayPP || homePP)
-        ? `<div class="game-card-pitchers">${ppLastName(awayPP)} vs ${ppLastName(homePP)}</div>`
-        : '';
-
-    const scorecardBtn = (isFinal || isLive) && game.gamePk
-        ? `<button class="game-card-scorecard-btn${isLive ? ' game-card-scorecard-btn--live' : ''}"
-               onclick="event.stopPropagation();${isLive
-                   ? `if(typeof startLiveScorecard==='function')startLiveScorecard(${game.gamePk},null)`
-                   : `if(typeof loadMLBScorecard==='function')loadMLBScorecard(${game.gamePk},null)`}"
-               aria-label="${isLive ? 'Live s' : 'S'}corecard for this game">
-               ${isLive ? 'Live Scorecard' : 'Scorecard →'}
-           </button>`
-        : '';
-
-    card.innerHTML = `
-        <div class="game-card-header">
-            <span class="game-date">${dateStr}</span>
-            ${GameKit.statePill(isLive ? 'live' : isFinal ? 'final' : 'sched', statusLabel)}
-        </div>
-        <div class="game-matchup">
-            <div class="game-team ${awayWon ? 'game-team--winner' : ''}" data-team-id="${awayTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${awayTeam.name || awayAbbr}">
-                <div class="game-team-logo" style="background:${awayColors.primary}cc">
-                    ${awayLogo ? `<img class="game-logo-img" src="${awayLogo}" alt="${_escHtml(awayAbbr)}" loading="lazy" data-remove-on-error>` : ''}
-                    <span class="game-logo-text">${awayAbbr}</span>
-                </div>
-                <div class="game-team-abbr">${awayAbbr}</div>
-                <div class="game-team-name">${awayTeam.name || ''}</div>
-            </div>
-            <div class="game-scores">
-                <span class="game-score ${awayWon ? 'game-score--win' : hasScore && !awayWon ? 'game-score--loss' : ''}">${hasScore ? awayScore : '—'}</span>
-                <span class="game-scores-sep">:</span>
-                <span class="game-score ${homeWon ? 'game-score--win' : hasScore && !homeWon ? 'game-score--loss' : ''}">${hasScore ? homeScore : '—'}</span>
-            </div>
-            <div class="game-team game-team--home ${homeWon ? 'game-team--winner' : ''}" data-team-id="${homeTeam.id}" style="cursor:pointer" role="button" tabindex="0" aria-label="${homeTeam.name || homeAbbr}">
-                <div class="game-team-logo" style="background:${homeColors.primary}cc">
-                    ${homeLogo ? `<img class="game-logo-img" src="${homeLogo}" alt="${_escHtml(homeAbbr)}" loading="lazy" data-remove-on-error>` : ''}
-                    <span class="game-logo-text">${homeAbbr}</span>
-                </div>
-                <div class="game-team-abbr">${homeAbbr}</div>
-                <div class="game-team-name">${homeTeam.name || ''}</div>
-            </div>
-        </div>
-        ${isLive && typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeMLBGame(game)) : ''}
-        ${ppLine}
-        ${scorecardBtn}
-        <div class="game-weather" data-weather-team="${homeTeam.id}"></div>
-    `;
-
-    card.querySelectorAll('.game-team[data-team-id]').forEach(el => {
-        const handler = e => {
-            e.stopPropagation();
-            const tid = parseInt(el.dataset.teamId, 10);
-            if (tid) showMLBTeamDetail(tid);
-        };
-        el.addEventListener('click', handler);
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(e); } });
-    });
-
-    return card;
-}
 
 // ── View: Game Detail ─────────────────────────────────────────
 

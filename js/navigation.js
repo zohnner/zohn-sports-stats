@@ -800,6 +800,9 @@ function _renderMLBView(view) {
         document.getElementById('mlbGroupToggle')?.remove();
     }
 
+    const team = /^mlb-team-(\d+)$/.exec(view);
+    if (team) { showMLBTeamDetail(Number(team[1]), false); return; }
+
     if (view.startsWith('mlb-live-')) {
         const gamePk = parseInt(view.slice('mlb-live-'.length), 10);
         if (viewCount) viewCount.textContent = 'Live Game';
