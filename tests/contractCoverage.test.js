@@ -48,6 +48,35 @@ test('classify: feeds with a contract, derived facts, third-party pages, and gap
     assert.equal(c('/api/nbadraft?year=2026').state, 'uncovered');
 });
 
+// #389: routes stories cited with no contract until 2026-12-13.
+test('the core and team routes from #389 each map to their own contract', () => {
+    const all = sports.flatMap(s => s.contracts);
+    const c = src => cov.classify(src, all).contract;
+    const SITE = 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba';
+    const CORE = 'https://sports.core.api.espn.com/v2/sports';
+    assert.equal(c(`${SITE}/teams/22`), 'nba-team');
+    assert.equal(c(`${SITE}/teams/22/roster`), 'nba-team-roster');
+    assert.equal(c(`${SITE}/teams/22/schedule?season=2015`), 'nba-team-schedule');
+    assert.equal(c(`${CORE}/basketball/leagues/nba/athletes/3975`), 'nba-core-athlete');
+    assert.equal(c(`${CORE}/basketball/leagues/nba/seasons/2027/types/2/athletes/3975/statistics`), 'nba-athlete-statistics');
+    assert.equal(c(`${CORE}/basketball/leagues/mens-college-basketball/seasons/2027/types/2/athletes/5142356/statistics`), 'ncaab-core-athlete-statistics');
+    assert.equal(c(`${CORE}/basketball/leagues/mens-college-basketball/seasons/2027/types/2/teams/221/leaders`), 'ncaab-core-team-leaders');
+    assert.equal(c(`${CORE}/football/leagues/college-football/seasons/2025/types/2/weeks/16/rankings/22`), 'ncaaf-core-rankings');
+    assert.equal(c(`${CORE}/football/leagues/college-football/seasons/2014/rankings/21`), 'ncaaf-core-rankings-season');
+    assert.equal(c(`${CORE}/football/leagues/college-football/seasons/2026/types/2/athletes/5105849/statistics`), 'ncaaf-core-athlete-statistics');
+});
+
+test('planted faults: a wrong age and a record that does not add up both fail', () => {
+    const run = (id, data) => contract(id).invariants.map(i => i.check(data)).find(Boolean) || null;
+    assert.equal(run('nba-core-athlete', { fullName: 'A', age: 38, dateOfBirth: '1988-03-14T08:00Z' }), null);
+    assert.match(run('nba-core-athlete', { fullName: 'A', age: 31, dateOfBirth: '1988-03-14T08:00Z' }), /gives 3[89]/);
+    const team = (w, l, gp) => ({ team: { record: { items: [{ type: 'total', summary: `${w}-${l}`, stats: [
+        { name: 'wins', value: w }, { name: 'losses', value: l }, { name: 'gamesPlayed', value: gp },
+        { name: 'pointsFor', value: 114 * gp }, { name: 'avgPointsFor', value: 114 } ] }] } } });
+    assert.equal(run('nba-team', team(15, 10, 25)), null);
+    assert.match(run('nba-team', team(15, 10, 23)), /!= gamesPlayed 23/);
+});
+
 const story = (sport, slug, sources) => ({ sport, slug, facts: sources.map((source, i) => ({ key: `k${i}`, label: 'x', value: i, source })) });
 const SB = 'https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261026';
 
