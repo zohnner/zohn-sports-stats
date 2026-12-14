@@ -126,6 +126,9 @@ CREATE INDEX IF NOT EXISTS idx_pickem_games_week ON pickem_games(sport, season, 
 CREATE INDEX IF NOT EXISTS idx_pickem_games_status ON pickem_games(status, kickoff_at);
 CREATE INDEX IF NOT EXISTS idx_picks_league_game ON picks(league_id, game_id);
 CREATE INDEX IF NOT EXISTS idx_picks_league_user ON picks(league_id, user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_league_members_display_name
+    ON league_members(league_id, display_name COLLATE NOCASE)
+    WHERE removed_at IS NULL;
 CREATE UNIQUE INDEX IF NOT EXISTS idx_picks_confidence_unique
     ON picks(league_id, user_id, season, season_type, week, confidence)
     WHERE confidence IS NOT NULL;

@@ -164,7 +164,8 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 	const syncError = syncState?.last_error || null;
 	const syncedAt = syncState?.last_fetch_at || null;
 
-	const season = requested.season ?? league.season;
+	// A league plays its own season; ignore any other season requested.
+	const season = league.season;
 	const settings = parseLeagueSettings(league.settings);
 	let seasonType = requested.seasonType;
 	let week = requested.week;
@@ -185,18 +186,53 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 				seasonStandings: await getStandings(db, league.id, {
 					season, seasonType: settings.scope === 'playoffs' ? 3 : undefined,
 				}),
-				tiebreaker: null, dataCredit: DATA_CREDIT, syncedAt, syncError,
+				tiebreaker: null, availableWeeks: [], dataCredit: DATA_CREDIT, syncedAt, syncError,
 			};
 		}
 		seasonType = seasonType ?? current.seasonType;
 		week = week ?? current.week;
 	}
 
-	const { results: gameRows } = await db.prepare(`
+	let { results: gameRows } = await db.prepare(`
 		SELECT * FROM pickem_games
 		WHERE sport = 'nfl' AND season = ? AND season_type = ? AND week = ?
 		ORDER BY kickoff_at ASC, id ASC
 	`).bind(season, seasonType, week).all();
+	if (!(gameRows || []).length && requested.week != null) {
+		// Requested week has no games in scope (e.g. week 15 in a
+		// playoffs-only league, where Wild Card is week 19): fall back to
+		// the default week instead of an empty sheet (review item 6).
+		const { results: seasonGames } = await db.prepare(`
+			SELECT season_type, week, round, kickoff_at FROM pickem_games
+			WHERE sport = 'nfl' AND season = ?
+		`).bind(season).all();
+		const current = defaultWeekForScope((seasonGames || []).map((row) => ({
+			seasonType: row.season_type, week: row.week, round: row.round, kickoffAt: row.kickoff_at,
+		})), settings.scope, now);
+		if (current && (current.seasonType !== seasonType || current.week !== week)) {
+			seasonType = current.seasonType;
+			week = current.week;
+			({ results: gameRows } = await db.prepare(`
+				SELECT * FROM pickem_games
+				WHERE sport = 'nfl' AND season = ? AND season_type = ? AND week = ?
+				ORDER BY kickoff_at ASC, id ASC
+			`).bind(season, seasonType, week).all());
+		}
+	}
+	// Named weeks for the picker: rounds by name, regular weeks by number.
+	const { results: weekRows } = await db.prepare(`
+		SELECT season_type, week, round, MIN(kickoff_at) AS first_kickoff
+		FROM pickem_games WHERE sport = 'nfl' AND season = ?
+		${settings.scope === 'playoffs' ? 'AND season_type = 3' : ''}
+		GROUP BY season_type, week, round
+		ORDER BY first_kickoff ASC
+	`).bind(season).all();
+	const availableWeeks = (weekRows || []).map((row) => ({
+		seasonType: row.season_type,
+		week: row.week,
+		round: row.round || null,
+		firstKickoff: row.first_kickoff,
+	}));
 	const games = (gameRows || []).map((row) => serializeGame(row, now));
 	const gameIds = games.map((game) => game.id);
 	let myPicks = [];
@@ -279,6 +315,7 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 		weeklyStandings,
 		seasonStandings,
 		tiebreaker,
+		availableWeeks,
 		dataCredit: DATA_CREDIT,
 		syncedAt,
 		syncError,
@@ -563,6 +600,14 @@ export async function joinLeague(db, userId, body, now = Date.now()) {
 	if (Number(league.member_count) >= settings.maxMembers) return fail(409, 'league_full');
 	const displayName = cleanDisplayName(body?.displayName);
 	if (!displayName) return fail(400, 'display_name_required');
+	// Display names are unique among active members (review item 8): two
+	// Bobs merge in every name-keyed view. Partial unique index backs this.
+	const nameTaken = await db.prepare(`
+		SELECT user_id FROM league_members
+		WHERE league_id = ? AND display_name = ? COLLATE NOCASE
+		  AND removed_at IS NULL AND user_id != ?
+	`).bind(league.id, displayName, userId).first();
+	if (nameTaken) return fail(409, 'display_name_taken');
 	if (existing) {
 		await db.batch([
 			db.prepare(`

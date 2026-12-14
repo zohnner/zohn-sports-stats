@@ -63,6 +63,7 @@ function _plErrorText(error) {
         commissioner_only: 'Only the commissioner can remove members.',
         commissioner_cannot_remove_self: 'The commissioner cannot remove themselves.',
         member_not_found: 'That member is no longer in the league.',
+        display_name_taken: 'Someone in this league already uses that display name. Pick another.',
         invalid_tiebreaker: 'Tiebreaker must be a whole number from 0 to 200.',
         tiebreaker_locked: 'The Super Bowl has kicked off, so tiebreaker guesses are locked.',
     };
@@ -247,6 +248,19 @@ function _plSetWeek(week) {
         .map((game) => game.id);
 }
 
+function _plWeekOptions(week) {
+    const rounds = { WC: 'Wild Card', DIV: 'Divisional', CON: 'Conference Championships', SB: 'Super Bowl' };
+    const options = (week.availableWeeks || []).map((entry) => {
+        const label = entry.round && rounds[entry.round]
+            ? rounds[entry.round]
+            : 'Week ' + entry.week;
+        const selected = entry.seasonType === week.seasonType && entry.week === week.week;
+        return '<option value="' + entry.seasonType + ':' + entry.week + '"' +
+            (selected ? ' selected' : '') + '>' + _escHtml(label) + '</option>';
+    });
+    return options.join('') || '<option value="">No weeks synced yet</option>';
+}
+
 function _plWeekLabel(week) {
     if (!week || week.week == null) return 'No week synced yet';
     const rounds = { WC: 'Wild Card', DIV: 'Divisional', CON: 'Conference Championships', SB: 'Super Bowl' };
@@ -346,10 +360,11 @@ function _plVisiblePicksHtml() {
     const games = new Map((_pl.week.games || []).map((game) => [game.id, game]));
     const byMember = new Map();
     picks.forEach((pick) => {
-        if (!byMember.has(pick.displayName)) byMember.set(pick.displayName, []);
-        byMember.get(pick.displayName).push(pick);
+        if (!byMember.has(pick.userId)) byMember.set(pick.userId, []);
+        byMember.get(pick.userId).push(pick);
     });
-    const sections = [...byMember.entries()].map(([name, memberPicks]) => {
+    const sections = [...byMember.values()].map((memberPicks) => {
+        const name = memberPicks[0]?.displayName || 'Member';
         const lines = memberPicks.map((pick) => {
             const game = games.get(pick.gameId);
             if (!game) return '';
@@ -383,17 +398,11 @@ function _plRenderLeague(message) {
             ${league.inviteCode ? '<div class="pl-invite"><span>Invite code</span><strong>' + _escHtml(league.inviteCode) + '</strong></div>' : ''}
         </div>
         ${message ? '<div class="pl-notice" role="status">' + _escHtml(message) + '</div>' : ''}
-        <form class="pk-controls" id="plWeekForm">
-            <label>Season <input id="plSeason" type="number" value="${_escHtml(week.season ?? league.season)}"></label>
-            <label>Type
-                <select id="plSeasonType">
-                    <option value="1" ${week.seasonType === 1 ? 'selected' : ''}>Preseason</option>
-                    <option value="2" ${week.seasonType === 2 ? 'selected' : ''}>Regular</option>
-                    <option value="3" ${week.seasonType === 3 ? 'selected' : ''}>Postseason</option>
-                </select>
+        <form class="pk-controls pl-week-controls" id="plWeekForm">
+            <label>Week
+                <select id="plWeekSelect">${_plWeekOptions(week)}</select>
             </label>
-            <label>Week <input id="plWeek" type="number" min="1" max="22" value="${_escHtml(week.week ?? '')}"></label>
-            <button type="submit">Load week</button>
+            <button type="submit">Load</button>
         </form>
         <div class="pk-summary"><div class="pk-summary-top">
             <span><b>${_escHtml(_plWeekLabel(week))}</b></span>
@@ -475,11 +484,8 @@ function _plMove(gameId, delta) {
 
 async function _plLoadWeek(event) {
     event.preventDefault();
-    const season = document.getElementById('plSeason')?.value;
-    const seasonType = document.getElementById('plSeasonType')?.value;
-    const week = document.getElementById('plWeek')?.value;
+    const [seasonType, week] = String(document.getElementById('plWeekSelect')?.value || '').split(':');
     const params = new URLSearchParams();
-    if (season) params.set('season', season);
     if (seasonType) params.set('seasonType', seasonType);
     if (week) params.set('week', week);
     _plShell('<div class="pk-status">Loading week…</div>');
@@ -518,7 +524,7 @@ async function _plSavePicks() {
             method: 'PUT',
             body: JSON.stringify({ picks }),
         });
-        await _plOpenLeague(_pl.league.id, 'Picks saved.');
+        await _plReloadWeek('Picks saved.');
     } catch (error) {
         if (status) status.textContent = _plErrorText(error);
         if (window.Logger) Logger.warn('league picks save failed', error, 'NFL');
@@ -543,7 +549,7 @@ async function _plSaveTiebreaker() {
             method: 'PUT',
             body: JSON.stringify({ picks: [], tiebreakerTotal: value }),
         });
-        await _plOpenLeague(_pl.league.id, 'Tiebreaker guess saved.');
+        await _plReloadWeek('Tiebreaker guess saved.');
     } catch (error) {
         if (status) status.textContent = _plErrorText(error);
         if (window.Logger) Logger.warn('tiebreaker save failed', error, 'NFL');
@@ -570,4 +576,17 @@ async function _plRemoveMember(userId, displayName) {
     } finally {
         _pl.busy = false;
     }
+}
+
+// Reload the week currently on screen (saving week 16 must not bounce the
+// user back to the default week — review item 7).
+async function _plReloadWeek(message) {
+    const params = new URLSearchParams();
+    if (_pl.week?.seasonType != null) params.set('seasonType', _pl.week.seasonType);
+    if (_pl.week?.week != null) params.set('week', _pl.week.week);
+    const data = await _plApi('/api/leagues/' + encodeURIComponent(_pl.league.id) +
+        '/week?' + params.toString());
+    _pl.league = data.league;
+    _plSetWeek(data.week);
+    _plRenderLeague(message);
 }

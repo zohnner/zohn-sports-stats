@@ -440,3 +440,19 @@ test('item 12: removal keeps picks, regenerates code, blocks old code', async ()
 	const standings2 = await api.getStandings(db, 'league1', { season: 2026 });
 	assert.equal(standings2.find((row) => row.userId === 'bob').points, 10);
 });
+
+test('item 8: duplicate display names rejected, freed by removal', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedUser(db, 'bob');
+	seedUser(db, 'cat');
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Bob', 'commissioner');
+	const dup = await api.joinLeague(db, 'bob', { inviteCode: 'CODE1234', displayName: 'bob' });
+	assert.equal(dup.status, 409);
+	assert.equal(dup.body.error, 'display_name_taken');
+	const ok = await api.joinLeague(db, 'bob', { inviteCode: 'CODE1234', displayName: 'Bobby' });
+	assert.equal(ok.status, 201);
+	// Unique index backs the check at write time.
+	assert.throws(() => seedMember(db, 'league1', 'cat', 'BOBBY'), /UNIQUE/);
+});

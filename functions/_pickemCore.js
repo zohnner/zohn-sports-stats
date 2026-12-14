@@ -143,7 +143,9 @@ export function nflverseGameStatus(row, kickoffAt, now = Date.now()) {
 	return 'scheduled';
 }
 
-const SEASON_TYPE_BY_GAME_TYPE = { PRE: 1, REG: 2, WC: 3, DIV: 3, CON: 3, SB: 3 };
+// Preseason is not synced (review item 6): no league picks it, and the
+// file may not even carry it. season_type 1 stays reserved in the schema.
+const SEASON_TYPE_BY_GAME_TYPE = { REG: 2, WC: 3, DIV: 3, CON: 3, SB: 3 };
 export const PLAYOFF_ROUNDS = ['WC', 'DIV', 'CON', 'SB'];
 
 // Playoff confidence multipliers (Zohn, 2026-12-13): confidence values stay
