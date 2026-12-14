@@ -529,7 +529,12 @@ setupNavigation();
             // Same home-ownership rule as the MLB loop above — merged ticker owns
             // #scoreTicker while on Home.
             if (AppState.currentView !== 'home' && typeof updateNFLTicker === 'function') updateNFLTicker(games);
-            if (AppState.currentView === 'nfl-games' && typeof displayNFLGames === 'function') displayNFLGames(games);
+            if (AppState.currentView === 'nfl-games') {
+                // `games` is the current week: a week picked by hand refreshes as itself.
+                const picked = _nflScoresFilter;
+                const shown = picked ? await fetchNFLScoreboard({ ...picked, fresh: true }) : games;
+                if (AppState.currentView === 'nfl-games' && _nflScoresFilter === picked) displayNFLGames(shown);
+            }
             const liveCount = games.filter(g => g.isLive).length;
             if (liveCount > 0 && window.Logger) Logger.info(`NFL live poll: ${liveCount} live`, undefined, 'POLL');
         } catch (err) { if (window.Logger) Logger.warn('NFL live poll failed', err.message, 'POLL'); }

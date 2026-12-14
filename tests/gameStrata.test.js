@@ -183,3 +183,9 @@ test('card: API text is escaped in the new markup', () => {
     const html = S.renderScoreCard(game('nfl', 'A', [7, 0, 0, 14], 'B', [0, 14, 0, 0], { away: { short: '<img src=x>', record: '<b>' } }), { strata: true });
     assert.doesNotMatch(html, /<img src=x>|<b>/);
 });
+test('score card: extra rows sit between headline and status, team names link when asked', () => {
+    const html = S.renderScoreCard(bufgb(), { strata: true, pointsOf: () => G.points('nfl', BUF_GB), extra: '<p>rows</p>', teamGo: s => 'nfl-team-' + s.abbr });
+    assert.match(html, /hgc-head[\s\S]*hgc-extra"><p>rows<\/p>[\s\S]*hgc-card-footer/);
+    assert.match(html, /<a class="hgc-name" href="#nfl-team-GB"/);
+    assert.doesNotMatch(S.renderScoreCard(bufgb(), { strata: true }), /hgc-extra|<a /);
+});

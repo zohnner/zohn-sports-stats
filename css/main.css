@@ -1117,10 +1117,6 @@ main {
     box-shadow: var(--shadow-card);
     transition: transform var(--transition-base), border-color var(--transition-base), box-shadow var(--transition-base);
     animation: fadeUp 0.35s var(--ease-out) both;
-    /* D-104: containing block + clip for .game-card-ghost-logo (Option C
-       watermark) -- overflow:hidden clips the logo's off-corner bleed to the
-       card's own rounded corner without affecting the card's own box-shadow
-       (an element's overflow never clips its own box-shadow/outline). */
     position: relative;
     overflow: hidden;
 }
@@ -2026,6 +2022,26 @@ main {
 .hgc-flow ~ .hgc-head ~ .hgc-card-footer { position: absolute; right: 0; bottom: var(--space-2); min-height: 36px; align-items: center; pointer-events: none; }
 .home-game-card--strata[data-game-status="final"] .hgc-flow ~ .hgc-pitchers { display: none; }
 .home-game-card--strata:has(.hgc-read:not(:empty)) :is(.hgc-headline, .hgc-flow ~ .hgc-head ~ .hgc-card-footer .hgc-pill, .hgc-flow ~ .hgc-head ~ .hgc-card-footer .hgc-glyph) { visibility: hidden; }
+/* With player lines below it, the status still sits beside the headline. */
+.hgc-flow ~ .hgc-head ~ .hgc-extra,
+.hgc-flow ~ .hgc-head ~ .hgc-extra ~ .hgc-pitchers { order: 2; }
+.hgc-flow ~ .hgc-head ~ .hgc-extra ~ .hgc-card-footer { order: 1; position: relative; bottom: auto; align-self: flex-end; min-height: 44px; margin-top: -44px; padding-top: 0; }
+/* Scores pages (GameDay.renderSlate): the same card, wider, one grid a day.
+   Days with few games share a row instead of taking one each. */
+.scores-slate { container-type: inline-size; }
+.scores-days { --cols: 1; display: flex; flex-wrap: wrap; gap: var(--space-6) var(--space-3); }
+.scores-day { width: calc((100% + var(--space-3)) * min(var(--n), var(--cols)) / var(--cols) - var(--space-3)); }
+@container (min-width: 572px) { .scores-days { --cols: 2; } }
+@container (min-width: 864px) { .scores-days { --cols: 3; } }
+@container (min-width: 1156px) { .scores-days { --cols: 4; } }
+.home-today-grid--strata.scores-grid .home-game-card { min-height: 0; }
+.scores-day .nfl-gameday-head { min-height: 20px; margin: 0 0 var(--space-3); }
+.home-today-grid.home-today-grid--strata.scores-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 278px), 1fr)); gap: var(--space-3); }
+a.hgc-name { color: inherit; text-decoration: none; }
+a.hgc-name:hover { text-decoration: underline; }
+.home-game-card--strata :is(.game-leaders, .game-situation) { margin: 0; padding: var(--space-1) var(--space-3) 0; border-top: 0; text-align: left; }
+.home-game-card--strata .game-leader-row { text-align: left; font-size: var(--text-xs); }
+.home-game-card--strata .game-badge--leverage { margin: var(--space-2) var(--space-3) 0; }
 /* One graphic per card: with a lead line, win probability is numbers only. */
 .hgc-flow ~ .hgc-wp .spark { display: none; }
 @media (max-width: 560px) {

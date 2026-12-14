@@ -135,9 +135,12 @@ function _nbaIsClose(g) {
     return g.isLive && g.period >= 4 && Math.abs(g.homeTeam.score - g.awayTeam.score) <= 5;
 }
 
+function _nbaCloseBadge(g) {
+    return _nbaIsClose(g) ? '<span class="nba-close-badge" title="4th quarter or overtime, within 5 points">Close</span>' : '';
+}
+
 function _nbaGameCard(g) {
-    const close = _nbaIsClose(g) ? '<span class="nba-close-badge" title="4th quarter or overtime, within 5 points">Close</span>' : '';
-    return Scorebug.renderScoreCard(Scorebug.normalizeNBAGame(g), { go: `nba-game-${g.id}`, badge: close });
+    return Scorebug.renderScoreCard(Scorebug.normalizeNBAGame(g), { go: `nba-game-${g.id}`, badge: _nbaCloseBadge(g) });
 }
 
 async function displayNBAScores(opts = {}) {
@@ -151,17 +154,18 @@ async function displayNBAScores(opts = {}) {
         return;
     }
 
-    grid.innerHTML = `
+    // A live refresh redraws over the cards already there.
+    if (!opts.fresh || !grid.querySelector('.scores-day')) grid.innerHTML = `
         <div class="home-today">
             <div class="home-section-hdr">
                 <span class="home-section-title">NBA — Scoreboard</span>
                 <span class="home-section-date">${dateStr}</span>
             </div>
-            <div class="home-today-grid" id="nbaScoresGrid">
+            <div id="nbaScoresGrid"><div class="home-today-grid">
                 <div class="skeleton-line" style="height:96px;border-radius:var(--radius)"></div>
                 <div class="skeleton-line" style="height:96px;border-radius:var(--radius)"></div>
                 <div class="skeleton-line" style="height:96px;border-radius:var(--radius)"></div>
-            </div>
+            </div></div>
         </div>`;
 
     try {
@@ -169,9 +173,8 @@ async function displayNBAScores(opts = {}) {
         AppState.nbaGames = games;
         const cell = document.getElementById('nbaScoresGrid');
         if (!cell) return;
-        cell.innerHTML = games.length
-            ? games.map(_nbaGameCard).join('')
-            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">Nothing on the NBA board right now. The next slate shows up here on game day.</p></div>`;
+        if (games.length) GameDay.renderSlate(cell, games, { normalize: Scorebug.normalizeNBAGame, card: g => ({ badge: _nbaCloseBadge(g) }) });
+        else cell.innerHTML = `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">Nothing on the NBA board right now. The next slate shows up here on game day.</p></div>`;
         if (typeof updateNBATicker === 'function') updateNBATicker(games);
     } catch (err) {
         Logger.warn('NBA scoreboard failed', err, 'NBA');

@@ -450,7 +450,7 @@ function _renderNCAAFScoresNav() {
     const pillStyle = (active) => `padding:0.32rem 0.78rem;border-radius:var(--radius-full);
         border:1px solid ${active ? 'var(--accent)' : 'var(--border-default)'};
         background:${active ? 'var(--accent)' : 'transparent'};
-        color:${active ? '#0b0b0d' : 'var(--text-secondary)'};
+        color:${active ? 'var(--text-on-accent)' : 'var(--text-secondary)'};
         font-weight:700;font-size:var(--text-xs);cursor:pointer;white-space:nowrap;flex-shrink:0`;
 
     const todayBtn = `<button data-ncaaf-stoday="1" style="${pillStyle(!f)}">Today</button>`;
@@ -461,7 +461,7 @@ function _renderNCAAFScoresNav() {
     const subPillStyle = (active) => `padding:0.3rem 0.66rem;border-radius:var(--radius-full);
         border:1px solid ${active ? 'var(--accent)' : 'var(--border-default)'};
         background:${active ? 'var(--accent)' : 'transparent'};
-        color:${active ? '#0b0b0d' : 'var(--text-secondary)'};
+        color:${active ? 'var(--text-on-accent)' : 'var(--text-secondary)'};
         font-weight:600;font-size:var(--text-xs);cursor:pointer;white-space:nowrap;flex-shrink:0`;
     const subBtns = typeMeta.postseasonGroups
         ? typeMeta.postseasonGroups.map(g => `<button data-ncaaf-sweek="${g.value}" style="${subPillStyle(!!f && f.week === g.value)}">${g.label}</button>`).join('')
@@ -498,92 +498,6 @@ function _renderNCAAFScoresNav() {
     });
 }
 
-// D-104-style rework (2026-08-30): moved off the compact home-page
-// `.home-game-card` markup onto the same `.game-card`/`.game-team`/
-// `.game-matchup` component MLB/NFL's own Scores pages use — per-team click-
-// through to the team page, inline W-L records, and a Game Flow quarter chart
-// (all three fields live-confirmed present on the CFB scoreboard payload,
-// 2026-08-30). No stat-leaders row: comp.leaders is confirmed absent for CFB,
-// unlike NFL's feed — an honest gap, not a card that silently does less.
-function _ncaafGameCard(g) {
-    const hs = g.homeTeam.score, as = g.awayTeam.score;
-    const hasScore = g.isFinal || g.isLive || hs > 0 || as > 0;
-
-    let dateStr = '';
-    if (g.date) {
-        try { dateStr = new Date(g.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); } catch (_) {}
-    }
-
-    const teamBlock = (t, won, extraCls) => `
-        <div class="game-team ${extraCls || ''} ${won ? 'game-team--winner' : ''}" ${t.id ? `onclick="event.stopPropagation(); navigateTo('ncaaf-team-${_escHtml(String(t.id))}')" role="button" tabindex="0"` : ''} aria-label="${_escHtml(t.name || t.abbr)}">
-            <div class="game-team-logo" ${t.color ? `style="background:#${_escHtml(t.color)}cc"` : ''}>
-                ${t.logo ? `<img class="game-logo-img" src="${_escHtml(t.logo)}" alt="${_escHtml(t.abbr)}" loading="lazy" data-remove-on-error>` : ''}
-                <span class="game-logo-text">${_escHtml(t.abbr)}</span>
-            </div>
-            <div class="game-team-abbr">${t.rank ? `<span class="game-team-rank">#${t.rank}</span> ` : ''}${_escHtml(t.abbr)}</div>
-            <div class="game-team-name" title="${_escHtml(t.name || '')}">${_escHtml(t.name || '')}</div>
-            ${t.record ? `<div class="game-team-rec">${_escHtml(t.record)}</div>` : ''}
-        </div>`;
-
-    const homeLS = g.linescores?.home || [];
-    const awayLS = g.linescores?.away || [];
-    const numPeriods = Math.max(homeLS.length, awayLS.length);
-    let flowHtml = '';
-    if (numPeriods > 0 && (g.isFinal || g.isLive)) {
-        const hexPair = t => t.color ? { primary: `#${t.color}`, secondary: t.altColor ? `#${t.altColor}` : null } : null;
-        const pair = _matchupTeamColors(hexPair(g.awayTeam), hexPair(g.homeTeam));
-        const homeColor = pair.home || 'var(--text-secondary)';
-        const awayColor = pair.away || 'var(--text-muted)';
-        const maxVal = Math.max(1, ...homeLS, ...awayLS);
-        const periodLabel = (i) => i < 4 ? `Q${i + 1}` : (numPeriods - i <= 1 ? 'OT' : `OT${i - 3}`);
-        const bars = Array.from({ length: numPeriods }, (_, i) => {
-            const hv = Number(homeLS[i]) || 0, av = Number(awayLS[i]) || 0;
-            const hh = Math.max(3, Math.round((hv / maxVal) * 40));
-            const ah = Math.max(3, Math.round((av / maxVal) * 40));
-            return `
-            <div class="game-flow-q">
-                <div class="game-flow-bars">
-                    <div class="game-flow-bar" style="height:${hh}px;background:${homeColor}" title="${_escHtml(g.homeTeam.abbr)} ${periodLabel(i)}: ${hv}"></div>
-                    <div class="game-flow-bar" style="height:${ah}px;background:${awayColor}" title="${_escHtml(g.awayTeam.abbr)} ${periodLabel(i)}: ${av}"></div>
-                </div>
-                <span class="game-flow-q-label">${periodLabel(i)}</span>
-            </div>`;
-        }).join('');
-        flowHtml = `
-        <div class="game-flow">
-            <div class="game-flow-label">Game Flow · Points by Quarter</div>
-            <div class="game-flow-chart">${bars}</div>
-            <div class="game-flow-legend">
-                <span><i style="background:${homeColor}"></i>${_escHtml(g.homeTeam.abbr)}</span>
-                <span><i style="background:${awayColor}"></i>${_escHtml(g.awayTeam.abbr)}</span>
-            </div>
-        </div>`;
-    }
-
-    const ghostHtml = g.homeTeam.color
-        ? `<div class="game-card-ghost-logo" style="background:transparent"></div>`
-        : '';
-
-    return `<div class="game-card${g.isLive ? ' game-card--live' : ''}" style="cursor:pointer" onclick="navigateTo('ncaaf-game-${_escHtml(String(g.id))}')">
-        ${ghostHtml}
-        <div class="game-card-header">
-            <span class="game-date">${_escHtml(dateStr)}${g.broadcast ? ` · ${_escHtml(g.broadcast)}` : ''}</span>
-            ${GameKit.statePill(g.isLive ? 'live' : g.isFinal ? 'final' : 'sched', _cardStatusLabel(g))}
-        </div>
-        <div class="game-matchup">
-            ${teamBlock(g.awayTeam, g.awayTeam.winner)}
-            <div class="game-scores">
-                <span class="game-score ${g.awayTeam.winner ? 'game-score--win' : hasScore && !g.awayTeam.winner ? 'game-score--loss' : ''}">${hasScore ? as : '—'}</span>
-                <span class="game-scores-sep">:</span>
-                <span class="game-score ${g.homeTeam.winner ? 'game-score--win' : hasScore && !g.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
-            </div>
-            ${teamBlock(g.homeTeam, g.homeTeam.winner, 'game-team--home')}
-        </div>
-        ${typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeNCAAFGame(g)) : ''}
-        ${flowHtml}
-    </div>`;
-}
-
 async function displayNCAAFScores(opts = {}) {
     const grid = document.getElementById('playersGrid');
     const main = document.querySelector('main');
@@ -592,8 +506,11 @@ async function displayNCAAFScores(opts = {}) {
 
     _renderNCAAFScoresNav();
 
-    grid.className = 'games-grid';
-    grid.innerHTML = Array.from({ length: 6 }, () => `<div class="skeleton-card" style="min-height:200px"></div>`).join('');
+    // A live refresh redraws over the cards already there.
+    if (!opts.fresh || !grid.querySelector('.scores-day')) {
+        grid.className = 'games-grid';
+        grid.innerHTML = Array.from({ length: 6 }, () => `<div class="skeleton-card" style="min-height:200px"></div>`).join('');
+    }
 
     try {
         const games = await fetchNCAAFScoreboard({ ...(_ncaafScoresFilter || {}), fresh: !!opts.fresh });
@@ -612,13 +529,11 @@ async function displayNCAAFScores(opts = {}) {
             return;
         }
 
-        const liveCount = games.filter(g => g.isLive).length;
-        const liveHead = liveCount
-            ? `<div class="nfl-gameday-head" style="grid-column:1/-1">${GameKit.statePill('live', 'Live now')} ${liveCount} game${liveCount > 1 ? 's' : ''} in progress</div>`
-            : '';
-        const rank = (game) => game.isLive ? 0 : (!game.isFinal ? 1 : 2);
-        const ordered = games.slice().sort((a, b) => rank(a) - rank(b));
-        grid.innerHTML = liveHead + ordered.map(_ncaafGameCard).join('');
+        grid.className = '';
+        GameDay.renderSlate(grid, games, {
+            normalize: Scorebug.normalizeNCAAFGame, picked: !!_ncaafScoresFilter,
+            card: (g, m) => ({ teamGo: s => { const t = s === m.away ? g.awayTeam : g.homeTeam; return t.id ? 'ncaaf-team-' + t.id : ''; } }),
+        });
 
         // Only the real "Today" default feeds the site-wide ticker — browsing a
         // past/future week shouldn't push those scores into the header ticker

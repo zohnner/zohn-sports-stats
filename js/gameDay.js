@@ -197,6 +197,23 @@ const GameDay = (() => {
         card.querySelector('.hgc-read').textContent = text;
     }
 
+    // ── A Scores page: every game in the card Home uses, by day ──
+    // o.normalize(g) → model; o.card(g, m): extra renderScoreCard options;
+    // o.picked: a week chosen by hand; o.slateHigh: say so when a game was the week's highest.
+    function renderSlate(host, games, o) {
+        const models = new Map(games.map(g => [g, o.normalize(g)]));
+        const slateHigh = o.slateHigh ? GameStrata.slateHigh([...models.values()]) : null;
+        host.innerHTML = `<div class="scores-slate"><div class="scores-days">${Scorebug.daySections(games, Date.now(), o.picked).map(s => `
+            <section class="scores-day" style="--n:${s.games.length}">
+                ${s.label ? `<h2 class="nfl-gameday-head${s.live ? '' : ' nfl-gameday-head--sub'}">${s.live ? GameKit.statePill('live', 'Live now') + ' ' : ''}${esc(s.label)}</h2>` : ''}
+                <div class="home-today-grid home-today-grid--strata scores-grid">${s.games.map(g => {
+                    const m = models.get(g);
+                    return Scorebug.renderScoreCard(m, { strata: true, slateHigh, pointsOf, go: `${m.sport}-game-${m.id}`, ...(o.card ? o.card(g, m) : {}) });
+                }).join('')}</div>
+            </section>`).join('')}</div></div>`;
+        land(host);
+    }
+
     // ── Sport switcher ───────────────────────────────────────
 
     let _pillRect = null;
@@ -544,7 +561,7 @@ const GameDay = (() => {
         initSwipe();
     }
 
-    return { init, land, pointsOf, retheme, notes, slidePill, brand, slideRows, fromEspn, show, leave, previewShare, shareGame, gameCard, starColor, tintStars, scoreboard,
+    return { init, land, renderSlate, pointsOf, retheme, notes, slidePill, brand, slideRows, fromEspn, show, leave, previewShare, shareGame, gameCard, starColor, tintStars, scoreboard,
         _pure: { cardEvents, sportNote, tabTitle, searchHint, swipeDir, boardGames }, searchHint };
 })();
 if (typeof window !== 'undefined') window.GameDay = GameDay;
