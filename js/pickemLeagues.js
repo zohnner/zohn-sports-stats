@@ -13,6 +13,7 @@ const _pl = {
     week: null,
     order: [],
     selections: {},
+    confidence: {},
     busy: false,
 };
 
@@ -237,14 +238,65 @@ async function _plOpenLeague(id, message) {
     }
 }
 
+// Confidence assignment (review item 3): locked picks keep their stored
+// value, a locked game never picked costs the lowest available value, and
+// open games take the remaining values. Deriving confidence from row
+// position instead made a saved 1 reload as 16 and then block the rest of
+// the week after kickoff. Pure function; tests/pickemClient.test.js pins it.
+function _plAssignConfidence(games, myPicks) {
+    const stored = {};
+    (myPicks || []).forEach((pick) => { stored[pick.gameId] = pick.confidence; });
+    const assigned = {};
+    const used = new Set();
+    (games || []).forEach((game) => {
+        if (game.locked && stored[game.id] != null) {
+            assigned[game.id] = stored[game.id];
+            used.add(stored[game.id]);
+        }
+    });
+    (games || [])
+        .filter((game) => game.locked && stored[game.id] == null)
+        .sort((a, b) => a.kickoffAt - b.kickoffAt)
+        .forEach((game) => {
+            let value = 1;
+            while (used.has(value)) value += 1;
+            assigned[game.id] = value;
+            used.add(value);
+        });
+    // Open picks keep their stored value when it is still available; a
+    // stored value spent by a missed locked game is reassigned from what
+    // remains, ahead of never-picked games (kickoff order).
+    const open = (games || []).filter((game) => !game.locked);
+    const displaced = [];
+    open.forEach((game) => {
+        const value = stored[game.id];
+        if (value != null && value >= 1 && value <= (games || []).length && !used.has(value)) {
+            assigned[game.id] = value;
+            used.add(value);
+        } else if (value != null) {
+            displaced.push(game);
+        }
+    });
+    const remaining = [];
+    for (let value = (games || []).length; value >= 1; value -= 1) {
+        if (!used.has(value)) remaining.push(value);
+    }
+    const queue = [
+        ...displaced.sort((a, b) => (stored[b.id] || 0) - (stored[a.id] || 0)),
+        ...open.filter((game) => stored[game.id] == null)
+            .sort((a, b) => a.kickoffAt - b.kickoffAt),
+    ];
+    queue.forEach((game, index) => { assigned[game.id] = remaining[index]; });
+    return assigned;
+}
+
 function _plSetWeek(week) {
     _pl.week = week || { games: [], myPicks: [], visiblePicks: [] };
     _pl.selections = {};
     (_pl.week.myPicks || []).forEach((pick) => { _pl.selections[pick.gameId] = pick.selection; });
-    const confidenceByGame = {};
-    (_pl.week.myPicks || []).forEach((pick) => { confidenceByGame[pick.gameId] = pick.confidence || 0; });
+    _pl.confidence = _plAssignConfidence(_pl.week.games || [], _pl.week.myPicks || []);
     _pl.order = [...(_pl.week.games || [])]
-        .sort((a, b) => (confidenceByGame[b.id] || 0) - (confidenceByGame[a.id] || 0) || a.kickoffAt - b.kickoffAt)
+        .sort((a, b) => (_pl.confidence[b.id] || 0) - (_pl.confidence[a.id] || 0) || a.kickoffAt - b.kickoffAt)
         .map((game) => game.id);
 }
 
@@ -295,7 +347,12 @@ function _plKickoffText(game) {
 
 function _plGameRow(game, index, total) {
     const settings = _pl.league.settings || {};
-    const confidence = total - index;
+    const confidence = _pl.confidence[game.id];
+    const gamesById = new Map((_pl.week.games || []).map((g) => [g.id, g]));
+    const neighborLocked = (delta) => {
+        const neighbor = gamesById.get(_pl.order[index + delta]);
+        return !neighbor || neighbor.locked;
+    };
     const picked = _pl.selections[game.id];
     const myPick = (_pl.week.myPicks || []).find((pick) => pick.gameId === game.id);
     const pill = game.status === 'final'
@@ -309,6 +366,9 @@ function _plGameRow(game, index, total) {
         ? ''
         : ' · ' + _escHtml(game.awayTeam) + ' ' + _escHtml(game.awayScore) +
           ' @ ' + _escHtml(game.homeTeam) + ' ' + _escHtml(game.homeScore);
+    const missed = game.locked && !myPick && settings.confidence
+        ? '<div class="pl-muted">No pick · spent ' + _escHtml(confidence) + '</div>'
+        : '';
     const result = myPick?.result
         ? '<div class="' + (myPick.result === 'win' ? 'pk-result-correct' : myPick.result === 'loss' ? 'pk-result-wrong' : '') + '">' +
             _escHtml(myPick.result) + ' · ' + _escHtml(myPick.points ?? 0) + ' pts</div>'
@@ -323,8 +383,8 @@ function _plGameRow(game, index, total) {
         '<div class="pk-conf">' +
             (settings.confidence ? '<span>' + confidence + (game.multiplier > 1 ? ' \u00d7' + game.multiplier : '') + '</span>' +
                 '<div class="pk-conf-arrows">' +
-                    '<button type="button" data-move="-1" data-game-id="' + _escHtml(game.id) + '" ' + (game.locked || index === 0 ? 'disabled' : '') + ' aria-label="More confident">&#9650;</button>' +
-                    '<button type="button" data-move="1" data-game-id="' + _escHtml(game.id) + '" ' + (game.locked || index === total - 1 ? 'disabled' : '') + ' aria-label="Less confident">&#9660;</button>' +
+                    '<button type="button" data-move="-1" data-game-id="' + _escHtml(game.id) + '" ' + (game.locked || neighborLocked(-1) ? 'disabled' : '') + ' aria-label="More confident">&#9650;</button>' +
+                    '<button type="button" data-move="1" data-game-id="' + _escHtml(game.id) + '" ' + (game.locked || neighborLocked(1) ? 'disabled' : '') + ' aria-label="Less confident">&#9660;</button>' +
                 '</div>' : '<span>' + (game.multiplier || 1) + '</span>') +
         '</div>' +
         '<div>' + pill +
@@ -336,7 +396,7 @@ function _plGameRow(game, index, total) {
             '<div class="pk-line">' + _escHtml(_plKickoffText(game)) + ' · ' +
                 _escHtml(settings.mode === 'su' ? 'Straight-up' : _plSpreadText(game)) + score + '</div>' +
         '</div>' +
-        '<div class="pk-meta">' + result + '</div>' +
+        '<div class="pk-meta">' + result + missed + '</div>' +
     '</li>';
 }
 
@@ -381,7 +441,7 @@ function _plVisiblePicksHtml() {
         '<div class="pl-breakdown">' + sections + '</div></section>';
 }
 
-function _plRenderLeague(message) {
+function _plRenderLeague(message, focusSelector) {
     const league = _pl.league;
     const week = _pl.week || { games: [] };
     const gamesById = new Map((week.games || []).map((game) => [game.id, game]));
@@ -407,7 +467,7 @@ function _plRenderLeague(message) {
         <div class="pk-summary"><div class="pk-summary-top">
             <span><b>${_escHtml(_plWeekLabel(week))}</b></span>
             <span>${orderedGames.length} games</span>
-            <span>${week.dataCredit ? '<a href="' + _escHtml(week.dataCredit.url) + '" target="_blank" rel="noopener">' + _escHtml(week.dataCredit.label) + '</a>' : ''}${week.syncedAt ? ' · synced ' + _escHtml(new Date(week.syncedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : ''}</span>
+            <span>${week.dataCredit ? '<a class="pl-credit" href="' + _escHtml(week.dataCredit.url) + '" target="_blank" rel="noopener">' + _escHtml(week.dataCredit.label) + '</a>' : ''}${week.syncedAt ? ' · synced ' + _escHtml(new Date(week.syncedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : ''}</span>
         </div>${week.syncError ? '<p class="pl-muted">Live sync failed (' + _escHtml(week.syncError) + '); showing the last synced sheet.</p>' : ''}</div>
         ${orderedGames.length
             ? '<ol class="pk-list">' + orderedGames.map((game, index) => _plGameRow(game, index, orderedGames.length)).join('') + '</ol>' +
@@ -438,7 +498,9 @@ function _plRenderLeague(message) {
     document.querySelectorAll('.pl-game-row .pk-team').forEach((el) => {
         el.addEventListener('click', () => {
             _pl.selections[el.dataset.gameId] = el.dataset.side;
-            _plRenderLeague();
+            _plRenderLeague(null,
+                '.pl-game-row .pk-team[data-game-id="' + el.dataset.gameId +
+                '"][data-side="' + el.dataset.side + '"]');
         });
     });
     document.querySelectorAll('[data-move]').forEach((el) => {
@@ -449,6 +511,11 @@ function _plRenderLeague(message) {
     document.querySelectorAll('[data-remove-member]').forEach((el) => {
         el.addEventListener('click', () => _plRemoveMember(el.dataset.removeMember, el.dataset.removeName));
     });
+    // Re-rendering must not drop keyboard focus to <body> (review item 16).
+    if (focusSelector) {
+        const target = document.querySelector(focusSelector);
+        if (target && !target.disabled) target.focus();
+    }
 }
 
 function _plTiebreakerHtml(week) {
@@ -477,9 +544,14 @@ function _plMove(gameId, delta) {
     const target = index + delta;
     if (index < 0 || target < 0 || target >= _pl.order.length) return;
     const games = new Map((_pl.week.games || []).map((game) => [game.id, game]));
-    if (games.get(gameId)?.locked || games.get(_pl.order[target])?.locked) return;
-    [_pl.order[index], _pl.order[target]] = [_pl.order[target], _pl.order[index]];
-    _plRenderLeague();
+    const otherId = _pl.order[target];
+    if (games.get(gameId)?.locked || games.get(otherId)?.locked) return;
+    [_pl.confidence[gameId], _pl.confidence[otherId]] =
+        [_pl.confidence[otherId], _pl.confidence[gameId]];
+    _pl.order = [..._pl.order].sort((a, b) =>
+        (_pl.confidence[b] || 0) - (_pl.confidence[a] || 0) ||
+        (games.get(a)?.kickoffAt || 0) - (games.get(b)?.kickoffAt || 0));
+    _plRenderLeague(null, '[data-move="' + delta + '"][data-game-id="' + gameId + '"]');
 }
 
 async function _plLoadWeek(event) {
@@ -504,12 +576,11 @@ async function _plSavePicks() {
     if (_pl.busy) return;
     const settings = _pl.league.settings || {};
     const games = new Map((_pl.week.games || []).map((game) => [game.id, game]));
-    const total = _pl.order.length;
     const picks = _pl.order
-        .map((gameId, index) => ({
+        .map((gameId) => ({
             gameId,
             selection: _pl.selections[gameId],
-            confidence: settings.confidence ? total - index : null,
+            confidence: settings.confidence ? _pl.confidence[gameId] : null,
         }))
         .filter((pick) => pick.selection && !games.get(pick.gameId)?.locked);
     const status = document.getElementById('plSaveStatus');

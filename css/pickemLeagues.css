@@ -107,3 +107,15 @@
     padding: var(--space-1) var(--space-3); margin-left: var(--space-2);
 }
 .pl-remove:hover { color: var(--color-error, var(--accent)); border-color: var(--accent-border); }
+
+/* Round-2 review items 13-15, scoped to the leagues view so the signed-out
+   helper keeps its current geometry. */
+.pl-credit { color: var(--accent); }
+.pl-wrap .pk-conf-arrows button {
+    min-width: 44px; min-height: 44px; font-size: var(--text-sm);
+}
+.pl-wrap .pk-controls select,
+.pl-wrap .pk-controls input,
+.pl-wrap .pk-controls button { min-height: 44px; }
+.pl-game-row .pk-team { border: 2px solid var(--border-default); }
+.pl-game-row .pk-team.pk-picked { border-color: var(--accent); }
