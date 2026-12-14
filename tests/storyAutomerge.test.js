@@ -110,6 +110,12 @@ test('CI checks every video script, so a bad number blocks the merge', () => {
     assert.match(ci, /run: node tools\/videos\/check-scripts\.cjs/);
 });
 
+test('CI runs on stacked PRs, and auto-publish only merges a PR aimed at main', () => {
+    const read = f => require('node:fs').readFileSync(require('node:path').join(__dirname, '..', '.github', 'workflows', f), 'utf8');
+    assert.match(read('ci.yml'), /^  pull_request:\n\n/m);
+    assert.match(read('story-automerge.yml'), /gh pr list --base main --head/);
+});
+
 // D-230: the story desk's scripts-only PRs, for stories already published.
 const publishedReader = stories => p => {
     if (p === 'content/nba/stories/index.json') return JSON.stringify({ stories });

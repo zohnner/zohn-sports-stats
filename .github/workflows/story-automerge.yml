@@ -49,10 +49,10 @@ jobs:
           HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
-          pr=$(gh pr list --head "$HEAD_BRANCH" --state open --json number,headRefOid,isDraft \
+          pr=$(gh pr list --base main --head "$HEAD_BRANCH" --state open --json number,headRefOid,isDraft \
             --jq "map(select(.headRefOid == \"$HEAD_SHA\" and (.isDraft | not))) | .[0].number // empty")
           if [ -z "$pr" ]; then
-            echo "No open, non-draft PR at $HEAD_SHA (a newer push is pending, or it's a draft)."
+            echo "No open, non-draft PR into main at $HEAD_SHA (a newer push is pending, it's a draft, or it's stacked)."
             exit 0
           fi
           echo "number=$pr" >> "$GITHUB_OUTPUT"

@@ -11,8 +11,9 @@ name: SportStrata CI
 on:
   push:
     branches: [main]
+  # No base filter: a stacked PR needs its "checks" result before GitHub moves
+  # it to main, because that move starts no run and the merge rule then waits.
   pull_request:
-    branches: [main]
 
 permissions:
   contents: read
