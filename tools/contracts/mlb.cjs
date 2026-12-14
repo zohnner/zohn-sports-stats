@@ -42,6 +42,11 @@ module.exports = {
                 // postponed ('D') and forfeited ('Q'/'R') games that carry no score —
                 // live-confirmed on gamePk 823490 (NYY/BAL rainout, 2026-09-27). Only 'F'
                 // (Final) and 'O' (Game Over) mean the game was actually completed.
+                L.predicate('every completed game has inning scores that add up (the lead line, js/gameStrata.js)', data => {
+                    const bad = (data.dates?.[0]?.games || []).filter(g => ['F', 'O'].includes(g.status?.codedGameState)
+                        && ['home', 'away'].some(k => (g.linescore?.innings || []).reduce((n, i) => n + (i[k]?.runs || 0), 0) !== g.teams?.[k]?.score));
+                    return bad.length ? `${bad.length} completed game(s) whose innings miss the score, e.g. gamePk ${bad[0].gamePk}` : null;
+                }),
                 L.predicate('every completed (codedGameState F/O) game has numeric home/away scores', data => {
                     const finals = (data.dates?.[0]?.games || [])
                         .filter(g => g.status?.abstractGameState === 'Final' && ['F', 'O'].includes(g.status?.codedGameState));

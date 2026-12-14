@@ -50,7 +50,7 @@ All color through `css/variables.css` tokens — a hex literal in a style attrib
 
 How a game's flow is drawn: who was ahead and by how much, left to right, in the gap between the two team rows. It rises toward the top team when they lead and drops toward the bottom team when they do, in the leader's color, so it needs no legend. Tied is a gap. The dot is the score now, or the final margin. Hairlines are period breaks. One label, the biggest lead, sits on the empty side.
 
-Every game in a sport uses the same scale, so cards compare. Small leads are lifted by a square root so a one-point game still shows. It encodes data and nothing else: never a background, divider or decoration. If a game's scoring record doesn't reach its final score, the line is drawn from period scores with no label; if those don't add up either, there is no line. One graphic per card: next to a lead line, win probability is numbers only.
+Every game in a sport uses the same scale, so cards compare. Small leads are lifted by a square root so a one-point game still shows. It encodes data and nothing else: never a background, divider or decoration. If a game's scoring record doesn't reach its final score, the line is drawn from period scores with no label; if those don't add up either, there is no line. In baseball the strip is nine innings wide and the line moves at the end of each half inning; a shortened game's line stops where the game did. A team color too dark for the card is lightened until it shows, before gray is used. One graphic per card: next to a lead line, win probability is numbers only.
 
 ## Iconography (added 2026-09-07, site-wide emoji removal)
 

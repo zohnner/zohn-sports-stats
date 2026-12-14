@@ -60,18 +60,18 @@
         const days = new Map(), live = [];
         (games || []).forEach(g => {
             if (g.isLive) { live.push(g); return; }
-            const d = new Date(g.date || NaN), k = isNaN(d) ? '' : key(d);
+            const d = new Date(g.date || NaN), k = picked === 'day' || isNaN(d) ? '' : key(d);
             if (!days.has(k)) days.set(k, []);
             days.get(k).push(g);
         });
-        const name = k => !k ? 'Date to be set' : k === today ? 'Today' : k === near(1) ? 'Tomorrow' : k === near(-1) ? 'Yesterday'
+        const name = k => !k ? (picked === 'day' ? 'Other games' : 'Date to be set') : k === today ? 'Today' : k === near(1) ? 'Tomorrow' : k === near(-1) ? 'Yesterday'
             : new Date(k + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
         const dated = [...days.keys()].filter(Boolean).sort();
         const order = picked ? dated : [...dated.filter(k => k >= today), ...dated.filter(k => k < today).reverse()];
         if (days.has('')) order.push('');
         const out = order.map(k => ({ label: name(k), live: false, games: days.get(k).sort((a, b) => !!a.isFinal - !!b.isFinal) }));
         if (live.length) out.unshift({ label: `${live.length} game${live.length > 1 ? 's' : ''} in progress`, live: true, games: live });
-        if (out.length === 1 && out[0].label === 'Today') out[0].label = '';
+        if (out.length === 1 && !out[0].live && (out[0].label === 'Today' || picked === 'day')) out[0].label = '';
         return out;
     }
     // The games a basketball ticker shows: under way, over, or starting today
@@ -122,14 +122,16 @@
     function normalizeMLBGame(g) {
         const t = g.teams || {};
         const teamColor = ab => (typeof getMLBTeamColors === 'function' ? getMLBTeamColors(ab).primary : '#7c8df0');
-        const teamName = ab => (typeof getMLBTeamColors === 'function' ? (getMLBTeamColors(ab).name || ab) : ab);
+        const teamName = (ab, full) => (typeof getMLBTeamColors === 'function' && getMLBTeamColors(ab).name) || full || ab;
         const logoById = id => (typeof getMLBTeamLogoUrl === 'function' && id) ? getMLBTeamLogoUrl(id) : '';
         const darkSafe = ab => !!(typeof getMLBTeamColors === 'function' && getMLBTeamColors(ab).darkSafe);
         const side = k => {
             const tm = t[k]?.team || {};
             const abbr = tm.abbreviation || '?';
-            return { abbr, name: teamName(abbr), score: t[k]?.score, logo: logoById(tm.id), color: teamColor(abbr), darkSafe: darkSafe(abbr),
-                short: teamName(abbr), colors: typeof getMLBTeamColors === 'function' ? getMLBTeamColors(abbr) : null };
+            // A postseason leagueRecord counts only that round.
+            const rec = g.gameType === 'R' ? t[k]?.leagueRecord : null;
+            return { id: tm.id, record: rec ? `${rec.wins}-${rec.losses}` : '', hits: g.linescore?.teams?.[k]?.hits, abbr, name: teamName(abbr, tm.name), score: t[k]?.score, logo: logoById(tm.id), color: teamColor(abbr), darkSafe: darkSafe(abbr),
+                short: tm.teamName || teamName(abbr), colors: typeof getMLBTeamColors === 'function' ? getMLBTeamColors(abbr) : null };
         };
         const away = side('away'), home = side('home');
         const status = g.status?.detailedState || '', abstract = g.status?.abstractGameState || '';
@@ -178,6 +180,8 @@
             sport: 'mlb', key: `mlb-${g.gamePk}`, id: g.gamePk, wp, wpSrc: 'WE table',
             status: st, pillCls: isFinal ? 'final' : isLive ? 'live' : 'sched', pillLabel, startShort,
             hasScore, away, home, liveHtml, matchHtml,
+            periods: ls?.innings ? { away: ls.innings.map(i => i.away?.runs), home: ls.innings.map(i => i.home?.runs) } : null,
+            outsGone: isLive && ls?.currentInning ? (ls.currentInning - 1) * 6 + (/end/i.test(inState) ? 6 : /middle/i.test(inState) ? 3 : (/bottom/i.test(inState) ? 3 : 0) + Math.min(3, outs)) : null,
             ariaExtra: activeHalf ? `, ${inningTag || 'live'}, ${outs} out${outs === 1 ? '' : 's'}` : '',
         };
     }

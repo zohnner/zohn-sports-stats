@@ -2040,6 +2040,7 @@ main {
 a.hgc-name { color: inherit; text-decoration: none; }
 a.hgc-name:hover { text-decoration: underline; }
 .home-game-card--strata :is(.game-leaders, .game-situation) { margin: 0; padding: var(--space-1) var(--space-3) 0; border-top: 0; text-align: left; }
+.home-game-card--strata .game-card-scorecard-btn { width: auto; margin: var(--space-2) var(--space-3) 0; padding: var(--space-1) var(--space-3); }
 .home-game-card--strata .game-leader-row { text-align: left; font-size: var(--text-xs); }
 .home-game-card--strata .game-badge--leverage { margin: var(--space-2) var(--space-3) 0; }
 /* One graphic per card: with a lead line, win probability is numbers only. */
