@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-13T23:30:54.025Z",
+  "ranAt": "2026-12-14T00:00:53.844Z",
   "dryRun": false,
-  "itemCount": 612,
+  "itemCount": 673,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -175,61 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "caleb-williams|remarks|2026-12-13",
-      "firedAt": "2026-12-13T23:30:54.025Z",
+      "id": "green-bay-packers|injury|2026-12-13",
+      "firedAt": "2026-12-14T00:00:53.844Z",
       "update": false,
       "entity": {
-        "name": "Caleb Williams",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "remarks",
-      "headline": "Caleb Williams admits he made out-of-bounds mistake before Luther Burden III’s 58-yard touchdown - Yahoo",
-      "sourceFamilies": [
-        "google_news",
-        "trends"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T23:10:00.000Z",
-      "score": 30,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "trends",
-          "title": "jon weeks",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/caleb-williams-derrick-henry-among-2026-club-winners-of-the-walter-payton-man-of-the-year-award-174549094.html",
-          "at": "2026-12-13T23:10:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Caleb Williams admits he made out-of-bounds mistake before Luther Burden III’s 58-yard touchdown - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPQzlZcGc4N2N6SDhFUEhwSGJYSzJyZnFzYjItX04zOGhwQlFrbDhHeUlpQUdyZTFraF9tbEZEQUpIak0wNGFQUnNvNU9kQkY4VDBCNExMRzJvX1dLeExKZUxiQkF0emRXVUpqUkVqWVpXb05DMFI0S1BMdU9DYVQ4Q05mcVl6VTRK?oc=5",
-          "at": "2026-12-13T23:20:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams remarks",
-        "Caleb Williams locker room"
-      ]
-    },
-    {
-      "id": "buffalo-bills|remarks|2026-12-13",
-      "firedAt": "2026-12-13T23:30:54.025Z",
-      "update": false,
-      "entity": {
-        "name": "Buffalo Bills",
+        "name": "Green Bay Packers",
         "kind": "team",
         "sport": "nfl",
-        "team": "BUF",
+        "team": "GB",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Josh Allen is not the problem and needs more help from Buffalo Bills amid concerning form, says Neil Reynolds - Sky Sports",
+      "event": "injury",
+      "headline": "Packers finally get clarity on key injury concerns ahead of a crucial game in the playoff race - A to Z Sports",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -237,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T23:08:54.000Z",
+      "firstSeenAt": "2026-12-13T23:40:00.000Z",
       "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Josh Allen is not the problem and needs more help from Buffalo Bills amid concerning form, says Neil Reynolds - Sky Sports",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQNGxBRnQxLXNGT2ViVlJWaDI4Z1hFbVZRSmNZbnUySHY0UXFDczF1a3VwZUdhN05XRFFWUmlJZmxEMmhyT2FDS0tKR2dvM295dXFXOFlBLXN6TmM0Ty0tZ1BEcVNrV0ZnSzM0U1N4Ry1OSlRaQzBCcDJ1QkpNV0Y2VXZZdnJucnZqS2lNcjAtOVFGTTJvQTY3N3RvUGJSWHh0bjZYcE5WYUF2WFAwZEdYTHZZWDYtampRTl9Zb1hIQ2JrSDFKRS1KVDFsSXVmZkRnNGdHRUdiMlB1T1pRUGRWMHhpX29RNzg?oc=5",
-          "at": "2026-12-13T23:08:54.000Z"
+          "family": "trends",
+          "title": "josh jacobs",
+          "url": "https://packerswire.usatoday.com/story/sports/nfl/packers/2026/12/13/josh-jacobs-update-is-packers-rb-playing-tonight-against-the-bills/93216534007/",
+          "at": "2026-12-13T23:40:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "cooper kupp",
-          "url": "https://sports.yahoo.com/nfl/articles/watch-cooper-kupps-touchdown-puts-225901624.html",
-          "at": "2026-12-13T23:10:00.000Z"
+          "family": "google_news",
+          "title": "Packers finally get clarity on key injury concerns ahead of a crucial game in the playoff race - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZEVLUFBCUnhWZERSeUltSk5HYUhwMmM0NlhEWHZrUGJlTGJSQ25GVWZralFUVWxYdndZaW1vbmZ1elpTd19sbG1VMlhOTVlZcXJDbFF4VzRqMUtaeHhhbmM1NWRFQkM3VFVqLXpXMjRzMGZxaGFaUnV3a2ZHYXhlUGdnYWJVaDl1MVk5WnVxZjJEREZW?oc=5",
+          "at": "2026-12-13T23:52:46.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills remarks",
-        "Buffalo Bills locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers injury",
+        "Green Bay Packers locker room"
       ]
     }
   ]
