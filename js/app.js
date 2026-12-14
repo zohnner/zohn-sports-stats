@@ -1889,7 +1889,7 @@ async function _renderHomeSportTab(sport, gridEl) {
 
         const sorted = [...games].sort((a, b) => (b.isLive === true) - (a.isLive === true)).slice(0, 15);
         const slateHigh = GameStrata.slateHigh(games.map(g => cfg.normalize(g)));
-        gridEl.innerHTML = sorted.map(g => Scorebug.renderScoreCard(cfg.normalize(g), { strata: true, slateHigh })).join('');
+        gridEl.innerHTML = sorted.map(g => Scorebug.renderScoreCard(cfg.normalize(g), { strata: true, slateHigh, pointsOf: typeof GameDay !== 'undefined' ? GameDay.pointsOf : null })).join('');
         if (typeof GameDay !== 'undefined') GameDay.land(gridEl);
         _wireHomeGameCardClicks(gridEl);
     } catch (_) {
@@ -1955,7 +1955,7 @@ async function _loadHomeTodayGames(opts = {}) {
                 const models = _homeLoadedGames(sport).map(g => norm(g));
                 const live = models.filter(m => m.status === 'live');
                 guestLive += live.length;
-                const card = { strata: true, slateHigh: typeof GameStrata !== 'undefined' ? GameStrata.slateHigh(models) : null };
+                const card = { strata: true, pointsOf: typeof GameDay !== 'undefined' ? GameDay.pointsOf : null, slateHigh: typeof GameStrata !== 'undefined' ? GameStrata.slateHigh(models) : null };
                 live.forEach(m => cards.push({ html: Scorebug.renderScoreCard(m, card), tier: 1 }));
                 models.filter(m => m.status !== 'live').slice(0, 4)
                     .forEach(m => cards.push({ html: Scorebug.renderScoreCard(m, card), tier: 3 }));
@@ -4604,7 +4604,7 @@ function _applyTheme(theme, opts) {
         logoEl.src = ccLogo || '/assets/icon.svg';
         logoEl.alt = _CC_THEME_ALTS[theme] || 'SportStrata';
     }
-    if (typeof GameDay !== 'undefined') GameDay.tintStars();
+    if (typeof GameDay !== 'undefined') GameDay.retheme();
     // F9: keep the browser UI tint in sync with the active theme background token.
     const _tc = document.querySelector('meta[name="theme-color"]');
     if (_tc) {

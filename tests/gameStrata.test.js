@@ -1,6 +1,6 @@
 // ============================================================
-// Home score card: core sample, headline and colors (D-251).
-// Scores are real games from 2026-12-10 to 2026-12-13.
+// Home score card: lead line, headline and colors (D-253).
+// Scores are real games from November and December 2026.
 // Run: node --test tests/gameStrata.test.js
 // ============================================================
 const test = require('node:test');
@@ -30,40 +30,110 @@ function game(sport, a, al, h, hl, extra = {}) {
     };
     return S[{ nfl: 'normalizeNFLGame', nba: 'normalizeNBAGame', ncaab: 'normalizeNCAABGame', ncaaf: 'normalizeNCAAFGame' }[sport]](g);
 }
-const text = (m, o) => G.headline(m, o)?.text ?? null;
+// points: null = no scoring record, so only the period scores speak.
+const text = (m, o) => G.headline(m, { points: null, ...o })?.text ?? null;
+const play = (q, c, a, h) => ({ period: { number: q }, clock: { displayValue: c }, awayScore: a, homeScore: h, scoringPlay: true });
+// Bills 40, Packers 37 (2026-12-13), every score.
+const BUF_GB = { scoringPlays: [
+    play(1, '12:51', 0, 3), play(1, '10:17', 7, 3), play(2, '14:57', 7, 10), play(2, '7:12', 7, 17), 
+    play(2, '2:49', 7, 23), play(2, '0:08', 13, 23), play(3, '10:23', 13, 30), play(3, '6:13', 20, 30), 
+    play(3, '1:25', 27, 30), play(4, '9:59', 27, 37), play(4, '6:54', 34, 37), play(4, '0:21', 40, 37),
+] };
+const bufgb = extra => game('nfl', 'BUF', [7, 6, 14, 13], 'GB', [3, 20, 7, 7], extra);
 
-test('layers: winner of each period, ties, and a scoreless quarter', () => {
-    const l = plain(G.layers(game('nfl', 'MIN', [0, 0, 7, 3], 'NE', [0, 3, 0, 6])));
-    assert.deepEqual(l.map(x => x.side), ['tie', 'home', 'away', 'home']);
-    assert.deepEqual(l.map(x => x.total), [0, 3, 7, 9]);
-    assert.deepEqual(l.map(x => x.label), ['Q1', 'Q2', 'Q3', 'Q4']);
+test('points: football reads scoringPlays, basketball its flagged plays', () => {
+    const nfl = plain(G.points('nfl', BUF_GB));
+    assert.equal(nfl.n, 4);
+    assert.deepEqual(nfl.p.at(-1), [3579, 40, 37]);
+    const nba = plain(G.points('nba', { plays: [play(1, '11:40', 2, 0), { ...play(1, '11:30', 2, 0), scoringPlay: false }, play(4, '25.4', 2, 3)] }));
+    assert.deepEqual(nba.p, [[20, 2, 0], [2855, 2, 3]]);
+    assert.equal(G.points('nfl', {}), null);
+    assert.equal(G.points('mlb', BUF_GB), null);
 });
-test('layers: halves for NCAAB, overtime labels past regulation', () => {
-    assert.deepEqual(plain(G.layers(game('ncaab', 'A', [30, 30, 5, 9], 'B', [30, 30, 5, 2])).map(x => x.label)), ['H1', 'H2', 'OT', 'OT2']);
+test('points: college overtime has no clock, so its scores are spread, not stacked', () => {
+    // Kansas at Oklahoma State, 2OT: every overtime score is stamped 0:00.
+    const p = plain(G.points('ncaaf', { scoringPlays: [play(4, '9:55', 34, 34), play(5, '0:00', 41, 34), play(5, '0:00', 41, 41), play(6, '0:00', 41, 49), play(6, '0:00', 47, 49)] }));
+    assert.equal(p.n, 6);
+    const t = p.p.map(x => x[0]);
+    assert.deepEqual(t, [...new Set(t)].sort((a, b) => a - b));
 });
-test('layers: a live game keeps its unplayed quarters, an upcoming game has only those', () => {
-    const live = game('nfl', 'BUF', [7, 6], 'GB', [3, 20], { game: { isFinal: false, isLive: true } });
-    assert.deepEqual(plain(G.layers(live).map(x => x.side)), ['away', 'home', 'todo', 'todo']);
-    const up = game('nfl', 'PIT', [], 'JAX', [], { game: { isFinal: false } });
-    assert.deepEqual(plain(G.layers(up).map(x => x.side)), ['todo', 'todo', 'todo', 'todo']);
+test('elapsed: ESPN status text to game seconds', () => {
+    const e = (s, x) => G.elapsed(s, x);
+    assert.equal(e('nfl', '4:12 - 3rd'), 1800 + 648);
+    assert.equal(e('nfl', 'Halftime'), 1800);
+    assert.equal(e('ncaab', 'Halftime'), 1200);
+    assert.equal(e('nba', 'End of 3rd'), 2160);
+    assert.equal(e('nba', '3:00 - OT'), 2880 + 120);
+    assert.equal(e('nba', '25.4 - 4th'), 2880 - 25.4);
+    assert.equal(e('ncaaf', '0:00 - OT'), null);
+    assert.equal(e('nfl', 'Delayed'), null);
 });
-test('layers: none when periods do not add up to the final score, or for MLB', () => {
+
+const ys = d => [...d.matchAll(/L[\d.]+ ([\d.]+)/g)].map(m => +m[1]);
+test('line: the away team leads above the middle, the home team below it', () => {
+    const l = plain(G.line(bufgb(), G.points('nfl', BUF_GB)));
+    assert.ok(Math.min(...ys(l.away)) < 50 && Math.max(...ys(l.away)) === 50);
+    assert.ok(Math.max(...ys(l.home)) > 50 && Math.min(...ys(l.home)) === 50);
+    assert.deepEqual([l.dot.side, l.dot.x, l.peak.lead, l.peak.side], ['away', 100, 17, 'home']);
+    assert.deepEqual(l.ticks, [25, 50, 75]);
+});
+test('line: a one-point lead is visible, and a rout stays inside the strip', () => {
+    const y = d => G.line({ sport: 'nfl', status: 'live', away: { score: d }, home: { score: 0 } }, { n: 4, p: [[60, d, 0]] }).dot.y;
+    assert.ok(50 - y(1) >= 8 && y(45) >= 5 && y(21) < y(7));
+});
+test('line: a record that misses the final score falls back to period scores', () => {
+    // New Orleans at Sacramento: the feed stopped at 120 of 122.
+    const m = game('nba', 'NO', [27, 41, 24, 30], 'SAC', [27, 27, 24, 32]);
+    const l = plain(G.line(m, { n: 4, p: [[2869, 120, 110]] }));
+    assert.equal(l.coarse, true);
+    assert.equal(l.peak, null, 'a period break cannot know the biggest lead');
     const bad = game('nfl', 'A', [7, 7, 0, 0], 'B', [0, 0, 0, 3]);
     bad.away.score = 21;
-    assert.equal(G.layers(bad).length, 0);
-    assert.equal(G.layers({ ...bad, sport: 'mlb' }).length, 0);
+    assert.equal(G.line(bad, null), null, 'nothing trustworthy, nothing drawn');
+});
+test('line: nothing while loading, before kickoff, or for baseball', () => {
+    const m = bufgb();
+    assert.equal(G.line(m, undefined), null);
+    assert.equal(G.line({ ...m, status: 'upcoming' }, null), null);
+    assert.equal(G.line({ ...m, sport: 'mlb' }, null), null);
+});
+test('extend: a live line follows the scoreboard without another request', () => {
+    const live = (a, h, text) => ({ sport: 'nfl', status: 'live', clockText: text, away: { score: a }, home: { score: h } });
+    const pts = { n: 4, p: [[300, 0, 3]] };
+    assert.deepEqual(plain(G.extend(live(7, 3, '2:00 - 1st'), pts).p), [[300, 0, 3], [780, 7, 3]]);
+    assert.equal(G.extend(live(0, 3, 'Halftime'), pts).now, 1800);
+    assert.equal(G.extend(live(7, 3, 'Delayed'), pts), null, 'a score with no moment needs a refetch');
+    assert.equal(G.extend(live(0, 0, '2:00 - 1st'), pts), null, 'so does a score taken off the board');
+    const l = G.line(live(0, 3, 'Halftime'), G.extend(live(0, 3, 'Halftime'), pts));
+    assert.equal(l.dot.x, 50, 'the line stops at now');
+});
+test('readAt: the score at a moment', () => {
+    const m = bufgb(), pts = G.points('nfl', BUF_GB);
+    assert.equal(G.readAt(m, pts, 0.001), '1st · BUF 0, GB 0');
+    assert.equal(G.readAt(m, pts, 1), '4th · BUF 40, GB 37');
+});
+
+test('headlines from every score', () => {
+    const full = G.points('nfl', BUF_GB);
+    assert.equal(text(bufgb(), { points: full }), 'BUF trailed by 17, won with 0:21 left');
+    assert.equal(text(bufgb(), { points: undefined }), null, 'nothing is said until the record is in');
+    const sea = game('nfl', 'NYG', [7, 3, 0, 0], 'SEA', [7, 10, 14, 7]);
+    assert.equal(text(sea, { points: { n: 4, p: [[500, 0, 7], [890, 7, 7], [1500, 7, 14], [1700, 10, 17], [2000, 10, 31], [2835, 10, 38]] } }), 'SEA led by 28');
+    const cin = game('nfl', 'KC', [3, 3, 14, 0], 'CIN', [3, 10, 7, 10]);
+    assert.equal(text(cin, { points: { n: 4, p: [[200, 0, 3], [700, 3, 3], [1500, 3, 13], [1790, 6, 13], [2100, 13, 20], [2600, 20, 20], [2900, 20, 27], [3598, 20, 30]] } }), 'CIN never trailed');
+    const osu = game('ncaaf', 'KU', [10, 14, 7, 3, 7, 6], 'OKST', [7, 14, 13, 0, 7, 8]);
+    assert.equal(text(osu, { points: { n: 6, p: [[3305, 34, 34], [3900, 41, 41], [4200, 47, 49]] } }), 'Needed overtime', 'college overtime has no clock to quote');
 });
 
 test('headlines: one per rule, checked against real finals', () => {
     assert.equal(text(game('ncaab', 'LSU', [34, 42], 'HOU', [35, 28], { away: { rank: 14 }, home: { rank: 1 } })), 'No. 14 beat No. 1');
     assert.equal(text(game('ncaab', 'LSU', [34, 42], 'HOU', [35, 28], { home: { rank: 1 } })), 'Unranked LSU beat No. 1');
     assert.equal(text(game('nfl', 'IND', [3, 14, 7, 3], 'PHI', [0, 0, 0, 0])), 'Shutout');
-    assert.equal(text(game('nfl', 'BUF', [7, 6, 14, 13], 'GB', [3, 20, 7, 7])), 'BUF trailed by 10 at the half');
-    assert.equal(text(game('nba', 'LAC', [36, 26, 15, 20, 9], 'SA', [15, 29, 26, 27, 14])), 'SA trailed by 21 after one');
+    assert.equal(text(game('nfl', 'BUF', [7, 6, 14, 13], 'GB', [3, 20, 7, 7])), 'BUF trailed by 10, won anyway');
+    assert.equal(text(game('nba', 'LAC', [36, 26, 15, 20, 9], 'SA', [15, 29, 26, 27, 14])), 'SA trailed by 21, won in overtime');
     assert.equal(text(game('nfl', 'TB', [0, 14, 7, 12], 'BAL', [9, 7, 0, 16])), 'Won by 1');
     assert.equal(text(game('nfl', 'HOU', [7, 6, 3, 3, 0], 'WSH', [3, 3, 7, 6, 3])), 'Needed overtime');
     assert.equal(text(game('nba', 'BOS', [23, 24, 44, 24], 'BKN', [29, 26, 22, 28])), 'Won the 3rd quarter 44-22');
-    assert.equal(text(game('nfl', 'KC', [3, 3, 14, 0], 'CIN', [3, 10, 7, 10])), 'Tied after three');
 });
 test('headlines: an ordinary game gets none, nor does a live one', () => {
     assert.equal(text(game('ncaab', 'UCLA', [55, 36], 'WASH', [36, 42], { away: { rank: 12 } })), null);
@@ -89,20 +159,25 @@ test('colors: similar teams are told apart, and text on a fill clears 4.5:1', ()
         assert.ok(ctx._teamColorsDistinct(c.away.fill, c.home.fill), `${a} vs ${h} -> ${c.away.fill} vs ${c.home.fill}`);
         for (const s of [c.away, c.home]) assert.ok(ctx._contrastRatio(s.fill, s.ink) >= 4.5);
     }
+    const gb = { primary: '#FFB612', secondary: '#ffb612', espn: '#204e32' }, buf = { primary: '#0E63D6', secondary: '#d50a0a' };
+    assert.equal(G.colors({ away: { colors: buf }, home: { colors: gb } }, '#ffffff').home.fill, '#204e32', 'gold is too pale on white');
+    assert.equal(G.colors({ away: { colors: buf }, home: { colors: gb } }, '#0f182a').home.fill, '#FFB612');
     const none = G.colors({ away: { colors: null }, home: { colors: null } });
     assert.match(none.away.fill, /^#/);
 });
 
-test('card: strata is opt-in, and fills only the winner of a final', () => {
-    const m = game('nfl', 'IND', [3, 14, 7, 3], 'PHI', [0, 0, 0, 0]);
-    assert.doesNotMatch(S.renderScoreCard(m), /hgc-core|hgc-row--won|hgc-headline/);
-    const html = S.renderScoreCard(m, { strata: true });
-    assert.equal(html.match(/hgc-row--won/g).length, 1);
-    assert.equal(html.match(/class="hgc-layer/g).length, 4);
-    assert.match(html, /hgc-headline[\s\S]*Shutout/);
-    assert.match(html, /aria-label="[^"]*Shutout"/);
-    const live = S.renderScoreCard(game('nfl', 'BUF', [7, 6], 'GB', [3, 20], { game: { isFinal: false, isLive: true } }), { strata: true });
-    assert.doesNotMatch(live, /hgc-row--won/);
+test('card: the lead line is opt-in, and sits between the two teams', () => {
+    const m = bufgb();
+    assert.doesNotMatch(S.renderScoreCard(m), /hgc-flow|hgc-head/);
+    const html = S.renderScoreCard(m, { strata: true, pointsOf: () => G.points('nfl', BUF_GB) });
+    assert.ok(html.indexOf('hgc-row') < html.indexOf('hgc-flow') && html.indexOf('hgc-flow') < html.lastIndexOf('"hgc-row'));
+    assert.match(html, /aria-label="[^"]*BUF trailed by 17, won with 0:21 left"/);
+    const waiting = S.renderScoreCard(m, { strata: true, pointsOf: () => undefined });
+    assert.match(waiting, /hgc-flow-mid/);
+    assert.match(waiting, /<div class="hgc-head"><\/div>/, 'the headline keeps its place while loading');
+    assert.doesNotMatch(waiting, /hgc-dot|hgc-headline/);
+    const up = S.renderScoreCard(game('nfl', 'PIT', [], 'JAX', [], { game: { isFinal: false } }), { strata: true });
+    assert.doesNotMatch(up, /hgc-flow/);
 });
 test('card: API text is escaped in the new markup', () => {
     const html = S.renderScoreCard(game('nfl', 'A', [7, 0, 0, 14], 'B', [0, 14, 0, 0], { away: { short: '<img src=x>', record: '<b>' } }), { strata: true });

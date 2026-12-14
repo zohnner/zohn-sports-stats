@@ -10,18 +10,17 @@ const ctx = vm.createContext({});
 vm.runInContext(fs.readFileSync(path.join(__dirname, '../js/gameDay.js'), 'utf8') + '\nthis.P = GameDay._pure;', ctx);
 const P = ctx.P;
 const plain = x => JSON.parse(JSON.stringify(x));
-const live = (away, home, layers) => ({ status: 'live', away, home, layers });
+const live = (away, home) => ({ status: 'live', away, home });
 
 test('a card moves only for something that happened', () => {
-    assert.deepStrictEqual(plain(P.cardEvents(undefined, live(7, 3, 1))), [], 'first look records, never animates');
-    assert.deepStrictEqual(plain(P.cardEvents(live(7, 3, 1), live(7, 3, 1))), []);
-    assert.deepStrictEqual(plain(P.cardEvents(live(7, 3, 1), live(7, 10, 1))), [{ type: 'score', side: 'home' }]);
-    assert.deepStrictEqual(plain(P.cardEvents(live(7, 10, 1), live(7, 10, 2))), [{ type: 'layer' }]);
-    assert.deepStrictEqual(plain(P.cardEvents(live(7, 10, 4), { ...live(7, 10, 4), status: 'final' })), [{ type: 'final' }]);
+    assert.deepStrictEqual(plain(P.cardEvents(undefined, live(7, 3))), [], 'first look records, never animates');
+    assert.deepStrictEqual(plain(P.cardEvents(live(7, 3), live(7, 3))), []);
+    assert.deepStrictEqual(plain(P.cardEvents(live(7, 3), live(7, 10))), [{ type: 'score', side: 'home' }]);
+    assert.deepStrictEqual(plain(P.cardEvents(live(7, 10), { ...live(7, 10), status: 'final' })), [{ type: 'final' }]);
 });
 
 test('a corrected score going down is not a score', () => {
-    assert.deepStrictEqual(plain(P.cardEvents(live(7, 3, 1), live(0, 3, 1))), []);
+    assert.deepStrictEqual(plain(P.cardEvents(live(7, 3), live(0, 3))), []);
 });
 
 test('the sport note never claims more than is known', () => {

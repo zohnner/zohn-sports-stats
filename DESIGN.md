@@ -38,7 +38,7 @@ All color through `css/variables.css` tokens — a hex literal in a style attrib
 - **Stat-category colors** mark *category, never importance* (2026-05-17 rule). A number is never colored to shout.
 - **Semantic trio:** `--color-win` green, `--color-loss` red, `--color-live` hot pink/magenta (`#ff006e`) — states, nowhere else. (Corrected 2026-08-08 — this line said "amber" for weeks after the token itself was fixed 2026-08-02 during N-17's injury-badge work; CLAUDE.md had the right value, this page didn't. Per this page's own enforcement rule, the correction belongs here in the same pass it's noticed, not deferred.) Thresholded values (odds ≥75%, streaks) may borrow win/loss; decoration may not.
 - **Border = identity, badge = state** (D-038 K2). Card borders belong to teams; liveness/status lives in badges: the LIVE pill and its pulse dot. Never encode state in the border channel, and no outline ring or glow stands in for one (D-216: a 1px live ring read as a border, and D-212 already bans glows).
-- **Team colors are data**, injected inline at render — the one sanctioned inline-style use. On a home score card they may also fill (D-251): the winner's row of a final, and the layers of the core sample. Never on a live or upcoming game, never as a page or card wash. Text on a fill is black or white, whichever clears 4.5:1 (`GameStrata.colors`).
+- **Team colors are data**, injected inline at render — the one sanctioned inline-style use. On a home score card and its share image they fill the lead line (D-253), and scoreboard mode fills the winner's row of a final. Never a page or card wash. Text on a fill is black or white, whichever clears 4.5:1 (`GameStrata.colors`).
 
 ## Typography does the heavy lifting
 
@@ -46,9 +46,11 @@ All color through `css/variables.css` tokens — a hex literal in a style attrib
 - **One type scale.** Every `font-size` is a `--text-*` step (`2xs` 10px through `5xl`); `tests/designSystem.test.js` fails on a raw size. Export cards (stat share card, Highlight Card) keep fixed sizes because they lay out a fixed PNG.
 - Rate stats drop the leading zero (`.338`, never `0.338`). IP strings honor thirds. These are craft signals our audience notices.
 
-## The core sample (D-251)
+## The lead line (D-253)
 
-The brand's own graphic: one layer per period, first period at the bottom. Thickness is the points both teams scored, color is the team that won the period, stripes are a tie, a dashed outline is a period not played yet. It encodes data and nothing else: never a background, divider or decoration. Periods that don't add up to the final score draw no core.
+How a game's flow is drawn: who was ahead and by how much, left to right, in the gap between the two team rows. It rises toward the top team when they lead and drops toward the bottom team when they do, in the leader's color, so it needs no legend. Tied is a gap. The dot is the score now, or the final margin. Hairlines are period breaks. One label, the biggest lead, sits on the empty side.
+
+Every game in a sport uses the same scale, so cards compare. Small leads are lifted by a square root so a one-point game still shows. It encodes data and nothing else: never a background, divider or decoration. If a game's scoring record doesn't reach its final score, the line is drawn from period scores with no label; if those don't add up either, there is no line. One graphic per card: next to a lead line, win probability is numbers only.
 
 ## Iconography (added 2026-09-07, site-wide emoji removal)
 

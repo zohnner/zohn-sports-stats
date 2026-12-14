@@ -68,7 +68,7 @@ module.exports = {
         {
             id: 'ncaaf-summary',
             needs: 'final',
-            mirrors: 'js/ncaafLiveGame.js fetchNCAAFSummary',
+            mirrors: 'js/ncaafLiveGame.js fetchNCAAFSummary; js/gameDay.js loadPoints (lead line)',
             sources: [/college-football\/summary/, /\/api\/ncaaf\?path=\/summary/],
             route: c => `/api/ncaaf?path=/summary&event=${c.finalId}`,
             paths: [
@@ -77,6 +77,10 @@ module.exports = {
                 'header.competitions[0].competitors[].score',
                 'boxscore.teams[].statistics[].name',
                 'boxscore.teams[].statistics[].displayValue',
+                'scoringPlays[].period.number',
+                'scoringPlays[].clock.displayValue',
+                'scoringPlays[].awayScore',
+                'scoringPlays[].homeScore',
             ],
             invariants: [L.exactCount('boxscore.teams', 2)],
         },

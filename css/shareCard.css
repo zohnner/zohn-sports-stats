@@ -175,18 +175,19 @@
 }
 .shc-md-card * { box-sizing: border-box; }
 
-/* Game card (js/gameDay.js gameCard): both teams, the headline, the core sample. */
-.gd-card { display: flex; background: #070b16; color: #f2f7fc; font-family: var(--font-sans); }
-.gd-card-main { flex: 1; min-width: 0; display: flex; flex-direction: column; }
-.gd-card-row { height: 92px; display: flex; align-items: center; gap: 16px; padding: 0 24px; background: #0f182a; }
+/* Game card (js/gameDay.js gameCard): both teams, the lead line, the headline. */
+.gd-card { display: flex; flex-direction: column; background: #0f182a; color: #f2f7fc; font-family: var(--font-sans); }
+.gd-card-row { height: 74px; flex-shrink: 0; display: flex; align-items: center; gap: 16px; padding: 0 24px; }
 .gd-card-row--lost { color: #8fa3bf; }
+.gd-card .hgc-flow { height: 88px; margin: 0; }
+.gd-card .hgc-flow-mid { background: #50617b; }
+.gd-card .hgc-flow-tick { background: #22304a; }
+.gd-card .hgc-dot { width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; box-shadow: 0 0 0 3px #0f182a; }
+.gd-card .hgc-flow-peak { font-size: 17px; color: #f2f7fc; }
 .gd-card-logo { width: 56px; height: 56px; padding: 6px; border-radius: 50%; background: #f2f7fc; flex-shrink: 0; }
 .gd-card-logo img { width: 44px; height: 44px; object-fit: contain; display: block; }
 .gd-card-name { flex: 1; min-width: 0; font-size: 28px; font-weight: 700; white-space: nowrap; }
 .gd-card-name small { font-size: 16px; }
 .gd-card-score { font-family: var(--font-mono); font-size: 46px; font-weight: 700; }
-.gd-card-head { margin: auto 24px 4px; font-size: 24px; font-weight: 700; }
-.gd-card-foot { margin: 0 24px 22px; font-size: 14px; color: #8fa3bf; }
-.gd-card-core { width: 92px; display: flex; flex-direction: column-reverse; gap: 4px; padding: 10px; background: #0f182a; }
-.gd-card-core span { flex: 1 1 0; min-height: 4px; display: flex; align-items: center; justify-content: center; border-radius: 4px; overflow: hidden; font-family: var(--font-mono); font-size: 15px; font-weight: 700; }
-.gd-card-core .gd-card-blank { background: #24324a; color: #8fa3bf; }
+.gd-card-head { margin: 2px 24px 4px; font-size: 24px; line-height: 1.2; font-weight: 700; white-space: nowrap; }
+.gd-card-foot { margin: 0 24px; font-size: 14px; color: #8fa3bf; }

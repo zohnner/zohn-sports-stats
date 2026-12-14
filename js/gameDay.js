@@ -21,13 +21,12 @@ const GameDay = (() => {
     // ── Pure decisions ───────────────────────────────────────
 
     // What changed between two looks at the same card.
-    // { status, away, home, layers } → [{ type: 'score', side } | { type: 'layer' } | { type: 'final' }]
+    // { status, away, home } → [{ type: 'score', side } | { type: 'final' }]
     function cardEvents(prev, next) {
         if (!prev || !next) return [];
         const out = [];
         if (next.away > prev.away) out.push({ type: 'score', side: 'away' });
         if (next.home > prev.home) out.push({ type: 'score', side: 'home' });
-        if (next.status === 'live' && prev.status === 'live' && next.layers > prev.layers) out.push({ type: 'layer' });
         if (prev.status === 'live' && next.status === 'final') out.push({ type: 'final' });
         return out;
     }
@@ -79,7 +78,7 @@ const GameDay = (() => {
     const _seen = new Map();
     function readCard(card) {
         const score = [...card.querySelectorAll('.hgc-score')].map(e => parseInt(e.textContent, 10) || 0);
-        return { status: card.dataset.gameStatus, away: score[0] || 0, home: score[1] || 0, layers: card.querySelectorAll('.hgc-layer:not(.hgc-layer--todo)').length };
+        return { status: card.dataset.gameStatus, away: score[0] || 0, home: score[1] || 0 };
     }
     // Call after the grid re-renders. The first look at a card only records it.
     function land(grid) {
@@ -88,16 +87,16 @@ const GameDay = (() => {
             const now = readCard(card), prev = _seen.get(card.dataset.gameKey);
             _seen.set(card.dataset.gameKey, now);
             cardEvents(prev, now).forEach(ev => {
-                if (ev.type === 'score') landScore(card.querySelectorAll('.hgc-row')[ev.side === 'away' ? 0 : 1]);
-                else if (ev.type === 'layer') {
-                    const played = card.querySelectorAll('.hgc-layer:not(.hgc-layer--todo)');
-                    animate(played[played.length - 1], [{ opacity: 0, transform: 'translateY(-40px)' }, { opacity: 1, transform: 'none' }], { duration: 260 });
+                if (ev.type === 'score') {
+                    landScore(card.querySelectorAll('.hgc-row')[ev.side === 'away' ? 0 : 1]);
+                    animate(card.querySelector('.hgc-dot'), [{ scale: 2.4 }, { scale: 1 }], { duration: 400 });
                 } else {
                     animate(card.querySelector('.hgc-pill'), [{ opacity: 0 }, { opacity: 1 }], { duration: 260 });
                     animate(card.querySelector('.hgc-headline'), [{ opacity: 0, transform: 'translateY(6px)' }, { opacity: 1, transform: 'none' }], { duration: 260, delay: 120, fill: 'backwards' });
                 }
             });
         });
+        watchFlow(grid);
     }
     function landScore(row) {
         if (!row) return;
@@ -108,6 +107,94 @@ const GameDay = (() => {
         row.prepend(sweep);
         animate(sweep, [{ transform: 'translateX(-101%)' }, { transform: 'none', offset: 0.45 }, { transform: 'translateX(101%)' }], { duration: 650 });
         setTimeout(() => sweep.remove(), 650);
+    }
+
+    // ── Lead line: fetch a game's scores once, then keep up ──
+
+    const REFETCH = 5 * 60 * 1000;
+    const _flow = new Map();   // key → { pts, at, status } (pts null: no usable record)
+    const _drawn = new Map();  // key → { m, opts } as last drawn
+    const _loading = new Map();
+
+    // Scoring points for a card: undefined = not loaded yet, null = none to be had.
+    function pointsOf(m, opts) {
+        if (opts) _drawn.set(m.key, { m, opts });
+        let f = _flow.get(m.key);
+        if (!f && m.status === 'final') {
+            const pts = ApiCache.get('flow_' + m.key);
+            if (pts) _flow.set(m.key, f = { pts, at: Date.now(), status: 'final' });
+        }
+        if (!f) return undefined;
+        if (!f.pts) return null;
+        if (f.status === 'final') return f.pts;
+        // Watched live: carry the line to what the scoreboard says now.
+        const next = GameStrata.extend(m, f.pts);
+        if (next) f.pts = next; else f.at = 0;
+        return f.pts;
+    }
+    function loadPoints(m) {
+        const f = _flow.get(m.key);
+        if (f && f.status === m.status && (f.pts && m.status === 'final' || Date.now() - f.at < REFETCH)) return Promise.resolve(f.pts);
+        if (_loading.has(m.key)) return _loading.get(m.key);
+        const run = _espnFetch(`/api/${m.sport}?path=/summary&event=${encodeURIComponent(m.id)}`)
+            .then(r => { if (!r.ok) throw new Error('summary ' + r.status); return r.json(); })
+            .then(d => GameStrata.points(m.sport, d))
+            .catch(err => { Logger.warn(`Lead line: no scores for ${m.key}`, err, 'FLOW'); return null; })
+            .then(pts => {
+                // Keep a line already drawn over a failed refresh.
+                _flow.set(m.key, { pts: pts || (f && f.pts) || null, at: Date.now(), status: m.status });
+                if (pts && m.status === 'final') ApiCache.set('flow_' + m.key, pts, ApiCache.TTL.DAILY);
+                _loading.delete(m.key);
+                return _flow.get(m.key).pts;
+            });
+        _loading.set(m.key, run);
+        return run;
+    }
+    // Put the line, headline and label into a card already on the page.
+    function redraw(key) {
+        const d = _drawn.get(key);
+        if (!d) return;
+        document.querySelectorAll(`.home-game-card--strata[data-game-key="${CSS.escape(key)}"]`).forEach(card => {
+            const parts = Scorebug.cardParts(d.m, d.opts);
+            const flow = card.querySelector('.hgc-flow'), head = card.querySelector('.hgc-head');
+            if (flow) flow.outerHTML = parts.flow;
+            if (head) head.outerHTML = parts.headHtml;
+            card.setAttribute('aria-label', parts.label);
+            [...card.querySelectorAll('.hgc-row')].forEach((r, i) => r.style.setProperty('--sweep', parts.pair[i ? 'home' : 'away'].fill));
+        });
+    }
+    let _io = null;
+    // Only cards near the screen cost a request.
+    function watchFlow(grid) {
+        if (_io) _io.disconnect();
+        const go = key => { const d = _drawn.get(key); if (d) loadPoints(d.m).then(() => redraw(key)); };
+        const cards = [...grid.querySelectorAll('.home-game-card--strata')].filter(c => c.querySelector('.hgc-flow'));
+        if (typeof IntersectionObserver === 'undefined') { cards.forEach(c => go(c.dataset.gameKey)); return; }
+        _io = new IntersectionObserver((seen, io) => seen.forEach(e => {
+            if (e.isIntersecting) { io.unobserve(e.target); go(e.target.dataset.gameKey); }
+        }), { rootMargin: '200px' });
+        cards.forEach(c => _io.observe(c));
+    }
+    // Mouse over a line: the score at that moment, in the card's footer.
+    let _reading = null;
+    function readFlow(e) {
+        const flow = e.pointerType === 'mouse' && e.target.closest ? e.target.closest('.home-game-card .hgc-flow') : null;
+        if (_reading && _reading !== flow) {
+            const out = _reading.closest('.home-game-card')?.querySelector('.hgc-read');
+            if (out) out.textContent = '';
+            _reading.querySelector('.hgc-flow-cursor')?.remove();
+        }
+        _reading = flow;
+        if (!flow) return;
+        const card = flow.closest('.home-game-card'), plot = flow.querySelector('.hgc-flow-plot');
+        const d = _drawn.get(card.dataset.gameKey), box = plot.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (e.clientX - box.left) / box.width));
+        const text = d ? GameStrata.readAt(d.m, pointsOf(d.m), x) : '';
+        if (!text) return;
+        let cur = plot.querySelector('.hgc-flow-cursor');
+        if (!cur) { cur = document.createElement('i'); cur.className = 'hgc-flow-cursor'; plot.appendChild(cur); }
+        cur.style.left = x * 100 + '%';
+        card.querySelector('.hgc-read').textContent = text;
     }
 
     // ── Sport switcher ───────────────────────────────────────
@@ -299,32 +386,28 @@ const GameDay = (() => {
         });
     }
 
-    // The game card as a 600x315 image: both teams, the headline, the core.
-    function gameCard(m) {
+    // The game card as a 600x315 image: both teams, the lead line, the headline.
+    function gameCard(m, pts) {
         const el = document.createElement('div');
         el.className = 'shc-card gd-card';
-        const pair = GameStrata.colors(m), head = GameStrata.headline(m), layers = GameStrata.layers(m);
-        const row = (s, k) => {
-            const won = m.status === 'final' && s.winner;
-            const lost = m.status === 'final' && !s.winner && (m.away.winner || m.home.winner);
-            return `<div class="gd-card-row${lost ? ' gd-card-row--lost' : ''}"${won ? ` style="background:${pair[k].fill};color:${pair[k].ink}"` : ''}>
+        const head = GameStrata.headline(m, { points: pts });
+        const row = s => `<div class="gd-card-row${m.status === 'final' && !s.winner && (m.away.winner || m.home.winner) ? ' gd-card-row--lost' : ''}">
                 ${s.logo ? `<span class="gd-card-logo"><img src="${esc(s.logo)}" crossorigin="anonymous" alt=""></span>` : ''}
                 <span class="gd-card-name">${s.rank ? `<small>${esc(s.rank)}</small> ` : ''}${esc(s.short || s.name)}</span><span class="gd-card-score">${esc(s.score ?? 0)}</span></div>`;
-        };
-        el.innerHTML = `<div class="gd-card-main">${row(m.away, 'away')}${row(m.home, 'home')}
-                <div class="gd-card-head">${esc(head ? head.text : m.pillLabel)}</div>
-                <div class="gd-card-foot">${head ? `${esc(m.pillLabel)} · ` : ''}SportStrata · ${esc(typeof SITE_DOMAIN !== 'undefined' ? SITE_DOMAIN : location.hostname)}</div></div>
-            ${layers.length ? `<div class="gd-card-core">${layers.map(l => {
-                const c = l.side === 'away' || l.side === 'home' ? pair[l.side] : null;
-                return `<span class="${c ? '' : 'gd-card-blank'}" style="flex-grow:${l.total || (l.side === 'todo' ? 10 : 0.5)}${c ? `;background:${c.fill};color:${c.ink}` : ''}">${l.total > 5 || l.side === 'todo' ? l.label : ''}</span>`;
-            }).join('')}</div>` : ''}`;
+        // The card is always dark, whatever the site's theme.
+        el.innerHTML = `${row(m.away)}${Scorebug.flowHtml(m, pts, GameStrata.colors(m, '#0f182a'))}${row(m.home)}
+            <div class="gd-card-head">${esc(head ? head.text : m.pillLabel)}</div>
+            <div class="gd-card-foot">${head ? `${esc(m.pillLabel)} · ` : ''}SportStrata · ${esc(typeof SITE_DOMAIN !== 'undefined' ? SITE_DOMAIN : location.hostname)}</div>`;
         return el;
     }
-    function shareGame(btn) {
-        if (!_game) return;
+    async function shareGame(btn) {
+        if (!_game || btn.disabled) return;
         const m = _game.m;
+        btn.disabled = true;
+        await loadPoints(m);
+        btn.disabled = false;
         const line = `${m.away.abbr} ${m.away.score ?? 0}, ${m.home.abbr} ${m.home.score ?? 0}`;
-        shareCardElement({ cardEl: gameCard(m), fileName: `${m.away.abbr}-${m.home.abbr}-sportstrata.png`.toLowerCase(), title: line, text: `${line} (${m.pillLabel})`, btn });
+        shareCardElement({ cardEl: gameCard(m, pointsOf(m) ?? null), fileName: `${m.away.abbr}-${m.home.abbr}-sportstrata.png`.toLowerCase(), title: line, text: `${line} (${m.pillLabel})`, btn });
     }
 
     // ── Follow stars take the team's color ───────────────────
@@ -341,6 +424,8 @@ const GameDay = (() => {
         const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg-surface').trim();
         return [c && c.primary, c && c.secondary].find(x => /^#[0-9a-f]{6}$/i.test(x || '') && _contrastRatio(x, bg) >= 3) || '';
     }
+    // Theme change: team colors are picked against the card, so pick again.
+    function retheme() { tintStars(); _drawn.forEach((_, key) => redraw(key)); }
     function tintStars(root) {
         (root || document).querySelectorAll('.auth-follow-star--active[data-follow-type="team"]').forEach(s => {
             const c = starColor(s.dataset.followSport, s.dataset.followId);
@@ -454,11 +539,12 @@ const GameDay = (() => {
             queued = true;
             requestAnimationFrame(() => { queued = false; strip(); });
         }, { passive: true });
+        document.addEventListener('pointermove', readFlow, { passive: true });
         window.addEventListener('ss:follow-changed', () => tintStars());
         initSwipe();
     }
 
-    return { init, land, notes, slidePill, brand, slideRows, fromEspn, show, leave, previewShare, shareGame, gameCard, starColor, tintStars, scoreboard,
+    return { init, land, pointsOf, retheme, notes, slidePill, brand, slideRows, fromEspn, show, leave, previewShare, shareGame, gameCard, starColor, tintStars, scoreboard,
         _pure: { cardEvents, sportNote, tabTitle, searchHint, swipeDir, boardGames }, searchHint };
 })();
 if (typeof window !== 'undefined') window.GameDay = GameDay;

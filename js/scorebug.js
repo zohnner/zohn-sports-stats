@@ -89,7 +89,8 @@
         const primary = own || hex(t && t.color);
         return {
             short: (t && t.short) || '', record: (t && t.record) || '',
-            colors: primary ? { primary, secondary: hex(t && t.altColor) } : null,
+            // espn: a third choice when the tuned primary is too pale for the theme (Packers gold on white).
+            colors: primary ? { primary, secondary: hex(t && t.altColor), espn: hex(t && t.color) } : null,
         };
     }
 
@@ -195,7 +196,7 @@
             startShort: up.startShort,
             hasScore: isLive || isFinal,
             home: mk(g.homeTeam), away: mk(g.awayTeam),
-            liveHtml: '', matchHtml, ariaExtra: '', periods: g.linescores || null,
+            liveHtml: '', matchHtml, ariaExtra: '', periods: g.linescores || null, clockText: g.statusText || '',
         };
     }
     function normalizeNFLGame(g) { return _normalizeFootball(g, 'nfl'); }
@@ -232,7 +233,7 @@
             startShort: up.startShort,
             hasScore: isLive || isFinal,
             home: mk(g.homeTeam), away: mk(g.awayTeam),
-            liveHtml: '', matchHtml: '', ariaExtra: '', periods: g.linescores || null,
+            liveHtml: '', matchHtml: '', ariaExtra: '', periods: g.linescores || null, clockText: g.statusText || '',
         };
     }
     function normalizeNBAGame(g) { return _normalizeBasketball(g, 'nba'); }
@@ -287,21 +288,39 @@
             + `</div>`;
     }
 
-    // ── Core sample (D-251): one layer per period, drawn bottom to top ──
-    function coreHtml(m, pair) {
-        const layers = GameStrata.layers(m);
-        if (!layers.length) return '';
-        const played = layers.filter(l => l.side !== 'todo');
-        const all = played.reduce((n, l) => n + l.total, 0);
-        const todoSize = played.length && all ? all / played.length : 1;
-        return `<div class="hgc-core" aria-hidden="true">${layers.map(l => {
-            if (l.side === 'todo') return `<span class="hgc-layer hgc-layer--todo" style="flex-grow:${todoSize}">${l.label}</span>`;
-            const fill = l.side === 'tie' ? '' : `;--lf:${esc(pair[l.side].fill)};--li:${pair[l.side].ink}`;
-            const tip = `${l.label}: ${m.away.abbr} ${l.away}, ${m.home.abbr} ${l.home}`;
-            // A layer too thin for its label goes without one.
-            const label = all && l.total / Math.max(all, todoSize * layers.length) > 0.1 ? l.label : '';
-            return `<span class="hgc-layer${l.side === 'tie' ? ' hgc-layer--tie' : ''}" style="flex-grow:${l.total || 0.01}${fill}" title="${esc(tip)}">${label}</span>`;
-        }).join('')}</div>`;
+    // ── Lead line (D-253) ──
+    // Who was ahead and by how much, start to finish, drawn between the two
+    // team rows: up toward the away row when they lead, down toward home.
+    // Plain percentages, so one string works at any width and on the share card.
+    function flowHtml(m, pts, pair) {
+        const l = GameStrata.line(m, pts);
+        const at = (x, y) => `left:${x}%;top:${y}%`;
+        return `<div class="hgc-flow" aria-hidden="true"><i class="hgc-flow-mid"></i><div class="hgc-flow-plot">${l ? `
+            ${l.ticks.map(x => `<i class="hgc-flow-tick" style="left:${x}%"></i>`).join('')}
+            <svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="${l.away}" fill="${esc(pair.away.fill)}"/><path d="${l.home}" fill="${esc(pair.home.fill)}"/></svg>
+            <i class="hgc-dot" style="${at(l.dot.x, l.dot.y)}${l.dot.side === 'tie' ? '' : `;background:${esc(pair[l.dot.side].fill)}`}"></i>
+            ${l.peak ? `<span class="hgc-flow-peak hgc-flow-peak--${l.peak.side}" style="left:clamp(var(--space-1), ${l.peak.x}%, calc(100% - 26px))">+${l.peak.lead}</span>` : ''}` : ''}
+        </div></div>`;
+    }
+    // The parts of a strata card that depend on the game's scoring points, so
+    // GameDay can swap them in when the points arrive.
+    function cardParts(m, opts) {
+        const flows = GameStrata.has(m.sport) && m.status !== 'upcoming';
+        const pts = flows && opts.pointsOf ? opts.pointsOf(m, opts) : null;
+        const pair = GameStrata.colors(m);
+        const head = GameStrata.headline(m, { slateHigh: opts.slateHigh, points: pts });
+        return {
+            pair, head, flow: flows ? flowHtml(m, pts, pair) : '',
+            // A final holds the headline's height before its points load.
+            headHtml: head ? `<div class="hgc-head"><button type="button" class="hgc-headline" aria-expanded="false" onclick="event.stopPropagation();Scorebug.toggleRule(this)" onkeydown="event.stopPropagation()">
+                    ${esc(head.text).replace(/(\d)-(?=\d)/g, '$1\u2060-\u2060')}<span class="hgc-rule">${esc(head.rule)}</span>
+                </button></div>` : flows && m.status === 'final' ? '<div class="hgc-head"></div>' : '',
+            label: cardLabel(m, head),
+        };
+    }
+    function cardLabel(m, head) {
+        const side = s => `${s.rank ? `No. ${s.rank} ` : ''}${s.name}${m.hasScore ? ` ${s.score ?? 0}` : ''}`;
+        return `${side(m.away)} at ${side(m.home)}, ${m.pillLabel}${m.ariaExtra}${head ? `. ${head.text}` : ''}`;
     }
     // Headline tap: show the rule that produced it, without opening the game.
     function toggleRule(btn) {
@@ -311,31 +330,23 @@
     // ── Builder: grid/landing score card (reproduces the .home-game-card anatomy) ──
     function renderScoreCard(m, opts) {
         opts = opts || {};
-        // opts.strata (home grid): winner's row in team color, core sample, headline.
+        // opts.strata (home grid): lead line and headline. opts.pointsOf(m, opts)
+        // supplies the game's scoring points (GameDay.pointsOf).
         const strata = !!opts.strata && typeof GameStrata !== 'undefined';
-        const pair = strata ? GameStrata.colors(m) : null;
-        const head = strata ? GameStrata.headline(m, { slateHigh: opts.slateHigh }) : null;
-        const core = strata ? coreHtml(m, pair) : '';
+        const parts = strata ? cardParts(m, opts) : null;
         const star = typeof opts.favStar === 'function' ? opts.favStar : () => '';
         const fmt = n => m.hasScore ? (n ?? 0) : '';
-        const ariaScore = n => m.hasScore ? ` ${n ?? 0}` : '';
-        const ariaRank = s => s.rank ? `No. ${s.rank} ` : '';
         const glyph = _leagueGlyph(m.sport);
         // opts.go: a view to open on click, for grids that have no click wiring of their own.
         const go = opts.go ? esc(opts.go) : '';
         const goAttrs = go ? ` onclick="navigateWithTransition('${go}')" onkeydown="if(event.key==='Enter')navigateWithTransition('${go}')"` : '';
-        const won = s => strata && m.status === 'final' && s.winner;
         // --sweep: the color GameDay.land sends across the row when this team scores.
-        const rowStyle = s => {
-            if (!strata) return '';
-            const c = pair[s === m.away ? 'away' : 'home'];
-            return ` style="--sweep:${esc(c.fill)}${won(s) ? `;--lf:${esc(c.fill)};--li:${c.ink}` : ''}"`;
-        };
+        const rowStyle = s => strata ? ` style="--sweep:${esc(parts.pair[s === m.away ? 'away' : 'home'].fill)}"` : '';
         const abbrHtml = s => strata
             ? `<span class="hgc-name">${esc(s.short || s.abbr)}</span>${s.record ? `<span class="hgc-record">${esc(s.record)}</span>` : ''}`
             : esc(s.abbr);
         const row = (s) => `
-                <div class="hgc-row${won(s) ? ' hgc-row--won' : ''}"${rowStyle(s)}>
+                <div class="hgc-row${strata && s.winner ? ' hgc-row--won' : ''}"${rowStyle(s)}>
                     ${s.logo ? `<img class="hgc-team-logo${s.darkSafe ? ' hgc-team-logo--chip' : ''}" src="${esc(s.logo)}" alt="${esc(s.abbr)}" data-hide-on-error>` : `<span class="hgc-logo-ph"></span>`}
                     <span class="hgc-abbr${s.winner ? ' hgc-abbr--win' : ''}" title="${esc(s.name)}">${s.rank ? `<span class="hgc-rank">${esc(s.rank)}</span>` : ''}${abbrHtml(s)}</span>
                     <span class="hgc-score${s.winner ? ' hgc-score--win' : ''}">${fmt(s.score)}</span>
@@ -349,27 +360,24 @@
         // rendered grid afterward, same wiring the landing pages already use.
         const weatherHtml = (opts.showWeather && (m.sport === 'nfl' || m.sport === 'ncaaf') && m.home.abbr)
             ? `<span class="game-weather" data-${m.sport}-weather-team="${esc(m.home.abbr)}"></span>` : '';
-        const headHtml = head ? `
-                <button type="button" class="hgc-headline" aria-expanded="false" onclick="event.stopPropagation();Scorebug.toggleRule(this)" onkeydown="event.stopPropagation()">
-                    ${esc(head.text).replace(/(\d)-(?=\d)/g, '$1\u2060-\u2060')}<span class="hgc-rule">${esc(head.rule)}</span>
-                </button>` : '';
         return `
-            <div class="home-game-card${m.status === 'live' ? ' home-game-card--live' : ''}${strata ? ' home-game-card--strata' : ''}${core ? ' home-game-card--cored' : ''}" data-game-key="${esc(m.key)}" data-game-status="${m.pillCls}" role="button" tabindex="0"${goAttrs}
-                 aria-label="${ariaRank(m.away)}${esc(m.away.name)}${ariaScore(m.away.score)} at ${ariaRank(m.home)}${esc(m.home.name)}${ariaScore(m.home.score)}, ${esc(m.pillLabel)}${esc(m.ariaExtra)}${head ? `. ${esc(head.text)}` : ''}"
+            <div class="home-game-card${m.status === 'live' ? ' home-game-card--live' : ''}${strata ? ' home-game-card--strata' : ''}" data-game-key="${esc(m.key)}" data-game-status="${m.pillCls}" role="button" tabindex="0"${goAttrs}
+                 aria-label="${esc(parts ? parts.label : cardLabel(m, null))}"
                  style="--hgc-team-color:${esc(m.home.color)}">
                 ${row(m.away)}
+                ${parts ? parts.flow : ''}
                 ${row(m.home)}
                 ${m.liveHtml}
                 ${wpRow(m)}
-                ${headHtml}
+                ${parts ? parts.headHtml : ''}
                 ${m.matchHtml}
                 <div class="hgc-card-footer">
                     ${glyph ? `<span class="hgc-glyph" aria-hidden="true">${_iconSvg(glyph)}</span>` : ''}
                     <span class="hgc-pill hgc-pill--${m.pillCls}">${esc(m.pillLabel)}</span>
                     ${opts.badge || ''}
                     ${weatherHtml}
+                    ${strata ? '<span class="hgc-read" aria-hidden="true"></span>' : ''}
                 </div>
-                ${core}
             </div>`;
     }
 
@@ -436,6 +444,6 @@
     global.Scorebug = {
         normalizeMLBGame, normalizeNFLGame, normalizeNCAAFGame,
         normalizeNBAGame, normalizeNCAABGame, normalizeWNBAGame,
-        renderScoreCard, renderTickerItem, fillTicker, startLabel, upcomingLabels, tickerGames, wpRow, toggleRule,
+        renderScoreCard, renderTickerItem, fillTicker, startLabel, upcomingLabels, tickerGames, wpRow, toggleRule, flowHtml, cardParts,
     };
 })(typeof window !== 'undefined' ? window : globalThis);
