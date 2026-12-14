@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T17:00:56.926Z",
+  "ranAt": "2026-12-14T17:31:02.415Z",
   "dryRun": false,
-  "itemCount": 653,
+  "itemCount": 651,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|trade|2026-12-14",
-      "firedAt": "2026-12-14T17:00:56.926Z",
+      "id": "josh-allen|remarks|2026-12-14",
+      "firedAt": "2026-12-14T17:31:02.415Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
-        "kind": "team",
+        "name": "Josh Allen",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "GB",
+        "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
+      "event": "remarks",
+      "headline": "Dan Orlovsky blasts Josh Allen critics after Bills star’s 5-TD performance vs. Packers - The Big Lead",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,86 +194,35 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T16:31:39.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-14T17:02:00.000Z",
+      "score": 28,
       "showUploads": [
         {
-          "show": "The Dan Patrick Show",
-          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
-          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
+          "show": "The Rich Eisen Show",
+          "title": "A Wild, Wild, WILD NFL Week 14!!! | Overreaction Monday w/ Rich Eisen & Chris Brockman",
+          "url": "https://www.youtube.com/watch?v=BaQrGWAPIH0",
           "fullShow": false,
-          "namesEntity": true
+          "namesEntity": false
         }
       ],
       "sources": [
         {
           "family": "shows",
-          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
-          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
-          "at": "2026-12-14T16:31:39.000Z"
+          "title": "A Wild, Wild, WILD NFL Week 14!!! | Overreaction Monday w/ Rich Eisen & Chris Brockman",
+          "url": "https://www.youtube.com/watch?v=BaQrGWAPIH0",
+          "at": "2026-12-14T17:02:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
-          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcnREV09TUW9IdkZoUnB2cVBRdElLVDJrVEVUOXZ1R3N6M3JrMC1yZUduZmpqTks1SFVGMVdWTG56dlpLbXc0bFJnY19SOVRQaFk5T3lmYmhMQXVnMnNoUzF3aVlWSG9EWjVaMFdXMElZOWtEOVB4VU11N0p1OWE5a29VNG9LS1VsZ3VDMERCUi1zQXduUFVmd1VhWXBuRGxnenhueEZ6Q0lkMFVHMVBoZ1hBWmxUUVlQVHRpVUlOaGJJTHluVzhjc2NJY3ZDZkpubWVERHlpMXkwUlY0MUp6OFN0a3AtZlIxNkgzblYxNE1kTVpXSVFQcXVR0gH_AUFVX3lxTE56ZTQ3RWs0WXdxdnRSeEhMcWptek9uLXozbzROSEh2a0JhbE1PN1dWdC1hUTlFVXNFYVpDaXNnMmJkYWJWWm4wdEpiUlpRc2NwdkhnN3pQWklHazhNSm1CT2tVaURQTVlwOW9ZblVEZlhjRVprZmlGWDMwNnBPTXE3WnVHaktOaHdJYXQtUkFxRkp2SFhHT3BhX0NCbW5lNXlHcmJFVmZJakRsOVR2bHZNNjhpdmp4WFBkNk01NlVSQTJwZGpBT0Ita0FXQjV6S1plZVBkVndzY1lPakRTWUhjQm9QcVNlYlNjelpHUGxqTlZXdHFzN2E4Q0VjRmJCTQ?oc=5",
-          "at": "2026-12-14T16:41:00.000Z"
+          "title": "Dan Orlovsky blasts Josh Allen critics after Bills star’s 5-TD performance vs. Packers - The Big Lead",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQOUl1Z3VwZHM0NW1aUDVIMHVyY1hZTVo0cVNlZEJhbnFONERQcS13QkJ6aU15dDFSdlFSSE83UFZnRE9QQ3ZSNGp1Nk50ejhaVmxTUDhCcU1abGRnWDVORzBqMGJCbW9SaHZBcHdObjR3el9kN3p3amwxX2RVTUFtZ3FyVzVhVmROM1dsczVn?oc=5",
+          "at": "2026-12-14T17:28:01.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers trade",
-        "Green Bay Packers locker room"
-      ]
-    },
-    {
-      "id": "buffalo-bills|trade|2026-12-14",
-      "firedAt": "2026-12-14T17:00:56.926Z",
-      "update": false,
-      "entity": {
-        "name": "Buffalo Bills",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "BUF",
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T16:31:39.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Dan Patrick Show",
-          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
-          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
-      "sources": [
-        {
-          "family": "shows",
-          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
-          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
-          "at": "2026-12-14T16:31:39.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
-          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcnREV09TUW9IdkZoUnB2cVBRdElLVDJrVEVUOXZ1R3N6M3JrMC1yZUduZmpqTks1SFVGMVdWTG56dlpLbXc0bFJnY19SOVRQaFk5T3lmYmhMQXVnMnNoUzF3aVlWSG9EWjVaMFdXMElZOWtEOVB4VU11N0p1OWE5a29VNG9LS1VsZ3VDMERCUi1zQXduUFVmd1VhWXBuRGxnenhueEZ6Q0lkMFVHMVBoZ1hBWmxUUVlQVHRpVUlOaGJJTHluVzhjc2NJY3ZDZkpubWVERHlpMXkwUlY0MUp6OFN0a3AtZlIxNkgzblYxNE1kTVpXSVFQcXVR0gH_AUFVX3lxTE56ZTQ3RWs0WXdxdnRSeEhMcWptek9uLXozbzROSEh2a0JhbE1PN1dWdC1hUTlFVXNFYVpDaXNnMmJkYWJWWm4wdEpiUlpRc2NwdkhnN3pQWklHazhNSm1CT2tVaURQTVlwOW9ZblVEZlhjRVprZmlGWDMwNnBPTXE3WnVHaktOaHdJYXQtUkFxRkp2SFhHT3BhX0NCbW5lNXlHcmJFVmZJakRsOVR2bHZNNjhpdmp4WFBkNk01NlVSQTJwZGpBT0Ita0FXQjV6S1plZVBkVndzY1lPakRTWUhjQm9QcVNlYlNjelpHUGxqTlZXdHFzN2E4Q0VjRmJCTQ?oc=5",
-          "at": "2026-12-14T16:41:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills trade",
-        "Buffalo Bills locker room"
+        "Josh Allen press conference",
+        "Josh Allen remarks",
+        "Josh Allen locker room"
       ]
     }
   ]
