@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T13:50:56.885Z",
+  "ranAt": "2026-12-14T14:10:54.694Z",
   "dryRun": false,
-  "itemCount": 618,
+  "itemCount": 629,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "justin-herbert|fired|2026-12-14",
-      "firedAt": "2026-12-14T13:50:56.885Z",
+      "id": "minnesota-vikings|injury|2026-12-14",
+      "firedAt": "2026-12-14T14:10:54.694Z",
       "update": false,
       "entity": {
-        "name": "Justin Herbert",
-        "kind": "qb",
+        "name": "Minnesota Vikings",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "MIN",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "NFL news, live updates: 49ers clinch NFC West, first playoff spot with win over Rams; Justin Herbert rebounds with 4 TD game after Mike McDaniel fired - Yahoo Sports",
+      "event": "injury",
+      "headline": "Caleb Lomu to miss time with knee injury, per report",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T13:42:02.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-14T13:50:01.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "NFL news, live updates: 49ers clinch NFC West, first playoff spot with win over Rams; Justin Herbert rebounds with 4 TD game after Mike McDaniel fired - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQOHEtVUM1WmlNMFpFQ3hwNHJzQV8zd3RJS283U1VDNlpmYkRLTGZ5clBVX094QXNwVUE1a1FuM0Z4SFNlVnJlaUZ2R1hPTHo0dVVsY2NNdUcyNjd5Y0xKdnZ4RDBQNVRSZ0owVWNlR0JMOGVFNUc1WXFwQjRZQXBZcTFCTk1yU28?oc=5",
-          "at": "2026-12-14T13:42:02.000Z"
+          "family": "yahoo",
+          "title": "Caleb Lomu to miss time with knee injury, per report",
+          "url": "https://sports.yahoo.com/nfl/articles/caleb-lomu-miss-time-knee-135001710.html",
+          "at": "2026-12-14T13:50:01.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "NFL news, live updates: 49ers clinch NFC West, first playoff spot with win over Rams; Justin Herbert rebounds with 4 TD game after Mike McDaniel fired",
-          "url": "https://sports.yahoo.com/nfl/live/nfl-news-injury-updates-week-14-134202599.html",
-          "at": "2026-12-14T13:42:02.000Z"
+          "family": "google_news",
+          "title": "JJ McCarthy says ‘I love Sam Darnold’ despite what happened with the Minnesota Vikings - HITC",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZ1Y4Y3l4UTNtUVpmMjZBUm1jVFJyeTZMdnlRX1I2Q2pxRU1MNVlHUllLZjJpSWVzWi14RjB4YzZhMXpTc0RMdE9ncGdsUUJTdXpZZG5QVDdKRjM5MGhxeUpUMXhrMHg5cXNIMXJrQ0dLMDRad3ZVV1dWdmFlc2I1ZUJlNm5Kc0UwdjQxcHJZZzRCS2dETkVnSktxQXl6T18xZVhGU3RfZTRMSXVt?oc=5",
+          "at": "2026-12-14T14:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Justin Herbert press conference",
-        "Justin Herbert fired",
-        "Justin Herbert locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings injury",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
