@@ -402,3 +402,41 @@ test('item 9: ATS picks blocked until frozen, straight-up allowed', async () => 
 	}, kickoff - 5 * 86400e3);
 	assert.equal(ok.status, 200);
 });
+
+test('item 12: removal keeps picks, regenerates code, blocks old code', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedUser(db, 'bob');
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const joined = await api.joinLeague(db, 'bob', { inviteCode: 'CODE1234', displayName: 'Bob' });
+	assert.equal(joined.status, 201);
+	seedGame(db, { id: 'g1', status: 'final', homeScore: 27, awayScore: 20 });
+	seedPick(db, 'league1', 'bob', 'g1', 'home', 10, 'win', 10);
+
+	const asAnn = await api.getMembership(db, 'league1', 'ann');
+	const asBob = await api.getMembership(db, 'league1', 'bob');
+	// Non-commissioner cannot remove; commissioner cannot remove self.
+	assert.equal((await api.removeMember(db, asBob, 'bob', 'ann')).status, 403);
+	assert.equal((await api.removeMember(db, asAnn, 'ann', 'ann')).body.error,
+		'commissioner_cannot_remove_self');
+
+	const removed = await api.removeMember(db, asAnn, 'ann', 'bob', 2000);
+	assert.equal(removed.status, 200);
+	assert.notEqual(removed.body.inviteCode, 'CODE1234');
+	// Picks and audit survive; membership/standings no longer include Bob.
+	assert.equal(db._sqlite.prepare('SELECT COUNT(*) AS n FROM picks').get().n, 1);
+	assert.equal(db._sqlite.prepare(
+		"SELECT COUNT(*) AS n FROM pick_audit WHERE action = 'member_removed'").get().n, 1);
+	assert.equal(await api.getMembership(db, 'league1', 'bob'), null);
+	const standings = await api.getStandings(db, 'league1', { season: 2026 });
+	assert.deepEqual(standings.map((row) => row.userId), ['ann']);
+	// Old code is dead; new code rejoins with picks intact.
+	assert.equal((await api.joinLeague(db, 'bob', { inviteCode: 'CODE1234', displayName: 'Bob' })).status, 404);
+	const rejoined = await api.joinLeague(db, 'bob', {
+		inviteCode: removed.body.inviteCode, displayName: 'Bob',
+	});
+	assert.equal(rejoined.status, 201);
+	const standings2 = await api.getStandings(db, 'league1', { season: 2026 });
+	assert.equal(standings2.find((row) => row.userId === 'bob').points, 10);
+});

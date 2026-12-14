@@ -37,7 +37,7 @@ export async function onRequestGet(context) {
 				ORDER BY l.created_at ASC
 			`).bind(uid, uid, uid).all(),
 			db.prepare(`
-				SELECT league_id, display_name, role, tiebreaker_total, joined_at
+				SELECT league_id, display_name, role, tiebreaker_total, joined_at, removed_at
 				FROM league_members WHERE user_id = ? ORDER BY joined_at ASC
 			`).bind(uid).all(),
 			db.prepare(`

@@ -60,6 +60,9 @@ function _plErrorText(error) {
         playoffs_only: 'This is a playoffs-only league, so regular-season picks are not accepted.',
         invalid_season: 'Leagues can only be created for the current season.',
         spread_not_frozen: 'Lines freeze Wednesday at noon ET. ATS picks open once the line is frozen.',
+        commissioner_only: 'Only the commissioner can remove members.',
+        commissioner_cannot_remove_self: 'The commissioner cannot remove themselves.',
+        member_not_found: 'That member is no longer in the league.',
         invalid_tiebreaker: 'Tiebreaker must be a whole number from 0 to 200.',
         tiebreaker_locked: 'The Super Bowl has kicked off, so tiebreaker guesses are locked.',
     };
@@ -410,8 +413,16 @@ function _plRenderLeague(message) {
         ${_plVisiblePicksHtml()}
         <section class="pl-panel"><h3>Members</h3><ul class="pl-members">
             ${_pl.members.map((member) => '<li>' + _escHtml(member.displayName) +
-                ' <span class="pl-muted">' + _escHtml(member.role) + '</span></li>').join('')}
-        </ul></section>`);
+                ' <span class="pl-muted">' + _escHtml(member.role) + '</span>' +
+                (league.role === 'commissioner' && member.role !== 'commissioner'
+                    ? ' <button type="button" class="pl-remove" data-remove-member="' +
+                      _escHtml(member.userId) + '" data-remove-name="' + _escHtml(member.displayName) +
+                      '">Remove</button>'
+                    : '') +
+                '</li>').join('')}
+        </ul>
+        ${league.role === 'commissioner' ? '<p class="pl-muted">Removing a member keeps their picks on record and generates a new invite code.</p>' : ''}
+        </section>`);
 
     document.getElementById('plBack')?.addEventListener('click', loadNFLLeagues);
     document.getElementById('plWeekForm')?.addEventListener('submit', _plLoadWeek);
@@ -426,6 +437,9 @@ function _plRenderLeague(message) {
     });
     document.getElementById('plSavePicks')?.addEventListener('click', _plSavePicks);
     document.getElementById('plSaveTiebreaker')?.addEventListener('click', _plSaveTiebreaker);
+    document.querySelectorAll('[data-remove-member]').forEach((el) => {
+        el.addEventListener('click', () => _plRemoveMember(el.dataset.removeMember, el.dataset.removeName));
+    });
 }
 
 function _plTiebreakerHtml(week) {
@@ -533,6 +547,26 @@ async function _plSaveTiebreaker() {
     } catch (error) {
         if (status) status.textContent = _plErrorText(error);
         if (window.Logger) Logger.warn('tiebreaker save failed', error, 'NFL');
+    } finally {
+        _pl.busy = false;
+    }
+}
+
+async function _plRemoveMember(userId, displayName) {
+    if (_pl.busy) return;
+    if (!window.confirm('Remove ' + displayName + ' from the league? Their picks stay on record and a new invite code is generated.')) return;
+    _pl.busy = true;
+    try {
+        const data = await _plApi(
+            '/api/leagues/' + encodeURIComponent(_pl.league.id) +
+            '/members/' + encodeURIComponent(userId),
+            { method: 'DELETE' },
+        );
+        await _plOpenLeague(_pl.league.id,
+            displayName + ' removed. New invite code: ' + data.inviteCode);
+    } catch (error) {
+        window.alert(_plErrorText(error));
+        if (window.Logger) Logger.warn('member removal failed', error, 'NFL');
     } finally {
         _pl.busy = false;
     }

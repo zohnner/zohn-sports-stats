@@ -7,9 +7,9 @@ export async function onRequestGet(context) {
 	if (!session) return unauthorized();
 	const { results } = await context.env.USER_DB.prepare(`
 		SELECT l.*, m.display_name, m.role, m.joined_at,
-		       (SELECT COUNT(*) FROM league_members WHERE league_id = l.id) AS member_count
+		       (SELECT COUNT(*) FROM league_members WHERE league_id = l.id AND removed_at IS NULL) AS member_count
 		FROM leagues l
-		JOIN league_members m ON m.league_id = l.id AND m.user_id = ?
+		JOIN league_members m ON m.league_id = l.id AND m.user_id = ? AND m.removed_at IS NULL
 		ORDER BY l.created_at DESC
 	`).bind(session.user.id).all();
 	return Response.json({

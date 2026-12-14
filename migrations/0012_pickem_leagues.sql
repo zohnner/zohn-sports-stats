@@ -30,6 +30,10 @@ CREATE TABLE IF NOT EXISTS league_members (
     -- Super Bowl total-points tiebreaker guess (playoff pools); NULL = no guess.
     tiebreaker_total INTEGER CHECK (tiebreaker_total IS NULL OR (tiebreaker_total >= 0 AND tiebreaker_total <= 200)),
     joined_at    INTEGER NOT NULL,
+    -- Commissioner removal (review item 12): the row, picks and audit stay;
+    -- only active membership ends. Deleting the row would cascade picks.
+    removed_at   INTEGER,
+    removed_by   TEXT,
     PRIMARY KEY (league_id, user_id)
 );
 
@@ -97,7 +101,7 @@ CREATE TABLE IF NOT EXISTS pick_audit (
     -- NULL game_id only for tiebreaker-guess entries (the Super Bowl row may
     -- not exist in nflverse yet when the guess is made).
     game_id    TEXT REFERENCES pickem_games(id) ON DELETE CASCADE,
-    action     TEXT NOT NULL CHECK (action IN ('create', 'update', 'tiebreaker')),
+    action     TEXT NOT NULL CHECK (action IN ('create', 'update', 'tiebreaker', 'member_removed', 'member_rejoined')),
     old_value  TEXT,
     new_value  TEXT NOT NULL,
     at         INTEGER NOT NULL

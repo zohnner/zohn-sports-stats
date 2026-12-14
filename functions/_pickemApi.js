@@ -47,9 +47,10 @@ export function serializeLeague(row, membership = null) {
 export async function getMembership(db, leagueId, userId) {
 	return db.prepare(`
 		SELECT l.*, m.display_name, m.role, m.joined_at,
-		       (SELECT COUNT(*) FROM league_members WHERE league_id = l.id) AS member_count
+		       (SELECT COUNT(*) FROM league_members
+		         WHERE league_id = l.id AND removed_at IS NULL) AS member_count
 		FROM leagues l
-		JOIN league_members m ON m.league_id = l.id AND m.user_id = ?
+		JOIN league_members m ON m.league_id = l.id AND m.user_id = ? AND m.removed_at IS NULL
 		WHERE l.id = ?
 	`).bind(userId, leagueId).first();
 }
@@ -57,7 +58,7 @@ export async function getMembership(db, leagueId, userId) {
 export async function getMembers(db, leagueId) {
 	const { results } = await db.prepare(`
 		SELECT user_id, display_name, role, joined_at
-		FROM league_members WHERE league_id = ?
+		FROM league_members WHERE league_id = ? AND removed_at IS NULL
 		ORDER BY joined_at ASC, display_name ASC
 	`).bind(leagueId).all();
 	return (results || []).map((row) => ({
@@ -103,7 +104,7 @@ export async function getStandings(db, leagueId, { season, seasonType, week } = 
 		FROM league_members m
 		LEFT JOIN picks p ON p.league_id = m.league_id AND p.user_id = m.user_id
 		LEFT JOIN pickem_games g ON g.id = p.game_id ${gameFilter}
-		WHERE m.league_id = ?
+		WHERE m.league_id = ? AND m.removed_at IS NULL
 		GROUP BY m.user_id, m.display_name, m.role, m.tiebreaker_total
 	`).bind(...binds.slice(1), leagueId).all();
 	// The filter binds belong to the JOIN above; leagueId is the final WHERE bind.
@@ -207,6 +208,7 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 			       p.result, p.points, p.updated_at, g.kickoff_at
 			FROM picks p
 			JOIN league_members m ON m.league_id = p.league_id AND m.user_id = p.user_id
+			 AND m.removed_at IS NULL
 			JOIN pickem_games g ON g.id = p.game_id
 			WHERE p.league_id = ? AND p.game_id IN (${placeholders})
 			ORDER BY m.display_name ASC, g.kickoff_at ASC
@@ -239,7 +241,8 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 	`).bind(season).first();
 	const tiebreakerLocked = sbGame ? now >= sbGame.kickoff_at : false;
 	const { results: memberRows } = await db.prepare(`
-		SELECT user_id, display_name, tiebreaker_total FROM league_members WHERE league_id = ?
+		SELECT user_id, display_name, tiebreaker_total FROM league_members
+		WHERE league_id = ? AND removed_at IS NULL
 	`).bind(league.id).all();
 	const mine = (memberRows || []).find((row) => row.user_id === userId);
 	const tiebreaker = {
@@ -530,6 +533,100 @@ export async function createLeague(db, userId, body, now = Date.now()) {
 		}
 	}
 	return { status: 503, body: { error: 'invite_code_collision' } };
+}
+
+// POST /api/leagues/join logic. A removed member who is given the NEW
+// invite code by the commissioner rejoins with picks intact — that is the
+// undo path for an accidental removal. The old code stops working at
+// removal because the code is regenerated then.
+export async function joinLeague(db, userId, body, now = Date.now()) {
+	const fail = (status, error) => ({ status, body: { error } });
+	const inviteCode = String(body?.inviteCode || '').trim().toUpperCase();
+	if (!/^[A-Z0-9]{8}$/.test(inviteCode)) return fail(400, 'invalid_invite_code');
+	const league = await db.prepare(`
+		SELECT l.*, (SELECT COUNT(*) FROM league_members
+		              WHERE league_id = l.id AND removed_at IS NULL) AS member_count
+		FROM leagues l WHERE l.invite_code = ?
+	`).bind(inviteCode).first();
+	if (!league) return fail(404, 'league_not_found');
+	const existing = await db.prepare(`
+		SELECT display_name, role, removed_at FROM league_members
+		WHERE league_id = ? AND user_id = ?
+	`).bind(league.id, userId).first();
+	if (existing && existing.removed_at == null) {
+		return {
+			status: 200,
+			body: { league: serializeLeague(league, existing), alreadyMember: true },
+		};
+	}
+	const settings = parseLeagueSettings(league.settings);
+	if (Number(league.member_count) >= settings.maxMembers) return fail(409, 'league_full');
+	const displayName = cleanDisplayName(body?.displayName);
+	if (!displayName) return fail(400, 'display_name_required');
+	if (existing) {
+		await db.batch([
+			db.prepare(`
+				UPDATE league_members
+				SET removed_at = NULL, removed_by = NULL, display_name = ?, role = 'member'
+				WHERE league_id = ? AND user_id = ?
+			`).bind(displayName, league.id, userId),
+			db.prepare(`
+				INSERT INTO pick_audit (league_id, user_id, game_id, action, old_value, new_value, at)
+				VALUES (?, ?, NULL, 'member_rejoined', NULL, ?, ?)
+			`).bind(league.id, userId, JSON.stringify({ displayName }), now),
+		]);
+	} else {
+		await db.prepare(`
+			INSERT INTO league_members (league_id, user_id, display_name, role, joined_at)
+			VALUES (?, ?, ?, 'member', ?)
+		`).bind(league.id, userId, displayName, now).run();
+	}
+	league.member_count = Number(league.member_count) + 1;
+	return {
+		status: 201,
+		body: { league: serializeLeague(league, { role: 'member', display_name: displayName }) },
+	};
+}
+
+// DELETE /api/leagues/:id/members/:userId logic (review item 12).
+// Commissioner-only, enforced here on the server. The membership row,
+// picks and audit rows are kept (removed_at stamp); the invite code is
+// regenerated in the same batch so the removed member cannot walk back
+// in with the code they joined with.
+export async function removeMember(db, league, actorId, targetUserId, now = Date.now()) {
+	const fail = (status, error) => ({ status, body: { error } });
+	if (league.role !== 'commissioner') return fail(403, 'commissioner_only');
+	if (targetUserId === actorId) return fail(400, 'commissioner_cannot_remove_self');
+	const target = await db.prepare(`
+		SELECT display_name, role FROM league_members
+		WHERE league_id = ? AND user_id = ? AND removed_at IS NULL
+	`).bind(league.id, targetUserId).first();
+	if (!target) return fail(404, 'member_not_found');
+	for (let attempt = 0; attempt < 5; attempt += 1) {
+		const inviteCode = makeInviteCode();
+		try {
+			await db.batch([
+				db.prepare(`
+					UPDATE league_members SET removed_at = ?, removed_by = ?
+					WHERE league_id = ? AND user_id = ?
+				`).bind(now, actorId, league.id, targetUserId),
+				db.prepare('UPDATE leagues SET invite_code = ? WHERE id = ?')
+					.bind(inviteCode, league.id),
+				db.prepare(`
+					INSERT INTO pick_audit (league_id, user_id, game_id, action, old_value, new_value, at)
+					VALUES (?, ?, NULL, 'member_removed', NULL, ?, ?)
+				`).bind(
+					league.id, actorId,
+					JSON.stringify({ removedUserId: targetUserId, displayName: target.display_name }),
+					now,
+				),
+			]);
+			return { status: 200, body: { ok: true, inviteCode } };
+		} catch (error) {
+			if (!/unique|constraint/i.test(String(error?.message || error)) || attempt === 4) throw error;
+		}
+	}
+	return fail(503, 'invite_code_collision');
 }
 
 // League display names are chosen by the member at create/join and are the
