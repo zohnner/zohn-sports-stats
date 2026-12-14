@@ -280,15 +280,19 @@ export async function gradeFinalGames(db, now = Date.now()) {
 
 async function readSyncSummary(db, season, now) {
 	const state = await db.prepare('SELECT * FROM pickem_sync_state WHERE id = 1').first();
+	// Only games that could make a sync due: live window or freeze due.
+	// Future scheduled games beyond that cannot change the decision, so
+	// they are not read on every cron run.
 	const { results: games } = await db.prepare(`
 		SELECT status, kickoff_at, season_type, round, spread_frozen_at, freeze_at FROM pickem_games
-		WHERE season = ? AND (status != 'final' OR kickoff_at >= ?)
-	`).bind(season, now - RECENT_FINAL_MS).all();
+		WHERE sport = 'nfl' AND season = ? AND status != 'final'
+		  AND (kickoff_at <= ? OR (spread_frozen_at IS NULL AND freeze_at <= ?))
+	`).bind(season, now + LIVE_WINDOW_BEFORE_MS, now).all();
 	const counts = await db.prepare(`
 		SELECT COUNT(*) AS total,
 		       SUM(CASE WHEN season_type = 2 AND status != 'final' THEN 1 ELSE 0 END) AS reg_open,
 		       SUM(CASE WHEN season_type = 3 THEN 1 ELSE 0 END) AS playoff_count
-		FROM pickem_games WHERE season = ?
+		FROM pickem_games WHERE sport = 'nfl' AND season = ?
 	`).bind(season).first();
 	return {
 		state,
