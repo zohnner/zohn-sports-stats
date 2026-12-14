@@ -68,6 +68,12 @@ CREATE TABLE IF NOT EXISTS picks (
     league_id  TEXT NOT NULL,
     user_id    TEXT NOT NULL,
     game_id    TEXT NOT NULL REFERENCES pickem_games(id) ON DELETE CASCADE,
+    -- Denormalized from pickem_games so confidence uniqueness within a week
+    -- is enforceable by a unique index at write time (concurrent submissions
+    -- cannot both store the same value; review item 2).
+    season     INTEGER NOT NULL,
+    season_type INTEGER NOT NULL,
+    week       INTEGER NOT NULL,
     selection  TEXT NOT NULL CHECK (selection IN ('home', 'away')),
     confidence INTEGER,
     created_at INTEGER NOT NULL,
@@ -98,4 +104,7 @@ CREATE INDEX IF NOT EXISTS idx_pickem_games_week ON pickem_games(sport, season, 
 CREATE INDEX IF NOT EXISTS idx_pickem_games_status ON pickem_games(status, kickoff_at);
 CREATE INDEX IF NOT EXISTS idx_picks_league_game ON picks(league_id, game_id);
 CREATE INDEX IF NOT EXISTS idx_picks_league_user ON picks(league_id, user_id);
+CREATE UNIQUE INDEX IF NOT EXISTS idx_picks_confidence_unique
+    ON picks(league_id, user_id, season, season_type, week, confidence)
+    WHERE confidence IS NOT NULL;
 CREATE INDEX IF NOT EXISTS idx_pick_audit_league_at ON pick_audit(league_id, at DESC);

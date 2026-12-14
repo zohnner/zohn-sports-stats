@@ -54,6 +54,8 @@ function _plErrorText(error) {
         pick_locked: 'One of those games has kicked off, so the sheet was not saved. Reload the week and try again.',
         invalid_confidence: 'Confidence values must be unique and inside this week\u2019s game count.',
         confidence_already_locked: 'A locked game already holds one of those confidence values. Reorder the unlocked games and save again.',
+        confidence_reserved_for_missed: 'A game you missed has locked, so the lowest confidence value is spent on it. Reorder and save again.',
+        confidence_conflict: 'That sheet conflicted with a save from another tab. Reload the week and try again.',
         display_name_required: 'Choose a display name — it is the only name other members see.',
         playoffs_only: 'This is a playoffs-only league, so regular-season picks are not accepted.',
         invalid_season: 'Leagues can only be created for the current season.',

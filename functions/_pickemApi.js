@@ -282,6 +282,199 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 	};
 }
 
+// PUT /api/leagues/:id/picks logic (route file is the session wrapper).
+// The batch is atomic at the validation level: any locked or invalid pick
+// rejects the whole submission, so a partial sheet can never slip through.
+// Confidence is validated against the FULL resulting week (stored picks
+// merged with submitted ones — review item 2) and backed by a unique index
+// so concurrent submissions cannot both store the same value.
+export async function submitPicks(db, league, userId, body, now = Date.now()) {
+	const fail = (status, error, extra = {}) => ({ status, body: { error, ...extra } });
+	// Optional Super Bowl total-points tiebreaker guess (playoff pools). May
+	// ride along with a pick sheet or be submitted on its own.
+	const tiebreakerTotal = body?.tiebreakerTotal == null ? null : Number(body.tiebreakerTotal);
+	if (tiebreakerTotal != null
+		&& (!Number.isInteger(tiebreakerTotal) || tiebreakerTotal < 0 || tiebreakerTotal > 200)) {
+		return fail(400, 'invalid_tiebreaker');
+	}
+	const submitted = Array.isArray(body?.picks) ? body.picks : null;
+	if (!submitted || submitted.length > 32 || (submitted.length === 0 && tiebreakerTotal == null)) {
+		return fail(400, 'invalid_picks');
+	}
+	const picks = submitted.map((pick) => ({
+		gameId: String(pick?.gameId || ''),
+		selection: pick?.selection,
+		confidence: pick?.confidence == null ? null : Number(pick.confidence),
+	}));
+	if (picks.some((pick) => !pick.gameId || !['home', 'away'].includes(pick.selection))) {
+		return fail(400, 'invalid_picks');
+	}
+	if (new Set(picks.map((pick) => pick.gameId)).size !== picks.length) {
+		return fail(400, 'duplicate_game_pick');
+	}
+
+	const placeholders = picks.map(() => '?').join(',');
+	const games = picks.length ? (await db.prepare(`
+		SELECT * FROM pickem_games WHERE id IN (${placeholders})
+	`).bind(...picks.map((pick) => pick.gameId)).all()).results : [];
+	if (!games || games.length !== picks.length) return fail(400, 'unknown_game');
+	const gameById = new Map(games.map((game) => [game.id, game]));
+	const weekKeys = new Set(games.map((game) => `${game.season}:${game.season_type}:${game.week}`));
+	if (weekKeys.size > 1) return fail(400, 'picks_span_multiple_weeks');
+	const [season, seasonType, week] = picks.length
+		? [...weekKeys][0].split(':').map(Number)
+		: [league.season, null, null];
+	if (season !== league.season) return fail(400, 'wrong_season');
+	const settings = parseLeagueSettings(league.settings);
+	// Playoff-only leagues accept postseason picks only (review item 5).
+	if (picks.length && settings.scope === 'playoffs' && seasonType !== 3) {
+		return fail(400, 'playoffs_only');
+	}
+	const locked = picks.filter((pick) => now >= gameById.get(pick.gameId).kickoff_at);
+	if (locked.length) {
+		return fail(409, 'pick_locked', { lockedGameIds: locked.map((pick) => pick.gameId) });
+	}
+
+	const { results: weekGames } = picks.length ? await db.prepare(`
+		SELECT id, kickoff_at FROM pickem_games
+		WHERE sport = 'nfl' AND season = ? AND season_type = ? AND week = ?
+	`).bind(season, seasonType, week).all() : { results: [] };
+	const { results: existingRows } = picks.length ? await db.prepare(`
+		SELECT game_id, selection, confidence FROM picks
+		WHERE league_id = ? AND user_id = ? AND season = ? AND season_type = ? AND week = ?
+	`).bind(league.id, userId, season, seasonType, week).all() : { results: [] };
+	const existingByGame = new Map((existingRows || []).map((row) => [row.game_id, row]));
+
+	if (picks.length && settings.confidence) {
+		const gameCount = weekGames.length;
+		if (picks.some((pick) => !Number.isInteger(pick.confidence)
+			|| pick.confidence < 1 || pick.confidence > gameCount)) {
+			return fail(400, 'invalid_confidence');
+		}
+		const submittedIds = new Set(picks.map((pick) => pick.gameId));
+		const kickoffByGame = new Map(weekGames.map((game) => [game.id, game.kickoff_at]));
+		// Values locked on earlier kickoffs stay reserved.
+		const lockedValues = new Set((existingRows || [])
+			.filter((row) => now >= kickoffByGame.get(row.game_id) && !submittedIds.has(row.game_id))
+			.map((row) => row.confidence));
+		if (picks.some((pick) => lockedValues.has(pick.confidence))) {
+			return fail(400, 'confidence_already_locked');
+		}
+		// A locked game the member never picked costs the lowest available
+		// confidence value (review item 3): those values are reserved too, so
+		// skipping Thursday cannot be converted into a free top value later.
+		const missedLocked = weekGames.filter((game) => now >= game.kickoff_at
+			&& !existingByGame.has(game.id)).length;
+		const missedReserved = new Set();
+		for (let value = 1; missedReserved.size < missedLocked && value <= gameCount; value += 1) {
+			if (!lockedValues.has(value)) missedReserved.add(value);
+		}
+		if (picks.some((pick) => missedReserved.has(pick.confidence))) {
+			return fail(400, 'confidence_reserved_for_missed');
+		}
+		// Full resulting week: stored picks merged with submitted ones must
+		// hold unique values. (Three separate requests each storing 16 was
+		// the review repro; only checking locked reservations missed it.)
+		const merged = new Map();
+		for (const row of existingRows || []) {
+			if (!submittedIds.has(row.game_id)) merged.set(row.game_id, row.confidence);
+		}
+		for (const pick of picks) merged.set(pick.gameId, pick.confidence);
+		const values = [...merged.values()];
+		if (new Set(values).size !== values.length) return fail(400, 'invalid_confidence');
+	} else if (picks.length && picks.some((pick) => pick.confidence != null)) {
+		return fail(400, 'confidence_not_enabled');
+	}
+
+	const statements = [];
+	let changed = 0;
+	// Two-phase confidence write: clear values on changed existing picks
+	// first so swapping two values inside one batch cannot trip the unique
+	// index mid-batch. D1 batch is transactional; the index is the
+	// concurrency backstop, this ordering is the same-request one.
+	for (const pick of picks) {
+		const old = existingByGame.get(pick.gameId) || null;
+		if (old && old.selection === pick.selection && old.confidence === pick.confidence) continue;
+		changed += 1;
+		if (old && settings.confidence) {
+			statements.push(db.prepare(`
+				UPDATE picks SET confidence = NULL
+				WHERE league_id = ? AND user_id = ? AND game_id = ?
+			`).bind(league.id, userId, pick.gameId));
+		}
+	}
+	for (const pick of picks) {
+		const old = existingByGame.get(pick.gameId) || null;
+		if (old && old.selection === pick.selection && old.confidence === pick.confidence) continue;
+		statements.push(db.prepare(`
+			INSERT INTO picks (
+				league_id, user_id, game_id, season, season_type, week,
+				selection, confidence, created_at, updated_at, result, points
+			) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, NULL)
+			ON CONFLICT(league_id, user_id, game_id) DO UPDATE SET
+				selection = excluded.selection,
+				confidence = excluded.confidence,
+				updated_at = excluded.updated_at,
+				result = NULL,
+				points = NULL
+		`).bind(
+			league.id, userId, pick.gameId, season, seasonType, week,
+			pick.selection, pick.confidence, now, now,
+		));
+		statements.push(db.prepare(`
+			INSERT INTO pick_audit (league_id, user_id, game_id, action, old_value, new_value, at)
+			VALUES (?, ?, ?, ?, ?, ?, ?)
+		`).bind(
+			league.id, userId, pick.gameId, old ? 'update' : 'create',
+			old ? JSON.stringify({ selection: old.selection, confidence: old.confidence }) : null,
+			JSON.stringify({ selection: pick.selection, confidence: pick.confidence }),
+			now,
+		));
+	}
+	let tiebreakerChanged = false;
+	if (tiebreakerTotal != null) {
+		// Locks at Super Bowl kickoff. The SB row may not exist in nflverse
+		// until the matchup is set; until then the guess is still open.
+		const sbGame = await db.prepare(`
+			SELECT kickoff_at FROM pickem_games
+			WHERE sport = 'nfl' AND season = ? AND round = 'SB' LIMIT 1
+		`).bind(league.season).first();
+		if (sbGame && now >= sbGame.kickoff_at) return fail(409, 'tiebreaker_locked');
+		const member = await db.prepare(`
+			SELECT tiebreaker_total FROM league_members WHERE league_id = ? AND user_id = ?
+		`).bind(league.id, userId).first();
+		if (member?.tiebreaker_total !== tiebreakerTotal) {
+			tiebreakerChanged = true;
+			statements.push(db.prepare(`
+				UPDATE league_members SET tiebreaker_total = ?
+				WHERE league_id = ? AND user_id = ?
+			`).bind(tiebreakerTotal, league.id, userId));
+			statements.push(db.prepare(`
+				INSERT INTO pick_audit (league_id, user_id, game_id, action, old_value, new_value, at)
+				VALUES (?, ?, NULL, 'tiebreaker', ?, ?, ?)
+			`).bind(
+				league.id, userId,
+				member?.tiebreaker_total == null ? null : JSON.stringify({ tiebreakerTotal: member.tiebreaker_total }),
+				JSON.stringify({ tiebreakerTotal }),
+				now,
+			));
+		}
+	}
+	if (statements.length) {
+		try {
+			await db.batch(statements);
+		} catch (error) {
+			// Unique-index backstop: a concurrent submission stored one of
+			// these confidence values between validation and write.
+			if (/unique|constraint/i.test(String(error?.message || error))) {
+				return fail(409, 'confidence_conflict');
+			}
+			throw error;
+		}
+	}
+	return { status: 200, body: { ok: true, changed, tiebreakerChanged, savedAt: now } };
+}
+
 // POST /api/leagues logic (route file is the session wrapper). Returns
 // { status, body } so route-logic tests can drive it against SQLite.
 export async function createLeague(db, userId, body, now = Date.now()) {

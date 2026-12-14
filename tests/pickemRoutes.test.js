@@ -116,10 +116,13 @@ function seedGame(db, game) {
 }
 
 function seedPick(db, leagueId, userId, gameId, selection, confidence, result, points) {
+	const game = db._sqlite.prepare('SELECT season, season_type, week FROM pickem_games WHERE id = ?').get(gameId);
 	db._sqlite.prepare(`
-		INSERT INTO picks (league_id, user_id, game_id, selection, confidence, created_at, updated_at, result, points)
-		VALUES (?, ?, ?, ?, ?, 1000, 1000, ?, ?)
-	`).run(leagueId, userId, gameId, selection, confidence, result, points);
+		INSERT INTO picks (league_id, user_id, game_id, season, season_type, week,
+		                   selection, confidence, created_at, updated_at, result, points)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1000, 1000, ?, ?)
+	`).run(leagueId, userId, gameId, game.season, game.season_type, game.week,
+		selection, confidence, result, points);
 }
 
 test('item 1: weekly standings count only that week, season only that season', async () => {
@@ -200,4 +203,62 @@ test('item 5: playoff-only season standings exclude regular-season points', asyn
 		{ seasonType: 3, week: 19, round: 'WC' },
 	);
 	assert.equal(core.defaultWeekForScope(games, 'full', Date.UTC(2026, 11, 13, 12)).week, 14);
+});
+
+test('item 2: confidence cannot be reused across separate requests', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const kickoff = Date.UTC(2026, 11, 20, 18, 0);
+	for (let i = 0; i < 16; i += 1) seedGame(db, { id: `w${i}`, kickoffAt: kickoff + i * 1000 });
+	const league = await api.getMembership(db, 'league1', 'ann');
+	const now = kickoff - 60_000;
+	const first = await api.submitPicks(db, league, 'ann', {
+		picks: [{ gameId: 'w0', selection: 'home', confidence: 16 }],
+	}, now);
+	assert.equal(first.status, 200);
+	// The review repro: two more requests each storing confidence 16.
+	for (const gameId of ['w1', 'w2']) {
+		const dup = await api.submitPicks(db, league, 'ann', {
+			picks: [{ gameId, selection: 'home', confidence: 16 }],
+		}, now);
+		assert.equal(dup.status, 400);
+		assert.equal(dup.body.error, 'invalid_confidence');
+	}
+	// Swapping two values inside one batch works (two-phase write).
+	await api.submitPicks(db, league, 'ann', {
+		picks: [{ gameId: 'w1', selection: 'away', confidence: 15 }],
+	}, now);
+	const swap = await api.submitPicks(db, league, 'ann', {
+		picks: [
+			{ gameId: 'w0', selection: 'home', confidence: 15 },
+			{ gameId: 'w1', selection: 'away', confidence: 16 },
+		],
+	}, now);
+	assert.equal(swap.status, 200);
+	// Write-time backstop: the unique index itself rejects a duplicate.
+	assert.throws(() => seedPick(db, 'league1', 'ann', 'w3', 'home', 16, null, null), /UNIQUE/);
+});
+
+test('item 3 server rule: missed locked game reserves the lowest value', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const thu = Date.UTC(2026, 11, 17, 1, 15);
+	const sun = Date.UTC(2026, 11, 20, 18, 0);
+	seedGame(db, { id: 'thu', kickoffAt: thu });
+	for (let i = 0; i < 15; i += 1) seedGame(db, { id: `s${i}`, kickoffAt: sun + i * 1000 });
+	const league = await api.getMembership(db, 'league1', 'ann');
+	const now = sun - 60_000; // Thursday locked, never picked
+	const cheap = await api.submitPicks(db, league, 'ann', {
+		picks: [{ gameId: 's0', selection: 'home', confidence: 1 }],
+	}, now);
+	assert.equal(cheap.status, 400);
+	assert.equal(cheap.body.error, 'confidence_reserved_for_missed');
+	const ok = await api.submitPicks(db, league, 'ann', {
+		picks: [{ gameId: 's0', selection: 'home', confidence: 16 }],
+	}, now);
+	assert.equal(ok.status, 200);
 });
