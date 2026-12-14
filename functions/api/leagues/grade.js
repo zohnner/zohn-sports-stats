@@ -26,12 +26,10 @@ export async function onRequestPost(context) {
 	try {
 		const result = await syncAndGrade(context.env.USER_DB, {
 			season: Number.isInteger(body?.season) ? body.season : undefined,
-			seasonType: Number.isInteger(body?.seasonType) ? body.seasonType : undefined,
-			week: Number.isInteger(body?.week) ? body.week : undefined,
 		});
 		return Response.json(result);
 	} catch (error) {
-		// ESPN down must not block grading finals already stored: grade what
+		// nflverse down must not block grading finals already stored: grade what
 		// we have and name the sync failure in the response.
 		const grading = await gradeFinalGames(context.env.USER_DB);
 		return Response.json({ syncError: String(error?.message || error), grading });

@@ -29,7 +29,8 @@ export async function onRequestPost(context) {
 	if (Number(league.member_count) >= settings.maxMembers) {
 		return Response.json({ error: 'league_full' }, { status: 409 });
 	}
-	const displayName = cleanDisplayName(body?.displayName, session.user.name || session.user.email);
+	const displayName = cleanDisplayName(body?.displayName);
+	if (!displayName) return badRequest('display_name_required');
 	await db.prepare(`
 		INSERT INTO league_members (league_id, user_id, display_name, role, joined_at)
 		VALUES (?, ?, ?, 'member', ?)

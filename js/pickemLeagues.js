@@ -54,7 +54,9 @@ function _plErrorText(error) {
         pick_locked: 'One of those games has kicked off, so the sheet was not saved. Reload the week and try again.',
         invalid_confidence: 'Confidence values must be unique and inside this week\u2019s game count.',
         confidence_already_locked: 'A locked game already holds one of those confidence values. Reorder the unlocked games and save again.',
-        season_unavailable: 'The current NFL season could not be confirmed from ESPN. Try again in a minute.',
+        display_name_required: 'Choose a display name — it is the only name other members see.',
+        invalid_tiebreaker: 'Tiebreaker must be a whole number from 0 to 200.',
+        tiebreaker_locked: 'The Super Bowl has kicked off, so tiebreaker guesses are locked.',
     };
     return messages[error?.code] || ('Could not complete that: ' + (error?.message || 'unknown error'));
 }
@@ -126,7 +128,7 @@ function _plRenderHome(message) {
             <form class="pl-panel pl-form" id="plCreateForm">
                 <h3>Create a league</h3>
                 <label>League name <input name="name" maxlength="80" required autocomplete="off"></label>
-                <label>Your display name <input name="displayName" maxlength="40" autocomplete="nickname"></label>
+                <label>Your display name <input name="displayName" maxlength="40" required autocomplete="nickname"></label>
                 <label>Format
                     <select name="mode">
                         <option value="ats" selected>Against the spread</option>
@@ -140,7 +142,7 @@ function _plRenderHome(message) {
             <form class="pl-panel pl-form" id="plJoinForm">
                 <h3>Join a league</h3>
                 <label>Invite code <input name="inviteCode" maxlength="8" required autocomplete="off" autocapitalize="characters"></label>
-                <label>Your display name <input name="displayName" maxlength="40" autocomplete="nickname"></label>
+                <label>Your display name <input name="displayName" maxlength="40" required autocomplete="nickname"></label>
                 <button type="submit" class="pl-primary">Join league</button>
                 <p class="pl-muted">Ask your commissioner for the 8-character code.</p>
             </form>
@@ -236,6 +238,8 @@ function _plSetWeek(week) {
 
 function _plWeekLabel(week) {
     if (!week || week.week == null) return 'No week synced yet';
+    const rounds = { WC: 'Wild Card', DIV: 'Divisional', CON: 'Conference Championships', SB: 'Super Bowl' };
+    if (week.round && rounds[week.round]) return week.season + ' Playoffs · ' + rounds[week.round];
     const type = week.seasonType === 3 ? 'Postseason' : week.seasonType === 1 ? 'Preseason' : 'Regular season';
     return week.season + ' ' + type + ' · Week ' + week.week;
 }
@@ -280,11 +284,11 @@ function _plGameRow(game, index, total) {
             _escHtml(abbr) + '<span class="pl-team-name">' + _escHtml(name || '') + '</span></button>';
     return '<li class="pk-row pl-game-row" data-row-game="' + _escHtml(game.id) + '">' +
         '<div class="pk-conf">' +
-            (settings.confidence ? '<span>' + confidence + '</span>' +
+            (settings.confidence ? '<span>' + confidence + (game.multiplier > 1 ? ' \u00d7' + game.multiplier : '') + '</span>' +
                 '<div class="pk-conf-arrows">' +
                     '<button type="button" data-move="-1" data-game-id="' + _escHtml(game.id) + '" ' + (game.locked || index === 0 ? 'disabled' : '') + ' aria-label="More confident">&#9650;</button>' +
                     '<button type="button" data-move="1" data-game-id="' + _escHtml(game.id) + '" ' + (game.locked || index === total - 1 ? 'disabled' : '') + ' aria-label="Less confident">&#9660;</button>' +
-                '</div>' : '<span>1</span>') +
+                '</div>' : '<span>' + (game.multiplier || 1) + '</span>') +
         '</div>' +
         '<div>' + pill +
             '<div class="pk-matchup">' +
@@ -353,7 +357,7 @@ function _plRenderLeague(message) {
                 <h2>${_escHtml(league.name)}</h2>
                 <p class="pl-muted">${_escHtml(league.season)} NFL · ${settings.mode === 'su' ? 'Straight-up' : 'Against the spread'}${settings.confidence ? ' · Confidence points' : ''}</p>
             </div>
-            <div class="pl-invite"><span>Invite code</span><strong>${_escHtml(league.inviteCode || '')}</strong></div>
+            ${league.inviteCode ? '<div class="pl-invite"><span>Invite code</span><strong>' + _escHtml(league.inviteCode) + '</strong></div>' : ''}
         </div>
         ${message ? '<div class="pl-notice" role="status">' + _escHtml(message) + '</div>' : ''}
         <form class="pk-controls" id="plWeekForm">
@@ -371,13 +375,14 @@ function _plRenderLeague(message) {
         <div class="pk-summary"><div class="pk-summary-top">
             <span><b>${_escHtml(_plWeekLabel(week))}</b></span>
             <span>${orderedGames.length} games</span>
-            <span>Source: ESPN scoreboard${week.syncedAt ? ' · synced ' + _escHtml(new Date(week.syncedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : ''}</span>
+            <span>${week.dataCredit ? '<a href="' + _escHtml(week.dataCredit.url) + '" target="_blank" rel="noopener">' + _escHtml(week.dataCredit.label) + '</a>' : ''}${week.syncedAt ? ' · synced ' + _escHtml(new Date(week.syncedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : ''}</span>
         </div>${week.syncError ? '<p class="pl-muted">Live sync failed (' + _escHtml(week.syncError) + '); showing the last synced sheet.</p>' : ''}</div>
         ${orderedGames.length
             ? '<ol class="pk-list">' + orderedGames.map((game, index) => _plGameRow(game, index, orderedGames.length)).join('') + '</ol>' +
               '<div class="pl-save-row"><button type="button" class="pl-primary" id="plSavePicks">Save picks</button>' +
               '<span class="pl-muted" id="plSaveStatus">Picks lock server-side at each kickoff.</span></div>'
-            : '<div class="pl-panel pl-empty"><h3>No games synced for this week</h3><p>Load a week with scheduled NFL games, or try again after ESPN posts the slate.</p></div>'}
+            : '<div class="pl-panel pl-empty"><h3>No games synced for this week</h3><p>Load a week with scheduled NFL games, or try again after the slate is posted.</p></div>'}
+        ${_plTiebreakerHtml(week)}
         <div class="pl-two-col">
             ${_plStandingsTable('Weekly standings', week.weeklyStandings)}
             ${_plStandingsTable('Season standings', week.seasonStandings)}
@@ -400,6 +405,28 @@ function _plRenderLeague(message) {
         el.addEventListener('click', () => _plMove(el.dataset.gameId, Number(el.dataset.move)));
     });
     document.getElementById('plSavePicks')?.addEventListener('click', _plSavePicks);
+    document.getElementById('plSaveTiebreaker')?.addEventListener('click', _plSaveTiebreaker);
+}
+
+function _plTiebreakerHtml(week) {
+    if (week.seasonType !== 3 || !week.tiebreaker) return '';
+    const tb = week.tiebreaker;
+    const guesses = (tb.guesses || []).length
+        ? '<ul class="pl-members">' + tb.guesses.map((g) =>
+            '<li>' + _escHtml(g.displayName) + ' <span class="pl-muted">' +
+            (g.guess == null ? 'no guess' : _escHtml(g.guess)) + '</span></li>').join('') + '</ul>'
+        : '';
+    return '<section class="pl-panel"><h3>Super Bowl tiebreaker</h3>' +
+        '<p class="pl-muted">Guess the total points scored in the Super Bowl. Closest guess breaks ' +
+        'a standings tie. Guesses stay hidden until kickoff.' +
+        (tb.actualTotal != null ? ' Actual total: <b>' + _escHtml(tb.actualTotal) + '</b>.' : '') + '</p>' +
+        (tb.locked
+            ? '<p>Your guess: <b>' + (tb.myGuess == null ? 'none' : _escHtml(tb.myGuess)) + '</b> (locked)</p>'
+            : '<label>Total points <input id="plTiebreaker" type="number" min="0" max="200" step="1" value="' +
+              _escHtml(tb.myGuess ?? '') + '"></label> ' +
+              '<button type="button" class="pl-primary" id="plSaveTiebreaker">Save guess</button> ' +
+              '<span class="pl-muted" id="plTiebreakerStatus"></span>') +
+        guesses + '</section>';
 }
 
 function _plMove(gameId, delta) {
@@ -461,6 +488,31 @@ async function _plSavePicks() {
     } catch (error) {
         if (status) status.textContent = _plErrorText(error);
         if (window.Logger) Logger.warn('league picks save failed', error, 'NFL');
+    } finally {
+        _pl.busy = false;
+    }
+}
+
+async function _plSaveTiebreaker() {
+    if (_pl.busy) return;
+    const input = document.getElementById('plTiebreaker');
+    const status = document.getElementById('plTiebreakerStatus');
+    const value = input?.value === '' ? null : Number(input?.value);
+    if (value == null || !Number.isInteger(value) || value < 0 || value > 200) {
+        if (status) status.textContent = 'Enter a whole number from 0 to 200.';
+        return;
+    }
+    _pl.busy = true;
+    if (status) status.textContent = 'Saving…';
+    try {
+        await _plApi('/api/leagues/' + encodeURIComponent(_pl.league.id) + '/picks', {
+            method: 'PUT',
+            body: JSON.stringify({ picks: [], tiebreakerTotal: value }),
+        });
+        await _plOpenLeague(_pl.league.id, 'Tiebreaker guess saved.');
+    } catch (error) {
+        if (status) status.textContent = _plErrorText(error);
+        if (window.Logger) Logger.warn('tiebreaker save failed', error, 'NFL');
     } finally {
         _pl.busy = false;
     }

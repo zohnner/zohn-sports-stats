@@ -22,6 +22,44 @@ export async function onRequestGet(context) {
 		db.prepare('SELECT name, deviceType, createdAt FROM passkey WHERE userId = ?').bind(uid).all(),
 	]);
 
+	// Pick'em leagues (migration 0012): the user's leagues, memberships,
+	// picks and pick-audit entries. Guarded so export still works before
+	// 0012 is applied to USER_DB.
+	let pickem = { leagues: [], memberships: [], picks: [], pickAudit: [] };
+	try {
+		const [leagues, memberships, picks, pickAudit] = await Promise.all([
+			db.prepare(`
+				SELECT l.id, l.name, l.sport, l.settings, l.season, l.created_at,
+				       CASE WHEN l.commissioner_id = ? THEN l.invite_code END AS invite_code,
+				       l.commissioner_id = ? AS is_commissioner
+				FROM leagues l
+				JOIN league_members m ON m.league_id = l.id AND m.user_id = ?
+				ORDER BY l.created_at ASC
+			`).bind(uid, uid, uid).all(),
+			db.prepare(`
+				SELECT league_id, display_name, role, tiebreaker_total, joined_at
+				FROM league_members WHERE user_id = ? ORDER BY joined_at ASC
+			`).bind(uid).all(),
+			db.prepare(`
+				SELECT league_id, game_id, selection, confidence, result, points,
+				       created_at, updated_at
+				FROM picks WHERE user_id = ? ORDER BY league_id ASC, game_id ASC
+			`).bind(uid).all(),
+			db.prepare(`
+				SELECT league_id, game_id, action, old_value, new_value, at
+				FROM pick_audit WHERE user_id = ? ORDER BY at ASC, id ASC
+			`).bind(uid).all(),
+		]);
+		pickem = {
+			leagues: leagues.results,
+			memberships: memberships.results,
+			picks: picks.results,
+			pickAudit: pickAudit.results,
+		};
+	} catch (error) {
+		if (!/no such table/i.test(String(error?.message || error))) throw error;
+	}
+
 	const bundle = {
 		exportedAt: new Date().toISOString(),
 		user: {
@@ -36,6 +74,7 @@ export async function onRequestGet(context) {
 		sessions: sessions.results,
 		follows: follows.results,
 		preferences: prefs ? JSON.parse(prefs.data || '{}') : {},
+		pickemLeagues: pickem,
 	};
 
 	return new Response(JSON.stringify(bundle, null, 2), {

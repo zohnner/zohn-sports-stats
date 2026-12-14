@@ -5,7 +5,7 @@ import {
 	badRequest, cleanDisplayName, makeInviteCode, requireSession,
 	serializeLeague, unauthorized,
 } from '../../_pickemApi.js';
-import { fetchScoreboard } from '../../_pickemSync.js';
+import { nflverseSeason } from '../../_nflverse.js';
 
 export async function onRequestGet(context) {
 	const session = await requireSession(context);
@@ -32,18 +32,15 @@ export async function onRequestPost(context) {
 	// Slice 1 is private leagues only; public discovery is a later phase.
 	settings.visibility = 'private';
 
+	// Default season needs no network: Sep+ is the current season, otherwise
+	// the season whose playoffs are running (January pool = last year's).
 	let season = Number(body?.season);
-	if (!Number.isInteger(season)) {
-		try {
-			season = (await fetchScoreboard()).season;
-		} catch {
-			return Response.json({ error: 'season_unavailable' }, { status: 503 });
-		}
-	}
+	if (!Number.isInteger(season)) season = nflverseSeason();
 
 	const db = context.env.USER_DB;
 	const now = Date.now();
-	const displayName = cleanDisplayName(body?.displayName, session.user.name || session.user.email);
+	const displayName = cleanDisplayName(body?.displayName);
+	if (!displayName) return badRequest('display_name_required');
 	for (let attempt = 0; attempt < 5; attempt += 1) {
 		const id = crypto.randomUUID();
 		const inviteCode = makeInviteCode();

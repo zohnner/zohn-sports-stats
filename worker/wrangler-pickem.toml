@@ -9,8 +9,8 @@ binding       = "USER_DB"
 database_name = "sportstrata-users"
 database_id   = "52b61353-d8a2-4685-8825-8b627c6f6eac"
 
-# Every 5 minutes: sync the current NFL week and grade final games.
-# Idempotent; off-season runs simply re-sync ESPN's current scoreboard.
+# Every 5 minutes: sync the current NFL season from nflverse and grade
+# final games. Idempotent; off-season runs simply re-sync the last season.
 [triggers]
 crons = ["*/5 * * * *"]
 

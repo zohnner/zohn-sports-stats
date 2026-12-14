@@ -2,8 +2,13 @@
 // Authorization always comes from the better-auth session; no route accepts
 // a user id from the client.
 import { buildAuth } from './api/auth/_instance.js';
-import { parseLeagueSettings, rankStandings } from './_pickemCore.js';
+import { currentWeekKey, parseLeagueSettings, rankStandings, roundMultiplier } from './_pickemCore.js';
 import { syncAndGrade } from './_pickemSync.js';
+
+// NFLVERSE_CREDIT (functions/_nflverse.js) in the form the client renders:
+// schedule/spread/score data is nflverse CC-BY 4.0 and must be credited
+// wherever it appears.
+export const DATA_CREDIT = { label: 'Data: nflverse (CC-BY 4.0)', url: 'https://github.com/nflverse' };
 
 export async function requireSession(context) {
 	const auth = buildAuth(context.env);
@@ -26,7 +31,8 @@ export function serializeLeague(row, membership = null) {
 		commissionerId: row.commissioner_id,
 		sport: row.sport,
 		settings: parseLeagueSettings(row.settings),
-		inviteCode: membership ? row.invite_code : undefined,
+		// Commissioner only (Zohn, 2026-12-13): members never receive the code.
+		inviteCode: membership?.role === 'commissioner' ? row.invite_code : undefined,
 		season: row.season,
 		createdAt: row.created_at,
 		memberCount: row.member_count == null ? undefined : Number(row.member_count),
@@ -60,6 +66,19 @@ export async function getMembers(db, leagueId) {
 }
 
 export async function getStandings(db, leagueId, { season, seasonType, week } = {}) {
+	// Super Bowl total-points tiebreaker: applies to season standings once
+	// the Super Bowl is final. Distance is attached per member below; a
+	// missing guess sorts behind any guess (see compareStandings).
+	let sbTotal = null;
+	if (season != null && week == null) {
+		const sb = await db.prepare(`
+			SELECT home_score, away_score FROM pickem_games
+			WHERE sport = 'nfl' AND season = ? AND round = 'SB' AND status = 'final'
+			  AND home_score IS NOT NULL AND away_score IS NOT NULL
+			LIMIT 1
+		`).bind(season).first();
+		if (sb) sbTotal = Number(sb.home_score) + Number(sb.away_score);
+	}
 	const filters = [];
 	const binds = [leagueId];
 	if (season != null) { filters.push('g.season = ?'); binds.push(season); }
@@ -67,7 +86,7 @@ export async function getStandings(db, leagueId, { season, seasonType, week } = 
 	if (week != null) { filters.push('g.week = ?'); binds.push(week); }
 	const gameFilter = filters.length ? `AND ${filters.join(' AND ')}` : '';
 	const { results } = await db.prepare(`
-		SELECT m.user_id, m.display_name, m.role,
+		SELECT m.user_id, m.display_name, m.role, m.tiebreaker_total,
 		       COALESCE(SUM(p.points), 0) AS points,
 		       COALESCE(SUM(CASE WHEN p.result = 'win' THEN 1 ELSE 0 END), 0) AS wins,
 		       COALESCE(SUM(CASE WHEN p.result = 'loss' THEN 1 ELSE 0 END), 0) AS losses,
@@ -77,7 +96,7 @@ export async function getStandings(db, leagueId, { season, seasonType, week } = 
 		LEFT JOIN picks p ON p.league_id = m.league_id AND p.user_id = m.user_id
 		LEFT JOIN pickem_games g ON g.id = p.game_id ${gameFilter}
 		WHERE m.league_id = ?
-		GROUP BY m.user_id, m.display_name, m.role
+		GROUP BY m.user_id, m.display_name, m.role, m.tiebreaker_total
 	`).bind(...binds.slice(1), leagueId).all();
 	// The filter binds belong to the JOIN above; leagueId is the final WHERE bind.
 	return rankStandings((results || []).map((row) => ({
@@ -89,16 +108,23 @@ export async function getStandings(db, leagueId, { season, seasonType, week } = 
 		losses: Number(row.losses || 0),
 		pushes: Number(row.pushes || 0),
 		picksMade: Number(row.picks_made || 0),
+		tiebreakerTotal: row.tiebreaker_total == null ? null : Number(row.tiebreaker_total),
+		tiebreakDistance: sbTotal == null || row.tiebreaker_total == null
+			? null
+			: Math.abs(Number(row.tiebreaker_total) - sbTotal),
 	})));
 }
 
 export function serializeGame(row, now = Date.now()) {
 	return {
 		id: row.id,
+		espnId: row.espn_id || null,
 		sport: row.sport,
 		season: row.season,
 		seasonType: row.season_type,
 		week: row.week,
+		round: row.round || null,
+		multiplier: roundMultiplier(row.round),
 		homeTeam: row.home_team,
 		awayTeam: row.away_team,
 		homeName: row.home_name,
@@ -120,32 +146,34 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 	let sync = null;
 	let syncError = null;
 	try {
-		sync = await syncAndGrade(db, {
-			season: requested.season,
-			seasonType: requested.seasonType,
-			week: requested.week,
-			now,
-		});
+		sync = await syncAndGrade(db, { season: league.season, now });
 	} catch (error) {
-		// A stale-but-known week beats a blank screen; the payload names the
-		// failure so the UI can show the receipt instead of pretending fresh.
+		// A stale-but-known sheet beats a blank screen; stored games and locks
+		// keep working, and the payload names the failure so the UI shows the
+		// receipt instead of pretending the data is fresh.
 		syncError = String(error?.message || error);
 	}
 
-	let season = requested.season ?? sync?.season;
-	let seasonType = requested.seasonType ?? sync?.seasonType;
-	let week = requested.week ?? sync?.week;
-	if (season == null || seasonType == null || week == null) {
-		const latest = await db.prepare(`
-			SELECT season, season_type, week FROM pickem_games
-			WHERE sport = 'nfl' ORDER BY kickoff_at DESC LIMIT 1
-		`).first();
-		if (!latest) {
-			return { season: league.season, seasonType: 2, week: null, games: [], myPicks: [], visiblePicks: [], syncError };
+	const season = requested.season ?? league.season;
+	let seasonType = requested.seasonType;
+	let week = requested.week;
+	if (seasonType == null || week == null) {
+		const { results: seasonGames } = await db.prepare(`
+			SELECT season_type, week, round, kickoff_at FROM pickem_games
+			WHERE sport = 'nfl' AND season = ?
+		`).bind(season).all();
+		const current = currentWeekKey((seasonGames || []).map((row) => ({
+			seasonType: row.season_type, week: row.week, round: row.round, kickoffAt: row.kickoff_at,
+		})), now);
+		if (!current) {
+			return {
+				season, seasonType: 2, week: null, round: null, games: [], myPicks: [],
+				visiblePicks: [], weeklyStandings: [], seasonStandings: [],
+				tiebreaker: null, dataCredit: DATA_CREDIT, syncedAt: sync ? now : null, syncError,
+			};
 		}
-		season = latest.season;
-		seasonType = latest.season_type;
-		week = latest.week;
+		seasonType = seasonType ?? current.seasonType;
+		week = week ?? current.week;
 	}
 
 	const { results: gameRows } = await db.prepare(`
@@ -185,6 +213,35 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 			.map(serializePick);
 	}
 
+	// Super Bowl total-points tiebreaker: the caller's own guess is always
+	// returned; other members' guesses appear only after Super Bowl kickoff,
+	// same visibility rule as picks. Locked once the SB game kicks off (the
+	// row may not exist in nflverse until the matchup is set; until then the
+	// guess is necessarily still open).
+	const sbGame = await db.prepare(`
+		SELECT kickoff_at, status, home_score, away_score FROM pickem_games
+		WHERE sport = 'nfl' AND season = ? AND round = 'SB' LIMIT 1
+	`).bind(season).first();
+	const tiebreakerLocked = sbGame ? now >= sbGame.kickoff_at : false;
+	const { results: memberRows } = await db.prepare(`
+		SELECT user_id, display_name, tiebreaker_total FROM league_members WHERE league_id = ?
+	`).bind(league.id).all();
+	const mine = (memberRows || []).find((row) => row.user_id === userId);
+	const tiebreaker = {
+		myGuess: mine?.tiebreaker_total == null ? null : Number(mine.tiebreaker_total),
+		locked: tiebreakerLocked,
+		actualTotal: sbGame?.status === 'final' && sbGame.home_score != null && sbGame.away_score != null
+			? Number(sbGame.home_score) + Number(sbGame.away_score)
+			: null,
+		guesses: tiebreakerLocked
+			? (memberRows || []).map((row) => ({
+				userId: row.user_id,
+				displayName: row.display_name,
+				guess: row.tiebreaker_total == null ? null : Number(row.tiebreaker_total),
+			}))
+			: [],
+	};
+
 	const [weeklyStandings, seasonStandings] = await Promise.all([
 		getStandings(db, league.id, { season, seasonType, week }),
 		getStandings(db, league.id, { season }),
@@ -193,19 +250,26 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 		season,
 		seasonType,
 		week,
+		round: games[0]?.round || null,
 		games,
 		myPicks,
 		visiblePicks,
 		weeklyStandings,
 		seasonStandings,
+		tiebreaker,
+		dataCredit: DATA_CREDIT,
 		syncedAt: sync ? now : null,
 		syncError,
 	};
 }
 
-export function cleanDisplayName(value, fallback) {
+// League display names are chosen by the member at create/join and are the
+// only identity other members see. Never fall back to user.name or email:
+// better-auth can default name to the email prefix, which would leak it to
+// the whole league. Returns null when missing; routes reject with 400.
+export function cleanDisplayName(value) {
 	const name = String(value || '').trim().replace(/\s+/g, ' ').slice(0, 40);
-	return name || String(fallback || 'Player').trim().slice(0, 40) || 'Player';
+	return name || null;
 }
 
 export function makeInviteCode() {
