@@ -704,3 +704,48 @@ test('round-3 item 4: deleted commissioner never hands league to a removed membe
 	await api.transferCommissionership(db2, 'ann');
 	assert.equal(db2._sqlite.prepare('SELECT COUNT(*) AS n FROM leagues').get().n, 0);
 });
+
+test('free-tier targets: no-change run and 49-member one-game grade', async () => {
+	// Zohn's decision targets: no-change sync writes 0 rows to game/pick
+	// tables; report rows read/written grading one game with 49 members.
+	const db = makeDb();
+	seedUser(db, 'u0');
+	seedLeague(db, { commissioner: 'u0', settings: { scope: 'full' } });
+	for (let i = 0; i < 49; i += 1) {
+		if (i > 0) seedUser(db, `u${i}`);
+		seedMember(db, 'league1', `u${i}`, `Member ${i}`, i === 0 ? 'commissioner' : 'member', 1000 + i);
+	}
+	const kickoff = Date.UTC(2026, 11, 13, 18, 0);
+	const game = {
+		id: '2026_15_BUF_KC', espnId: null, seasonType: 2, week: 15, round: null,
+		homeTeam: 'KC', awayTeam: 'BUF', kickoffAt: kickoff,
+		spreadHome: -3, homeScore: null, awayScore: null,
+	};
+	const freezeNow = core.freezeAtMs(kickoff);
+	await sync.ingestSyncPayload(db, sync.validateSyncPayload(
+		{ season: 2026, games: [game], etag: 'e1' }, freezeNow), freezeNow);
+	for (let i = 0; i < 49; i += 1) {
+		seedPick(db, 'league1', `u${i}`, '2026_15_BUF_KC', i % 2 ? 'away' : 'home', 10, null, null);
+	}
+	const finalNow = kickoff + 5 * 3600e3;
+	db._stats.rowsRead = 0;
+	db._stats.rowsWritten = 0;
+	const graded = await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'e2', games: [{ ...game, homeScore: 27, awayScore: 20 }],
+	}, finalNow), finalNow);
+	// 1 game row + 49 pick rows + 1 graded_at stamp + 1 sync-state row.
+	assert.equal(graded.rowsWritten, 52);
+	assert.equal(graded.grading.picksRead, 49);
+	assert.equal(db._stats.rowsWritten, 52);
+	// No-change re-send 30 minutes later: zero rows written anywhere.
+	db._stats.rowsRead = 0;
+	db._stats.rowsWritten = 0;
+	const again = await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'e2', games: [{ ...game, homeScore: 27, awayScore: 20 }],
+	}, finalNow + 1800e3), finalNow + 1800e3);
+	assert.equal(again.rowsWritten, 0);
+	assert.equal(db._stats.rowsWritten, 0);
+	// Rows returned (not scanned; D1 scan accounting is item 10, deferred):
+	// state 1 + stored game 1 + maintenance 0 + picks 0.
+	assert.equal(again.rowsRead, 2);
+});
