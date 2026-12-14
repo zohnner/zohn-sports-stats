@@ -4596,3 +4596,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** Private leagues only, `maxMembers` 100, audited spread correction and self-leave not built. Entry fees never touch the platform; no payment code or schema. Rollout order lives in `docs/pickem-leagues.md`; migration 0012 goes in via the D1 dashboard console, not `wrangler d1 migrations apply --remote`, until 0001-0011 are confirmed in `d1_migrations`. Before inviting anyone: set `PICKEM_GRADE_SECRET` in Pages + GitHub Actions, redeploy heat-trigger, run the workflow once by hand, confirm a triggered run and endpoint acceptance from a GitHub runner, and check Pages Function logs for CPU-limit errors.
 
 **Tests.** `tests/pickemLeagues.test.js` (spread sign, DST, final safeguard, multipliers, freeze timing both DST sides), `tests/pickemRoutes.test.js` (route logic against real SQLite: weekly standings, confidence, scope, sync write volume, freeze, member removal), `tests/pickemClient.test.js` (confidence assignment). Local smoke with the real nflverse file incl. conditional-fetch 304; nothing in this slice has run from Cloudflare's network yet — that verification is the rollout steps above.
+
+## D-249 — Sign-in waits for the bot check and says why it failed (2026-12-13)
+
+**Why.** Sign-in is gated by a Turnstile token that takes a few seconds to arrive after the sheet opens. A click before then sent an empty token, which the server always rejects, and every cause (early click, blocked script, rate limit, server fault) showed the same "try again" line. A failure also restarted the check, so clicking again quickly failed the same way. The gate and the client code predate pick'em leagues; leagues are the first feature that sends many people through sign-in.
+
+**What.** Google, email link and passkey sign-in all wait for the token through `_takeTurnstileToken` in `js/auth.js`: 20 seconds, or 120 once Cloudflare shows a checkbox. The script is picked up if it loads after the sheet opens. `#authTurnstileContainer` sits in `index.html` outside `#authSheetBody`, because the check has to survive the body being replaced while signing in. A token is spent once. Closing the sheet cancels the attempt. The server gate is unchanged.
+
+**Limits.** Adding a passkey from the account page (`registerPasskey`) still sends no token to an endpoint that requires one; not fixed here.
+
+**Tests.** `tests/signInCheck.test.js`.
