@@ -1,20 +1,20 @@
 {
-  "ranAt": "2026-12-14T21:10:56.251Z",
+  "ranAt": "2026-12-14T23:01:04.278Z",
   "dryRun": false,
-  "itemCount": 641,
+  "itemCount": 596,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -175,64 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jalen-hurts|suspended|2026-12-14",
-      "firedAt": "2026-12-14T21:10:56.251Z",
+      "id": "arch-manning|fired|2026-12-14",
+      "firedAt": "2026-12-14T23:01:04.278Z",
       "update": false,
       "entity": {
-        "name": "Jalen Hurts",
+        "name": "Arch Manning",
         "kind": "qb",
-        "sport": "nfl",
+        "sport": "ncaaf",
         "team": null,
         "teamId": null
       },
-      "event": "suspended",
-      "headline": "Another twist in Jalen Hurts saga? Eagles medical chief takes leave from team amid investigation - NJ.com",
+      "event": "fired",
+      "headline": "Texas QB Arch Manning dismisses questions about future heading into College Football Playoff - Yardbarker",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T20:47:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-14T22:41:53.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Another twist in Jalen Hurts saga? Eagles medical chief takes leave from team amid investigation - NJ.com",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOGIxTHl1ajVEX2Y3NW9PekxQSmw3OXgxZEFSWGFZZmwwN2duWmhpTWFNS3VzUUVHcTNOcEFQVUgwR1BOY2VrcGEzYlhLN3NWUlFPcWlFaWcxWHRPeV9TMDFfbFNocEItVnpId2tZeGRFV2FqSDcxYkR6RTFkN0lXT2I0SGNtUVN4X3ZtTnQyN2taeV94UWNDUlg3UHAxSVZGMWxnVjM0TGhYaGw5R0xmUG5JMzk1Q1lONmtrVlVOMlo0UWplcmhNQ2R0di1aR1E?oc=5",
-          "at": "2026-12-14T20:47:00.000Z"
+          "title": "Texas QB Arch Manning dismisses questions about future heading into College Football Playoff - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNY0xvV3RRQU5MaHdQX01ycHQ4Zk44QWkzWFB6ejR3dGplZHh1amNVUFA5NjM1R2hkVFUwSzdPWHd3bkdBbjlXRHB1RTFhaGtQRmVLSnJLVXkyTXpkXzNUYVpBa25pNnRzVHVVdmR3djJKdWdNTk0xcVFJcGFaaklVNHhyRzhLd1pIRzVQRDYxTEowYVJjczctVlZnOGNsWkZoNWhpc3hYY1dHc3VoTHNlbWtZSzNCXzJOaDFuN1RmaGEtS2x1NVQwSElqcDlHZ3hBcHcwYXdXUERZUUNRTFFWejBIdUJxYXQ2d0FtMHRydUxMSzludHc?oc=5",
+          "at": "2026-12-14T22:41:53.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Eagles’ top doctor takes leave from team amid Jalen Hurts investigation - Larry Brown Sports",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0hUXzNGY0E1bkdRNTY4ckZhQTdENUlZdVJGVkdYWFlhQ3gzaURqb3RWdnhIYkJuOUV0ZXNFTWwzWjJtSlpic3kyckV5SkQwZ0tYaTF6Y2xpOC1iVFp3WkxNRjlzTHhEek1CNjRpbjVIVDE3ekJtQUgxWGRmaGREY2p1NEF3SlFDcDhRVnB4amZOYTJ0QVdCTEJ0TURqMUNFVzdzdVJTZTh1dThGRHFTRVZGdTV3UQ?oc=5",
-          "at": "2026-12-14T20:55:13.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles team doctor reportedly goes on leave in wake of investigation into Jalen Hurts' blood clots - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRS01dHFjSW1jVzVFQ2plTlBnclRjdF9yLWh2Si0wZ1h0dzZ2VTlEWFhYMkVhd3JYOEd5bGhqYWMxalMta1RsQ291dU9KcGJrcHdEaDdLYVN3NUpTQ1Axc3g2WkRwbm1GbXV4ZVllZTh6bWxSVjBESERFS1Z0eF91YUlNTy1wQi1NTi1UVHBMZFBLM0xJbnJWNkVyWXVTRDBKSENIeldNZmRRSjg0UVpyR2pfMlpsZnNXaGh2WF9oMnB2c3dFX3F0R201dkpiMkZJWFRHVV9rdzBuaE1DNEE?oc=5",
-          "at": "2026-12-14T20:58:12.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles team doctor reportedly goes on leave in wake of investigation into Jalen Hurts' blood clots - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOTkEyMXcweXJPZlV0TGtzUklLN0hqQmtrUlhGRFBrZTNUVmNWZ3JnZU1sSmM3Z1VFMkFOQ3FEcjRZQkluaUNfdzdlT3h5WjE5WkU4cUQ0WkVaQ0dOOU14cVhIT0ZTa0Y4MEU5WWxyQ0lvMnNKT2hHUmoyNmhFT183RDBuS0xsLU5IOWxfN1docG51dUpxODI0ZDl4RWF4TmszVnlSeGhPVFdHTTB5aXh0STdjTTkyN01rNnFqY0t0UEluOUstUmFTcno2ZTgzSWFVNGVGMUxSaWxpcUhyVVl5M0Rjbw?oc=5",
-          "at": "2026-12-14T20:58:12.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Eagles team doctor reportedly goes on leave in wake of investigation into Jalen Hurts' blood clots",
-          "url": "https://sports.yahoo.com/nfl/article/eagles-team-doctor-reportedly-goes-on-leave-in-wake-of-investigation-into-jalen-hurts-blood-clots-205812838.html",
-          "at": "2026-12-14T20:58:12.000Z"
+          "family": "espn",
+          "title": "Longhorns' Arch Manning on CFP mindset: 'Everyone is 0-0'",
+          "url": "https://www.espn.com/video/clip/_/id/50783546/everyone-0-0",
+          "at": "2026-12-14T22:53:27.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Hurts press conference",
-        "Jalen Hurts suspended",
-        "Jalen Hurts locker room"
+        "Arch Manning press conference",
+        "Arch Manning fired",
+        "Arch Manning locker room"
       ]
     }
   ]
