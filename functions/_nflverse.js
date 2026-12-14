@@ -45,16 +45,48 @@ async function fetchText(path, ttl) {
     return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
 }
 
+// Conditional variant for the pick'em sync cron: games.csv.gz changes a few
+// times a day, and unzip+parse alone can exceed the free-tier 10ms CPU
+// budget, so the cron sends the stored validators and skips the body
+// entirely on 304. No edge cache (ttl 0) — the conditional request must
+// reach the origin. Returns { text, etag, lastModified, notModified }.
+async function fetchTextConditional(path, { etag, lastModified } = {}) {
+    const headers = {};
+    if (etag) headers['If-None-Match'] = etag;
+    if (lastModified) headers['If-Modified-Since'] = lastModified;
+    const r = await fetch(`${NV}/${path}`, { headers, cf: { cacheTtl: 0, cacheEverything: false } });
+    const validators = {
+        etag: r.headers.get('etag') || etag || null,
+        lastModified: r.headers.get('last-modified') || lastModified || null,
+    };
+    if (r.status === 304) return { text: null, notModified: true, ...validators };
+    if (!r.ok || !r.body) throw new Error(`nflverse ${path}: ${r.status}`);
+    const text = await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).text();
+    return { text, notModified: false, ...validators };
+}
+
 // games.csv holds every season since 1999 (~2 MB); keep only this season's lines
 // before parsing so the CPU cost tracks one season, not the whole file.
 // Exported for pick'em league sync (functions/_pickemSync.js), which needs the
 // raw schedule rows (spreads, kickoff times, playoff rounds), not aggregates.
-export async function nflverseSeasonGames(season) {
-    const text = await fetchText('schedules/games.csv.gz', 3600);
+function seasonGameRows(text, season) {
     const nl = text.indexOf('\n');
     const prefix = `${season}_`;
     const lines = text.slice(nl + 1).split('\n').filter(l => l.startsWith(prefix));
     return toObjects(parseCSV(text.slice(0, nl + 1) + lines.join('\n')));
+}
+
+export async function nflverseSeasonGames(season) {
+    const text = await fetchText('schedules/games.csv.gz', 3600);
+    return seasonGameRows(text, season);
+}
+
+// Pick'em sync source step, kept separate from the write/grade step so
+// parsing can move to GitHub Actions if cron CPU is still over budget.
+export async function nflverseSeasonGamesConditional(season, validators = {}) {
+    const result = await fetchTextConditional('schedules/games.csv.gz', validators);
+    if (result.notModified) return { rows: null, ...result };
+    return { rows: seasonGameRows(result.text, season), ...result, text: undefined };
 }
 
 // Every regular-season game since 1999, for /api/nflstarts. Non-REG lines are

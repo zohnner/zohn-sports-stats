@@ -99,6 +99,20 @@ CREATE TABLE IF NOT EXISTS pick_audit (
     at         INTEGER NOT NULL
 );
 
+-- One row: conditional-fetch validators + last sync outcome for the cron
+-- Worker. Written only when the validators or error state change, so a
+-- no-change sync writes zero rows (D1 free tier: 100k rows written/day
+-- shared with sign-in; review item 4).
+CREATE TABLE IF NOT EXISTS pickem_sync_state (
+    id            INTEGER PRIMARY KEY CHECK (id = 1),
+    season        INTEGER,
+    etag          TEXT,
+    last_modified TEXT,
+    last_fetch_at INTEGER,
+    last_error    TEXT,
+    last_error_at INTEGER
+);
+
 CREATE INDEX IF NOT EXISTS idx_league_members_user ON league_members(user_id, joined_at DESC);
 CREATE INDEX IF NOT EXISTS idx_pickem_games_week ON pickem_games(sport, season, season_type, week, kickoff_at);
 CREATE INDEX IF NOT EXISTS idx_pickem_games_status ON pickem_games(status, kickoff_at);

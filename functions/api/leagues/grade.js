@@ -24,8 +24,10 @@ export async function onRequestPost(context) {
 	}
 	const body = await context.request.json().catch(() => ({}));
 	try {
+		// Operator trigger forces a fetch; the cron path applies skip logic.
 		const result = await syncAndGrade(context.env.USER_DB, {
 			season: Number.isInteger(body?.season) ? body.season : undefined,
+			force: true,
 		});
 		return Response.json(result);
 	} catch (error) {

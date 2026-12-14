@@ -7,7 +7,6 @@ import {
 	rankStandings, roundMultiplier,
 } from './_pickemCore.js';
 import { nflverseSeason } from './_nflverse.js';
-import { syncAndGrade } from './_pickemSync.js';
 
 // NFLVERSE_CREDIT (functions/_nflverse.js) in the form the client renders:
 // schedule/spread/score data is nflverse CC-BY 4.0 and must be credited
@@ -152,16 +151,14 @@ export function serializeGame(row, now = Date.now()) {
 
 export async function getWeekPayload(db, league, userId, requested = {}) {
 	const now = Date.now();
-	let sync = null;
-	let syncError = null;
-	try {
-		sync = await syncAndGrade(db, { season: league.season, now });
-	} catch (error) {
-		// A stale-but-known sheet beats a blank screen; stored games and locks
-		// keep working, and the payload names the failure so the UI shows the
-		// receipt instead of pretending the data is fresh.
-		syncError = String(error?.message || error);
-	}
+	// NO sync in page requests (free-tier CPU: unzip+parse alone can exceed
+	// the 10ms budget). The cron Worker syncs; pages read stored rows and
+	// report the last sync outcome from pickem_sync_state.
+	const syncState = await db.prepare(
+		'SELECT last_fetch_at, last_error FROM pickem_sync_state WHERE id = 1',
+	).first().catch(() => null);
+	const syncError = syncState?.last_error || null;
+	const syncedAt = syncState?.last_fetch_at || null;
 
 	const season = requested.season ?? league.season;
 	const settings = parseLeagueSettings(league.settings);
@@ -184,7 +181,7 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 				seasonStandings: await getStandings(db, league.id, {
 					season, seasonType: settings.scope === 'playoffs' ? 3 : undefined,
 				}),
-				tiebreaker: null, dataCredit: DATA_CREDIT, syncedAt: sync ? now : null, syncError,
+				tiebreaker: null, dataCredit: DATA_CREDIT, syncedAt, syncError,
 			};
 		}
 		seasonType = seasonType ?? current.seasonType;
@@ -277,7 +274,7 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 		seasonStandings,
 		tiebreaker,
 		dataCredit: DATA_CREDIT,
-		syncedAt: sync ? now : null,
+		syncedAt,
 		syncError,
 	};
 }

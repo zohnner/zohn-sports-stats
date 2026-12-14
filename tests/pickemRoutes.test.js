@@ -33,17 +33,21 @@ function makeDb() {
 	// the columns pick'em foreign keys point at.
 	sqlite.exec(`CREATE TABLE user (id TEXT PRIMARY KEY, email TEXT, name TEXT)`);
 	sqlite.exec(fs.readFileSync(path.join(ROOT, 'migrations', '0012_pickem_leagues.sql'), 'utf8'));
-	const stats = { rowsWritten: 0, statements: 0 };
+	const stats = { rowsWritten: 0, rowsRead: 0, statements: 0 };
 	function statement(sql, params = []) {
 		return {
 			bind: (...values) => statement(sql, values),
 			async all() {
 				stats.statements += 1;
-				return { results: sqlite.prepare(sql).all(...params) };
+				const results = sqlite.prepare(sql).all(...params);
+				stats.rowsRead += results.length;
+				return { results };
 			},
 			async first() {
 				stats.statements += 1;
-				return sqlite.prepare(sql).get(...params) ?? null;
+				const row = sqlite.prepare(sql).get(...params) ?? null;
+				if (row) stats.rowsRead += 1;
+				return row;
 			},
 			async run() {
 				stats.statements += 1;
@@ -261,4 +265,60 @@ test('item 3 server rule: missed locked game reserves the lowest value', async (
 		picks: [{ gameId: 's0', selection: 'home', confidence: 16 }],
 	}, now);
 	assert.equal(ok.status, 200);
+});
+
+test('item 4: no-change apply + grade write zero rows; grading reads bounded', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const kickoff = Date.UTC(2026, 11, 13, 18, 0);
+	const parsed = [{
+		id: 'g1', espnId: '1', season: 2026, seasonType: 2, week: 14, round: null,
+		homeTeam: 'KC', awayTeam: 'BUF', homeName: 'Kansas City Chiefs',
+		awayName: 'Buffalo Bills', kickoffAt: kickoff, spreadHome: -3,
+		spreadDetails: 'KC -3', homeScore: 27, awayScore: 20, status: 'final',
+	}];
+	const first = await sync.applyGames(db, parsed, { season: 2026, now: kickoff + 5 * 3600e3 });
+	assert.equal(first.gamesWritten, 1);
+	seedPick(db, 'league1', 'ann', 'g1', 'home', 10, null, null);
+	const grade1 = await sync.gradeFinalGames(db, kickoff + 5 * 3600e3);
+	assert.equal(grade1.picksWritten, 1);
+	assert.equal(grade1.gamesStamped, 1);
+	// No-change run: same parsed games, grade again.
+	db._stats.rowsWritten = 0;
+	db._stats.rowsRead = 0;
+	const second = await sync.applyGames(db, parsed, { season: 2026, now: kickoff + 6 * 3600e3 });
+	const grade2 = await sync.gradeFinalGames(db, kickoff + 6 * 3600e3);
+	assert.equal(second.gamesWritten, 0);
+	assert.equal(grade2.picksRead, 0);
+	assert.equal(grade2.picksWritten, 0);
+	assert.equal(db._stats.rowsWritten, 0);
+	// Score correction: one changed game row, pick re-grades win -> loss.
+	const corrected = [{ ...parsed[0], homeScore: 20, awayScore: 27 }];
+	const third = await sync.applyGames(db, corrected, { season: 2026, now: kickoff + 7 * 3600e3 });
+	assert.equal(third.gamesWritten, 1);
+	const grade3 = await sync.gradeFinalGames(db, kickoff + 7 * 3600e3);
+	assert.equal(grade3.picksRead, 1);
+	assert.equal(grade3.picksWritten, 1);
+	const row = db._sqlite.prepare('SELECT result, points FROM picks').get();
+	assert.equal(row.result, 'loss');
+});
+
+test('item 4: syncDue skips quiet runs, wakes for live/freeze/discovery', () => {
+	const now = Date.UTC(2026, 11, 15, 12, 30); // Tue 12:30 UTC
+	const base = { storedCount: 272, games: [], regComplete: false, playoffCount: 0 };
+	assert.equal(sync.syncDue(base, now).due, false);
+	assert.equal(sync.syncDue({ ...base, storedCount: 0 }, now).reason, 'empty');
+	const live = { status: 'scheduled', kickoffAt: now + 10 * 60e3, seasonType: 2 };
+	assert.equal(sync.syncDue({ ...base, games: [live] }, now).reason, 'live_window');
+	const freeze = {
+		status: 'scheduled', kickoffAt: now + 4 * 86400e3, seasonType: 3,
+		spreadFrozenAt: null, freezeAt: now - 60e3,
+	};
+	assert.equal(sync.syncDue({ ...base, games: [freeze] }, now).reason, 'freeze_due');
+	const discovery = { ...base, regComplete: true, playoffCount: 6 };
+	assert.equal(sync.syncDue(discovery, Date.UTC(2027, 0, 5, 12, 2)).reason, 'playoff_discovery');
+	assert.equal(sync.syncDue(discovery, Date.UTC(2027, 0, 5, 12, 30)).due, false);
+	assert.equal(sync.syncDue(base, Date.UTC(2026, 11, 15, 17, 2)).reason, 'daily_refresh');
 });
