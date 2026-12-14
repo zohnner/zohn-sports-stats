@@ -216,17 +216,18 @@ async function displayNCAABScores(opts = {}) {
         return;
     }
 
-    grid.innerHTML = `
+    // A live refresh redraws over the cards already there.
+    if (!opts.fresh || !grid.querySelector('.scores-day')) grid.innerHTML = `
         <div class="home-today">
             <div class="home-section-hdr">
                 <span class="home-section-title">College Basketball — Scoreboard</span>
                 <span class="home-section-date">${dateStr}</span>
             </div>
-            <div class="home-today-grid" id="ncaabScoresGrid">
+            <div id="ncaabScoresGrid"><div class="home-today-grid">
                 <div class="skeleton-line" style="height:96px;border-radius:var(--radius)"></div>
                 <div class="skeleton-line" style="height:96px;border-radius:var(--radius)"></div>
                 <div class="skeleton-line" style="height:96px;border-radius:var(--radius)"></div>
-            </div>
+            </div></div>
         </div>`;
 
     try {
@@ -234,9 +235,8 @@ async function displayNCAABScores(opts = {}) {
         AppState.ncaabGames = games;
         const cell = document.getElementById('ncaabScoresGrid');
         if (!cell) return;
-        cell.innerHTML = games.length
-            ? games.map(_ncaabGameCard).join('')
-            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">Nothing on the college board right now. The next slate shows up here on game day.</p></div>`;
+        if (games.length) GameDay.renderSlate(cell, games, { normalize: Scorebug.normalizeNCAABGame });
+        else cell.innerHTML = `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">Nothing on the college board right now. The next slate shows up here on game day.</p></div>`;
         if (typeof updateNCAABTicker === 'function') updateNCAABTicker(games);
     } catch (err) {
         Logger.warn('NCAAB scoreboard failed', err, 'NCAAB');

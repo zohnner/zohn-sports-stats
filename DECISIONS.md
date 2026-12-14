@@ -4675,3 +4675,15 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** Two posts to the same page on one day count together, and late clicks land on the day they happen. Visits before this shipped stay in `x`. Blocked scripts are not counted.
 
 **Tests.** `tests/visitBeacon.test.js`, `tests/statsRoute.test.js`.
+
+## D-255 — Every football and basketball Scores page uses the lead-line card, grouped by day (2026-12-14)
+
+**Why.** The lead line (D-253) was on Home only. The five Scores pages still drew three older card designs, and the NFL one carried the "Points by Quarter" bars the owner had just called clunky.
+
+**What.** NFL, NCAAF, NBA, NCAAB and WNBA Scores pages all go through `GameDay.renderSlate`. `Scorebug.daySections` groups the games: live first, then today, then the days ahead, then past days with the latest first. A week picked by hand runs in date order. Days with few games share a row. The NFL card keeps its leverage badge, down and distance, and passing, rushing and receiving leaders below the headline; football team names link to the team page. The old NFL and NCAAF cards and the quarter bars are deleted. The minute refresh redraws in place, so it no longer flashes gray placeholders and a new score can land (D-252).
+
+**Bugs fixed on the way.** The NFL and NCAAF week pickers stayed on screen after moving to another sport. The NFL minute refresh replaced a week picked by hand with the current one; it now refreshes the picked week. The selected picker button was black on dark teal in light theme.
+
+**Limits.** The MLB Scores page is unchanged: the lead line has no baseball version. Sport landing pages keep their compact cards.
+
+**Tests.** `daySections` in `tests/scorebug.test.js`, card links and extra rows in `tests/gameStrata.test.js`. Live updates were checked by replaying Week 14 games through the real 60-second refresh.

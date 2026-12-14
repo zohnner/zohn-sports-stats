@@ -50,6 +50,30 @@
             ? '' : d.toLocaleDateString('en-US', { timeZone: ET, weekday: 'short' }) + ' ';
         return wd + time + (short ? '' : ' ET');
     }
+    // A Scores page's games by Eastern day: live first, then today, what's
+    // next, then what's done, latest day first. picked (a week chosen by hand)
+    // runs straight through in date order instead.
+    // → [{ label, live, games }]; label is '' when today is all there is.
+    function daySections(games, now, picked) {
+        const key = d => d.toLocaleDateString('en-CA', { timeZone: ET });
+        const today = key(new Date(now)), near = n => key(new Date(now + n * 864e5));
+        const days = new Map(), live = [];
+        (games || []).forEach(g => {
+            if (g.isLive) { live.push(g); return; }
+            const d = new Date(g.date || NaN), k = isNaN(d) ? '' : key(d);
+            if (!days.has(k)) days.set(k, []);
+            days.get(k).push(g);
+        });
+        const name = k => !k ? 'Date to be set' : k === today ? 'Today' : k === near(1) ? 'Tomorrow' : k === near(-1) ? 'Yesterday'
+            : new Date(k + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+        const dated = [...days.keys()].filter(Boolean).sort();
+        const order = picked ? dated : [...dated.filter(k => k >= today), ...dated.filter(k => k < today).reverse()];
+        if (days.has('')) order.push('');
+        const out = order.map(k => ({ label: name(k), live: false, games: days.get(k).sort((a, b) => !!a.isFinal - !!b.isFinal) }));
+        if (live.length) out.unshift({ label: `${live.length} game${live.length > 1 ? 's' : ''} in progress`, live: true, games: live });
+        if (out.length === 1 && out[0].label === 'Today') out[0].label = '';
+        return out;
+    }
     // The games a basketball ticker shows: under way, over, or starting today
     // (Eastern). Counting only live/final games left the NBA and WNBA tickers
     // as skeleton pills every day until the first tip.
@@ -331,7 +355,8 @@
     function renderScoreCard(m, opts) {
         opts = opts || {};
         // opts.strata (home grid): lead line and headline. opts.pointsOf(m, opts)
-        // supplies the game's scoring points (GameDay.pointsOf).
+        // supplies the game's scoring points (GameDay.pointsOf). opts.extra: more
+        // rows under the headline; opts.teamGo(side): a view the team name opens.
         const strata = !!opts.strata && typeof GameStrata !== 'undefined';
         const parts = strata ? cardParts(m, opts) : null;
         const star = typeof opts.favStar === 'function' ? opts.favStar : () => '';
@@ -342,8 +367,13 @@
         const goAttrs = go ? ` onclick="navigateWithTransition('${go}')" onkeydown="if(event.key==='Enter')navigateWithTransition('${go}')"` : '';
         // --sweep: the color GameDay.land sends across the row when this team scores.
         const rowStyle = s => strata ? ` style="--sweep:${esc(parts.pair[s === m.away ? 'away' : 'home'].fill)}"` : '';
+        const nameHtml = s => {
+            const to = opts.teamGo ? opts.teamGo(s) : '';
+            return to ? `<a class="hgc-name" href="#${esc(to)}" onclick="event.stopPropagation();event.preventDefault();navigateTo('${esc(to)}')" onkeydown="event.stopPropagation()">${esc(s.short || s.abbr)}</a>`
+                : `<span class="hgc-name">${esc(s.short || s.abbr)}</span>`;
+        };
         const abbrHtml = s => strata
-            ? `<span class="hgc-name">${esc(s.short || s.abbr)}</span>${s.record ? `<span class="hgc-record">${esc(s.record)}</span>` : ''}`
+            ? `${nameHtml(s)}${s.record ? `<span class="hgc-record">${esc(s.record)}</span>` : ''}`
             : esc(s.abbr);
         const row = (s) => `
                 <div class="hgc-row${strata && s.winner ? ' hgc-row--won' : ''}"${rowStyle(s)}>
@@ -370,6 +400,7 @@
                 ${m.liveHtml}
                 ${wpRow(m)}
                 ${parts ? parts.headHtml : ''}
+                ${opts.extra ? `<div class="hgc-extra">${opts.extra}</div>` : ''}
                 ${m.matchHtml}
                 <div class="hgc-card-footer">
                     ${glyph ? `<span class="hgc-glyph" aria-hidden="true">${_iconSvg(glyph)}</span>` : ''}
@@ -444,6 +475,6 @@
     global.Scorebug = {
         normalizeMLBGame, normalizeNFLGame, normalizeNCAAFGame,
         normalizeNBAGame, normalizeNCAABGame, normalizeWNBAGame,
-        renderScoreCard, renderTickerItem, fillTicker, startLabel, upcomingLabels, tickerGames, wpRow, toggleRule, flowHtml, cardParts,
+        renderScoreCard, renderTickerItem, fillTicker, startLabel, upcomingLabels, tickerGames, daySections, wpRow, toggleRule, flowHtml, cardParts,
     };
 })(typeof window !== 'undefined' ? window : globalThis);

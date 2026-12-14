@@ -557,7 +557,7 @@ function _renderNFLScoresNav() {
     const pillStyle = (active) => `padding:0.32rem 0.78rem;border-radius:var(--radius-full);
         border:1px solid ${active ? 'var(--accent)' : 'var(--border-default)'};
         background:${active ? 'var(--accent)' : 'transparent'};
-        color:${active ? '#0b0b0d' : 'var(--text-secondary)'};
+        color:${active ? 'var(--text-on-accent)' : 'var(--text-secondary)'};
         font-weight:700;font-size:var(--text-xs);cursor:pointer;white-space:nowrap;flex-shrink:0`;
 
     const todayBtn = `<button data-nfl-stoday="1" style="${pillStyle(!f)}">Today</button>`;
@@ -574,7 +574,7 @@ function _renderNFLScoresNav() {
         return `<button data-nfl-sweek="${w}" style="padding:0.3rem 0.66rem;border-radius:var(--radius-full);
             border:1px solid ${active ? 'var(--accent)' : 'var(--border-default)'};
             background:${active ? 'var(--accent)' : 'transparent'};
-            color:${active ? '#0b0b0d' : 'var(--text-secondary)'};
+            color:${active ? 'var(--text-on-accent)' : 'var(--text-secondary)'};
             font-weight:600;font-size:var(--text-xs);cursor:pointer;white-space:nowrap;flex-shrink:0">${weekLabel(w)}</button>`;
     }).join('');
 
@@ -669,7 +669,6 @@ function _nflScoresLeverage(g) {
 
 function displayNFLGames(games) {
     const grid = document.getElementById('playersGrid');
-    grid.className = 'games-grid';
 
     if (!games?.length) {
         grid.className = '';
@@ -680,214 +679,25 @@ function displayNFLGames(games) {
         return;
     }
 
-    const liveCount = games.filter(g => g.isLive).length;
-    // Only worth sub-sorting/badging once there's an actual choice between
-    // live games (a lone Thursday-night game has nothing to be "closest"
-    // relative to) -- this is exactly the Sunday-afternoon-slate case where
-    // it adds real value and does nothing on a one-game night.
-    const showLeverage = liveCount > 1;
-    // The default "Today" tab's fetch actually returns the whole current
-    // week (see updateNFLTicker's own comment on fetchNFLScoreboard's
-    // no-params call) -- a visitor lands on "Today" wanting today's game(s)
-    // and instead saw them flattened into the same list as five days of
-    // upcoming games, no visual distinction. Only promotes today's games
-    // when actually on the default tab; an explicit week pick (Wk 5, say)
-    // stays a plain chronological list even if today happens to fall in it
-    // -- browsing a specific week on purpose shouldn't get reshuffled.
-    const isTodayTab = !_nflScoresFilter;
-    const primaryRank = (g) => (isTodayTab && _nflIsGameToday(g)) ? 0 : 1;
-    const secondaryRank = (g) => g.isLive ? 0 : (!g.isFinal ? 1 : 2);
-    const ordered = games.slice().sort((a, b) => {
-        const p = primaryRank(a) - primaryRank(b);
-        if (p !== 0) return p;
-        const r = secondaryRank(a) - secondaryRank(b);
-        if (r !== 0) return r;
-        if (showLeverage && a.isLive && b.isLive) return _nflScoresLeverage(b) - _nflScoresLeverage(a);
-        return 0; // stable sort preserves ESPN's own order otherwise
+    // Several live games: the one that matters most right now comes first and says so.
+    const live = games.filter(g => g.isLive).sort((a, b) => _nflScoresLeverage(b) - _nflScoresLeverage(a));
+    const top = live.length > 1 ? live[0].id : null;
+    const ordered = live.length > 1 ? [...live, ...games.filter(g => !g.isLive)] : games;
+    grid.className = '';
+    GameDay.renderSlate(grid, ordered, {
+        normalize: Scorebug.normalizeNFLGame, picked: !!_nflScoresFilter, slateHigh: !_nflScoresFilter,
+        card: g => ({ extra: _nflCardExtra(g, g.id === top), teamGo: s => 'nfl-team-' + s.abbr }),
     });
-    const topLeverageId = showLeverage ? ordered.find(g => g.isLive)?.id : null;
-    const hasToday = isTodayTab && ordered.some(g => primaryRank(g) === 0);
-    const hasRest = ordered.some(g => primaryRank(g) === 1);
-    const fragment = document.createDocumentFragment();
-    if (liveCount) {
-        const h = document.createElement('div');
-        h.className = 'nfl-gameday-head';
-        h.innerHTML = `${GameKit.statePill('live', 'Live now')} ${liveCount} game${liveCount > 1 ? 's' : ''} in progress`;
-        fragment.appendChild(h);
-    }
-    if (hasToday && hasRest) {
-        const th = document.createElement('div');
-        th.className = 'nfl-gameday-head nfl-gameday-head--sub';
-        th.textContent = 'Today';
-        fragment.appendChild(th);
-    }
-    let restHeaderInserted = !(hasToday && hasRest);
-    ordered.forEach(game => {
-        if (!restHeaderInserted && primaryRank(game) === 1) {
-            const rh = document.createElement('div');
-            rh.className = 'nfl-gameday-head nfl-gameday-head--sub';
-            rh.textContent = 'This Week';
-            fragment.appendChild(rh);
-            restHeaderInserted = true;
-        }
-        fragment.appendChild(_createNFLGameCard(game, game.id === topLeverageId));
-    });
-    grid.innerHTML = '';
-    grid.appendChild(fragment);
 }
 
-// D-099 (2026-08-16): rewritten onto the same `.game-card-header` /
-// `.game-matchup` / `.game-scores` grid MLB's card already uses (see
-// "Game Cards — redesigned" in components.css). Before this, NFL's card used
-// its own `.game-teams`/`.game-vs` wrapper markup, which has never had CSS
-// rules of its own — the two `.game-team` blocks fell back to plain stacked
-// block layout instead of the shared component's 3-column
-// `1fr auto 1fr` grid, so each card rendered as a tall, sparse vertical
-// stack (logo, abbr, score, "@", logo, abbr, score) instead of the compact
-// side-by-side matchup every competitor (ESPN/Yahoo/CBS) uses. Reported live
-// as "hard to read anything on the card" (2026-08-16). NFL's own extras —
-// live down/distance (`.game-situation`, D-096) and stat leaders
-// (`.game-leaders`, D-098) — were already built against this same shared
-// system and needed no changes; only the outer wrapper was on old markup.
-// Team order matches MLB's card exactly (home left, away right, no literal
-// "@" — the grid layout alone conveys the matchup) for one visual recipe
-// across sports, not a bespoke NFL treatment.
-function _createNFLGameCard(game, isTopLeverage) {
-    const card = document.createElement('div');
-    card.className = 'game-card' + (game.isLive ? ' game-card--live' : '');
-    card.dataset.gameId = game.id;
-    card.style.cursor = 'pointer';
-    card.onclick = () => navigateTo('nfl-game-' + game.id);
-
-    const hs = game.homeTeam.score;
-    const as = game.awayTeam.score;
-    const hasScore = game.isFinal || game.isLive || hs > 0 || as > 0;
-
-
-    let dateStr = '';
-    if (game.date) {
-        try { dateStr = new Date(game.date).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }); } catch (_) {}
-    }
-
-    // D-104 (2026-08-15, owner-approved options A + B + C from the graphics
-    // brainstorm): ghost logo watermark, inline W-L records, quarter-by-quarter
-    // Game Flow chart -- all sourced from fields the card already fetched for
-    // free (see _nflRecordSummary/_nflLinescores above). No new data calls.
-    const homeColor = getNFLTeamColor(game.homeTeam.abbr);
-
-    const teamBlock = (team, won, extraCls) => {
-        const color = getNFLTeamColor(team.abbr);
-        return `
-        <div class="game-team ${extraCls || ''} ${won ? 'game-team--winner' : ''}" data-team-abbr="${_escHtml(team.abbr)}" style="cursor:pointer" role="button" tabindex="0" aria-label="${_escHtml(team.name || team.abbr)}">
-            <div class="game-team-logo" ${color ? `style="background:${color}cc"` : ''}>
-                ${team.logo ? `<img class="game-logo-img" src="${_escHtml(team.logo)}" alt="${_escHtml(team.abbr)}" loading="lazy" data-remove-on-error>` : ''}
-                <span class="game-logo-text">${_escHtml(team.abbr)}</span>
-            </div>
-            <div class="game-team-abbr">${_escHtml(team.abbr)}</div>
-            <div class="game-team-name" title="${_escHtml(team.name || '')}">${_escHtml(team.name || '')}</div>
-            ${team.record ? `<div class="game-team-rec">${_escHtml(team.record)}</div>` : ''}
-        </div>`;
-    };
-
-    // Option A -- Game Flow: paired per-quarter bars, team-brand-colored (the
-    // site's existing identity channel -- see DESIGN.md border=identity rule
-    // and dataviz-skill categorical reasoning applied in the brainstorm doc).
-    // Only rendered once real scoring data exists for at least one period;
-    // scheduled games with empty linescores fall through to nothing, same
-    // "absent degrades to nothing" rule the rest of this file already follows.
-    const homeLS = game.linescores?.home || [];
-    const awayLS = game.linescores?.away || [];
-    const numPeriods = Math.max(homeLS.length, awayLS.length);
-    let flowHtml = '';
-    if (numPeriods > 0 && (game.isFinal || game.isLive)) {
-        const awayColorRaw = getNFLTeamColor(game.awayTeam.abbr);
-        const flowPair = _matchupTeamColors(awayColorRaw ? { primary: awayColorRaw } : null, homeColor ? { primary: homeColor } : null);
-        const flowHomeColor = flowPair.home || 'var(--text-secondary)';
-        // Live-verified (2026-08-15) that _NFL_TEAM_COLOR has real duplicate
-        // hexes across unrelated teams -- GB/PIT, CIN/DEN, ATL/HOU/KC and
-        // NE/SF each share one color -- so two brand
-        // colors in the same matchup can be visually identical. A 2-series
-        // chart with indistinguishable series colors is a real dataviz
-        // failure (can't tell whose bar is whose), not a cosmetic nit, so the
-        // away side falls back to a neutral gray whenever it would collide
-        // with (or is missing relative to) the home color, same "absent
-        // degrades to nothing" fallback already used for teams with no
-        // mapped color at all. Extended 2026-09-26 from exact-hex equality to
-        // near-misses (CAR/LAC, BUF/IND, ARI/WAS) via _matchupTeamColors.
-        const flowAwayColor = flowPair.away || 'var(--text-muted)';
-        const maxVal = Math.max(1, ...homeLS, ...awayLS);
-        const periodLabel = (i) => i < 4 ? `Q${i + 1}` : (numPeriods - i <= 1 ? 'OT' : `OT${i - 3}`);
-        const bars = Array.from({ length: numPeriods }, (_, i) => {
-            const hv = Number(homeLS[i]) || 0;
-            const av = Number(awayLS[i]) || 0;
-            const hh = Math.max(3, Math.round((hv / maxVal) * 40));
-            const ah = Math.max(3, Math.round((av / maxVal) * 40));
-            return `
-            <div class="game-flow-q">
-                <div class="game-flow-bars">
-                    <div class="game-flow-bar" style="height:${hh}px;background:${flowHomeColor}" title="${_escHtml(game.homeTeam.abbr)} ${periodLabel(i)}: ${hv}"></div>
-                    <div class="game-flow-bar" style="height:${ah}px;background:${flowAwayColor}" title="${_escHtml(game.awayTeam.abbr)} ${periodLabel(i)}: ${av}"></div>
-                </div>
-                <span class="game-flow-q-label">${periodLabel(i)}</span>
-            </div>`;
-        }).join('');
-        flowHtml = `
-        <div class="game-flow">
-            <div class="game-flow-label">Game Flow · Points by Quarter</div>
-            <div class="game-flow-chart">${bars}</div>
-            <div class="game-flow-legend">
-                <span><i style="background:${flowHomeColor}"></i>${_escHtml(game.homeTeam.abbr)}</span>
-                <span><i style="background:${flowAwayColor}"></i>${_escHtml(game.awayTeam.abbr)}</span>
-            </div>
-        </div>`;
-    }
-
-    // Option C -- ghost logo watermark, home team's brand color. Omitted
-    // entirely (not a fallback color) when the team has no mapped brand
-    // color -- DESIGN.md reserves brand orange for actual brand use, so a
-    // decorative element never borrows it as a substitute identity color.
-    const ghostHtml = homeColor
-        ? `<div class="game-card-ghost-logo" style="background:radial-gradient(circle, ${homeColor} 0%, transparent 70%)"></div>`
-        : '';
-
-    card.innerHTML = `
-        ${ghostHtml}
-        <div class="game-card-header">
-            <span class="game-date">${dateStr}${game.broadcast ? ` · ${_escHtml(game.broadcast)}` : ''}</span>
-            ${GameKit.statePill(game.isLive ? 'live' : game.isFinal ? 'final' : 'sched', _cardStatusLabel(game))}
-        </div>
-        ${isTopLeverage ? `<div class="game-badge game-badge--leverage">Biggest moment right now</div>` : ''}
-        <div class="game-matchup">
-            ${teamBlock(game.awayTeam, game.awayTeam.winner)}
-            <div class="game-scores">
-                <span class="game-score ${game.awayTeam.winner ? 'game-score--win' : hasScore && !game.awayTeam.winner ? 'game-score--loss' : ''}">${hasScore ? as : '—'}</span>
-                <span class="game-scores-sep">:</span>
-                <span class="game-score ${game.homeTeam.winner ? 'game-score--win' : hasScore && !game.homeTeam.winner ? 'game-score--loss' : ''}">${hasScore ? hs : '—'}</span>
-            </div>
-            ${teamBlock(game.homeTeam, game.homeTeam.winner, 'game-team--home')}
-        </div>
-        ${typeof Scorebug !== 'undefined' ? Scorebug.wpRow(Scorebug.normalizeNFLGame(game)) : ''}
-        ${game.isLive && game.situation ? `<div class="game-situation${game.situation.isRedZone ? ' game-situation--redzone' : ''}">${_escHtml(game.situation.text)}</div>` : ''}
-        ${flowHtml}
-        ${game.leaders?.length ? `<div class="game-leaders">${game.leaders.map(l =>
-            `<div class="game-leader-row"><span class="game-leader-cat">${_escHtml(l.cat)}</span> ${_escHtml(l.teamAbbr)} ${_escHtml(l.name)} — ${_escHtml(l.stat)}</div>`
-        ).join('')}</div>` : ''}
-    `;
-
-    // Per-team click-through to that team's page (mirrors MLB's card), same
-    // stopPropagation-guarded pattern so it doesn't fight the card-level
-    // click into the game detail view.
-    card.querySelectorAll('.game-team[data-team-abbr]').forEach(el => {
-        const handler = e => {
-            e.stopPropagation();
-            const abbr = el.dataset.teamAbbr;
-            if (abbr) navigateTo('nfl-team-' + abbr);
-        };
-        el.addEventListener('click', handler);
-        el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handler(e); } });
-    });
-
-    return card;
+// What the scoreboard knows beyond the score: down and distance (D-096) and
+// the game's passing, rushing and receiving leaders (D-098).
+function _nflCardExtra(g, isTop) {
+    const sit = g.isLive && g.situation;
+    return (isTop ? '<div class="game-badge game-badge--leverage">Biggest moment right now</div>' : '')
+        + (sit ? `<div class="game-situation${sit.isRedZone ? ' game-situation--redzone' : ''}">${_escHtml(sit.text)}</div>` : '')
+        + (g.leaders?.length ? `<div class="game-leaders">${g.leaders.map(l =>
+            `<div class="game-leader-row"><span class="game-leader-cat">${_escHtml(l.cat)}</span> ${_escHtml(l.teamAbbr)} ${_escHtml(l.name)} ${_escHtml(l.stat)}</div>`).join('')}</div>` : '');
 }
 
 // ── Sleeper player pool (validated NFL player source) ─────────
@@ -1176,7 +986,7 @@ function displayNFLInjuries() {
         return `<button data-nfl-inj-pos="${f}" style="padding:0.32rem 0.74rem;border-radius:var(--radius-full);
             border:1px solid ${active ? 'var(--accent)' : 'var(--border-default)'};
             background:${active ? 'var(--accent)' : 'transparent'};
-            color:${active ? '#0b0b0d' : 'var(--text-secondary)'};
+            color:${active ? 'var(--text-on-accent)' : 'var(--text-secondary)'};
             font-weight:700;font-size:var(--text-xs);cursor:pointer">${f}</button>`;
     };
     const bar = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;padding:0 0.25rem 0.85rem">
@@ -1286,7 +1096,7 @@ function displayNFLWaivers(adds) {
         return `<button data-nfl-wv-pos="${f}" style="padding:0.32rem 0.74rem;border-radius:var(--radius-full);
             border:1px solid ${active ? 'var(--accent)' : 'var(--border-default)'};
             background:${active ? 'var(--accent)' : 'transparent'};
-            color:${active ? '#0b0b0d' : 'var(--text-secondary)'};
+            color:${active ? 'var(--text-on-accent)' : 'var(--text-secondary)'};
             font-weight:700;font-size:var(--text-xs);cursor:pointer">${f}</button>`;
     };
     const bar = `<div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;padding:0 0.25rem 0.85rem">

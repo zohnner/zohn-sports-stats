@@ -194,3 +194,28 @@ test('normalizeNCAAFGame + ticker: id, logo, sport', () => {
     assert.match(html, /data-game-id="g99"/); assert.match(html, /data-sport="ncaaf"/);
     assert.match(html, /src="uga.png"/);
 });
+
+// ── Scores pages by day (D-254) ──
+const sections = (games, now, picked) => JSON.parse(JSON.stringify(load().daySections(games, Date.parse(now), picked)))
+    .map(s => [s.label, s.games.map(g => g.id).join()]);
+const NFL_WEEK = [
+    { id: 'thu', date: '2026-12-11T01:15:00Z', isFinal: true },
+    { id: 'sun1', date: '2026-12-13T18:00:00Z', isFinal: true },
+    { id: 'snf', date: '2026-12-14T01:20:00Z', isFinal: true },
+    { id: 'mnf', date: '2026-12-15T01:15:00Z' },
+];
+test('daySections: today, then what is next, then the latest results first', () => {
+    assert.deepEqual(sections(NFL_WEEK, '2026-12-14T17:00:00Z'), [['Today', 'mnf'], ['Yesterday', 'sun1,snf'], ['Thursday, December 10', 'thu']]);
+    assert.deepEqual(sections(NFL_WEEK, '2026-12-13T15:00:00Z')[1], ['Tomorrow', 'mnf'], 'a Sunday night kickoff is Sunday in Eastern time');
+});
+test('daySections: live games lead, whatever their day', () => {
+    const g = NFL_WEEK.map(x => (x.id === 'snf' ? { ...x, isFinal: false, isLive: true } : x));
+    assert.deepEqual(sections(g, '2026-12-14T03:00:00Z')[0], ['1 game in progress', 'snf']);
+});
+test('daySections: a week picked by hand runs in date order', () => {
+    assert.deepEqual(sections(NFL_WEEK, '2026-12-20T17:00:00Z', true).map(s => s[1]), ['thu', 'sun1,snf', 'mnf']);
+});
+test('daySections: no heading when today is all there is; undated games go last', () => {
+    assert.deepEqual(sections([{ id: 'a', date: '2026-12-14T23:00:00Z' }], '2026-12-14T17:00:00Z'), [['', 'a']]);
+    assert.deepEqual(sections([{ id: 'x' }, { id: 'a', date: '2026-12-14T23:00:00Z' }], '2026-12-14T17:00:00Z').at(-1), ['Date to be set', 'x']);
+});
