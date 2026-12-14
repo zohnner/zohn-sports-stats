@@ -107,51 +107,141 @@ test('standings order: points, wins, fewer losses, then name; ties share rank', 
 	]);
 });
 
-test('parseScoreboard extracts frozen-spread inputs and final scores', () => {
-	const parsed = core.parseScoreboard({
-		season: { year: 2026, type: { type: 3 } },
-		week: { number: 1 },
-		events: [{
-			id: '401', date: '2027-01-16T21:30:00Z',
-			competitions: [{
-				status: { type: { state: 'post', completed: true } },
-				odds: [{ spread: -3.5, details: 'KC -3.5' }],
-				competitors: [
-					{ homeAway: 'home', score: '27', team: { abbreviation: 'KC', displayName: 'Kansas City Chiefs' } },
-					{ homeAway: 'away', score: '20', team: { abbreviation: 'BUF', displayName: 'Buffalo Bills' } },
-				],
-			}],
-		}],
-	});
-	assert.equal(parsed.seasonType, 3);
-	assert.equal(parsed.games[0].spreadHome, -3.5);
-	assert.equal(parsed.games[0].status, 'final');
-	assert.equal(parsed.games[0].homeScore, 27);
+test('nflverse spread_line sign: positive = home favored, stored negated', () => {
+	// Verified against the live games.csv 2026-12-13 (spread_line always
+	// agrees with home_moneyline < 0): PIT at JAX spread_line +6.5 means
+	// JAX -6.5 (home favored); BUF at GB spread_line -2.5 means BUF -2.5
+	// (away favored). Stored spreadHome is the negation.
+	assert.equal(core.spreadHomeFromNflverse('6.5'), -6.5);
+	assert.equal(core.spreadHomeFromNflverse('-2.5'), 2.5);
+	assert.equal(core.spreadHomeFromNflverse('0'), -0);
+	assert.equal(core.spreadHomeFromNflverse(''), null);
+	assert.equal(core.spreadHomeFromNflverse(null), null);
+	// And grading agrees: JAX -6.5 at home, wins by 7 -> home covers.
+	const settings = { mode: 'ats', confidence: true };
+	assert.deepEqual(
+		core.gradePick({ selection: 'home', confidence: 5, settings, game: finalGame(27, 20, core.spreadHomeFromNflverse('6.5')) }),
+		{ result: 'win', points: 5 },
+	);
+	// BUF -2.5 at GB, GB loses by 2 -> home (GB) covers as underdog.
+	assert.deepEqual(
+		core.gradePick({ selection: 'home', confidence: 5, settings, game: finalGame(20, 22, core.spreadHomeFromNflverse('-2.5')) }),
+		{ result: 'win', points: 5 },
+	);
 });
 
-test('parseScoreboard accepts the live top-level season shape', () => {
-	// Verified against site.web.api.espn.com on 2026-12-13: top-level
-	// season.type is a bare number, and an away favorite carries a positive
-	// spread (BUF -2.5 at GB => spread +2.5, home-team perspective).
-	const parsed = core.parseScoreboard({
-		season: { type: 2, year: 2026 },
-		week: { number: 14 },
-		events: [{
-			id: '402', date: '2026-12-14T01:20:00Z',
-			competitions: [{
-				status: { type: { state: 'pre', completed: false } },
-				odds: [{ spread: 2.5, details: 'BUF -2.5' }],
-				competitors: [
-					{ homeAway: 'home', score: '0', team: { abbreviation: 'GB', displayName: 'Green Bay Packers' } },
-					{ homeAway: 'away', score: '0', team: { abbreviation: 'BUF', displayName: 'Buffalo Bills' } },
-				],
-			}],
-		}],
-	});
-	assert.equal(parsed.season, 2026);
-	assert.equal(parsed.seasonType, 2);
-	assert.equal(parsed.week, 14);
-	assert.equal(parsed.games[0].spreadHome, 2.5);
-	assert.equal(parsed.games[0].status, 'scheduled');
-	assert.equal(parsed.games[0].homeScore, null);
+test('eastern kickoff conversion handles DST (September EDT vs January EST)', () => {
+	// September: EDT (UTC-4). 13:00 ET = 17:00 UTC.
+	assert.equal(
+		new Date(core.easternKickoffMs('2026-09-13', '13:00')).toISOString(),
+		'2026-09-13T17:00:00.000Z',
+	);
+	// January playoff Sunday: EST (UTC-5). 13:00 ET = 18:00 UTC.
+	assert.equal(
+		new Date(core.easternKickoffMs('2027-01-17', '13:00')).toISOString(),
+		'2027-01-17T18:00:00.000Z',
+	);
+	// Super Bowl Sunday evening: 18:30 ET = 23:30 UTC.
+	assert.equal(
+		new Date(core.easternKickoffMs('2027-02-14', '18:30')).toISOString(),
+		'2027-02-14T23:30:00.000Z',
+	);
+	assert.equal(core.easternKickoffMs('', '13:00'), null);
+	assert.equal(core.easternKickoffMs('2026-09-13', ''), null);
+});
+
+test('parseNflverseGames maps rounds, abbreviations and the final safeguard', () => {
+	const kickoff = core.easternKickoffMs('2027-01-16', '16:30');
+	const rows = [{
+		game_id: '2026_19_LA_CAR', season: '2026', game_type: 'WC', week: '19',
+		gameday: '2027-01-16', gametime: '16:30',
+		away_team: 'LA', away_score: '34', home_team: 'CAR', home_score: '31',
+		espn: '401772979', spread_line: '-10',
+	}, {
+		game_id: '2026_14_PIT_JAX', season: '2026', game_type: 'REG', week: '14',
+		gameday: '2026-12-14', gametime: '20:15',
+		away_team: 'PIT', away_score: '', home_team: 'JAX', home_score: '',
+		espn: '401873123', spread_line: '6.5',
+	}];
+	// 2h after kickoff with scores present: still live, not final.
+	const during = core.parseNflverseGames(rows, kickoff + 2 * 3600e3);
+	assert.equal(during[0].status, 'live');
+	assert.equal(during[0].round, 'WC');
+	assert.equal(during[0].seasonType, 3);
+	assert.equal(during[0].awayTeam, 'LAR');
+	assert.equal(during[0].awayName, 'Los Angeles Rams');
+	assert.equal(during[0].espnId, '401772979');
+	assert.equal(during[0].spreadHome, 10);
+	assert.equal(during[0].spreadDetails, 'LAR -10');
+	// The December game is long past by the January 'now', blank scores and
+	// all: live (never final, never scheduled again).
+	assert.equal(during[1].status, 'live');
+	const before = core.parseNflverseGames(rows, Date.UTC(2026, 11, 13));
+	assert.equal(before[1].status, 'scheduled');
+	assert.equal(during[1].homeScore, null);
+	assert.equal(during[1].spreadDetails, 'JAX -6.5');
+	// 4h+ after kickoff with scores: final.
+	const after = core.parseNflverseGames(rows, kickoff + core.FINAL_AFTER_MS);
+	assert.equal(after[0].status, 'final');
+	// Blank scores never read as final, however late.
+	const blank = core.parseNflverseGames([{ ...rows[0], home_score: '', away_score: '' }], kickoff + 24 * 3600e3);
+	assert.equal(blank[0].status, 'live');
+});
+
+test('playoff round multipliers scale confidence and straight-up points', () => {
+	const settings = { mode: 'su', confidence: true };
+	const game = (round) => ({ status: 'final', homeScore: 27, awayScore: 20, spreadHome: null, round });
+	assert.equal(core.gradePick({ selection: 'home', confidence: 6, settings, game: game('WC') }).points, 6);
+	assert.equal(core.gradePick({ selection: 'home', confidence: 4, settings, game: game('DIV') }).points, 8);
+	assert.equal(core.gradePick({ selection: 'home', confidence: 2, settings, game: game('CON') }).points, 8);
+	assert.equal(core.gradePick({ selection: 'home', confidence: 1, settings, game: game('SB') }).points, 8);
+	assert.equal(core.gradePick({ selection: 'home', confidence: 16, settings, game: game(null) }).points, 16);
+	const noConf = { mode: 'su', confidence: false };
+	assert.equal(core.gradePick({ selection: 'home', confidence: null, settings: noConf, game: game('SB') }).points, 8);
+	assert.equal(core.gradePick({ selection: 'home', confidence: null, settings: noConf, game: game(null) }).points, 1);
+});
+
+test('playoff math: a divisional-round leader can still be caught', () => {
+	// Max points per round at perfect confidence: WC 21, DIV 20, CON 12, SB 8.
+	const roundMax = (games, round) =>
+		Array.from({ length: games }, (_, i) => i + 1).reduce((a, b) => a + b, 0) * core.roundMultiplier(round);
+	assert.equal(roundMax(6, 'WC'), 21);
+	assert.equal(roundMax(4, 'DIV'), 20);
+	assert.equal(roundMax(2, 'CON'), 12);
+	assert.equal(roundMax(1, 'SB'), 8);
+	// Leader swept WC and most of DIV (35); trailer sits at 18 after DIV.
+	// CON+SB still offer 20, so a perfect trailer (38) passes a scoreless
+	// leader — late rounds are live. (Unmultiplied, only 4 would remain.)
+	const leaderAfterDiv = 35;
+	const trailerAfterDiv = 18;
+	assert.ok(trailerAfterDiv + roundMax(2, 'CON') + roundMax(1, 'SB') > leaderAfterDiv);
+});
+
+test('standings: Super Bowl tiebreaker distance breaks exact ties', () => {
+	const ranked = core.rankStandings([
+		{ displayName: 'NoGuess', points: 40, wins: 8, losses: 5, pushes: 0, tiebreakDistance: null },
+		{ displayName: 'Far', points: 40, wins: 8, losses: 5, pushes: 0, tiebreakDistance: 14 },
+		{ displayName: 'Near', points: 40, wins: 8, losses: 5, pushes: 0, tiebreakDistance: 3 },
+		{ displayName: 'AlsoNear', points: 40, wins: 8, losses: 5, pushes: 0, tiebreakDistance: 3 },
+	]);
+	assert.deepEqual(ranked.map((row) => [row.displayName, row.rank]), [
+		['AlsoNear', 1], ['Near', 1], ['Far', 3], ['NoGuess', 4],
+	]);
+});
+
+test('currentWeekKey opens on the earliest unsettled week', () => {
+	const now = Date.UTC(2026, 11, 13, 20, 0); // Sun Dec 13 2026, 3pm ET
+	const game = (seasonType, week, round, kickoffAt) => ({ seasonType, week, round, kickoffAt });
+	const games = [
+		game(2, 14, null, Date.UTC(2026, 11, 13, 18, 0)),
+		game(2, 14, null, Date.UTC(2026, 11, 15, 1, 15)),
+		game(2, 15, null, Date.UTC(2026, 11, 18, 1, 15)),
+	];
+	assert.deepEqual(core.currentWeekKey(games, now), { seasonType: 2, week: 14, round: null });
+	// After week 14 settles (last kickoff + 4h), week 15 is current.
+	assert.deepEqual(
+		core.currentWeekKey(games, Date.UTC(2026, 11, 15, 6, 0)),
+		{ seasonType: 2, week: 15, round: null },
+	);
+	assert.equal(core.currentWeekKey([], now), null);
 });

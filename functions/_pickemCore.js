@@ -20,63 +20,160 @@ export function parseLeagueSettings(value) {
 	catch { return normalizeLeagueSettings({}); }
 }
 
-// ESPN's odds object exposes `spread` from the home team's perspective.
-// Verified live 2026-12-13: BUF at GB, details "BUF -2.5" (away favored),
-// spread +2.5; PIT at JAX, details "JAX -6.5" (home favored), spread -6.5.
-// Keep the sign convention explicit everywhere: spreadHome < 0 means the
-// home team is favored.
-export function spreadHomeFromOdds(odds) {
-	if (!odds) return null;
-	const spread = Number(odds.spread);
-	return Number.isFinite(spread) ? spread : null;
+// --- nflverse games.csv (the sync source; ESPN refuses Cloudflare, D-176) ---
+//
+// Sign convention, verified 2026-12-13 against the live file: nflverse
+// `spread_line` is POSITIVE when the HOME team is favored (it always agrees
+// with home_moneyline < 0; e.g. PIT at JAX spread_line +6.5 = JAX -6.5, and
+// BUF at GB spread_line -2.5 = BUF -2.5). Our stored convention is the
+// opposite: spreadHome < 0 means the home team is favored, and the home team
+// covers when homeScore + spreadHome > awayScore. So spreadHome is the
+// negation of spread_line. tests/pickemLeagues.test.js pins both directions.
+export function spreadHomeFromNflverse(spreadLine) {
+	if (spreadLine == null || spreadLine === '') return null;
+	const line = Number(spreadLine);
+	return Number.isFinite(line) ? -line : null;
 }
 
-export function parseScoreboard(data) {
-	const season = Number(data?.season?.year);
-	// Live scoreboard shape (verified 2026-12-13): top-level
-	// `season: { type: 2, year: 2026 }` — type is a bare number here, while
-	// `leagues[0].season.type` is an object. Accept both.
-	const rawSeasonType = data?.season?.type;
-	const seasonType = Number(rawSeasonType && typeof rawSeasonType === 'object' ? rawSeasonType.type : rawSeasonType);
-	const week = Number(data?.week?.number);
-	if (!Number.isInteger(season) || !Number.isInteger(seasonType) || !Number.isInteger(week)) {
-		throw new Error('scoreboard missing season/week');
-	}
+// nflverse abbreviations -> the ESPN abbreviations the rest of the site uses
+// (same map as functions/_nflverse.js).
+const TO_ESPN_ABBR = { LA: 'LAR', WAS: 'WSH' };
+export const espnAbbr = (abbr) => TO_ESPN_ABBR[abbr] || abbr;
+
+const TEAM_NAMES = {
+	ARI: 'Arizona Cardinals', ATL: 'Atlanta Falcons', BAL: 'Baltimore Ravens',
+	BUF: 'Buffalo Bills', CAR: 'Carolina Panthers', CHI: 'Chicago Bears',
+	CIN: 'Cincinnati Bengals', CLE: 'Cleveland Browns', DAL: 'Dallas Cowboys',
+	DEN: 'Denver Broncos', DET: 'Detroit Lions', GB: 'Green Bay Packers',
+	HOU: 'Houston Texans', IND: 'Indianapolis Colts', JAX: 'Jacksonville Jaguars',
+	KC: 'Kansas City Chiefs', LAC: 'Los Angeles Chargers', LAR: 'Los Angeles Rams',
+	LV: 'Las Vegas Raiders', MIA: 'Miami Dolphins', MIN: 'Minnesota Vikings',
+	NE: 'New England Patriots', NO: 'New Orleans Saints', NYG: 'New York Giants',
+	NYJ: 'New York Jets', PHI: 'Philadelphia Eagles', PIT: 'Pittsburgh Steelers',
+	SEA: 'Seattle Seahawks', SF: 'San Francisco 49ers', TB: 'Tampa Bay Buccaneers',
+	TEN: 'Tennessee Titans', WSH: 'Washington Commanders',
+};
+export const teamName = (abbr) => TEAM_NAMES[abbr] || abbr;
+
+// gameday/gametime in games.csv are US Eastern wall-clock. Kickoff locks are
+// stored as UTC epoch ms, so convert with the America/New_York offset in
+// force on that date (EST -5 in January, EDT -4 in September). Intl carries
+// the DST rules in both workerd and Node; no hardcoded offset.
+const ET_FORMAT = new Intl.DateTimeFormat('en-US', {
+	timeZone: 'America/New_York', hourCycle: 'h23',
+	year: 'numeric', month: '2-digit', day: '2-digit',
+	hour: '2-digit', minute: '2-digit', second: '2-digit',
+});
+
+export function easternKickoffMs(gameday, gametime) {
+	const day = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(gameday || ''));
+	const time = /^(\d{1,2}):(\d{2})/.exec(String(gametime || ''));
+	if (!day || !time) return null;
+	const wallAsUtc = Date.UTC(+day[1], +day[2] - 1, +day[3], +time[1], +time[2]);
+	// Offset of New York at the guessed instant, then correct once; the
+	// correction cannot cross a DST boundary for NFL kickoff times (never
+	// 02:00-03:00 local), so one iteration is exact.
+	const parts = Object.fromEntries(
+		ET_FORMAT.formatToParts(new Date(wallAsUtc)).map((part) => [part.type, part.value]),
+	);
+	const localAsUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second);
+	return wallAsUtc - (localAsUtc - wallAsUtc);
+}
+
+// games.csv has no status column, and an in-progress game can carry blank
+// scores, so "scores present" alone is not proof of final. A game counts as
+// final only with both scores AND at least FINAL_AFTER_MS since kickoff
+// (a regulation game runs ~3h15; 4h covers overtime and delays). Grading
+// re-derives from the stored scores on every run, so if nflverse later
+// corrects a score, the next grade run self-corrects picks and standings.
+export const FINAL_AFTER_MS = 4 * 60 * 60 * 1000;
+
+export function nflverseGameStatus(row, kickoffAt, now = Date.now()) {
+	const hasScores = row.home_score !== '' && row.home_score != null
+		&& row.away_score !== '' && row.away_score != null;
+	if (hasScores && now >= kickoffAt + FINAL_AFTER_MS) return 'final';
+	if (hasScores || now >= kickoffAt) return 'live';
+	return 'scheduled';
+}
+
+const SEASON_TYPE_BY_GAME_TYPE = { PRE: 1, REG: 2, WC: 3, DIV: 3, CON: 3, SB: 3 };
+export const PLAYOFF_ROUNDS = ['WC', 'DIV', 'CON', 'SB'];
+
+// Playoff confidence multipliers (Zohn, 2026-12-13): confidence values stay
+// 1..gameCount within a round, but each round's points scale up so late
+// rounds stay live. Max points per round: WC 21 (6 games, x1), DIV 20
+// (4 games, x2), CON 12 (2 games, x4), SB 8 (1 game, x8) — 61 total, with
+// 20 still available after the divisional round. Without multipliers the
+// rounds are worth 21/10/3/1 and a lead over 4 after DIV is uncatchable.
+export const ROUND_MULTIPLIERS = { WC: 1, DIV: 2, CON: 4, SB: 8 };
+export function roundMultiplier(round) {
+	return ROUND_MULTIPLIERS[round] || 1;
+}
+
+// Pure: nflverse games.csv rows (objects) -> canonical pickem game rows.
+// id is the stable nflverse game_id; the ESPN id is carried as espnId for
+// cross-reference (it can be blank until a playoff matchup is set, so it
+// cannot be the primary key without rekeying picks later).
+export function parseNflverseGames(rows, now = Date.now()) {
 	const games = [];
-	for (const event of data.events || []) {
-		const comp = event.competitions?.[0] || {};
-		const competitors = comp.competitors || [];
-		const home = competitors.find((c) => c.homeAway === 'home');
-		const away = competitors.find((c) => c.homeAway === 'away');
-		if (!event.id || !home?.team?.abbreviation || !away?.team?.abbreviation) continue;
-		const kickoffAt = Date.parse(event.date || comp.date || '');
-		if (!Number.isFinite(kickoffAt)) continue;
-		const type = comp.status?.type || event.status?.type || {};
-		const completed = type.completed === true || type.state === 'post';
-		const inProgress = type.state === 'in';
-		const score = (side) => {
-			const n = Number(side.score);
-			return Number.isFinite(n) ? n : null;
-		};
+	for (const row of rows || []) {
+		const seasonType = SEASON_TYPE_BY_GAME_TYPE[row.game_type];
+		const season = Number(row.season);
+		const week = Number(row.week);
+		if (!row.game_id || !seasonType || !Number.isInteger(season) || !Number.isInteger(week)) continue;
+		if (!row.home_team || !row.away_team) continue;
+		const kickoffAt = easternKickoffMs(row.gameday, row.gametime);
+		if (kickoffAt == null) continue;
+		const homeTeam = espnAbbr(row.home_team);
+		const awayTeam = espnAbbr(row.away_team);
+		const spreadHome = spreadHomeFromNflverse(row.spread_line);
+		const score = (value) => (value === '' || value == null || !Number.isFinite(Number(value)) ? null : Number(value));
 		games.push({
-			id: String(event.id),
+			id: String(row.game_id),
+			espnId: row.espn ? String(row.espn) : null,
 			sport: 'nfl',
 			season,
 			seasonType,
 			week,
-			homeTeam: home.team.abbreviation,
-			awayTeam: away.team.abbreviation,
-			homeName: home.team.displayName || home.team.abbreviation,
-			awayName: away.team.displayName || away.team.abbreviation,
+			round: PLAYOFF_ROUNDS.includes(row.game_type) ? row.game_type : null,
+			homeTeam,
+			awayTeam,
+			homeName: teamName(homeTeam),
+			awayName: teamName(awayTeam),
 			kickoffAt,
-			spreadHome: spreadHomeFromOdds(comp.odds?.[0]),
-			spreadDetails: comp.odds?.[0]?.details || null,
-			homeScore: completed || inProgress ? score(home) : null,
-			awayScore: completed || inProgress ? score(away) : null,
-			status: completed ? 'final' : inProgress ? 'live' : 'scheduled',
+			spreadHome,
+			spreadDetails: spreadHome == null ? null
+				: spreadHome === 0 ? 'PK'
+				: `${spreadHome < 0 ? homeTeam : awayTeam} -${Math.abs(spreadHome)}`,
+			homeScore: score(row.home_score),
+			awayScore: score(row.away_score),
+			status: nflverseGameStatus(row, kickoffAt, now),
 		});
 	}
-	return { season, seasonType, week, games };
+	return games;
+}
+
+// The week a league view should open on: the earliest (seasonType, week)
+// group that is not entirely final-and-settled, else the last group synced.
+export function currentWeekKey(games, now = Date.now()) {
+	const groups = new Map();
+	for (const game of games || []) {
+		const key = `${game.seasonType}:${game.week}`;
+		if (!groups.has(key)) groups.set(key, []);
+		groups.get(key).push(game);
+	}
+	const ordered = [...groups.entries()]
+		.map(([key, group]) => ({
+			seasonType: group[0].seasonType,
+			week: group[0].week,
+			round: group[0].round || null,
+			firstKickoff: Math.min(...group.map((g) => g.kickoffAt)),
+			settled: group.every((g) => now >= g.kickoffAt + FINAL_AFTER_MS),
+		}))
+		.sort((a, b) => a.firstKickoff - b.firstKickoff);
+	if (!ordered.length) return null;
+	const current = ordered.find((group) => !group.settled) || ordered[ordered.length - 1];
+	return { seasonType: current.seasonType, week: current.week, round: current.round };
 }
 
 export function gradePick({ selection, confidence, settings, game }) {
@@ -97,7 +194,7 @@ export function gradePick({ selection, confidence, settings, game }) {
 	if (margin === 0) return { result: 'push', points: 0 };
 	const winningSelection = margin > 0 ? 'home' : 'away';
 	const won = selection === winningSelection;
-	const value = normalized.confidence ? Number(confidence) : 1;
+	const value = (normalized.confidence ? Number(confidence) : 1) * roundMultiplier(game.round);
 	return {
 		result: won ? 'win' : 'loss',
 		points: won && Number.isFinite(value) ? value : 0,
@@ -109,6 +206,7 @@ export function compareStandings(a, b) {
 		|| (b.wins - a.wins)
 		|| (a.losses - b.losses)
 		|| (a.pushes - b.pushes)
+		|| ((a.tiebreakDistance ?? Infinity) - (b.tiebreakDistance ?? Infinity))
 		|| String(a.displayName || '').localeCompare(String(b.displayName || ''));
 }
 
@@ -121,7 +219,8 @@ export function rankStandings(rows) {
 			&& row.points === previous.points
 			&& row.wins === previous.wins
 			&& row.losses === previous.losses
-			&& row.pushes === previous.pushes;
+			&& row.pushes === previous.pushes
+			&& (row.tiebreakDistance ?? null) === (previous.tiebreakDistance ?? null);
 		const rank = tied ? previousRank : index + 1;
 		previous = row;
 		previousRank = rank;

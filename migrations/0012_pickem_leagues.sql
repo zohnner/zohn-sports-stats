@@ -1,5 +1,8 @@
 -- Pick'em leagues slice 1: private NFL leagues on the existing account system.
--- Apply to USER_DB: wrangler d1 migrations apply USER_DB --remote
+-- Apply per docs/pickem-leagues.md rollout order (D1 dashboard console +
+-- d1_migrations row). Do NOT use `wrangler d1 migrations apply --remote`
+-- unless 0001-0011 are confirmed recorded there: replaying 0002 drops
+-- follows, preferences and audit_log.
 -- Entry fees and prizes deliberately have no columns or tables here: SportStrata
 -- hosts the sheet and standings, never the pot.
 PRAGMA foreign_keys = ON;
@@ -7,7 +10,11 @@ PRAGMA foreign_keys = ON;
 CREATE TABLE IF NOT EXISTS leagues (
     id              TEXT PRIMARY KEY,
     name            TEXT NOT NULL,
-    commissioner_id TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
+    -- Nullable + SET NULL: deleting the commissioner's account must never
+    -- cascade-delete the league or other members' picks. The delete endpoint
+    -- transfers commissionership to the earliest remaining member first
+    -- (functions/api/me.js); SET NULL is the backstop for any other path.
+    commissioner_id TEXT REFERENCES user(id) ON DELETE SET NULL,
     sport           TEXT NOT NULL DEFAULT 'nfl' CHECK (sport = 'nfl'),
     settings        TEXT NOT NULL DEFAULT '{}',
     invite_code     TEXT NOT NULL UNIQUE,
@@ -20,20 +27,28 @@ CREATE TABLE IF NOT EXISTS league_members (
     user_id      TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
     display_name TEXT NOT NULL,
     role         TEXT NOT NULL DEFAULT 'member' CHECK (role IN ('commissioner', 'member')),
+    -- Super Bowl total-points tiebreaker guess (playoff pools); NULL = no guess.
+    tiebreaker_total INTEGER CHECK (tiebreaker_total IS NULL OR (tiebreaker_total >= 0 AND tiebreaker_total <= 200)),
     joined_at    INTEGER NOT NULL,
     PRIMARY KEY (league_id, user_id)
 );
 
--- One canonical game row shared by every league. season_type distinguishes
--- regular-season week numbers from postseason rounds (playoff-pool ready).
--- spread_home is the home team's spread (negative = home favored), frozen at
--- first sync; later syncs update kickoff/status/scores but never the spread.
+-- One canonical game row shared by every league, synced from nflverse
+-- schedules/games.csv.gz (ESPN refuses Cloudflare, D-176). id is the stable
+-- nflverse game_id; espn_id is carried for cross-reference. season_type
+-- distinguishes regular-season week numbers from postseason rounds; round
+-- (WC/DIV/CON/SB) drives playoff confidence multipliers.
+-- spread_home is the home team's spread (negative = home favored; nflverse
+-- spread_line has the opposite sign and is negated at sync), frozen at first
+-- sync; later syncs update kickoff/status/scores but never the spread.
 CREATE TABLE IF NOT EXISTS pickem_games (
     id             TEXT PRIMARY KEY,
+    espn_id        TEXT,
     sport          TEXT NOT NULL DEFAULT 'nfl' CHECK (sport = 'nfl'),
     season         INTEGER NOT NULL,
     season_type    INTEGER NOT NULL CHECK (season_type IN (1, 2, 3)),
     week           INTEGER NOT NULL,
+    round          TEXT CHECK (round IS NULL OR round IN ('WC', 'DIV', 'CON', 'SB')),
     home_team      TEXT NOT NULL,
     away_team      TEXT NOT NULL,
     home_name      TEXT,
@@ -44,7 +59,7 @@ CREATE TABLE IF NOT EXISTS pickem_games (
     home_score     INTEGER,
     away_score     INTEGER,
     status         TEXT NOT NULL DEFAULT 'scheduled',
-    source         TEXT NOT NULL DEFAULT 'espn-scoreboard',
+    source         TEXT NOT NULL DEFAULT 'nflverse',
     synced_at      INTEGER NOT NULL,
     graded_at      INTEGER
 );
@@ -69,8 +84,10 @@ CREATE TABLE IF NOT EXISTS pick_audit (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     league_id  TEXT NOT NULL REFERENCES leagues(id) ON DELETE CASCADE,
     user_id    TEXT NOT NULL REFERENCES user(id) ON DELETE CASCADE,
-    game_id    TEXT NOT NULL REFERENCES pickem_games(id) ON DELETE CASCADE,
-    action     TEXT NOT NULL CHECK (action IN ('create', 'update')),
+    -- NULL game_id only for tiebreaker-guess entries (the Super Bowl row may
+    -- not exist in nflverse yet when the guess is made).
+    game_id    TEXT REFERENCES pickem_games(id) ON DELETE CASCADE,
+    action     TEXT NOT NULL CHECK (action IN ('create', 'update', 'tiebreaker')),
     old_value  TEXT,
     new_value  TEXT NOT NULL,
     at         INTEGER NOT NULL
