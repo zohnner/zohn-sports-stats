@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T16:41:05.623Z",
+  "ranAt": "2026-12-14T17:00:56.926Z",
   "dryRun": false,
-  "itemCount": 646,
+  "itemCount": 653,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|trade|2026-12-14",
-      "firedAt": "2026-12-14T16:41:05.623Z",
+      "id": "green-bay-packers|trade|2026-12-14",
+      "firedAt": "2026-12-14T17:00:56.926Z",
       "update": false,
       "entity": {
-        "name": "Pittsburgh Steelers",
+        "name": "Green Bay Packers",
         "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "GB",
         "teamId": null
       },
       "event": "trade",
-      "headline": "Novig promo code NYPOST: Deposit $10, get $50 in trade credits for Steelers vs. Jaguars - New York Post",
+      "headline": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,35 +194,86 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T16:30:00.000Z",
+      "firstSeenAt": "2026-12-14T16:31:39.000Z",
       "score": 23,
       "showUploads": [
         {
           "show": "The Dan Patrick Show",
-          "title": "Are The Steelers A Better Team With Mason Rudolph Starting?",
-          "url": "https://www.youtube.com/watch?v=kEjHeOtLUzY",
+          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
+          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
           "fullShow": false,
           "namesEntity": true
         }
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Novig promo code NYPOST: Deposit $10, get $50 in trade credits for Steelers vs. Jaguars - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVkNYSVF6c1F5V080bmNIbnZ6QmdIVHNBOXVxX3lQSV9FWkN3V18yMWRNODhYbDVlZmdUWXlDd2NjamtRX1VPdGU4S1RwNUo4S0FSY3puUGlQR0J0c2RYOHVhNER5RGtycWdydXVzNlhOMmFoeVhJd183aldueTg0aUc5Wl81MFNyYi1Fb29COFR1SVBsbVVhTEdxNFdwMzQ0NElITG1TOGZBNm9CRkdQMzBCRV9OOXF2QW1LMEtR?oc=5",
-          "at": "2026-12-14T16:30:00.000Z"
+          "family": "shows",
+          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
+          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
+          "at": "2026-12-14T16:31:39.000Z"
         },
         {
-          "family": "shows",
-          "title": "Are The Steelers A Better Team With Mason Rudolph Starting?",
-          "url": "https://www.youtube.com/watch?v=kEjHeOtLUzY",
-          "at": "2026-12-14T16:33:16.000Z"
+          "family": "google_news",
+          "title": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcnREV09TUW9IdkZoUnB2cVBRdElLVDJrVEVUOXZ1R3N6M3JrMC1yZUduZmpqTks1SFVGMVdWTG56dlpLbXc0bFJnY19SOVRQaFk5T3lmYmhMQXVnMnNoUzF3aVlWSG9EWjVaMFdXMElZOWtEOVB4VU11N0p1OWE5a29VNG9LS1VsZ3VDMERCUi1zQXduUFVmd1VhWXBuRGxnenhueEZ6Q0lkMFVHMVBoZ1hBWmxUUVlQVHRpVUlOaGJJTHluVzhjc2NJY3ZDZkpubWVERHlpMXkwUlY0MUp6OFN0a3AtZlIxNkgzblYxNE1kTVpXSVFQcXVR0gH_AUFVX3lxTE56ZTQ3RWs0WXdxdnRSeEhMcWptek9uLXozbzROSEh2a0JhbE1PN1dWdC1hUTlFVXNFYVpDaXNnMmJkYWJWWm4wdEpiUlpRc2NwdkhnN3pQWklHazhNSm1CT2tVaURQTVlwOW9ZblVEZlhjRVprZmlGWDMwNnBPTXE3WnVHaktOaHdJYXQtUkFxRkp2SFhHT3BhX0NCbW5lNXlHcmJFVmZJakRsOVR2bHZNNjhpdmp4WFBkNk01NlVSQTJwZGpBT0Ita0FXQjV6S1plZVBkVndzY1lPakRTWUhjQm9QcVNlYlNjelpHUGxqTlZXdHFzN2E4Q0VjRmJCTQ?oc=5",
+          "at": "2026-12-14T16:41:00.000Z"
         }
       ],
       "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers trade",
-        "Pittsburgh Steelers locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers trade",
+        "Green Bay Packers locker room"
+      ]
+    },
+    {
+      "id": "buffalo-bills|trade|2026-12-14",
+      "firedAt": "2026-12-14T17:00:56.926Z",
+      "update": false,
+      "entity": {
+        "name": "Buffalo Bills",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "BUF",
+        "teamId": null
+      },
+      "event": "trade",
+      "headline": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-14T16:31:39.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Dan Patrick Show",
+          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
+          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
+      "sources": [
+        {
+          "family": "shows",
+          "title": "Bill Cowher Breaks Down The Bills' Comeback Against the Packers",
+          "url": "https://www.youtube.com/watch?v=gXGBXWTVN-Y",
+          "at": "2026-12-14T16:31:39.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "NFL world reacts to Bills' wild comeback over Packers: \"Don't wake that killer up if y'all ain't ready to deal with him\" - TAG24 NEWS USA INC",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPcnREV09TUW9IdkZoUnB2cVBRdElLVDJrVEVUOXZ1R3N6M3JrMC1yZUduZmpqTks1SFVGMVdWTG56dlpLbXc0bFJnY19SOVRQaFk5T3lmYmhMQXVnMnNoUzF3aVlWSG9EWjVaMFdXMElZOWtEOVB4VU11N0p1OWE5a29VNG9LS1VsZ3VDMERCUi1zQXduUFVmd1VhWXBuRGxnenhueEZ6Q0lkMFVHMVBoZ1hBWmxUUVlQVHRpVUlOaGJJTHluVzhjc2NJY3ZDZkpubWVERHlpMXkwUlY0MUp6OFN0a3AtZlIxNkgzblYxNE1kTVpXSVFQcXVR0gH_AUFVX3lxTE56ZTQ3RWs0WXdxdnRSeEhMcWptek9uLXozbzROSEh2a0JhbE1PN1dWdC1hUTlFVXNFYVpDaXNnMmJkYWJWWm4wdEpiUlpRc2NwdkhnN3pQWklHazhNSm1CT2tVaURQTVlwOW9ZblVEZlhjRVprZmlGWDMwNnBPTXE3WnVHaktOaHdJYXQtUkFxRkp2SFhHT3BhX0NCbW5lNXlHcmJFVmZJakRsOVR2bHZNNjhpdmp4WFBkNk01NlVSQTJwZGpBT0Ita0FXQjV6S1plZVBkVndzY1lPakRTWUhjQm9QcVNlYlNjelpHUGxqTlZXdHFzN2E4Q0VjRmJCTQ?oc=5",
+          "at": "2026-12-14T16:41:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Buffalo Bills press conference",
+        "Buffalo Bills trade",
+        "Buffalo Bills locker room"
       ]
     }
   ]
