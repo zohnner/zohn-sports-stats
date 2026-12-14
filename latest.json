@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T00:00:53.844Z",
+  "ranAt": "2026-12-14T00:20:54.666Z",
   "dryRun": false,
-  "itemCount": 673,
+  "itemCount": 662,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2026-12-13",
-      "firedAt": "2026-12-14T00:00:53.844Z",
+      "id": "buffalo-bills|benched|2026-12-13",
+      "firedAt": "2026-12-14T00:20:54.666Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
+        "name": "Buffalo Bills",
         "kind": "team",
         "sport": "nfl",
-        "team": "GB",
+        "team": "BUF",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Packers finally get clarity on key injury concerns ahead of a crucial game in the playoff race - A to Z Sports",
+      "event": "benched",
+      "headline": "What Did Keon Coleman Do? Bills’ WR Benching Reason Remains Uncertain - Heavy.com",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T23:40:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-13T23:55:34.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "josh jacobs",
-          "url": "https://packerswire.usatoday.com/story/sports/nfl/packers/2026/12/13/josh-jacobs-update-is-packers-rb-playing-tonight-against-the-bills/93216534007/",
-          "at": "2026-12-13T23:40:00.000Z"
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Bills vs. Packers on NFL Week 14 Sunday Night Football",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-bills-vs-packers-nfl-week-14-sunday-night-football/",
+          "at": "2026-12-13T23:55:34.000Z"
         },
         {
           "family": "google_news",
-          "title": "Packers finally get clarity on key injury concerns ahead of a crucial game in the playoff race - A to Z Sports",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPZEVLUFBCUnhWZERSeUltSk5HYUhwMmM0NlhEWHZrUGJlTGJSQ25GVWZralFUVWxYdndZaW1vbmZ1elpTd19sbG1VMlhOTVlZcXJDbFF4VzRqMUtaeHhhbmM1NWRFQkM3VFVqLXpXMjRzMGZxaGFaUnV3a2ZHYXhlUGdnYWJVaDl1MVk5WnVxZjJEREZW?oc=5",
-          "at": "2026-12-13T23:52:46.000Z"
+          "title": "What Did Keon Coleman Do? Bills’ WR Benching Reason Remains Uncertain - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTEFKLVYtTHZnX1ZhZ0R6TmR0ekxjOVhzWTg0VFpJN0RvQmpHM1NfX0lKbUl3LU1fSzlpWXBueVdkUEhkQVdiaFllMVpZaXJPeTgtNzZYSVJCMG9UZFptSExEVGhsVzM3cjRDOEZCSWxEOGt3cmF6dENSMVF6UHQ3SjhFUXB6QzJyUXJQREdyZXVwZ0dseXVEZw?oc=5",
+          "at": "2026-12-14T00:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
+        "Buffalo Bills press conference",
+        "Buffalo Bills benched",
+        "Buffalo Bills locker room"
       ]
     }
   ]
