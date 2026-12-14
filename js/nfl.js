@@ -271,6 +271,9 @@ async function fetchNFLScoreboard(opts = {}) {
                 // in this same /scoreboard payload, just never parsed (confirmed live:
                 // records = [{name,type,summary}], one entry per total/home/road split).
                 record: _nflRecordSummary(home),
+                short:  home?.team?.shortDisplayName || '',
+                color:  home?.team?.color || '',
+                altColor: home?.team?.alternateColor || '',
             },
             awayTeam: {
                 abbr:   away?.team?.abbreviation || '?',
@@ -279,6 +282,9 @@ async function fetchNFLScoreboard(opts = {}) {
                 score:  parseInt(away?.score || '0', 10),
                 winner: away?.winner === true,
                 record: _nflRecordSummary(away),
+                short:  away?.team?.shortDisplayName || '',
+                color:  away?.team?.color || '',
+                altColor: away?.team?.alternateColor || '',
             },
             isFinal,
             isLive,
@@ -1635,7 +1641,7 @@ function _nstWire(grid) {
             const col = _nst.view.cols.find(c => c.k === th.dataset.sort);
             _nst.dir = col.k === _nst.view.sortCol.k ? (_nst.view.dir === 'asc' ? 'desc' : 'asc') : NFLStatsTable.defaultDir(col);
             _nst.sort = col.k;
-            displayNFLStats();
+            GameDay.slideRows(() => document.querySelectorAll('#nstBody tr[data-go]'), r => r.dataset.go, displayNFLStats);
             return;
         }
         const pos = t.closest('[data-nst-pos]');

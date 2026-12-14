@@ -439,6 +439,7 @@ function _nlgRenderHeader(comp, home, away) {
     // mobile (Kael's spec), same "CSS over JS for visuals" discipline this
     // codebase uses everywhere else.
     const pinEl = headerEl.querySelector('.nlg-header-pin');
+    if (typeof GameDay !== 'undefined') GameDay.show(GameDay.fromEspn('nfl', _nlg.eventId, comp, home, away));
     if (pinEl) pinEl.innerHTML = `
           <div class="nlg-score ${live ? 'nlg-score--live' : ''}${isBattle ? ' nlg-score--battle' : ''}">
             ${teamBlock(away, 'away')}

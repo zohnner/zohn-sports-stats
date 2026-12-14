@@ -132,6 +132,12 @@ function _espnRecordSummary(competitor) {
     return (total && total.summary) || '';
 }
 
+// Points by period from an ESPN scoreboard competitor ([7, 10, 0, 3]), or [].
+function _espnLinescores(competitor) {
+    const ls = competitor && competitor.linescores;
+    return Array.isArray(ls) ? ls.map(l => Number(l.value ?? l.displayValue ?? 0) || 0) : [];
+}
+
 // The one rate-stat format (DESIGN.md: rate stats drop the leading zero,
 // ".338", never "0.338"). Signed values keep their sign ("-.012", "+.045"
 // with opts.sign); 1 and above print whole ("1.000"); null/NaN print "—".

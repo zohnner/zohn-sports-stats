@@ -1726,29 +1726,6 @@ main {
     outline-offset: 2px;
 }
 
-/* Home redesign pass (2026-08-19): "marquee" treatment for the top-ranked
-   games on the Today's Games grid -- bigger tile, bigger type, without
-   hiding any other game behind an accordion (see .home-zone comment above
-   for the same session's rationale). Span 2 grid columns so it reads as a
-   real size jump against the ~155-165px base tile, not just a border tweak.
-   Explicit rem values, not em multipliers, since .hgc-abbr/.hgc-score's own
-   font-size rule is fully overridden (higher specificity), not compounded --
-   an em here would resolve against inherited context, not their base rem. */
-.home-game-card--marquee {
-    grid-column: span 2;
-    padding: var(--space-5) var(--space-5) var(--space-4);
-}
-.home-game-card--marquee .hgc-team-logo {
-    width: 36px;
-    height: 36px;
-}
-.home-game-card--marquee .hgc-abbr {
-    font-size: var(--text-base);
-}
-.home-game-card--marquee .hgc-score {
-    font-size: var(--text-xl);
-}
-
 /* Team row: [logo] [abbr ——flex——] [score] */
 .hgc-row {
     display: flex;
@@ -1961,6 +1938,99 @@ main {
 .hgc-pitchers--live {
     color: var(--color-live);
     font-weight: 600;
+}
+
+/* ── Home score card, strata version (D-253) ───────────────────
+   Scorebug.renderScoreCard({ strata: true }), home grid only. The lead line
+   sits between the two team rows and is the card's only team color (set
+   inline: team colors are data). The grid modifier also sizes the skeletons. */
+.home-today-grid.home-today-grid--strata {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+}
+.home-today-grid--strata .home-game-card {
+    min-height: 176px;
+    padding: var(--space-1) 0 var(--space-2);
+    gap: 0;
+    border-left: 1px solid var(--border-default);
+}
+.home-today-grid--strata .home-game-card::before { content: none; }
+.home-today-grid--strata .home-game-card:hover { border-color: var(--border-strong); }
+.home-today-grid--strata .hgc-row { min-height: 46px; padding: 0 var(--space-3); }
+.home-game-card--strata .hgc-team-logo {
+    width: 30px;
+    height: 30px;
+    padding: var(--space-0-5);
+    box-sizing: border-box;
+    background: #f2f7fc;
+    border-radius: 50%;
+}
+.home-game-card--strata .hgc-abbr {
+    min-width: 0;
+    font-size: var(--text-base);
+    line-height: 1.2;
+    letter-spacing: 0;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.hgc-record { display: block; font-size: var(--text-xs); font-weight: 500; color: var(--text-muted); }
+.home-game-card--strata .hgc-score { font-size: var(--text-2xl); line-height: 1; color: var(--text-primary); }
+.home-game-card--strata[data-game-status="final"] .hgc-row:not(.hgc-row--won) :is(.hgc-abbr, .hgc-score) { color: var(--text-muted); }
+
+.hgc-head { min-height: 44px; }
+.hgc-headline {
+    width: 100%;
+    min-height: 44px;
+    padding: var(--space-2) var(--space-3) 0;
+    border: 0;
+    background: none;
+    color: var(--text-primary);
+    font-size: var(--text-base);
+    font-weight: 700;
+    line-height: 1.25;
+    text-align: left;
+    text-wrap: balance;
+    cursor: pointer;
+}
+.hgc-rule { display: none; margin-top: var(--space-1); font-size: var(--text-xs); font-weight: 500; color: var(--text-muted); }
+.hgc-headline[aria-expanded="true"] .hgc-rule { display: block; }
+.home-game-card--strata .hgc-wp { margin: var(--space-2) var(--space-3) 0; }
+.home-game-card--strata .hgc-pitchers { margin-top: auto; padding: var(--space-2) var(--space-3) 0; text-align: left; }
+.home-game-card--strata .hgc-card-footer,
+.home-today-grid--strata .home-game-card--skeleton .hgc-card-footer {
+    margin-top: auto;
+    padding: var(--space-2) var(--space-3) 0;
+    border-top: 0;
+    justify-content: flex-start;
+}
+.home-game-card--strata .hgc-pitchers + .hgc-card-footer { margin-top: 0; padding-top: var(--space-1); }
+
+.hgc-flow { position: relative; height: 52px; flex-shrink: 0; margin: var(--space-0-5) 0; }
+.hgc-flow i { position: absolute; display: block; }
+/* Room at the right edge for the dot of a finished game. */
+.hgc-flow-plot { position: absolute; inset: 0 var(--space-3) 0 0; }
+.hgc-flow svg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.hgc-flow .hgc-flow-mid { left: 0; right: 0; top: 50%; height: 1px; background: var(--border-strong); }
+.hgc-flow .hgc-flow-tick { top: 0; bottom: 0; width: 1px; background: var(--border-default); }
+.hgc-flow .hgc-flow-cursor { top: 0; bottom: 0; width: 1px; background: var(--text-primary); }
+.hgc-flow .hgc-dot { width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px; border-radius: 50%; background: var(--text-muted); box-shadow: 0 0 0 2px var(--bg-surface); }
+/* The biggest lead is labelled on the empty side of the line. */
+.hgc-flow-peak { position: absolute; font-family: var(--font-mono); font-size: var(--text-xs); font-weight: 700; line-height: 1; color: var(--text-primary); }
+.hgc-flow-peak--away { top: calc(50% + var(--space-1)); }
+.hgc-flow-peak--home { bottom: calc(50% + var(--space-1)); }
+.hgc-read { margin-left: auto; font-size: var(--text-xs); color: var(--text-secondary); white-space: nowrap; }
+/* A final's headline and its status share one line, and the network that
+   carried it is no longer news. */
+.hgc-flow ~ .hgc-head { padding-right: 76px; }
+.hgc-flow ~ .hgc-head ~ .hgc-card-footer { position: absolute; right: 0; bottom: var(--space-2); min-height: 36px; align-items: center; pointer-events: none; }
+.home-game-card--strata[data-game-status="final"] .hgc-flow ~ .hgc-pitchers { display: none; }
+.home-game-card--strata:has(.hgc-read:not(:empty)) :is(.hgc-headline, .hgc-flow ~ .hgc-head ~ .hgc-card-footer .hgc-pill, .hgc-flow ~ .hgc-head ~ .hgc-card-footer .hgc-glyph) { visibility: hidden; }
+/* One graphic per card: with a lead line, win probability is numbers only. */
+.hgc-flow ~ .hgc-wp .spark { display: none; }
+@media (max-width: 560px) {
+    .home-today-grid--strata .home-game-card { min-height: 144px; padding-bottom: var(--space-2); }
+    .home-today-grid--strata .hgc-row { min-height: 42px; }
 }
 
 /* Favorite-team star (D-046 P5) — subtle, reveals on card hover, persists when on */

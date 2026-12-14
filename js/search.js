@@ -51,6 +51,7 @@ function openGlobalSearch() {
     _searchOpen    = true;
     _searchSelIdx  = -1;
     input.value    = '';
+    input.placeholder = (typeof GameDay !== 'undefined' && GameDay.searchHint(_cmdTodayGames())) || 'Search players, teams, stats…';
     // Lazily warm the NFL player pool so NFL is searchable even before visiting an NFL view.
     if (typeof fetchNFLSleeperPool === 'function' && (typeof _nflPool === 'undefined' || !_nflPool)) {
         fetchNFLSleeperPool().then(() => {
@@ -258,6 +259,7 @@ function _cmdPages() {
         { name: 'Today', sub: 'Live scores across every sport', run: () => _cmdGo(null, 'home') },
         { name: 'Stories', sub: 'SportStrata Stories', run: () => { closeGlobalSearch(); location.assign('/stories'); } },
         { name: 'About & methodology', sub: 'Sources and how every model works', run: () => { closeGlobalSearch(); location.assign('/about'); } },
+        { name: 'Scoreboard mode', sub: 'Full-screen scores for a TV', run: () => { closeGlobalSearch(); GameDay.scoreboard(); } },
         { name: 'Toggle light / dark theme', sub: 'Command', run: () => { closeGlobalSearch(); if (typeof _applyTheme === 'function') _applyTheme(document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light'); } },
     ];
     if (typeof SUB_NAV_TABS === 'undefined' || typeof SPORTS === 'undefined') return out;
@@ -294,7 +296,7 @@ function _buildGroups(q) {
     // ── Today's games (live first, then by match) ──
     const gameHits = CmdRank.top(q, games, x => [
         x.m.away.abbr, x.m.home.abbr, x.m.away.name, x.m.home.name,
-        `${x.m.away.abbr} ${x.m.home.abbr}`, `${x.m.away.name} ${x.m.home.name}`,
+        `${x.m.away.abbr} ${x.m.home.abbr}`, `${x.m.away.name} at ${x.m.home.name}`,
     ], 12).sort((a, b) => (b.sc >= 45) - (a.sc >= 45) || (b.x.m.status === 'live') - (a.x.m.status === 'live') || b.sc - a.sc).slice(0, 5)
         .map(({ x, sc }) => ({
             id: x.m.key, sc, sport: x.sport, type: 'game',

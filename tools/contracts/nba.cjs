@@ -77,6 +77,8 @@ module.exports = {
                 'events[].competitions[0].competitors[].team.abbreviation',
                 'events[].competitions[0].competitors[].team.displayName',
                 'events[].competitions[0].competitors[].score',
+                // Points by period, the home card's core sample (D-251).
+                'events[].competitions[0].competitors[].linescores[].value',
             ],
             invariants: [
                 L.minCount('events', 1),
@@ -86,7 +88,7 @@ module.exports = {
         {
             id: 'nba-summary',
             needs: 'final',
-            mirrors: 'js/nba.js fetchNBAGameSummary (js/bballLiveGame.js, js/bballGameCenter.js)',
+            mirrors: 'js/nba.js fetchNBAGameSummary (js/bballLiveGame.js, js/bballGameCenter.js); js/gameDay.js loadPoints (lead line)',
             sources: [/sports\/basketball\/nba\/summary/, /\/api\/nba\?path=\/summary/],
             route: c => `/api/nba?path=/summary&event=${c.finalId}`,
             paths: [
@@ -99,6 +101,11 @@ module.exports = {
                 'boxscore.players[].statistics[].athletes[].athlete.id',
                 'boxscore.players[].statistics[].athletes[].athlete.displayName',
                 'plays[].type.id',
+                'plays[].homeScore',
+                'plays[].awayScore',
+                'plays[].scoringPlay',
+                'plays[].period.number',
+                'plays[].clock.displayValue',
                 'winprobability[].homeWinPercentage',
             ],
             invariants: [

@@ -82,6 +82,9 @@ async function fetchWNBAScoreboard(opts = {}) {
             score:  parseInt(t?.score || '0', 10),
             winner: t?.winner === true,
             record: typeof _espnRecordSummary === 'function' ? _espnRecordSummary(t) : '',
+            short:  t?.team?.shortDisplayName || '',
+            color:  t?.team?.color || '',
+            altColor: t?.team?.alternateColor || '',
         });
         return {
             id: ev.id, name: ev.name, date: ev.date,
@@ -90,6 +93,7 @@ async function fetchWNBAScoreboard(opts = {}) {
             statusText: status?.type?.shortDetail || status?.type?.description || '',
             winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             period: status?.period || 0,
+            linescores: typeof _espnLinescores === 'function' ? { home: _espnLinescores(home), away: _espnLinescores(away) } : null,
         };
     }).filter(Boolean);
 }
@@ -141,7 +145,7 @@ async function displayWNBAScores(opts = {}) {
         if (!cell) return;
         cell.innerHTML = games.length
             ? games.map(_wnbaGameCard).join('')
-            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">No games on the board right now — check back on game day.</p></div>`;
+            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">Nothing on the WNBA board right now. The next slate shows up here on game day.</p></div>`;
         if (typeof updateWNBATicker === 'function') updateWNBATicker(games);
     } catch (err) {
         Logger.warn('WNBA scoreboard failed', err, 'WNBA');

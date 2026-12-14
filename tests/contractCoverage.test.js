@@ -230,7 +230,7 @@ test('planted fault: an NBA box score whose keys no longer start minutes, points
     const summary = k => ({
         header: { competitions: [{ status: { type: { state: 'post' } }, competitors: [{ homeAway: 'home', team: { abbreviation: 'SA' }, score: '120' }, { homeAway: 'away', team: { abbreviation: 'PHX' }, score: '101' }] }] },
         boxscore: { teams: [{ statistics: [{ name: 'fg', displayValue: '1' }] }, { statistics: [{ name: 'fg', displayValue: '1' }] }], players: [side(k), side(k)] },
-        plays: Array.from({ length: 60 }, () => ({ type: { id: '1' } })),
+        plays: Array.from({ length: 60 }, () => ({ type: { id: '1' }, homeScore: 2, awayScore: 0, scoringPlay: true, period: { number: 1 }, clock: { displayValue: '11:40' } })),
         winprobability: [{ homeWinPercentage: 0.5 }],
     });
     assert.equal((await run('nba-summary', summary(keys))).status, 'pass');
@@ -277,7 +277,7 @@ test('planted fault: NCAAB play-by-play leads that disagree with ESPN largestLea
             { team: { id: '38', abbreviation: 'COLO' }, statistics: [{ name: 'largestLead', displayValue: String(awayLead) }] }] },
         plays,
     });
-    const p = (h, a) => ({ homeScore: h, awayScore: a });
+    const p = (h, a) => ({ homeScore: h, awayScore: a, scoringPlay: true, period: { number: 1 }, clock: { displayValue: '10:00' } });
     const comeback = [p(0, 0), p(20, 0), p(40, 34), p(65, 70)];
     assert.equal((await run('ncaab-summary', summary(comeback, 20, 5))).status, 'pass');
     assert.equal((await run('ncaab-summary', summary([p(0, 0), p(0, 3), p(10, 30)], 0, 20))).status, 'pass', 'a side that never led reads 0');

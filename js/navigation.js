@@ -363,6 +363,8 @@ function navigateTo(view, push = true) {
     document.querySelectorAll(`.nav-tab[data-view="${view}"]`).forEach(t => t.classList.add('active'));
     if (typeof _syncSubNavParents === 'function') _syncSubNavParents(view);
     AppState.currentView = view;
+    _rememberPlace(view);
+    if (typeof GameDay !== 'undefined') GameDay.leave();
     _trackPageView(view);
 
     // Restore playersGrid class for non-home views
@@ -502,7 +504,11 @@ function _goSport(sp) {
     const storiesHref = same ? null : _switchStoriesHref(sp, location.pathname, AppState.currentView);
     if (storiesHref) { location.assign(storiesHref); return; }
     const meta = SPORTS_META[sp];
-    const view = same ? (meta ? meta.defaultView : sp + '-players') : _switchTarget(sp, AppState.currentView);
+    // Coming from a page with no section of its own (Home, a game, a player),
+    // return to where the reader last was in that sport. Picking the sport
+    // already on screen goes to its landing page.
+    const back = _sportOfView(AppState.currentView) !== sp && !_viewSection(AppState.currentView) && AppState._lastPlace?.[sp];
+    const view = back || (same ? (meta ? meta.defaultView : sp + '-players') : _switchTarget(sp, AppState.currentView));
     // navigateTo() only rewrites the hash, so leaving an edge-rendered path
     // page left the old path in the address bar (/mlb/stories#nfl-home).
     // From a path page, write the new view's own path instead.
@@ -510,6 +516,12 @@ function _goSport(sp) {
     if (same) { _applySportUI(sp); navigateTo(view, !fromPath); }
     else switchSport(sp, view, !fromPath);
     if (fromPath) history.pushState({ view }, '', `${_viewPath(view) || '/'}#${view}`);
+}
+
+// The last section page read in each sport, for this visit only.
+function _rememberPlace(view) {
+    const sp = _sportOfView(view);
+    if (sp && _viewSection(view)) (AppState._lastPlace = AppState._lastPlace || {})[sp] = view;
 }
 
 // The section a view belongs to, so a sport switch can keep it: 'standings'
@@ -1785,6 +1797,7 @@ function _renderSportSwitch(sport) {
     // now an _ICON key rendered as SVG, not a raw emoji character.
     if (triggerIcon) triggerIcon.innerHTML = _iconSvg(meta ? meta.icon : 'house', 14);
     if (triggerLabel) triggerLabel.textContent = meta ? meta.label : 'Sports';
+    if (typeof GameDay !== 'undefined') GameDay.slidePill();
 }
 
 // Followed-teams rail (D-103, DECISIONS.md) — a compact, cross-sport strip of the

@@ -55,6 +55,8 @@ module.exports = {
                 'events[].competitions[0].competitors[].team.abbreviation',
                 'events[].competitions[0].competitors[].team.displayName',
                 'events[].competitions[0].competitors[].score',
+                // Points by period, the home card's core sample (D-251).
+                'events[].competitions[0].competitors[].linescores[].value',
                 // Rank at kickoff (99 = unranked), read by the Rankings page's ranked-games list (#169).
                 'events[].competitions[0].competitors[].curatedRank.current',
             ],
@@ -66,7 +68,7 @@ module.exports = {
         {
             id: 'ncaaf-summary',
             needs: 'final',
-            mirrors: 'js/ncaafLiveGame.js fetchNCAAFSummary',
+            mirrors: 'js/ncaafLiveGame.js fetchNCAAFSummary; js/gameDay.js loadPoints (lead line)',
             sources: [/college-football\/summary/, /\/api\/ncaaf\?path=\/summary/],
             route: c => `/api/ncaaf?path=/summary&event=${c.finalId}`,
             paths: [
@@ -75,6 +77,10 @@ module.exports = {
                 'header.competitions[0].competitors[].score',
                 'boxscore.teams[].statistics[].name',
                 'boxscore.teams[].statistics[].displayValue',
+                'scoringPlays[].period.number',
+                'scoringPlays[].clock.displayValue',
+                'scoringPlays[].awayScore',
+                'scoringPlays[].homeScore',
             ],
             invariants: [L.exactCount('boxscore.teams', 2)],
         },

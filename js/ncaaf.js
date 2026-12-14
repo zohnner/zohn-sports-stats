@@ -234,6 +234,7 @@ async function fetchNCAAFScoreboard(opts = {}) {
             // the way NFL's 32-team _NFL_TEAM_COLOR is (CFB has 130+ FBS teams).
             color:  t?.team?.color || '',
             altColor: t?.team?.alternateColor || '',
+            short:  t?.team?.shortDisplayName || '',
             score:  parseInt(t?.score || '0', 10),
             rank:   t?.curatedRank?.current && t.curatedRank.current <= 25 ? t.curatedRank.current : null,
             winner: t?.winner === true,

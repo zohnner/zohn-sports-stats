@@ -70,6 +70,8 @@ module.exports = {
                 'events[].competitions[0].competitors[].team.abbreviation',
                 'events[].competitions[0].competitors[].team.displayName',
                 'events[].competitions[0].competitors[].score',
+                // Points by period, the home card's core sample (D-251).
+                'events[].competitions[0].competitors[].linescores[].value',
                 // Rank at kickoff (99 = unranked), read by the Rankings page's ranked-games list (#169).
                 'events[].competitions[0].competitors[].curatedRank.current',
             ],
@@ -83,7 +85,7 @@ module.exports = {
         {
             id: 'ncaab-summary',
             needs: 'final',
-            mirrors: 'js/ncaab.js fetchNCAABGameSummary (js/bballLiveGame.js)',
+            mirrors: 'js/ncaab.js fetchNCAABGameSummary (js/bballLiveGame.js); js/gameDay.js loadPoints (lead line)',
             sources: [/mens-college-basketball\/summary/, /\/api\/ncaab\?path=\/summary/],
             route: c => `/api/ncaab?path=/summary&event=${c.finalId}`,
             paths: [
@@ -94,6 +96,9 @@ module.exports = {
                 'boxscore.teams[].team.abbreviation',
                 'plays[].homeScore',
                 'plays[].awayScore',
+                'plays[].scoringPlay',
+                'plays[].period.number',
+                'plays[].clock.displayValue',
             ],
             invariants: [
                 L.exactCount('boxscore.teams', 2),

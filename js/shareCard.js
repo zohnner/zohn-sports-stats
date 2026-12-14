@@ -138,31 +138,12 @@ async function shareStatCard(d) {
 
     try {
         const blob = await Logger.time('shareStatCard', () => _shcRenderBlob(d), 'MLB');
-        const file = new File([blob], _shcFileName(d), { type: 'image/png' });
-
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-                await navigator.share({
-                    files: [file],
-                    title: `${d.playerName} — ${d.statLabel}`,
-                    text:  `${d.playerName}: ${d.statValue} ${d.statLabel}${d.rank ? ` (#${d.rank} in MLB)` : ''} — via ${typeof SITE_DOMAIN !== 'undefined' ? SITE_DOMAIN : location.hostname}`,
-                });
-            } catch (err) {
-                if (err?.name === 'AbortError') {
-                    // user backed out of the OS share sheet on purpose -- nothing more to do
-                } else {
-                    // share() itself failed for a reason that has nothing to do with
-                    // the image (permission denied, unsupported context, etc.) -- the
-                    // PNG already rendered fine, so fall back to a plain download
-                    // instead of failing the whole export (P2-006).
-                    Logger.warn('navigator.share failed, falling back to download', err, 'MLB');
-                    _shcDownloadBlob(blob, _shcFileName(d));
-                }
-            }
-        } else {
-            _shcDownloadBlob(blob, _shcFileName(d));
-        }
-        if (btn) btn.innerHTML = '<span class="shc-done" aria-hidden="true">' + _iconSvg('check', 16) + '</span>';
+        const sent = await GameDay.previewShare(blob, _shcFileName(d), {
+            title: `${d.playerName} — ${d.statLabel}`,
+            text:  `${d.playerName}: ${d.statValue} ${d.statLabel}${d.rank ? ` (#${d.rank} in MLB)` : ''} — via ${typeof SITE_DOMAIN !== 'undefined' ? SITE_DOMAIN : location.hostname}`,
+        });
+        if (btn && !sent) btn.innerHTML = restore;
+        else if (btn) btn.innerHTML = '<span class="shc-done" aria-hidden="true">' + _iconSvg('check', 16) + '</span>';
     } catch (err) {
         Logger.warn('Stat card generation failed', err, 'MLB');
         _shcToast('Couldn’t generate card — try again');
@@ -204,26 +185,9 @@ async function shareCardElement({ cardEl, fileName, title, text, btn }) {
     if (btn) { btn.dataset.busy = '1'; btn.disabled = true; btn.innerHTML = '<span class="shc-spin" aria-hidden="true"></span>'; }
     try {
         const blob = await Logger.time('shareCardElement', () => _shcRenderElementBlob(cardEl), 'MLB');
-        const file = new File([blob], fileName, { type: 'image/png' });
-        if (navigator.canShare && navigator.canShare({ files: [file] })) {
-            try {
-                await navigator.share({ files: [file], title, text });
-            } catch (err) {
-                if (err?.name === 'AbortError') {
-                    // user backed out of the OS share sheet on purpose -- nothing more to do
-                } else {
-                    // share() itself failed for a reason that has nothing to do with
-                    // the image (permission denied, unsupported context, etc.) -- the
-                    // PNG already rendered fine, so fall back to a plain download
-                    // instead of failing the whole export (P2-006).
-                    Logger.warn('navigator.share failed, falling back to download', err, 'MLB');
-                    _shcDownloadBlob(blob, fileName);
-                }
-            }
-        } else {
-            _shcDownloadBlob(blob, fileName);
-        }
-        if (btn) btn.innerHTML = '<span class="shc-done" aria-hidden="true">' + _iconSvg('check', 16) + '</span>';
+        const sent = await GameDay.previewShare(blob, fileName, { title, text });
+        if (btn && !sent) btn.innerHTML = restore;
+        else if (btn) btn.innerHTML = '<span class="shc-done" aria-hidden="true">' + _iconSvg('check', 16) + '</span>';
     } catch (err) {
         Logger.warn('Share card generation failed', err, 'MLB');
         _shcToast('Couldn’t generate card — try again');

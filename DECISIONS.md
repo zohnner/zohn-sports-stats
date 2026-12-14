@@ -4617,6 +4617,55 @@ Tests: `tests/gameKit.test.js`.
 
 **Tests.** `tests/signInCheck.test.js`. Also run end to end (add, sign out, sign in with it) against better-auth 1.7.30 with a virtual authenticator.
 
+## D-251 — Home score cards carry a core sample, a computed headline and the winner's color (2026-12-13)
+
+**The core sample and the filled winner's row were replaced by the lead line before release (D-253).** The headlines, the scoreboard data and the one-size grid stand.
+
+**Why.** The owner: "the site doesn't have character." D-212 removed the generic look and put nothing of our own in its place, so every game on Home was the same navy box. The brand is Strata and the mark is layers, and no page used either. The owner approved a mockup built from that week's real games.
+
+**What.** Home's Today grid passes `{ strata: true }` to `Scorebug.renderScoreCard`; every other surface that uses the builder is unchanged. A final fills the winner's row with its team color. A core sample (one layer per period, thickness = points, color = who won it) runs down the right edge. At most one headline per card comes from a fixed rule list in `js/gameStrata.js` (ranked upset, shutout, comeback from a period break, one-point game, the week's highest NFL total, overtime, a 20-point quarter, tied after three, same record), and a tap shows the rule. An ordinary game gets no headline. NBA, NCAAB and WNBA scoreboard mappers now read `linescores`, team colors and short names from the payload they already fetched; no new request. Nightly contracts cover `linescores` for NBA, NCAAB and NCAAF.
+
+**Also.** ESPN sports passed an empty `--hgc-team-color`, which made the card's identity edge fall back to the text color (white in dark). The strata card has no edge. The span-2 "marquee" tiles are gone: the new card is one size.
+
+**Limits.** MLB cards get the fill but no core or headline: nine mostly scoreless innings need their own version before spring. Comebacks are measured at period breaks only, the finest the scoreboard gives. Two teams whose colors can't be told apart fall back to gray for the away side. On a phone the grid is one column instead of two, so the zone is taller.
+
+**Tests.** `tests/gameStrata.test.js`.
+
+## D-252 — Small things that answer the game: motion, header strip, share preview, scoreboard mode (2026-12-13)
+
+**Why.** Second half of D-251. The owner approved the card mockup and asked for "all of the small things" listed with it.
+
+**What.** One module, `js/gameDay.js`, with small hooks in the pages that use it.
+- Home: a score flips and the team's color crosses the row once; the headline arrives when a watched game goes final. Tapping the logo on Home refetches every in-season scoreboard while the logo's layers shift (at most every 5 seconds); anywhere else it still goes Home.
+- Switcher: the pill slides between sports, and each sport has a line under it ("3 live", "1 today", "back Apr"). The line is blank when that sport's games haven't loaded, never "no games".
+- From Home, a sport returns to the last section read in it this visit. Swiping sideways on a phone's section pages changes sport, except over anything that scrolls sideways and at the screen edges.
+- Game pages: the score sits in the ticker row once the header scrolls away, and in the browser tab while the game is live.
+- Share: both share paths now show the image before it goes, and every football and basketball game page has a Share button that makes a card with the lead line (D-253).
+- Scoreboard mode (⌘K): full-screen scores for a TV, live first, refreshed every 30 seconds. Its day turns over at 4 AM ET.
+- Sorted rows slide to their new place (NFL Stats, MLB players table). A followed team's star takes the team's color when it clears 3:1 on the card. Search suggests a game that is loaded. Empty states and the 404 page have a voice.
+
+**Motion rule.** `DESIGN.md` allowed 120–150ms state changes only. It now also allows one longer movement for a real game event.
+
+**Limits.** MLB game pages get the strip and tab title but no Share button, because there is no baseball lead line yet. The preview image is a `data:` URL because the CSP's `img-src` has no `blob:`.
+
+**Tests.** `tests/gameDay.test.js` covers the decisions. Movement was checked in a browser against a simulated live game.
+
+## D-253 — The lead line replaces the core sample (2026-12-14)
+
+**Why.** The owner: "good idea of trying to show game flow but those graphics are too clunky and don't read right." The blocks showed how many points each period had. Flow is who was ahead, by how much, and when it turned. They also ran bottom to top, and a team could win while its card was mostly the other team's color (Vikings 10, Patriots 9).
+
+**What.** One line between the two team rows: up toward the away team when they lead, down toward the home team when they do (rules in `DESIGN.md`). The filled winner's row is gone, so the line is the card's only team color. Same drawing on the share image. Pointing at it with a mouse reads the score at that moment.
+
+**Data.** Period scores can't show it: USC and Texas Tech traded the lead 19 times and their two halves show almost nothing. The line reads every score from ESPN `/summary`, about 50 KB compressed a game. Only cards near the screen fetch, finals are cached for 12 hours, and a live game fetches once, then follows the scoreboard (refetch after 5 minutes, or when the scoreboard shows a score it can't place in time). On 75 recent finals the scoring record reached the final score in 74; the rest fall back to period scores.
+
+**Headlines.** Now read off every score: the real biggest deficit, the go-ahead score in the last two minutes, lead changes, biggest lead, never trailed. A final says nothing until its record loads, rather than something that would change.
+
+**Rejected.** The lead from period scores only (hides the story), and two climbing score lines (every game looks alike at card size).
+
+**Limits.** No MLB version. College football overtime has no clock, so its scores are spaced evenly. Today's grid is about 430px longer on a phone than with the blocks.
+
+**Tests.** `tests/gameStrata.test.js`. Contracts for NFL, NCAAF, NBA and NCAAB `/summary` cover the scoring fields. Live updates were checked by replaying Bills at Packers.
+
 ## D-254 — Practice Squad links on X are counted as their own channel (2026-12-14)
 
 **Why.** The Practice Squad is a labeled parody segment on the site's X account whose posts link to real stat pages. Its two-week test is decided on visits, and the log put every X arrival in one `x` bucket and ignored the campaign tag, so satire and serious posts could not be told apart.

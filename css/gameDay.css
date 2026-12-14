@@ -1,0 +1,71 @@
+/* GameDay (D-252, js/gameDay.js): motion and surfaces that report a real game
+   event. Flat, token colors only; team colors arrive inline as data. */
+
+/* Score landing: the team's color crosses the row once. */
+.home-game-card--strata .hgc-row { position: relative; overflow: hidden; }
+.home-game-card--strata .hgc-row > :not(.gd-sweep) { position: relative; }
+.gd-sweep { position: absolute; inset: 0; background: var(--sweep, var(--accent)); pointer-events: none; }
+
+/* Sport switcher: the pill in transit, and the line under each name. */
+.gd-pill { position: absolute; border-radius: var(--radius-full); background: var(--accent); pointer-events: none; }
+.sport-switch { position: relative; }
+.sport-switch-btn { position: relative; }
+.sport-switch-btn--active.sport-switch-btn--arriving { background: transparent; }
+.sport-switch-note { display: none; font-size: var(--text-2xs); font-weight: 500; letter-spacing: 0; line-height: 1.2; color: var(--text-muted); }
+.sport-switch-btn--active .sport-switch-note { color: inherit; }
+.sport-switch-btn:not(.sport-switch-btn--active) .sport-switch-note--live { color: var(--color-live); }
+@media (min-width: 1100px) {
+    .sport-switch-btn { min-width: 74px; padding: var(--space-1) var(--space-2); line-height: 1.2; }
+    /* Height held whether or not there is a note, so the header never jumps. */
+    .sport-switch-note { display: block; min-height: 12px; }
+}
+@media (max-width: 800px) {
+    .sport-switch { position: absolute; }
+    .sport-switch-btn { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); }
+    .sport-switch-note { display: inline; font-size: var(--text-xs); }
+}
+
+/* Logo layers, only while scores refresh. */
+.brand { position: relative; }
+.gd-mark { position: absolute; left: 0; top: 50%; width: 40px; height: 40px; margin-top: calc(-1 * var(--space-5)); overflow: hidden; border-radius: var(--radius); background: #070b16; }
+.gd-mark svg { display: block; }
+.gd-mark rect { fill: #4cc9f0; }
+.gd-mark .gd-mark-mid { fill: #f2f7fc; }
+
+/* Header strip: covers the ticker row, adds no height. */
+.header-ticker { position: relative; }
+.gd-strip { position: absolute; inset: 0; z-index: var(--z-raised); background: var(--bg-header); transform: translateY(100%); visibility: hidden; transition: transform var(--transition-base), visibility 0s 150ms; }
+.gd-strip--on { transform: none; visibility: visible; transition: transform var(--transition-base); }
+.gd-strip-btn { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; gap: var(--space-4); border: 0; background: none; color: var(--text-primary); cursor: pointer; }
+.gd-strip-team { display: inline-flex; align-items: center; gap: var(--space-2); font-size: var(--text-sm); font-weight: 700; }
+.gd-strip-team img { width: 22px; height: 22px; object-fit: contain; }
+.gd-strip-team b { font-family: var(--font-mono); font-size: var(--text-lg); }
+@media (prefers-reduced-motion: reduce) { .gd-strip, .gd-strip--on { transition: none; } }
+
+.gd-share { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--border-mid); border-radius: var(--radius); background: var(--bg-surface); color: var(--text-primary); font-size: var(--text-sm); font-weight: 600; cursor: pointer; }
+.gd-share:hover { border-color: var(--border-accent-hov); }
+
+/* Share preview: a sheet on phones, centered above that. */
+.gd-sheet { margin: auto; width: min(640px, calc(100vw - 2 * var(--space-3))); max-width: none; padding: var(--space-4); border: 1px solid var(--border-mid); border-radius: var(--radius); background: var(--bg-surface); color: var(--text-primary); }
+.gd-sheet::backdrop, .gd-board::backdrop { background: var(--bg-overlay); }
+.gd-sheet img { display: block; width: 100%; height: auto; max-height: 70vh; object-fit: contain; border-radius: var(--radius); }
+.gd-sheet-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.gd-sheet-btn { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--border-mid); border-radius: var(--radius); background: transparent; color: var(--text-primary); font-size: var(--text-base); font-weight: 600; cursor: pointer; }
+.gd-sheet-btn--main { background: var(--accent); border-color: var(--accent); color: var(--text-on-accent); }
+@media (max-width: 560px) { .gd-sheet { margin: auto auto var(--space-3); } }
+
+/* Scoreboard mode */
+.gd-board { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--bg-base); color: var(--text-primary); }
+.gd-board[open] { display: flex; flex-direction: column; }
+.gd-board-bar { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-3) var(--space-5); }
+.gd-board-title { font-size: var(--text-lg); font-weight: 800; }
+.gd-board-page { margin-left: auto; font-family: var(--font-mono); color: var(--text-muted); }
+.gd-board-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(var(--cols, 1), minmax(0, 560px)); gap: var(--space-4); padding: 0 var(--space-5) var(--space-5); align-content: center; justify-content: center; }
+.gd-board-game { display: grid; gap: var(--space-1); justify-items: start; padding-bottom: var(--space-3); border: 1px solid var(--border-default); border-radius: var(--radius); background: var(--bg-surface); overflow: hidden; }
+.gd-board-game > .hgc-pill { margin: var(--space-1) var(--space-4) 0; font-size: var(--text-sm); }
+.gd-board-row { width: 100%; display: flex; align-items: center; gap: var(--space-4); padding: var(--space-2) var(--space-4); }
+.gd-board-logo { width: 52px; height: 52px; padding: var(--space-1); border-radius: 50%; background: #f2f7fc; flex-shrink: 0; }
+.gd-board-logo img { width: 100%; height: 100%; object-fit: contain; }
+.gd-board-abbr { font-size: var(--text-3xl); font-weight: 800; }
+.gd-board-score { margin-left: auto; font-family: var(--font-mono); font-size: var(--text-5xl); font-weight: 700; line-height: 1; }
+.gd-board-empty { grid-column: 1 / -1; text-align: center; font-size: var(--text-xl); color: var(--text-muted); }

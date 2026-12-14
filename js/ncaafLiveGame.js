@@ -227,6 +227,8 @@ function _nclgRenderHeader(comp, home, away) {
     const live = state === 'in';
     const statusText = st.shortDetail || st.detail || (state === 'pre' ? 'Scheduled' : 'Final');
 
+    if (typeof GameDay !== 'undefined') GameDay.show(GameDay.fromEspn('ncaaf', _nclg.eventId, comp, home, away));
+
     const teamBlock = (c, align) => {
         const t = c.team || {};
         const logo = t.logos?.[0]?.href || '';

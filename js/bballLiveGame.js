@@ -286,6 +286,7 @@ function _blgRenderHeader(comp, home, away) {
           </div>
           ${teamBlock(home, 'home', false)}
         </div>`;
+    if (typeof GameDay !== 'undefined') GameDay.show(GameDay.fromEspn(_blg.sport, _blg.eventId, comp, home, away));
 }
 
 // Game Center main column: a pregame preview replaces the tabs entirely
