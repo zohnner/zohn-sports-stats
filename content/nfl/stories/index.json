@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-14-josh-allen-4-td-passes-and-td-run-tied-most-since-1999",
+      "title": "Josh Allen has 4 games with 4 TD passes and a TD run, tied for most since 1999",
+      "dek": "The 4th came in Sunday's 40-37 win at Green Bay, after Buffalo trailed 30-13 in the 3rd quarter.",
+      "date": "2026-12-14",
+      "season": 2026,
+      "week": 14,
+      "teams": [
+        "BUF",
+        "GB"
+      ],
+      "players": [
+        "3918298"
+      ],
+      "hero_stat": "4 games with 4 TD passes and a TD run, tied with Brees and Rodgers since 1999",
+      "url": "/nfl/stories/2026-12-14-josh-allen-4-td-passes-and-td-run-tied-most-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-11-vikings-two-wins-scoring-10-or-fewer-first-since-2016",
       "title": "Minnesota has 2 wins scoring 10 or fewer, the first team to do it since 2016",
       "dek": "Of the 5 teams that did it before, only the 2010 Packers won a playoff game, and they won the Super Bowl.",
