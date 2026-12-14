@@ -4616,3 +4616,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** No way to remove or rename a passkey yet.
 
 **Tests.** `tests/signInCheck.test.js`. Also run end to end (add, sign out, sign in with it) against better-auth 1.7.30 with a virtual authenticator.
+
+## D-254 — Practice Squad links on X are counted as their own channel (2026-12-14)
+
+**Why.** The Practice Squad is a labeled parody segment on the site's X account whose posts link to real stat pages. Its two-week test is decided on visits, and the log put every X arrival in one `x` bucket and ignored the campaign tag, so satire and serious posts could not be told apart.
+
+**What.** A link tagged `?utm_source=x&utm_campaign=ps` is logged as `x-ps`; serious posts use `?utm_source=x` and stay `x`. `context.depthByChannel` then gives the second-page rate for each with no change. `/api/stats` gains `xEntries`: X arrivals by day, channel and landing page, which is per post while there is one post a day. Days are Phoenix time, where the posts are written, so an evening post is not split across two UTC days. No migration: both columns are free text checked against a fixed list in code.
+
+**Limits.** Two posts to the same page on one day count together, and late clicks land on the day they happen. Visits before this shipped stay in `x`. Blocked scripts are not counted.
+
+**Tests.** `tests/visitBeacon.test.js`, `tests/statsRoute.test.js`.

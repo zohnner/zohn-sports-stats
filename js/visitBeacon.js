@@ -38,7 +38,9 @@ const VisitBeacon = (() => {
         const utm = /[?&]utm_source=([^&#]*)/i.exec(search || '');
         if (utm) {
             const v = decodeURIComponent(utm[1]).toLowerCase();
-            return UTM_BUCKETS[v] || 'other';
+            const bucket = UTM_BUCKETS[v] || 'other';
+            // The Practice Squad's links on X get their own channel (D-254).
+            return bucket === 'x' && /[?&]utm_campaign=ps(?:[&#]|$)/i.test(search) ? 'x-ps' : bucket;
         }
         if (!referrer) return 'direct';
         let host;
@@ -63,7 +65,7 @@ const VisitBeacon = (() => {
         if (INAPP_OTHER.test(s)) return 'inapp-other';
         return 'browser';
     }
-    const REFS = new Set(['direct', 'internal', 'google', 'search', 'reddit', 'x', 'meta', 'tiktok', 'ai', 'other']);
+    const REFS = new Set(['direct', 'internal', 'google', 'search', 'reddit', 'x', 'x-ps', 'meta', 'tiktok', 'ai', 'other']);
 
     // Storage can throw (private mode, blocked site data); every read/write is
     // guarded and a failure degrades to "unknown" (null), never a wrong answer.
