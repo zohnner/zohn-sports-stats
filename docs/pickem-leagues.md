@@ -9,72 +9,138 @@ SportStrata hosts the sheet, locks, grading and standings. It never collects
 entry fees, holds a pot, or pays prizes; there is deliberately no payment
 code or schema in this slice.
 
+Decision record: D-248 in `DECISIONS.md`. PR: #406 (draft until review
+approves; do not merge or deploy from this doc).
+
 ## What was built
 
 - Migration `migrations/0012_pickem_leagues.sql` for `USER_DB`.
 - League APIs under `functions/api/leagues/`, authorized only from the
   better-auth session (never a client-supplied user id).
-- ESPN scoreboard sync and idempotent grading in
+- nflverse sync and idempotent, self-correcting grading in
   `functions/_pickemSync.js`, with pure rules in `functions/_pickemCore.js`.
 - A scheduled grading Worker (`worker/pickem-grade.js`,
   `worker/wrangler-pickem.toml`) following the auth-purge sibling-Worker
   pattern, plus a secret-gated manual grade endpoint.
 - UI at `#nfl-leagues` (`js/pickemLeagues.js`, `css/pickemLeagues.css`):
   my leagues, create, join by invite code, weekly pick sheet with confidence
-  ranking, weekly/season standings, locked-pick breakdown, member list.
-- Grading/standings tests in `tests/pickemLeagues.test.js`.
+  ranking, weekly/season standings, locked-pick breakdown, member list,
+  Super Bowl tiebreaker guess in playoff weeks.
+- Grading/standings/sync tests in `tests/pickemLeagues.test.js`.
+
+## Data source: nflverse, not ESPN
+
+ESPN refuses requests from Cloudflare (D-176): the slice-1 ESPN scoreboard
+sync worked from a developer network and 403s in production. Client-supplied
+spreads/scores are never trusted, so there is no browser fallback. Sync reads
+nflverse `schedules/games.csv.gz` through `functions/_nflverse.js` — the same
+reader `/api/nflfp` already runs from Cloudflare — one whole season per run.
+Schedule/spread/score data is nflverse (CC-BY 4.0) and is credited wherever
+it appears (`NFLVERSE_CREDIT` / the week payload's `dataCredit`).
+
+Mapping details that matter:
+
+- **Spread sign.** nflverse `spread_line` is positive when the HOME team is
+  favored (verified against the live file 2026-12-13; it always agrees with
+  `home_moneyline < 0`). Stored `spread_home` uses the opposite sign
+  (negative = home favored; home covers when
+  `homeScore + spreadHome > awayScore`), so sync negates `spread_line`.
+  Tests pin both directions.
+- **Kickoff times.** `gameday`/`gametime` are US Eastern wall-clock.
+  `easternKickoffMs` converts to UTC epoch ms with the America/New_York DST
+  offset in force on that date (EDT in September, EST in January). Locks
+  depend on this; tests cover both.
+- **No status column.** An in-progress game can carry blank scores, so
+  "scores present" is not proof of final. A game is `final` only with both
+  scores AND at least 4 hours since kickoff (`FINAL_AFTER_MS`); with scores
+  or past kickoff it is `live`, otherwise `scheduled`. Tradeoff: grading can
+  lag the actual final whistle by up to ~45 minutes. In exchange, a live
+  score is never graded as final.
+- **Self-correcting grading.** Every grade run re-derives each pick's
+  result/points from the currently stored score, frozen spread and round
+  multiplier, and un-grades picks whose game is no longer final. If nflverse
+  corrects a score, the next run (5-minute cron) fixes picks and standings.
+  A blank score never erases a known score, and a final game never regresses
+  on missing data.
+- **IDs and rounds.** Game `id` is the stable nflverse `game_id`
+  (e.g. `2026_19_LA_CAR`); the ESPN id is stored as `espn_id` for
+  cross-reference (it can be blank until a playoff matchup is set, so it
+  cannot be the primary key). `game_type` WC/DIV/CON/SB maps to
+  `season_type = 3` with `round` set; REG is `season_type = 2`, PRE is 1.
+  Playoff week numbers are nflverse's (19-22), distinct from regular-season
+  weeks. Team abbreviations map to the site's ESPN forms (LA -> LAR,
+  WAS -> WSH).
+- **Sync failure.** If nflverse is unreachable, stored games and locks keep
+  working; league payloads carry `syncError` and the UI shows it instead of
+  pretending the sheet is fresh. The grade endpoint/Worker still grade
+  finals already stored.
 
 ## Schema
 
-- `leagues`: id, name, commissioner, sport (`nfl` only in slice 1), settings
-  JSON (`mode: ats|su`, `confidence`, `visibility`, `maxMembers`), unique
-  invite code, season, created timestamp.
+- `leagues`: id, name, commissioner (nullable, `ON DELETE SET NULL` — see
+  account deletion), sport (`nfl` only in slice 1), settings JSON
+  (`mode: ats|su`, `confidence`, `visibility`, `maxMembers`), unique invite
+  code, season, created timestamp.
 - `league_members`: league + user primary key, display name, role
-  (`commissioner|member`), joined timestamp.
-- `pickem_games`: one canonical ESPN game row shared by all leagues. Includes
-  `season_type` (1 preseason, 2 regular, 3 postseason) so playoff rounds do
-  not collide with regular-season week numbers.
+  (`commissioner|member`), Super Bowl tiebreaker guess, joined timestamp.
+- `pickem_games`: one canonical game row shared by all leagues (above).
 - `picks`: league + user + game primary key, selection, confidence, result,
   points.
-- `pick_audit`: append-only create/update evidence with old/new JSON.
+- `pick_audit`: append-only evidence with old/new JSON. Pick creates/updates
+  carry the game id; tiebreaker-guess entries have `game_id NULL` (the Super
+  Bowl row may not exist when the guess is made).
 
 Standings are computed from graded picks at read time. There is no
-materialized standings table to drift; re-grading a final week reproduces the
-same standings.
+materialized standings table to drift; re-grading reproduces the same
+standings.
 
 ## API surface
 
 All routes require a session except the operator grade trigger.
 
 - `GET /api/leagues` — leagues the signed-in user belongs to.
-- `POST /api/leagues` — create a private league; creator becomes commissioner.
+- `POST /api/leagues` — create a private league; creator becomes
+  commissioner. `displayName` is required.
 - `POST /api/leagues/join` — join by 8-character invite code.
+  `displayName` is required for new members.
 - `GET /api/leagues/:id` — league, members, current week, season standings.
 - `GET /api/leagues/:id/week?season=&seasonType=&week=` — one week's games,
-  the caller's picks, picks visible after lock, weekly/season standings.
-- `PUT /api/leagues/:id/picks` — submit/update picks (`POST` alias).
+  the caller's picks, picks visible after lock, weekly/season standings,
+  tiebreaker state, data credit, sync status.
+- `PUT /api/leagues/:id/picks` — submit/update picks and/or the Super Bowl
+  tiebreaker guess (`tiebreakerTotal`, may be sent with an empty pick list;
+  `POST` alias).
 - `POST /api/leagues/grade` — manual sync/grade for operators. Requires
   `PICKEM_GRADE_SECRET` in the Pages environment and the same value in the
   `X-Pickem-Secret` header; refuses to run when unconfigured.
+- `GET /api/me/export` — includes `pickemLeagues` (leagues, memberships,
+  picks, pick audit). Invite codes appear only for leagues the user
+  commissions.
 
 Non-members get `404 league_not_found` for league-scoped routes, so league
-existence is not confirmed to outsiders.
+existence is not confirmed to outsiders. The invite code is returned only to
+the commissioner — members never receive it.
 
 ## Rules
 
+### Display names
+
+Chosen by the member at create/join; required. It is the only identity other
+members see. There is deliberately no fallback to `user.name` or email:
+better-auth can default `name` to the email prefix, which would leak it to
+the whole league.
+
 ### Spread freeze
 
-`pickem_games.spread_home` is the home team's spread (negative = home
-favored), taken from the ESPN scoreboard odds object — the same DraftKings
-line the confidence helper reads. The first non-null spread synced for a game
-is frozen forever. Later syncs update kickoff, status and scores, never the
-spread. If a game is first synced before a line exists, it adopts the first
-line that appears, then freezes.
+The first non-null spread synced for a game is frozen forever. Later syncs
+update kickoff, status and scores, never the spread. If a game is first
+synced before a line exists, it adopts the first line that appears, then
+freezes.
 
-This is the slice-1 freeze rule: freeze at first sync. The Wednesday-noon
-freeze from the product plan is a later refinement; until then, when a week
-is first synced determines its lines, so the grading Worker should be running
-before leagues pick a new week.
+This is the slice-1 freeze rule: freeze at first sync. A fixed published
+freeze time (e.g. Wednesday noon) is an owner decision still pending; until
+then, when a week is first synced determines its lines, so the grading
+Worker should be running before leagues pick a new week.
 
 ### Locks and visibility
 
@@ -91,14 +157,53 @@ by unlocked picks.
 ### Grading
 
 Only final games with both scores grade. Against-the-spread grading uses the
-frozen spread: home covers when `homeScore + spreadHome > awayScore`; exact
-equality is a push worth 0. Straight-up grading ignores the spread; a tied
-game pushes. Confidence leagues award the pick's confidence value for a win
-and 0 otherwise; non-confidence leagues award 1. An ATS pick on a game with
-no frozen spread stays ungraded rather than guessing.
+frozen spread; exact equality is a push worth 0. Straight-up grading ignores
+the spread; a tied game pushes. An ATS pick on a game with no frozen spread
+stays ungraded rather than guessing.
 
-Standings order: points, then wins, then fewer losses, then fewer pushes,
-then display name. Exact ties share a rank.
+Regular season: confidence leagues award the pick's confidence value for a
+win and 0 otherwise; non-confidence leagues award 1.
+
+### Playoff scoring (owner decision, 2026-12-13)
+
+Confidence values stay `1..gameCount` within each round, multiplied by a
+round factor so late rounds stay live:
+
+| Round | Games | Multiplier | Max points |
+|-------|-------|------------|------------|
+| Wild Card | 6 | x1 | 21 |
+| Divisional | 4 | x2 | 20 |
+| Conference | 2 | x4 | 12 |
+| Super Bowl | 1 | x8 | 8 |
+
+Total 61, with 20 points still available after the divisional round — a
+trailer 17 back after DIV can still pass a scoreless leader with a perfect
+conference/Super Bowl run. (Unmultiplied, the rounds are worth 21/10/3/1 and
+any lead over 4 after DIV is uncatchable.) Non-confidence leagues award the
+multiplier itself per win (1/2/4/8). Tests pin the round maxima and the
+catch-up case.
+
+### Super Bowl tiebreaker
+
+Each member may guess the total points scored in the Super Bowl
+(`tiebreakerTotal`, 0-200), submitted with a pick sheet or on its own. It
+locks at Super Bowl kickoff (until nflverse posts the SB row, it is
+necessarily still open), stays hidden from other members until kickoff, and
+every change is audit-logged. Once the Super Bowl is final, season standings
+break exact ties (points, wins, fewer losses, fewer pushes) by closest
+guess; no guess sorts behind any guess; equal distances share the rank.
+
+### Account deletion
+
+Deleting an account must not wipe other members' picks:
+
+- If the departing user commissions a league with other members,
+  commissionership transfers to the earliest-joined remaining member
+  (league row + role updated before the user row is deleted).
+- A league where they are the sole member is deleted with the account.
+- Their own membership, picks and audit rows cascade with the user row;
+  nobody else's do. `leagues.commissioner_id` is `ON DELETE SET NULL` as a
+  backstop for any deletion path that skips the transfer — never CASCADE.
 
 ## Running locally
 
@@ -112,8 +217,8 @@ npx wrangler d1 migrations apply USER_DB --local
 # USER_DB, and --d1 creates a separate empty local database that migrations
 # never touched. Env vars reach Functions via --binding, not the shell.
 npx wrangler pages dev . \
-  --binding AUTH_SECRET=local-test-secret \
-  --binding PICKEM_GRADE_SECRET=local-grade-secret \
+  --binding AUTH_SECRET=<redacted> \
+  --binding PICKEM_GRADE_SECRET=<redacted> \
   --binding AUTH_BASE_URL=http://localhost:8788 \
   --binding AUTH_TRUSTED_ORIGINS=http://localhost:8788
 ```
@@ -128,10 +233,11 @@ Manual grading against local D1:
 
 ```sh
 curl -X POST localhost:8788/api/leagues/grade \
-  -H 'X-Pickem-Secret: local-grade-secret' -H 'Content-Type: application/json' -d '{}'
+  -H 'X-Pickem-Secret: <redacted>' \
+  -H 'Content-Type: application/json' -d '{}'
 ```
 
-If the ESPN sync fails (e.g. no egress from local workerd), the grade
+If the nflverse sync fails (e.g. no egress from local workerd), the grade
 endpoint still grades finals already stored and returns a `syncError`
 field instead of failing.
 
@@ -142,41 +248,79 @@ node --test tests/pickemLeagues.test.js
 node tools/check-manifest.cjs
 ```
 
-## Production wiring still required (not done in this slice)
+## Rollout order (owner runs this; nothing here is done yet)
 
-1. Apply `0012_pickem_leagues.sql` to remote `USER_DB`.
-2. Deploy `worker/wrangler-pickem.toml` and set its `PICKEM_GRADE_SECRET`.
-3. Optionally set `PICKEM_GRADE_SECRET` in Pages for manual grade calls.
-4. Confirm the Pages `USER_DB` binding and auth environment remain as the
-   auth runbook describes.
+1. Fixes done and review approved (PR #406 out of draft).
+2. Apply `0012_pickem_leagues.sql` in the D1 dashboard console (Workers &
+   Pages -> D1 -> `sportstrata-users` -> Console; paste the file), then
+   insert its filename into `d1_migrations`:
+   `INSERT INTO d1_migrations (name) VALUES ('0012_pickem_leagues.sql');`
+   Do NOT run `wrangler d1 migrations apply --remote` unless 0001-0011 are
+   confirmed present in that table: replaying 0002 drops `follows`,
+   `preferences` and `audit_log`.
+3. Set `PICKEM_GRADE_SECRET` in the Pages environment before merging — it
+   needs a new deploy to take effect, and the merge provides one.
+4. Merge, then test create, join, pick and sync on the live site. This is
+   also the first verification from Cloudflare's network (nflverse fetch,
+   locks, credit line) — local smoke cannot prove it.
+5. Deploy the grading Worker with the same secret, trigger one manual run
+   (`/__run` with `X-Pickem-Secret`), then confirm a scheduled run in the
+   Worker's logs/observability.
+
+Asset version: the branch carries v405 against main's v404, correct at
+rebase time. Recheck against main immediately before merge; if main has
+moved past v405, restamp per D-238.
+
+### Deploying the Worker without wrangler on the Mac
+
+The Worker imports `functions/_pickemSync.js`, so dashboard copy-paste of a
+single file will not bundle. Options, in order of preference:
+
+1. **Workers Builds (dashboard, git-connected).** Workers & Pages -> Create
+   -> Workers -> Import a repository -> `zohnner/zohn-sports-stats`, root
+   directory `/`, deploy command
+   `npx wrangler deploy --config worker/wrangler-pickem.toml`. Set
+   `PICKEM_GRADE_SECRET` under the Worker's Settings -> Variables and
+   Secrets, and confirm the D1 binding `USER_DB` -> `sportstrata-users`
+   (the toml already declares it). Note: git-connected builds deploy on
+   push to the production branch — point it at `main` only after merge, or
+   it will deploy the branch early.
+2. **Install wrangler via npm** (needs Node on the Mac):
+   `npm install -g wrangler`, `wrangler login`, then from the repo root
+   `wrangler deploy --config worker/wrangler-pickem.toml` and
+   `wrangler secret put PICKEM_GRADE_SECRET --config worker/wrangler-pickem.toml`.
+3. **One-off deploy from a machine that has wrangler** with a Cloudflare API
+   token scoped to Workers Scripts + D1 for this account. Same commands as
+   option 2 with `CLOUDFLARE_API_TOKEN` set.
+
+Bundling is verified locally before handoff with
+`npx wrangler deploy --dry-run --config worker/wrangler-pickem.toml`
+(see PR #406 for the result); a dry run proves the bundle builds, not that
+the cron fires — step 5's manual + scheduled run confirmation covers that.
 
 ## Stubbed, deferred, or deliberately absent
 
 - Public leagues/discovery: settings carry `visibility`, but creation forces
-  `private` in slice 1.
-- Commissioner tools beyond creation: no member removal, settings edits,
-  announcements, or exports yet.
-- Survivor, daily NBA/MLB, brackets: not built. Postseason NFL weeks work
-  through `season_type=3`.
-- Wednesday-noon spread freeze: deferred; first-sync freeze is documented
-  above.
+  `private` in slice 1. `maxMembers` defaults to 100.
+- Commissioner tools beyond creation (remove member, regenerate invite
+  code, audited spread correction): owner decision pending, not built.
+- Fixed published spread-freeze time: owner decision pending; first-sync
+  freeze is documented above.
+- Survivor, daily NBA/MLB, brackets: not built. Postseason NFL works
+  through `season_type=3` + `round`.
 - Pick reminders/push, recap cards, consensus display, pick analytics: not
   built.
 - Payments, entry fees, prizes, rake: deliberately absent and out of scope.
-- A second scores source / week certification: grading trusts ESPN final
-  status in slice 1. The shadow-league test should compare against the
-  incumbent platform before real money depends on these standings.
+- A second scores source / week certification: grading trusts nflverse with
+  the final safeguard above. The shadow-league test should compare against
+  the incumbent platform before real money depends on these standings.
 
 ## Open questions for Zohn / Claude review
 
 1. Default format: ATS + confidence is the current default. Keep it?
-2. Spread freeze: move to Wednesday noon CT before launch, or keep
-   first-sync freeze with the Worker running continuously?
-3. Invite code visibility: every member can see/share it in slice 1. Should
-   only the commissioner see it?
-4. Tiebreaker: no Monday-night total-points tiebreaker yet. Add before a
-   real league depends on weekly winners?
-5. League size cap: default `maxMembers` is 100. Right for free private
-   leagues?
-6. Beachhead: shadow-run Steve's league first, or launch the January playoff
-   pool as the first real test?
+2. Spread freeze: fixed published time before launch, or keep first-sync
+   freeze with the Worker running continuously? (For a Splash shadow run,
+   entering Splash's own lines may be needed for ATS standings to match.)
+3. Commissioner tools: build before the January playoff pool, or after?
+4. Beachhead: shadow-run Steve's league first, or launch the January
+   playoff pool as the first real test?
