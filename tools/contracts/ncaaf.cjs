@@ -9,6 +9,7 @@ async function passingLeader(ctx, fetchJson) {
     return id ? { athleteId: String(id) } : null;
 }
 
+const CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/college-football';
 const scoreboard = d => `/api/ncaaf?path=/scoreboard&groups=80&dates=${d.yyyymmdd}`;
 
 module.exports = {
@@ -98,6 +99,52 @@ module.exports = {
                 'events[].competitions[0].status.type.completed',
             ],
             invariants: [L.minCount('events', 10), L.completedScores()],
+        },
+        {
+            // Final 2024 committee ranking: finished data, so it can be pinned.
+            id: 'ncaaf-core-rankings',
+            mirrors: 'story source: ESPN core weekly rankings (committee 21, CFP seedings 22)',
+            sources: [/leagues\/college-football\/seasons\/\d+\/types\/\d+\/weeks\/\d+\/rankings\/\d+/],
+            route: () => `${CORE}/seasons/2024/types/2/weeks/16/rankings/21`,
+            paths: ['name', 'type', 'ranks[].current', 'ranks[].team.$ref', 'ranks[].record.summary'],
+            invariants: [
+                L.exactCount('ranks', 25),
+                L.predicate('2024 final committee top 4 is Oregon, Georgia, Texas, Penn State', data => {
+                    const ids = (data?.ranks || []).slice(0, 4).map(r => (String(r.team?.$ref || '').match(/teams\/(\d+)/) || [])[1]);
+                    return ids.join(',') === '2483,61,251,213' ? null : `top 4 team ids ${ids.join(',')}`;
+                }),
+            ],
+        },
+        {
+            id: 'ncaaf-core-rankings-season',
+            mirrors: 'story source: ESPN core season ranking index (every committee week of a season)',
+            sources: [/leagues\/college-football\/seasons\/\d+\/rankings\/\d+/],
+            route: () => `${CORE}/seasons/2014/rankings/21`,
+            paths: ['id', 'type', 'rankings[].$ref'],
+            invariants: [
+                L.minCount('rankings', 6),
+                L.predicate('every entry is a 2014 weekly committee ranking', data => {
+                    const bad = (data?.rankings || []).filter(r => !/seasons\/2014\/types\/\d+\/weeks\/\d+\/rankings\/21/.test(r.$ref || ''));
+                    return bad.length ? `${bad.length} entries are not 2014 weekly rankings/21` : null;
+                }),
+            ],
+        },
+        {
+            // Utah's 2026 regular season is over, so these totals are fixed.
+            id: 'ncaaf-core-athlete-statistics',
+            mirrors: 'story source: ESPN core athlete season statistics (Utah 13-0 story)',
+            sources: [/leagues\/college-football\/seasons\/\d+\/types\/\d+\/athletes\/\d+\/statistics/],
+            route: () => `${CORE}/seasons/2026/types/2/athletes/5105849/statistics`,
+            paths: ['splits.categories[].name', 'splits.categories[].stats[].name', 'splits.categories[].stats[].value'],
+            invariants: [
+                L.predicate('passing has completions, attempts, yards and touchdowns, completions <= attempts', data => {
+                    const p = ((data?.splits?.categories || []).find(c => c.name === 'passing')?.stats || []);
+                    const v = n => p.find(s => s.name === n)?.value;
+                    const c = v('completions'), a = v('passingAttempts'), y = v('passingYards'), td = v('passingTouchdowns');
+                    if (![c, a, y, td].every(Number.isFinite)) return `missing completions/passingAttempts/passingYards/passingTouchdowns (${c}/${a}/${y}/${td})`;
+                    return c <= a ? null : `completions ${c} > attempts ${a}`;
+                }),
+            ],
         },
         {
             id: 'ncaaf-rankings',

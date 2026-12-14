@@ -41,6 +41,15 @@ const leadersV3 = c => `${ESPN}/site/v3/sports/basketball/nba/leaders${seasonQs(
 
 // The league's top scorer, so the per-athlete routes are checked against a
 // player who is certain to have games this season.
+// The stories quote a player's age; ESPN sends both age and dateOfBirth.
+function ageMatchesDob(a) {
+    if (!a || !a.dateOfBirth || !Number.isFinite(a.age)) return `${a && a.fullName} has no age or dateOfBirth`;
+    const dob = new Date(a.dateOfBirth), now = new Date();
+    let age = now.getUTCFullYear() - dob.getUTCFullYear();
+    if (now.getUTCMonth() < dob.getUTCMonth() || (now.getUTCMonth() === dob.getUTCMonth() && now.getUTCDate() < dob.getUTCDate())) age--;
+    return Math.abs(age - a.age) <= 1 ? null : `${a.fullName}: age ${a.age}, dateOfBirth ${a.dateOfBirth} gives ${age}`;
+}
+
 async function topScorer(ctx, fetchJson) {
     const res = await fetchJson(leadersV3(ctx));
     const cat = (res.json?.leaders?.categories || []).find(c => c.name === 'pointsPerGame');
@@ -201,6 +210,44 @@ module.exports = {
                     return top.every((g, i) => i === 0 || top[i - 1].margin >= g.margin) ? null : 'the list is not in order';
                 }),
             ],
+        },
+        {
+            id: 'nba-team',
+            mirrors: 'story source: ESPN single-team record and points per game (Blazers 15-8 story)',
+            sources: [/sports\/basketball\/nba\/teams\/\d+(\?|$)/],
+            route: () => `${ESPN}/site/v2/sports/basketball/nba/teams/22`,
+            paths: ['team.id', 'team.abbreviation', 'team.record.items[].type', 'team.record.items[].stats[].name'],
+            invariants: [
+                L.predicate('total record: wins + losses = gamesPlayed, summary matches, avgPointsFor = pointsFor / games', data => {
+                    const total = (data?.team?.record?.items || []).find(i => i.type === 'total');
+                    if (!total) return 'no total record item';
+                    const stat = n => total.stats?.find(s => s.name === n)?.value;
+                    const w = stat('wins'), l = stat('losses'), gp = stat('gamesPlayed'), pf = stat('pointsFor'), ppg = stat('avgPointsFor');
+                    if (![w, l, gp, pf, ppg].every(Number.isFinite)) return `missing numeric wins/losses/gamesPlayed/pointsFor/avgPointsFor`;
+                    if (w + l !== gp) return `wins ${w} + losses ${l} != gamesPlayed ${gp}`;
+                    if (total.summary !== `${w}-${l}`) return `summary ${total.summary} != ${w}-${l}`;
+                    return gp === 0 || Math.abs(pf / gp - ppg) < 0.05 ? null : `avgPointsFor ${ppg} != ${pf}/${gp}`;
+                }),
+            ],
+        },
+        {
+            id: 'nba-team-roster',
+            mirrors: 'story source: ESPN team roster (player ages)',
+            sources: [/sports\/basketball\/nba\/teams\/\d+\/roster/],
+            route: () => `${ESPN}/site/v2/sports/basketball/nba/teams/22/roster`,
+            paths: ['athletes[].id', 'athletes[].fullName', 'athletes[].age', 'athletes[].dateOfBirth'],
+            invariants: [
+                L.minCount('athletes', 13),
+                L.predicate('every listed age matches its dateOfBirth', data => (data?.athletes || []).map(ageMatchesDob).find(Boolean) || null),
+            ],
+        },
+        {
+            id: 'nba-core-athlete',
+            mirrors: 'story source: ESPN core athlete (age, date of birth)',
+            sources: [/leagues\/nba\/athletes\/\d+(\?|$)/],
+            route: () => `${CORE}/athletes/3975`,
+            paths: ['id', 'fullName', 'age', 'dateOfBirth'],
+            invariants: [L.predicate('age matches dateOfBirth', ageMatchesDob)],
         },
         {
             id: 'nba-athlete-statistics',

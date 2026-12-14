@@ -47,6 +47,7 @@ const SITE = 'https://site.web.api.espn.com/apis';
 
 // groups=50 is Division I. Without it ESPN returns a ranked-leaning subset
 // (17 games instead of 132 on a real Saturday), the same class as D-135.
+const CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/mens-college-basketball';
 const scoreboard = d => `/api/ncaab?path=/scoreboard&groups=50&limit=400&dates=${d.yyyymmdd}`;
 
 module.exports = {
@@ -166,6 +167,47 @@ module.exports = {
                         }
                     }
                     return rows ? null : 'no game rows for the scoring leader';
+                }),
+            ],
+        },
+        {
+            id: 'ncaab-core-athlete-statistics',
+            mirrors: 'story source: ESPN core athlete season statistics (Pitt and Vanderbilt 10-0 stories)',
+            sources: [/leagues\/mens-college-basketball\/seasons\/\d+\/types\/\d+\/athletes\/\d+\/statistics/],
+            needs: 'probe',
+            resolve: async (c, fetchJson) => {
+                const res = await fetchJson(`${SITE}/site/v3/sports/basketball/mens-college-basketball/leaders?season=${c.season}&seasontype=2&limit=5`);
+                const cat = (res.json?.leaders?.categories || []).find(x => x.name === 'pointsPerGame');
+                const id = cat?.leaders?.[0]?.athlete?.id;
+                return id ? { athleteId: id } : null;
+            },
+            route: c => `${CORE}/seasons/${c.season}/types/2/athletes/${c.athleteId}/statistics`,
+            paths: ['splits.categories[].name', 'splits.categories[].stats[].name', 'splits.categories[].stats[].value'],
+            invariants: [
+                L.predicate('general has gamesPlayed, offensive has points + avgPoints, and avgPoints = points / games', data => {
+                    const cat = n => ((data?.splits?.categories || []).find(c => c.name === n)?.stats || []);
+                    const v = (c, n) => cat(c).find(s => s.name === n)?.value;
+                    const gp = v('general', 'gamesPlayed'), pts = v('offensive', 'points'), avg = v('offensive', 'avgPoints');
+                    if (![gp, pts, avg].every(Number.isFinite)) return `missing gamesPlayed/points/avgPoints (${gp}/${pts}/${avg})`;
+                    return gp === 0 || Math.abs(pts / gp - avg) < 0.05 ? null : `avgPoints ${avg} != ${pts}/${gp}`;
+                }),
+            ],
+        },
+        {
+            id: 'ncaab-core-team-leaders',
+            mirrors: 'story source: ESPN core team leaders',
+            sources: [/leagues\/mens-college-basketball\/seasons\/\d+\/types\/\d+\/teams\/\d+\/leaders/],
+            needs: 'probe',
+            route: c => `${CORE}/seasons/${c.season}/types/2/teams/150/leaders`,
+            paths: ['categories[].name', 'categories[].leaders[].value', 'categories[].leaders[].athlete.$ref'],
+            invariants: [
+                L.hasNames('categories', ['pointsPerGame', 'reboundsPerGame', 'assistsPerGame']),
+                // Stories cite the first entry as the team leader. ESPN appends
+                // unqualified players unsorted after the qualified ones.
+                L.predicate('the first pointsPerGame leader has the highest value', data => {
+                    const vals = ((data?.categories || []).find(c => c.name === 'pointsPerGame')?.leaders || []).map(l => l.value);
+                    if (!vals.length || !vals.every(Number.isFinite)) return 'no numeric pointsPerGame leaders';
+                    return vals[0] === Math.max(...vals) ? null : `first ${vals[0]} but max ${Math.max(...vals)}`;
                 }),
             ],
         },
