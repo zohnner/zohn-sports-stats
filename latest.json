@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T18:41:08.439Z",
+  "ranAt": "2026-12-14T19:00:59.455Z",
   "dryRun": false,
-  "itemCount": 607,
+  "itemCount": 668,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -176,8 +176,8 @@
   "candidates": [
     {
       "id": "new-england-patriots|released|2026-12-14",
-      "firedAt": "2026-12-14T18:41:08.439Z",
-      "update": false,
+      "firedAt": "2026-12-14T19:00:59.455Z",
+      "update": true,
       "entity": {
         "name": "New England Patriots",
         "kind": "team",
@@ -186,29 +186,85 @@
         "teamId": null
       },
       "event": "released",
-      "headline": "Report: Patriots releasing starting tackle Christian Barmore - Sportsnet.ca",
+      "headline": "Patriots to waive DL Christian Barmore",
       "sourceFamilies": [
+        "cbs",
+        "espn",
         "google_news",
-        "trends"
+        "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 4,
+      "mentionCount": 11,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T18:20:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-14T18:31:21.000Z",
+      "score": 45,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "christian barmore",
-          "url": "https://www.espn.com/nfl/recap/_/gameId/401873109",
-          "at": "2026-12-14T18:20:00.000Z"
+          "family": "yahoo",
+          "title": "Patriots to waive DL Christian Barmore",
+          "url": "https://sports.yahoo.com/nfl/articles/patriots-waive-dl-christian-barmore-183121643.html",
+          "at": "2026-12-14T18:31:21.000Z"
         },
         {
           "family": "google_news",
           "title": "Report: Patriots releasing starting tackle Christian Barmore - Sportsnet.ca",
           "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU1pveGhLTVJ2Z1ZKY0tGSDIyVDdZcUdicFJsZTNrNnEtOGROUUM3bHVpWWlwenEyUTFNeHItVXRsRXpSbGJObDdLOS1nZ2xRQXoxS0otaDBRTzdqTm0xdHdkNVhqa3hXVDRUUTIwcVM4M0JUdGhRRmMwMnV5bFo2cmZxVU9FbUswYU5HdUdNblZ2cmZTSXNfVU9RNTdGUQ?oc=5",
           "at": "2026-12-14T18:32:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patriots reportedly release former 2nd-round DT Christian Barmore with 2 years remaining on his $84M contract",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/patriots-reportedly-release-former-2nd-round-dt-christian-barmore-with-2-years-remaining-on-his-84m-contract-183701058.html",
+          "at": "2026-12-14T18:37:01.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patriots releasing defensive tackle Christian Barmore",
+          "url": "https://sports.yahoo.com/nfl/articles/patriots-releasing-defensive-tackle-christian-183812573.html",
+          "at": "2026-12-14T18:38:12.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "The New England Patriots just made a stunning decision that revives a storyline we thought expired at the NFL trade deadline - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxORjhLYm5OeUViQVEzVmtDMFZ6dGlvdFlreW9KbVlpRDlyaWVrZXp1Mk0yakVTMXF4NGE2LWRnRjJ5Nkh1Zk42d2hTakpBSk83YzJPQjh5UGxBVy05ZEZNS09TTlFkOUlVOUNFTWN6cVE0M1Z3b3BqdEtBLTItN1hrUjB0QVhabEJkSDJObWdMdEw3S3I0ZXZyUTZ3N1BYb3hkcWg1VjltQUJ2SWJTTzNaT0FfWkRiVDNXM2pJZlM1em0yMnVyTlYwS2ZXVVByZjBrQTRLSE9qN3NkMUplTmtmdC1nOUJETEFxZU9yMkRjV1hxN0VzeEhxZ2x6dVB3Nm5zaHFYSmgzanVodw?oc=5",
+          "at": "2026-12-14T18:39:31.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots releasing starting defensive tackle Christian Barmore, report says - Boston 25 News",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOQ3FPQkN0X1RoTjRBa2RGTkw3ekY3cWs3Y0NJVXhnUUJNS3RzUDR1WUtSclM5bDI5QV9EUjJvaFdlMkRqeDZZajYyVnhsMm5DcVJOMFpNWERJYmE3WE1xTXJ1YW02dThpMVlhLVFrbGI1MkZhNmhRV1ExY1FWSk1pdkZ4a0RQMmc2cHBTcV9zXzVPZEtKdWlrMlFNMXg1cjhyMFFyZjZQdDZHa1NONkFEYnpJdXFYVzBDbHNSZ3VIUXUwNTNfRjB3bDJkUC1wbk9uTThfRXhpdVdiQdIB7gFBVV95cUxOUktvNm1HUk50d0tVTG9WMWwwZzk3UU82UFdFVkVIUExIWlZYTWozWktKOFRocTBuc3FVR1JQWm9MNnRpN3A0TUxyV3ZudWtjbUdXc3ZKZkNKdzJPSTlubmxQemowX1h3UXgxNHE1cEJOUlNlRFR5dF91UkQtdGNuelBYQnE4UFA4YWdHX3F1eEI1VkhRZElKV2ZkMlhVLUE4WWFDaWdCTEk2NWsxdmdRVmVRbU8wQVRIb2lXbUlqb1V4b1VPTHRQNHpfS2J2ZjlfQ184UU1DYjFRbmdWUnpFLVA1dDdadDVvNXc5cXR3?oc=5",
+          "at": "2026-12-14T18:40:24.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots Waive DT Christian Barmore After 5+ Seasons - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQRGh1WDk4Qms5eTI1MG5GSWw4Ny1Vd0ptajhwOTU3WUdDMUE0WW1QMllkMmsyeUU1R2pTbmdBSng2Sl9RSE9hdVlXanJjbjRTN2xITmFWMUFMOHpVRmM1a0hIM1FxV3BiQlVjM1BTMTEtU0pOcGFLOHdNZUphLU94NklCNXdGUm5SVTJHNjBFWFlfZw?oc=5",
+          "at": "2026-12-14T18:41:37.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Sources: Patriots, DT Christian Barmore reach mutual decision on his release",
+          "url": "https://www.espn.com/nfl/story/_/id/50782139/sources-patriots-release-starting-dt-christian-barmore",
+          "at": "2026-12-14T18:45:51.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Source: Patriots releasing DL Christian Barmore amid disappointing season - Boston Herald",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPNkFzaEYzRnlJbVM2a3lfYVh1UGdna0NCdnRpWFhSMExwUlpUWEZFU1JiNVJOUUNqc3FNWjlEZlNGMGRrM3ozLXktX0hQVDFKdEE2cnZYWDhXX0otcC1IRmhJMi1qc0p4X1VFRTd2NTE0Z2g4aWN3OUhzUC1ESWNoYmhCTV95Z3NoTHdzV2NUb1JsWDFIMmJhblowcFZ5dVM2b2JETER3OE9acW10WmVNZUlMUQ?oc=5",
+          "at": "2026-12-14T18:50:32.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Patriots releasing starting DT Christian Barmore, per report",
+          "url": "https://www.cbssports.com/nfl/news/patriots-releasing-starting-dt-christian-barmore-landing-spots/",
+          "at": "2026-12-14T18:51:28.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Report: New England Patriots, DT Christian Barmore reach mutual decision on his release - TSN",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOV2NzOW9zdGlNeHRlM2tZZ2Z1YnBlMDc4SGltM3ctcWJjMnZvZUpzVXZMenVBTVhpOHpQVUZOcVdBaWV3b2duRERrTXg0QjNLdG1hVmF4Yjc5WUdULVZ0eTVLRU10LTJHNklGSUJhT3FmY0J5aVFvQnlLam1BamYtNUt1XzJGTHNmU1MxRkQwVERsTE9UaEJTaGRYRnhGbXJjTzQyV1JHQ254WVU?oc=5",
+          "at": "2026-12-14T18:54:28.000Z"
         }
       ],
       "searchHints": [
