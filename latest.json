@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T20:50:57.140Z",
+  "ranAt": "2026-12-14T21:00:56.277Z",
   "dryRun": false,
-  "itemCount": 628,
+  "itemCount": 604,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "buffalo-bills|released|2026-12-14",
-      "firedAt": "2026-12-14T20:50:57.140Z",
+      "id": "arch-manning|injury|2026-12-14",
+      "firedAt": "2026-12-14T21:00:56.277Z",
       "update": false,
       "entity": {
-        "name": "Buffalo Bills",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "BUF",
+        "name": "Arch Manning",
+        "kind": "qb",
+        "sport": "ncaaf",
+        "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "Bills Should Make A Move for Newly Released 20-Sack DT Amid Recent News - Heavy.com",
+      "event": "injury",
+      "headline": "Arch Manning Provides Injury Update After Trending Photo of Texas QB Wearing Arm Sling Before CFP - Bleacher Report",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T20:30:38.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "ESPN’s Marcus Spears Breaks Down His Top AFC Contending Teams | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=mW6iHac1Bz0",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-14T20:48:45.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "ESPN’s Marcus Spears Breaks Down His Top AFC Contending Teams | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=mW6iHac1Bz0",
-          "at": "2026-12-14T20:30:38.000Z"
+          "family": "google_news",
+          "title": "Arch Manning Provides Injury Update After Trending Photo of Texas QB Wearing Arm Sling Before CFP - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWHIybC0tcElzejQ1MV8td0Q5ZlBIdlNybTJTbDlTX3JhbmtJcHBnQzJFMXl0aEZYXzFBc05sd2lOdlF6UnUwX09SNVhIV0txb0VtbFUyYTRGS3draVl2aXRqRWtpSEtSRi01M1JBZjUwMlg3N24wcjdYaGxXaUhMOTg3UWFIM1ppR2Z6dkc0dlhTcEpQREx3SzctOFlQeHJmc0dJVlp4TktRZ2tlWFVhMTZueVd6VXZXZ2VvV29vZFdWSE5sMmQwTWc2Z3k?oc=5",
+          "at": "2026-12-14T20:48:45.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Bills Should Make A Move for Newly Released 20-Sack DT Amid Recent News - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPT3pBVWx3MXdVdWpQdW8tck9yNmRpb0hDQzZaT2plV3BJcUZ0SUpPQ2ZZZ282RXE4Q3RiSzYwOXo3YjU5SFdfX1B1VkttREc2N25OOGN2RmhDOVhkQ3p1a2pYa191alhpYVNPaWFramloYlZFclVSZjRfM0xoVVQwOFktckdCQS1HTzQwS2hkQkNHdw?oc=5",
-          "at": "2026-12-14T20:43:44.000Z"
+          "family": "yahoo",
+          "title": "Steve Sarkisian addresses photo of Arch Manning in sling after 'physical couple months'",
+          "url": "https://sports.yahoo.com/college-football/articles/steve-sarkisian-addresses-photo-arch-205103092.html",
+          "at": "2026-12-14T20:51:03.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills released",
-        "Buffalo Bills locker room"
+        "Arch Manning press conference",
+        "Arch Manning injury",
+        "Arch Manning locker room"
       ]
     }
   ]
