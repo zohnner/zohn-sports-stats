@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-14T00:30:53.197Z",
+  "ranAt": "2026-12-14T01:30:53.529Z",
   "dryRun": false,
   "itemCount": 656,
   "watching": 65,
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|remarks|2026-12-13",
-      "firedAt": "2026-12-14T00:30:53.197Z",
+      "id": "josh-allen|remarks|2026-12-13",
+      "firedAt": "2026-12-14T01:30:53.529Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
+        "name": "Josh Allen",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "remarks",
-      "headline": "Patrick Mahomes: 'We're Going to Learn From This and We're Going to be Better From This' | Postgame Press Conference - NFL Week 14 - Kansas City Chiefs",
+      "headline": "NFL fans call out wild take suggesting fatherhood is impacting Josh Allen's performance - AOL.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T00:10:23.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-14T01:10:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Patrick Mahomes: 'We're Going to Learn From This and We're Going to be Better From This' | Postgame Press Conference - NFL Week 14 - Kansas City Chiefs",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZ2IzQlRiWmE2RDllb2M3NDRDbnRZR084bGlVc3VVYmE2VG52c3M1Y0QwbGM0OGdrTGt4Z2FyZ3lORTRFSjdqUEVSUEpfV29sVDk3dnBLVVRYaklud2tJMmlaakkxZnRROW05NnJNSHlBV0RGRXVIMkRGcG44VVYwZ1UxWXM4cHNLVURoQ1ZxeXBrRnROcnI5UHczalIzLUYzMkwtZlM2dVJfX3dxOFdfOVl3eFZxSGt4cjRQWVJIZHRFRzRlVVptZUlVN1E3TXM3N0tIbXRlaFBmYWxZQzBXZk1yTVkyTVE?oc=5",
-          "at": "2026-12-14T00:10:23.000Z"
+          "family": "trends",
+          "title": "micah parsons",
+          "url": "https://sports.yahoo.com/nfl/articles/micah-parsons-urgent-message-packers-193300697.html",
+          "at": "2026-12-14T01:10:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Travis Kelce’s face says it all after brutal Patrick Mahomes interception - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZVdRczZsTFlfYXdVQ2lmYWlJemRaWHhlelBlLTI4TmNSTXhpd1ZTV1RMS0lOcnVsMmhOb1NDS3JEYi16M3F2NDdscGU3dXF2MllSeGFJYkVsUUtnZWpnMnhyaVpWUjVMbzFmbTFnUFNreDRQMWJERUlaakpTYkZaeTBMWEFHd3JEbjFhZUtjX3BsSHc2VW5nbGJTdnpaNHNyNkVRMkt3?oc=5",
-          "at": "2026-12-14T00:18:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Travis Kelce’s face says it all after brutal Patrick Mahomes interception",
-          "url": "https://sports.yahoo.com/nfl/articles/travis-kelce-face-says-brutal-001817051.html",
-          "at": "2026-12-14T00:18:17.000Z"
+          "title": "NFL fans call out wild take suggesting fatherhood is impacting Josh Allen's performance - AOL.com",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1uZ2xYbWxZOVJXZkd6Wk94dFdFNVpaNlNiXzhhNWxpczFWeWk0M1BXRjd2YXhYZWVUY0NFOWhIZ0JHSW0xbmZOU3JMaDgzRGFhMjFka2IwQmxvVXdwNnV2SXc3bFQ1cWtocjFob3U2NDZNeGJ3UF9HZFo3RkJKUQ?oc=5",
+          "at": "2026-12-14T01:22:00.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes remarks",
-        "Patrick Mahomes locker room"
+        "Josh Allen press conference",
+        "Josh Allen remarks",
+        "Josh Allen locker room"
       ]
     }
   ]
