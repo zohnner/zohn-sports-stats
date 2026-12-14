@@ -172,17 +172,23 @@ let _authSheetReturnFocus = null;
 let _authSheetPendingIntent = null; // { type: 'follow', sport, entityType, entityId } — replayed after sign-in
 
 function openAuthSheet(intent) {
+    const sheet = _revealAuthSheet(intent);
+    if (!sheet) return;
+    _renderAuthSheetChoices();
+    const firstBtn = sheet.querySelector('.auth-method-btn');
+    if (firstBtn) firstBtn.focus();
+}
+
+function _revealAuthSheet(intent) {
     _authSheetPendingIntent = intent || null;
     const sheet = document.getElementById('authSheet');
-    if (!sheet) return;
+    if (!sheet) return null;
     _authAttempt++;
     _authSheetReturnFocus = document.activeElement;
     sheet.hidden = false;
     document.body.classList.add('auth-sheet-open');
-    _renderAuthSheetChoices();
     _wireAuthSheetChrome();
-    const firstBtn = sheet.querySelector('.auth-method-btn');
-    if (firstBtn) firstBtn.focus();
+    return sheet;
 }
 
 function closeAuthSheet() {
@@ -327,13 +333,16 @@ async function _authResponseError(res, fallback) {
     if (res.status === 429) return _authError('Too many sign-in attempts. Wait a minute, then try again.');
     if (res.status >= 500) return _authError('Sign-in is having a problem on our end. Try again in a few minutes.');
     const data = await res.json().catch(() => null);
+    if (data?.code === 'SESSION_NOT_FRESH') {
+        return _authError('For your security, adding a passkey needs a sign-in from the last 24 hours. Sign out, sign back in, then try again.');
+    }
     if (/turnstile/i.test(data?.message || '')) return _authError("The security check didn't go through. Try again.");
     return _authError(fallback);
 }
 
 // Waits for the Turnstile token and spends it. Clicking before the check finished used to
 // send an empty token, which the server always rejects.
-async function _takeTurnstileToken(attempt) {
+async function _takeTurnstileToken(attempt, nextText = 'Signing in…') {
     if (!AUTH_TURNSTILE_SITE_KEY) return '';
     const start = Date.now();
     let prompted = false;
@@ -341,7 +350,7 @@ async function _takeTurnstileToken(attempt) {
         if (_authTurnstileToken) {
             const token = _authTurnstileToken;
             _authTurnstileToken = '';
-            _setAuthLoadingText('Signing in…');
+            _setAuthLoadingText(nextText);
             return token;
         }
         const waited = Date.now() - start;
@@ -1115,14 +1124,28 @@ async function renderAccountView() {
 }
 
 // Passkey REGISTRATION — requires an existing session (WebAuthn credentials bind to an
-// identity that must already exist), so this only runs from the account page, never the
-// sign-in sheet. Same disclosed WebAuthn-ceremony caveat as signInWithPasskey().
+// identity that must already exist), so this only runs from the account page. It borrows
+// the sign-in sheet because the endpoint is Turnstile-gated and the check may need to
+// show a checkbox.
 async function registerPasskey() {
-    if (!window.PublicKeyCredential) return;
+    const sheet = document.getElementById('authSheet');
+    if (!sheet) return;
+    // "Try again" lands here with the sheet open and a fresh check already started.
+    if (sheet.hidden) {
+        _revealAuthSheet();
+        _renderTurnstileWidget();
+    }
+    const attempt = ++_authAttempt;
+    _renderPasskeyAddState('Checking your browser…');
+    document.getElementById('authSheetClose')?.focus();
     try {
-        const optRes = await fetch('/api/auth/passkey/generate-register-options', { credentials: 'same-origin' });
-        if (!optRes.ok) throw new Error('options_failed');
+        if (!window.PublicKeyCredential) throw _authError("This browser doesn't support passkeys.");
+        const token = await _takeTurnstileToken(attempt, 'Follow the prompt from your browser or device.');
+        const optQs = token ? `?turnstileToken=${encodeURIComponent(token)}` : '';
+        const optRes = await fetch(`/api/auth/passkey/generate-register-options${optQs}`, { credentials: 'same-origin' });
+        if (!optRes.ok) throw await _authResponseError(optRes, 'Could not add a passkey — try again.');
         const options = await optRes.json();
+        if (attempt !== _authAttempt) return;
 
         const publicKey = {
             ...options,
@@ -1140,11 +1163,35 @@ async function registerPasskey() {
             credentials: 'same-origin',
             body: JSON.stringify({ response: payload }),
         });
-        if (!verifyRes.ok) throw new Error('verify_failed');
-        renderAccountView();
+        if (!verifyRes.ok) throw await _authResponseError(verifyRes, 'Could not save that passkey — try again.');
+        if (attempt === _authAttempt) closeAuthSheet();
+        if (typeof ErrorHandler !== 'undefined') ErrorHandler.toast('Passkey added', 'success');
+        if (AppState.currentView === 'account') renderAccountView();
     } catch (e) {
+        if (attempt !== _authAttempt) return;
         Logger.warn('Passkey registration failed', e, 'AUTH');
+        const fallback = e?.name === 'InvalidStateError'
+            ? 'This device already has a passkey for your account.'
+            : 'No passkey was added. The request was cancelled or timed out.';
+        _renderPasskeyAddState('', _authFailureMessage(e, fallback));
     }
+}
+
+function _renderPasskeyAddState(loadingText, errorText) {
+    const body = document.getElementById('authSheetBody');
+    const title = document.getElementById('authSheetTitle');
+    if (!body) return;
+    if (title) title.textContent = 'Add a passkey';
+    body.innerHTML = errorText
+        ? `<p class="auth-sheet-note" id="authSheetError" role="alert">${_escHtml(errorText)}</p>
+           <button class="auth-method-btn" id="authRetryPasskeyBtn">Try again</button>`
+        : `<div class="auth-sheet-loading" role="status">${_escHtml(loadingText)}</div>`;
+    const retry = errorText && document.getElementById('authRetryPasskeyBtn');
+    if (retry) {
+        retry.addEventListener('click', registerPasskey);
+        retry.focus();
+    }
+    if (errorText) _renderTurnstileWidget();
 }
 
 // ---------------------------------------------------------------------------

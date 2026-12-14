@@ -13,7 +13,8 @@ export async function onRequestGet(context) {
 
 	const db = context.env.USER_DB;
 	const { results: linkedMethods } = await db
-		.prepare('SELECT providerId, createdAt FROM account WHERE userId = ?')
+		// Passkeys live in their own table, not in `account`.
+		.prepare("SELECT providerId, createdAt FROM account WHERE userId = ?1 UNION ALL SELECT 'passkey', createdAt FROM passkey WHERE userId = ?1")
 		.bind(session.user.id)
 		.all();
 

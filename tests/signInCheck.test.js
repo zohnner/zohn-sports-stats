@@ -135,3 +135,46 @@ test('the check container sits outside the part of the sheet that re-renders', (
     assert.match(read('index.html'), /id="authTurnstileContainer"/);
     assert.doesNotMatch(read('js/auth.js'), /id="authTurnstileContainer"/);
 });
+
+// --- Adding a passkey (D-250): it used to call a gated endpoint with no token and
+// swallow the 400, so the button did nothing for anyone.
+function loadPasskey(respond, create) {
+    const a = load({ respond });
+    a.ctx.atob = atob; a.ctx.btoa = btoa; a.ctx.Uint8Array = Uint8Array;
+    a.ctx.PublicKeyCredential = function () {};
+    a.ctx.navigator.credentials = { create };
+    a.ctx.document.getElementById('authSheet').hidden = true;
+    a.ctx.onTick = () => a.widget.opts.callback('tok');
+    return a;
+}
+const buf = new Uint8Array([1]).buffer;
+const credential = { id: 'x', rawId: buf, type: 'public-key', response: { attestationObject: buf, clientDataJSON: buf } };
+const options = { challenge: 'AQ', user: { id: 'AQ', name: 'n' } };
+
+test('adding a passkey sends the token, then saves the credential and closes the sheet', async () => {
+    const a = loadPasskey(reply(200, options), async () => credential);
+    await a.ctx.registerPasskey();
+    assert.deepEqual(a.calls.map(c => c.url), [
+        '/api/auth/passkey/generate-register-options?turnstileToken=tok',
+        '/api/auth/passkey/verify-registration',
+    ]);
+    assert.equal(a.nodes.authSheet.hidden, true);
+});
+
+test('a failed passkey add says why', async () => {
+    const named = name => async () => { throw Object.assign(new Error('x'), { name }); };
+    for (const [respond, create, want] of [
+        [reply(403, { code: 'SESSION_NOT_FRESH', message: 'Session is not fresh' }), null, /last 24 hours/],
+        [reply(200, options), named('InvalidStateError'), /already has a passkey/],
+        [reply(200, options), named('NotAllowedError'), /cancelled or timed out/],
+    ]) {
+        const a = loadPasskey(respond, create);
+        await a.ctx.registerPasskey();
+        assert.match(a.nodes.authSheetBody.innerHTML, want);
+        assert.equal(a.nodes.authSheet.hidden, false);
+    }
+});
+
+test('the account page lists passkeys, which are not rows in the account table', () => {
+    assert.match(read('functions/api/me.js'), /UNION ALL SELECT 'passkey', createdAt FROM passkey WHERE userId/);
+});
