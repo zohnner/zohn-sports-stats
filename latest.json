@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T06:00:53.972Z",
+  "ranAt": "2026-12-14T06:30:55.804Z",
   "dryRun": false,
-  "itemCount": 592,
+  "itemCount": 538,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2026-12-14",
-      "firedAt": "2026-12-14T06:00:53.972Z",
+      "id": "green-bay-packers|remarks|2026-12-14",
+      "firedAt": "2026-12-14T06:30:55.804Z",
       "update": false,
       "entity": {
         "name": "Green Bay Packers",
@@ -185,41 +185,77 @@
         "team": "GB",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
+      "event": "remarks",
+      "headline": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - FOX Sports",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 8,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T05:39:15.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-14T06:16:00.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLTByalRUaEF4a2NPMHh0NzBkZUU3T1pPS1NwSTJiY2p2eUhuRXd1UEMwWGxud1NVT3lReVJCRXJHZkI0SjdZdkFZbW92ZFRvOGhmR244VzFyRWFpblZyc3NSdXlvMWJyWmVVSU5IWjlsV0xJVmxlTF83TUR6c3h3enJZNEFNQ3FpbGQ1SUlCUG5Sd21mMW5IMHB3?oc=5",
-          "at": "2026-12-14T05:39:15.000Z"
+          "title": "Packers do not suspect Tucker Kraft of having an ACL tear - Acme Packing Company",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNdldzcVRhd2JJYzlzQVJfaW1tOS00MkU4aFNzQkFiSGJsSzU0REp3eVh5NHZhX3A4SjJudjA1QTJXSDFzYjlzM1lldERFV2tNWlRaSkFka3hrbld3S3IxZmtfVXlseks1TDN5U1ZzNG9JWlhSUVExcVI5VG40eWJHX3dUTm5iVnFWLXZpWV9wMlpJczIyWF9Qb0tVbTl3dGJwY05mQjhtZ1Zwa1FwMUVtZ05vbXo3aXUtcVR3dXRJTmtfc3M?oc=5",
+          "at": "2026-12-14T06:16:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Packers' Tucker Kraft carted off with knee injury vs. Bills",
-          "url": "https://www.espn.com/nfl/story/_/id/50776745/packers-tucker-kraft-carted-knee-injury-vs-bills",
-          "at": "2026-12-14T05:56:07.000Z"
+          "family": "yahoo",
+          "title": "Packers do not suspect Tucker Kraft of having an ACL tear",
+          "url": "https://sports.yahoo.com/nfl/articles/packers-not-suspect-tucker-kraft-061613012.html",
+          "at": "2026-12-14T06:16:13.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - FOX Sports",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbUh0dk5jY2ExT3RqLVlFWTMtS0U3NFRxeklGVkVvLU1BNWt0ZTZoMHhXa1lsR2R5UEhPNTRIbjlrRzFQdGFjdG5pck9DamxpeEE0bkpkc1psclFTbXRPMXJHTEsyRmZRSi1jbmowZlRuZUZmT3RpazFKcjFRRnpEY1ozQ25fMWdyTHV2TDNSQVZ4anc2b0J4Y19FVER3TUdFb05YWmUtU1JmZVhKY0YwUzl2aVNyN19JcDBNR3hRWXhwY1J6X0pXdQ?oc=5",
+          "at": "2026-12-14T06:18:15.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - The Killeen Daily Herald",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQZ1lQcHM1bWNyLXNQb3pYTGJrdGltOFZHVUdabFllQXlZSWZEU254T3hSMlo1OFk4d1R2dWxncW9INzltcmFCUUFwWnN4dC1LaHhfRzN1TTlwazZmZ1lZNlROLVFUSzJ1ajhMMExvWm1KRUVKZ3RIcGlfQzJSeFhiM29Yd1JnUFVjeXo5eUg0VU9HQXljRHBucTFvZFIzWjVlSkFyLXFaa1NTMUY1Tnpybll4Ulo0cEZNckQ0S1ZPS0ZGUkJ6QkdiV2pUT29YTTNhZWdWVUJZSWVPeFdwbEZ6UG5rVkd2UUM5UzdyN2VSSQ?oc=5",
+          "at": "2026-12-14T06:18:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - News-Press NOW",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNcm9Xcl9oeUV3R25iOVY2dHUyS2toYm1SNFEyU1dGeW9SbUY2bzZWZTN5Q2Y3ai1Oc21Jc1dXWk1xNDFVblBLTTVtcGpjck85WTZZUHhBbFFMMFpHakpxVW5idk9yVlJZMHp4SnRTdExmeVdQa2tSSFd1X3pnTWgzQjU3anYzMTZjZ3VVRUN3b29RdVdQUXNWY0pXQTNHM1IwYjBuYkdSX2NRRmRsRmhfd1ZCRHRGWUwyWE1kRVJsTGR5dHgtZmdhRmxOenFVVnZzTTBxNnlZZkNDYUZDVU9meWY2Qm13UzdiRkdQNmFHU3FZY0oySEVMVnBBaFhPdDNJaUE?oc=5",
+          "at": "2026-12-14T06:18:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - Herald Bulletin",
+          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQWnhpbEIyQWFNSlRWSF94VHkyM0F5X0lYbjNvSTRuZVJnbm5ubHQzd2xlT2lrNHpUaWQ3ZWs3NGJ3WjdiN1R6LU1abGdHTUd1N0dKNWNNWFpHQ3AyWE15ZXlxbllGNDNnNWN6REdDVjZJNjMxU0ZDQUlPWDJTRDlfaDdqNkkycWk5Q25xOG05TWFlelFvLUNNQzlGbUxXVTc4X3k1VllRYWtUTjlGVTZXQ3RieXB2QzlCQjh4ZUZwMEFFdG8xSGg1M3lzT3ljVmFJNWpnd2RqYVNkb1gzWDVjelZXZlZvczRpUmRLeExaMjdJNVNualRTbDhCeTlFOVl4ZWNCMFl3VVQtOEJUeFE?oc=5",
+          "at": "2026-12-14T06:18:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers news: Brandon Cisse seen wearing boot after injury vs. Bills - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTEd5YXZRSlFxVjJpQXFpUmpDZkl0UUoxNm81eW1EQWhYaHdnS1lqU2hnVWxNSDVOVHVjdkgzQ2EyRmZ1M2h2LVBsZU43dDU3WWxxa29UUmlBWGR4NzYxNUJWWjU5UDQ3UDFXSXZsUnRNVUhFWjd3alVxVnZnbUROWVJzNE8tc05MbkVkMlRlVXF0ejFRajNJWEc5Mkw?oc=5",
+          "at": "2026-12-14T06:18:28.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - Houston Chronicle",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc3RDS3NHVHpYNkt4VHN0TXFuVWhhSUJoZGd0eHJBZVQxazJZbk9GNEplZTBVc0VTVF8zM1B0WkNHeGJ5bWo5UEhHR0h6Tndyay04TkRwZW5yelBHWW5MY3lfY0dIcG8taTQxcFZacFQtUGNJaDYzYi0tSk4tWG1Ka2xyRDU0R3BJVDZaRExlVEVqazJZa25SRHlVNGZ6M0M1MThTbXpzejZzdw?oc=5",
+          "at": "2026-12-14T06:28:38.000Z"
         }
       ],
       "searchHints": [
         "Green Bay Packers press conference",
-        "Green Bay Packers injury",
+        "Green Bay Packers remarks",
         "Green Bay Packers locker room"
       ]
     },
     {
-      "id": "buffalo-bills|injury|2026-12-14",
-      "firedAt": "2026-12-14T06:00:53.972Z",
+      "id": "buffalo-bills|remarks|2026-12-14",
+      "firedAt": "2026-12-14T06:30:55.804Z",
       "update": false,
       "entity": {
         "name": "Buffalo Bills",
@@ -228,35 +264,65 @@
         "team": "BUF",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
+      "event": "remarks",
+      "headline": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - FOX Sports",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 7,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T05:39:15.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-14T06:16:13.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLTByalRUaEF4a2NPMHh0NzBkZUU3T1pPS1NwSTJiY2p2eUhuRXd1UEMwWGxud1NVT3lReVJCRXJHZkI0SjdZdkFZbW92ZFRvOGhmR244VzFyRWFpblZyc3NSdXlvMWJyWmVVSU5IWjlsV0xJVmxlTF83TUR6c3h3enJZNEFNQ3FpbGQ1SUlCUG5Sd21mMW5IMHB3?oc=5",
-          "at": "2026-12-14T05:39:15.000Z"
+          "family": "yahoo",
+          "title": "Packers do not suspect Tucker Kraft of having an ACL tear",
+          "url": "https://sports.yahoo.com/nfl/articles/packers-not-suspect-tucker-kraft-061613012.html",
+          "at": "2026-12-14T06:16:13.000Z"
         },
         {
-          "family": "espn",
-          "title": "Packers' Tucker Kraft carted off with knee injury vs. Bills",
-          "url": "https://www.espn.com/nfl/story/_/id/50776745/packers-tucker-kraft-carted-knee-injury-vs-bills",
-          "at": "2026-12-14T05:56:07.000Z"
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - FOX Sports",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQbUh0dk5jY2ExT3RqLVlFWTMtS0U3NFRxeklGVkVvLU1BNWt0ZTZoMHhXa1lsR2R5UEhPNTRIbjlrRzFQdGFjdG5pck9DamxpeEE0bkpkc1psclFTbXRPMXJHTEsyRmZRSi1jbmowZlRuZUZmT3RpazFKcjFRRnpEY1ozQ25fMWdyTHV2TDNSQVZ4anc2b0J4Y19FVER3TUdFb05YWmUtU1JmZVhKY0YwUzl2aVNyN19JcDBNR3hRWXhwY1J6X0pXdQ?oc=5",
+          "at": "2026-12-14T06:18:15.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - The Killeen Daily Herald",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxQZ1lQcHM1bWNyLXNQb3pYTGJrdGltOFZHVUdabFllQXlZSWZEU254T3hSMlo1OFk4d1R2dWxncW9INzltcmFCUUFwWnN4dC1LaHhfRzN1TTlwazZmZ1lZNlROLVFUSzJ1ajhMMExvWm1KRUVKZ3RIcGlfQzJSeFhiM29Yd1JnUFVjeXo5eUg0VU9HQXljRHBucTFvZFIzWjVlSkFyLXFaa1NTMUY1Tnpybll4Ulo0cEZNckQ0S1ZPS0ZGUkJ6QkdiV2pUT29YTTNhZWdWVUJZSWVPeFdwbEZ6UG5rVkd2UUM5UzdyN2VSSQ?oc=5",
+          "at": "2026-12-14T06:18:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - News-Press NOW",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxNcm9Xcl9oeUV3R25iOVY2dHUyS2toYm1SNFEyU1dGeW9SbUY2bzZWZTN5Q2Y3ai1Oc21Jc1dXWk1xNDFVblBLTTVtcGpjck85WTZZUHhBbFFMMFpHakpxVW5idk9yVlJZMHp4SnRTdExmeVdQa2tSSFd1X3pnTWgzQjU3anYzMTZjZ3VVRUN3b29RdVdQUXNWY0pXQTNHM1IwYjBuYkdSX2NRRmRsRmhfd1ZCRHRGWUwyWE1kRVJsTGR5dHgtZmdhRmxOenFVVnZzTTBxNnlZZkNDYUZDVU9meWY2Qm13UzdiRkdQNmFHU3FZY0oySEVMVnBBaFhPdDNJaUE?oc=5",
+          "at": "2026-12-14T06:18:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - Herald Bulletin",
+          "url": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQWnhpbEIyQWFNSlRWSF94VHkyM0F5X0lYbjNvSTRuZVJnbm5ubHQzd2xlT2lrNHpUaWQ3ZWs3NGJ3WjdiN1R6LU1abGdHTUd1N0dKNWNNWFpHQ3AyWE15ZXlxbllGNDNnNWN6REdDVjZJNjMxU0ZDQUlPWDJTRDlfaDdqNkkycWk5Q25xOG05TWFlelFvLUNNQzlGbUxXVTc4X3k1VllRYWtUTjlGVTZXQ3RieXB2QzlCQjh4ZUZwMEFFdG8xSGg1M3lzT3ljVmFJNWpnd2RqYVNkb1gzWDVjelZXZlZvczRpUmRLeExaMjdJNVNualRTbDhCeTlFOVl4ZWNCMFl3VVQtOEJUeFE?oc=5",
+          "at": "2026-12-14T06:18:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers news: Brandon Cisse seen wearing boot after injury vs. Bills - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOTEd5YXZRSlFxVjJpQXFpUmpDZkl0UUoxNm81eW1EQWhYaHdnS1lqU2hnVWxNSDVOVHVjdkgzQ2EyRmZ1M2h2LVBsZU43dDU3WWxxa29UUmlBWGR4NzYxNUJWWjU5UDQ3UDFXSXZsUnRNVUhFWjd3alVxVnZnbUROWVJzNE8tc05MbkVkMlRlVXF0ejFRajNJWEc5Mkw?oc=5",
+          "at": "2026-12-14T06:18:28.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Packers' LaFleur says he shouldn't have called for long field goal try in 40-37 loss to Bills - Houston Chronicle",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc3RDS3NHVHpYNkt4VHN0TXFuVWhhSUJoZGd0eHJBZVQxazJZbk9GNEplZTBVc0VTVF8zM1B0WkNHeGJ5bWo5UEhHR0h6Tndyay04TkRwZW5yelBHWW5MY3lfY0dIcG8taTQxcFZacFQtUGNJaDYzYi0tSk4tWG1Ka2xyRDU0R3BJVDZaRExlVEVqazJZa25SRHlVNGZ6M0M1MThTbXpzejZzdw?oc=5",
+          "at": "2026-12-14T06:28:38.000Z"
         }
       ],
       "searchHints": [
         "Buffalo Bills press conference",
-        "Buffalo Bills injury",
+        "Buffalo Bills remarks",
         "Buffalo Bills locker room"
       ]
     }
