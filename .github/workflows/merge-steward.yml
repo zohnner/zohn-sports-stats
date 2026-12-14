@@ -45,7 +45,7 @@ jobs:
           ref: main
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - id: d
         env:
           GH_TOKEN: ${{ github.token }}
@@ -69,7 +69,7 @@ jobs:
           ref: main
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - uses: actions/download-artifact@v4
         with:
           name: plan
@@ -103,7 +103,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       # GITHUB_TOKEN cannot push a commit that changes .github/workflows/, so a
       # merge of main that brings a workflow change in goes back for a rebase.
       - id: s
@@ -160,7 +160,7 @@ jobs:
           git checkout -q "$STAMPED"
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - run: node --test tests/*.test.js
       - run: node tools/check-manifest.cjs
       - run: node tools/stories/build-index.cjs --check
@@ -256,7 +256,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install Playwright
         run: |
           npm install --no-save --no-package-lock playwright@1.48.2
@@ -291,7 +291,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Install Playwright
         run: |
           npm install --no-save --no-package-lock playwright@1.48.2
@@ -334,7 +334,7 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Merge
         id: merge
         env:
@@ -386,7 +386,7 @@ jobs:
           ref: main
       - uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
       - env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ needs.decide.outputs.land_pr }}
