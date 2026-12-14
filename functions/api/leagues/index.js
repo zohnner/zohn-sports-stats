@@ -1,6 +1,7 @@
 // GET /api/leagues — leagues the signed-in user belongs to.
 // POST /api/leagues — create a private NFL pick'em league.
-import { createLeague, requireSession, serializeLeague, unauthorized } from '../../_pickemApi.js';
+import { createLeague, serializeLeague, unauthorized } from '../../_pickemApi.js'
+import { requireSession } from '../../_pickemSession.js';
 
 export async function onRequestGet(context) {
 	const session = await requireSession(context);

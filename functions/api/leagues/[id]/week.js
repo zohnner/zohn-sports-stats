@@ -1,7 +1,8 @@
 // GET /api/leagues/:id/week?season=&seasonType=&week=
 import {
-	getMembership, getWeekPayload, requireSession, serializeLeague, unauthorized,
-} from '../../../_pickemApi.js';
+	getMembership, getWeekPayload, serializeLeague, unauthorized,
+} from '../../../_pickemApi.js'
+import { requireSession } from '../../../_pickemSession.js';
 
 function optionalInt(value) {
 	if (value == null || value === '') return undefined;

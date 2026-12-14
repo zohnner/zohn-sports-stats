@@ -1,7 +1,8 @@
 // DELETE /api/leagues/:id/members/:userId — commissioner removes a member.
 // Logic lives in removeMember (functions/_pickemApi.js): picks/audit are
 // kept, the invite code is regenerated in the same batch.
-import { getMembership, removeMember, requireSession, unauthorized } from '../../../../_pickemApi.js';
+import { getMembership, removeMember, unauthorized } from '../../../../_pickemApi.js'
+import { requireSession } from '../../../../_pickemSession.js';
 
 export async function onRequestDelete(context) {
 	const session = await requireSession(context);

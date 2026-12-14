@@ -1,7 +1,7 @@
-// Shared session/membership/standings helpers for /api/leagues/* routes.
-// Authorization always comes from the better-auth session; no route accepts
-// a user id from the client.
-import { buildAuth } from './api/auth/_instance.js';
+// Shared membership/standings/pick logic for /api/leagues/* routes.
+// Session lookup lives in _pickemSession.js so this module loads without
+// better-auth (CI installs no packages; round-3 item 5). Authorization
+// always comes from the session; no route accepts a user id from the client.
 import {
 	defaultWeekForScope, normalizeLeagueSettings, parseLeagueSettings,
 	rankStandings, roundMultiplier,
@@ -12,11 +12,6 @@ import { nflverseSeason } from './_nflverse.js';
 // schedule/spread/score data is nflverse CC-BY 4.0 and must be credited
 // wherever it appears.
 export const DATA_CREDIT = { label: 'Data: nflverse (CC-BY 4.0)', url: 'https://github.com/nflverse' };
-
-export async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
-}
 
 export function unauthorized() {
 	return Response.json({ error: 'not_signed_in' }, { status: 401 });

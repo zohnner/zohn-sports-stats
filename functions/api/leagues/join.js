@@ -1,6 +1,7 @@
 // POST /api/leagues/join — join a private league by invite code.
 // Logic lives in joinLeague (functions/_pickemApi.js).
-import { joinLeague, requireSession, unauthorized } from '../../_pickemApi.js';
+import { joinLeague, unauthorized } from '../../_pickemApi.js'
+import { requireSession } from '../../_pickemSession.js';
 
 export async function onRequestPost(context) {
 	const session = await requireSession(context);

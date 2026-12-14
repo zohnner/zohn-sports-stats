@@ -1,7 +1,8 @@
 // PUT /api/leagues/:id/picks — submit/update the signed-in member's picks.
 // Logic lives in submitPicks (functions/_pickemApi.js); this file is the
 // session wrapper. POST is an alias for clients that cannot PUT.
-import { getMembership, requireSession, submitPicks, unauthorized } from '../../../_pickemApi.js';
+import { getMembership, submitPicks, unauthorized } from '../../../_pickemApi.js'
+import { requireSession } from '../../../_pickemSession.js';
 
 export async function onRequestPut(context) {
 	const session = await requireSession(context);

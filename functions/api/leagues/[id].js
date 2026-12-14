@@ -2,8 +2,9 @@
 import { parseLeagueSettings } from '../../_pickemCore.js';
 import {
 	getMembers, getMembership, getStandings, getWeekPayload,
-	requireSession, serializeLeague, unauthorized,
-} from '../../_pickemApi.js';
+	serializeLeague, unauthorized,
+} from '../../_pickemApi.js'
+import { requireSession } from '../../_pickemSession.js';
 
 export async function onRequestGet(context) {
 	const session = await requireSession(context);
