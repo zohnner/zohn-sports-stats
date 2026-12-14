@@ -39,8 +39,10 @@ CREATE TABLE IF NOT EXISTS league_members (
 -- distinguishes regular-season week numbers from postseason rounds; round
 -- (WC/DIV/CON/SB) drives playoff confidence multipliers.
 -- spread_home is the home team's spread (negative = home favored; nflverse
--- spread_line has the opposite sign and is negated at sync), frozen at first
--- sync; later syncs update kickoff/status/scores but never the spread.
+-- spread_line has the opposite sign and is negated at sync). Before the
+-- fixed weekly freeze (Wednesday noon ET, freeze_at) it is provisional and
+-- updates with the market; at the freeze it locks (spread_frozen_at) and
+-- never moves again. ATS picks open only once a line is frozen.
 CREATE TABLE IF NOT EXISTS pickem_games (
     id             TEXT PRIMARY KEY,
     espn_id        TEXT,
@@ -56,6 +58,8 @@ CREATE TABLE IF NOT EXISTS pickem_games (
     kickoff_at     INTEGER NOT NULL,
     spread_home    REAL,
     spread_details TEXT,
+    freeze_at      INTEGER,
+    spread_frozen_at INTEGER,
     home_score     INTEGER,
     away_score     INTEGER,
     status         TEXT NOT NULL DEFAULT 'scheduled',

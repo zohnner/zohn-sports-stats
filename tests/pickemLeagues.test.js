@@ -11,7 +11,7 @@ test.before(async () => {
 });
 
 const finalGame = (homeScore, awayScore, spreadHome) => ({
-	status: 'final', homeScore, awayScore, spreadHome,
+	status: 'final', homeScore, awayScore, spreadHome, spreadFrozenAt: 1,
 });
 
 test('ATS: home favorite covers only beyond the frozen spread', () => {

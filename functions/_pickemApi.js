@@ -140,6 +140,9 @@ export function serializeGame(row, now = Date.now()) {
 		kickoffAt: row.kickoff_at,
 		spreadHome: row.spread_home,
 		spreadDetails: row.spread_details,
+		freezeAt: row.freeze_at,
+		spreadFrozenAt: row.spread_frozen_at,
+		spreadProvisional: row.spread_home != null && row.spread_frozen_at == null,
 		homeScore: row.home_score,
 		awayScore: row.away_score,
 		status: row.status,
@@ -330,6 +333,15 @@ export async function submitPicks(db, league, userId, body, now = Date.now()) {
 	const locked = picks.filter((pick) => now >= gameById.get(pick.gameId).kickoff_at);
 	if (locked.length) {
 		return fail(409, 'pick_locked', { lockedGameIds: locked.map((pick) => pick.gameId) });
+	}
+	// ATS picks open only once the line is frozen (review item 9): picking
+	// against a provisional line that can still move is picking blind.
+	// Straight-up leagues can pick any time before kickoff.
+	if (settings.mode === 'ats') {
+		const unfrozen = picks.filter((pick) => gameById.get(pick.gameId).spread_frozen_at == null);
+		if (unfrozen.length) {
+			return fail(409, 'spread_not_frozen', { gameIds: unfrozen.map((pick) => pick.gameId) });
+		}
 	}
 
 	const { results: weekGames } = picks.length ? await db.prepare(`

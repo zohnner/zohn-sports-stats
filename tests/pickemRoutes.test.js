@@ -83,11 +83,11 @@ function seedUser(db, id) {
 		.run(id, `${id}@example.com`, id);
 }
 
-function seedLeague(db, { id = 'league1', commissioner = 'ann', settings = {}, season = 2026 } = {}) {
+function seedLeague(db, { id = 'league1', commissioner = 'ann', settings = {}, season = 2026, inviteCode = 'CODE1234' } = {}) {
 	db._sqlite.prepare(`
 		INSERT INTO leagues (id, name, commissioner_id, sport, settings, invite_code, season, created_at)
-		VALUES (?, 'Test League', ?, 'nfl', ?, 'CODE1234', ?, 1000)
-	`).run(id, commissioner, JSON.stringify(core.normalizeLeagueSettings(settings)), season);
+		VALUES (?, 'Test League', ?, 'nfl', ?, ?, ?, 1000)
+	`).run(id, commissioner, JSON.stringify(core.normalizeLeagueSettings(settings)), inviteCode, season);
 }
 
 function seedMember(db, leagueId, userId, displayName, role = 'member', joinedAt = 1000) {
@@ -102,18 +102,19 @@ function seedGame(db, game) {
 		season: 2026, seasonType: 2, week: 14, round: null,
 		home: 'KC', away: 'BUF', kickoffAt: Date.UTC(2026, 11, 13, 18, 0),
 		spreadHome: -3, homeScore: null, awayScore: null, status: 'scheduled',
-		syncedAt: 1000, gradedAt: null, espnId: null,
+		syncedAt: 1000, gradedAt: null, espnId: null, freezeAt: null, spreadFrozenAt: 500,
 		...game,
 	};
 	db._sqlite.prepare(`
 		INSERT INTO pickem_games (
 			id, espn_id, sport, season, season_type, week, round, home_team, away_team,
 			home_name, away_name, kickoff_at, spread_home, spread_details,
+			freeze_at, spread_frozen_at,
 			home_score, away_score, status, source, synced_at, graded_at
-		) VALUES (?, ?, 'nfl', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, 'nflverse', ?, ?)
+		) VALUES (?, ?, 'nfl', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, 'nflverse', ?, ?)
 	`).run(
 		g.id, g.espnId, g.season, g.seasonType, g.week, g.round, g.home, g.away,
-		g.home, g.away, g.kickoffAt, g.spreadHome,
+		g.home, g.away, g.kickoffAt, g.spreadHome, g.freezeAt, g.spreadFrozenAt,
 		g.homeScore, g.awayScore, g.status, g.syncedAt, g.gradedAt,
 	);
 	return g;
@@ -279,6 +280,10 @@ test('item 4: no-change apply + grade write zero rows; grading reads bounded', a
 		awayName: 'Buffalo Bills', kickoffAt: kickoff, spreadHome: -3,
 		spreadDetails: 'KC -3', homeScore: 27, awayScore: 20, status: 'final',
 	}];
+	// Freeze sync first (Wed noon ET before the Sunday kickoff), then final.
+	const freezeSync = await sync.applyGames(db, [{ ...parsed[0], homeScore: null, awayScore: null, status: 'scheduled' }],
+		{ season: 2026, now: Date.UTC(2026, 11, 9, 18, 0) });
+	assert.equal(freezeSync.gamesWritten, 1);
 	const first = await sync.applyGames(db, parsed, { season: 2026, now: kickoff + 5 * 3600e3 });
 	assert.equal(first.gamesWritten, 1);
 	seedPick(db, 'league1', 'ann', 'g1', 'home', 10, null, null);
@@ -321,4 +326,79 @@ test('item 4: syncDue skips quiet runs, wakes for live/freeze/discovery', () => 
 	assert.equal(sync.syncDue(discovery, Date.UTC(2027, 0, 5, 12, 2)).reason, 'playoff_discovery');
 	assert.equal(sync.syncDue(discovery, Date.UTC(2027, 0, 5, 12, 30)).due, false);
 	assert.equal(sync.syncDue(base, Date.UTC(2026, 11, 15, 17, 2)).reason, 'daily_refresh');
+});
+
+test('freeze: Wednesday noon ET, early-kickoff fallback, DST both sides', () => {
+	// Sunday Jan 17 2027 18:30 ET (EST) Wild Card -> Wed Jan 13 12:00 ET = 17:00Z.
+	assert.equal(core.freezeAtMs(Date.UTC(2027, 0, 17, 23, 30)), Date.UTC(2027, 0, 13, 17, 0));
+	// Thursday Sep 10 2026 20:15 ET (EDT) -> Wed Sep 9 12:00 ET = 16:00Z.
+	assert.equal(core.freezeAtMs(Date.UTC(2026, 8, 11, 0, 15)), Date.UTC(2026, 8, 9, 16, 0));
+	// Wednesday kickoff 13:00 ET (Dec 24, 2025) -> freeze 24h before (Tue 13:00 ET).
+	assert.equal(core.freezeAtMs(Date.UTC(2025, 11, 24, 18, 0)), Date.UTC(2025, 11, 23, 18, 0));
+	// Monday night -> the Wednesday before, not after.
+	assert.equal(core.freezeAtMs(Date.UTC(2026, 11, 15, 1, 15)), Date.UTC(2026, 11, 9, 17, 0));
+});
+
+test('freeze: provisional moves, frozen locks, missed sync, no line', async () => {
+	const db = makeDb();
+	const kickoff = Date.UTC(2027, 0, 17, 23, 30); // Sun WC
+	const freeze = Date.UTC(2027, 0, 13, 17, 0);
+	const game = (spreadHome, extra = {}) => ({
+		id: 'wc1', espnId: null, season: 2026, seasonType: 3, week: 19, round: 'WC',
+		homeTeam: 'KC', awayTeam: 'BUF', homeName: 'KC', awayName: 'BUF',
+		kickoffAt: kickoff, spreadHome, spreadDetails: null, freezeAt: freeze,
+		homeScore: null, awayScore: null, status: 'scheduled', ...extra,
+	});
+	const stored = () => db._sqlite.prepare('SELECT spread_home, spread_frozen_at FROM pickem_games WHERE id = ?').get('wc1');
+	// Before freeze: provisional updates with the market.
+	await sync.applyGames(db, [game(-3)], { season: 2026, now: freeze - 86400e3 });
+	assert.deepEqual({ ...stored() }, { spread_home: -3, spread_frozen_at: null });
+	await sync.applyGames(db, [game(-4.5)], { season: 2026, now: freeze - 3600e3 });
+	assert.equal(stored().spread_home, -4.5);
+	// First sync at/after freeze locks the line then current.
+	await sync.applyGames(db, [game(-5)], { season: 2026, now: freeze + 300e3 });
+	assert.deepEqual({ ...stored() }, { spread_home: -5, spread_frozen_at: freeze + 300e3 });
+	// After freeze: market moves, stored line does not.
+	const after = await sync.applyGames(db, [game(-7)], { season: 2026, now: freeze + 86400e3 });
+	assert.equal(after.gamesWritten, 0);
+	assert.equal(stored().spread_home, -5);
+
+	// Missed sync through kickoff: last provisional freezes retroactively.
+	const db2 = makeDb();
+	await sync.applyGames(db2, [game(-3)], { season: 2026, now: freeze - 3600e3 });
+	await sync.applyGames(db2, [game(-9, { homeScore: 27, awayScore: 20, status: 'final' })],
+		{ season: 2026, now: kickoff + 5 * 3600e3 });
+	const row2 = db2._sqlite.prepare('SELECT spread_home, spread_frozen_at FROM pickem_games').get();
+	assert.deepEqual({ ...row2 }, { spread_home: -3, spread_frozen_at: kickoff });
+
+	// No line ever: nothing adopted after kickoff, ATS stays ungraded.
+	const db3 = makeDb();
+	await sync.applyGames(db3, [game(null)], { season: 2026, now: freeze - 3600e3 });
+	await sync.applyGames(db3, [game(-3, { homeScore: 27, awayScore: 20, status: 'final' })],
+		{ season: 2026, now: kickoff + 5 * 3600e3 });
+	const row3 = db3._sqlite.prepare('SELECT spread_home, spread_frozen_at FROM pickem_games').get();
+	assert.deepEqual({ ...row3 }, { spread_home: null, spread_frozen_at: null });
+});
+
+test('item 9: ATS picks blocked until frozen, straight-up allowed', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'full', mode: 'ats' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const kickoff = Date.UTC(2026, 11, 20, 18, 0);
+	seedGame(db, { id: 'g1', kickoffAt: kickoff, spreadFrozenAt: null, freezeAt: kickoff - 4 * 86400e3 });
+	const league = await api.getMembership(db, 'league1', 'ann');
+	const blocked = await api.submitPicks(db, league, 'ann', {
+		picks: [{ gameId: 'g1', selection: 'home', confidence: 1 }],
+	}, kickoff - 5 * 86400e3);
+	assert.equal(blocked.status, 409);
+	assert.equal(blocked.body.error, 'spread_not_frozen');
+	// Straight-up league: same game, pick accepted pre-freeze.
+	seedLeague(db, { id: 'league2', inviteCode: 'CODE5678', settings: { scope: 'full', mode: 'su', confidence: false } });
+	seedMember(db, 'league2', 'ann', 'Ann', 'commissioner');
+	const league2 = await api.getMembership(db, 'league2', 'ann');
+	const ok = await api.submitPicks(db, league2, 'ann', {
+		picks: [{ gameId: 'g1', selection: 'home', confidence: null }],
+	}, kickoff - 5 * 86400e3);
+	assert.equal(ok.status, 200);
 });

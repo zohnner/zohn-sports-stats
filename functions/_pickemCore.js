@@ -86,6 +86,47 @@ export function easternKickoffMs(gameday, gametime) {
 	return wallAsUtc - (localAsUtc - wallAsUtc);
 }
 
+// Fixed weekly spread freeze (Zohn, 2026-12-13): Wednesday noon Eastern in
+// the week of the game, playoffs included. One constant so the time is easy
+// to change. Before the freeze the stored line is provisional and moves
+// with the market; the first successful sync at/after the freeze locks it.
+// A kickoff less than 24h after that Wednesday noon (e.g. a Wednesday
+// Christmas game) freezes 24h before kickoff instead.
+export const SPREAD_FREEZE = { weekday: 3, hourET: 12 }; // 3 = Wednesday
+
+const ET_DATE_FORMAT = new Intl.DateTimeFormat('en-US', {
+	timeZone: 'America/New_York', weekday: 'short',
+	year: 'numeric', month: '2-digit', day: '2-digit',
+});
+const WEEKDAY_INDEX = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+
+export function freezeAtMs(kickoffAt) {
+	const parts = Object.fromEntries(
+		ET_DATE_FORMAT.formatToParts(new Date(kickoffAt)).map((part) => [part.type, part.value]),
+	);
+	const kickoffDateUtc = Date.UTC(+parts.year, +parts.month - 1, +parts.day);
+	const daysBack = (WEEKDAY_INDEX[parts.weekday] - SPREAD_FREEZE.weekday + 7) % 7;
+	let freezeDateUtc = kickoffDateUtc - daysBack * 86400e3;
+	const toMs = (dateUtc) => {
+		const d = new Date(dateUtc);
+		const gameday = `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, '0')}-${String(d.getUTCDate()).padStart(2, '0')}`;
+		return easternKickoffMs(gameday, `${SPREAD_FREEZE.hourET}:00`);
+	};
+	let freezeAt = toMs(freezeDateUtc);
+	if (freezeAt >= kickoffAt) {
+		freezeDateUtc -= 7 * 86400e3;
+		freezeAt = toMs(freezeDateUtc);
+	}
+	if (kickoffAt - freezeAt < 24 * 3600e3) freezeAt = kickoffAt - 24 * 3600e3;
+	return freezeAt;
+}
+
+export function spreadDetailsFor(spreadHome, homeTeam, awayTeam) {
+	if (spreadHome == null) return null;
+	if (spreadHome === 0) return 'PK';
+	return `${spreadHome < 0 ? homeTeam : awayTeam} -${Math.abs(spreadHome)}`;
+}
+
 // games.csv has no status column, and an in-progress game can carry blank
 // scores, so "scores present" alone is not proof of final. A game counts as
 // final only with both scores AND at least FINAL_AFTER_MS since kickoff
@@ -148,9 +189,8 @@ export function parseNflverseGames(rows, now = Date.now()) {
 			awayName: teamName(awayTeam),
 			kickoffAt,
 			spreadHome,
-			spreadDetails: spreadHome == null ? null
-				: spreadHome === 0 ? 'PK'
-				: `${spreadHome < 0 ? homeTeam : awayTeam} -${Math.abs(spreadHome)}`,
+			spreadDetails: spreadDetailsFor(spreadHome, homeTeam, awayTeam),
+			freezeAt: freezeAtMs(kickoffAt),
 			homeScore: score(row.home_score),
 			awayScore: score(row.away_score),
 			status: nflverseGameStatus(row, kickoffAt, now),
@@ -199,7 +239,11 @@ export function gradePick({ selection, confidence, settings, game }) {
 	const normalized = parseLeagueSettings(settings);
 	let margin;
 	if (normalized.mode === 'ats') {
-		if (game.spreadHome == null || !Number.isFinite(Number(game.spreadHome))) {
+		// Only a frozen line grades. A provisional line that never froze
+		// (no line existed before kickoff) leaves the pick ungraded rather
+		// than grading against a number nobody could pick against.
+		if (game.spreadHome == null || !Number.isFinite(Number(game.spreadHome))
+			|| game.spreadFrozenAt == null) {
 			return { result: null, points: null, ungradedReason: 'missing_spread' };
 		}
 		// Home covers when homeScore + spreadHome > awayScore.

@@ -59,6 +59,7 @@ function _plErrorText(error) {
         display_name_required: 'Choose a display name — it is the only name other members see.',
         playoffs_only: 'This is a playoffs-only league, so regular-season picks are not accepted.',
         invalid_season: 'Leagues can only be created for the current season.',
+        spread_not_frozen: 'Lines freeze Wednesday at noon ET. ATS picks open once the line is frozen.',
         invalid_tiebreaker: 'Tiebreaker must be a whole number from 0 to 200.',
         tiebreaker_locked: 'The Super Bowl has kicked off, so tiebreaker guesses are locked.',
     };
@@ -251,11 +252,22 @@ function _plWeekLabel(week) {
     return week.season + ' ' + type + ' · Week ' + week.week;
 }
 
+function _plFreezeText(game) {
+    if (!game.freezeAt) return '';
+    return new Date(game.freezeAt).toLocaleString([], {
+        timeZone: 'America/New_York', weekday: 'short', month: 'short', day: 'numeric',
+        hour: 'numeric', minute: '2-digit',
+    }) + ' ET';
+}
+
 function _plSpreadText(game) {
-    if (game.spreadDetails) return game.spreadDetails + ' (frozen)';
-    if (game.spreadHome == null) return 'No spread synced yet';
-    const favored = game.spreadHome < 0 ? game.homeTeam : game.awayTeam;
-    return favored + ' ' + (game.spreadHome === 0 ? 'PK' : '-' + Math.abs(game.spreadHome)) + ' (frozen)';
+    if (game.spreadHome == null) {
+        return 'No line yet' + (game.freezeAt ? ' · freezes ' + _plFreezeText(game) : '');
+    }
+    const line = game.spreadDetails || (game.spreadHome === 0 ? 'PK'
+        : (game.spreadHome < 0 ? game.homeTeam : game.awayTeam) + ' -' + Math.abs(game.spreadHome));
+    if (game.spreadFrozenAt) return line + ' (frozen)';
+    return line + ' (provisional · freezes ' + _plFreezeText(game) + ')';
 }
 
 function _plKickoffText(game) {
@@ -284,10 +296,11 @@ function _plGameRow(game, index, total) {
         ? '<div class="' + (myPick.result === 'win' ? 'pk-result-correct' : myPick.result === 'loss' ? 'pk-result-wrong' : '') + '">' +
             _escHtml(myPick.result) + ' · ' + _escHtml(myPick.points ?? 0) + ' pts</div>'
         : '';
+    const atsUnfrozen = settings.mode === 'ats' && !game.spreadFrozenAt && !game.locked;
     const teamButton = (side, abbr, name) =>
         '<button type="button" class="pk-team' + (picked === side ? ' pk-picked' : '') + '"' +
             ' data-game-id="' + _escHtml(game.id) + '" data-side="' + side + '"' +
-            (game.locked ? ' disabled' : '') + ' aria-pressed="' + (picked === side) + '">' +
+            (game.locked || atsUnfrozen ? ' disabled' : '') + ' aria-pressed="' + (picked === side) + '">' +
             _escHtml(abbr) + '<span class="pl-team-name">' + _escHtml(name || '') + '</span></button>';
     return '<li class="pk-row pl-game-row" data-row-game="' + _escHtml(game.id) + '">' +
         '<div class="pk-conf">' +

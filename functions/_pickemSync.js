@@ -27,7 +27,10 @@
 // The source step (fetchSeasonGames) is separate from the write/grade step
 // (applyGames/gradeFinalGames) so parsing can move to GitHub Actions if
 // cron CPU is still over budget.
-import { currentWeekKey, gradePick, parseLeagueSettings, parseNflverseGames } from './_pickemCore.js';
+import {
+	currentWeekKey, freezeAtMs, gradePick, parseLeagueSettings,
+	parseNflverseGames, spreadDetailsFor,
+} from './_pickemCore.js';
 import { nflverseSeason, nflverseSeasonGamesConditional } from './_nflverse.js';
 
 const RECENT_FINAL_MS = 48 * 60 * 60 * 1000;
@@ -86,6 +89,30 @@ export function syncDue(summary, now = Date.now()) {
 
 function mergeGameRow(stored, incoming, now) {
 	// Returns the full row to store, or null when nothing changed.
+	const freezeAt = incoming.freezeAt ?? freezeAtMs(incoming.kickoffAt);
+	// Wednesday-noon ET freeze: provisional line moves until the freeze,
+	// then the first sync at/after it locks the line forever. If sync was
+	// down through kickoff, the last provisional stored before kickoff
+	// freezes retroactively (it was knowable and pickable); a line first
+	// seen after kickoff is never adopted.
+	let spreadHome;
+	let spreadFrozenAt;
+	if (stored?.spread_frozen_at != null) {
+		spreadHome = stored.spread_home;
+		spreadFrozenAt = stored.spread_frozen_at;
+	} else if (now >= freezeAt && now < incoming.kickoffAt && incoming.spreadHome != null) {
+		spreadHome = incoming.spreadHome;
+		spreadFrozenAt = now;
+	} else if (now >= incoming.kickoffAt && stored?.spread_home != null) {
+		spreadHome = stored.spread_home;
+		spreadFrozenAt = incoming.kickoffAt;
+	} else if (now >= incoming.kickoffAt) {
+		spreadHome = null;
+		spreadFrozenAt = null;
+	} else {
+		spreadHome = incoming.spreadHome ?? stored?.spread_home ?? null;
+		spreadFrozenAt = null;
+	}
 	const merged = {
 		id: incoming.id,
 		espn_id: incoming.espnId ?? stored?.espn_id ?? null,
@@ -98,10 +125,10 @@ function mergeGameRow(stored, incoming, now) {
 		home_name: incoming.homeName,
 		away_name: incoming.awayName,
 		kickoff_at: incoming.kickoffAt,
-		// Freeze rule (replaced by the Wednesday freeze in the next slice of
-		// this branch): first non-null spread wins.
-		spread_home: stored?.spread_home ?? incoming.spreadHome,
-		spread_details: stored?.spread_details ?? incoming.spreadDetails,
+		spread_home: spreadHome,
+		spread_details: spreadDetailsFor(spreadHome, incoming.homeTeam, incoming.awayTeam),
+		freeze_at: stored?.spread_frozen_at != null ? stored.freeze_at : freezeAt,
+		spread_frozen_at: spreadFrozenAt,
 		// Scores: a later non-null score replaces the stored one (nflverse
 		// corrections self-correct on the next grade run), but a blank score
 		// never erases a known one, and a final game never regresses.
@@ -136,8 +163,9 @@ export async function applyGames(db, games, { season, now = Date.now() } = {}) {
 			INSERT INTO pickem_games (
 				id, espn_id, sport, season, season_type, week, round, home_team, away_team,
 				home_name, away_name, kickoff_at, spread_home, spread_details,
+				freeze_at, spread_frozen_at,
 				home_score, away_score, status, source, synced_at
-			) VALUES (?, ?, 'nfl', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'nflverse', ?)
+			) VALUES (?, ?, 'nfl', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'nflverse', ?)
 			ON CONFLICT(id) DO UPDATE SET
 				espn_id = excluded.espn_id,
 				season = excluded.season,
@@ -151,6 +179,8 @@ export async function applyGames(db, games, { season, now = Date.now() } = {}) {
 				kickoff_at = excluded.kickoff_at,
 				spread_home = excluded.spread_home,
 				spread_details = excluded.spread_details,
+				freeze_at = excluded.freeze_at,
+				spread_frozen_at = excluded.spread_frozen_at,
 				home_score = excluded.home_score,
 				away_score = excluded.away_score,
 				status = excluded.status,
@@ -160,6 +190,7 @@ export async function applyGames(db, games, { season, now = Date.now() } = {}) {
 			merged.id, merged.espn_id, merged.season, merged.season_type, merged.week,
 			merged.round, merged.home_team, merged.away_team, merged.home_name,
 			merged.away_name, merged.kickoff_at, merged.spread_home, merged.spread_details,
+			merged.freeze_at, merged.spread_frozen_at,
 			merged.home_score, merged.away_score, merged.status, now,
 		));
 	}
@@ -178,7 +209,7 @@ export async function gradeFinalGames(db, now = Date.now()) {
 	const { results } = await db.prepare(`
 		SELECT p.league_id, p.user_id, p.game_id, p.selection, p.confidence,
 		       p.result AS old_result, p.points AS old_points,
-		       l.settings, g.home_score, g.away_score, g.spread_home, g.status, g.round,
+		       l.settings, g.home_score, g.away_score, g.spread_home, g.spread_frozen_at, g.status, g.round,
 		       g.synced_at, g.graded_at
 		FROM picks p
 		JOIN leagues l ON l.id = p.league_id
@@ -201,6 +232,7 @@ export async function gradeFinalGames(db, now = Date.now()) {
 				homeScore: row.home_score,
 				awayScore: row.away_score,
 				spreadHome: row.spread_home,
+				spreadFrozenAt: row.spread_frozen_at,
 				round: row.round,
 			},
 		});
@@ -249,7 +281,7 @@ export async function gradeFinalGames(db, now = Date.now()) {
 async function readSyncSummary(db, season, now) {
 	const state = await db.prepare('SELECT * FROM pickem_sync_state WHERE id = 1').first();
 	const { results: games } = await db.prepare(`
-		SELECT status, kickoff_at, season_type, round FROM pickem_games
+		SELECT status, kickoff_at, season_type, round, spread_frozen_at, freeze_at FROM pickem_games
 		WHERE season = ? AND (status != 'final' OR kickoff_at >= ?)
 	`).bind(season, now - RECENT_FINAL_MS).all();
 	const counts = await db.prepare(`
@@ -267,8 +299,8 @@ async function readSyncSummary(db, season, now) {
 				kickoffAt: row.kickoff_at,
 				seasonType: row.season_type,
 				round: row.round,
-				spreadFrozenAt: null,
-				freezeAt: null,
+				spreadFrozenAt: row.spread_frozen_at,
+				freezeAt: row.freeze_at,
 			})),
 			regComplete: Number(counts?.total || 0) > 0 && Number(counts?.reg_open || 0) === 0,
 			playoffCount: Number(counts?.playoff_count || 0),
