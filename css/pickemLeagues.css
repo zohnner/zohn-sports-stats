@@ -119,3 +119,19 @@
 .pl-wrap .pk-controls button { min-height: 44px; }
 .pl-game-row .pk-team { border: 2px solid var(--border-default); }
 .pl-game-row .pk-team.pk-picked { border-color: var(--accent); }
+
+/* Round-3 review items 7-9. */
+.pl-tiebreaker-label {
+    display: inline-flex; align-items: center; gap: var(--space-2);
+    color: var(--text-secondary); font-size: var(--text-sm); font-weight: 600;
+}
+.pl-tiebreaker-input {
+    background: var(--bg-raised); border: 1px solid var(--border-default);
+    color: var(--text-primary); border-radius: var(--radius);
+    padding: var(--space-2) var(--space-3); font-family: var(--font-sans);
+    font-size: var(--text-base); min-height: 44px; width: 120px;
+}
+.pl-game-row .pk-team { min-width: 44px; }
+.pl-wrap .pk-conf-arrows button:disabled {
+    opacity: 0.35; cursor: default;
+}

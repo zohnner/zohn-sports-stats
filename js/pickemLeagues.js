@@ -339,6 +339,18 @@ function _plSpreadText(game) {
     return line + ' (provisional · freezes ' + _plFreezeText(game) + ')';
 }
 
+// Last successful sync check, with date (round-3 item 6): a bare time
+// reads as fresh a day later. Stale past 3h — dispatches run every 10
+// minutes and the timestamp write is throttled to hourly, so 3h means
+// several checks in a row did not land.
+function _plSyncText(syncedAt, now) {
+    if (!syncedAt) return { text: 'not checked yet', stale: true };
+    const when = new Date(syncedAt).toLocaleString([], {
+        month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
+    });
+    return { text: 'checked ' + when, stale: (now || Date.now()) - syncedAt > 3 * 3600e3 };
+}
+
 function _plKickoffText(game) {
     return new Date(game.kickoffAt).toLocaleString([], {
         weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
@@ -467,8 +479,8 @@ function _plRenderLeague(message, focusSelector) {
         <div class="pk-summary"><div class="pk-summary-top">
             <span><b>${_escHtml(_plWeekLabel(week))}</b></span>
             <span>${orderedGames.length} games</span>
-            <span>${week.dataCredit ? '<a class="pl-credit" href="' + _escHtml(week.dataCredit.url) + '" target="_blank" rel="noopener">' + _escHtml(week.dataCredit.label) + '</a>' : ''}${week.syncedAt ? ' · synced ' + _escHtml(new Date(week.syncedAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : ''}</span>
-        </div>${week.syncError ? '<p class="pl-muted">Live sync failed (' + _escHtml(week.syncError) + '); showing the last synced sheet.</p>' : ''}</div>
+            <span>${week.dataCredit ? '<a class="pl-credit" href="' + _escHtml(week.dataCredit.url) + '" target="_blank" rel="noopener">' + _escHtml(week.dataCredit.label) + '</a>' : ''} · ${_escHtml(_plSyncText(week.syncedAt).text)}</span>
+        </div>${week.syncError ? '<p class="pl-muted">Sync failed (' + _escHtml(week.syncError) + '); showing the last synced sheet.</p>' : _plSyncText(week.syncedAt).stale ? '<p class="pl-muted">Sync data may be stale; lines and scores update when the next check lands.</p>' : ''}</div>
         ${orderedGames.length
             ? '<ol class="pk-list">' + orderedGames.map((game, index) => _plGameRow(game, index, orderedGames.length)).join('') + '</ol>' +
               '<div class="pl-save-row"><button type="button" class="pl-primary" id="plSavePicks">Save picks</button>' +
@@ -532,7 +544,7 @@ function _plTiebreakerHtml(week) {
         (tb.actualTotal != null ? ' Actual total: <b>' + _escHtml(tb.actualTotal) + '</b>.' : '') + '</p>' +
         (tb.locked
             ? '<p>Your guess: <b>' + (tb.myGuess == null ? 'none' : _escHtml(tb.myGuess)) + '</b> (locked)</p>'
-            : '<label>Total points <input id="plTiebreaker" type="number" min="0" max="200" step="1" value="' +
+            : '<label class="pl-tiebreaker-label">Total points <input class="pl-tiebreaker-input" id="plTiebreaker" type="number" min="0" max="200" step="1" value="' +
               _escHtml(tb.myGuess ?? '') + '"></label> ' +
               '<button type="button" class="pl-primary" id="plSaveTiebreaker">Save guess</button> ' +
               '<span class="pl-muted" id="plTiebreakerStatus"></span>') +
@@ -551,7 +563,10 @@ function _plMove(gameId, delta) {
     _pl.order = [..._pl.order].sort((a, b) =>
         (_pl.confidence[b] || 0) - (_pl.confidence[a] || 0) ||
         (games.get(a)?.kickoffAt || 0) - (games.get(b)?.kickoffAt || 0));
-    _plRenderLeague(null, '[data-move="' + delta + '"][data-game-id="' + gameId + '"]');
+    // Moving to the top/bottom disables the clicked arrow; focus the other
+    // one instead of dropping focus to <body> (round-3 item 8).
+    const atEdge = delta < 0 ? _pl.order[0] === gameId : _pl.order[_pl.order.length - 1] === gameId;
+    _plRenderLeague(null, '[data-move="' + (atEdge ? -delta : delta) + '"][data-game-id="' + gameId + '"]');
 }
 
 async function _plLoadWeek(event) {

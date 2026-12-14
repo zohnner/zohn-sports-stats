@@ -11,7 +11,7 @@ const vm = require('node:vm');
 const source = fs.readFileSync(path.join(__dirname, '..', 'js', 'pickemLeagues.js'), 'utf8');
 const sandbox = { console, window: {}, document: { getElementById: () => null } };
 vm.createContext(sandbox);
-vm.runInContext(source + '\n;globalThis.__plAssignConfidence = _plAssignConfidence;', sandbox);
+vm.runInContext(source + '\n;globalThis.__plAssignConfidence = _plAssignConfidence; globalThis.__plSyncText = _plSyncText;', sandbox);
 const assign = sandbox.__plAssignConfidence;
 
 const game = (id, locked, kickoffAt) => ({ id, locked, kickoffAt });
@@ -48,4 +48,24 @@ test('item 3: stored open values keep their relative order', () => {
 	assert.equal(assigned.b, 3);
 	assert.equal(assigned.c, 2);
 	assert.equal(assigned.a, 1);
+});
+
+test('round-3 item 6: sync text carries the date and flags staleness', () => {
+    const syncText = sandbox.__plSyncText;
+    const now = Date.UTC(2026, 11, 14, 12, 0);
+    assert.equal(syncText(null, now).stale, true);
+    const fresh = syncText(now - 30 * 60e3, now);
+    assert.equal(fresh.stale, false);
+    assert.match(fresh.text, /^checked /);
+    assert.match(fresh.text, /\d/, 'includes a date, not just a time');
+    assert.equal(syncText(now - 4 * 3600e3, now).stale, true);
+});
+
+test('round-3 items 7-9: tiebreaker/team sizing, locked arrows dimmed', () => {
+    const css = fs.readFileSync(path.join(__dirname, '..', 'css', 'pickemLeagues.css'), 'utf8');
+    assert.match(css, /\.pl-tiebreaker-input \{[^}]*min-height: 44px/);
+    assert.match(css, /\.pl-game-row \.pk-team \{ min-width: 44px; \}/);
+    assert.match(css, /\.pk-conf-arrows button:disabled \{[^}]*opacity: 0\.35/);
+    assert.match(source, /pl-tiebreaker-input/, 'input carries the styled class');
+    assert.match(source, /atEdge \? -delta : delta/, 'focus moves to the other arrow at the edge');
 });
