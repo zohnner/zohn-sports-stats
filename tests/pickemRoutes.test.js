@@ -598,3 +598,77 @@ test('round-3 item 1: post-season sync cannot erase frozen spreads or points', a
 	}, now), now);
 	assert.equal(added.gamesWritten, 1);
 });
+
+test('round-3 item 2: freeze and final run on an unchanged file', async () => {
+	// Review repro 1: freeze due Wednesday noon ET, file unchanged, still
+	// unfrozen Thursday 3pm ET so ATS picks were blocked.
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'playoffs', mode: 'ats' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const kickoff = Date.UTC(2027, 0, 17, 23, 30); // Sun Jan 17 18:30 ET
+	const freeze = Date.UTC(2027, 0, 13, 17, 0); // Wed Jan 13 noon ET
+	seedGame(db, {
+		id: '2026_19_BUF_KC', seasonType: 3, week: 19, round: 'WC',
+		kickoffAt: kickoff, spreadHome: -3, spreadFrozenAt: null, freezeAt: freeze,
+	});
+	const thu3pmEt = Date.UTC(2027, 0, 14, 20, 0);
+	const status = await sync.getSyncStatus(db, thu3pmEt);
+	assert.ok(status.dueReasons.includes('freeze_due'), 'workflow is told clock work is due');
+	const check = await sync.ingestSyncPayload(db, sync.validateSyncPayload(
+		{ season: 2026, games: [], unchanged: true, etag: 'same' }, thu3pmEt), thu3pmEt);
+	assert.equal(check.maintenance.frozen, 1);
+	const row = db._sqlite.prepare(
+		'SELECT spread_home, spread_frozen_at FROM pickem_games').get();
+	assert.deepEqual({ ...row }, { spread_home: -3, spread_frozen_at: thu3pmEt });
+	// ATS pick now accepted.
+	const league = await api.getMembership(db, 'league1', 'ann');
+	const pick = await api.submitPicks(db, league, 'ann', {
+		picks: [{ gameId: '2026_19_BUF_KC', selection: 'home', confidence: 1 }],
+	}, thu3pmEt);
+	assert.equal(pick.status, 200);
+
+	// Review repro 2: score posted 3h15 after kickoff, file unchanged,
+	// still "live" and ungraded the next morning. Super Bowl shape: no
+	// later game forces a file change.
+	const db2 = makeDb();
+	seedUser(db2, 'ann');
+	seedLeague(db2, { settings: { scope: 'playoffs', mode: 'ats' } });
+	seedMember(db2, 'league1', 'ann', 'Ann', 'commissioner');
+	const sbKickoff = Date.UTC(2027, 1, 14, 23, 30);
+	seedGame(db2, {
+		id: '2026_22_BUF_KC', seasonType: 3, week: 22, round: 'SB',
+		kickoffAt: sbKickoff, status: 'live', homeScore: 27, awayScore: 20,
+		spreadHome: -3, spreadFrozenAt: sbKickoff - 4 * 86400e3,
+		syncedAt: sbKickoff + 3.25 * 3600e3,
+	});
+	seedPick(db2, 'league1', 'ann', '2026_22_BUF_KC', 'home', 1, null, null);
+	const nextMorning = sbKickoff + 14 * 3600e3;
+	const status2 = await sync.getSyncStatus(db2, nextMorning);
+	assert.ok(status2.dueReasons.includes('pending_final'));
+	const check2 = await sync.ingestSyncPayload(db2, sync.validateSyncPayload(
+		{ season: 2026, games: [], unchanged: true, etag: 'same' }, nextMorning), nextMorning);
+	assert.equal(check2.maintenance.finalized, 1);
+	assert.equal(db2._sqlite.prepare('SELECT status FROM pickem_games').get().status, 'final');
+	const pickRow = db2._sqlite.prepare('SELECT result, points FROM picks').get();
+	// SB confidence 1 x8 multiplier.
+	assert.deepEqual({ ...pickRow }, { result: 'win', points: 8 });
+	// And with the file changed, the same transitions happen via applyGames.
+	const db3 = makeDb();
+	seedGame(db3, {
+		id: '2026_22_BUF_KC', seasonType: 3, week: 22, round: 'SB',
+		kickoffAt: sbKickoff, status: 'live', homeScore: 27, awayScore: 20,
+		spreadHome: -3, spreadFrozenAt: sbKickoff - 4 * 86400e3,
+		syncedAt: sbKickoff + 3.25 * 3600e3,
+	});
+	const changed = await sync.ingestSyncPayload(db3, sync.validateSyncPayload({
+		season: 2026, etag: 'new',
+		games: [{
+			id: '2026_22_BUF_KC', espnId: null, seasonType: 3, week: 22, round: 'SB',
+			homeTeam: 'KC', awayTeam: 'BUF', kickoffAt: sbKickoff,
+			spreadHome: -3, homeScore: 27, awayScore: 20,
+		}],
+	}, nextMorning), nextMorning);
+	assert.equal(db3._sqlite.prepare('SELECT status FROM pickem_games').get().status, 'final');
+	assert.ok(changed.gamesWritten + changed.maintenance.gamesWritten >= 1);
+});
