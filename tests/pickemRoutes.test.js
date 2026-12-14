@@ -672,3 +672,35 @@ test('round-3 item 2: freeze and final run on an unchanged file', async () => {
 	assert.equal(db3._sqlite.prepare('SELECT status FROM pickem_games').get().status, 'final');
 	assert.ok(changed.gamesWritten + changed.maintenance.gamesWritten >= 1);
 });
+
+test('round-3 item 4: deleted commissioner never hands league to a removed member', async () => {
+	// Review repro: remove Bob, delete Ann. Bob became commissioner while
+	// still removed and Cat, an active member, was passed over.
+	const db = makeDb();
+	for (const id of ['ann', 'bob', 'cat']) seedUser(db, id);
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner', 1000);
+	seedMember(db, 'league1', 'bob', 'Bob', 'member', 2000);
+	seedMember(db, 'league1', 'cat', 'Cat', 'member', 3000);
+	const asAnn = await api.getMembership(db, 'league1', 'ann');
+	assert.equal((await api.removeMember(db, asAnn, 'ann', 'bob', 4000)).status, 200);
+	await api.transferCommissionership(db, 'ann');
+	const league = db._sqlite.prepare('SELECT commissioner_id FROM leagues').get();
+	assert.equal(league.commissioner_id, 'cat');
+	assert.equal(db._sqlite.prepare(
+		"SELECT role FROM league_members WHERE user_id = 'cat'").get().role, 'commissioner');
+	assert.equal(db._sqlite.prepare(
+		"SELECT role FROM league_members WHERE user_id = 'bob'").get().role, 'member');
+
+	// No active member remains: the league deletes with the account.
+	const db2 = makeDb();
+	seedUser(db2, 'ann');
+	seedUser(db2, 'bob');
+	seedLeague(db2, { settings: { scope: 'full' } });
+	seedMember(db2, 'league1', 'ann', 'Ann', 'commissioner', 1000);
+	seedMember(db2, 'league1', 'bob', 'Bob', 'member', 2000);
+	const asAnn2 = await api.getMembership(db2, 'league1', 'ann');
+	await api.removeMember(db2, asAnn2, 'ann', 'bob', 4000);
+	await api.transferCommissionership(db2, 'ann');
+	assert.equal(db2._sqlite.prepare('SELECT COUNT(*) AS n FROM leagues').get().n, 0);
+});

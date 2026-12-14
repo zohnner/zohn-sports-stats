@@ -690,3 +690,35 @@ export function makeInviteCode() {
 	crypto.getRandomValues(bytes);
 	return [...bytes].map((byte) => alphabet[byte % alphabet.length]).join('');
 }
+
+// Account deletion (functions/api/me.js): deleting a commissioner must not
+// wipe the league or other members' picks. Transfer commissionership to
+// the earliest-joined ACTIVE member — a removed member must never inherit
+// it (round-3 review item 4: remove Bob, delete Ann, and Bob became
+// commissioner while still removed, leaving nobody able to manage the
+// league). If no active member remains, the league deletes with the
+// account. The departing user's own membership/picks/audit cascade with
+// their user row; nobody else's do.
+export async function transferCommissionership(db, userId) {
+	const { results: commissioned } = await db.prepare(
+		'SELECT id FROM leagues WHERE commissioner_id = ?',
+	).bind(userId).all();
+	for (const league of commissioned || []) {
+		const successor = await db.prepare(`
+			SELECT user_id FROM league_members
+			WHERE league_id = ? AND user_id != ? AND removed_at IS NULL
+			ORDER BY joined_at ASC, user_id ASC LIMIT 1
+		`).bind(league.id, userId).first();
+		if (successor) {
+			await db.batch([
+				db.prepare('UPDATE leagues SET commissioner_id = ? WHERE id = ?')
+					.bind(successor.user_id, league.id),
+				db.prepare(`UPDATE league_members SET role = 'commissioner'
+					WHERE league_id = ? AND user_id = ?`)
+					.bind(league.id, successor.user_id),
+			]);
+		} else {
+			await db.prepare('DELETE FROM leagues WHERE id = ?').bind(league.id).run();
+		}
+	}
+}
