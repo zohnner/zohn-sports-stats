@@ -64,7 +64,11 @@ test('dry run sends the workflow\'s dry_run input', async () => {
         assert.deepEqual(JSON.parse(JSON.stringify(call.body)), { ref: 'main', inputs: { dry_run: 'true' } });
     }
     for (const file of ['heat-monitor.yml', 'pickem-sync.yml']) {
-        const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', file), 'utf8');
+        // pickem-sync.yml may be absent until it can be pushed (see the
+        // workflow guard test below); heat-monitor.yml must always exist.
+        const wfPath = path.join(ROOT, '.github', 'workflows', file);
+        if (file === 'pickem-sync.yml' && !fs.existsSync(wfPath)) continue;
+        const wf = fs.readFileSync(wfPath, 'utf8');
         assert.match(wf, /workflow_dispatch:\s*\n\s*inputs:\s*\n\s*dry_run:/, `the input the Worker sends must exist in ${file}`);
     }
 });
