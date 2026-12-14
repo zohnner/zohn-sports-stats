@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T21:00:56.277Z",
+  "ranAt": "2026-12-14T21:10:56.251Z",
   "dryRun": false,
-  "itemCount": 604,
+  "itemCount": 641,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,64 @@
   ],
   "candidates": [
     {
-      "id": "arch-manning|injury|2026-12-14",
-      "firedAt": "2026-12-14T21:00:56.277Z",
+      "id": "jalen-hurts|suspended|2026-12-14",
+      "firedAt": "2026-12-14T21:10:56.251Z",
       "update": false,
       "entity": {
-        "name": "Arch Manning",
+        "name": "Jalen Hurts",
         "kind": "qb",
-        "sport": "ncaaf",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Arch Manning Provides Injury Update After Trending Photo of Texas QB Wearing Arm Sling Before CFP - Bleacher Report",
+      "event": "suspended",
+      "headline": "Another twist in Jalen Hurts saga? Eagles medical chief takes leave from team amid investigation - NJ.com",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T20:48:45.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-14T20:47:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Arch Manning Provides Injury Update After Trending Photo of Texas QB Wearing Arm Sling Before CFP - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNWHIybC0tcElzejQ1MV8td0Q5ZlBIdlNybTJTbDlTX3JhbmtJcHBnQzJFMXl0aEZYXzFBc05sd2lOdlF6UnUwX09SNVhIV0txb0VtbFUyYTRGS3draVl2aXRqRWtpSEtSRi01M1JBZjUwMlg3N24wcjdYaGxXaUhMOTg3UWFIM1ppR2Z6dkc0dlhTcEpQREx3SzctOFlQeHJmc0dJVlp4TktRZ2tlWFVhMTZueVd6VXZXZ2VvV29vZFdWSE5sMmQwTWc2Z3k?oc=5",
-          "at": "2026-12-14T20:48:45.000Z"
+          "title": "Another twist in Jalen Hurts saga? Eagles medical chief takes leave from team amid investigation - NJ.com",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNOGIxTHl1ajVEX2Y3NW9PekxQSmw3OXgxZEFSWGFZZmwwN2duWmhpTWFNS3VzUUVHcTNOcEFQVUgwR1BOY2VrcGEzYlhLN3NWUlFPcWlFaWcxWHRPeV9TMDFfbFNocEItVnpId2tZeGRFV2FqSDcxYkR6RTFkN0lXT2I0SGNtUVN4X3ZtTnQyN2taeV94UWNDUlg3UHAxSVZGMWxnVjM0TGhYaGw5R0xmUG5JMzk1Q1lONmtrVlVOMlo0UWplcmhNQ2R0di1aR1E?oc=5",
+          "at": "2026-12-14T20:47:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Eagles’ top doctor takes leave from team amid Jalen Hurts investigation - Larry Brown Sports",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOS0hUXzNGY0E1bkdRNTY4ckZhQTdENUlZdVJGVkdYWFlhQ3gzaURqb3RWdnhIYkJuOUV0ZXNFTWwzWjJtSlpic3kyckV5SkQwZ0tYaTF6Y2xpOC1iVFp3WkxNRjlzTHhEek1CNjRpbjVIVDE3ekJtQUgxWGRmaGREY2p1NEF3SlFDcDhRVnB4amZOYTJ0QVdCTEJ0TURqMUNFVzdzdVJTZTh1dThGRHFTRVZGdTV3UQ?oc=5",
+          "at": "2026-12-14T20:55:13.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Eagles team doctor reportedly goes on leave in wake of investigation into Jalen Hurts' blood clots - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNRS01dHFjSW1jVzVFQ2plTlBnclRjdF9yLWh2Si0wZ1h0dzZ2VTlEWFhYMkVhd3JYOEd5bGhqYWMxalMta1RsQ291dU9KcGJrcHdEaDdLYVN3NUpTQ1Axc3g2WkRwbm1GbXV4ZVllZTh6bWxSVjBESERFS1Z0eF91YUlNTy1wQi1NTi1UVHBMZFBLM0xJbnJWNkVyWXVTRDBKSENIeldNZmRRSjg0UVpyR2pfMlpsZnNXaGh2WF9oMnB2c3dFX3F0R201dkpiMkZJWFRHVV9rdzBuaE1DNEE?oc=5",
+          "at": "2026-12-14T20:58:12.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Eagles team doctor reportedly goes on leave in wake of investigation into Jalen Hurts' blood clots - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxOTkEyMXcweXJPZlV0TGtzUklLN0hqQmtrUlhGRFBrZTNUVmNWZ3JnZU1sSmM3Z1VFMkFOQ3FEcjRZQkluaUNfdzdlT3h5WjE5WkU4cUQ0WkVaQ0dOOU14cVhIT0ZTa0Y4MEU5WWxyQ0lvMnNKT2hHUmoyNmhFT183RDBuS0xsLU5IOWxfN1docG51dUpxODI0ZDl4RWF4TmszVnlSeGhPVFdHTTB5aXh0STdjTTkyN01rNnFqY0t0UEluOUstUmFTcno2ZTgzSWFVNGVGMUxSaWxpcUhyVVl5M0Rjbw?oc=5",
+          "at": "2026-12-14T20:58:12.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Steve Sarkisian addresses photo of Arch Manning in sling after 'physical couple months'",
-          "url": "https://sports.yahoo.com/college-football/articles/steve-sarkisian-addresses-photo-arch-205103092.html",
-          "at": "2026-12-14T20:51:03.000Z"
+          "title": "Eagles team doctor reportedly goes on leave in wake of investigation into Jalen Hurts' blood clots",
+          "url": "https://sports.yahoo.com/nfl/article/eagles-team-doctor-reportedly-goes-on-leave-in-wake-of-investigation-into-jalen-hurts-blood-clots-205812838.html",
+          "at": "2026-12-14T20:58:12.000Z"
         }
       ],
       "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning injury",
-        "Arch Manning locker room"
+        "Jalen Hurts press conference",
+        "Jalen Hurts suspended",
+        "Jalen Hurts locker room"
       ]
     }
   ]
