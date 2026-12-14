@@ -31,6 +31,12 @@ AuthState.ready = new Promise(function(resolve) { _resolveAuthReady = resolve; }
 
 let _authTurnstileToken = '';
 let _authTurnstileWidgetId = null;
+let _authTurnstileErrorCode = '';
+let _authTurnstileInteractive = false; // Cloudflare is showing a checkbox the visitor must tick
+let _authAttempt = 0; // bumped on every sign-in click and sheet open/close, so a stale attempt stops
+const AUTH_CHECK_TIMEOUT_MS = 20_000;
+const AUTH_CHECK_INTERACTIVE_TIMEOUT_MS = 120_000;
+const AUTH_SCRIPT_TIMEOUT_MS = 10_000;
 
 // ---------------------------------------------------------------------------
 // Boot
@@ -169,6 +175,7 @@ function openAuthSheet(intent) {
     _authSheetPendingIntent = intent || null;
     const sheet = document.getElementById('authSheet');
     if (!sheet) return;
+    _authAttempt++;
     _authSheetReturnFocus = document.activeElement;
     sheet.hidden = false;
     document.body.classList.add('auth-sheet-open');
@@ -181,6 +188,7 @@ function openAuthSheet(intent) {
 function closeAuthSheet() {
     const sheet = document.getElementById('authSheet');
     if (!sheet) return;
+    _authAttempt++;
     sheet.hidden = true;
     document.body.classList.remove('auth-sheet-open');
     if (_authSheetReturnFocus && typeof _authSheetReturnFocus.focus === 'function') {
@@ -200,7 +208,9 @@ function _wireAuthSheetChrome() {
     document.addEventListener('keydown', (e) => {
         if (sheet.hidden) return;
         if (e.key === 'Escape') { closeAuthSheet(); return; }
-        if (e.key === 'Tab') _trapFocus(e, sheet);
+        // The Cloudflare checkbox sits in a closed shadow root the trap can't see, so
+        // trapping would make it unreachable by keyboard.
+        if (e.key === 'Tab' && !_authTurnstileInteractive) _trapFocus(e, sheet);
     });
 }
 
@@ -256,8 +266,7 @@ function _renderAuthSheetChoices() {
             <input type="email" class="auth-email-input" id="authEmailInput" placeholder="you@example.com" autocomplete="email" aria-label="Email address">
             <button class="auth-method-btn auth-method-btn--secondary" id="authBtnMagicLink">Email me a link</button>
         </div>
-        <div id="authTurnstileContainer"></div>
-        <p class="auth-sheet-note" id="authSheetError" hidden></p>
+        <p class="auth-sheet-note" id="authSheetError" role="alert" hidden></p>
     `;
 
     document.getElementById('authBtnPasskey')?.addEventListener('click', () => signInWithPasskey());
@@ -270,22 +279,95 @@ function _renderAuthSheetChoices() {
     _renderTurnstileWidget();
 }
 
-// Invisible/managed-mode Turnstile — one solve per sheet open, reused across whichever
-// method the user picks (Cipher's spec gates sign-in/social, sign-in/magic-link, and the
-// passkey option-generation endpoints; a single token satisfies all three since they're
-// all part of the same user action). Silently no-ops if AUTH_TURNSTILE_SITE_KEY hasn't
-// been filled in yet or the script hasn't loaded — the server-side gate will reject the
-// resulting empty token with a clear error rather than the client failing silently.
+// Turnstile tokens work once, so every render of the choices starts a fresh check. The
+// container lives in index.html outside #authSheetBody: the check has to survive the
+// body being replaced by "Signing in…". If the script hasn't loaded yet this no-ops and
+// _takeTurnstileToken() renders the widget once it has.
 function _renderTurnstileWidget() {
     const container = document.getElementById('authTurnstileContainer');
     if (!container || !AUTH_TURNSTILE_SITE_KEY || typeof window.turnstile === 'undefined') return;
     _authTurnstileToken = '';
+    _authTurnstileErrorCode = '';
+    _authTurnstileInteractive = false;
+    if (_authTurnstileWidgetId !== null) {
+        window.turnstile.reset(_authTurnstileWidgetId);
+        return;
+    }
     _authTurnstileWidgetId = window.turnstile.render(container, {
         sitekey: AUTH_TURNSTILE_SITE_KEY,
         appearance: 'interaction-only', // only visible if Cloudflare needs an explicit challenge
-        callback: (token) => { _authTurnstileToken = token; },
+        callback: (token) => { _authTurnstileToken = token; _authTurnstileInteractive = false; },
         'expired-callback': () => { _authTurnstileToken = ''; },
+        'before-interactive-callback': () => { _authTurnstileInteractive = true; },
+        'after-interactive-callback': () => { _authTurnstileInteractive = false; },
+        // Turnstile retries by itself, so one error isn't final; the code is kept for the
+        // message shown if the check never passes.
+        'error-callback': (code) => {
+            _authTurnstileErrorCode = String(code || '');
+            Logger.warn('Turnstile check error', _authTurnstileErrorCode, 'AUTH');
+            return true;
+        },
     });
+}
+
+// An error whose message is written for the visitor.
+function _authError(userMessage) {
+    const err = new Error(userMessage);
+    err.userMessage = userMessage;
+    return err;
+}
+
+function _authFailureMessage(e, fallback) {
+    if (e?.userMessage) return e.userMessage;
+    if (e instanceof TypeError) return "Couldn't reach SportStrata. Check your connection and try again.";
+    return fallback;
+}
+
+async function _authResponseError(res, fallback) {
+    if (res.status === 429) return _authError('Too many sign-in attempts. Wait a minute, then try again.');
+    if (res.status >= 500) return _authError('Sign-in is having a problem on our end. Try again in a few minutes.');
+    const data = await res.json().catch(() => null);
+    if (/turnstile/i.test(data?.message || '')) return _authError("The security check didn't go through. Try again.");
+    return _authError(fallback);
+}
+
+// Waits for the Turnstile token and spends it. Clicking before the check finished used to
+// send an empty token, which the server always rejects.
+async function _takeTurnstileToken(attempt) {
+    if (!AUTH_TURNSTILE_SITE_KEY) return '';
+    const start = Date.now();
+    let prompted = false;
+    while (attempt === _authAttempt) {
+        if (_authTurnstileToken) {
+            const token = _authTurnstileToken;
+            _authTurnstileToken = '';
+            _setAuthLoadingText('Signing in…');
+            return token;
+        }
+        const waited = Date.now() - start;
+        if (typeof window.turnstile === 'undefined') {
+            if (waited > AUTH_SCRIPT_TIMEOUT_MS) {
+                throw _authError("The security check couldn't load. Turn off any ad blocker for this site, reload the page and try again.");
+            }
+        } else if (_authTurnstileWidgetId === null) {
+            _renderTurnstileWidget();
+        }
+        if (_authTurnstileInteractive && !prompted) {
+            prompted = true;
+            _setAuthLoadingText('Complete the security check below to continue.');
+        }
+        if (waited > (prompted ? AUTH_CHECK_INTERACTIVE_TIMEOUT_MS : AUTH_CHECK_TIMEOUT_MS)) {
+            const code = _authTurnstileErrorCode ? ` (code ${_authTurnstileErrorCode})` : '';
+            throw _authError(`The security check didn't finish${code}. Reload the page and try again, or try without a VPN or ad blocker.`);
+        }
+        await new Promise((resolve) => setTimeout(resolve, 100));
+    }
+    throw _authError('cancelled'); // never shown: callers drop stale attempts
+}
+
+function _setAuthLoadingText(text) {
+    const el = document.querySelector('#authSheetBody .auth-sheet-loading');
+    if (el) el.textContent = text;
 }
 
 function _showAuthSheetState(state, detail) {
@@ -295,7 +377,7 @@ function _showAuthSheetState(state, detail) {
 
     if (state === 'signing-in') {
         if (title) title.textContent = 'Signing in…';
-        body.innerHTML = `<div class="auth-sheet-loading" role="status">Signing in…</div>`;
+        body.innerHTML = `<div class="auth-sheet-loading" role="status">Checking your browser…</div>`;
     } else if (state === 'magic-link-sent') {
         if (title) title.textContent = 'Check your email';
         body.innerHTML = `<div class="auth-sheet-note auth-sheet-note--info">We sent a sign-in link to <strong>${_escHtml(detail || '')}</strong>. It expires shortly and works once.</div>`;
@@ -314,9 +396,11 @@ function _showAuthSheetState(state, detail) {
 // ---------------------------------------------------------------------------
 
 async function signInWithGoogle() {
+    const attempt = ++_authAttempt;
     _showAuthSheetState('signing-in');
     const callbackURL = window.location.origin + window.location.pathname + window.location.search + window.location.hash;
     try {
+        const turnstileToken = await _takeTurnstileToken(attempt);
         // POST, not a direct GET navigation — /sign-in/social returns { url, redirect }
         // for the client to navigate to (verified against better-auth's actual route
         // handler); it doesn't redirect on its own.
@@ -324,24 +408,28 @@ async function signInWithGoogle() {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             credentials: 'same-origin',
-            body: JSON.stringify({ provider: 'google', callbackURL, turnstileToken: _authTurnstileToken }),
+            body: JSON.stringify({ provider: 'google', callbackURL, turnstileToken }),
         });
-        if (!res.ok) throw new Error('social_signin_failed');
+        if (!res.ok) throw await _authResponseError(res, 'Could not start Google sign-in — try again.');
         const data = await res.json();
+        if (attempt !== _authAttempt) return;
         if (data?.url) {
             window.location.href = data.url;
         } else {
             throw new Error('no_redirect_url');
         }
     } catch (e) {
+        if (attempt !== _authAttempt) return;
         Logger.warn('Google sign-in failed', e, 'AUTH');
-        _showAuthSheetState('error', 'Could not start Google sign-in — try again.');
+        _showAuthSheetState('error', _authFailureMessage(e, 'Could not start Google sign-in — try again.'));
     }
 }
 
 async function signInWithMagicLink(email) {
+    const attempt = ++_authAttempt;
     _showAuthSheetState('signing-in');
     try {
+        const turnstileToken = await _takeTurnstileToken(attempt);
         const res = await fetch('/api/auth/sign-in/magic-link', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -349,14 +437,16 @@ async function signInWithMagicLink(email) {
             body: JSON.stringify({
                 email,
                 callbackURL: window.location.origin + window.location.pathname,
-                turnstileToken: _authTurnstileToken,
+                turnstileToken,
             }),
         });
-        if (!res.ok) throw new Error('request_failed');
+        if (!res.ok) throw await _authResponseError(res, 'Could not send the link — check the email and try again.');
+        if (attempt !== _authAttempt) return;
         _showAuthSheetState('magic-link-sent', email);
     } catch (e) {
+        if (attempt !== _authAttempt) return;
         Logger.warn('Magic-link request failed', e, 'AUTH');
-        _showAuthSheetState('error', 'Could not send the link — check the email and try again.');
+        _showAuthSheetState('error', _authFailureMessage(e, 'Could not send the link — check the email and try again.'));
     }
 }
 
@@ -374,12 +464,15 @@ async function signInWithPasskey() {
         _showAuthSheetState('error', 'Passkeys aren’t supported in this browser — try Google or email instead.');
         return;
     }
+    const attempt = ++_authAttempt;
     _showAuthSheetState('signing-in');
     try {
-        const optQs = _authTurnstileToken ? `?turnstileToken=${encodeURIComponent(_authTurnstileToken)}` : '';
+        const token = await _takeTurnstileToken(attempt);
+        const optQs = token ? `?turnstileToken=${encodeURIComponent(token)}` : '';
         const optRes = await fetch(`/api/auth/passkey/generate-authenticate-options${optQs}`, { credentials: 'same-origin' });
-        if (!optRes.ok) throw new Error('options_failed');
+        if (!optRes.ok) throw await _authResponseError(optRes, 'Could not start passkey sign-in — try again.');
         const options = await optRes.json();
+        if (attempt !== _authAttempt) return;
 
         const publicKey = {
             ...options,
@@ -396,12 +489,13 @@ async function signInWithPasskey() {
             credentials: 'same-origin',
             body: JSON.stringify({ response: payload }),
         });
-        if (!verifyRes.ok) throw new Error('verify_failed');
+        if (!verifyRes.ok) throw await _authResponseError(verifyRes, "That passkey wasn't accepted. Try Google or email instead.");
 
         await _onSignedIn();
     } catch (e) {
+        if (attempt !== _authAttempt) return;
         Logger.warn('Passkey sign-in failed', e, 'AUTH');
-        _showAuthSheetState('error', 'No passkey found for this site, or the request was cancelled.');
+        _showAuthSheetState('error', _authFailureMessage(e, 'No passkey found for this site, or the request was cancelled.'));
     }
 }
 
