@@ -1,0 +1,18 @@
+{
+  "story": "nfl/2026-12-14-josh-allen-4-td-passes-and-td-run-tied-most-since-1999",
+  "team": "BUF",
+  "teamName": "Buffalo Bills",
+  "name": "Josh Allen",
+  "caption": "Josh Allen threw 4 touchdown passes and ran in the winner with 21 seconds left as the Buffalo Bills beat the Green Bay Packers 40-37. It's his 4th game with that line, tied with Drew Brees and Aaron Rodgers for the most since 1999.",
+  "hashtags": ["#JoshAllen", "#BuffaloBills", "#GreenBayPackers", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Down 30-13, Josh Allen threw 4 TDs and ran in the *winner*." },
+    { "type": "winprob", "event": "401873122", "away": "BUF", "home": "GB", "final": "40-37", "title": "How Sunday night swung", "moments": [
+      { "play": "4018731223126", "when": "Q3 1:25", "team": "BUF", "from": 26, "to": 41, "label": "Cook 34-yd TD run" },
+      { "play": "4018731223454", "when": "Q4 9:59", "team": "GB", "from": 74, "to": 90, "label": "Golden 30-yd TD" },
+      { "play": "4018731224162", "when": "Q4 1:50", "team": "BUF", "from": 51, "to": 77, "label": "Allen to Moore at the 2" },
+      { "play": "4018731224240", "when": "Q4 0:21", "team": "BUF", "from": 78, "to": 100, "label": "Allen 1-yd TD run" }
+    ] },
+    { "type": "stat", "kicker": "Most since 1999, tied", "value": "4", "label": "games with 4 TD passes and a TD run" }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+ "facts": [
+  {
+   "key": "allen_games",
+   "value": 4,
+   "label": "derived: Josh Allen games with 4+ passing TD and 1+ rushing TD (2020_03_LA_BUF, 2021_03_WAS_BUF, 2023_04_MIA_BUF, 2026_14_BUF_GB), REG+POST, nflverse stats_player_week 1999-2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "brees_games",
+   "value": 4,
+   "label": "derived: Drew Brees games with 4+ passing TD and 1+ rushing TD since 1999 (all regular season)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "rodgers_games",
+   "value": 4,
+   "label": "derived: Aaron Rodgers games with 4+ passing TD and 1+ rushing TD since 1999 (3 regular season, 1 postseason)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "manning_games",
+   "value": 3,
+   "label": "derived: Peyton Manning games with 4+ passing TD and 1+ rushing TD since 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "prescott_games",
+   "value": 3,
+   "label": "derived: Dak Prescott games with 4+ passing TD and 1+ rushing TD since 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "total_games",
+   "value": 42,
+   "label": "derived: player-games with 4+ passing TD and 1+ rushing TD, 1999-2026 regular season and playoffs",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "total_players",
+   "value": 29,
+   "label": "derived: distinct players with such a game, 1999-2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "since_year",
+   "value": 1999,
+   "label": "first season in nflverse stats_player_week files",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "season_count_2026",
+   "value": 4,
+   "label": "derived: 2026 games with 4+ passing TD and 1+ rushing TD: Drake Maye (Week 5), Joe Burrow (Week 8), Dak Prescott (Week 11), Josh Allen (Week 14)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "prev_year_1",
+   "value": 2020,
+   "label": "season of Allen first such game (2020_03_LA_BUF, home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "prev_year_2",
+   "value": 2021,
+   "label": "season of Allen second such game (2021_03_WAS_BUF, home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "prev_year_3",
+   "value": 2023,
+   "label": "season of Allen third such game (2023_04_MIA_BUF, home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "prev_count",
+   "value": 3,
+   "label": "Allen such games before Sunday, all at home",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_{1999..2026}.csv"
+  },
+  {
+   "key": "allen_pass_td",
+   "value": 4,
+   "label": "Josh Allen passing touchdowns (boxscore.players passing TD)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "allen_rush_td",
+   "value": 1,
+   "label": "Josh Allen rushing touchdowns",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "allen_cmp",
+   "value": 28,
+   "label": "Josh Allen completions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "allen_att",
+   "value": 34,
+   "label": "Josh Allen pass attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "allen_yds",
+   "value": 256,
+   "label": "Josh Allen passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "allen_total_td",
+   "value": 5,
+   "label": "derived: Allen 4 passing TD + 1 rushing TD",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_td",
+   "value": 6,
+   "label": "derived: Bills touchdowns in scoringPlays (Cook rec, Shakir, Moore, Cook rush, Shavers, Allen rush)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_pts",
+   "value": 40,
+   "label": "Bills final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "gb_pts",
+   "value": 37,
+   "label": "Packers final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "gb_lead",
+   "value": 30,
+   "label": "Packers score after Christian Watson TD, Q3 10:23 (scoringPlays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_trail",
+   "value": 13,
+   "label": "Bills score when trailing 30-13 (scoringPlays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_q3_27",
+   "value": 27,
+   "label": "Bills score after James Cook 34-yd TD run, Q3 1:25 (30-27)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_q4_34",
+   "value": 34,
+   "label": "Bills score after Tyrell Shavers TD, Q4 6:54 (37-34)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "gb_drive_yds",
+   "value": 69,
+   "label": "Packers opening 2nd-half drive yards, ending in TD (drives.previous)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_last_drive_yds",
+   "value": 69,
+   "label": "Bills final drive yards, ending in TD (drives.previous)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_last_drive_start",
+   "value": 31,
+   "label": "Bills final drive start: BUF 31 (drives.previous start.text)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_last_drive_clock_min",
+   "value": 5,
+   "label": "Bills final drive start clock 5:25, minutes",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_last_drive_clock_sec",
+   "value": 25,
+   "label": "Bills final drive start clock 5:25, seconds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_last_drive_plays",
+   "value": 11,
+   "label": "Bills final drive offensive plays",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_drives_after",
+   "value": 4,
+   "label": "derived: Bills drives after Green Bay went up 30-13, all 4 ending in TD (drives.previous)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_min_wp",
+   "value": 8,
+   "label": "derived: lowest Bills win probability in the game, 8.4% after GB went up 30-13 (winprobability[], 1 - homeWinPercentage), rounded",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "moore_td_yds",
+   "value": 9,
+   "label": "DJ Moore TD catch yards, Q3 6:13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "cook_run_yds",
+   "value": 34,
+   "label": "James Cook TD run yards, Q3 1:25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "golden_td_yds",
+   "value": 30,
+   "label": "Matthew Golden TD catch yards, Q4 9:59",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "moore_gb2_yds",
+   "value": 9,
+   "label": "Allen pass to DJ Moore to GB 2 for 9 yards, Q4 1:50",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "gb2",
+   "value": 2,
+   "label": "ball at GB 2 after the 1:50 completion",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "allen_run_yds",
+   "value": 1,
+   "label": "Josh Allen TD run yards, Q4 0:21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_wins",
+   "value": 11,
+   "label": "Bills wins after the game (scoreboard records)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "buf_losses",
+   "value": 2,
+   "label": "Bills losses after the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "allen_sacks",
+   "value": 0,
+   "label": "Allen sacks taken (0-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223126_from",
+   "value": 26,
+   "label": "BUF win probability before the play (Q3 1:25)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223126_to",
+   "value": 41,
+   "label": "BUF win probability after: J.Cook right end for 34 yards, TOUCHDOWN.",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223126_clock_min",
+   "value": 1,
+   "label": "game clock minutes at the play (Q3 1:25)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223126_clock_sec",
+   "value": 25,
+   "label": "game clock seconds at the play (Q3 1:25)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223454_from",
+   "value": 74,
+   "label": "GB win probability before the play (Q4 9:59)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223454_to",
+   "value": 90,
+   "label": "GB win probability after: J.Love pass deep right to M.Golden for 30 yards, TOUCHDOWN",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223454_clock_min",
+   "value": 9,
+   "label": "game clock minutes at the play (Q4 9:59)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731223454_clock_sec",
+   "value": 59,
+   "label": "game clock seconds at the play (Q4 9:59)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224162_from",
+   "value": 51,
+   "label": "BUF win probability before the play (Q4 1:50)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224162_to",
+   "value": 77,
+   "label": "BUF win probability after: J.Allen pass short middle to D.Moore to GB 2 for 9 yards",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224162_clock_min",
+   "value": 1,
+   "label": "game clock minutes at the play (Q4 1:50)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224162_clock_sec",
+   "value": 50,
+   "label": "game clock seconds at the play (Q4 1:50)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224240_from",
+   "value": 78,
+   "label": "BUF win probability before the play (Q4 0:21)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224240_to",
+   "value": 100,
+   "label": "BUF win probability after: J.Allen left guard for 1 yard, TOUCHDOWN",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224240_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:21)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  },
+  {
+   "key": "wp_4018731224240_clock_sec",
+   "value": 21,
+   "label": "game clock seconds at the play (Q4 0:21)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873122"
+  }
+ ]
+}
