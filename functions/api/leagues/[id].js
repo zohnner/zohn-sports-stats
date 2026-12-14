@@ -1,4 +1,5 @@
 // GET /api/leagues/:id — league, members, current week, standings.
+import { parseLeagueSettings } from '../../_pickemCore.js';
 import {
 	getMembers, getMembership, getStandings, getWeekPayload,
 	requireSession, serializeLeague, unauthorized,
@@ -13,7 +14,10 @@ export async function onRequestGet(context) {
 	const [members, week, seasonStandings] = await Promise.all([
 		getMembers(db, league.id),
 		getWeekPayload(db, league, session.user.id),
-		getStandings(db, league.id, { season: league.season }),
+		getStandings(db, league.id, {
+			season: league.season,
+			seasonType: parseLeagueSettings(league.settings).scope === 'playoffs' ? 3 : undefined,
+		}),
 	]);
 	return Response.json({
 		league: serializeLeague(league, league),

@@ -153,3 +153,51 @@ test('item 1: weekly standings count only that week, season only that season', a
 	assert.equal(bob(week14).points, 0);
 	assert.equal(bob(week14).picksMade, 0);
 });
+
+test('items 5+11: create defaults to playoffs-only and rejects other seasons', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	const now = Date.UTC(2026, 11, 13, 18, 0); // Dec 2026 -> 2026 season
+	const bad = await api.createLeague(db, 'ann', {
+		name: 'Future', displayName: 'Ann', season: 2030, settings: {},
+	}, now);
+	assert.equal(bad.status, 400);
+	assert.equal(bad.body.error, 'invalid_season');
+	const ok = await api.createLeague(db, 'ann', {
+		name: 'Playoff Pool', displayName: 'Ann', settings: {},
+	}, now);
+	assert.equal(ok.status, 201);
+	assert.equal(ok.body.league.season, 2026);
+	assert.equal(ok.body.league.settings.scope, 'playoffs');
+	const full = await api.createLeague(db, 'ann', {
+		name: 'Full Season', displayName: 'Ann', settings: { scope: 'full' },
+	}, now);
+	assert.equal(full.body.league.settings.scope, 'full');
+});
+
+test('item 5: playoff-only season standings exclude regular-season points', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'playoffs' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	seedGame(db, { id: 'reg', week: 14, status: 'final', homeScore: 27, awayScore: 20 });
+	seedGame(db, {
+		id: 'wc', seasonType: 3, week: 19, round: 'WC',
+		status: 'final', homeScore: 27, awayScore: 20,
+	});
+	seedPick(db, 'league1', 'ann', 'reg', 'home', 16, 'win', 16);
+	seedPick(db, 'league1', 'ann', 'wc', 'home', 6, 'win', 6);
+	const scoped = await api.getStandings(db, 'league1', { season: 2026, seasonType: 3 });
+	assert.equal(scoped[0].points, 6);
+	assert.equal(scoped[0].picksMade, 1);
+	// Default week for a playoffs league is the postseason round, not week 14.
+	const games = [
+		{ seasonType: 2, week: 14, round: null, kickoffAt: Date.UTC(2026, 11, 13, 18) },
+		{ seasonType: 3, week: 19, round: 'WC', kickoffAt: Date.UTC(2027, 0, 16, 21) },
+	];
+	assert.deepEqual(
+		core.defaultWeekForScope(games, 'playoffs', Date.UTC(2026, 11, 13, 12)),
+		{ seasonType: 3, week: 19, round: 'WC' },
+	);
+	assert.equal(core.defaultWeekForScope(games, 'full', Date.UTC(2026, 11, 13, 12)).week, 14);
+});

@@ -8,6 +8,12 @@ export function normalizeLeagueSettings(input) {
 	return {
 		mode,
 		confidence: raw.confidence !== false,
+		// Playoff-only is the default scope (Zohn, 2026-12-13): the January
+		// playoff pool is the launch use case, and mixing regular-season weeks
+		// into season standings would bury the postseason (one 16-game week is
+		// worth up to 136 confidence points vs 61 for the whole playoffs).
+		// Full-season leagues opt in with scope: 'full'.
+		scope: raw.scope === 'full' ? 'full' : 'playoffs',
 		visibility: raw.visibility === 'public' ? 'public' : 'private',
 		maxMembers: Number.isInteger(maxMembers) && maxMembers >= 2 && maxMembers <= 500 ? maxMembers : 100,
 	};
@@ -174,6 +180,16 @@ export function currentWeekKey(games, now = Date.now()) {
 	if (!ordered.length) return null;
 	const current = ordered.find((group) => !group.settled) || ordered[ordered.length - 1];
 	return { seasonType: current.seasonType, week: current.week, round: current.round };
+}
+
+// Default week for a league scope: playoff-only leagues open on the current
+// postseason round and never default into a regular-season week, even while
+// the regular season is still running.
+export function defaultWeekForScope(games, scope, now = Date.now()) {
+	const scoped = scope === 'playoffs'
+		? (games || []).filter((game) => game.seasonType === 3)
+		: games;
+	return currentWeekKey(scoped, now);
 }
 
 export function gradePick({ selection, confidence, settings, game }) {

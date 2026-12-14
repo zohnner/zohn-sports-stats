@@ -49,6 +49,10 @@ export async function onRequestPut(context) {
 		? [...weekKeys][0].split(':').map(Number)
 		: [league.season, null, null];
 	if (season !== league.season) return badRequest('wrong_season');
+	// Playoff-only leagues accept postseason picks only (review item 5).
+	if (picks.length && parseLeagueSettings(league.settings).scope === 'playoffs' && seasonType !== 3) {
+		return badRequest('playoffs_only');
+	}
 
 	const now = Date.now();
 	const locked = picks.filter((pick) => now >= gameById.get(pick.gameId).kickoff_at);

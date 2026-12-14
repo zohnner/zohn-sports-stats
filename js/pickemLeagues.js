@@ -55,6 +55,8 @@ function _plErrorText(error) {
         invalid_confidence: 'Confidence values must be unique and inside this week\u2019s game count.',
         confidence_already_locked: 'A locked game already holds one of those confidence values. Reorder the unlocked games and save again.',
         display_name_required: 'Choose a display name — it is the only name other members see.',
+        playoffs_only: 'This is a playoffs-only league, so regular-season picks are not accepted.',
+        invalid_season: 'Leagues can only be created for the current season.',
         invalid_tiebreaker: 'Tiebreaker must be a whole number from 0 to 200.',
         tiebreaker_locked: 'The Super Bowl has kicked off, so tiebreaker guesses are locked.',
     };
@@ -103,6 +105,7 @@ function _plLeagueCard(league) {
     return '<button type="button" class="pl-league-card" data-league-id="' + _escHtml(league.id) + '">' +
         '<span class="pl-league-name">' + _escHtml(league.name) + '</span>' +
         '<span class="pl-muted">' + _escHtml(league.season) + ' NFL · ' +
+            (settings.scope === 'playoffs' ? 'Playoffs only · ' : '') +
             (settings.mode === 'su' ? 'Straight-up' : 'Against the spread') +
             (settings.confidence ? ' · Confidence' : '') + '</span>' +
         '<span class="pl-muted">' + _escHtml(league.memberCount ?? 1) + ' member' +
@@ -119,7 +122,7 @@ function _plRenderHome(message) {
             <div>
                 <p class="eyebrow">Pick'em leagues</p>
                 <h2>Private leagues</h2>
-                <p class="pl-muted">Playoff-pool ready: regular season and postseason weeks use the same sheet, locks and grading.</p>
+                <p class="pl-muted">Built for the January playoff pool: confidence points with round multipliers, locks at kickoff, standings graded against the frozen spread.</p>
             </div>
         </div>
         ${message ? '<div class="pl-notice" role="status">' + _escHtml(message) + '</div>' : ''}
@@ -136,6 +139,7 @@ function _plRenderHome(message) {
                     </select>
                 </label>
                 <label class="pl-check"><input type="checkbox" name="confidence" checked> Confidence points</label>
+                <label class="pl-check"><input type="checkbox" name="playoffsOnly" checked> Playoffs only (January pool)</label>
                 <button type="submit" class="pl-primary">Create league</button>
                 <p class="pl-muted">Private by invite code. No entry fees or prizes are handled here.</p>
             </form>
@@ -178,6 +182,7 @@ async function _plCreateLeague(event) {
                 settings: {
                     mode: form.get('mode'),
                     confidence: form.get('confidence') === 'on',
+                    scope: form.get('playoffsOnly') === 'on' ? 'playoffs' : 'full',
                     visibility: 'private',
                 },
             }),
@@ -355,7 +360,7 @@ function _plRenderLeague(message) {
             <div>
                 <p class="eyebrow">Private league</p>
                 <h2>${_escHtml(league.name)}</h2>
-                <p class="pl-muted">${_escHtml(league.season)} NFL · ${settings.mode === 'su' ? 'Straight-up' : 'Against the spread'}${settings.confidence ? ' · Confidence points' : ''}</p>
+                <p class="pl-muted">${_escHtml(league.season)} NFL${settings.scope === 'playoffs' ? ' · Playoffs only' : ''} · ${settings.mode === 'su' ? 'Straight-up' : 'Against the spread'}${settings.confidence ? ' · Confidence points' : ''}</p>
             </div>
             ${league.inviteCode ? '<div class="pl-invite"><span>Invite code</span><strong>' + _escHtml(league.inviteCode) + '</strong></div>' : ''}
         </div>

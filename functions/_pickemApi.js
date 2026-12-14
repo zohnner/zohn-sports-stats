@@ -2,7 +2,11 @@
 // Authorization always comes from the better-auth session; no route accepts
 // a user id from the client.
 import { buildAuth } from './api/auth/_instance.js';
-import { currentWeekKey, parseLeagueSettings, rankStandings, roundMultiplier } from './_pickemCore.js';
+import {
+	defaultWeekForScope, normalizeLeagueSettings, parseLeagueSettings,
+	rankStandings, roundMultiplier,
+} from './_pickemCore.js';
+import { nflverseSeason } from './_nflverse.js';
 import { syncAndGrade } from './_pickemSync.js';
 
 // NFLVERSE_CREDIT (functions/_nflverse.js) in the form the client renders:
@@ -160,20 +164,26 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 	}
 
 	const season = requested.season ?? league.season;
+	const settings = parseLeagueSettings(league.settings);
 	let seasonType = requested.seasonType;
 	let week = requested.week;
+	// Playoff-only leagues never serve a regular-season sheet (item 5).
+	if (settings.scope === 'playoffs') seasonType = 3;
 	if (seasonType == null || week == null) {
 		const { results: seasonGames } = await db.prepare(`
 			SELECT season_type, week, round, kickoff_at FROM pickem_games
 			WHERE sport = 'nfl' AND season = ?
 		`).bind(season).all();
-		const current = currentWeekKey((seasonGames || []).map((row) => ({
+		const current = defaultWeekForScope((seasonGames || []).map((row) => ({
 			seasonType: row.season_type, week: row.week, round: row.round, kickoffAt: row.kickoff_at,
-		})), now);
+		})), settings.scope, now);
 		if (!current) {
 			return {
-				season, seasonType: 2, week: null, round: null, games: [], myPicks: [],
-				visiblePicks: [], weeklyStandings: [], seasonStandings: [],
+				season, seasonType: settings.scope === 'playoffs' ? 3 : 2, week: null, round: null,
+				games: [], myPicks: [], visiblePicks: [], weeklyStandings: [],
+				seasonStandings: await getStandings(db, league.id, {
+					season, seasonType: settings.scope === 'playoffs' ? 3 : undefined,
+				}),
 				tiebreaker: null, dataCredit: DATA_CREDIT, syncedAt: sync ? now : null, syncError,
 			};
 		}
@@ -249,7 +259,11 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 
 	const [weeklyStandings, seasonStandings] = await Promise.all([
 		getStandings(db, league.id, { season, seasonType, week }),
-		getStandings(db, league.id, { season }),
+		// Season standings respect league scope: a playoff-only league's
+		// season is the postseason, however many regular-season picks exist.
+		getStandings(db, league.id, {
+			season, seasonType: settings.scope === 'playoffs' ? 3 : undefined,
+		}),
 	]);
 	return {
 		season,
@@ -266,6 +280,54 @@ export async function getWeekPayload(db, league, userId, requested = {}) {
 		syncedAt: sync ? now : null,
 		syncError,
 	};
+}
+
+// POST /api/leagues logic (route file is the session wrapper). Returns
+// { status, body } so route-logic tests can drive it against SQLite.
+export async function createLeague(db, userId, body, now = Date.now()) {
+	const name = String(body?.name || '').trim().replace(/\s+/g, ' ').slice(0, 80);
+	if (!name) return { status: 400, body: { error: 'league_name_required' } };
+	const displayName = cleanDisplayName(body?.displayName);
+	if (!displayName) return { status: 400, body: { error: 'display_name_required' } };
+	const settings = normalizeLeagueSettings(body?.settings);
+	// Slice 1 is private leagues only; public discovery is a later phase.
+	settings.visibility = 'private';
+	// Only the current season can be created (review item 11): Sep+ is the
+	// current season, otherwise the season whose playoffs are running
+	// (January pool = last year's season number).
+	const currentSeason = nflverseSeason(new Date(now));
+	let season = Number(body?.season);
+	if (!Number.isInteger(season)) season = currentSeason;
+	if (season !== currentSeason) return { status: 400, body: { error: 'invalid_season' } };
+	for (let attempt = 0; attempt < 5; attempt += 1) {
+		const id = crypto.randomUUID();
+		const inviteCode = makeInviteCode();
+		try {
+			await db.batch([
+				db.prepare(`
+					INSERT INTO leagues (id, name, commissioner_id, sport, settings, invite_code, season, created_at)
+					VALUES (?, ?, ?, 'nfl', ?, ?, ?, ?)
+				`).bind(id, name, userId, JSON.stringify(settings), inviteCode, season, now),
+				db.prepare(`
+					INSERT INTO league_members (league_id, user_id, display_name, role, joined_at)
+					VALUES (?, ?, ?, 'commissioner', ?)
+				`).bind(id, userId, displayName, now),
+			]);
+			return {
+				status: 201,
+				body: {
+					league: serializeLeague({
+						id, name, commissioner_id: userId, sport: 'nfl',
+						settings: JSON.stringify(settings), invite_code: inviteCode,
+						season, created_at: now, member_count: 1,
+					}, { role: 'commissioner', display_name: displayName }),
+				},
+			};
+		} catch (error) {
+			if (!/unique|constraint/i.test(String(error?.message || error)) || attempt === 4) throw error;
+		}
+	}
+	return { status: 503, body: { error: 'invite_code_collision' } };
 }
 
 // League display names are chosen by the member at create/join and are the
