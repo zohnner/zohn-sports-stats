@@ -4606,3 +4606,13 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** Adding a passkey from the account page (`registerPasskey`) still sends no token to an endpoint that requires one; not fixed here.
 
 **Tests.** `tests/signInCheck.test.js`.
+
+## D-250 — "Add a passkey" works, and says why when it can't (2026-12-13)
+
+**Why.** The account page's passkey button called `generate-register-options` without the Turnstile token that endpoint requires, so it always got a 400 and swallowed it. Two more faults sat behind that one: better-auth refuses to add a passkey unless the session is under 24 hours old, and `/api/me` read sign-in methods only from `account`, while passkeys live in `passkey`, so a successful add would have changed nothing on screen.
+
+**What.** `registerPasskey` (`js/auth.js`) opens the sign-in sheet for the check and its errors, spends a token from `_takeTurnstileToken` (D-249), and confirms with a toast. A stale session, a device that already has a passkey, and a cancelled prompt each get their own message. `/api/me` includes passkeys in `linkedMethods`. The 24-hour rule and the server gate are kept.
+
+**Limits.** No way to remove or rename a passkey yet.
+
+**Tests.** `tests/signInCheck.test.js`. Also run end to end (add, sign out, sign in with it) against better-auth 1.7.30 with a virtual authenticator.
