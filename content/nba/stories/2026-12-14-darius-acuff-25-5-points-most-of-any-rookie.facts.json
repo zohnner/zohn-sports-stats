@@ -1,0 +1,238 @@
+{
+ "facts": [
+  {
+   "key": "acuff_pts_game",
+   "value": 36,
+   "label": "Darius Acuff Jr. points vs New Orleans (boxscore.players)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910103"
+  },
+  {
+   "key": "acuff_3pm_game",
+   "value": 7,
+   "label": "Acuff 3-pointers made vs New Orleans (3PT 7-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910103"
+  },
+  {
+   "key": "acuff_3pa_game",
+   "value": 10,
+   "label": "Acuff 3-point attempts vs New Orleans",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910103"
+  },
+  {
+   "key": "no_pts",
+   "value": 122,
+   "label": "Pelicans final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910103"
+  },
+  {
+   "key": "sac_pts",
+   "value": 110,
+   "label": "Kings final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910103"
+  },
+  {
+   "key": "acuff_pick",
+   "value": 7,
+   "label": "Acuff draft selection (draft.selection, 2026 round 1)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/5142620"
+  },
+  {
+   "key": "acuff_ppg",
+   "value": 25.5,
+   "label": "derived: Acuff points per game, 613 points in 24 games (25.54) (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_games",
+   "value": 24,
+   "label": "derived: Acuff games played (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_pts",
+   "value": 613,
+   "label": "derived: Acuff total points (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "sac_pts_total",
+   "value": 2551,
+   "label": "derived: Kings total points in their 24 games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_share",
+   "value": 24,
+   "label": "derived: Acuff share of Kings points, 613 / 2551 (24.03%) (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_mpg",
+   "value": 37,
+   "label": "derived: Acuff minutes per game, 887 in 24 games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_fga",
+   "value": 548,
+   "label": "derived: Acuff field-goal attempts (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_fgpct",
+   "value": 40.9,
+   "label": "derived: Acuff field-goal percentage, 224 of 548 (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_3pm",
+   "value": 74,
+   "label": "derived: Acuff 3-pointers made (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_3pa",
+   "value": 219,
+   "label": "derived: Acuff 3-point attempts (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_30",
+   "value": 8,
+   "label": "derived: Acuff games with 30+ points (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "kings_30_losses",
+   "value": 8,
+   "label": "derived: Kings losses in Acuff 30-point games (0-8) (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "rank_30",
+   "value": 6,
+   "label": "derived: Acuff rank in 30-point games, tied with Jayson Tatum and Devin Booker behind SGA 16, Wembanyama 15, Doncic 14, Antetokounmpo 9, Murray 9 (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "tatum_30",
+   "value": 8,
+   "label": "derived: Jayson Tatum 30-point games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "lendeborg_30",
+   "value": 2,
+   "label": "derived: Yaxel Lendeborg 30-point games, most of any other rookie (rookies: core athlete experience.years = 0) (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "rookie_gap",
+   "value": 6,
+   "label": "derived: Acuff average minus next rookie (25.5 - 19.5) (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "lendeborg_ppg",
+   "value": 19.5,
+   "label": "derived: Yaxel Lendeborg points per game, 468 in 24 games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "wilson_ppg",
+   "value": 18.9,
+   "label": "derived: Caleb Wilson points per game, 189 in 10 games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "dybantsa_ppg",
+   "value": 17.1,
+   "label": "derived: AJ Dybantsa points per game, 359 in 21 games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "boozer_ppg",
+   "value": 16.6,
+   "label": "derived: Cameron Boozer points per game, 265 in 16 games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "peterson_ppg",
+   "value": 16.2,
+   "label": "derived: Darryn Peterson points per game, 421 in 26 games (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "rookie_min_games",
+   "value": 8,
+   "label": "derived: minimum games for the rookie scoring chart (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "min_games_all",
+   "value": 17,
+   "label": "derived: minimum games for the league scoring rank (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "acuff_rank",
+   "value": 10,
+   "label": "derived: Acuff rank in points per game among all players with 17+ games (behind Doncic, Wembanyama, Gilgeous-Alexander, Barnes, Antetokounmpo, Tatum, Murray, Mitchell, Brunson) (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "lavine_ppg",
+   "value": 20.3,
+   "label": "derived: Zach LaVine points per game, Kings (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "lavine_games",
+   "value": 17,
+   "label": "derived: Zach LaVine games played (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "kings_threshold",
+   "value": 15,
+   "label": "derived: no other King above 15 points per game (De Andre Hunter 15.0) (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "sac_w",
+   "value": 3,
+   "label": "Kings wins after Sunday (scoreboard record 3-21)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "sac_l",
+   "value": 21,
+   "label": "Kings losses after Sunday",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "win_pts_1",
+   "value": 25,
+   "label": "derived: Acuff points in Kings win vs Dallas, Nov 3 (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "win_pts_2",
+   "value": 21,
+   "label": "derived: Acuff points in Kings win vs Boston, Nov 22 (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "win_pts_3",
+   "value": 29,
+   "label": "derived: Acuff points in Kings win vs Minnesota, Dec 11 (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  },
+  {
+   "key": "thirty",
+   "value": 30,
+   "label": "derived: 30-point threshold for the 30-point game counts (method: boxscore.players of the ESPN /summary of every completed 2026-27 regular-season game listed by the daily NBA scoreboard, Oct 20 through Dec 13 ET, 370 games)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261213"
+  }
+ ]
+}
