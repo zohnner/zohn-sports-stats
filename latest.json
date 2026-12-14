@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T14:10:54.694Z",
+  "ranAt": "2026-12-14T15:30:56.432Z",
   "dryRun": false,
-  "itemCount": 629,
+  "itemCount": 645,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|injury|2026-12-14",
-      "firedAt": "2026-12-14T14:10:54.694Z",
+      "id": "caleb-williams|injury|2026-12-14",
+      "firedAt": "2026-12-14T15:30:56.432Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
-        "kind": "team",
+        "name": "Caleb Williams",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "MIN",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Caleb Lomu to miss time with knee injury, per report",
+      "headline": "Bears eye imediate signing for injured star to give Caleb Williams boost - talkSPORT",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T13:50:01.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-14T15:06:06.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Dan Patrick Show",
+          "title": "Caleb Williams Throws A 58-Yard Touchdown To Luther Burden III",
+          "url": "https://www.youtube.com/watch?v=tbgEMIL-Nng",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Caleb Lomu to miss time with knee injury, per report",
-          "url": "https://sports.yahoo.com/nfl/articles/caleb-lomu-miss-time-knee-135001710.html",
-          "at": "2026-12-14T13:50:01.000Z"
+          "family": "shows",
+          "title": "Caleb Williams Throws A 58-Yard Touchdown To Luther Burden III",
+          "url": "https://www.youtube.com/watch?v=tbgEMIL-Nng",
+          "at": "2026-12-14T15:06:06.000Z"
         },
         {
           "family": "google_news",
-          "title": "JJ McCarthy says ‘I love Sam Darnold’ despite what happened with the Minnesota Vikings - HITC",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOZ1Y4Y3l4UTNtUVpmMjZBUm1jVFJyeTZMdnlRX1I2Q2pxRU1MNVlHUllLZjJpSWVzWi14RjB4YzZhMXpTc0RMdE9ncGdsUUJTdXpZZG5QVDdKRjM5MGhxeUpUMXhrMHg5cXNIMXJrQ0dLMDRad3ZVV1dWdmFlc2I1ZUJlNm5Kc0UwdjQxcHJZZzRCS2dETkVnSktxQXl6T18xZVhGU3RfZTRMSXVt?oc=5",
-          "at": "2026-12-14T14:00:00.000Z"
+          "title": "Bears eye imediate signing for injured star to give Caleb Williams boost - talkSPORT",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNeU5SMk9wNlJWQU5YOU9lcV8zVVVORE5kZDliWWFkREFSNjBaU1dpbnlNTnQ3Zm5LX3BvbXZ6cTVMNGNLUDlCSXlnUlZtRUlTWXlIeXFUV3cxeUhWaGxKQ3h5aXQ2RUE0ZkprbmI2V1c0MmNOWTZjRWI1ZFJSY09WVGtET2RITmVqMDNjZXdXNXNaZ05FUVlkOWw3TnpZYTR1aFJkMg?oc=5",
+          "at": "2026-12-14T15:13:16.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings injury",
-        "Minnesota Vikings locker room"
+        "Caleb Williams press conference",
+        "Caleb Williams injury",
+        "Caleb Williams locker room"
       ]
     }
   ]
