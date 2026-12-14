@@ -26,6 +26,10 @@ export const QUERIES = {
     watch: "SELECT view, COUNT(*) AS views, SUM(CASE WHEN seq = 1 THEN 1 ELSE 0 END) AS entries FROM page_views WHERE view LIKE 'video:%' AND created_at > ? GROUP BY view",
     // Taps on a story's own video row, logged as vplay:<link code> (D-239).
     plays: "SELECT view, COUNT(*) AS plays FROM page_views WHERE view LIKE 'vplay:%' AND created_at > ? GROUP BY view",
+    // Arrivals from X by landing page and day (D-254): 'x-ps' is a Practice Squad
+    // link, 'x' anything else. Days are Phoenix time (UTC-7 all year), because an
+    // evening post there would otherwise straddle two UTC days.
+    xEntries: "SELECT date(created_at / 1000 - 25200, 'unixepoch') AS day, ref AS channel, entry_path AS path, COUNT(*) AS entries, SUM(CASE WHEN is_new = 1 THEN 1 ELSE 0 END) AS new_entries FROM page_views WHERE seq = 1 AND ref IN ('x', 'x-ps') AND created_at > ? GROUP BY day, channel, path ORDER BY day DESC, entries DESC LIMIT 200",
 };
 
 // D-237 (migration 0011). Run as their own batch: D1 batches are all-or-nothing,
@@ -105,7 +109,7 @@ export function videoRanking(tapRows, videos, storyRows, tiktok, watchRows = [],
 }
 
 export function shape(days, since, now, results, videos = []) {
-    const [bySport, byChannel, topEntries, storyRaw, daily, taps = [], tiktokRows = [], watchRows = [], playRows = []] = results.map(r => (r && r.results) || []);
+    const [bySport, byChannel, topEntries, storyRaw, daily, taps = [], tiktokRows = [], watchRows = [], playRows = [], xRows = []] = results.map(r => (r && r.results) || []);
     const tiktok = tiktokBySlug(tiktokRows);
     const stories = storyRaw.map(r => ({ slug: String(r.view).slice(6), views: r.views, entries: r.entries || 0 }))
         .filter(s => SLUG_RE.test(s.slug))
@@ -119,6 +123,7 @@ export function shape(days, since, now, results, videos = []) {
         // D-233: stories by the readers they brought in (entries, then views).
         storiesByEntries: stories.slice().sort((a, b) => b.entries - a.entries || b.tiktokEntries - a.tiktokEntries || b.views - a.views).slice(0, 25),
         videos: videoRanking(taps, videos, stories, tiktok, watchRows, playRows).slice(0, 25),
+        xEntries: xRows.map(r => ({ day: r.day, channel: r.channel, path: r.path, entries: r.entries, newEntries: r.new_entries || 0 })),
         daily: daily.map(r => ({ day: r.day, views: r.views, entries: r.entries || 0 })),
     };
 }

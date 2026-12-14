@@ -225,3 +225,21 @@ test('track.js: a database behind on migrations still records what it has column
     r = await run(['ctx', 'is_new']);
     assert.match(r.done[0].sql, /^INSERT INTO page_views \(sport, view, created_at\)/);
 });
+
+test('Practice Squad links on X are their own channel, kept to the 2nd page and by the server (D-254)', async () => {
+    const V = load();
+    const b = (search, ref = '') => V.refBucket(ref, 'sportstrata.cc', search);
+    assert.equal(b('?utm_source=x&utm_campaign=ps', 'https://t.co/abc'), 'x-ps');
+    assert.equal(b('?utm_campaign=ps&utm_source=x'), 'x-ps');
+    assert.equal(b('?utm_source=x'), 'x');
+    assert.equal(b('?utm_source=x&utm_campaign=psych'), 'x');
+    assert.equal(b('?utm_source=tiktok&utm_campaign=ps'), 'tiktok');
+    const e = env({ search: '?utm_source=x&utm_campaign=ps', pathname: '/nfl/team/pit' });
+    const p1 = V.payload('nfl-team-PIT', e);
+    const p2 = V.payload('nfl-standings', { ...e, search: '' });
+    assert.equal(p2.entryRef, 'x-ps');
+    const { parseRow } = await import(pathToFileURL(path.join(__dirname, '..', 'functions', 'api', 'track.js')).href);
+    assert.equal(parseRow(p1).ref, 'x-ps');
+    assert.equal(parseRow(p1).path, '/nfl/team/pit');
+    assert.equal(parseRow(p2).entryRef, 'x-ps');
+});

@@ -17,6 +17,7 @@ const ROWS = {
     tiktokEntries: [],
     watch: [],
     plays: [],
+    xEntries: [{ day: '2026-01-01', channel: 'x-ps', path: '/nfl/team/pit', entries: 8, new_entries: 6 }, { day: '2026-01-01', channel: 'x', path: null, entries: 2, new_entries: null }],
     byContext: [{ ctx: 'inapp-tiktok', views: 30, entries: 20, returning_entries: 2, second_pages: 5 }, { ctx: 'standalone', views: 4, entries: 0, returning_entries: 0, second_pages: 0 }],
     depthByChannel: [{ channel: 'tiktok', views: 36, entries: 20, second_pages: 6 }],
     installedDaily: [{ day: '2026-01-01', installed: 1, known: 9 }],
@@ -56,7 +57,7 @@ test('windowDays: default 14, clamped to 1..90, junk falls back', async () => {
 
 test('every query is a single read-only aggregate bound to the window', async () => {
     const { QUERIES } = await mod();
-    assert.deepEqual(Object.keys(QUERIES), ['bySport', 'byChannel', 'topEntries', 'stories', 'daily', 'taps', 'tiktokEntries', 'watch', 'plays']);
+    assert.deepEqual(Object.keys(QUERIES), ['bySport', 'byChannel', 'topEntries', 'stories', 'daily', 'taps', 'tiktokEntries', 'watch', 'plays', 'xEntries']);
     for (const [name, sql] of Object.entries(QUERIES)) {
         assert.match(sql, /^SELECT /, name);
         assert.match(sql, /GROUP BY/, `${name} aggregates`);
@@ -81,7 +82,7 @@ test('a good key returns the aggregates, shaped, and never cached', async () => 
     const body = await res.json();
     assert.equal(body.days, 7);
     assert.ok(Math.abs(body.since - (before - 7 * 86400000)) < 5000);
-    assert.equal(log.length, 12);
+    assert.equal(log.length, 13);
     for (const s of log) assert.deepEqual(s.args, [body.since]);
     assert.deepEqual(body.bySport, [{ sport: 'nba', views: 100, newSessions: 20 }]);
     assert.deepEqual(body.byChannel[1], { channel: 'tiktok', entries: 9 });
@@ -220,4 +221,12 @@ test('watch-page opens join their video by id, capped as the beacon caps the vie
     assert.deepEqual(out.map(r => [r.id, r.watchViews, r.watchEntries]), [[long.id, 12, 10], [short.id, 3, 1]]);
     assert.equal(out.some(r => /nobody-owns-this/.test(r.id)), false);
     assert.deepEqual(videoRanking([], [short], [], new Map()), [], 'no watch rows: nothing to report');
+});
+
+test('xEntries: Practice Squad and other X arrivals, by day and landing page (D-254)', async () => {
+    const res = await call(req('https://x.test/api/stats', { 'X-Stats-Key': 'k' }), { STATS_KEY: 'k', USER_DB: fakeDb() });
+    assert.deepEqual((await res.json()).xEntries, [
+        { day: '2026-01-01', channel: 'x-ps', path: '/nfl/team/pit', entries: 8, newEntries: 6 },
+        { day: '2026-01-01', channel: 'x', path: null, entries: 2, newEntries: 0 },
+    ]);
 });
