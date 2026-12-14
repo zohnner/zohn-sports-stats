@@ -4617,6 +4617,18 @@ Tests: `tests/gameKit.test.js`.
 
 **Tests.** `tests/signInCheck.test.js`. Also run end to end (add, sign out, sign in with it) against better-auth 1.7.30 with a virtual authenticator.
 
+## D-251 — Home score cards carry a core sample, a computed headline and the winner's color (2026-12-13)
+
+**Why.** The owner: "the site doesn't have character." D-212 removed the generic look and put nothing of our own in its place, so every game on Home was the same navy box. The brand is Strata and the mark is layers, and no page used either. The owner approved a mockup built from that week's real games.
+
+**What.** Home's Today grid passes `{ strata: true }` to `Scorebug.renderScoreCard`; every other surface that uses the builder is unchanged. A final fills the winner's row with its team color. A core sample (one layer per period, thickness = points, color = who won it) runs down the right edge. At most one headline per card comes from a fixed rule list in `js/gameStrata.js` (ranked upset, shutout, comeback from a period break, one-point game, the week's highest NFL total, overtime, a 20-point quarter, tied after three, same record), and a tap shows the rule. An ordinary game gets no headline. NBA, NCAAB and WNBA scoreboard mappers now read `linescores`, team colors and short names from the payload they already fetched; no new request. Nightly contracts cover `linescores` for NBA, NCAAB and NCAAF.
+
+**Also.** ESPN sports passed an empty `--hgc-team-color`, which made the card's identity edge fall back to the text color (white in dark). The strata card has no edge. The span-2 "marquee" tiles are gone: the new card is one size.
+
+**Limits.** MLB cards get the fill but no core or headline: nine mostly scoreless innings need their own version before spring. Comebacks are measured at period breaks only, the finest the scoreboard gives. Two teams whose colors can't be told apart fall back to gray for the away side. On a phone the grid is one column instead of two, so the zone is taller.
+
+**Tests.** `tests/gameStrata.test.js`.
+
 ## D-254 — Practice Squad links on X are counted as their own channel (2026-12-14)
 
 **Why.** The Practice Squad is a labeled parody segment on the site's X account whose posts link to real stat pages. Its two-week test is decided on visits, and the log put every X arrival in one `x` bucket and ignored the campaign tag, so satire and serious posts could not be told apart.

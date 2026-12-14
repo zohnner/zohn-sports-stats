@@ -1023,7 +1023,7 @@ function loadHome() {
                         <button class="standings-tab" data-sporttab="nba" role="tab" aria-selected="false">NBA</button>
                         <button class="standings-tab" data-sporttab="wnba" role="tab" aria-selected="false">WNBA</button>
                     </div>
-                    <div class="home-today-grid" id="homeTodayGrid">${skelCards}</div>
+                    <div class="home-today-grid home-today-grid--strata" id="homeTodayGrid">${skelCards}</div>
                 </div>
 
                 <!-- SportStrata Stories: the site's own analysis, kept out of the
@@ -1883,7 +1883,8 @@ async function _renderHomeSportTab(sport, gridEl) {
         }
 
         const sorted = [...games].sort((a, b) => (b.isLive === true) - (a.isLive === true)).slice(0, 15);
-        gridEl.innerHTML = sorted.map(g => Scorebug.renderScoreCard(cfg.normalize(g))).join('');
+        const slateHigh = GameStrata.slateHigh(games.map(g => cfg.normalize(g)));
+        gridEl.innerHTML = sorted.map(g => Scorebug.renderScoreCard(cfg.normalize(g), { strata: true, slateHigh })).join('');
         _wireHomeGameCardClicks(gridEl);
     } catch (_) {
         if (gridEl.isConnected && AppState._homeSportTab === sport) {
@@ -1908,7 +1909,7 @@ async function _loadHomeTodayGames(opts = {}) {
     const _favStar = (abbr) => (typeof renderFollowStar === 'function')
         ? renderFollowStar('mlb', 'team', abbr, { extraClass: 'auth-follow-star--hgc' }) : '';
     const _gameCard = (g) => (typeof Scorebug !== 'undefined')
-        ? Scorebug.renderScoreCard(Scorebug.normalizeMLBGame(g), { favStar: _favStar })
+        ? Scorebug.renderScoreCard(Scorebug.normalizeMLBGame(g), { favStar: _favStar, strata: true })
         : '';
 
     try {
@@ -1948,9 +1949,10 @@ async function _loadHomeTodayGames(opts = {}) {
                 const models = _homeLoadedGames(sport).map(g => norm(g));
                 const live = models.filter(m => m.status === 'live');
                 guestLive += live.length;
-                live.forEach(m => cards.push({ html: Scorebug.renderScoreCard(m), tier: 1 }));
+                const card = { strata: true, slateHigh: typeof GameStrata !== 'undefined' ? GameStrata.slateHigh(models) : null };
+                live.forEach(m => cards.push({ html: Scorebug.renderScoreCard(m, card), tier: 1 }));
                 models.filter(m => m.status !== 'live').slice(0, 4)
-                    .forEach(m => cards.push({ html: Scorebug.renderScoreCard(m), tier: 3 }));
+                    .forEach(m => cards.push({ html: Scorebug.renderScoreCard(m, card), tier: 3 }));
             });
         }
 
@@ -1966,20 +1968,6 @@ async function _loadHomeTodayGames(opts = {}) {
         }
 
         gridEl.innerHTML = cards.sort((a, b) => a.tier - b.tier).map(c => c.html).join('');
-
-        // Home redesign pass (2026-08-19, team-routed external roadmap triage
-        // -- see DECISIONS.md): mark the top-ranked MLB games as "marquee"
-        // tiles (bigger, more visually dominant) while keeping every game
-        // visible -- no accordion. `cards` is already rank-sorted (favorite +
-        // today/live first, then live, then the rest), so the first 3
-        // rendered nodes are already the right games to lift; this resolves
-        // Vera's flagged tension with D-091's "Today's Games is already the
-        // comprehensive view" rationale by never hiding anything.
-        if (cards.length > 3) {
-            gridEl.querySelectorAll('.home-game-card').forEach((card, i) => {
-                if (i < 3) card.classList.add('home-game-card--marquee');
-            });
-        }
 
         _syncHomeScoresLink();
 

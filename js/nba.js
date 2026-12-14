@@ -99,6 +99,9 @@ async function fetchNBAScoreboard(opts = {}) {
             score:  parseInt(t?.score || '0', 10),
             winner: t?.winner === true,
             record: typeof _espnRecordSummary === 'function' ? _espnRecordSummary(t) : '',
+            short:  t?.team?.shortDisplayName || '',
+            color:  t?.team?.color || '',
+            altColor: t?.team?.alternateColor || '',
         });
         return {
             id: ev.id, name: ev.name, date: ev.date,
@@ -109,6 +112,7 @@ async function fetchNBAScoreboard(opts = {}) {
             statusName: status?.type?.name || '',
             clock: status?.displayClock || '',
             period: status?.period || 0,
+            linescores: typeof _espnLinescores === 'function' ? { home: _espnLinescores(home), away: _espnLinescores(away) } : null,
         };
     }).filter(Boolean);
 }

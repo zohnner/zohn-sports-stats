@@ -82,6 +82,9 @@ async function fetchWNBAScoreboard(opts = {}) {
             score:  parseInt(t?.score || '0', 10),
             winner: t?.winner === true,
             record: typeof _espnRecordSummary === 'function' ? _espnRecordSummary(t) : '',
+            short:  t?.team?.shortDisplayName || '',
+            color:  t?.team?.color || '',
+            altColor: t?.team?.alternateColor || '',
         });
         return {
             id: ev.id, name: ev.name, date: ev.date,
@@ -90,6 +93,7 @@ async function fetchWNBAScoreboard(opts = {}) {
             statusText: status?.type?.shortDetail || status?.type?.description || '',
             winProb: isLive && typeof _espnWinProb === 'function' ? _espnWinProb(comp) : null,
             period: status?.period || 0,
+            linescores: typeof _espnLinescores === 'function' ? { home: _espnLinescores(home), away: _espnLinescores(away) } : null,
         };
     }).filter(Boolean);
 }

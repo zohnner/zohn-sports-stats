@@ -93,6 +93,7 @@ const STATIC_ASSETS = [
     '/js/news.js',
     '/js/newsletter.js',
     '/js/clips.js',
+    '/js/gameStrata.js',
     '/js/scorebug.js',
     '/js/homeLive.js',
     '/js/app.js',

@@ -271,6 +271,9 @@ async function fetchNFLScoreboard(opts = {}) {
                 // in this same /scoreboard payload, just never parsed (confirmed live:
                 // records = [{name,type,summary}], one entry per total/home/road split).
                 record: _nflRecordSummary(home),
+                short:  home?.team?.shortDisplayName || '',
+                color:  home?.team?.color || '',
+                altColor: home?.team?.alternateColor || '',
             },
             awayTeam: {
                 abbr:   away?.team?.abbreviation || '?',
@@ -279,6 +282,9 @@ async function fetchNFLScoreboard(opts = {}) {
                 score:  parseInt(away?.score || '0', 10),
                 winner: away?.winner === true,
                 record: _nflRecordSummary(away),
+                short:  away?.team?.shortDisplayName || '',
+                color:  away?.team?.color || '',
+                altColor: away?.team?.alternateColor || '',
             },
             isFinal,
             isLive,

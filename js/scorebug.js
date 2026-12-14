@@ -80,6 +80,19 @@
         return off ? { pillLabel: off, startShort: off } : { pillLabel: startLabel(dateStr), startShort: startLabel(dateStr, null, true) };
     }
 
+    // What the home card adds per team: a short name, the record, and both team
+    // colors. NFL has a hand-tuned primary (getNFLTeamColor); ESPN's own hex,
+    // which arrives without a '#', covers everyone else.
+    function strataSide(t, sport) {
+        const hex = c => /^[0-9a-f]{6}$/i.test(c || '') ? '#' + c : null;
+        const own = sport === 'nfl' && typeof getNFLTeamColor === 'function' ? getNFLTeamColor(t && t.abbr) : null;
+        const primary = own || hex(t && t.color);
+        return {
+            short: (t && t.short) || '', record: (t && t.record) || '',
+            colors: primary ? { primary, secondary: hex(t && t.altColor) } : null,
+        };
+    }
+
     // ── Normalizer: MLB schedule game → model ──
     function normalizeMLBGame(g) {
         const t = g.teams || {};
@@ -90,7 +103,8 @@
         const side = k => {
             const tm = t[k]?.team || {};
             const abbr = tm.abbreviation || '?';
-            return { abbr, name: teamName(abbr), score: t[k]?.score, logo: logoById(tm.id), color: teamColor(abbr), darkSafe: darkSafe(abbr) };
+            return { abbr, name: teamName(abbr), score: t[k]?.score, logo: logoById(tm.id), color: teamColor(abbr), darkSafe: darkSafe(abbr),
+                short: teamName(abbr), colors: typeof getMLBTeamColors === 'function' ? getMLBTeamColors(abbr) : null };
         };
         const away = side('away'), home = side('home');
         const status = g.status?.detailedState || '', abstract = g.status?.abstractGameState || '';
@@ -164,6 +178,7 @@
             abbr: (t && t.abbr) || '?', name: (t && (t.name || t.abbr)) || '?',
             score: t ? t.score : 0, logo: (t && t.logo) || '', color: '', winner: !!(t && t.winner),
             rank: (t && t.rank) || null,
+            ...strataSide(t, sport),
         });
         const isLive = !!g.isLive, isFinal = !g.isLive && !!g.isFinal && !NOT_PLAYED.test(g.statusText || '');
         // D-043 3a (Kael): broadcast network is a football-specific need next to
@@ -180,7 +195,7 @@
             startShort: up.startShort,
             hasScore: isLive || isFinal,
             home: mk(g.homeTeam), away: mk(g.awayTeam),
-            liveHtml: '', matchHtml, ariaExtra: '',
+            liveHtml: '', matchHtml, ariaExtra: '', periods: g.linescores || null,
         };
     }
     function normalizeNFLGame(g) { return _normalizeFootball(g, 'nfl'); }
@@ -203,6 +218,7 @@
             abbr: (t && t.abbr) || '?', name: (t && (t.name || t.abbr)) || '?',
             score: t ? t.score : 0, logo: (t && t.logo) || '', color: '', winner: !!(t && t.winner),
             rank: (t && t.rank) || null,
+            ...strataSide(t, sport),
         });
         const isLive = !!g.isLive, isFinal = !g.isLive && !!g.isFinal && !NOT_PLAYED.test(g.statusText || '');
         const up = (isLive || isFinal) ? { startShort: '' } : upcomingLabels(g.date, g.statusText);
@@ -216,7 +232,7 @@
             startShort: up.startShort,
             hasScore: isLive || isFinal,
             home: mk(g.homeTeam), away: mk(g.awayTeam),
-            liveHtml: '', matchHtml: '', ariaExtra: '',
+            liveHtml: '', matchHtml: '', ariaExtra: '', periods: g.linescores || null,
         };
     }
     function normalizeNBAGame(g) { return _normalizeBasketball(g, 'nba'); }
@@ -271,9 +287,35 @@
             + `</div>`;
     }
 
+    // ── Core sample (D-251): one layer per period, drawn bottom to top ──
+    function coreHtml(m, pair) {
+        const layers = GameStrata.layers(m);
+        if (!layers.length) return '';
+        const played = layers.filter(l => l.side !== 'todo');
+        const all = played.reduce((n, l) => n + l.total, 0);
+        const todoSize = played.length && all ? all / played.length : 1;
+        return `<div class="hgc-core" aria-hidden="true">${layers.map(l => {
+            if (l.side === 'todo') return `<span class="hgc-layer hgc-layer--todo" style="flex-grow:${todoSize}">${l.label}</span>`;
+            const fill = l.side === 'tie' ? '' : `;--lf:${esc(pair[l.side].fill)};--li:${pair[l.side].ink}`;
+            const tip = `${l.label}: ${m.away.abbr} ${l.away}, ${m.home.abbr} ${l.home}`;
+            // A layer too thin for its label goes without one.
+            const label = all && l.total / Math.max(all, todoSize * layers.length) > 0.1 ? l.label : '';
+            return `<span class="hgc-layer${l.side === 'tie' ? ' hgc-layer--tie' : ''}" style="flex-grow:${l.total || 0.01}${fill}" title="${esc(tip)}">${label}</span>`;
+        }).join('')}</div>`;
+    }
+    // Headline tap: show the rule that produced it, without opening the game.
+    function toggleRule(btn) {
+        btn.setAttribute('aria-expanded', String(btn.getAttribute('aria-expanded') !== 'true'));
+    }
+
     // ── Builder: grid/landing score card (reproduces the .home-game-card anatomy) ──
     function renderScoreCard(m, opts) {
         opts = opts || {};
+        // opts.strata (home grid): winner's row in team color, core sample, headline.
+        const strata = !!opts.strata && typeof GameStrata !== 'undefined';
+        const pair = strata ? GameStrata.colors(m) : null;
+        const head = strata ? GameStrata.headline(m, { slateHigh: opts.slateHigh }) : null;
+        const core = strata ? coreHtml(m, pair) : '';
         const star = typeof opts.favStar === 'function' ? opts.favStar : () => '';
         const fmt = n => m.hasScore ? (n ?? 0) : '';
         const ariaScore = n => m.hasScore ? ` ${n ?? 0}` : '';
@@ -282,10 +324,14 @@
         // opts.go: a view to open on click, for grids that have no click wiring of their own.
         const go = opts.go ? esc(opts.go) : '';
         const goAttrs = go ? ` onclick="navigateWithTransition('${go}')" onkeydown="if(event.key==='Enter')navigateWithTransition('${go}')"` : '';
+        const won = s => strata && m.status === 'final' && s.winner;
+        const abbrHtml = s => strata
+            ? `<span class="hgc-name">${esc(s.short || s.abbr)}</span>${s.record ? `<span class="hgc-record">${esc(s.record)}</span>` : ''}`
+            : esc(s.abbr);
         const row = (s) => `
-                <div class="hgc-row">
+                <div class="hgc-row${won(s) ? ' hgc-row--won' : ''}"${won(s) ? ` style="--lf:${esc(pair[s === m.away ? 'away' : 'home'].fill)};--li:${pair[s === m.away ? 'away' : 'home'].ink}"` : ''}>
                     ${s.logo ? `<img class="hgc-team-logo${s.darkSafe ? ' hgc-team-logo--chip' : ''}" src="${esc(s.logo)}" alt="${esc(s.abbr)}" data-hide-on-error>` : `<span class="hgc-logo-ph"></span>`}
-                    <span class="hgc-abbr${s.winner ? ' hgc-abbr--win' : ''}" title="${esc(s.name)}">${s.rank ? `<span class="hgc-rank">${esc(s.rank)}</span>` : ''}${esc(s.abbr)}</span>
+                    <span class="hgc-abbr${s.winner ? ' hgc-abbr--win' : ''}" title="${esc(s.name)}">${s.rank ? `<span class="hgc-rank">${esc(s.rank)}</span>` : ''}${abbrHtml(s)}</span>
                     <span class="hgc-score${s.winner ? ' hgc-score--win' : ''}">${fmt(s.score)}</span>
                     ${star(s.abbr)}
                 </div>`;
@@ -297,14 +343,19 @@
         // rendered grid afterward, same wiring the landing pages already use.
         const weatherHtml = (opts.showWeather && (m.sport === 'nfl' || m.sport === 'ncaaf') && m.home.abbr)
             ? `<span class="game-weather" data-${m.sport}-weather-team="${esc(m.home.abbr)}"></span>` : '';
+        const headHtml = head ? `
+                <button type="button" class="hgc-headline" aria-expanded="false" onclick="event.stopPropagation();Scorebug.toggleRule(this)" onkeydown="event.stopPropagation()">
+                    ${esc(head.text).replace(/(\d)-(?=\d)/g, '$1\u2060-\u2060')}<span class="hgc-rule">${esc(head.rule)}</span>
+                </button>` : '';
         return `
-            <div class="home-game-card${m.status === 'live' ? ' home-game-card--live' : ''}" data-game-key="${esc(m.key)}" data-game-status="${m.pillCls}" role="button" tabindex="0"${goAttrs}
-                 aria-label="${ariaRank(m.away)}${esc(m.away.name)}${ariaScore(m.away.score)} at ${ariaRank(m.home)}${esc(m.home.name)}${ariaScore(m.home.score)}, ${esc(m.pillLabel)}${esc(m.ariaExtra)}"
+            <div class="home-game-card${m.status === 'live' ? ' home-game-card--live' : ''}${strata ? ' home-game-card--strata' : ''}${core ? ' home-game-card--cored' : ''}" data-game-key="${esc(m.key)}" data-game-status="${m.pillCls}" role="button" tabindex="0"${goAttrs}
+                 aria-label="${ariaRank(m.away)}${esc(m.away.name)}${ariaScore(m.away.score)} at ${ariaRank(m.home)}${esc(m.home.name)}${ariaScore(m.home.score)}, ${esc(m.pillLabel)}${esc(m.ariaExtra)}${head ? `. ${esc(head.text)}` : ''}"
                  style="--hgc-team-color:${esc(m.home.color)}">
                 ${row(m.away)}
                 ${row(m.home)}
                 ${m.liveHtml}
                 ${wpRow(m)}
+                ${headHtml}
                 ${m.matchHtml}
                 <div class="hgc-card-footer">
                     ${glyph ? `<span class="hgc-glyph" aria-hidden="true">${_iconSvg(glyph)}</span>` : ''}
@@ -312,6 +363,7 @@
                     ${opts.badge || ''}
                     ${weatherHtml}
                 </div>
+                ${core}
             </div>`;
     }
 
@@ -378,6 +430,6 @@
     global.Scorebug = {
         normalizeMLBGame, normalizeNFLGame, normalizeNCAAFGame,
         normalizeNBAGame, normalizeNCAABGame, normalizeWNBAGame,
-        renderScoreCard, renderTickerItem, fillTicker, startLabel, upcomingLabels, tickerGames, wpRow,
+        renderScoreCard, renderTickerItem, fillTicker, startLabel, upcomingLabels, tickerGames, wpRow, toggleRule,
     };
 })(typeof window !== 'undefined' ? window : globalThis);

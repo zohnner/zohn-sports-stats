@@ -77,6 +77,8 @@ module.exports = {
                 'events[].competitions[0].competitors[].team.abbreviation',
                 'events[].competitions[0].competitors[].team.displayName',
                 'events[].competitions[0].competitors[].score',
+                // Points by period, the home card's core sample (D-251).
+                'events[].competitions[0].competitors[].linescores[].value',
             ],
             invariants: [
                 L.minCount('events', 1),

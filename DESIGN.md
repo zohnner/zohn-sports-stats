@@ -38,13 +38,17 @@ All color through `css/variables.css` tokens — a hex literal in a style attrib
 - **Stat-category colors** mark *category, never importance* (2026-05-17 rule). A number is never colored to shout.
 - **Semantic trio:** `--color-win` green, `--color-loss` red, `--color-live` hot pink/magenta (`#ff006e`) — states, nowhere else. (Corrected 2026-08-08 — this line said "amber" for weeks after the token itself was fixed 2026-08-02 during N-17's injury-badge work; CLAUDE.md had the right value, this page didn't. Per this page's own enforcement rule, the correction belongs here in the same pass it's noticed, not deferred.) Thresholded values (odds ≥75%, streaks) may borrow win/loss; decoration may not.
 - **Border = identity, badge = state** (D-038 K2). Card borders belong to teams; liveness/status lives in badges: the LIVE pill and its pulse dot. Never encode state in the border channel, and no outline ring or glow stands in for one (D-216: a 1px live ring read as a border, and D-212 already bans glows).
-- **Team colors are data**, injected inline at render — the one sanctioned inline-style use.
+- **Team colors are data**, injected inline at render — the one sanctioned inline-style use. On a home score card they may also fill (D-251): the winner's row of a final, and the layers of the core sample. Never on a live or upcoming game, never as a page or card wash. Text on a fill is black or white, whichever clears 4.5:1 (`GameStrata.colors`).
 
 ## Typography does the heavy lifting
 
 - **Two fonts, no third (D-212).** Inter is the voice for labels, body, controls, headlines and stat values. JetBrains Mono is for live scores and tabular receipts: aligned columns of values (odds, VORP), where digit alignment is meaning. `button`/`input`/`select` inherit the page font; nothing renders in a browser default.
 - **One type scale.** Every `font-size` is a `--text-*` step (`2xs` 10px through `5xl`); `tests/designSystem.test.js` fails on a raw size. Export cards (stat share card, Highlight Card) keep fixed sizes because they lay out a fixed PNG.
 - Rate stats drop the leading zero (`.338`, never `0.338`). IP strings honor thirds. These are craft signals our audience notices.
+
+## The core sample (D-251)
+
+The brand's own graphic: one layer per period, first period at the bottom. Thickness is the points both teams scored, color is the team that won the period, stripes are a tie, a dashed outline is a period not played yet. It encodes data and nothing else: never a background, divider or decoration. Periods that don't add up to the final score draw no core.
 
 ## Iconography (added 2026-09-07, site-wide emoji removal)
 
