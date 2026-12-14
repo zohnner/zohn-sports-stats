@@ -325,11 +325,17 @@
         const go = opts.go ? esc(opts.go) : '';
         const goAttrs = go ? ` onclick="navigateWithTransition('${go}')" onkeydown="if(event.key==='Enter')navigateWithTransition('${go}')"` : '';
         const won = s => strata && m.status === 'final' && s.winner;
+        // --sweep: the color GameDay.land sends across the row when this team scores.
+        const rowStyle = s => {
+            if (!strata) return '';
+            const c = pair[s === m.away ? 'away' : 'home'];
+            return ` style="--sweep:${esc(c.fill)}${won(s) ? `;--lf:${esc(c.fill)};--li:${c.ink}` : ''}"`;
+        };
         const abbrHtml = s => strata
             ? `<span class="hgc-name">${esc(s.short || s.abbr)}</span>${s.record ? `<span class="hgc-record">${esc(s.record)}</span>` : ''}`
             : esc(s.abbr);
         const row = (s) => `
-                <div class="hgc-row${won(s) ? ' hgc-row--won' : ''}"${won(s) ? ` style="--lf:${esc(pair[s === m.away ? 'away' : 'home'].fill)};--li:${pair[s === m.away ? 'away' : 'home'].ink}"` : ''}>
+                <div class="hgc-row${won(s) ? ' hgc-row--won' : ''}"${rowStyle(s)}>
                     ${s.logo ? `<img class="hgc-team-logo${s.darkSafe ? ' hgc-team-logo--chip' : ''}" src="${esc(s.logo)}" alt="${esc(s.abbr)}" data-hide-on-error>` : `<span class="hgc-logo-ph"></span>`}
                     <span class="hgc-abbr${s.winner ? ' hgc-abbr--win' : ''}" title="${esc(s.name)}">${s.rank ? `<span class="hgc-rank">${esc(s.rank)}</span>` : ''}${abbrHtml(s)}</span>
                     <span class="hgc-score${s.winner ? ' hgc-score--win' : ''}">${fmt(s.score)}</span>

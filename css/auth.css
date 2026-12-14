@@ -186,7 +186,7 @@
     transition: color .15s ease;
 }
 .auth-follow-star:hover { color: var(--accent); }
-.auth-follow-star--active { color: var(--accent); }
+.auth-follow-star--active { color: var(--star, var(--accent)); }
 
 /* Card-corner placement — requires the card wrapper to be position:relative.
    Left corner, not right: .player-rank-badge (ADP/AVG/ERA rank chip) already owns

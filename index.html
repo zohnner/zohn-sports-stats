@@ -101,6 +101,7 @@
     <link rel="stylesheet" href="css/pickemLeagues.css?v=409" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/tonightsStakes.css?v=409" media="print" onload="this.media='all'">
     <link rel="stylesheet" href="css/teamPage.css?v=409" media="print" onload="this.media='all'">
+    <link rel="stylesheet" href="css/gameDay.css?v=409">
     <noscript><link rel="stylesheet" href="css/arcade.css?v=409"><link rel="stylesheet" href="css/scorecard.css?v=409"><link rel="stylesheet" href="css/liveGame.css?v=409"><link rel="stylesheet" href="css/shareCard.css?v=409"><link rel="stylesheet" href="css/nflStandings.css?v=409"><link rel="stylesheet" href="css/nflLiveGame.css?v=409"><link rel="stylesheet" href="css/bballGameCenter.css?v=409"><link rel="stylesheet" href="css/auth.css?v=409"><link rel="stylesheet" href="css/nflPickem.css?v=409"><link rel="stylesheet" href="css/pickemLeagues.css?v=409"><link rel="stylesheet" href="css/tonightsStakes.css?v=409"><link rel="stylesheet" href="css/teamPage.css?v=409"></noscript>
     <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://sportstrata.cc/#org","name":"SportStrata","url":"https://sportstrata.cc/","logo":"https://sportstrata.cc/assets/icon-512.png","description":"Free MLB, NFL, NCAA Football, NCAA Basketball, WNBA and NBA analytics — serious stats for serious fans.","email":"sportstrata@proton.me","contactPoint":{"@type":"ContactPoint","email":"sportstrata@proton.me","contactType":"business"}},{"@type":"WebSite","@id":"https://sportstrata.cc/#website","url":"https://sportstrata.cc/","name":"SportStrata","publisher":{"@id":"https://sportstrata.cc/#org"},"description":"Real-time scores, standings, stat leaders and live games across MLB, NFL, NCAA Football, NCAA Basketball, WNBA and NBA, plus no-login NFL draft tools."}]}
@@ -116,7 +117,7 @@
     <header>
         <a class="skip-link" href="#main" onclick="event.preventDefault();var m=document.getElementById('main');if(m){m.focus();m.scrollIntoView();}">Skip to main content</a>
         <div class="header-inner">
-            <button class="brand" onclick="navigateTo('home')" aria-label="SportStrata home">
+            <button class="brand" onclick="GameDay.brand()" aria-label="SportStrata home">
                 <img class="brand-logo-img" src="assets/icon.svg" width="40" height="40" alt="SportStrata">
                 <span id="brandIcon" hidden></span>
                 <div class="brand-text">
@@ -491,6 +492,7 @@
     <script defer src="js/clips.js?v=409"></script>
     <script defer src="js/gameStrata.js?v=409"></script>
     <script defer src="js/scorebug.js?v=409"></script>
+    <script defer src="js/gameDay.js?v=409"></script>
     <script defer src="js/homeLive.js?v=409"></script>
     <script defer src="js/app.js?v=409"></script>
     <script defer src="js/tonightsStakes.js?v=409"></script>

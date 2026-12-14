@@ -145,7 +145,7 @@ async function displayWNBAScores(opts = {}) {
         if (!cell) return;
         cell.innerHTML = games.length
             ? games.map(_wnbaGameCard).join('')
-            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">No games on the board right now — check back on game day.</p></div>`;
+            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">Nothing on the WNBA board right now. The next slate shows up here on game day.</p></div>`;
         if (typeof updateWNBATicker === 'function') updateWNBATicker(games);
     } catch (err) {
         Logger.warn('WNBA scoreboard failed', err, 'WNBA');

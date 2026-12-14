@@ -1641,7 +1641,7 @@ function _nstWire(grid) {
             const col = _nst.view.cols.find(c => c.k === th.dataset.sort);
             _nst.dir = col.k === _nst.view.sortCol.k ? (_nst.view.dir === 'asc' ? 'desc' : 'asc') : NFLStatsTable.defaultDir(col);
             _nst.sort = col.k;
-            displayNFLStats();
+            GameDay.slideRows(() => document.querySelectorAll('#nstBody tr[data-go]'), r => r.dataset.go, displayNFLStats);
             return;
         }
         const pos = t.closest('[data-nst-pos]');

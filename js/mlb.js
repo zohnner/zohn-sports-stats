@@ -1434,6 +1434,7 @@ function displayMLBPlayersTable(group) {
     sorted.forEach((player, i) => {
         const stats = AppState.mlbPlayerStats[group]?.[player.id];
         const tr    = document.createElement('tr');
+        tr.dataset.pid = player.id;
         tr.onclick  = () => showMLBPlayerDetail(player.id, group);
 
         const cells = COLS.map(col => {
@@ -1484,7 +1485,7 @@ function displayMLBPlayersTable(group) {
                 mlbTableSortField = field;
                 mlbTableSortDir   = field === 'era' || field === 'whip' || field === 'losses' ? 'asc' : 'desc';
             }
-            displayMLBPlayersTable(group);
+            GameDay.slideRows(() => document.querySelectorAll('#playersGrid .stats-table tbody tr[data-pid]'), r => r.dataset.pid, () => displayMLBPlayersTable(group));
         });
     });
 
@@ -4728,6 +4729,19 @@ function _appendMLBHotStrip(fragment, hotStats, season) {
     divider.innerHTML = `<span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="vertical-align:-2px;margin-right:6px"><path d="M13 2c0 4-4 6-4 10a5 5 0 0 0 10 0c0-4.5-3-7.5-3-10"/><path d="M12 17a1 1 0 1 0 0-2 1 1 0 0 0 0 2z" fill="currentColor" stroke="none"/></svg>Hot Right Now · Last 7 Days · ${season}</span>`;
     fragment.appendChild(divider);
 
+    // One line when every board is empty, not six empty boxes.
+    const qualifies = cat => (hotStats[cat.group] || []).some(s => !isNaN(parseFloat(s.stat?.[cat.key])) && cat.qualify(s));
+    if (!HOT_CATS.some(qualifies)) {
+        const off = MLBSeason.phase() === 'offseason';
+        const quiet = document.createElement('div');
+        quiet.style.gridColumn = '1 / -1';
+        quiet.innerHTML = GameKit.empty({ title: off ? 'No baseball until spring.' : 'Nobody qualifies yet.', detail: off
+            ? 'The seven-day boards come back with the games. The season leaders below still stand.'
+            : 'These boards need 10 plate appearances or 3 innings in the last seven days.' });
+        fragment.appendChild(quiet);
+        return;
+    }
+
     HOT_CATS.forEach(cat => {
         const sorted = (hotStats[cat.group] || [])
             .filter(s => !isNaN(parseFloat(s.stat?.[cat.key])) && cat.qualify(s))
@@ -5469,7 +5483,7 @@ function updateMLBTicker(games) {
 
     if (scored.length === 0) {
         ticker.classList.add('ticker--idle');
-        ticker.innerHTML = `<div class="ticker__item">No recent MLB scores — check back during the season</div>`;
+        ticker.innerHTML = `<div class="ticker__item">${MLBSeason.phase() === 'offseason' ? 'No baseball until spring' : 'No recent MLB scores. The next game shows up here.'}</div>`;
         return;
     }
 

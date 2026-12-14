@@ -4629,6 +4629,25 @@ Tests: `tests/gameKit.test.js`.
 
 **Tests.** `tests/gameStrata.test.js`.
 
+## D-252 — Small things that answer the game: motion, header strip, share preview, scoreboard mode (2026-12-13)
+
+**Why.** Second half of D-251. The owner approved the card mockup and asked for "all of the small things" listed with it.
+
+**What.** One module, `js/gameDay.js`, with small hooks in the pages that use it.
+- Home: a score flips and the team's color crosses the row once; a new layer drops when a period ends; the headline arrives when a watched game goes final. Tapping the logo on Home refetches every in-season scoreboard while the logo's layers shift (at most every 5 seconds); anywhere else it still goes Home.
+- Switcher: the pill slides between sports, and each sport has a line under it ("3 live", "1 today", "back Apr"). The line is blank when that sport's games haven't loaded, never "no games".
+- From Home, a sport returns to the last section read in it this visit. Swiping sideways on a phone's section pages changes sport, except over anything that scrolls sideways and at the screen edges.
+- Game pages: the score sits in the ticker row once the header scrolls away, and in the browser tab while the game is live.
+- Share: both share paths now show the image before it goes, and every football and basketball game page has a Share button that makes a card with the core sample.
+- Scoreboard mode (⌘K): full-screen scores for a TV, live first, refreshed every 30 seconds. Its day turns over at 4 AM ET.
+- Sorted rows slide to their new place (NFL Stats, MLB players table). A followed team's star takes the team's color when it clears 3:1 on the card. Search suggests a game that is loaded. Empty states and the 404 page have a voice.
+
+**Motion rule.** `DESIGN.md` allowed 120–150ms state changes only. It now also allows one longer movement for a real game event.
+
+**Limits.** MLB game pages get the strip and tab title but no Share button, because there is no baseball core sample yet. The preview image is a `data:` URL because the CSP's `img-src` has no `blob:`.
+
+**Tests.** `tests/gameDay.test.js` covers the decisions. Movement was checked in a browser against a simulated live game.
+
 ## D-254 — Practice Squad links on X are counted as their own channel (2026-12-14)
 
 **Why.** The Practice Squad is a labeled parody segment on the site's X account whose posts link to real stat pages. Its two-week test is decided on visits, and the log put every X arrival in one `x` bucket and ignored the campaign tag, so satire and serious posts could not be told apart.

@@ -78,6 +78,8 @@ No pictographic/colorful emoji anywhere in the product — icons are hand-drawn 
 
 Motion communicates state — loading, transition, liveness — never decorates. Standard: **120–150ms ease-out** for state changes, no overshoot (`--transition-base` and `--transition-slow` are both 150ms; `--ease-spring` is an alias of `--ease-out`, D-216); no hover lifts; CSS only; the ticker scrolls and the live dot pulses because those ARE state. A component that animates for delight must justify itself in review.
 
+**Game events (D-252).** A real event in a game may move once, for up to 700ms: a score landing, a period ending, a game going final, a refresh the reader asked for. The trigger is always a change in the data, never a page load or a timer. The first look at a game is never animated. Motion that reports an event lives in `js/gameDay.js`, goes through its one `animate()` helper, and is off under `prefers-reduced-motion`.
+
 ## Density and space
 
 Data is the hero; chrome is minimal. **Flat surfaces (D-212):** no gradients, glows or glass; cards, header and nav are solid `--bg-surface`/`--bg-base`. Gradients survive only where they encode data (legend scales, field markings). **One radius** (`--radius`, 8px) plus `--radius-full` for pills and 50% for circles. **One spacing scale** (`--space-*`, 4px steps plus a 2px hairline); negative margins and `calc()` are the only raw lengths. Dense tables are the product, not a problem — but density needs rhythm: consistent row heights, aligned numerals, breathing room between panels. **Column priority is a design decision:** at constrained widths, what a fan checks daily (record, GB, odds) out-earns what they check monthly (home/away splits). Wide-only columns (`standings-col--wide`) are the pressure valve.

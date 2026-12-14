@@ -520,6 +520,16 @@ function _lgLiveTabLabel(status) {
     return status && status.abstractGameState === 'Final' ? 'Summary' : 'Live';
 }
 
+// The header strip and the browser tab's score (js/gameDay.js).
+function _lgShowGameDay(gamePk, status, ls, away, home) {
+    const st = status.abstractGameState;
+    const m = Scorebug.normalizeMLBGame({
+        gamePk, status, linescore: st === 'Live' ? ls : null,
+        teams: { away: { team: away, score: ls.teams?.away?.runs }, home: { team: home, score: ls.teams?.home?.runs } },
+    });
+    GameDay.show(m);
+}
+
 function _renderPanel(panel, feed, gamePk) {
     const ls       = feed.liveData?.linescore || {};
     const status   = feed.gameData?.status || {};
@@ -547,6 +557,7 @@ function _renderPanel(panel, feed, gamePk) {
     // showMLBLiveGame; this corrects it once real abbreviations are in.
     if (_lgIsPageMode && window.setBreadcrumb) {
         setBreadcrumb('mlb-games', `${away.abbreviation || '???'} @ ${home.abbreviation || '???'}`);
+        _lgShowGameDay(gamePk, status, ls, away, home);
     }
 
     let badgeHtml;

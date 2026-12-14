@@ -744,6 +744,8 @@ setupNavigation();
     });
 })();
 
+if (typeof GameDay !== 'undefined') GameDay.init();
+
 Logger.info('App bootstrap complete', undefined, 'APP');
 
 // Back-to-top button — show after 400px scroll
@@ -791,10 +793,12 @@ function _homeGuestGames() {
     return { nfl: AppState.nflGames, ncaaf: AppState.ncaafGames, ncaab: AppState.ncaabGames, wnba: AppState.wnbaGames, nba: AppState.nbaGames };
 }
 
-async function _updateHomeTicker({ live = false } = {}) {
+// force (a tap on the logo): every sport in season fetches fresh.
+async function _updateHomeTicker({ live = false, force = false } = {}) {
     const ticker = document.getElementById('scoreTicker');
     if (!ticker || typeof Scorebug === 'undefined') return;
-    const freshSports = new Set(live && typeof HomeLive !== 'undefined' ? HomeLive.liveSports(_homeGuestGames()) : []);
+    if (force) ApiCache.invalidate('/schedule');
+    const freshSports = new Set(force ? _homeTabSports().filter(sp => !_homeSportIsOff(sp)) : live && typeof HomeLive !== 'undefined' ? HomeLive.liveSports(_homeGuestGames()) : []);
     const guestFetch = (sport, cacheKey, fetchFn) => freshSports.has(sport)
         ? _homeInflightFetch(cacheKey + ':fresh', () => fetchFn({ fresh: true }))
         : _homeInflightFetch(cacheKey, () => fetchFn());
@@ -878,6 +882,7 @@ async function _updateHomeTicker({ live = false } = {}) {
     // piggyback the sport-picker's live/today counts on it rather than adding
     // a second fetch cycle just for the picker cards.
     if (typeof _renderSportPicker === 'function') _renderSportPicker();
+    if (typeof GameDay !== 'undefined') GameDay.notes();
 
     // _renderHomeHero only refetches a sport when its AppState cache is empty,
     // so before D-173 the hero kept whatever it first loaded all game long
@@ -930,7 +935,7 @@ async function _updateHomeTicker({ live = false } = {}) {
 
     if (entries.length === 0) {
         ticker.classList.add('ticker--idle');
-        ticker.innerHTML = `<div class="ticker__item">No scores right now — check back soon</div>`;
+        ticker.innerHTML = `<div class="ticker__item">Quiet night. No scores on any board right now.</div>`;
         return;
     }
 
@@ -1885,6 +1890,7 @@ async function _renderHomeSportTab(sport, gridEl) {
         const sorted = [...games].sort((a, b) => (b.isLive === true) - (a.isLive === true)).slice(0, 15);
         const slateHigh = GameStrata.slateHigh(games.map(g => cfg.normalize(g)));
         gridEl.innerHTML = sorted.map(g => Scorebug.renderScoreCard(cfg.normalize(g), { strata: true, slateHigh })).join('');
+        if (typeof GameDay !== 'undefined') GameDay.land(gridEl);
         _wireHomeGameCardClicks(gridEl);
     } catch (_) {
         if (gridEl.isConnected && AppState._homeSportTab === sport) {
@@ -1968,6 +1974,7 @@ async function _loadHomeTodayGames(opts = {}) {
         }
 
         gridEl.innerHTML = cards.sort((a, b) => a.tier - b.tier).map(c => c.html).join('');
+        if (typeof GameDay !== 'undefined') { GameDay.land(gridEl); GameDay.tintStars(gridEl); }
 
         _syncHomeScoresLink();
 
@@ -2021,7 +2028,7 @@ async function _loadHomeTodayGames(opts = {}) {
 
     } catch (_) {
         if (gridEl.isConnected) {
-            gridEl.innerHTML = `<p class="home-no-games">Scores unavailable.</p>`;
+            gridEl.innerHTML = `<p class="home-no-games">The scoreboard feed didn't answer. It tries again every 30 seconds.</p>`;
         }
     }
 }
@@ -4597,6 +4604,7 @@ function _applyTheme(theme, opts) {
         logoEl.src = ccLogo || '/assets/icon.svg';
         logoEl.alt = _CC_THEME_ALTS[theme] || 'SportStrata';
     }
+    if (typeof GameDay !== 'undefined') GameDay.tintStars();
     // F9: keep the browser UI tint in sync with the active theme background token.
     const _tc = document.querySelector('meta[name="theme-color"]');
     if (_tc) {

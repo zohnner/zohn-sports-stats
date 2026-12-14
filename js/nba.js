@@ -171,7 +171,7 @@ async function displayNBAScores(opts = {}) {
         if (!cell) return;
         cell.innerHTML = games.length
             ? games.map(_nbaGameCard).join('')
-            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">No games on the board right now — check back on game day.</p></div>`;
+            : `<div class="nfl-offseason" style="grid-column:1/-1"><p class="nfl-offseason-text">Nothing on the NBA board right now. The next slate shows up here on game day.</p></div>`;
         if (typeof updateNBATicker === 'function') updateNBATicker(games);
     } catch (err) {
         Logger.warn('NBA scoreboard failed', err, 'NBA');
