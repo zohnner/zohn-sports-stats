@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T15:40:55.486Z",
+  "ranAt": "2026-12-14T16:41:05.623Z",
   "dryRun": false,
-  "itemCount": 643,
+  "itemCount": 646,
   "watching": 65,
   "health": [
     {
@@ -175,51 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-14",
-      "firedAt": "2026-12-14T15:40:55.486Z",
-      "update": false,
-      "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "JAX",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Jaguars vs. Steelers: How to watch, inactives, injury updates, top storylines - Black and Teal",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T15:15:43.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Jaguars vs. Steelers: How to watch, inactives, injury updates, top storylines - Black and Teal",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZ2RiZ052aXFSMy1ON0J3Qm5XX1EzT0ltRDk1WUt4Z3kxVk0xblNtaDIzU3I0SWNfc3FzWTMyQXVSQ1cxZXNyWlEzN0owUGo2MW5GR3YwVWVZaFdqVTF0eXc0emJiX3U0dzB5VVQ3Y2RNYkFsQjVkQ3pfRGZKdzRmY0ttZFd3ejRQNXFITW9VM2ZwOFdWSTVjVE1YRTJldw?oc=5",
-          "at": "2026-12-14T15:15:43.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "NFL Monday Night Football preview: Steelers try to keep post-Aaron Rodgers momentum going vs. Jaguars",
-          "url": "https://sports.yahoo.com/nfl/article/nfl-monday-night-football-preview-steelers-try-to-keep-post-aaron-rodgers-momentum-going-vs-jaguars-153228598.html",
-          "at": "2026-12-14T15:32:28.000Z"
-        }
-      ],
-      "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
-      ]
-    },
-    {
-      "id": "pittsburgh-steelers|injury|2026-12-14",
-      "firedAt": "2026-12-14T15:40:55.486Z",
+      "id": "pittsburgh-steelers|trade|2026-12-14",
+      "firedAt": "2026-12-14T16:41:05.623Z",
       "update": false,
       "entity": {
         "name": "Pittsburgh Steelers",
@@ -228,35 +185,43 @@
         "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Jaguars vs. Steelers: How to watch, inactives, injury updates, top storylines - Black and Teal",
+      "event": "trade",
+      "headline": "Novig promo code NYPOST: Deposit $10, get $50 in trade credits for Steelers vs. Jaguars - New York Post",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T15:15:43.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-14T16:30:00.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Dan Patrick Show",
+          "title": "Are The Steelers A Better Team With Mason Rudolph Starting?",
+          "url": "https://www.youtube.com/watch?v=kEjHeOtLUzY",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jaguars vs. Steelers: How to watch, inactives, injury updates, top storylines - Black and Teal",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZ2RiZ052aXFSMy1ON0J3Qm5XX1EzT0ltRDk1WUt4Z3kxVk0xblNtaDIzU3I0SWNfc3FzWTMyQXVSQ1cxZXNyWlEzN0owUGo2MW5GR3YwVWVZaFdqVTF0eXc0emJiX3U0dzB5VVQ3Y2RNYkFsQjVkQ3pfRGZKdzRmY0ttZFd3ejRQNXFITW9VM2ZwOFdWSTVjVE1YRTJldw?oc=5",
-          "at": "2026-12-14T15:15:43.000Z"
+          "title": "Novig promo code NYPOST: Deposit $10, get $50 in trade credits for Steelers vs. Jaguars - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQVkNYSVF6c1F5V080bmNIbnZ6QmdIVHNBOXVxX3lQSV9FWkN3V18yMWRNODhYbDVlZmdUWXlDd2NjamtRX1VPdGU4S1RwNUo4S0FSY3puUGlQR0J0c2RYOHVhNER5RGtycWdydXVzNlhOMmFoeVhJd183aldueTg0aUc5Wl81MFNyYi1Fb29COFR1SVBsbVVhTEdxNFdwMzQ0NElITG1TOGZBNm9CRkdQMzBCRV9OOXF2QW1LMEtR?oc=5",
+          "at": "2026-12-14T16:30:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "NFL Monday Night Football preview: Steelers try to keep post-Aaron Rodgers momentum going vs. Jaguars",
-          "url": "https://sports.yahoo.com/nfl/article/nfl-monday-night-football-preview-steelers-try-to-keep-post-aaron-rodgers-momentum-going-vs-jaguars-153228598.html",
-          "at": "2026-12-14T15:32:28.000Z"
+          "family": "shows",
+          "title": "Are The Steelers A Better Team With Mason Rudolph Starting?",
+          "url": "https://www.youtube.com/watch?v=kEjHeOtLUzY",
+          "at": "2026-12-14T16:33:16.000Z"
         }
       ],
       "searchHints": [
         "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers injury",
+        "Pittsburgh Steelers trade",
         "Pittsburgh Steelers locker room"
       ]
     }
