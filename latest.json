@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T02:00:54.584Z",
+  "ranAt": "2026-12-14T06:00:53.972Z",
   "dryRun": false,
-  "itemCount": 646,
+  "itemCount": 592,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -151,82 +151,113 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "luka-doncic|injury|2026-12-13",
-      "firedAt": "2026-12-14T02:00:54.584Z",
+      "id": "green-bay-packers|injury|2026-12-14",
+      "firedAt": "2026-12-14T06:00:53.972Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Green Bay Packers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "GB",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Lakers Announce Bad Luka Doncic Injury News After Brief Hiatus - Heavy.com",
+      "headline": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T01:31:00.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-14T05:39:15.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Lakers Announce Bad Luka Doncic Injury News After Brief Hiatus - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYUhqcHFNbG1BZkR4aGZ4LXg4aEdVUmh1OUg0VVBtRUNpYWtzZEx4RnVNNEJaLUNOajNuNU9RLVVCTHFwT3B6Q3YxSExBVUVGbndRZjgxdnRIUVpweUdwWDQ5bTJsZE1nUFI0SWJTVnhMWWtxLTJ2Q1daOEUwZmk1Y1JMVzFxNnBJY09FLVFROFNCSEVhLUFlbFA3WERoQjg?oc=5",
-          "at": "2026-12-14T01:31:00.000Z"
+          "title": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLTByalRUaEF4a2NPMHh0NzBkZUU3T1pPS1NwSTJiY2p2eUhuRXd1UEMwWGxud1NVT3lReVJCRXJHZkI0SjdZdkFZbW92ZFRvOGhmR244VzFyRWFpblZyc3NSdXlvMWJyWmVVSU5IWjlsV0xJVmxlTF83TUR6c3h3enJZNEFNQ3FpbGQ1SUlCUG5Sd21mMW5IMHB3?oc=5",
+          "at": "2026-12-14T05:39:15.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Luka Doncic ruled out again with calf injury despite Lakers’ long layoff - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPX3diMFJUVlB0X0RBVHV2QWg3QWdISWZ1X3AwZG0tRWxZb0hlRDFIMDZ1UUJJOWJ5SksyYTV6Vno0MFFEc0hZa1YtY3l3QUtRSXVfMnRqckRFMjBremh4UDdyYzc4aWFhTnV5N3VyeEJuLVA0LUVudkczajB2Y3g3Q2FEVXF3LU1SMWpQWXBOOW12X3lLbGtwMnhfdDA0a2wzWHFVYW9NUlY?oc=5",
-          "at": "2026-12-14T01:33:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Luka Doncic ruled out again with calf injury despite Lakers’ long layoff - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQUWxzTy1KZkM3UzloQ09QSHU0QThHakxZeFdCTlVWOGpxbTZyUmNuVUtIbnRNNUFmUzNFUGdTMUZWOEpoWVlYbEtOQWpPQ2tMRFZKR2FFV25ieFRVeDJNQWlJUzJmX2FneWJSdmplTlctelJoT3lOUFNILV80UF9qSWNyRVp1Qk1N?oc=5",
-          "at": "2026-12-14T01:33:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Luka Doncic ruled out again with calf injury despite Lakers’ long layoff",
-          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-ruled-again-calf-013307871.html",
-          "at": "2026-12-14T01:33:07.000Z"
+          "family": "espn",
+          "title": "Packers' Tucker Kraft carted off with knee injury vs. Bills",
+          "url": "https://www.espn.com/nfl/story/_/id/50776745/packers-tucker-kraft-carted-knee-injury-vs-bills",
+          "at": "2026-12-14T05:56:07.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers injury",
+        "Green Bay Packers locker room"
+      ]
+    },
+    {
+      "id": "buffalo-bills|injury|2026-12-14",
+      "firedAt": "2026-12-14T06:00:53.972Z",
+      "update": false,
+      "entity": {
+        "name": "Buffalo Bills",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "BUF",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
+      "sourceFamilies": [
+        "espn",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-14T05:39:15.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Buffalo Bills vs Green Bay Packers Week 14 Injury Review - Banged Up Bills",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPLTByalRUaEF4a2NPMHh0NzBkZUU3T1pPS1NwSTJiY2p2eUhuRXd1UEMwWGxud1NVT3lReVJCRXJHZkI0SjdZdkFZbW92ZFRvOGhmR244VzFyRWFpblZyc3NSdXlvMWJyWmVVSU5IWjlsV0xJVmxlTF83TUR6c3h3enJZNEFNQ3FpbGQ1SUlCUG5Sd21mMW5IMHB3?oc=5",
+          "at": "2026-12-14T05:39:15.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Packers' Tucker Kraft carted off with knee injury vs. Bills",
+          "url": "https://www.espn.com/nfl/story/_/id/50776745/packers-tucker-kraft-carted-knee-injury-vs-bills",
+          "at": "2026-12-14T05:56:07.000Z"
+        }
+      ],
+      "searchHints": [
+        "Buffalo Bills press conference",
+        "Buffalo Bills injury",
+        "Buffalo Bills locker room"
       ]
     }
   ]
