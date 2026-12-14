@@ -155,14 +155,15 @@ export function serializeGame(row, now = Date.now()) {
 
 export async function getWeekPayload(db, league, userId, requested = {}) {
 	const now = Date.now();
-	// NO sync in page requests (free-tier CPU: unzip+parse alone can exceed
-	// the 10ms budget). The cron Worker syncs; pages read stored rows and
-	// report the last sync outcome from pickem_sync_state.
+	// NO sync in page requests (free-tier CPU: unzip+parse alone exceeds
+	// the 10ms budget). GitHub Actions parses and POSTs to the grade
+	// endpoint; pages read stored rows and report the last successful
+	// check from pickem_sync_state.
 	const syncState = await db.prepare(
-		'SELECT last_fetch_at, last_error FROM pickem_sync_state WHERE id = 1',
+		'SELECT last_checked_at, last_fetch_at, last_error FROM pickem_sync_state WHERE id = 1',
 	).first().catch(() => null);
 	const syncError = syncState?.last_error || null;
-	const syncedAt = syncState?.last_fetch_at || null;
+	const syncedAt = syncState?.last_checked_at ?? syncState?.last_fetch_at ?? null;
 
 	// A league plays its own season; ignore any other season requested.
 	const season = league.season;

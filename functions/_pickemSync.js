@@ -1,100 +1,145 @@
-// Server-side NFL sync + idempotent grading for pick'em leagues.
+// Server-side pick'em sync ingest + idempotent grading.
 //
-// Source: nflverse schedules/games.csv.gz, read through functions/_nflverse.js
-// (the same reader /api/nflfp already uses from Cloudflare in production).
-// ESPN refuses requests from Cloudflare (D-176) — the slice-1 ESPN scoreboard
-// sync 403s in production even though it worked from a developer network —
-// and client-supplied spreads/scores are never trusted, so there is no
-// browser fallback. If nflverse is unreachable, stored games and locks keep
-// working and the failure is recorded in pickem_sync_state for the UI.
+// FREE-TIER DESIGN (Zohn's decision, PR #406 2026-12-13; D-248): Cloudflare
+// free tier allows 10ms CPU per run and unzip+parse of nflverse
+// games.csv.gz alone measures 37-100ms, so NOTHING parses on Cloudflare.
+// Parsing happens in GitHub Actions (.github/workflows/pickem-sync.yml,
+// started every 10 minutes by worker/heat-trigger.js — no workflow
+// schedule:, which runs ~8h late on this repo, D-222; no new Worker, so
+// the fifth cron slot stays free). The workflow downloads the file
+// conditionally, parses it, and POSTs a small JSON payload (current + next
+// week, plus recent finals that could still be corrected) to the
+// secret-gated grade endpoint. This module is the receiving end:
 //
-// FREE-TIER BUDGET (Cloudflare free plan; review item 4): D1 allows 100k
-// rows written/day shared with sign-in and page views, 5M rows read/day,
-// 50 queries per run, and 10ms CPU per cron run — unzip+parse of
-// games.csv.gz alone measured 37-100ms warm on a Mac. So:
-//   - NO sync inside page requests. Only the cron Worker and the
-//     secret-gated grade endpoint sync; pages read stored rows.
-//   - Most cron runs skip the download entirely (syncDue below): nothing
-//     near kickoff, awaiting a final, or due a spread freeze means no fetch.
-//   - When a fetch happens it is conditional (ETag/Last-Modified); a 304
-//     skips unzip+parse.
-//   - Writes touch only changed rows (index updates count as writes), so a
-//     no-change run writes 0 rows. The sync-state row is written only when
-//     validators or error state change.
-//   - Grading reads only picks on final games that changed since they were
-//     graded, plus ungraded picks on finals — never every pick.
-//   - db.batch() counts as one query; writes are batched, never looped.
-// The source step (fetchSeasonGames) is separate from the write/grade step
-// (applyGames/gradeFinalGames) so parsing can move to GitHub Actions if
-// cron CPU is still over budget.
+//   - validateSyncPayload: the payload is untrusted input even with the
+//     secret — season, known teams, score/spread ranges, size caps.
+//   - applyGames: diff against stored rows, write only changes. A
+//     no-change run writes 0 rows to the game and pick tables.
+//   - maintainClockState: spread freeze and final status are decided HERE
+//     from stored rows and the clock, never taken from the payload, and run
+//     on EVERY ingest — including an unchanged-file check with no games —
+//     so a 304 can never stall a freeze or a final (review item 2).
+//   - gradeFinalGames: bounded reads (changed/ungraded picks on finals),
+//     self-correcting from stored scores + frozen spreads.
+//
+// Locks never depend on sync: they use the stored kickoff time. Pages only
+// read stored rows; there is no sync in page requests. ESPN is never a
+// source (it refuses Cloudflare, D-176) and client-supplied spreads/scores
+// are never trusted — the only writer is the secret-gated endpoint fed by
+// the Actions workflow.
 import {
-	currentWeekKey, freezeAtMs, gradePick, parseLeagueSettings,
-	parseNflverseGames, spreadDetailsFor,
+	FINAL_AFTER_MS, freezeAtMs, gradePick, isKnownTeam, parseLeagueSettings,
+	spreadDetailsFor, teamName,
 } from './_pickemCore.js';
-import { nflverseSeason, nflverseSeasonGamesConditional } from './_nflverse.js';
+import { nflverseSeason } from './_nflverse.js';
 
-const RECENT_FINAL_MS = 48 * 60 * 60 * 1000;
+const RECENT_FINAL_MS = 10 * 24 * 60 * 60 * 1000;
 const LIVE_WINDOW_BEFORE_MS = 30 * 60 * 1000;
+// last_checked_at is the UI's "last successful check"; writing it on every
+// 10-minute dispatch would spend the shared 100k rows-written/day budget
+// for no information. At most one state write an hour for the timestamp
+// alone (validator/error changes still write immediately).
+const CHECK_WRITE_THROTTLE_MS = 55 * 60 * 1000;
+export const MAX_PAYLOAD_GAMES = 64;
 
-// --- Source step (fetch + parse; the CPU-expensive part) ---
+// --- Payload validation (the endpoint's trust boundary) ---
 
-export async function fetchSeasonGames(season, validators, now = Date.now()) {
-	const result = await nflverseSeasonGamesConditional(season, validators);
-	if (result.notModified) {
-		return { games: null, notModified: true, etag: result.etag, lastModified: result.lastModified };
+const GAME_ID_RE = /^(\d{4})_(\d{2})_([A-Z]{2,3})_([A-Z]{2,3})$/;
+const ROUNDS = ['WC', 'DIV', 'CON', 'SB'];
+
+function validGame(game, season, now) {
+	if (!game || typeof game !== 'object') return 'game_not_object';
+	const id = GAME_ID_RE.exec(String(game.id || ''));
+	if (!id || Number(id[1]) !== season) return 'invalid_game_id';
+	if (game.espnId != null && !/^\d{1,12}$/.test(String(game.espnId))) return 'invalid_espn_id';
+	if (game.seasonType !== 2 && game.seasonType !== 3) return 'invalid_season_type';
+	if (!Number.isInteger(game.week) || game.week < 1 || game.week > 25) return 'invalid_week';
+	const round = game.round ?? null;
+	if (game.seasonType === 3 ? !ROUNDS.includes(round) : round !== null) return 'invalid_round';
+	if (!isKnownTeam(game.homeTeam) || !isKnownTeam(game.awayTeam)
+		|| game.homeTeam === game.awayTeam) return 'invalid_teams';
+	// Kickoff inside the season window (Aug 1 of the season year to
+	// Mar 15 of the next, UTC — generous around every real kickoff).
+	if (!Number.isInteger(game.kickoffAt)
+		|| game.kickoffAt < Date.UTC(season, 7, 1)
+		|| game.kickoffAt > Date.UTC(season + 1, 2, 15)) return 'invalid_kickoff';
+	if (game.spreadHome != null
+		&& (!Number.isFinite(game.spreadHome) || Math.abs(game.spreadHome) > 40
+			|| !Number.isInteger(game.spreadHome * 2))) return 'invalid_spread';
+	const scoreOk = (v) => v == null || (Number.isInteger(v) && v >= 0 && v <= 99);
+	if (!scoreOk(game.homeScore) || !scoreOk(game.awayScore)
+		|| (game.homeScore == null) !== (game.awayScore == null)) return 'invalid_scores';
+	if (game.homeScore != null && game.kickoffAt > now) return 'scores_before_kickoff';
+	return null;
+}
+
+// Returns { ok: true, season, games, etag, lastModified, unchanged, error }
+// or { ok: false, error }. `error` payloads let the workflow record a
+// download/parse failure so the UI can show it instead of going silently
+// stale; they carry no games.
+export function validateSyncPayload(body, now = Date.now()) {
+	if (!body || typeof body !== 'object' || Array.isArray(body)) {
+		return { ok: false, error: 'body_not_object' };
+	}
+	const season = body.season;
+	if (!Number.isInteger(season) || Math.abs(season - nflverseSeason(new Date(now))) > 1) {
+		return { ok: false, error: 'invalid_season' };
+	}
+	const validator = (v) => (v == null ? null
+		: typeof v === 'string' && v.length <= 200 ? v : undefined);
+	const etag = validator(body.etag);
+	const lastModified = validator(body.lastModified);
+	if (etag === undefined || lastModified === undefined) {
+		return { ok: false, error: 'invalid_validators' };
+	}
+	if (body.error != null) {
+		if (typeof body.error !== 'string' || !body.error || body.error.length > 300) {
+			return { ok: false, error: 'invalid_error' };
+		}
+		return { ok: true, season, games: [], etag, lastModified, unchanged: true, error: body.error };
+	}
+	const games = body.games ?? [];
+	if (!Array.isArray(games) || games.length > MAX_PAYLOAD_GAMES) {
+		return { ok: false, error: 'invalid_games' };
+	}
+	const seen = new Set();
+	for (const game of games) {
+		const problem = validGame(game, season, now);
+		if (problem) return { ok: false, error: problem };
+		if (seen.has(game.id)) return { ok: false, error: 'duplicate_game' };
+		seen.add(game.id);
 	}
 	return {
-		games: parseNflverseGames(result.rows, now),
-		notModified: false,
-		etag: result.etag,
-		lastModified: result.lastModified,
+		ok: true,
+		season,
+		games,
+		etag,
+		lastModified,
+		unchanged: body.unchanged === true,
+		error: null,
 	};
 }
 
-// --- Skip logic (pure; decides whether a cron run fetches at all) ---
-
-// summary: { storedCount, games: [{status, kickoffAt, seasonType, round,
-// spreadFrozenAt, freezeAt}], regComplete, playoffCount }
-export function syncDue(summary, now = Date.now()) {
-	if (!summary || summary.storedCount === 0) return { due: true, reason: 'empty' };
-	for (const game of summary.games || []) {
-		// Spread freeze due: line must lock in from the first sync at/after
-		// the freeze time, before kickoff.
-		if (game.spreadFrozenAt == null && game.freezeAt != null
-			&& game.freezeAt <= now && now < game.kickoffAt) {
-			return { due: true, reason: 'freeze_due' };
-		}
-		// Live window / awaiting a final score.
-		if (game.status !== 'final'
-			&& game.kickoffAt - LIVE_WINDOW_BEFORE_MS <= now
-			&& now <= game.kickoffAt + RECENT_FINAL_MS) {
-			return { due: true, reason: 'live_window' };
-		}
-	}
-	const date = new Date(now);
-	// Playoff-matchup discovery: regular season done, bracket incomplete.
-	// Clock-throttled to once an hour so no state write is needed to pace it.
-	if (summary.regComplete && summary.playoffCount < 13 && date.getUTCMinutes() < 5) {
-		return { due: true, reason: 'playoff_discovery' };
-	}
-	// Daily schedule refresh (flexed kickoffs, provisional lines, new rows):
-	// 17:00 UTC = noon ET, the freeze hour. One parse a day worst case.
-	if (date.getUTCHours() === 17 && date.getUTCMinutes() < 5) {
-		return { due: true, reason: 'daily_refresh' };
-	}
-	return { due: false, reason: 'nothing_due' };
+// Status is derived on the server from scores + kickoff + clock; a payload
+// status field is ignored even if present.
+function deriveStatus(game, now) {
+	const hasScores = game.homeScore != null && game.awayScore != null;
+	if (hasScores && now >= game.kickoffAt + FINAL_AFTER_MS) return 'final';
+	if (hasScores || now >= game.kickoffAt) return 'live';
+	return 'scheduled';
 }
 
 // --- Write step (diff + batched upserts of changed rows only) ---
 
-function mergeGameRow(stored, incoming, now) {
+function mergeGameRow(stored, incoming, season, now) {
 	// Returns the full row to store, or null when nothing changed.
-	const freezeAt = incoming.freezeAt ?? freezeAtMs(incoming.kickoffAt);
+	const freezeAt = freezeAtMs(incoming.kickoffAt);
 	// Wednesday-noon ET freeze: provisional line moves until the freeze,
-	// then the first sync at/after it locks the line forever. If sync was
-	// down through kickoff, the last provisional stored before kickoff
+	// then the first ingest at/after it locks the line forever. If ingest
+	// was down through kickoff, the last provisional stored before kickoff
 	// freezes retroactively (it was knowable and pickable); a line first
-	// seen after kickoff is never adopted.
+	// seen after kickoff is never adopted. A stored frozen line is NEVER
+	// cleared or moved, whatever the payload says (review item 1).
 	let spreadHome;
 	let spreadFrozenAt;
 	if (stored?.spread_frozen_at != null) {
@@ -113,51 +158,51 @@ function mergeGameRow(stored, incoming, now) {
 		spreadHome = incoming.spreadHome ?? stored?.spread_home ?? null;
 		spreadFrozenAt = null;
 	}
+	const status = deriveStatus(incoming, now);
 	const merged = {
 		id: incoming.id,
-		espn_id: incoming.espnId ?? stored?.espn_id ?? null,
-		season: incoming.season,
+		espn_id: incoming.espnId != null ? String(incoming.espnId) : stored?.espn_id ?? null,
+		season,
 		season_type: incoming.seasonType,
 		week: incoming.week,
-		round: incoming.round,
+		round: incoming.round ?? null,
 		home_team: incoming.homeTeam,
 		away_team: incoming.awayTeam,
-		home_name: incoming.homeName,
-		away_name: incoming.awayName,
+		home_name: teamName(incoming.homeTeam),
+		away_name: teamName(incoming.awayTeam),
 		kickoff_at: incoming.kickoffAt,
 		spread_home: spreadHome,
 		spread_details: spreadDetailsFor(spreadHome, incoming.homeTeam, incoming.awayTeam),
 		freeze_at: stored?.spread_frozen_at != null ? stored.freeze_at : freezeAt,
 		spread_frozen_at: spreadFrozenAt,
 		// Scores: a later non-null score replaces the stored one (nflverse
-		// corrections self-correct on the next grade run), but a blank score
+		// corrections self-correct on the next grade), but a blank score
 		// never erases a known one, and a final game never regresses.
 		home_score: incoming.homeScore ?? stored?.home_score ?? null,
 		away_score: incoming.awayScore ?? stored?.away_score ?? null,
-		status: stored?.status === 'final' && incoming.status !== 'final'
-			? 'final'
-			: incoming.status,
+		status: stored?.status === 'final' && status !== 'final' ? 'final' : status,
 	};
 	if (!stored) return merged;
 	const changed = Object.entries(merged).some(([key, value]) => stored[key] !== value);
 	return changed ? merged : null;
 }
 
-// Applies parsed games to stored rows. Only games that could have changed
-// are read: non-finals and finals from the last 48h (score corrections).
-// Older finals are immutable. Returns rows read/written for budget checks.
+// Applies validated payload games. Stored rows are loaded by payload id, so
+// an old final in the payload always merges against its stored row — the
+// round-2 bug loaded only non-finals/recent finals and, once none were
+// left, treated every game as new and wiped frozen spreads (item 1). The
+// upsert additionally refuses in SQL to clear a frozen spread, so no caller
+// bug can erase one. Returns rows read/written for budget checks.
 export async function applyGames(db, games, { season, now = Date.now() } = {}) {
-	const { results: storedRows } = await db.prepare(`
-		SELECT * FROM pickem_games
-		WHERE season = ? AND (status != 'final' OR kickoff_at >= ?)
-	`).bind(season, now - RECENT_FINAL_MS).all();
+	if (!games?.length) return { gamesRead: 0, gamesWritten: 0 };
+	const placeholders = games.map(() => '?').join(',');
+	const { results: storedRows } = await db.prepare(
+		`SELECT * FROM pickem_games WHERE id IN (${placeholders})`,
+	).bind(...games.map((game) => game.id)).all();
 	const storedById = new Map((storedRows || []).map((row) => [row.id, row]));
-	const relevant = (games || []).filter((game) => storedById.has(game.id)
-		|| game.kickoffAt >= now - RECENT_FINAL_MS
-		|| storedRows.length === 0);
 	const statements = [];
-	for (const game of relevant) {
-		const merged = mergeGameRow(storedById.get(game.id), game, now);
+	for (const game of games) {
+		const merged = mergeGameRow(storedById.get(game.id), game, season, now);
 		if (!merged) continue;
 		statements.push(db.prepare(`
 			INSERT INTO pickem_games (
@@ -177,13 +222,17 @@ export async function applyGames(db, games, { season, now = Date.now() } = {}) {
 				home_name = excluded.home_name,
 				away_name = excluded.away_name,
 				kickoff_at = excluded.kickoff_at,
-				spread_home = excluded.spread_home,
-				spread_details = excluded.spread_details,
-				freeze_at = excluded.freeze_at,
-				spread_frozen_at = excluded.spread_frozen_at,
-				home_score = excluded.home_score,
-				away_score = excluded.away_score,
-				status = excluded.status,
+				spread_home = CASE WHEN pickem_games.spread_frozen_at IS NOT NULL
+					THEN pickem_games.spread_home ELSE excluded.spread_home END,
+				spread_details = CASE WHEN pickem_games.spread_frozen_at IS NOT NULL
+					THEN pickem_games.spread_details ELSE excluded.spread_details END,
+				freeze_at = CASE WHEN pickem_games.spread_frozen_at IS NOT NULL
+					THEN pickem_games.freeze_at ELSE excluded.freeze_at END,
+				spread_frozen_at = COALESCE(pickem_games.spread_frozen_at, excluded.spread_frozen_at),
+				home_score = COALESCE(excluded.home_score, pickem_games.home_score),
+				away_score = COALESCE(excluded.away_score, pickem_games.away_score),
+				status = CASE WHEN pickem_games.status = 'final'
+					THEN 'final' ELSE excluded.status END,
 				source = 'nflverse',
 				synced_at = excluded.synced_at
 		`).bind(
@@ -198,6 +247,59 @@ export async function applyGames(db, games, { season, now = Date.now() } = {}) {
 		await db.batch(statements.slice(i, i + 50));
 	}
 	return { gamesRead: (storedRows || []).length, gamesWritten: statements.length };
+}
+
+// Clock-driven transitions from stored rows (review item 2): freeze a
+// provisional line once its freeze time passes (retroactively at kickoff if
+// ingest was down), mark scored games final once FINAL_AFTER_MS passes, and
+// mark kicked-off games live. Runs on every ingest, changed file or not, so
+// an unchanged source can never stall a freeze or a final — the Super Bowl
+// most of all, since no later game forces a file change. Bounded read:
+// only rows a transition could apply to.
+export async function maintainClockState(db, season, now = Date.now()) {
+	const { results: rows } = await db.prepare(`
+		SELECT id, kickoff_at, spread_home, spread_frozen_at, freeze_at,
+		       home_score, away_score, status
+		FROM pickem_games
+		WHERE sport = 'nfl' AND season = ? AND (
+			(spread_frozen_at IS NULL AND spread_home IS NOT NULL AND freeze_at <= ?)
+			OR (status != 'final' AND kickoff_at <= ?)
+		)
+	`).bind(season, now, now).all();
+	const statements = [];
+	let frozen = 0;
+	let finalized = 0;
+	for (const row of rows || []) {
+		let spreadFrozenAt = row.spread_frozen_at;
+		if (spreadFrozenAt == null && row.spread_home != null
+			&& row.freeze_at != null && row.freeze_at <= now) {
+			// Before kickoff the freeze stamps now; after kickoff it stamps
+			// kickoff (the last provisional line was the pickable one).
+			spreadFrozenAt = now < row.kickoff_at ? now : row.kickoff_at;
+			frozen += 1;
+		}
+		let status = row.status;
+		if (status !== 'final' && now >= row.kickoff_at) {
+			status = row.home_score != null && row.away_score != null
+				&& now >= row.kickoff_at + FINAL_AFTER_MS ? 'final' : 'live';
+			if (status === 'final') finalized += 1;
+		}
+		if (spreadFrozenAt === row.spread_frozen_at && status === row.status) continue;
+		statements.push(db.prepare(`
+			UPDATE pickem_games
+			SET spread_frozen_at = ?, status = ?, synced_at = ?
+			WHERE id = ?
+		`).bind(spreadFrozenAt, status, now, row.id));
+	}
+	for (let i = 0; i < statements.length; i += 50) {
+		await db.batch(statements.slice(i, i + 50));
+	}
+	return {
+		gamesRead: (rows || []).length,
+		gamesWritten: statements.length,
+		frozen,
+		finalized,
+	};
 }
 
 // Grades picks on final games that changed since they were graded, plus
@@ -278,125 +380,132 @@ export async function gradeFinalGames(db, now = Date.now()) {
 	};
 }
 
-async function readSyncSummary(db, season, now) {
-	const state = await db.prepare('SELECT * FROM pickem_sync_state WHERE id = 1').first();
-	// Only games that could make a sync due: live window or freeze due.
-	// Future scheduled games beyond that cannot change the decision, so
-	// they are not read on every cron run.
-	const { results: games } = await db.prepare(`
-		SELECT status, kickoff_at, season_type, round, spread_frozen_at, freeze_at FROM pickem_games
-		WHERE sport = 'nfl' AND season = ? AND status != 'final'
-		  AND (kickoff_at <= ? OR (spread_frozen_at IS NULL AND freeze_at <= ?))
-	`).bind(season, now + LIVE_WINDOW_BEFORE_MS, now).all();
+// --- Sync state + due summary (the workflow's GET) ---
+
+async function readState(db) {
+	return db.prepare('SELECT * FROM pickem_sync_state WHERE id = 1').first();
+}
+
+// What the Actions workflow needs before it downloads: the season, the
+// stored conditional-fetch validators, and whether clock work is due even
+// if the source file is unchanged (freeze, pending final, retry after an
+// error, or a stale last-checked timestamp). Bounded reads only.
+export async function getSyncStatus(db, now = Date.now()) {
+	const season = nflverseSeason(new Date(now));
+	const state = await readState(db);
+	const sameSeason = state?.season === season;
+	const { results: dueRows } = await db.prepare(`
+		SELECT status, kickoff_at, spread_home, spread_frozen_at, freeze_at
+		FROM pickem_games
+		WHERE sport = 'nfl' AND season = ? AND (
+			(spread_frozen_at IS NULL AND spread_home IS NOT NULL AND freeze_at <= ? AND kickoff_at > ?)
+			OR (status != 'final' AND kickoff_at <= ? AND kickoff_at >= ?)
+			OR (status = 'scheduled' AND kickoff_at <= ?)
+		)
+	`).bind(season, now, now, now, now - RECENT_FINAL_MS, now + LIVE_WINDOW_BEFORE_MS).all();
 	const counts = await db.prepare(`
-		SELECT COUNT(*) AS total,
-		       SUM(CASE WHEN season_type = 2 AND status != 'final' THEN 1 ELSE 0 END) AS reg_open,
-		       SUM(CASE WHEN season_type = 3 THEN 1 ELSE 0 END) AS playoff_count
-		FROM pickem_games WHERE sport = 'nfl' AND season = ?
+		SELECT COUNT(*) AS total FROM pickem_games WHERE sport = 'nfl' AND season = ?
 	`).bind(season).first();
+	const reasons = [];
+	if (Number(counts?.total || 0) === 0) reasons.push('empty');
+	for (const row of dueRows || []) {
+		if (row.spread_frozen_at == null && row.spread_home != null
+			&& row.freeze_at != null && row.freeze_at <= now && row.kickoff_at > now
+			&& !reasons.includes('freeze_due')) reasons.push('freeze_due');
+		if (row.status !== 'final' && row.kickoff_at <= now
+			&& !reasons.includes('pending_final')) reasons.push('pending_final');
+		if (row.status === 'scheduled' && row.kickoff_at > now
+			&& row.kickoff_at <= now + LIVE_WINDOW_BEFORE_MS
+			&& !reasons.includes('live_window')) reasons.push('live_window');
+	}
+	if (state?.last_error) reasons.push('retry');
+	const lastCheckedAt = sameSeason ? state?.last_checked_at ?? null : null;
+	if (lastCheckedAt == null || now - lastCheckedAt >= CHECK_WRITE_THROTTLE_MS) {
+		reasons.push('stale_check');
+	}
 	return {
-		state,
-		summary: {
-			storedCount: Number(counts?.total || 0),
-			games: (games || []).map((row) => ({
-				status: row.status,
-				kickoffAt: row.kickoff_at,
-				seasonType: row.season_type,
-				round: row.round,
-				spreadFrozenAt: row.spread_frozen_at,
-				freezeAt: row.freeze_at,
-			})),
-			regComplete: Number(counts?.total || 0) > 0 && Number(counts?.reg_open || 0) === 0,
-			playoffCount: Number(counts?.playoff_count || 0),
-		},
-		gamesRead: (games || []).length,
+		season,
+		etag: sameSeason ? state?.etag ?? null : null,
+		lastModified: sameSeason ? state?.last_modified ?? null : null,
+		lastCheckedAt,
+		lastError: state?.last_error ?? null,
+		due: reasons.length > 0,
+		dueReasons: reasons,
+		serverNow: now,
 	};
 }
 
-async function writeSyncState(db, previous, next) {
-	// Zero-write rule: only touch the row when validators or error state
-	// actually change. last_fetch_at rides along on those writes only.
+async function writeSyncState(db, previous, next, now) {
+	// Infrequent-write rule: touch the row only when validators, season or
+	// error state change, or the last-checked timestamp is an hour stale.
 	const changed = !previous
 		|| previous.season !== next.season
 		|| previous.etag !== next.etag
 		|| previous.last_modified !== next.lastModified
-		|| previous.last_error !== next.lastError;
+		|| previous.last_error !== next.lastError
+		|| previous.last_checked_at == null
+		|| now - previous.last_checked_at >= CHECK_WRITE_THROTTLE_MS;
 	if (!changed) return 0;
 	await db.prepare(`
-		INSERT INTO pickem_sync_state (id, season, etag, last_modified, last_fetch_at, last_error, last_error_at)
-		VALUES (1, ?, ?, ?, ?, ?, ?)
+		INSERT INTO pickem_sync_state
+			(id, season, etag, last_modified, last_fetch_at, last_checked_at, last_error, last_error_at)
+		VALUES (1, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT(id) DO UPDATE SET
 			season = excluded.season,
 			etag = excluded.etag,
 			last_modified = excluded.last_modified,
 			last_fetch_at = excluded.last_fetch_at,
+			last_checked_at = excluded.last_checked_at,
 			last_error = excluded.last_error,
 			last_error_at = excluded.last_error_at
 	`).bind(
-		next.season, next.etag, next.lastModified, next.lastFetchAt,
-		next.lastError, next.lastError ? next.lastFetchAt : null,
+		next.season, next.etag, next.lastModified, next.lastFetchAt, now,
+		next.lastError, next.lastError ? now : null,
 	).run();
 	return 1;
 }
 
-// One cron/operator run: maybe fetch (skip logic + conditional), apply
-// changed rows, grade bounded picks. `force` is for the operator endpoint.
-// Throws only on fetch failure after recording it; grading of stored finals
-// still runs first in that case via the caller's fallback.
-export async function syncAndGrade(db, options = {}) {
-	const now = options.now || Date.now();
-	const season = Number.isInteger(options.season) ? options.season : nflverseSeason(new Date(now));
-	const { state, summary, gamesRead } = await readSyncSummary(db, season, now);
-	const decision = options.force ? { due: true, reason: 'forced' } : syncDue(summary, now);
-	let fetched = false;
-	let notModified = false;
-	let gamesWritten = 0;
-	let stateWritten = 0;
-	let currentWeek = null;
-	if (decision.due) {
-		let result;
-		try {
-			result = await fetchSeasonGames(season, {
-				etag: state?.season === season ? state.etag : null,
-				lastModified: state?.season === season ? state.last_modified : null,
-			}, now);
-		} catch (error) {
-			await writeSyncState(db, state, {
-				season,
-				etag: state?.etag ?? null,
-				lastModified: state?.last_modified ?? null,
-				lastFetchAt: now,
-				lastError: String(error?.message || error),
-			});
-			throw error;
-		}
-		fetched = true;
-		notModified = result.notModified;
-		if (!result.notModified) {
-			const applied = await applyGames(db, result.games, { season, now });
-			gamesWritten = applied.gamesWritten;
-			currentWeek = currentWeekKey(result.games, now);
-		}
-		stateWritten = await writeSyncState(db, state, {
-			season,
-			etag: result.etag,
-			lastModified: result.lastModified,
-			lastFetchAt: now,
-			lastError: null,
-		});
+// One ingest: apply payload games (if any), run clock maintenance and
+// grading from stored rows regardless, record the check. An unchanged-file
+// payload carries no games and still freezes/finals/grades (item 2). An
+// error payload only records the failure. Returns row counts for the
+// free-tier budget report.
+export async function ingestSyncPayload(db, payload, now = Date.now()) {
+	const state = await readState(db);
+	if (payload.error) {
+		const stateWritten = await writeSyncState(db, state, {
+			season: payload.season,
+			etag: state?.season === payload.season ? state.etag : payload.etag,
+			lastModified: state?.season === payload.season ? state.last_modified : payload.lastModified,
+			lastFetchAt: state?.last_fetch_at ?? null,
+			lastError: payload.error,
+		}, now);
+		return {
+			season: payload.season, error: payload.error,
+			rowsRead: 1, rowsWritten: stateWritten, stateWritten,
+		};
 	}
+	const applied = await applyGames(db, payload.games, { season: payload.season, now });
+	const maintenance = await maintainClockState(db, payload.season, now);
 	const grading = await gradeFinalGames(db, now);
+	const stateWritten = await writeSyncState(db, state, {
+		season: payload.season,
+		etag: payload.etag ?? (state?.season === payload.season ? state.etag : null),
+		lastModified: payload.lastModified
+			?? (state?.season === payload.season ? state.last_modified : null),
+		lastFetchAt: payload.unchanged ? state?.last_fetch_at ?? null : now,
+		lastError: null,
+	}, now);
 	return {
-		season,
-		skipped: !decision.due,
-		reason: decision.reason,
-		fetched,
-		notModified,
-		gamesRead,
-		gamesWritten,
-		stateWritten,
-		rowsWritten: gamesWritten + stateWritten + grading.picksWritten + grading.gamesStamped,
-		currentWeek,
+		season: payload.season,
+		unchanged: payload.unchanged,
+		gamesReceived: payload.games.length,
+		gamesWritten: applied.gamesWritten,
+		maintenance,
 		grading,
+		stateWritten,
+		rowsRead: 1 + applied.gamesRead + maintenance.gamesRead + grading.picksRead,
+		rowsWritten: applied.gamesWritten + maintenance.gamesWritten
+			+ grading.picksWritten + grading.gamesStamped + stateWritten,
 	};
 }

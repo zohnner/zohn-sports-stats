@@ -74,7 +74,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `js/news.js` | Shared News view + Stories fetch/render; `NEWS_SPORTS` must match `functions/api/news.js` `LEAGUES` |
 | `js/newsletter.js` + `functions/api/newsletter.js` | Weekly email signup, double opt-in; links never act on GET (D-214). Tests: `tests/newsletter` |
 | `js/auth.js` + `css/auth.css` | Accounts + the one follow system: `AuthState.follows`, `toggleFollow`, `renderFollowStar` |
-| `js/pickemLeagues.js` + `functions/api/leagues/` | Private NFL pick'em leagues (additive, account-only); nflverse sync (D-248), frozen spread, server kickoff locks, audit log; grading in `functions/_pickemSync.js` + `worker/pickem-grade.js`. Tests: `tests/pickemLeagues` |
+| `js/pickemLeagues.js` + `functions/api/leagues/` | Private NFL pick'em leagues (additive, account-only); nflverse sync parsed in GitHub Actions (D-248 free tier; `tools/pickem-sync.mjs` POSTs to secret-gated `functions/api/leagues/grade.js`, dispatched by `worker/heat-trigger.js`), frozen spread, server kickoff locks, audit log; ingest/grading in `functions/_pickemSync.js`. Tests: `tests/pickemLeagues`, `pickemRoutes`, `pickemClient` |
 | `js/visitBeacon.js` | Page-view payload helpers (D-183/D-237). Tests: `tests/visitBeacon` |
 | `js/clips.js` | "Latest videos" rail, mirrors `tools/videos/rail.cjs`. Tests: `tests/videoRail` |
 | `functions/api/mlb.js` | D1 edge cache proxy for statsapi + Savant |

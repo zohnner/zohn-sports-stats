@@ -16,11 +16,13 @@ const ROOT = path.join(__dirname, '..');
 let api;
 let sync;
 let core;
+let pickemSyncTool;
 
 test.before(async () => {
 	api = await import(pathToFileURL(path.join(ROOT, 'functions', '_pickemApi.js')).href);
 	sync = await import(pathToFileURL(path.join(ROOT, 'functions', '_pickemSync.js')).href);
 	core = await import(pathToFileURL(path.join(ROOT, 'functions', '_pickemCore.js')).href);
+	pickemSyncTool = await import(pathToFileURL(path.join(ROOT, 'tools', 'pickem-sync.mjs')).href);
 });
 
 // Minimal D1 surface the pick'em code uses: prepare/bind/all/first/run/batch.
@@ -310,22 +312,108 @@ test('item 4: no-change apply + grade write zero rows; grading reads bounded', a
 	assert.equal(row.result, 'loss');
 });
 
-test('item 4: syncDue skips quiet runs, wakes for live/freeze/discovery', () => {
-	const now = Date.UTC(2026, 11, 15, 12, 30); // Tue 12:30 UTC
-	const base = { storedCount: 272, games: [], regComplete: false, playoffCount: 0 };
-	assert.equal(sync.syncDue(base, now).due, false);
-	assert.equal(sync.syncDue({ ...base, storedCount: 0 }, now).reason, 'empty');
-	const live = { status: 'scheduled', kickoffAt: now + 10 * 60e3, seasonType: 2 };
-	assert.equal(sync.syncDue({ ...base, games: [live] }, now).reason, 'live_window');
-	const freeze = {
-		status: 'scheduled', kickoffAt: now + 4 * 86400e3, seasonType: 3,
-		spreadFrozenAt: null, freezeAt: now - 60e3,
+test('item 3: payload validation is the trust boundary', async () => {
+	const now = Date.UTC(2026, 11, 13, 18, 0);
+	const game = {
+		id: '2026_15_BUF_KC', espnId: '401', seasonType: 2, week: 15, round: null,
+		homeTeam: 'KC', awayTeam: 'BUF', kickoffAt: Date.UTC(2026, 11, 20, 18, 0),
+		spreadHome: -3, homeScore: null, awayScore: null,
 	};
-	assert.equal(sync.syncDue({ ...base, games: [freeze] }, now).reason, 'freeze_due');
-	const discovery = { ...base, regComplete: true, playoffCount: 6 };
-	assert.equal(sync.syncDue(discovery, Date.UTC(2027, 0, 5, 12, 2)).reason, 'playoff_discovery');
-	assert.equal(sync.syncDue(discovery, Date.UTC(2027, 0, 5, 12, 30)).due, false);
-	assert.equal(sync.syncDue(base, Date.UTC(2026, 11, 15, 17, 2)).reason, 'daily_refresh');
+	assert.equal(sync.validateSyncPayload({ season: 2026, games: [game] }, now).ok, true);
+	const bad = [
+		[{ season: 2030, games: [] }, 'invalid_season'],
+		[{ season: 2026, games: [{ ...game, homeTeam: 'XXX' }] }, 'invalid_teams'],
+		[{ season: 2026, games: [{ ...game, spreadHome: -3.25 }] }, 'invalid_spread'],
+		[{ season: 2026, games: [{ ...game, spreadHome: -60 }] }, 'invalid_spread'],
+		[{ season: 2026, games: [{ ...game, homeScore: 27 }] }, 'invalid_scores'],
+		[{ season: 2026, games: [{ ...game, homeScore: 27, awayScore: 20 }] }, 'scores_before_kickoff'],
+		[{ season: 2026, games: [game, game] }, 'duplicate_game'],
+		[{ season: 2026, games: [{ ...game, id: '2025_15_BUF_KC' }] }, 'invalid_game_id'],
+		[{ season: 2026, games: Array(65).fill(game) }, 'invalid_games'],
+		[{ season: 2026, games: [{ ...game, seasonType: 3 }] }, 'invalid_round'],
+	];
+	for (const [body, error] of bad) {
+		assert.equal(sync.validateSyncPayload(body, now).error, error, error);
+	}
+	// A payload status field is ignored; status derives server-side.
+	const payload = sync.validateSyncPayload(
+		{ season: 2026, games: [{ ...game, status: 'final' }] }, now);
+	const db = makeDb();
+	await sync.ingestSyncPayload(db, payload, now);
+	assert.equal(db._sqlite.prepare('SELECT status FROM pickem_games').get().status, 'scheduled');
+});
+
+test('item 3: ingest writes only changes; no-change run writes 0 game/pick rows', async () => {
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const kickoff = Date.UTC(2026, 11, 13, 18, 0);
+	const game = {
+		id: '2026_15_BUF_KC', espnId: null, seasonType: 2, week: 15, round: null,
+		homeTeam: 'KC', awayTeam: 'BUF', kickoffAt: kickoff,
+		spreadHome: -3, homeScore: null, awayScore: null,
+	};
+	// Freeze-time ingest (Wed noon ET Dec 9 17:00Z is before this Sunday
+	// kickoff's freeze; use the freeze instant itself).
+	const freezeNow = core.freezeAtMs(kickoff);
+	const first = await sync.ingestSyncPayload(db,
+		sync.validateSyncPayload({ season: 2026, games: [game], etag: 'e1' }, freezeNow), freezeNow);
+	assert.equal(first.gamesWritten, 1);
+	seedPick(db, 'league1', 'ann', '2026_15_BUF_KC', 'home', 10, null, null);
+	const finalNow = kickoff + 5 * 3600e3;
+	const graded = await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'e2',
+		games: [{ ...game, homeScore: 27, awayScore: 20 }],
+	}, finalNow), finalNow);
+	assert.equal(graded.grading.picksWritten, 1);
+	// No-change run, same payload again 30 minutes later: 0 rows written
+	// total (state write throttled inside the hour, maintenance settled).
+	db._stats.rowsWritten = 0;
+	const again = await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'e2',
+		games: [{ ...game, homeScore: 27, awayScore: 20 }],
+	}, finalNow + 1800e3), finalNow + 1800e3);
+	assert.equal(again.gamesWritten, 0);
+	assert.equal(again.grading.picksWritten, 0);
+	assert.equal(db._stats.rowsWritten, 0);
+	// Unchanged-file check with no games: also zero writes inside the hour.
+	const check = await sync.ingestSyncPayload(db, sync.validateSyncPayload(
+		{ season: 2026, games: [], unchanged: true, etag: 'e2' }, finalNow + 1900e3), finalNow + 1900e3);
+	assert.equal(check.rowsWritten, 0);
+});
+
+test('item 3: sync status reports validators and due clock work', async () => {
+	const db = makeDb();
+	const now = Date.UTC(2026, 11, 15, 12, 0);
+	const empty = await sync.getSyncStatus(db, now);
+	assert.equal(empty.season, 2026);
+	assert.ok(empty.dueReasons.includes('empty'));
+	assert.ok(empty.dueReasons.includes('stale_check'));
+	seedGame(db, {
+		id: 'g1', kickoffAt: now + 4 * 86400e3, spreadFrozenAt: null,
+		freezeAt: now - 60e3, spreadHome: -3,
+	});
+	const due = await sync.getSyncStatus(db, now);
+	assert.ok(due.dueReasons.includes('freeze_due'));
+});
+
+test('item 3: payload selection is current + next week plus recent finals', async () => {
+	const now = Date.UTC(2027, 0, 16, 18, 0); // Wild Card Saturday, before kickoff
+	const mk = (id, seasonType, week, round, kickoffAt) => ({
+		id, espnId: null, seasonType, week, round, homeTeam: 'KC', awayTeam: 'BUF',
+		kickoffAt, spreadHome: -3, homeScore: null, awayScore: null,
+	});
+	const games = [
+		mk('reg18', 2, 18, null, Date.UTC(2027, 0, 10, 18)),
+		mk('wc', 3, 19, 'WC', Date.UTC(2027, 0, 16, 21)),
+		mk('div', 3, 20, 'DIV', Date.UTC(2027, 0, 23, 21)),
+		mk('con', 3, 21, 'CON', Date.UTC(2027, 0, 31, 20)),
+		mk('sb', 3, 22, 'SB', Date.UTC(2027, 1, 14, 23)),
+	];
+	const selected = pickemSyncTool.selectPayloadGames(games, now).map((g) => g.id);
+	// WC (current) + DIV (next); reg18 is a recent final inside 10 days.
+	assert.deepEqual(selected.sort(), ['div', 'reg18', 'wc']);
 });
 
 test('freeze: Wednesday noon ET, early-kickoff fallback, DST both sides', () => {

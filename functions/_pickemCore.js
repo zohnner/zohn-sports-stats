@@ -60,6 +60,7 @@ const TEAM_NAMES = {
 	TEN: 'Tennessee Titans', WSH: 'Washington Commanders',
 };
 export const teamName = (abbr) => TEAM_NAMES[abbr] || abbr;
+export const isKnownTeam = (abbr) => Object.hasOwn(TEAM_NAMES, abbr);
 
 // gameday/gametime in games.csv are US Eastern wall-clock. Kickoff locks are
 // stored as UTC epoch ms, so convert with the America/New_York offset in

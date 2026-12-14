@@ -107,16 +107,19 @@ CREATE TABLE IF NOT EXISTS pick_audit (
     at         INTEGER NOT NULL
 );
 
--- One row: conditional-fetch validators + last sync outcome for the cron
--- Worker. Written only when the validators or error state change, so a
--- no-change sync writes zero rows (D1 free tier: 100k rows written/day
--- shared with sign-in; review item 4).
+-- One row: conditional-fetch validators + last sync outcome. Parsing runs
+-- in GitHub Actions (free-tier CPU, D-248); the workflow reads validators
+-- from the grade endpoint and POSTs a small payload back. Written only when
+-- validators/error state change or the last-checked timestamp is an hour
+-- stale, so a no-change sync writes zero game/pick rows (D1 free tier:
+-- 100k rows written/day shared with sign-in).
 CREATE TABLE IF NOT EXISTS pickem_sync_state (
     id            INTEGER PRIMARY KEY CHECK (id = 1),
     season        INTEGER,
     etag          TEXT,
     last_modified TEXT,
     last_fetch_at INTEGER,
+    last_checked_at INTEGER,
     last_error    TEXT,
     last_error_at INTEGER
 );
