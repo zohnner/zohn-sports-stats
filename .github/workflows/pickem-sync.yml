@@ -1,0 +1,45 @@
+name: Pick'em Sync
+
+# D-248 free-tier design: parsing nflverse games.csv.gz exceeds Cloudflare's
+# 10ms free CPU budget, so it happens here (public repo, free standard
+# runners) and only a small JSON payload is POSTed to the secret-gated grade
+# endpoint. Started every 10 minutes by worker/heat-trigger.js (D-222).
+# No schedule: — GitHub starts scheduled runs ~8h late on this repo.
+# workflow_dispatch only, main only, never pull_request: the job holds
+# PICKEM_GRADE_SECRET and must not run unreviewed code with it.
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Download and parse only: nothing posted to the endpoint'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# One run at a time: overlapping ingests would race the same diff.
+concurrency:
+  group: pickem-sync
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Sync pick'em games
+        env:
+          # Same value as the Pages PICKEM_GRADE_SECRET. Header-only in the
+          # script; never printed (this repo's Actions logs are public).
+          PICKEM_GRADE_SECRET: ${{ secrets.PICKEM_GRADE_SECRET }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: node tools/pickem-sync.mjs
