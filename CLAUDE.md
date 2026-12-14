@@ -9,7 +9,7 @@
 ## Sport scope
 Live, in scope for feature work: **MLB** (primary), **NFL** (D-012/D-014), **NCAAF** (D-042), **NCAAB** (D-052), **WNBA** (D-092), **NBA** (D-161, an ESPN rebuild, not the old Ball Don't Lie layer). **NHL is preview-only: do not propose NHL work unprompted.**
 
-Known permanent gaps (no free data source, don't retry without a new paid source): NCAAF injuries and depth charts (D-125); Rankings for pro leagues (no poll exists). Gaps that are just unbuilt: NCAAB player detail (#117), NBA Playoff Picture, NCAAB/WNBA team pages. **Docs here have gone stale before** (NCAAF leaders were "deferred" in this file for two months after they shipped): check the code, and the live site, before trusting a claim that something is missing.
+Known permanent gaps (no free data source, don't retry without a new paid source): NCAAF injuries and depth charts (D-125); Rankings for pro leagues (no poll exists). Gaps that are just unbuilt: NCAAB player detail (#117), NBA Playoff Picture, NCAAB crawlable team URLs, WNBA team page. **Docs here have gone stale before** (NCAAF leaders were "deferred" in this file for two months after they shipped): check the code, and the live site, before trusting a claim that something is missing.
 
 ## Response Standards
 **Confidence flagging:** flag any claim you're less than 90% confident in. Say "I'm not sure about this" rather than stating uncertain things as fact.
@@ -62,7 +62,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `js/ncaaf.js` | NCAAF: scores (**always `groups: 80`**, D-135), rankings, standings, teams, leaders + player detail, playoff page |
 | `js/cfpBracket.js` | CFP rules, pure, keyed by season (D-247). Tests: `tests/cfpBracket` |
 | `js/ncaafLiveGame.js` | NCAAF game viewer, cloned from NFL's; header rank from `/summary` `c.rank` |
-| `js/ncaab.js` | NCAAB: scores (**always `groups: 50`**), standings, teams, rankings, leaders (D-210), game via shared viewer |
+| `js/ncaab.js` | NCAAB: scores (**always `groups: 50`**), standings, teams, team page `ncaab-team-{id}` (in-app only, on NBA's cards), rankings, leaders (D-210), game via shared viewer. Tests: `tests/ncaabTeam` |
 | `js/wnba.js` | WNBA: scores, standings, teams, leaders + player, playoff picture, game via shared viewer |
 | `js/nba.js` | NBA (D-161): scores, standings, teams, team page keyed by ESPN abbr (`_nbaTeamKey` aliases), leaders + player, game log. **Never read ESPN `/teams` or `/teams/{id}` from the client** (no CORS). Tests: `tests/nbaTeam`, `nbaGameLog` |
 | `js/bballLiveGame.js` + `js/bballGameCenter.js` + `js/bballGameMath.js` | Shared basketball game viewer (`_BLG_SPORTS`), Game Center, pure math. Tests: `tests/bballGameMath` |
