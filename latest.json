@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T00:20:54.666Z",
+  "ranAt": "2026-12-14T00:30:53.197Z",
   "dryRun": false,
-  "itemCount": 662,
+  "itemCount": 656,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "buffalo-bills|benched|2026-12-13",
-      "firedAt": "2026-12-14T00:20:54.666Z",
+      "id": "patrick-mahomes|remarks|2026-12-13",
+      "firedAt": "2026-12-14T00:30:53.197Z",
       "update": false,
       "entity": {
-        "name": "Buffalo Bills",
-        "kind": "team",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "BUF",
+        "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "What Did Keon Coleman Do? Bills’ WR Benching Reason Remains Uncertain - Heavy.com",
+      "event": "remarks",
+      "headline": "Patrick Mahomes: 'We're Going to Learn From This and We're Going to be Better From This' | Postgame Press Conference - NFL Week 14 - Kansas City Chiefs",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-13T23:55:34.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-14T00:10:23.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Bills vs. Packers on NFL Week 14 Sunday Night Football",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-bills-vs-packers-nfl-week-14-sunday-night-football/",
-          "at": "2026-12-13T23:55:34.000Z"
+          "family": "google_news",
+          "title": "Patrick Mahomes: 'We're Going to Learn From This and We're Going to be Better From This' | Postgame Press Conference - NFL Week 14 - Kansas City Chiefs",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxPZ2IzQlRiWmE2RDllb2M3NDRDbnRZR084bGlVc3VVYmE2VG52c3M1Y0QwbGM0OGdrTGt4Z2FyZ3lORTRFSjdqUEVSUEpfV29sVDk3dnBLVVRYaklud2tJMmlaakkxZnRROW05NnJNSHlBV0RGRXVIMkRGcG44VVYwZ1UxWXM4cHNLVURoQ1ZxeXBrRnROcnI5UHczalIzLUYzMkwtZlM2dVJfX3dxOFdfOVl3eFZxSGt4cjRQWVJIZHRFRzRlVVptZUlVN1E3TXM3N0tIbXRlaFBmYWxZQzBXZk1yTVkyTVE?oc=5",
+          "at": "2026-12-14T00:10:23.000Z"
         },
         {
           "family": "google_news",
-          "title": "What Did Keon Coleman Do? Bills’ WR Benching Reason Remains Uncertain - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTEFKLVYtTHZnX1ZhZ0R6TmR0ekxjOVhzWTg0VFpJN0RvQmpHM1NfX0lKbUl3LU1fSzlpWXBueVdkUEhkQVdiaFllMVpZaXJPeTgtNzZYSVJCMG9UZFptSExEVGhsVzM3cjRDOEZCSWxEOGt3cmF6dENSMVF6UHQ3SjhFUXB6QzJyUXJQREdyZXVwZ0dseXVEZw?oc=5",
-          "at": "2026-12-14T00:00:00.000Z"
+          "title": "Travis Kelce’s face says it all after brutal Patrick Mahomes interception - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQZVdRczZsTFlfYXdVQ2lmYWlJemRaWHhlelBlLTI4TmNSTXhpd1ZTV1RMS0lOcnVsMmhOb1NDS3JEYi16M3F2NDdscGU3dXF2MllSeGFJYkVsUUtnZWpnMnhyaVpWUjVMbzFmbTFnUFNreDRQMWJERUlaakpTYkZaeTBMWEFHd3JEbjFhZUtjX3BsSHc2VW5nbGJTdnpaNHNyNkVRMkt3?oc=5",
+          "at": "2026-12-14T00:18:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Travis Kelce’s face says it all after brutal Patrick Mahomes interception",
+          "url": "https://sports.yahoo.com/nfl/articles/travis-kelce-face-says-brutal-001817051.html",
+          "at": "2026-12-14T00:18:17.000Z"
         }
       ],
       "searchHints": [
-        "Buffalo Bills press conference",
-        "Buffalo Bills benched",
-        "Buffalo Bills locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes remarks",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
