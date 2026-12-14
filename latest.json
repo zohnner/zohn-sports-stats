@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-14T19:40:54.382Z",
+  "ranAt": "2026-12-14T19:50:58.708Z",
   "dryRun": false,
-  "itemCount": 606,
+  "itemCount": 633,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,27 +175,27 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|trade|2026-12-14",
-      "firedAt": "2026-12-14T19:40:54.382Z",
+      "id": "pittsburgh-steelers|released|2026-12-14",
+      "firedAt": "2026-12-14T19:50:58.708Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
+        "name": "Pittsburgh Steelers",
         "kind": "team",
         "sport": "nfl",
-        "team": "JAX",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "ProphetX Promo Code ROTOWIRE: Trade $40, Get $40 Bonus for Jaguars vs Steelers - RotoWire",
+      "event": "released",
+      "headline": "Christian Barmore's release opens surprise door for Steelers to upgrade defense - Still Curtain",
       "sourceFamilies": [
         "google_news",
         "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 4,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-14T19:26:42.000Z",
-      "score": 24,
+      "score": 25,
       "showUploads": [
         {
           "show": "The Rich Eisen Show",
@@ -223,98 +223,18 @@
           "title": "ProphetX Promo Code ROTOWIRE: Trade $40, Get $40 Bonus for Jaguars vs Steelers - RotoWire",
           "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNLVV0cERGVFpoWm1VRXFzalhlNG5zZHFUWGdMbmRfbjJoWF9iMTRmblk4cGhZRHN3ZnZwQ3RXZXY1VXBmZ2hnRk4xeTJxSWxCaFdoS0JYd1dwTW1zZ2tKTXJ5dXpNWGxzWlVTQTYxVWxha09iVXRvRk40bG5wVTBIUVNJYVdVaTdERzB5MFdkOHJRZ3ZFVGE1ODd0ZEJQRW1iV1A5b0E2Mms4VjFQUVRqVQ?oc=5",
           "at": "2026-12-14T19:34:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars trade",
-        "Jacksonville Jaguars locker room"
-      ]
-    },
-    {
-      "id": "karl-anthony-towns|trade|2026-12-14",
-      "firedAt": "2026-12-14T19:40:54.382Z",
-      "update": false,
-      "entity": {
-        "name": "Karl-Anthony Towns",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "NBA rumors: Celtics, Warriors among five Anthony Davis suitors; Could Knicks trade Karl-Anthony Towns? - CBS Sports",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T19:34:00.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "NBA rumors: Celtics, Warriors among five Anthony Davis suitors; Could Knicks trade Karl-Anthony Towns? - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMlFwYVhTSUVDYjNUM1ItejZNVEZnOG8tYXNSUThMV0NxWC1DdUg4cVBlVlVkc0U2cUJ2U3UtbDhieUVVVmlMeS05eUtVRXAyZWZ2TmZQNGxWbk1EODNCRGVhc0tGdjVNOUJNZ0o2eTdZRTRvbURJSHRvN2F3MUgtS04wNU5aVFppMXA3dnpWUk9RUUN3dUNBXzdya3ZMcXItS1RiN05kXzVqU2FGUmc?oc=5",
-          "at": "2026-12-14T19:34:00.000Z"
         },
         {
-          "family": "cbs",
-          "title": "NBA rumors: Celtics, Warriors among five Anthony Davis suitors; Could Knicks trade Karl-Anthony Towns?",
-          "url": "https://www.cbssports.com/nba/news/nba-rumors-celtics-warriors-anthony-davis-knicks-trade-karl-anthony-towns/",
-          "at": "2026-12-14T19:37:21.000Z"
-        }
-      ],
-      "searchHints": [
-        "Karl-Anthony Towns press conference",
-        "Karl-Anthony Towns trade",
-        "Karl-Anthony Towns locker room"
-      ]
-    },
-    {
-      "id": "anthony-davis|trade|2026-12-14",
-      "firedAt": "2026-12-14T19:40:54.382Z",
-      "update": false,
-      "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "NBA rumors: Celtics, Warriors among five Anthony Davis suitors; Could Knicks trade Karl-Anthony Towns? - CBS Sports",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T19:34:00.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
           "family": "google_news",
-          "title": "NBA rumors: Celtics, Warriors among five Anthony Davis suitors; Could Knicks trade Karl-Anthony Towns? - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNMlFwYVhTSUVDYjNUM1ItejZNVEZnOG8tYXNSUThMV0NxWC1DdUg4cVBlVlVkc0U2cUJ2U3UtbDhieUVVVmlMeS05eUtVRXAyZWZ2TmZQNGxWbk1EODNCRGVhc0tGdjVNOUJNZ0o2eTdZRTRvbURJSHRvN2F3MUgtS04wNU5aVFppMXA3dnpWUk9RUUN3dUNBXzdya3ZMcXItS1RiN05kXzVqU2FGUmc?oc=5",
-          "at": "2026-12-14T19:34:00.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "NBA rumors: Celtics, Warriors among five Anthony Davis suitors; Could Knicks trade Karl-Anthony Towns?",
-          "url": "https://www.cbssports.com/nba/news/nba-rumors-celtics-warriors-anthony-davis-knicks-trade-karl-anthony-towns/",
-          "at": "2026-12-14T19:37:21.000Z"
+          "title": "Christian Barmore's release opens surprise door for Steelers to upgrade defense - Still Curtain",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSmdaM0Z5YXdsSWZiZjV6MGVlV1pLcXI2V0N6V0FLT1hRbmd2VGNsc3k4bGNQOF9uWHRqdG1BREZkNG9pc3RxV2hvMWh4dFRyMkxfR0NoMkd3eHlqQmlkVndVMTI2eVppSmJtWTlVWGRKY0RqMW4zS0NrQVFDTVdlYmI5dXMxc01RRjQ0a3M4emNjeURnTkJjZWt6UVM0Zw?oc=5",
+          "at": "2026-12-14T19:36:45.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers released",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
