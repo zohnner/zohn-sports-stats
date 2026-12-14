@@ -2266,7 +2266,7 @@ function _espnTeamGames(events, teamId, nRecent = 5, nNext = 3) {
         const ot = opp.team || {};
         const score = c => (c.score && c.score.value != null) ? Number(c.score.value) : null;
         return {
-            id: ev.id, date: ev.date, isHome: me.homeAway === 'home',
+            id: ev.id, date: ev.date, isHome: me.homeAway === 'home', neutral: comp.neutralSite === true,
             oppAbbr: ot.abbreviation || '', oppName: ot.displayName || '',
             oppLogo: (ot.logos && ot.logos[0] && ot.logos[0].href) || '',
             done: !!st.completed, live: st.state === 'in',
@@ -2316,7 +2316,7 @@ function _teamGameLogCard(log, { gamePrefix }) {
         try { day = new Date(g.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (_) {}
         return `<tr class="roster-row--clickable" role="button" tabindex="0" onclick="navigateTo('${_escHtml(gamePrefix + String(g.id))}')" onkeydown="if(event.key==='Enter')this.click()">
             <td class="gl-l">${_escHtml(day)}</td>
-            <td class="gl-l">${g.isHome ? 'vs' : '@'} <span title="${_escHtml(g.oppName)}">${_escHtml(g.oppAbbr)}</span></td>
+            <td class="gl-l">${g.isHome || g.neutral ? 'vs' : '@'} <span title="${_escHtml(g.oppName)}">${_escHtml(g.oppAbbr)}</span>${g.neutral ? ' <span title="Neutral site">(N)</span>' : ''}</td>
             <td style="font-family:var(--font-mono)"><span class="${g.won ? 'gl-res--w' : 'gl-res--l'}">${g.won ? 'W' : 'L'}</span> ${g.my}-${g.opp}</td>
             <td style="font-family:var(--font-mono)">${_teamSigned(g.margin)}</td>
             <td>${g.record}</td></tr>`;
@@ -2330,7 +2330,7 @@ function _teamGameLogCard(log, { gamePrefix }) {
         <div class="table-wrapper" style="overflow-x:auto;margin-bottom:0.5rem"><table class="stats-table gl-table gl-table--compact" style="white-space:nowrap"><thead><tr><th></th><th>W-L</th><th title="Points per game">PF/G</th><th title="Points allowed per game">PA/G</th><th title="Average margin">Margin</th></tr></thead><tbody>${splitRows}</tbody></table></div>
         <p class="detail-note" style="margin:0 0 0.75rem">Season high/low: scored <span style="font-family:var(--font-mono)">${season.pfHi}/${season.pfLo}</span> · allowed <span style="font-family:var(--font-mono)">${season.paHi}/${season.paLo}</span></p>
         ${table(log.slice(0, SHOWN))}${rest}
-        <p class="detail-note" style="margin-top:0.5rem">Regular season, newest first. Margin is points scored minus points allowed.</p></div>`;
+        <p class="detail-note" style="margin-top:0.5rem">Regular season, newest first. (N) is a neutral site. Margin is points scored minus points allowed.</p></div>`;
 }
 
 // Generic, sport-agnostic team landing page (P3-030). Feed it a normalized model

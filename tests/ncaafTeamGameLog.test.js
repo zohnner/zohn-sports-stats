@@ -108,3 +108,18 @@ test('team page: before any final, no Game Log and the schedule placeholder stay
     assert.doesNotMatch(html, /Game Log/);
     assert.match(html, /appears here once released/);
 });
+
+// #223: ESPN still tags one side "home" at a neutral site (Houston-Florida in
+// Las Vegas read as a Florida home game). The log must say so, not "vs"/"@" alone.
+test('neutral site: marked (N) and never "@", whichever side ESPN calls home', () => {
+    const ev = JSON.parse(JSON.stringify(FX.events.find(e => e.seasonType && e.seasonType.type === 2 && e.competitions[0].status.type.completed)));
+    ev.competitions[0].neutralSite = true;
+    for (const c of ev.competitions[0].competitors) c.homeAway = String(c.id) === '254' ? 'away' : 'home';
+    const { log } = ctx._espnTeamGames([ev], '254');
+    assert.equal(log[0].neutral, true);
+    const html = ctx._teamGameLogCard(log, { gamePrefix: 'ncaaf-game-' });
+    assert.match(html, /vs <span[^>]*>[A-Z]+<\/span> <span title="Neutral site">\(N\)<\/span>/);
+    assert.doesNotMatch(html, /<td class="gl-l">@ /);
+    const plain = ctx._teamGameLogCard(ctx._espnTeamGames(FX.events, '254').log, { gamePrefix: 'ncaaf-game-' });
+    assert.doesNotMatch(plain, /\(N\)<\/span><\/td>/);
+});
