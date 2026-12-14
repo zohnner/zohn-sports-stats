@@ -1,25 +1,37 @@
-// Heat-monitor trigger (D-222). A Cloudflare cron that starts the Heat Monitor
-// GitHub workflow every 10 minutes through the workflow_dispatch API.
+// Workflow trigger (D-222, extended D-248). A Cloudflare cron that starts
+// GitHub workflows every 10 minutes through the workflow_dispatch API:
+// the Heat Monitor (heat-monitor.yml) and the pick'em sync
+// (pickem-sync.yml, which parses nflverse in Actions because Cloudflare's
+// free-tier 10ms CPU cannot; the pick'em Worker it replaces would have
+// held the account's fifth and last cron trigger).
 //
-// Why not the workflow's own `schedule:`: on this repo GitHub starts scheduled
-// runs about 8 hours late (every daily job on 2026-11-28 and 11-29 started
-// 7.9-8h after its cron time, and the heat monitor's first three 10-minute
-// slots after it merged never ran at all). The heat monitor exists to beat a
-// 7-hour miss, so an 8-hour-late start defeats it. Dispatched runs are not
-// queued behind schedules, and Cloudflare cron triggers fire on time.
+// Why not the workflows' own `schedule:`: on this repo GitHub starts
+// scheduled runs about 8 hours late (every daily job on 2026-11-28 and
+// 11-29 started 7.9-8h after its cron time, and the heat monitor's first
+// three 10-minute slots after it merged never ran at all). The heat monitor
+// exists to beat a 7-hour miss, so an 8-hour-late start defeats it.
+// Dispatched runs are not queued behind schedules, and Cloudflare cron
+// triggers fire on time.
 //
-// This Worker only asks GitHub to start a run; all the monitoring, state and
-// publishing stay in .github/workflows/heat-monitor.yml (D-221).
+// This Worker only asks GitHub to start runs; all state and publishing stay
+// in the workflows. The two dispatches are independent: a pick'em failure
+// must not affect the heat monitor, and the reverse.
 
-const DISPATCH_URL = 'https://api.github.com/repos/zohnner/zohn-sports-stats/actions/workflows/heat-monitor.yml/dispatches';
+const WORKFLOWS = [
+	{ name: 'heat', file: 'heat-monitor.yml' },
+	{ name: 'pickem', file: 'pickem-sync.yml' },
+];
+const dispatchUrl = (file) =>
+	`https://api.github.com/repos/zohnner/zohn-sports-stats/actions/workflows/${file}/dispatches`;
 
 export default {
 	async scheduled(event, env, ctx) {
-		ctx.waitUntil(dispatch(env).then(_log, e => { console.error(`heat-trigger threw: ${String(e).slice(0, 300)}`); }));
+		ctx.waitUntil(dispatch(env).then(_logAll, e => { console.error(`heat-trigger threw: ${String(e).slice(0, 300)}`); }));
 	},
 
-	// Manual test after deploy: POST /__run with X-Heat-Secret (add ?dry=1 for a
-	// dry run). Same shared-secret gate as push-game-alerts.js.
+	// Manual test after deploy: POST /__run with X-Heat-Secret (add ?dry=1 for
+	// dry runs, ?only=heat|pickem to dispatch just one). Same shared-secret
+	// gate as push-game-alerts.js.
 	async fetch(request, env) {
 		const url = new URL(request.url);
 		if (url.pathname !== '/__run') return new Response('not found', { status: 404 });
@@ -28,18 +40,31 @@ export default {
 		if (!_timingSafeEqual(request.headers.get('X-Heat-Secret') || '', env.HEAT_RUN_SECRET)) {
 			return new Response('unauthorized', { status: 401 });
 		}
-		const result = await dispatch(env, { dryRun: url.searchParams.get('dry') === '1' });
+		const only = url.searchParams.get('only');
+		const result = await dispatch(env, {
+			dryRun: url.searchParams.get('dry') === '1',
+			only: WORKFLOWS.some((w) => w.name === only) ? only : null,
+		});
 		return Response.json(result, { status: result.ok ? 200 : 502 });
 	},
 };
 
-// Asks GitHub to start one run of the workflow on main. GitHub answers 204 with
-// no body on success. Never throws; the token never appears in the result.
-export async function dispatch(env, { dryRun = false, fetchImpl = fetch } = {}) {
+// Asks GitHub to start one run of each workflow on main. GitHub answers 204
+// with no body on success. Never throws; the token never appears in results.
+export async function dispatch(env, { dryRun = false, only = null, fetchImpl = fetch } = {}) {
 	const ranAt = new Date().toISOString();
-	if (!env.GITHUB_DISPATCH_TOKEN) return { ok: false, ranAt, status: 0, error: 'GITHUB_DISPATCH_TOKEN not configured', dryRun };
+	const targets = WORKFLOWS.filter((w) => !only || w.name === only);
+	const entries = await Promise.all(
+		targets.map(async (w) => [w.name, await dispatchOne(env, w, { dryRun, fetchImpl })]),
+	);
+	const results = Object.fromEntries(entries);
+	return { ok: entries.every(([, r]) => r.ok), ranAt, dryRun, ...results };
+}
+
+async function dispatchOne(env, workflow, { dryRun, fetchImpl }) {
+	if (!env.GITHUB_DISPATCH_TOKEN) return { ok: false, status: 0, error: 'GITHUB_DISPATCH_TOKEN not configured' };
 	try {
-		const res = await fetchImpl(DISPATCH_URL, {
+		const res = await fetchImpl(dispatchUrl(workflow.file), {
 			method: 'POST',
 			headers: {
 				Authorization: `Bearer ${env.GITHUB_DISPATCH_TOKEN}`,
@@ -49,30 +74,34 @@ export async function dispatch(env, { dryRun = false, fetchImpl = fetch } = {}) 
 				'User-Agent': 'sportstrata-heat-trigger',
 				'Content-Type': 'application/json',
 			},
-			// Workflow-dispatch inputs are sent as strings; the workflow's boolean
-			// input reads "true" as true.
+			// Workflow-dispatch inputs are sent as strings; the workflows'
+			// boolean inputs read "true" as true.
 			body: JSON.stringify({ ref: 'main', ...(dryRun ? { inputs: { dry_run: 'true' } } : {}) }),
 		});
-		if (res.status === 204) return { ok: true, ranAt, status: 204, dryRun };
+		if (res.status === 204) return { ok: true, status: 204 };
 		const text = (await res.text().catch(() => '')).replace(/\s+/g, ' ').slice(0, 300);
-		return { ok: false, ranAt, status: res.status, error: _hint(res.status, text), dryRun };
+		return { ok: false, status: res.status, error: _hint(res.status, text, workflow.file) };
 	} catch (e) {
-		return { ok: false, ranAt, status: 0, error: `fetch failed: ${String(e && e.message || e).slice(0, 200)}`, dryRun };
+		return { ok: false, status: 0, error: `fetch failed: ${String(e && e.message || e).slice(0, 200)}` };
 	}
 }
 
-// The three failures an owner can fix, named.
-function _hint(status, text) {
+// The failures an owner can fix, named.
+function _hint(status, text, file) {
 	if (status === 401) return `401: token rejected (expired or revoked). ${text}`;
-	if (status === 403 || status === 404) return `${status}: token lacks Actions read/write on zohnner/zohn-sports-stats, or the workflow file moved. ${text}`;
-	if (status === 422) return `422: workflow has no workflow_dispatch trigger or ref main is missing. ${text}`;
+	if (status === 403 || status === 404) return `${status}: token lacks Actions read/write on zohnner/zohn-sports-stats, or ${file} moved. ${text}`;
+	if (status === 422) return `422: ${file} has no workflow_dispatch trigger or ref main is missing. ${text}`;
 	return `${status}: ${text}`;
 }
 
-export function _log(result) {
-	const line = `heat-trigger ${result.ok ? 'dispatched' : 'FAILED'} status=${result.status}${result.dryRun ? ' dry' : ''}`;
-	if (result.ok) console.log(line);
-	else console.error(`${line} ${result.error}`);
+export function _logAll(result) {
+	for (const { name } of WORKFLOWS) {
+		if (!result[name]) continue;
+		const r = result[name];
+		const line = `heat-trigger ${name} ${r.ok ? 'dispatched' : 'FAILED'} status=${r.status}${result.dryRun ? ' dry' : ''}`;
+		if (r.ok) console.log(line);
+		else console.error(`${line} ${r.error}`);
+	}
 	return result;
 }
 

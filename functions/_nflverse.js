@@ -47,12 +47,20 @@ async function fetchText(path, ttl) {
 
 // games.csv holds every season since 1999 (~2 MB); keep only this season's lines
 // before parsing so the CPU cost tracks one season, not the whole file.
-async function seasonGames(season) {
-    const text = await fetchText('schedules/games.csv.gz', 3600);
+// Exported for pick'em league sync (functions/_pickemSync.js), which needs the
+// raw schedule rows (spreads, kickoff times, playoff rounds), not aggregates.
+// Exported for the pick'em sync script (tools/pickem-sync.mjs), which parses
+// in GitHub Actions and POSTs a small payload to the grade endpoint.
+export function seasonGameRows(text, season) {
     const nl = text.indexOf('\n');
     const prefix = `${season}_`;
     const lines = text.slice(nl + 1).split('\n').filter(l => l.startsWith(prefix));
     return toObjects(parseCSV(text.slice(0, nl + 1) + lines.join('\n')));
+}
+
+export async function nflverseSeasonGames(season) {
+    const text = await fetchText('schedules/games.csv.gz', 3600);
+    return seasonGameRows(text, season);
 }
 
 // Every regular-season game since 1999, for /api/nflstarts. Non-REG lines are
@@ -104,7 +112,7 @@ export function buildStandingsSections(games, teams) {
 }
 
 export async function nflverseStandings(season = nflverseSeason()) {
-    const [games, teams] = await Promise.all([seasonGames(season), teamMeta()]);
+    const [games, teams] = await Promise.all([nflverseSeasonGames(season), teamMeta()]);
     return buildStandingsSections(games, teams);
 }
 
@@ -146,7 +154,7 @@ export async function nflverseLeaders(season = nflverseSeason()) {
 
 // Current franchises as [{abbreviation (ESPN), displayName}] -- the fields the team template reads.
 export async function nflverseTeams(season = nflverseSeason()) {
-    const [games, teams] = await Promise.all([seasonGames(season), teamMeta()]);
+    const [games, teams] = await Promise.all([nflverseSeasonGames(season), teamMeta()]);
     const active = new Set(games.flatMap(g => [g.home_team, g.away_team]));
     return teams.filter(t => active.has(t.team_abbr))
         .map(t => ({ abbreviation: espnAbbr(t.team_abbr), displayName: t.team_name }));

@@ -2,6 +2,7 @@
 // account. Session-scoped only, per Cipher's spec: "no endpoint accepts a user id from
 // the client. Server authorizes from the session only."
 import { buildAuth } from './auth/_instance.js';
+import { transferCommissionership } from '../_pickemApi.js';
 
 export async function onRequestGet(context) {
 	const auth = buildAuth(context.env);
@@ -55,8 +56,18 @@ export async function onRequestDelete(context) {
 	}
 
 	const db = context.env.USER_DB;
+	// Pick'em leagues (migration 0012): transfer commissionership to the
+	// earliest-joined active member before the user row goes (logic and
+	// rationale in transferCommissionership). Guarded so account deletion
+	// still works before 0012 is applied.
+	try {
+		await transferCommissionership(db, session.user.id);
+	} catch (error) {
+		if (!/no such table/i.test(String(error?.message || error))) throw error;
+	}
 	// ON DELETE CASCADE off user(id) takes account/session/passkey/follows/preferences/
 	// audit_log with it in one statement (migrations/0002_better_auth_canonical_schema.sql).
+	// leagues.commissioner_id is SET NULL (0012) as a backstop, never CASCADE.
 	await db.prepare('DELETE FROM user WHERE id = ?').bind(session.user.id).run();
 
 	return new Response(null, { status: 204 });
