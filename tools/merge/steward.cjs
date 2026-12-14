@@ -67,13 +67,18 @@ function postDeployRuns(r) {
 
 const etToday = now => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York' }).format(new Date(now));
 
+// CI runs on stacked PRs too, so green checks don't mean the PR is aimed at main.
+const isAgentPr = (p, policy, r) => p.base.ref === 'main'
+    && policy.branches.some(b => p.head.ref.startsWith(b))
+    && Boolean(p.head.repo) && p.head.repo.full_name === r;
+
 async function cmdDecide() {
     const policy = loadPolicy();
     const now = Date.now();
     const today = etToday(now);
     const r = repo();
     const open = ghPages(`repos/${r}/pulls?state=open`);
-    const agent = open.filter(p => policy.branches.some(b => p.head.ref.startsWith(b)) && p.head.repo && p.head.repo.full_name === r);
+    const agent = open.filter(p => isAgentPr(p, policy, r));
     const prs = agent.map(p => prFromApi(
         p,
         completeFiles(ghPages(`repos/${r}/pulls/${p.number}/files`), ghJson(`repos/${r}/pulls/${p.number}`).changed_files),
@@ -149,7 +154,7 @@ function cmdFail(pr, msg) {
     }
 }
 
-module.exports = { prFromApi, completeFiles, hasOpenIssue, etToday };
+module.exports = { isAgentPr, prFromApi, completeFiles, hasOpenIssue, etToday };
 
 if (require.main === module) {
     const [cmd, a, b] = process.argv.slice(2);

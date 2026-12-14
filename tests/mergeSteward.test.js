@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { prFromApi, completeFiles, hasOpenIssue } = require('../tools/merge/steward.cjs');
+const { isAgentPr, prFromApi, completeFiles, hasOpenIssue } = require('../tools/merge/steward.cjs');
 const { loadPolicy, classify } = require('../tools/merge/tiers.cjs');
 const { previewUrl } = require('../tools/merge/wait-deploy.cjs');
 
@@ -53,4 +53,14 @@ test('hasOpenIssue matches an exact title only', () => {
     assert.equal(hasOpenIssue(issues, 'merge steward failed twice on #7'), true);
     assert.equal(hasOpenIssue(issues, 'merge steward failed twice on #8'), false);
     assert.equal(hasOpenIssue([], 'merge steward failed twice on #7'), false);
+});
+
+test('planted fault: a stacked agent PR is not the steward\'s until its base is main', () => {
+    const p = (base, ref = 'parity/1-x', full_name = 'o/r') => ({ base: { ref: base }, head: { ref, repo: { full_name } } });
+    const policy = loadPolicy();
+    assert.equal(isAgentPr(p('main'), policy, 'o/r'), true);
+    assert.equal(isAgentPr(p('parity/2-y'), policy, 'o/r'), false);
+    assert.equal(isAgentPr(p('main', 'feat/x'), policy, 'o/r'), false);
+    assert.equal(isAgentPr(p('main', 'parity/1-x', 'fork/r'), policy, 'o/r'), false);
+    assert.equal(isAgentPr({ base: { ref: 'main' }, head: { ref: 'parity/1-x', repo: null } }, policy, 'o/r'), false);
 });
