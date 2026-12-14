@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-14T18:30:58.276Z",
+  "ranAt": "2026-12-14T18:41:08.439Z",
   "dryRun": false,
-  "itemCount": 650,
+  "itemCount": 607,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,74 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2026-12-14",
-      "firedAt": "2026-12-14T18:30:58.276Z",
-      "update": true,
+      "id": "new-england-patriots|released|2026-12-14",
+      "firedAt": "2026-12-14T18:41:08.439Z",
+      "update": false,
       "entity": {
-        "name": "Green Bay Packers",
+        "name": "New England Patriots",
         "kind": "team",
         "sport": "nfl",
-        "team": "GB",
+        "team": "NE",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Sources: Packers TE Tucker Kraft has significant MCL tear",
+      "event": "released",
+      "headline": "Report: Patriots releasing starting tackle Christian Barmore - Sportsnet.ca",
       "sourceFamilies": [
-        "espn",
         "google_news",
-        "shows",
-        "yahoo"
+        "trends"
       ],
-      "sourceCount": 4,
-      "mentionCount": 5,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-14T18:17:03.000Z",
-      "score": 46,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Rich Eisen on the Packers’ Playoff Hopes after a “Massively Blown Opportunity” in Week 14 Bills Loss",
-          "url": "https://www.youtube.com/watch?v=rzegUgTxnD0",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-14T18:20:00.000Z",
+      "score": 25,
+      "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Sources: Packers TE Tucker Kraft has significant MCL tear",
-          "url": "https://www.espn.com/nfl/story/_/id/50781948/packers-te-tucker-kraft-significant-mcl-tear",
-          "at": "2026-12-14T18:17:03.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Report: Tucker Kraft likely out for season due to MCL tear",
-          "url": "https://sports.yahoo.com/nfl/articles/report-tucker-kraft-likely-season-182233495.html",
-          "at": "2026-12-14T18:22:33.000Z"
+          "family": "trends",
+          "title": "christian barmore",
+          "url": "https://www.espn.com/nfl/recap/_/gameId/401873109",
+          "at": "2026-12-14T18:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Green Bay Packers TE Tucker Kraft will require surgery on 'significant MCL tear,' report says - NBC26",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQbDVsaEtQdDFMWEtKSndMOHREd3hMdzNjd2pHVE1lTElBRWF3dkY3b2lvZlk2M3RrOHF0SXhtVkQ1SnNyNEdKZTVqMWxyTm9iYkZtSDRkbVAwS0NBdlFBUDdHb3JEVkpkSVpQUkpWOFExd1hJdy1FWVhWUk1zaTBvd0RaMElZTG1WQTF1MU05ZnhFaVczVnVtNEFQT29xY0R4VlFCc2hLMTczX3ZaWk9xT3RvbGxta2tzbHJXelFYcDJBRk5NandMSXlSVjNHWEJmVk15Z3J3VEM?oc=5",
-          "at": "2026-12-14T18:23:59.000Z"
-        },
-        {
-          "family": "shows",
-          "title": "Rich Eisen on the Packers’ Playoff Hopes after a “Massively Blown Opportunity” in Week 14 Bills Loss",
-          "url": "https://www.youtube.com/watch?v=rzegUgTxnD0",
-          "at": "2026-12-14T18:30:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Packers get bad injury news on key player - Larry Brown Sports",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQN21kcG8xcjJ1S2VNY245RFdER0ItaXNSUjF2TTduTDVwb0ptYzIxaXhVdGp5NGpTTEROMTFMd2lXeXA4Q3cyVURVZDU4T28tSm5TZFlCMHJUdGFxR2N2enljbXFwMkh4clRMdXUyeklDQXpFMUd0RUlBeS10ajNWSVNlQkIyRGNRRk1sdnBIWQ?oc=5",
-          "at": "2026-12-14T18:30:21.000Z"
+          "title": "Report: Patriots releasing starting tackle Christian Barmore - Sportsnet.ca",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNU1pveGhLTVJ2Z1ZKY0tGSDIyVDdZcUdicFJsZTNrNnEtOGROUUM3bHVpWWlwenEyUTFNeHItVXRsRXpSbGJObDdLOS1nZ2xRQXoxS0otaDBRTzdqTm0xdHdkNVhqa3hXVDRUUTIwcVM4M0JUdGhRRmMwMnV5bFo2cmZxVU9FbUswYU5HdUdNblZ2cmZTSXNfVU9RNTdGUQ?oc=5",
+          "at": "2026-12-14T18:32:00.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
+        "New England Patriots press conference",
+        "New England Patriots released",
+        "New England Patriots locker room"
       ]
     }
   ]
