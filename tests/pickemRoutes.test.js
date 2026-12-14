@@ -322,27 +322,111 @@ test('item 3: payload validation is the trust boundary', async () => {
 		spreadHome: -3, homeScore: null, awayScore: null,
 	};
 	assert.equal(sync.validateSyncPayload({ season: 2026, games: [game] }, now).ok, true);
-	const bad = [
+	// Payload-level problems still reject everything.
+	const badPayloads = [
 		[{ season: 2030, games: [] }, 'invalid_season'],
-		[{ season: 2026, games: [{ ...game, homeTeam: 'XXX' }] }, 'invalid_teams'],
-		[{ season: 2026, games: [{ ...game, spreadHome: -3.25 }] }, 'invalid_spread'],
-		[{ season: 2026, games: [{ ...game, spreadHome: -60 }] }, 'invalid_spread'],
-		[{ season: 2026, games: [{ ...game, homeScore: 27 }] }, 'invalid_scores'],
-		[{ season: 2026, games: [{ ...game, homeScore: 27, awayScore: 20 }] }, 'scores_before_kickoff'],
-		[{ season: 2026, games: [game, game] }, 'duplicate_game'],
-		[{ season: 2026, games: [{ ...game, id: '2025_15_BUF_KC' }] }, 'invalid_game_id'],
-		[{ season: 2026, games: Array(65).fill(game) }, 'invalid_games'],
-		[{ season: 2026, games: [{ ...game, seasonType: 3 }] }, 'invalid_round'],
+		[{ season: 2026, games: Array(91).fill(game) }, 'invalid_games'],
 	];
-	for (const [body, error] of bad) {
+	for (const [body, error] of badPayloads) {
 		assert.equal(sync.validateSyncPayload(body, now).error, error, error);
 	}
+	// A bad game ROW is skipped and reported; the valid rows beside it
+	// still apply (pre-wild-card fix: one unknown team must not block
+	// every score in the file).
+	const badRows = [
+		[{ ...game, homeTeam: 'XXX' }, 'invalid_teams'],
+		[{ ...game, spreadHome: -3.25 }, 'invalid_spread'],
+		[{ ...game, spreadHome: -60 }, 'invalid_spread'],
+		[{ ...game, homeScore: 27 }, 'invalid_scores'],
+		[{ ...game, homeScore: 27, awayScore: 20 }, 'scores_before_kickoff'],
+		[{ ...game, id: '2025_15_BUF_KC' }, 'invalid_game_id'],
+		[{ ...game, seasonType: 3 }, 'invalid_round'],
+	];
+	for (const [row, error] of badRows) {
+		const result = sync.validateSyncPayload({ season: 2026, games: [row] }, now);
+		assert.equal(result.ok, true, error);
+		assert.equal(result.games.length, 0, error);
+		assert.deepEqual(result.skipped, [{ id: row.id, error }], error);
+	}
+	const dup = sync.validateSyncPayload({ season: 2026, games: [game, game] }, now);
+	assert.equal(dup.games.length, 1);
+	assert.deepEqual(dup.skipped, [{ id: game.id, error: 'duplicate_game' }]);
 	// A payload status field is ignored; status derives server-side.
 	const payload = sync.validateSyncPayload(
 		{ season: 2026, games: [{ ...game, status: 'final' }] }, now);
 	const db = makeDb();
 	await sync.ingestSyncPayload(db, payload, now);
 	assert.equal(db._sqlite.prepare('SELECT status FROM pickem_games').get().status, 'scheduled');
+});
+
+test('pre-wild-card: bad row skipped+reported, valid score in same payload saved', async () => {
+	const db = makeDb();
+	const kickoff = Date.UTC(2026, 11, 13, 18, 0);
+	const good = {
+		id: '2026_15_BUF_KC', espnId: null, seasonType: 2, week: 15, round: null,
+		homeTeam: 'KC', awayTeam: 'BUF', kickoffAt: kickoff,
+		spreadHome: -3, homeScore: null, awayScore: null,
+	};
+	const badRow = { ...good, id: '2026_15_XXX_KC', awayTeam: 'XXX' };
+	const finalNow = kickoff + 5 * 3600e3;
+	// Claude's repro: unknown team + a changed valid score in one file.
+	const result = await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'e1',
+		games: [badRow, { ...good, homeScore: 27, awayScore: 20 }],
+	}, finalNow), finalNow);
+	assert.equal(result.gamesReceived, 1);
+	assert.equal(result.gamesSkipped, 1);
+	assert.deepEqual(result.skipped, [{ id: '2026_15_XXX_KC', error: 'invalid_teams' }]);
+	const stored = db._sqlite.prepare(
+		'SELECT home_score, away_score, status FROM pickem_games WHERE id = ?',
+	).get('2026_15_BUF_KC');
+	assert.deepEqual({ ...stored }, { home_score: 27, away_score: 20, status: 'final' });
+	// Reported in sync state, and visible on the status read.
+	const state = db._sqlite.prepare('SELECT last_skipped FROM pickem_sync_state').get();
+	assert.match(state.last_skipped, /1 skipped: 2026_15_XXX_KC invalid_teams/);
+	assert.equal((await sync.getSyncStatus(db, finalNow)).lastSkipped, state.last_skipped);
+	// Same bad row again inside the hour: no extra state write.
+	db._stats.rowsWritten = 0;
+	const again = await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'e1',
+		games: [badRow, { ...good, homeScore: 27, awayScore: 20 }],
+	}, finalNow + 600e3), finalNow + 600e3);
+	assert.equal(again.gamesSkipped, 1);
+	assert.equal(db._stats.rowsWritten, 0);
+	// A clean payload clears the record.
+	await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'e2', games: [{ ...good, homeScore: 27, awayScore: 20 }],
+	}, finalNow + 1200e3), finalNow + 1200e3);
+	assert.equal(db._sqlite.prepare('SELECT last_skipped FROM pickem_sync_state').get().last_skipped, null);
+});
+
+test('pre-wild-card: payload cap is 90 games (D1 bound-parameter headroom)', () => {
+	const now = Date.UTC(2026, 11, 13, 18, 0);
+	const teams = ['KC', 'BUF', 'BAL', 'CIN', 'PIT', 'MIA', 'NYJ', 'NE', 'HOU', 'IND'];
+	const games = [];
+	for (let week = 1; week <= 9; week += 1) {
+		for (let i = 0; i < 10; i += 1) {
+			const home = teams[i];
+			const away = teams[(i + 1) % teams.length];
+			games.push({
+				id: `2026_${String(week).padStart(2, '0')}_${away}_${home}`,
+				espnId: null, seasonType: 2, week, round: null,
+				homeTeam: home, awayTeam: away,
+				kickoffAt: Date.UTC(2026, 8, 6 + week * 7, 18, 0),
+				spreadHome: -3, homeScore: null, awayScore: null,
+			});
+		}
+	}
+	assert.equal(games.length, 90);
+	const atCap = sync.validateSyncPayload({ season: 2026, games }, now);
+	assert.equal(atCap.ok, true);
+	assert.equal(atCap.games.length, 90);
+	assert.equal(atCap.skipped.length, 0);
+	const overCap = sync.validateSyncPayload(
+		{ season: 2026, games: [...games, games[0]] }, now);
+	assert.equal(overCap.ok, false);
+	assert.equal(overCap.error, 'invalid_games');
+	assert.equal(sync.MAX_PAYLOAD_GAMES, 90);
 });
 
 test('item 3: ingest writes only changes; no-change run writes 0 game/pick rows', async () => {

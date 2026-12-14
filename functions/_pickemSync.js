@@ -13,6 +13,10 @@
 //
 //   - validateSyncPayload: the payload is untrusted input even with the
 //     secret — season, known teams, score/spread ranges, size caps.
+//     Payload-level problems (season, validators, size) reject the whole
+//     payload; a bad game ROW is skipped and reported, never allowed to
+//     block the valid rows beside it (one unknown team in the source file
+//     must not stall every score).
 //   - applyGames: diff against stored rows, write only changes. A
 //     no-change run writes 0 rows to the game and pick tables.
 //   - maintainClockState: spread freeze and final status are decided HERE
@@ -40,7 +44,10 @@ const LIVE_WINDOW_BEFORE_MS = 30 * 60 * 1000;
 // for no information. At most one state write an hour for the timestamp
 // alone (validator/error changes still write immediately).
 const CHECK_WRITE_THROTTLE_MS = 55 * 60 * 1000;
-export const MAX_PAYLOAD_GAMES = 64;
+// Largest real payload 2021-2025 was 63 games (current + next week +
+// recent finals); 90 leaves headroom while staying under D1's 100
+// bound-parameter limit — applyGames binds one parameter per game.
+export const MAX_PAYLOAD_GAMES = 90;
 
 // --- Payload validation (the endpoint's trust boundary) ---
 
@@ -96,23 +103,33 @@ export function validateSyncPayload(body, now = Date.now()) {
 		if (typeof body.error !== 'string' || !body.error || body.error.length > 300) {
 			return { ok: false, error: 'invalid_error' };
 		}
-		return { ok: true, season, games: [], etag, lastModified, unchanged: true, error: body.error };
+		return { ok: true, season, games: [], skipped: [], etag, lastModified, unchanged: true, error: body.error };
 	}
 	const games = body.games ?? [];
 	if (!Array.isArray(games) || games.length > MAX_PAYLOAD_GAMES) {
 		return { ok: false, error: 'invalid_games' };
 	}
 	const seen = new Set();
+	const valid = [];
+	const skipped = [];
 	for (const game of games) {
-		const problem = validGame(game, season, now);
-		if (problem) return { ok: false, error: problem };
-		if (seen.has(game.id)) return { ok: false, error: 'duplicate_game' };
+		const problem = validGame(game, season, now)
+			|| (seen.has(game.id) ? 'duplicate_game' : null);
+		if (problem) {
+			skipped.push({
+				id: typeof game?.id === 'string' ? game.id.slice(0, 40) : null,
+				error: problem,
+			});
+			continue;
+		}
 		seen.add(game.id);
+		valid.push(game);
 	}
 	return {
 		ok: true,
 		season,
-		games,
+		games: valid,
+		skipped,
 		etag,
 		lastModified,
 		unchanged: body.unchanged === true,
@@ -429,27 +446,42 @@ export async function getSyncStatus(db, now = Date.now()) {
 		lastModified: sameSeason ? state?.last_modified ?? null : null,
 		lastCheckedAt,
 		lastError: state?.last_error ?? null,
+		lastSkipped: sameSeason ? state?.last_skipped ?? null : null,
 		due: reasons.length > 0,
 		dueReasons: reasons,
 		serverNow: now,
 	};
 }
 
+// One-line record of rows skipped by the last ingest, stored in sync
+// state so a bad source row is visible without reading workflow logs.
+// Null when the last payload was clean. Capped; the count is exact.
+export function skippedSummary(skipped) {
+	if (!skipped?.length) return null;
+	const shown = skipped.slice(0, 5)
+		.map((row) => `${row.id || '(no id)'} ${row.error}`).join('; ');
+	const more = skipped.length > 5 ? `; +${skipped.length - 5} more` : '';
+	return `${skipped.length} skipped: ${shown}${more}`.slice(0, 300);
+}
+
 async function writeSyncState(db, previous, next, now) {
-	// Infrequent-write rule: touch the row only when validators, season or
-	// error state change, or the last-checked timestamp is an hour stale.
+	// Infrequent-write rule: touch the row only when validators, season,
+	// error or skipped-rows state change, or the last-checked timestamp
+	// is an hour stale. A persistent bad row therefore writes once.
 	const changed = !previous
 		|| previous.season !== next.season
 		|| previous.etag !== next.etag
 		|| previous.last_modified !== next.lastModified
 		|| previous.last_error !== next.lastError
+		|| (previous.last_skipped ?? null) !== (next.lastSkipped ?? null)
 		|| previous.last_checked_at == null
 		|| now - previous.last_checked_at >= CHECK_WRITE_THROTTLE_MS;
 	if (!changed) return 0;
 	await db.prepare(`
 		INSERT INTO pickem_sync_state
-			(id, season, etag, last_modified, last_fetch_at, last_checked_at, last_error, last_error_at)
-		VALUES (1, ?, ?, ?, ?, ?, ?, ?)
+			(id, season, etag, last_modified, last_fetch_at, last_checked_at,
+			 last_error, last_error_at, last_skipped, last_skipped_at)
+		VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 		ON CONFLICT(id) DO UPDATE SET
 			season = excluded.season,
 			etag = excluded.etag,
@@ -457,10 +489,13 @@ async function writeSyncState(db, previous, next, now) {
 			last_fetch_at = excluded.last_fetch_at,
 			last_checked_at = excluded.last_checked_at,
 			last_error = excluded.last_error,
-			last_error_at = excluded.last_error_at
+			last_error_at = excluded.last_error_at,
+			last_skipped = excluded.last_skipped,
+			last_skipped_at = excluded.last_skipped_at
 	`).bind(
 		next.season, next.etag, next.lastModified, next.lastFetchAt, now,
 		next.lastError, next.lastError ? now : null,
+		next.lastSkipped ?? null, next.lastSkipped ? now : null,
 	).run();
 	return 1;
 }
@@ -479,6 +514,7 @@ export async function ingestSyncPayload(db, payload, now = Date.now()) {
 			lastModified: state?.season === payload.season ? state.last_modified : payload.lastModified,
 			lastFetchAt: state?.last_fetch_at ?? null,
 			lastError: payload.error,
+			lastSkipped: state?.season === payload.season ? state.last_skipped ?? null : null,
 		}, now);
 		return {
 			season: payload.season, error: payload.error,
@@ -495,11 +531,18 @@ export async function ingestSyncPayload(db, payload, now = Date.now()) {
 			?? (state?.season === payload.season ? state.last_modified : null),
 		lastFetchAt: payload.unchanged ? state?.last_fetch_at ?? null : now,
 		lastError: null,
+		// An unchanged-file check carries no rows to judge; keep the last
+		// ingest's skipped record until a real payload replaces it.
+		lastSkipped: payload.unchanged
+			? (state?.season === payload.season ? state.last_skipped ?? null : null)
+			: skippedSummary(payload.skipped),
 	}, now);
 	return {
 		season: payload.season,
 		unchanged: payload.unchanged,
 		gamesReceived: payload.games.length,
+		gamesSkipped: payload.skipped?.length || 0,
+		skipped: payload.skipped || [],
 		gamesWritten: applied.gamesWritten,
 		maintenance,
 		grading,

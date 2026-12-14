@@ -121,7 +121,9 @@ CREATE TABLE IF NOT EXISTS pickem_sync_state (
     last_fetch_at INTEGER,
     last_checked_at INTEGER,
     last_error    TEXT,
-    last_error_at INTEGER
+    last_error_at INTEGER,
+    last_skipped  TEXT,
+    last_skipped_at INTEGER
 );
 
 CREATE INDEX IF NOT EXISTS idx_league_members_user ON league_members(user_id, joined_at DESC);

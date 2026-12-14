@@ -117,6 +117,13 @@ per run (`db.batch()` counts as one). Design consequences, implemented:
 - **No sync in page requests, ever.** Pages read stored rows and show
   last-checked/stale state. Locks use stored kickoff, independent of
   sync.
+- **Bad rows skip, never block.** Payload-level problems (season,
+  validators, over the 90-game cap — sized under D1's 100
+  bound-parameter limit) reject the payload; a bad game row (unknown
+  team, bad score/spread, duplicate) is skipped, the valid rows apply,
+  and the skip is reported in the ingest response, the workflow log,
+  and `pickem_sync_state.last_skipped` (write-on-change, so a
+  persistent bad row costs one state write).
 - **Deferred until after January** (round-3 item 10): report D1
   `meta.rows_read` (scanned, not returned). Fine for a playoff pool; a
   49-person full season at this cadence needs scan numbers first.
@@ -417,6 +424,13 @@ per run (`db.batch()` counts as one). Design consequences, implemented:
 - **No sync in page requests, ever.** Pages read stored rows and show
   last-checked/stale state. Locks use stored kickoff, independent of
   sync.
+- **Bad rows skip, never block.** Payload-level problems (season,
+  validators, over the 90-game cap — sized under D1's 100
+  bound-parameter limit) reject the payload; a bad game row (unknown
+  team, bad score/spread, duplicate) is skipped, the valid rows apply,
+  and the skip is reported in the ingest response, the workflow log,
+  and `pickem_sync_state.last_skipped` (write-on-change, so a
+  persistent bad row costs one state write).
 - **Deferred until after January** (round-3 item 10): report D1
   `meta.rows_read` (scanned, not returned). Fine for a playoff pool; a
   49-person full season at this cadence needs scan numbers first.
@@ -639,31 +653,36 @@ node tools/check-manifest.cjs
 
 ## Rollout order (owner runs this; nothing here is done yet)
 
-1. Fixes done and review approved (PR #406 out of draft).
-2. Apply `0012_pickem_leagues.sql` in the D1 dashboard console (Workers &
+Corrected in the round-3 approval (PR #406): sync runs before anyone
+tests picks, because before the first sync there are no games to pick.
+
+1. Apply `0012_pickem_leagues.sql` in the D1 dashboard console (Workers &
    Pages -> D1 -> `sportstrata-users` -> Console; paste the file), then
    insert its filename into `d1_migrations`:
    `INSERT INTO d1_migrations (name) VALUES ('0012_pickem_leagues.sql');`
    Do NOT run `wrangler d1 migrations apply --remote` unless 0001-0011 are
    confirmed present in that table: replaying 0002 drops `follows`,
    `preferences` and `audit_log`.
-3. Set `PICKEM_GRADE_SECRET` (same value) in the Pages environment and
-   in GitHub Actions secrets before merging — Pages needs the merge
-   deploy to take effect.
-4. Merge, then test create, join, pick and sync on the live site.
-5. Redeploy `worker/heat-trigger.js` (it now dispatches pick'em too),
-   run the Pick'em Sync workflow once by hand (Actions tab,
-   workflow_dispatch on main; `dry_run` first if wanted), then confirm
-   a triggered run lands ~10 minutes later. Confirm the endpoint
-   accepts GitHub runner requests (not blocked by Cloudflare) — the
-   workflow log shows the ingest result.
-6. **Check Pages Function logs for CPU-limit errors before inviting
+2. Set `PICKEM_GRADE_SECRET` to the same value in the Pages environment
+   and in GitHub Actions secrets.
+3. Recheck the asset version (branch v405) and D-248 against main, take
+   PR #406 out of draft, and merge. (Pages needs the merge deploy for the
+   secret from step 2 to take effect.)
+4. Run Pick'em Sync by hand from the Actions tab (workflow_dispatch on
+   main) and confirm the log shows games ingested. This also proves
+   Cloudflare accepts requests from a GitHub runner.
+5. Test create, join and pick on the live site. ATS picks open only
+   after the Wednesday noon ET freeze.
+6. Redeploy `worker/heat-trigger.js` (it now dispatches pick'em too),
+   then confirm an automatic run about 10 minutes later, and that the
+   Heat Monitor still runs.
+7. **Check the Pages Function logs for CPU-limit errors before inviting
    anyone.** The endpoint only diffs a small payload, but that is
    unverified from Cloudflare until this step.
 
 Asset version: the branch carries v405 against main's v404, correct at
-rebase time. Recheck against main immediately before merge; if main has
-moved past v405, restamp per D-238.
+rebase time. Recheck against main immediately before merge (step 3); if
+main has moved past v405, restamp per D-238.
 
 ## Stubbed, deferred, or deliberately absent
 

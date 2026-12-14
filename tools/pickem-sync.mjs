@@ -137,6 +137,10 @@ async function main() {
 	}
 	const result = await postWithRetry({ season, games, unchanged: false, etag, lastModified });
 	console.log(`pickem-sync: ingested ${JSON.stringify(result)}`);
+	if (result.gamesSkipped) {
+		console.log(`pickem-sync: WARNING ${result.gamesSkipped} bad row(s) skipped: ${
+			(result.skipped || []).map((row) => `${row.id || '(no id)'} ${row.error}`).join('; ')}`);
+	}
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
