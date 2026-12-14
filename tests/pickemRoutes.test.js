@@ -103,7 +103,7 @@ function seedGame(db, game) {
 	const g = {
 		season: 2026, seasonType: 2, week: 14, round: null,
 		home: 'KC', away: 'BUF', kickoffAt: Date.UTC(2026, 11, 13, 18, 0),
-		spreadHome: -3, homeScore: null, awayScore: null, status: 'scheduled',
+		spreadHome: -3, spreadDetails: undefined, homeScore: null, awayScore: null, status: 'scheduled',
 		syncedAt: 1000, gradedAt: null, espnId: null, freezeAt: null, spreadFrozenAt: 500,
 		...game,
 	};
@@ -113,10 +113,12 @@ function seedGame(db, game) {
 			home_name, away_name, kickoff_at, spread_home, spread_details,
 			freeze_at, spread_frozen_at,
 			home_score, away_score, status, source, synced_at, graded_at
-		) VALUES (?, ?, 'nfl', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, NULL, ?, ?, ?, ?, ?, 'nflverse', ?, ?)
+		) VALUES (?, ?, 'nfl', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 'nflverse', ?, ?)
 	`).run(
 		g.id, g.espnId, g.season, g.seasonType, g.week, g.round, g.home, g.away,
-		g.home, g.away, g.kickoffAt, g.spreadHome, g.freezeAt, g.spreadFrozenAt,
+		core.teamName(g.home), core.teamName(g.away), g.kickoffAt, g.spreadHome,
+		g.spreadDetails ?? (g.spreadHome == null ? null : `${g.spreadHome < 0 ? g.home : g.away} -${Math.abs(g.spreadHome)}`),
+		g.freezeAt, g.spreadFrozenAt,
 		g.homeScore, g.awayScore, g.status, g.syncedAt, g.gradedAt,
 	);
 	return g;
@@ -543,4 +545,56 @@ test('item 8: duplicate display names rejected, freed by removal', async () => {
 	assert.equal(ok.status, 201);
 	// Unique index backs the check at write time.
 	assert.throws(() => seedMember(db, 'league1', 'cat', 'BOBBY'), /UNIQUE/);
+});
+
+test('round-3 item 1: post-season sync cannot erase frozen spreads or points', async () => {
+	// Exact review repro: all games final, >48h since last kickoff, file
+	// changed, sync. Round 2 wrote 277 rows, zeroed 16 frozen spreads and
+	// nulled Ann's 31 points.
+	const db = makeDb();
+	seedUser(db, 'ann');
+	seedLeague(db, { settings: { scope: 'full' } });
+	seedMember(db, 'league1', 'ann', 'Ann', 'commissioner');
+	const kickoff = Date.UTC(2026, 11, 13, 18, 0);
+	const teams = ['KC', 'BUF', 'BAL', 'CIN', 'DAL', 'PHI', 'SF', 'GB',
+		'DET', 'MIN', 'MIA', 'NYJ', 'PIT', 'CLE', 'HOU', 'IND'];
+	const games = [];
+	for (let i = 0; i < 16; i += 1) {
+		const home = teams[i];
+		const away = teams[(i + 1) % 16];
+		const id = `2026_15_${away}_${home}`;
+		seedGame(db, {
+			id, home, away, week: 15, kickoffAt: kickoff, status: 'final',
+			homeScore: 27, awayScore: 20, spreadHome: -3, spreadFrozenAt: kickoff - 4 * 86400e3,
+			syncedAt: kickoff + 5 * 3600e3, gradedAt: kickoff + 5 * 3600e3,
+		});
+		seedPick(db, 'league1', 'ann', id, 'home', i + 1, 'win', i + 1);
+		games.push({
+			id, espnId: null, seasonType: 2, week: 15, round: null,
+			homeTeam: home, awayTeam: away, kickoffAt: kickoff,
+			// Changed file: lines gone/moved after the fact.
+			spreadHome: i % 2 ? null : -10, homeScore: 27, awayScore: 20,
+		});
+	}
+	const now = kickoff + 72 * 3600e3;
+	const result = await sync.ingestSyncPayload(db,
+		sync.validateSyncPayload({ season: 2026, games, etag: 'changed' }, now), now);
+	assert.equal(result.gamesWritten, 0, 'no game row rewritten');
+	assert.equal(result.grading.picksWritten, 0, 'no pick rewritten');
+	const spreads = db._sqlite.prepare(
+		'SELECT COUNT(*) AS n FROM pickem_games WHERE spread_home = -3 AND spread_frozen_at IS NOT NULL').get();
+	assert.equal(spreads.n, 16, 'all frozen spreads intact');
+	const points = db._sqlite.prepare('SELECT SUM(points) AS total FROM picks').get();
+	assert.equal(points.total, 136, 'points intact');
+	// Empty-database detection is by season rows, not by relevant rows: a
+	// genuinely new game still inserts when only old finals are stored.
+	const added = await sync.ingestSyncPayload(db, sync.validateSyncPayload({
+		season: 2026, etag: 'changed2',
+		games: [{
+			id: '2026_19_BUF_KC', espnId: null, seasonType: 3, week: 19, round: 'WC',
+			homeTeam: 'KC', awayTeam: 'BUF', kickoffAt: Date.UTC(2027, 0, 16, 21, 0),
+			spreadHome: -3, homeScore: null, awayScore: null,
+		}],
+	}, now), now);
+	assert.equal(added.gamesWritten, 1);
 });
