@@ -85,13 +85,18 @@ export async function getStandings(db, leagueId, { season, seasonType, week } = 
 	if (seasonType != null) { filters.push('g.season_type = ?'); binds.push(seasonType); }
 	if (week != null) { filters.push('g.week = ?'); binds.push(week); }
 	const gameFilter = filters.length ? `AND ${filters.join(' AND ')}` : '';
+	// The season/week filter sits on the LEFT JOIN to pickem_games, so a pick
+	// outside the filter still joins with g.id NULL. Every aggregate must be
+	// gated on g.id IS NOT NULL or weekly standings show all-time points
+	// (PR #406 round-2 review, item 1). Members with no matching picks keep
+	// their row via the LEFT JOINs.
 	const { results } = await db.prepare(`
 		SELECT m.user_id, m.display_name, m.role, m.tiebreaker_total,
-		       COALESCE(SUM(p.points), 0) AS points,
-		       COALESCE(SUM(CASE WHEN p.result = 'win' THEN 1 ELSE 0 END), 0) AS wins,
-		       COALESCE(SUM(CASE WHEN p.result = 'loss' THEN 1 ELSE 0 END), 0) AS losses,
-		       COALESCE(SUM(CASE WHEN p.result = 'push' THEN 1 ELSE 0 END), 0) AS pushes,
-		       COUNT(p.game_id) AS picks_made
+		       COALESCE(SUM(CASE WHEN g.id IS NOT NULL THEN p.points ELSE 0 END), 0) AS points,
+		       COALESCE(SUM(CASE WHEN g.id IS NOT NULL AND p.result = 'win' THEN 1 ELSE 0 END), 0) AS wins,
+		       COALESCE(SUM(CASE WHEN g.id IS NOT NULL AND p.result = 'loss' THEN 1 ELSE 0 END), 0) AS losses,
+		       COALESCE(SUM(CASE WHEN g.id IS NOT NULL AND p.result = 'push' THEN 1 ELSE 0 END), 0) AS pushes,
+		       COUNT(g.id) AS picks_made
 		FROM league_members m
 		LEFT JOIN picks p ON p.league_id = m.league_id AND p.user_id = m.user_id
 		LEFT JOIN pickem_games g ON g.id = p.game_id ${gameFilter}
