@@ -26,6 +26,7 @@ const SNAPSHOTS = {
     'standings-ncaab': { proxy: 'ncaabstandings', kind: 'standings', minTeams: 300 },
     'standings-wnba':  { proxy: 'wnbastandings',  kind: 'standings', minTeams: 12 },
     'standings-nba':   { proxy: 'nbastandings',   kind: 'standings', minTeams: 30 },
+    'leaders-ncaaf':   { proxy: 'ncaafstats',     kind: 'leaders',   minCategories: 3 },
     'leaders-nba':     { proxy: 'nbastats',       kind: 'leaders',   minCategories: 3 },
     'leaders-ncaab':   { proxy: 'ncaabstats',     kind: 'leaders',   minCategories: 3 },
     'leaders-wnba':    { proxy: 'wnbastats',      kind: 'leaders',   minCategories: 3 },

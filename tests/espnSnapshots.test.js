@@ -117,7 +117,7 @@ async function render(page, files) {
 }
 
 const STANDINGS_PAGES = ['ncaaf/standings', 'ncaab/standings', 'wnba/standings', 'nba/standings'];
-const LEADER_PAGES = ['nba/leaders', 'ncaab/leaders', 'wnba/leaders'];
+const LEADER_PAGES = ['ncaaf/leaders', 'nba/leaders', 'ncaab/leaders', 'wnba/leaders'];
 
 for (const page of STANDINGS_PAGES) {
     test(`${page}: ESPN down, the committed snapshot renders with its as-of note`, async () => {

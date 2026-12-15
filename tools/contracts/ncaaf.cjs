@@ -206,7 +206,7 @@ module.exports = {
         },
         {
             id: 'ncaaf-leaders',
-            mirrors: 'js/ncaaf.js /api/ncaafstats leaders loader',
+            mirrors: 'js/ncaaf.js /api/ncaafstats leaders loader; functions/ncaaf/leaders.js (/ncaaf/leaders) and tools/espn-snapshots.cjs leaders-ncaaf',
             route: c => c.season == null ? '/api/ncaafstats' : `/api/ncaafstats?season=${c.season}`,
             paths: ['categories[].key', 'categories[].leaders[].id', 'categories[].leaders[].name', 'categories[].leaders[].value'],
             invariants: [L.minCount('categories', 5), L.eachNonEmpty('categories[].leaders')],

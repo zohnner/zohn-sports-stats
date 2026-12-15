@@ -246,6 +246,7 @@ const TEMPLATES = [
     ['functions/nfl/leaders.js', '/nfl/leaders'],
     ['functions/wnba/leaders.js', '/wnba/leaders'],
     ['functions/nba/leaders.js', '/nba/leaders'],
+    ['functions/ncaaf/leaders.js', '/ncaaf/leaders'],
     ['functions/ncaaf/rankings.js', '/ncaaf/rankings'],
     ['functions/wnba/player/[id]/[[slug]].js', '/wnba/player/7/pat', { id: '7' }],
     ['functions/nba/player/[id]/[[slug]].js', '/nba/player/7/pat', { id: '7' }],

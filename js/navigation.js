@@ -2098,7 +2098,7 @@ function _canonicalUrl(serverCanon, host, pathname) {
 // inverted), or null. Navigation only rewrites the hash, so without this every
 // view reached in-app would keep the canonical of the page the visit began on.
 const _PATH_SINGLE_VIEWS = new Set(['mlb-leaders', 'mlb-standings', 'nfl-leaders', 'nfl-standings', 'nfl-pickem',
-    'ncaaf-standings', 'ncaaf-rankings', 'ncaaf-playoff', 'ncaab-standings', 'ncaab-leaders', 'wnba-standings', 'wnba-leaders', 'nba-standings', 'nba-leaders']);
+    'ncaaf-standings', 'ncaaf-rankings', 'ncaaf-playoff', 'ncaaf-leaders', 'ncaab-standings', 'ncaab-leaders', 'wnba-standings', 'wnba-leaders', 'nba-standings', 'nba-leaders']);
 function _viewPath(view) {
     const v = String(view || '');
     if (v === 'home') return '/';
