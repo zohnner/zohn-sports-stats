@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T21:40:55.107Z",
+  "ranAt": "2026-12-15T22:20:56.288Z",
   "dryRun": false,
-  "itemCount": 651,
+  "itemCount": 671,
   "watching": 65,
   "health": [
     {
@@ -175,66 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|injury|2026-12-15",
-      "firedAt": "2026-12-15T21:40:55.107Z",
-      "update": true,
+      "id": "green-bay-packers|released|2026-12-15",
+      "firedAt": "2026-12-15T22:20:56.288Z",
+      "update": false,
       "entity": {
-        "name": "New England Patriots",
+        "name": "Green Bay Packers",
         "kind": "team",
         "sport": "nfl",
-        "team": "NE",
+        "team": "GB",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Patriots' A.J. Brown ineligible to return in regular season: Offseason trade ages poorly due to WR's injuries",
+      "event": "released",
+      "headline": "Packers make practice squad moves",
       "sourceFamilies": [
-        "cbs",
-        "espn",
         "google_news",
         "yahoo"
       ],
-      "sourceCount": 4,
-      "mentionCount": 5,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T21:11:33.000Z",
-      "score": 40,
+      "firstSeenAt": "2026-12-15T21:53:11.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Patriots' A.J. Brown ineligible to return in regular season: Offseason trade ages poorly due to WR's injuries",
-          "url": "https://www.cbssports.com/nfl/news/patriots-a-j-brown-ineligible-return-regular-season-offseason-trade-ages-poorly-wrs-injuries/",
-          "at": "2026-12-15T21:11:33.000Z"
+          "family": "google_news",
+          "title": "Gronk & Jules react to the Bills' huge comeback win over the Packers - FOX Sports",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBKVjJEdHJaOUtJandEMlJqUy1VVVlNa3dDLUV4eDYwaVhxNWM5TDFxNVRKRFBwaldUOVhGVndSRU9MTUduRmhxOFE4RWMtRWxDMEdoanFPalNwX01tTUxYQmhR?oc=5",
+          "at": "2026-12-15T21:53:11.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Ex-Patriots defensive tackle Christian Barmore claimed by Texans",
-          "url": "https://sports.yahoo.com/nfl/articles/ex-patriots-defensive-tackle-christian-212153435.html",
-          "at": "2026-12-15T21:21:53.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "A.J. Brown’s regular season is over after TreVeyon Henderson takes Patriots’ final IR return spot - Boston.com",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNWXpkWm5hejlTRzdtT1N5eTBZZkJBMloyQlJRNEVLd0Iya1J3czA4S011MUxsRHFZVktWN3U0OGtOVzZoYzlYMndkbUNQbWs5LTFXUFZfVG4wbEpTSVdPRXl1aTk5OG1ZaDAyaW5yX2pEZkdkb2xQTXVUZDVxS3lhNlRWNVRNX3B6OFpUc1RBT0tuUXNoejVnalY2TWg5bW10dlZHNkh4T210YVVHTUlIWWlCQ1NmV1VXOEN3aU1UZUNhMWhxOVpBTGRDV09wZGRsSXRQR24tWm1TTzFKR0E?oc=5",
-          "at": "2026-12-15T21:27:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "BREAKING: Christian Barmore Finds New Home After Patriots Release - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQYWE4bmdWYnpkMFE5N0daRnB1ZmI2RDhOTnYycnJSWjA5d1ljRm9kRVV2QWxnaTZVUzR4Z29kcGpKdHVBQnRlTzU3V2dkNkI5N25fUmtHbU5OT1U3dTBnMDNUSFloQzdYWU1adjhOWFViYS1IVTlXZkRFNXhmWjlIZEpsR1lZX3l3T3ZwUzdmSERZbjJRc1FxZHVsWHhXWjZh?oc=5",
-          "at": "2026-12-15T21:39:30.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Texans claim former Patriots DL Christian Barmore off waivers",
-          "url": "https://www.espn.com/nfl/story/_/id/50792168/texans-claim-former-patriots-dl-christian-barmore-waivers",
-          "at": "2026-12-15T21:39:42.000Z"
+          "title": "Packers make practice squad moves",
+          "url": "https://sports.yahoo.com/nfl/articles/packers-practice-squad-moves-220616153.html",
+          "at": "2026-12-15T22:06:16.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers released",
+        "Green Bay Packers locker room"
       ]
     }
   ]
