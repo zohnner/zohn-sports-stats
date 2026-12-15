@@ -30,6 +30,9 @@ const SNAPSHOTS = {
     'leaders-nba':     { proxy: 'nbastats',       kind: 'leaders',   minCategories: 3 },
     'leaders-ncaab':   { proxy: 'ncaabstats',     kind: 'leaders',   minCategories: 3 },
     'leaders-wnba':    { proxy: 'wnbastats',      kind: 'leaders',   minCategories: 3 },
+    // Served by the /api route itself, not an edge template (D-266): js/sos.js
+    // reads /api/nflsos, which returns this file when its season matches.
+    'nfl-sos':         { proxy: 'nflsos',         kind: 'sos',       minTeams: 32, servedBy: 'api' },
 };
 
 // 'total' is the overall summary: NCAAF entries carry no 'losses' stat.
@@ -79,6 +82,14 @@ function shape(spec, body) {
         const data = trimStandings(body);
         const n = countTeams(data);
         if (n < spec.minTeams) return { error: `only ${n} teams (need ${spec.minTeams})` };
+        return { data };
+    }
+    if (spec.kind === 'sos') {
+        const teams = Array.isArray(body.teams) ? body.teams : [];
+        if (teams.length < spec.minTeams) return { error: `only ${teams.length} teams (need ${spec.minTeams})` };
+        const short = teams.filter(t => !(t.games > 0) || !t.full || t.full.ALL.v == null);
+        if (short.length) return { error: `no schedule for ${short.map(t => t.team).join(', ')}` };
+        const { _meta, ...data } = body;
         return { data };
     }
     if (!Array.isArray(body.categories)) return { error: 'no categories' };

@@ -2,7 +2,8 @@ name: SportStrata ESPN Snapshots
 
 # D-262: daily snapshots for the edge pages that render empty while ESPN
 # blocks Cloudflare (D-176): college football, men's college basketball, WNBA
-# and NBA standings, and NBA, men's college basketball and WNBA leaders.
+# and NBA standings, and NBA, men's college basketball and WNBA leaders; and
+# NFL Strength of Schedule, which /api/nflsos serves from the file (D-266).
 # ESPN answers GitHub's runners, so tools/espn-snapshots.cjs runs each page's
 # own /api proxy here and commits content/espn/*.json, which the templates fall
 # back to (labelled with the as-of time). Commits only when the data changed.

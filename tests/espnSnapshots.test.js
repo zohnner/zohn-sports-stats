@@ -78,6 +78,11 @@ test('an unchanged day writes nothing, so it makes no commit and no deploy', () 
 test('every snapshot names a real proxy and a template that reads it', () => {
     for (const [name, spec] of Object.entries(SNAPSHOTS)) {
         assert.ok(fs.existsSync(path.join(ROOT, 'functions', 'api', `${spec.proxy}.js`)), spec.proxy);
+        if (spec.servedBy === 'api') {
+            const proxy = fs.readFileSync(path.join(ROOT, 'functions', 'api', `${spec.proxy}.js`), 'utf8');
+            assert.ok(proxy.includes(`/content/espn/${name}.json`), `${name} is read by /api/${spec.proxy}`);
+            continue;
+        }
         const [kind, sport] = name.split('-');
         const tpl = fs.readFileSync(path.join(ROOT, 'functions', sport, `${kind}.js`), 'utf8');
         assert.match(tpl, new RegExp(`assetSnapshot\\(env, request\\.url, '${name}'\\)`), name);

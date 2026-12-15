@@ -19,6 +19,12 @@
  *        /api/nflsos?season=2026
  *        /api/nflsos?debug=1         (adds _meta: source files, columns, coverage)
  *
+ * Served from a daily snapshot first (D-266): ESPN refuses Cloudflare (D-176),
+ * so live the schedule half always came back empty, and the gzip parse is heavy
+ * for the free CPU budget. tools/espn-snapshots.cjs runs this same handler in
+ * GitHub Actions (no env.ASSETS there, so it computes live) and commits
+ * content/espn/nfl-sos.json. A snapshot is used only for the season asked for.
+ *
  * Returns:
  *   { ok, season, defSeason, weeks, playoffWeeks:[15,16,17],
  *     league:{ perGame:{QB,RB,WR,TE,ALL} },
@@ -173,6 +179,20 @@ async function buildSchedule(season) {
     return sched;
 }
 
+// The committed daily copy, if it is for this season. Read through ASSETS:
+// a plain static file, no ESPN, no parse.
+async function snapshotFor(env, url, season) {
+    if (!env || !env.ASSETS) return null;
+    try {
+        const r = await env.ASSETS.fetch(new URL('/content/espn/nfl-sos.json', url));
+        if (!r.ok) return null;
+        const snap = await r.json();
+        const data = snap && snap.data;
+        if (!data || !data.ok || data.season !== season || !Array.isArray(data.teams)) return null;
+        return { ...data, fetchedAt: snap.fetchedAt, source: 'nflverse + ESPN (daily snapshot)' };
+    } catch (_) { return null; }
+}
+
 function rankDesc(teams, getVal) {
     // rank 1 = highest value (easiest matchup = most points allowed)
     const order = teams.slice().sort((x, y) => getVal(y) - getVal(x));
@@ -190,6 +210,11 @@ export async function onRequest(context) {
     const debug = u.searchParams.get('debug') === '1';
     const season = /^\d{4}$/.test(u.searchParams.get('season') || '') ? Number(u.searchParams.get('season')) : defaultSeason();
     const defSeason = season - 1;
+
+    if (!debug) {
+        const snap = await snapshotFor(context.env, request.url, season);
+        if (snap) return json(snap, 200, 43200);
+    }
 
     const [def, sched] = await Promise.all([buildDefense(defSeason, debug), buildSchedule(season)]);
     if (!def.ok) return json({ ok: false, reason: def.reason, season, defSeason, ...(debug ? { _meta: def } : {}) }, 200, 600);
