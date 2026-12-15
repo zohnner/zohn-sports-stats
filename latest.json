@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T17:00:57.864Z",
+  "ranAt": "2026-12-15T17:10:57.962Z",
   "dryRun": false,
-  "itemCount": 644,
+  "itemCount": 659,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|released|2026-12-15",
-      "firedAt": "2026-12-15T17:00:57.864Z",
+      "id": "pittsburgh-steelers|benched|2026-12-15",
+      "firedAt": "2026-12-15T17:10:57.962Z",
       "update": false,
       "entity": {
         "name": "Pittsburgh Steelers",
@@ -185,17 +185,17 @@
         "team": "PIT",
         "teamId": null
       },
-      "event": "released",
-      "headline": "Dan Graziano gives emphatic answer when asked if the Steelers ‘regret releasing’ Aaron Rodgers - www.hitc.com",
+      "event": "benched",
+      "headline": "Former Steelers Cornerback Calls for Mason Rudolph to Be Benched - Steelers Now",
       "sourceFamilies": [
         "cbs",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-15T16:48:09.000Z",
-      "score": 17,
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
@@ -209,11 +209,17 @@
           "title": "DK Metcalf confronts Travis Hunter after Steelers' loss to Jaguars, gets blunt response",
           "url": "https://www.cbssports.com/nfl/news/dk-metcalf-travis-hunter-confrontation-steelers-jaguars-2026/",
           "at": "2026-12-15T16:49:59.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Former Steelers Cornerback Calls for Mason Rudolph to Be Benched - Steelers Now",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNTDhKRDVwenFBeFp6a1JLTTFGU3pmLTFSMzJVRG5SZzdGV2J4NnlwbktUNHNrRmU4TnREZlMyQUJVZjBSZWoyNUVIMGdJZVVWQ2s2RTB5d0pJal9DaUEyMURubDVXQzlPUUV1NnFob3Fnc3FsRDBTc1d6dUEzUGNqWlZuMnVwejB0NjRVb2NPT3B6TGM?oc=5",
+          "at": "2026-12-15T16:55:13.000Z"
         }
       ],
       "searchHints": [
         "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers released",
+        "Pittsburgh Steelers benched",
         "Pittsburgh Steelers locker room"
       ]
     }
