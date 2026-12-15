@@ -293,12 +293,20 @@ function printReport(sportReports) {
     }
 }
 
+// Story coverage is read from the repo, not the network: an uncovered story
+// fails the run even when every contract passed. --only is the merge steward's
+// check of the contracts one PR touched, and the integrity audit passes
+// --no-coverage because it judges coverage on a row of its own (#404).
+function coverageWanted(argv) {
+    return !argv.includes('--only') && !argv.includes('--no-coverage');
+}
+
 async function main(argv) {
     const base = argv[0];
     const jsonIdx = argv.indexOf('--json');
     const jsonOut = jsonIdx >= 0 ? argv[jsonIdx + 1] : null;
     if (!base || base.startsWith('--')) {
-        console.error('usage: node tools/contract-check.cjs <site-base-url> [--json <file>] [--only id,id]');
+        console.error('usage: node tools/contract-check.cjs <site-base-url> [--json <file>] [--only id,id] [--no-coverage]');
         return 2;
     }
     let sports;
@@ -329,11 +337,7 @@ async function main(argv) {
         }
     }
     printReport(reports);
-    // Story coverage is read from the repo, not the network: an uncovered
-    // story fails the run even when every contract passed.
-    // --only is the merge steward's check of the contracts one PR touched;
-    // story coverage is a whole-repo question and stays with the nightly run.
-    const cov = argv.includes('--only') ? null : coverage.storyCoverage(path.join(__dirname, '..'), sports);
+    const cov = coverageWanted(argv) ? coverage.storyCoverage(path.join(__dirname, '..'), sports) : null;
     if (cov) console.log('\n' + coverage.format(cov));
     const exitCode = cov && (cov.uncovered > 0 || cov.blocked > 0) ? 2 : exitCodeFor(reports);
     if (jsonOut) {
@@ -350,4 +354,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { dateBack, browserFallbackFrom, fetchJsonFrom, resolveProbe, runContract, runSport, validateSports, exitCodeFor, main };
+module.exports = { coverageWanted, dateBack, browserFallbackFrom, fetchJsonFrom, resolveProbe, runContract, runSport, validateSports, exitCodeFor, main };
