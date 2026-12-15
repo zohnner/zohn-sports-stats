@@ -1,0 +1,19 @@
+{
+  "story": "ncaab/2026-12-15-lsu-beats-no-1-houston-first-since-2002",
+  "team": "LSU",
+  "teamName": "LSU Tigers",
+  "caption": "The LSU Tigers beat No. 1 Houston 76-63 to move to 11-0. It was LSU's first regular-season win over a No. 1 team since 2002, after losing to Kentucky, Florida and Auburn in between.",
+  "hashtags": ["#LSUTigers", "#HoustonCougars", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "LSU hadn't beaten a No. 1 team in the regular season *since 2002*." },
+    { "type": "stat", "kicker": "LSU over Houston", "value": "76-63", "label": "and now 11-0" },
+    { "type": "bars", "title": "LSU's margins against No. 1 teams", "rows": [
+      { "label": "Houston, Saturday", "value": 13, "hi": true },
+      { "label": "Arizona, 2002", "value": 1 },
+      { "label": "Auburn, 2025", "value": -13 },
+      { "label": "Florida, 2014", "value": -18 },
+      { "label": "Kentucky, 2012", "value": -24 }
+    ] },
+    { "type": "text", "text": "Houston made *1 of 12* threes. LSU won the second half 42-28." }
+  ]
+}
