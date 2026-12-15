@@ -1,0 +1,220 @@
+{
+ "facts": [
+  {
+   "key": "coward_pts",
+   "value": 44,
+   "label": "Cedric Coward points vs GS, 2026-12-14",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_fgm",
+   "value": 16,
+   "label": "Coward field goals made (16-26)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_fga",
+   "value": 26,
+   "label": "Coward field goal attempts (16-26)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_3pm",
+   "value": 4,
+   "label": "Coward threes made (4-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_3pa",
+   "value": 10,
+   "label": "Coward three attempts (4-10); also free throw attempts (8-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_ftm",
+   "value": 8,
+   "label": "Coward free throws made (8-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_reb",
+   "value": 6,
+   "label": "Coward rebounds; also assists (6)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_to",
+   "value": 1,
+   "label": "Coward turnovers",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_min",
+   "value": 36,
+   "label": "Coward minutes",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_pm",
+   "value": 19,
+   "label": "Coward plus-minus +19",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "bench_margin",
+   "value": 13,
+   "label": "derived: Memphis margin with Coward off the floor, final margin 6 minus his +19 = -13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "bench_min",
+   "value": 12,
+   "label": "derived: minutes Coward sat, 48 minus 36",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "mem_score",
+   "value": 135,
+   "label": "Grizzlies points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "gs_score",
+   "value": 129,
+   "label": "Warriors points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "mem_q1",
+   "value": 43,
+   "label": "Memphis 1st-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "gs_q1",
+   "value": 34,
+   "label": "Golden State 1st-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "q3_gap",
+   "value": 3,
+   "label": "derived: Memphis lead after 3 quarters, 101-98 (43+24+34 vs 34+29+35)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_q1",
+   "value": 15,
+   "label": "derived: Coward points in the 1st quarter, summed from plays (scoring plays with Coward as first participant)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "coward_q4",
+   "value": 14,
+   "label": "derived: Coward points in the 4th quarter, summed from plays",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "curry_pts",
+   "value": 40,
+   "label": "Stephen Curry points vs MEM",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "curry_3pa",
+   "value": 14,
+   "label": "Curry three attempts (8-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "prev_high",
+   "value": 28,
+   "label": "Coward previous career high, 2025-12-31 vs PHI (regular season)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2026"
+  },
+  {
+   "key": "prev_games",
+   "value": 87,
+   "label": "derived: Coward regular-season games before 2026-12-14: 62 in 2025-26 plus 25 in 2026-27 (preseason excluded)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "jump",
+   "value": 16,
+   "label": "derived: 44 minus previous career high 28",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "thirty",
+   "value": 30,
+   "label": "threshold: Coward had 0 regular-season games of 30+ before 2026-12-14",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "g27_den",
+   "value": 27,
+   "label": "Coward 27 points vs DEN 2026-04-09 and vs IND 2025-10-26 (2025-26 regular season)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2026"
+  },
+  {
+   "key": "g25_mil",
+   "value": 25,
+   "label": "Coward 25 points vs MIL 2026-12-12, his 2026-27 high before 2026-12-14",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "games_25",
+   "value": 4,
+   "label": "derived: Coward regular-season games of 25+ before 2026-12-14 (28, 27, 27, 25)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "avg_27",
+   "value": 16,
+   "label": "derived: Coward 2026-27 points per game before 2026-12-14, 400 in 25 games",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "avg_26",
+   "value": 13.6,
+   "label": "derived: Coward 2025-26 regular-season points per game, 62 games",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2026"
+  },
+  {
+   "key": "games_25_season",
+   "value": 25,
+   "label": "Coward 2026-27 games before 2026-12-14",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "slate",
+   "value": 11,
+   "label": "NBA games on 2026-12-14; Coward 44 was the high, Curry 40 next",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214"
+  },
+  {
+   "key": "gap_curry",
+   "value": 4,
+   "label": "derived: 44 minus Curry 40",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910110"
+  },
+  {
+   "key": "top5",
+   "value": 5,
+   "label": "count of games in the chart",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4903027/gamelog?season=2027"
+  },
+  {
+   "key": "mem_w",
+   "value": 18,
+   "label": "Grizzlies wins (18-9) after the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214"
+  },
+  {
+   "key": "mem_g",
+   "value": 27,
+   "label": "Grizzlies games played (18-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261214"
+  }
+ ]
+}
