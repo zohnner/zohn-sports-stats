@@ -475,7 +475,7 @@ function _nbaRosterGroups(athletes) {
     return groups;
 }
 
-function _nbaTeamGamesCard(title, games, emptyText) {
+function _nbaTeamGamesCard(title, games, emptyText, gamePrefix = 'nba-game-') {
     const rows = games.map(g => {
         let right;
         if (g.done && g.my != null && g.opp != null) {
@@ -489,11 +489,11 @@ function _nbaTeamGamesCard(title, games, emptyText) {
         }
         let day = '';
         if (g.done) { try { day = new Date(g.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); } catch (_) {} }
-        return `<div class="roster-row roster-row--clickable roster-row--split" role="button" tabindex="0" onclick="navigateTo('nba-game-${_escHtml(String(g.id))}')" onkeydown="if(event.key==='Enter')this.click()">
+        return `<div class="roster-row roster-row--clickable roster-row--split" role="button" tabindex="0" onclick="navigateTo('${gamePrefix}${_escHtml(String(g.id))}')" onkeydown="if(event.key==='Enter')this.click()">
                 <div style="display:flex;align-items:center;gap:0.5rem;flex:1;min-width:0">
-                    <span style="color:var(--text-muted);font-size:var(--text-xs);min-width:42px">${day ? _escHtml(day) : ''} ${g.isHome ? 'vs' : '@'}</span>
+                    <span style="color:var(--text-muted);font-size:var(--text-xs);min-width:42px">${day ? _escHtml(day) : ''} ${g.isHome || g.neutral ? 'vs' : '@'}</span>
                     ${g.oppLogo ? `<img src="${_escHtml(g.oppLogo)}" alt="" style="width:20px;height:20px;object-fit:contain;flex-shrink:0" loading="lazy" data-hide-on-error>` : ''}
-                    <span style="font-weight:600;font-size:var(--text-sm)" title="${_escHtml(g.oppName)}">${_escHtml(g.oppAbbr)}</span>
+                    <span style="font-weight:600;font-size:var(--text-sm)" title="${_escHtml(g.oppName)}">${_escHtml(g.oppAbbr)}</span>${g.neutral ? '<span style="color:var(--text-muted);font-size:var(--text-xs)" title="Neutral site">(N)</span>' : ''}
                 </div>
                 <div style="text-align:right;flex-shrink:0">${right}</div>
             </div>`;
