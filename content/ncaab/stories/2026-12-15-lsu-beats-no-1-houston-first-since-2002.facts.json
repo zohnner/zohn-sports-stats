@@ -1,0 +1,262 @@
+{
+ "facts": [
+  {
+   "key": "lsu_rank",
+   "value": 14,
+   "label": "LSU rank at game time",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "no1",
+   "value": 1,
+   "label": "Houston rank at game time (curatedRank 1); also Houston losses (11-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "lsu_pts",
+   "value": 76,
+   "label": "LSU points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "hou_pts",
+   "value": 63,
+   "label": "Houston points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "lsu_w",
+   "value": 11,
+   "label": "LSU wins (11-0); Houston wins (11-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "lsu_l",
+   "value": 0,
+   "label": "LSU losses (11-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "hou_games",
+   "value": 12,
+   "label": "derived: Houston games played, 11-1",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "y2002",
+   "value": 2002,
+   "label": "LSU 66, No. 1 Arizona 65, 2002-12-22 at LSU (opponent curatedRank 1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2003"
+  },
+  {
+   "key": "ari_66",
+   "value": 66,
+   "label": "LSU points vs No. 1 Arizona, 2002-12-22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2003"
+  },
+  {
+   "key": "ari_65",
+   "value": 65,
+   "label": "Arizona points, 2002-12-22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2003"
+  },
+  {
+   "key": "ari_margin",
+   "value": 1,
+   "label": "derived: LSU margin vs Arizona 2002-12-22, 66-65",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2003"
+  },
+  {
+   "key": "between",
+   "value": 3,
+   "label": "derived: LSU regular-season games vs a No. 1 opponent between 2002-12-22 and 2026-12-13 (2012 UK, 2014 FLA, 2025 AUB), all losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season={2002..2027}"
+  },
+  {
+   "key": "y2012",
+   "value": 2012,
+   "label": "2012-01-28: No. 1 Kentucky 74, LSU 50 at LSU",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2012"
+  },
+  {
+   "key": "uk_margin",
+   "value": -24,
+   "label": "derived: LSU margin vs No. 1 Kentucky, 50-74",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2012"
+  },
+  {
+   "key": "uk_24",
+   "value": 24,
+   "label": "derived: Kentucky margin, 74-50",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2012"
+  },
+  {
+   "key": "y2014",
+   "value": 2014,
+   "label": "2014-03-01: No. 1 Florida 79, LSU 61 at Florida",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2014"
+  },
+  {
+   "key": "fla_margin",
+   "value": -18,
+   "label": "derived: LSU margin vs No. 1 Florida, 61-79",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2014"
+  },
+  {
+   "key": "fla_18",
+   "value": 18,
+   "label": "derived: Florida margin, 79-61",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2014"
+  },
+  {
+   "key": "y2025",
+   "value": 2025,
+   "label": "2025-01-30: No. 1 Auburn 87, LSU 74 at LSU",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2025"
+  },
+  {
+   "key": "aub_margin",
+   "value": -13,
+   "label": "derived: LSU margin vs No. 1 Auburn, 74-87",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2025"
+  },
+  {
+   "key": "hou_margin",
+   "value": 13,
+   "label": "derived: LSU margin vs Houston, 76-63; also Auburn margin 87-74",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "y2006",
+   "value": 2006,
+   "label": "2006-03-24 NCAA tournament Atlanta regional: LSU 62, Duke (1 seed) 54",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2006&seasontype=3"
+  },
+  {
+   "key": "duke_62",
+   "value": 62,
+   "label": "LSU points vs Duke, 2006-03-24",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2006&seasontype=3"
+  },
+  {
+   "key": "duke_54",
+   "value": 54,
+   "label": "Duke points, 2006-03-24",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season=2006&seasontype=3"
+  },
+  {
+   "key": "half_hou",
+   "value": 35,
+   "label": "Houston 1st-half points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "half_lsu",
+   "value": 34,
+   "label": "LSU 1st-half points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "h2_lsu",
+   "value": 42,
+   "label": "LSU 2nd-half points; also LSU points in the paint (42)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "h2_hou",
+   "value": 28,
+   "label": "Houston 2nd-half points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "lead",
+   "value": 19,
+   "label": "LSU largest lead",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "fgm",
+   "value": 27,
+   "label": "LSU field goals made (27-46)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "fga",
+   "value": 46,
+   "label": "LSU field goal attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "fgpct",
+   "value": 59,
+   "label": "LSU field goal %",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "hou_paint",
+   "value": 30,
+   "label": "Houston points in the paint",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "hou_3pm",
+   "value": 1,
+   "label": "Houston threes made (1-12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "hou_3pa",
+   "value": 12,
+   "label": "Houston three attempts (1-12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "dessert",
+   "value": 18,
+   "label": "Brice Dessert points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "dessert_share",
+   "value": 24,
+   "label": "derived: Dessert share of LSU points, 18/76 = 23.7%",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "dioubate",
+   "value": 16,
+   "label": "Mo Dioubate points; also Michael Ruzic (16)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "dent",
+   "value": 13,
+   "label": "Donovan Dent points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "dent_ast",
+   "value": 6,
+   "label": "Donovan Dent assists",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921705"
+  },
+  {
+   "key": "top5",
+   "value": 5,
+   "label": "threshold: opponent curatedRank 1-5 at game time",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season={2002..2027}"
+  },
+  {
+   "key": "top5_w",
+   "value": 4,
+   "label": "derived: LSU regular-season wins vs top-5 opponents, 2001-02 through 2025-26 seasons",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season={2002..2027}"
+  },
+  {
+   "key": "top5_l",
+   "value": 13,
+   "label": "derived: LSU regular-season losses vs top-5 opponents, 2001-02 through 2025-26 seasons",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/99/schedule?season={2002..2027}"
+  }
+ ]
+}

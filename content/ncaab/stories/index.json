@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-15-lsu-beats-no-1-houston-first-since-2002",
+      "title": "LSU beat a No. 1 team in the regular season for the first time since 2002",
+      "dek": "The 76-63 win over Houston was the Cougars' first loss and moved LSU to 11-0; the Tigers had lost all 3 of their regular-season games against a No. 1 in between.",
+      "date": "2026-12-15",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "LSU",
+        "HOU"
+      ],
+      "players": [],
+      "hero_stat": "1st regular-season win over a No. 1 team since 2002; LSU had gone 0-3 in those games since",
+      "url": "/ncaab/stories/2026-12-15-lsu-beats-no-1-houston-first-since-2002",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-13-illinois-52-point-win-penn-state-biggest-league-win-in-25-seasons",
       "title": "Illinois beat Penn State by 52, its biggest league win in 25 seasons of data",
       "dek": "The 115 points were also the most Illinois has scored against a team now in its conference in 497 such games on record, 5 more than its old high.",
