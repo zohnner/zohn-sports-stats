@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T02:40:52.859Z",
+  "ranAt": "2026-12-15T04:00:54.450Z",
   "dryRun": false,
-  "itemCount": 602,
+  "itemCount": 615,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,58 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|injury|2026-12-14",
-      "firedAt": "2026-12-15T02:40:52.859Z",
+      "id": "lane-kiffin|trade|2026-12-14",
+      "firedAt": "2026-12-15T04:00:54.450Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
+        "name": "Lane Kiffin",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "LSU",
+        "teamId": 99
       },
-      "event": "injury",
-      "headline": "Lakers hopeful Luka Doncic can return from injury against Timberwolves - Los Angeles Times",
+      "event": "trade",
+      "headline": "Lane Kiffin Faces Another Major Coaching Departure As Ohio State Reportedly Lands Blake Baker",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T02:12:00.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-15T03:52:24.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Lakers hopeful Luka Doncic can return from injury against Timberwolves - Los Angeles Times",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNcG15STBYckxWb0ZaODJVSlpRMGtnZ0dlMWdYdU5DTk50dWJTTVNPbFI3Y21FWFRHQ0Jodmw4VVdFVGxROG1ZdENHTmRnT0ltUTVQb0ZRM0NWY3prR1NhNVJOTWY0eHB5dFAxUzVtWE0wYXRmcG9HZHVWYVZvbmRSOThFczFfcE5hR0o5dkpoZWMtTUVkNXZQRTlGNUUzSVktREdB?oc=5",
-          "at": "2026-12-15T02:12:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Lakers hopeful Luka Doncic can return from injury against Timberwolves - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNR29VSllVX055ekdwamNZWHFhR3lZYWNFb1dacWc4RXpuU3RwSzBGTGVuakJaVF96THJ3YXJ3Z2RyU0dLYWlDMHVYcWFwel9CeGdkZW9jcFhrQjRDQ3dZRUtqSm9qbGNpQTAwQVhLWGRTV1NWUlUwd3dOb0RtbXFYT3RSb2R2NExyWlM3b2g5Zw?oc=5",
-          "at": "2026-12-15T02:12:00.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Lakers hopeful Luka Doncic can return from injury against Timberwolves",
-          "url": "https://sports.yahoo.com/nba/articles/lakers-hopeful-luka-doncic-return-021242247.html",
-          "at": "2026-12-15T02:12:42.000Z"
+          "title": "Lane Kiffin Faces Another Major Coaching Departure As Ohio State Reportedly Lands Blake Baker",
+          "url": "https://sports.yahoo.com/college-football/articles/lane-kiffin-faces-another-major-035224125.html",
+          "at": "2026-12-15T03:52:24.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lakers' JJ Redick Hypes Luka Doncic, Says Star Is Playing at 'All-Defense Level' in 2026-27 - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQc25JVE1TODk3NmNYX0N1Y2hwUWNFaW5ISWY2R3dzc3JCd0lKQXhpUWxuQmhQZDFDX0xxeGx6OFFlekFPWmhrOVFTNHhkdDJMdVZINFJRZGl4bUYzUDA1TE56N19ZSmFabW9kdjlLOFJ4U1ZkOVp3MDIyVEF0RzZaa2FDUDhBa0V6ZERVUmVnUFA2UHhaQzg4OUJaWklxRVJnYjh1WDd2bnVidzJsdWpsWURxZjB0UTRySDVPLVRRWS0?oc=5",
-          "at": "2026-12-15T02:19:09.000Z"
+          "title": "Ohio State, Blake Baker Reportedly to Reach Contract, Lane Kiffin's LSU DC Will Replace Patricia - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOcE9uZGx4Tnk5eERPQk9NbnlIaUVjenVOOWJnX1l5YXg0Q2FFMGF2M1U1Q3ZDcnZscDVIeEpPaXI1c2EyTnpZNENyTllXWlFFN2xONDhRVDJ4REczTUlRSWxDLVo3ck96ZVc1M0wxN0oxRUxoVTd5TVlCYVcwZ0VyYjlnVkFUMjgyTE5WNzZUdG9BTVlzY3FXUzdIenBOMmp1R1J3Njl6WnYtZ0VITFE3N29uU0lYS2RQOWtkZ2FTSDJRbXRXQlF4eHR3ZWpMOVlj?oc=5",
+          "at": "2026-12-15T03:59:11.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Lane Kiffin press conference",
+        "Lane Kiffin trade",
+        "Lane Kiffin locker room"
       ]
     }
   ]
