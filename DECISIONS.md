@@ -4746,3 +4746,28 @@ Tests: `tests/gameKit.test.js`.
 **Why.** `/api/nflsearch` has answered `{results:[], reason:'search failed'}` since D-176, and ⌘K called it with a bare `fetch`, so retired players never appeared.
 
 **What.** ⌘K uses `_espnFetch`, which treats that reason as a down proxy (with the breaker) and searches `site.web.api.espn.com/apis/search/v2` directly (CORS `*`, host already in CSP). `_nflSearchResults` in `js/config.js` mirrors the proxy's parser, and `tests/nflSearchFallback` holds the two together. PR #426. Shipped under v414 with #425; v415 makes browsers fetch the new files.
+
+## D-262 — Daily ESPN snapshots for empty edge pages, and /ncaaf/leaders (2026-12-15)
+
+**Why.** Seven crawlable pages served an empty shell while ESPN refuses Cloudflare (D-176): standings for NCAAF, NCAAB, WNBA and NBA, and leaders for NBA, NCAAB and WNBA. `/ncaaf/leaders` returned 404 (#247). Owner decision: snapshot daily.
+
+**What.** `tools/espn-snapshots.cjs` runs in Actions (`.github/workflows/espn-snapshots.yml`, daily). It runs each page's own `/api/*` proxy handler, where ESPN answers, and commits `content/espn/<name>.json`. Standings are trimmed to the fields the templates read: NCAAB goes from 6 MB to about 106 KB. A file is rewritten only when its data changes. `readSource` takes a `fileSnapshot` option (`assetSnapshot`), used only when both the live read and the Cache API copy fail. The page is then STALE and prints its as-of time. `/ncaaf/standings` now reads ESPN's `total` record, since college football has no `losses` stat. `functions/ncaaf/leaders.js` is new, with a `leaders-ncaaf` snapshot. PRs #427 and #428, verified live 2026-12-15.
+
+## D-263 — NCAAB team pages and the NCAAF team Game Log (2026-12-15)
+
+**Why.** Parity gaps #116 and #167.
+
+**What.**
+- **NCAAB team pages (#219).** `#ncaab-team-{id}` reuses NBA's team-page parts on the shared `_renderTeamPage`: record card, next 3 games, season Game Log, roster and follow star. Standings, Teams and the follow rail link to it. It also fixes the NCAAB Standings Conf column, whose ESPN stat type is `vsconf`. No crawlable `/ncaab/team/:id` URL yet.
+- **NCAAF team Game Log (#375).** Built on the same shared `_espnTeamGames`/`_teamGameLogCard` helpers. The browser review found that ESPN's `/teams/{id}/schedule` returns only the postseason once the regular season ends, which emptied the log through bowl season. The page now also asks for `seasontype=2` and merges the two lists.
+- Both shipped under an asset version that had already deployed. v416 corrects that.
+
+## D-264 — Pick'em playoff replay before launch (2026-12-15)
+
+**Why.** The January playoff pool (D-248) had only ever synced regular-season weeks. Its first spread freeze is Wednesday 2027-01-13, three days after Week 18 ends.
+
+**What.** `tests/pickemPlayoffReplay.test.js` replays the real 2025 postseason through the production sync, freeze, lock, grading and standings code against SQLite with migration 0012, stepping the clock every 10 minutes from Jan 1 to Feb 10, 2026. The fixture is the 13 playoff games plus Week 18 from nflverse. The simulated source matches what the live file shows: rows appear only once a matchup is set, lines move before the freeze, one line arrives late, and scores arrive after the game. Three leagues: ATS with confidence, straight-up, and a 24-member league. Expected results are computed independently from the final rows. Three runs: on time, two 18-hour sync outages (across the Wild Card freeze and across Sunday's games), and rows published Thursday, after the freeze.
+
+**Result.** No bugs found. Every line froze within one tick of Wednesday noon ET, or on first sight when it arrived late. Every pick graded to the independent result, and standings and the Super Bowl tiebreaker matched. Measured: at most 6 D1 queries per ingest (a `db.batch` counts as one against the free plan's 50, per Cloudflare's D1 limits page) and at most 127 rows written in a day. The replay catches each of four injected bugs: the Super Bowl multiplier, a Thursday freeze, skipped clock maintenance, and inverted grading.
+
+**Limits.** nflverse's real publish lag for playoff rows is unknown. If the rows arrive after Wednesday noon, lines freeze when first seen, and ATS members have less time to pick.

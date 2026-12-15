@@ -362,7 +362,12 @@ the evidence that it happened:
    and the Site Probe workflow is green.**
 
 The first playoff spread freeze is Wednesday 2027-01-13 at noon ET (Wild Card
-week starts that day on ESPN's calendar).
+week starts that day on ESPN's calendar). Week 18 ends Sunday 2027-01-10.
+
+**Playoff replay (D-264, 2026-12-15): passed.** `tests/pickemPlayoffReplay.test.js`
+runs the real 2025 postseason through sync, freeze, locks, grading and
+standings. It also covers two 18-hour sync outages and playoff rows that
+arrive after the freeze. No bugs found, at most 6 D1 queries per ingest.
 
 ## Stubbed, deferred, or deliberately absent
 
