@@ -43,25 +43,9 @@ python main.py --mode seed --season 2024   # repeat for each season you want
 The more seasons seeded, the more literally true "unprecedented" is. `bot.db` is
 cached between Actions runs.
 
-## Review-first football content queue
+## Football content queue (removed 2026-12-15)
 
-`content_engine.py` creates ready-to-produce NFL or NCAA Football YouTube Shorts packages from completed ESPN scoreboard events. Each candidate has a copy-ready voiceover, title, caption, five visual beats to guide the clips you select, its source-game link, and an approval checkbox. It is deliberately deterministic: the only factual claims are the final score, ESPN-supplied ranked-team status, and arithmetic derived from them.
-
-```bash
-cd bot
-python content_engine.py --league nfl --date 2026-09-13
-python content_engine.py --league ncaaf --date 2026-09-05
-```
-
-Drafts land in `content-queue/` (gitignored). Start with `*-todays-pick.md`: it holds the top three unique games, complete with copy-ready packages and machine-readable editor manifests. Pick an approved package, source clips you have permission to use, paste the voiceover into your editor, and follow the visual beats. The tool does not generate video or publish anywhere.
-
-The root [content-queue workflow](../.github/workflows/content-queue.yml) runs after the main NFL/NCAAF result windows and uploads the queue as a GitHub Actions artifact. Use **Run workflow** to generate an on-demand queue; leave the date blank for the previous UTC day.
-
-Run its offline checks with:
-
-```bash
-python -m unittest discover -s tests
-```
+`content_engine.py` and its workflow built YouTube Shorts packages; the channel was terminated (D-137) and the workflow never ran again, so both were removed. Git history has them.
 
 ## Play visualizer (NFL, feeds the content queue)
 
@@ -69,7 +53,7 @@ python -m unittest discover -s tests
 from real nflverse tracking data — ball/player positions frame-by-frame, route
 trails, coverage lines, ball-carrier speed, a distance-gated ball-carrier guess,
 and a rough (heuristic, not calibrated) completion-probability estimate. Output
-is an MP4, meant to be cut into clips for `content_engine.py`'s Shorts packages
+is an MP4, meant to be cut into clips
 — it does not run on the live site (Cloudflare Pages has no Python runtime), and
 it does not publish anywhere itself.
 

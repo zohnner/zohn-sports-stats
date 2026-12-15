@@ -4,7 +4,7 @@
 
 This file says what SportStrata is for, what rules never bend, and what the next season of work is aiming at. It is short on purpose. History lives in `DECISIONS.md`. The previous version of this file (frozen 2026-09-14) is kept at `docs/archive/GOALS-2026-09-14.md` for its reasoning trail.
 
-Last resynced: 2026-11-18, against `DECISIONS.md` through D-211.
+Last resynced: 2026-12-15, against `DECISIONS.md` through D-257.
 
 ---
 
@@ -54,8 +54,8 @@ Ads and sponsorships are permitted in principle (D-069) but deliberately on hold
 |---|---|---|
 | MLB | Flagship, full depth | None open. Offseason until spring training |
 | NFL | Live | No team-season history for "first since 1999" checks (#148) |
-| NCAA Football | Live | Team pages lack results and a game log (#167) |
-| NCAA Men's Basketball | Live, thinnest | No team pages (#116), player pages (#117) or player game log |
+| NCAA Football | Live | Team page game log built (#167, PR #375), waiting on the owner's merge |
+| NCAA Men's Basketball | Live, thinnest | Team pages built (#116, PR #219), waiting on the owner's merge; no player pages (#117) or player game log |
 | NBA | Live (D-161) | No Playoff Picture |
 | WNBA | Live, offseason | No team page, no player game log, no Stories |
 | NHL | Parked | Preview only. No work without an owner decision recorded here first |
@@ -72,7 +72,7 @@ The sports calendar sets the deadlines. Dates are approximate and should be chec
 |---|---|---|
 | Early–mid December | Conference championships, CFP selection, bowls begin | NCAAF team-page results (#167). The ranked-games list (#169) shipped 2026-11-18. CFP page (projection + live bracket, D-247) built 2026-12-06, live through the Jan 25 title game |
 | Mid December | Fantasy football playoffs | In-season fantasy tools working. Nothing new required |
-| January – mid February | NFL playoffs and Super Bowl | NFL team-season history (#148) so Stories can verify historical claims |
+| January – mid February | NFL playoffs and Super Bowl | Pick'em leagues' playoff pool (D-248): first spread freeze Wed 2027-01-13 noon ET, so invites go out before then. NFL team-season history (#148) so Stories can verify historical claims |
 | Mid February | MLB spring training | Confirm the MLB season rollover (D-206) |
 | Mid March | Selection Sunday and the NCAA tournament | NCAAB team pages, player pages and game log, live and crawlable |
 | Late March | MLB Opening Day | Stories back on MLB; refresh park factors (due April 2027) |
@@ -85,11 +85,13 @@ The sports calendar sets the deadlines. Dates are approximate and should be chec
 
 In order:
 
-1. **NCAAF during the College Football Playoff:** ship #167 before the first round (deadline set to 2026-12-18; selection day passed without it). (#169, the ranked-games list on NCAAF and NCAAB Rankings, shipped 2026-11-18.)
-2. **NCAAB before March:** team pages (#116), then player pages (#117), then the player game log. The tournament is NCAAB's biggest traffic window, and NCAAB has the most `no` cells in the audit matrix.
-3. **NFL history before the playoffs:** #148, which also clears a group of open `derived-stat` issues.
-4. **NBA Playoff Picture before April.**
-5. **Keep the integrity layer green.** A red Contract Check or Integrity Audit is fixed before new features.
+0. **Production reliability before any pick'em invite:** D-257 (PR #422) stops the error-1102 CPU failures; the Site Probe workflow must be green before commissioners are invited.
+1. **The pick'em playoff pool** (D-248) for the NFL playoffs: the near-term wedge (owner, 2026-12-15).
+2. **NCAAF during the College Football Playoff:** ship #167 before the first round (deadline set to 2026-12-18; selection day passed without it). (#169, the ranked-games list on NCAAF and NCAAB Rankings, shipped 2026-11-18.)
+3. **NCAAB before March:** team pages (#116), then player pages (#117), then the player game log. The tournament is NCAAB's biggest traffic window, and NCAAB has the most `no` cells in the audit matrix.
+4. **NFL history before the playoffs:** #148, which also clears a group of open `derived-stat` issues.
+5. **NBA Playoff Picture before April.**
+6. **Keep the integrity layer green.** A red Contract Check or Integrity Audit is fixed before new features.
 
 The machine-readable order below is what agents follow (agent automation spec, 2026-12-05). Edit it to reorder work. `deadline:` moves an item to the front within 7 days of the date; `after:` waits for another issue to close.
 
@@ -100,16 +102,17 @@ The machine-readable order below is what agents follow (agent automation spec, 2
 4. #148 build
 <!-- queue:end -->
 
-Build runs take work from the queue above; `+1` counts only break ties among `[parity]` issues the queue doesn't list.
+The scheduled parity/build run is paused until February (owner, 2026-12-15); interactive sessions take the near-term work. When it resumes, build runs take work from the queue above; `+1` counts only break ties among `[parity]` issues the queue doesn't list.
 
 ---
 
 ## How the work runs
 
-- **Muse** (scheduled agent) writes Stories daily, one PR per sport, auto-merged when CI passes (D-187). It files `[muse-found]`, `[parity]` and `[derived-stat]` issues (D-197).
-- **Parity / build run** (scheduled Claude Code) builds the next queue item, at most two open PRs; the merge steward merges by tier.
+- **Story desk** (scheduled Claude Code, 02:00 and 10:00 ET) is the primary Stories writer (D-244); story PRs auto-merge when CI passes (D-187). The postgame watcher starts it after NFL night games. **Muse** has written nothing since 2026-12-08.
+- **Parity / build run** (scheduled Claude Code): paused until February (owner, 2026-12-15). When on, it builds the next queue item, at most two open PRs; the merge steward merges by tier.
 - **Responder** (scheduled Claude Code) diagnoses red Contract Check, audit and auto-revert issues and opens at most one fix PR each, three a day.
 - **Desk run** posts one daily brief issue, read-only (D-202).
+- **Site probe** (every 30 minutes, D-257) opens one `site-probe` issue when more than 8% of production requests fail.
 - **Audit run** (Mondays) looks for gaps and faults on purpose and files up to three `[audit]` issues (D-199).
 - **The owner** merges protected-tier PRs, and every PR while `tools/merge/policy.json` is in batch mode.
 

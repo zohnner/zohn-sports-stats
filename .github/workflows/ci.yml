@@ -4,7 +4,7 @@ name: SportStrata CI
 # non-skippable gate. The checks themselves are unchanged (same commands, same
 # pass/fail logic) — this workflow only makes them run automatically instead of
 # depending on someone remembering to type /deploy-check before pushing.
-# Added 2026-08-08 (full-team audit finding — docs/full-audit-2026-08-08.md A1):
+# Added 2026-08-08 (full-team audit finding — docs/archive/full-audit-2026-08-08.md A1):
 # no CI previously ran on push/PR at all, on a repo that now holds Stripe
 # entitlement scaffolding and session auth.
 
