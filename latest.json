@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T19:11:02.341Z",
+  "ranAt": "2026-12-15T19:20:55.210Z",
   "dryRun": false,
-  "itemCount": 633,
+  "itemCount": 657,
   "watching": 65,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|remarks|2026-12-15",
-      "firedAt": "2026-12-15T19:11:02.341Z",
+      "id": "pittsburgh-steelers|benched|2026-12-15",
+      "firedAt": "2026-12-15T19:20:55.210Z",
       "update": true,
       "entity": {
         "name": "Pittsburgh Steelers",
@@ -185,8 +185,8 @@
         "team": "PIT",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Pat McAfee blasts 'despicable human beings' critiquing his interaction with Steelers' Mike McCarthy on MNF - ClutchPoints",
+      "event": "benched",
+      "headline": "Former Steelers CB calls for Pittsburgh to start Drew Allar",
       "sourceFamilies": [
         "espn",
         "google_news",
@@ -194,10 +194,10 @@
         "yahoo"
       ],
       "sourceCount": 4,
-      "mentionCount": 8,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T18:45:00.000Z",
-      "score": 49,
+      "firstSeenAt": "2026-12-15T18:59:07.000Z",
+      "score": 47,
       "showUploads": [
         {
           "show": "The Rich Eisen Show",
@@ -208,18 +208,6 @@
         }
       ],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Pat McAfee blasts 'despicable human beings' critiquing his interaction with Steelers' Mike McCarthy on MNF - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQaUVNTEJaOTZWU3VqbTZIS05xT3lIZWJRYUxFVE0tYkZUVHJWMWxZMlNBQ1lUQS1PWmx5Z2o3bWxnUlhWZHItV3FwQW1tbXQ3RFlqbHlxaGFaQ2pQM0h0UGc2OHp3aFJDSkRubkJpLW9RczBtVFdINDI2XzRGcG4zTGlzU3NLUWVoYWJpLUJ2ekttTGlia2RVWGxBa3paTk9TanY4VTlVZ2ZlV28xTDlpQ2JfeEZmR2FubGNYVzlCaw?oc=5",
-          "at": "2026-12-15T18:45:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Pat McAfee on pregame Mike McCarthy meeting: 'I was very worried about that'",
-          "url": "https://sports.yahoo.com/nfl/articles/pat-mcafee-pregame-mike-mccarthy-184921119.html",
-          "at": "2026-12-15T18:49:21.000Z"
-        },
         {
           "family": "yahoo",
           "title": "Former Steelers CB calls for Pittsburgh to start Drew Allar",
@@ -259,51 +247,8 @@
       ],
       "searchHints": [
         "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers remarks",
+        "Pittsburgh Steelers benched",
         "Pittsburgh Steelers locker room"
-      ]
-    },
-    {
-      "id": "deion-sanders|remarks|2026-12-15",
-      "firedAt": "2026-12-15T19:11:02.341Z",
-      "update": false,
-      "entity": {
-        "name": "Deion Sanders",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "COLO",
-        "teamId": 38
-      },
-      "event": "remarks",
-      "headline": "Deion Sanders Calls Out ‘Lies’ About Browns’ Shedeur Sanders - Heavy.com",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T18:42:53.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Deion Sanders Calls Out ‘Lies’ About Browns’ Shedeur Sanders - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNN1M5RDh4LW9kWkppOUl4bXVOakh1LURoYlZtbGplMkdGOTI5eDhQd0xXeFNLWWJWdjNyRlctZWxBZFdaS29ubjliNElhSDVoQjU1NTdYeHZ4Y3cyY2JsekRwclNOZWNVdlZfbDRSWFFPamRSSUs3R2RXZDJDQmlNWWRzTnIyZTFqcHBJeEJYeEtzR05FT1E?oc=5",
-          "at": "2026-12-15T18:42:53.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Deion shreds Shedeur critics' pre-draft racial stereotypes after seeing son win",
-          "url": "https://www.espn.com/nfl/story/_/id/50790930/deion-sanders-brought-tears-watching-shedeur-sanders-win",
-          "at": "2026-12-15T18:48:41.000Z"
-        }
-      ],
-      "searchHints": [
-        "Deion Sanders press conference",
-        "Deion Sanders remarks",
-        "Deion Sanders locker room"
       ]
     }
   ]
