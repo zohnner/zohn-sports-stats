@@ -10,7 +10,7 @@
 // wnba-player-{id} SPA view) is real.
 
 import { shell, rawShell } from '../_shell.js';
-import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
+import { readSource, assetSnapshot, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
 
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
@@ -25,6 +25,7 @@ export async function onRequest(context) {
         if (!env.ASSETS) return shell(env, request.url);
         const src = await readSource('leaders:wnba', new URL('/api/wnbastats', request.url), {
             maxStaleMs: TOLERANCE.leaders, validate: SHAPES.leaders, waitUntil: p => context.waitUntil(p),
+            fileSnapshot: assetSnapshot(env, request.url, 'leaders-wnba'),
             init: { cf: { cacheTtl: 900, cacheEverything: true } },
         });
         if (!src.data) return shell(env, request.url);

@@ -127,11 +127,33 @@ export async function readSource(key, url, opts = {}) {
     if (snap && maxStaleMs > 0 && ageMs <= maxStaleMs) {
         return { state: 'STALE', data: snap.data, fetchedAt: snap.fetchedAt, ageMs, reason: got.reason };
     }
+
+    // D-262: last resort, the copy a daily GitHub job committed (content/espn/).
+    // Any age: it's rewritten only when the data changes (an offseason table
+    // stays put for months and is still right), and staleNote prints its date.
+    if (opts.fileSnapshot && maxStaleMs > 0) {
+        let file = null;
+        try { file = await opts.fileSnapshot(); } catch (_) { file = null; }
+        const ok = file && file.data && typeof file.fetchedAt === 'number' && !(validate && validate(file.data));
+        if (ok) {
+            return { state: 'STALE', via: 'file', data: file.data, fetchedAt: file.fetchedAt, ageMs: now - file.fetchedAt, reason: got.reason };
+        }
+    }
     return {
         state: 'DOWN', data: null, fetchedAt: snap ? snap.fetchedAt : null, ageMs,
         reason: !snap ? got.reason
             : maxStaleMs > 0 ? `${got.reason}; last good copy too old`
             : `${got.reason}; caller accepts live data only`,
+    };
+}
+
+// D-262: reads content/espn/<name>.json, written by tools/espn-snapshots.cjs.
+// Pass as readSource's fileSnapshot option.
+export function assetSnapshot(env, base, name) {
+    return async () => {
+        if (!env || !env.ASSETS) return null;
+        const r = await env.ASSETS.fetch(new URL(`/content/espn/${name}.json`, base));
+        return r.ok ? r.json() : null;
     };
 }
 

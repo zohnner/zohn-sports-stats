@@ -7,7 +7,7 @@
 // instead of WNBA's 2. Same HTML for humans and bots; fail-safe.
 
 import { shell, rawShell } from '../_shell.js';
-import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
+import { readSource, assetSnapshot, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
 
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
@@ -40,6 +40,7 @@ export async function onRequest(context) {
         const confs = [];
         const src = await readSource('standings:nba', new URL('/api/nbastandings', request.url), {
             maxStaleMs: TOLERANCE.standings, validate: SHAPES.standings, waitUntil: p => context.waitUntil(p),
+            fileSnapshot: assetSnapshot(env, request.url, 'standings-nba'),
             init: { cf: { cacheTtl: 1800, cacheEverything: true } },
         });
         const data = src.data;
