@@ -41,12 +41,16 @@ async function loadNFLSOS() {
 
     try {
         let data = _sos.data;
-        if (!data && window.ApiCache) data = ApiCache.get('nflsos');
+        if (!data && window.ApiCache) {
+            const cached = ApiCache.get('nflsos');
+            if (cached && cached.ok) data = cached;
+        }
         if (!data) {
             const res = await fetch('/api/nflsos');
             if (!res.ok) throw new Error('sos ' + res.status);
             data = await res.json();
-            if (window.ApiCache) ApiCache.set('nflsos', data, ApiCache.TTL.DAILY);
+            // Cache only a real table: a cached "not available" outlived the fix (D-266).
+            if (window.ApiCache && data && data.ok) ApiCache.set('nflsos', data, ApiCache.TTL.DAILY);
         }
         _sos.data = data;
         if (!data.ok || !data.teams || !data.teams.length) {

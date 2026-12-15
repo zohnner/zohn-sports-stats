@@ -4782,3 +4782,13 @@ Tests: `tests/gameKit.test.js`.
 
 **Limits.** The thresholds are judgment, not measurement: the 12-hour score window assumes nflverse posts scores within hours, which I have not timed. If the heat trigger Worker stops, the sync and this monitor stop together; the desk brief's 36-hour workflow check is what notices.
 
+## D-266 — NFL Strength of Schedule served from a daily snapshot (2026-12-15)
+
+**Why.** `/nfl-sos` showed "Strength of schedule isn't available yet for 2026" on production. `/api/nflsos` joins two sources: the 2025 defensive numbers from nflverse, and the 2026 schedule from the ESPN scoreboard. ESPN refuses Cloudflare (D-176), so the schedule half came back empty every time. The client also cached that failure for 12 hours.
+
+**What.** `tools/espn-snapshots.cjs` gains `nfl-sos`, which runs the same handler in the daily Actions job, where ESPN answers. It rejects anything short of 32 teams with a schedule and commits `content/espn/nfl-sos.json` (about 10 KB) only when the table changes. `/api/nflsos` reads that file through `env.ASSETS` first and serves it only when it is for the season asked for, tagged with `fetchedAt` and a snapshot source. Otherwise, or with `?debug=1`, it computes live as before. The Node job has no `ASSETS`, so it always computes live. `js/sos.js` now caches only a successful table.
+
+**Effect.** The page no longer depends on ESPN answering Cloudflare, and a normal request no longer downloads and parses nflverse's weekly gzip on Cloudflare's CPU budget.
+
+**Limits.** From March, `defaultSeason()` moves to the next season. Until that season's schedule is released, the live path fails and the page says "not available yet". That is true, and it matches what it said before.
+

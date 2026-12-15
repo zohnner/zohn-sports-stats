@@ -103,7 +103,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `tools/contract-check.cjs` + `tools/contracts/` | Nightly upstream contract monitor. **Change a mirrored client fetch → update its contract in the same commit; a story citing a new route needs a matching contract `sources`** |
 | `tools/heat/` + `tools/insiders/` | Read-only story discovery for the clip pipeline (D-220) |
 | `tools/fields/` + `content/nfl/fields/` | NFL home field profiles; `build-index.cjs --check` is the CI gate |
-| `tools/nba-standings.cjs` / `tools/ncaaf-teams.cjs` / `tools/espn-snapshots.cjs` | Daily snapshots for ESPN-blocked edge pages; `espn-snapshots` runs the page's own `/api` proxy in Actions and commits `content/espn/*.json`, read via `readSource`'s `fileSnapshot` (D-262). Tests: `tests/espnSnapshots` |
+| `tools/nba-standings.cjs` / `tools/ncaaf-teams.cjs` / `tools/espn-snapshots.cjs` | Daily snapshots for ESPN-blocked edge pages; `espn-snapshots` runs the page's own `/api` proxy in Actions and commits `content/espn/*.json`, read via `readSource`'s `fileSnapshot` (D-262); `/api/nflsos` serves its own `nfl-sos` snapshot (D-266). Tests: `tests/espnSnapshots`, `nflSosSnapshot` |
 | `tools/gen-sitemap.cjs` | Sitemap generator, refreshed daily by workflow |
 | `content/<sport>/stories/` | Committed stories: `.md` + `.facts.json` + `.social.md` + generated `index.json` |
 | `migrations/` | D1 schema |
