@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T04:30:54.347Z",
+  "ranAt": "2026-12-15T05:40:54.223Z",
   "dryRun": false,
-  "itemCount": 655,
+  "itemCount": 561,
   "watching": 65,
   "health": [
     {
@@ -157,76 +157,71 @@
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "victor-wembanyama|remarks|2026-12-14",
-      "firedAt": "2026-12-15T04:30:54.347Z",
+      "id": "jacksonville-jaguars|injury|2026-12-15",
+      "firedAt": "2026-12-15T05:40:54.223Z",
       "update": false,
       "entity": {
-        "name": "Victor Wembanyama",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Jacksonville Jaguars",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "JAX",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - New York Post",
+      "event": "injury",
+      "headline": "trevor lawrence concussion",
       "sourceFamilies": [
+        "espn",
         "google_news",
-        "yahoo"
+        "trends"
       ],
-      "sourceCount": 2,
-      "mentionCount": 4,
+      "sourceCount": 3,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T04:06:00.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-15T05:20:00.000Z",
+      "score": 36,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNdXNCdy1JR3AxcUw5MGc0NDNySTJPQk1YV3djRGl4eHRhbTJLRXphbUJHeGEtdVE5ZmlDTzIyNWNSRnIxc09tSk50WUxJRGozZ0dNc1B5T2d2NHV0QkdTdnhfdWJmbEdkb0ZmdmNoSS1VdVhVSjhYV0JLQkRadW85UnFBeGgySkRHcGYxV2IwTWdNVkk4MFBkV0IybGJDMzhSUUpWSlVpLW1Rb2s5d2c?oc=5",
-          "at": "2026-12-15T04:06:00.000Z"
+          "family": "trends",
+          "title": "trevor lawrence concussion",
+          "url": "https://sports.yahoo.com/nfl/articles/jaguars-qb-trevor-lawrence-enters-051349444.html",
+          "at": "2026-12-15T05:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - AOL.com",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjMDU2OHJCQVg4VW5FZ1FfY0Q0a3dha3laWHZwRTNiNmpXLTcxM1dIZlZucXR5WndMdXhGZ3pybWxQaXpFQ3l1N1A4V18zckZKT3hCRUtOX0l4bUtPamZpLXd4SFoxR1o2WmxKV055Vm5TTS1CT2JzTnRR?oc=5",
-          "at": "2026-12-15T04:06:00.000Z"
+          "title": "Jaguars QB Trevor Lawrence in concussion protocol after MNF win - The Florida Times-Union",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQOWkxWmVUcUtFZGU4V1pJUmVCeU9RN19QNGd1VXFWMTVWRkZ6dGtkclJSNXd1ZlkxOHYxSjNkcnBoNnM3N1o5cVlrYnc4VjNvQ3gzcWFUTlphZlFqZUNGQ3l3elRPNTFQeXY2THRqWmtnejEzUUVyX1B5WGdyenJncGxfWkVQOFRjcjVfajNzRXp2eGY0OW1CODUyN3AwV1o5TTJWR3pXZkU0aS1JeUptOEZQSW9PYkdoUERRS05jaE5yeE1Kb0Z2Q0pSN1FjSkp1Q2JFWEg2T3U?oc=5",
+          "at": "2026-12-15T05:33:31.000Z"
         },
         {
-          "family": "google_news",
-          "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTGVKZ2JwMUFaZHhqZ3FjdzdwMUM5d0JEUGJFOXM2RHJjaDFMZ19pTFdORHhPeU9SRVMtOUJHbWdPdDNLdGlWU1draFlLZUZmWXVSSFNsU0dCVnc0elRWVEtMRVZYbnQwR2d5RjFCOEtJcFZDV0hydmZoTWl0ODhjVjAzZXVHUQ?oc=5",
-          "at": "2026-12-15T04:06:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season",
-          "url": "https://sports.yahoo.com/nba/articles/jj-redick-says-luka-doncic-040606684.html",
-          "at": "2026-12-15T04:06:06.000Z"
+          "family": "espn",
+          "title": "Jaguars place Trevor Lawrence in concussion protocol after win",
+          "url": "https://www.espn.com/nfl/story/_/id/50786598/jaguars-place-qb-lawrence-concussion-protocol-win",
+          "at": "2026-12-15T05:39:35.000Z"
         }
       ],
       "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama remarks",
-        "Victor Wembanyama locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars injury",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
