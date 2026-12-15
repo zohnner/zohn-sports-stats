@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T22:20:56.288Z",
+  "ranAt": "2026-12-15T23:10:56.871Z",
   "dryRun": false,
-  "itemCount": 671,
+  "itemCount": 623,
   "watching": 65,
   "health": [
     {
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|released|2026-12-15",
-      "firedAt": "2026-12-15T22:20:56.288Z",
+      "id": "mike-mccarthy|benched|2026-12-15",
+      "firedAt": "2026-12-15T23:10:56.871Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
-        "kind": "team",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": "GB",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "released",
-      "headline": "Packers make practice squad moves",
+      "event": "benched",
+      "headline": "Steelers sticking with Mason Rudolph after MNF loss, head coach Mike McCarthy confirms",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,70 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T21:53:11.000Z",
+      "firstSeenAt": "2026-12-15T22:58:41.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Steelers' Roman Wilson Deserves More Opportunities After Two Snaps, Mike McCarthy Admits - Steeler Nation",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNG9hQ3pwZE5YVS1qRDRCUnBpUzBoVm9EV1ZYR096LU5RUGN0RXI1Wk9YYjg2aEFWQWhxLUR2T25JbWE5ZS15TVdZbDFiUFZfT29oVXNPeW10QUpUOXZGZnhfWlR1MVU2TklaVnNtd3hkc0NhUm53a2V0SnR2em45QWt1eDZwRFRvTXp1NHBMUkQ4Q3I4?oc=5",
+          "at": "2026-12-15T22:58:41.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Steelers sticking with Mason Rudolph after MNF loss, head coach Mike McCarthy confirms",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/steelers-sticking-with-mason-rudolph-after-mnf-loss-head-coach-mike-mccarthy-confirms-230632785.html",
+          "at": "2026-12-15T23:06:32.000Z"
+        }
+      ],
+      "searchHints": [
+        "Mike McCarthy press conference",
+        "Mike McCarthy benched",
+        "Mike McCarthy locker room"
+      ]
+    },
+    {
+      "id": "jacksonville-jaguars|benched|2026-12-15",
+      "firedAt": "2026-12-15T23:10:56.871Z",
+      "update": false,
+      "entity": {
+        "name": "Jacksonville Jaguars",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "JAX",
+        "teamId": null
+      },
+      "event": "benched",
+      "headline": "Steelers sticking with Mason Rudolph after MNF loss, head coach Mike McCarthy confirms",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-15T22:44:24.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Gronk & Jules react to the Bills' huge comeback win over the Packers - FOX Sports",
-          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBKVjJEdHJaOUtJandEMlJqUy1VVVlNa3dDLUV4eDYwaVhxNWM5TDFxNVRKRFBwaldUOVhGVndSRU9MTUduRmhxOFE4RWMtRWxDMEdoanFPalNwX01tTUxYQmhR?oc=5",
-          "at": "2026-12-15T21:53:11.000Z"
+          "title": "Jaguars HC Liam Coen Shares Revealing Trevor Lawrence Injury Detail - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOcUJKaGpIcXF3YS0zeDdBMXkwQWVLZFdVYjl5RUZRZ0JJbjNNbzdwMWd2UGNHWWRUVUY1RlhYODZxRzZIbk94T3NuN2tBN1ZtcG1sN3J2cUpTTmQwVVpZZFJlbkVMX1Q5clRQcXdSZTNmbmMzXzhzWmhRM0VCUHE1QXVxMXNiU3c5MmlfQTRueENwdU94bFN1NFFR?oc=5",
+          "at": "2026-12-15T22:44:24.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Packers make practice squad moves",
-          "url": "https://sports.yahoo.com/nfl/articles/packers-practice-squad-moves-220616153.html",
-          "at": "2026-12-15T22:06:16.000Z"
+          "title": "Steelers sticking with Mason Rudolph after MNF loss, head coach Mike McCarthy confirms",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/steelers-sticking-with-mason-rudolph-after-mnf-loss-head-coach-mike-mccarthy-confirms-230632785.html",
+          "at": "2026-12-15T23:06:32.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers released",
-        "Green Bay Packers locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars benched",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
