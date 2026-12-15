@@ -123,3 +123,33 @@ test('neutral site: marked (N) and never "@", whichever side ESPN calls home', (
     const plain = ctx._teamGameLogCard(ctx._espnTeamGames(FX.events, '254').log, { gamePrefix: 'ncaaf-game-' });
     assert.doesNotMatch(plain, /\(N\)<\/span><\/td>/);
 });
+
+// Bowl season: ESPN's default /teams/{id}/schedule returns only the postseason
+// (Utah, 2026-12-15: one unplayed CFP game). The page must also ask for
+// seasontype=2, or the Game Log is empty from the last regular-season week to
+// the title game.
+test('in bowl season the page asks for the regular season too, and keeps the next CFP game', async () => {
+    const helpers = read('ncaaf.js').match(/^async function _ncaafTeamSchedule\([\s\S]*?^}\n\nfunction _mergeScheduleEvents\([\s\S]*?^}/m);
+    assert.ok(helpers, '_ncaafTeamSchedule/_mergeScheduleEvents not found in js/ncaaf.js');
+    const cfp = { ...FX.postseasonEvent, id: 'cfp-next', competitions: [{ ...FX.postseasonEvent.competitions[0], status: { type: { completed: false, state: 'pre' } } }] };
+    const asked = [];
+    const c2 = { ApiCache: ctx.ApiCache, Promise, Map, String };
+    c2.espnNCAAFFetch = async (p, params) => {
+        asked.push(params.seasontype || 'default');
+        return params.seasontype === 2 ? { events: FX.events } : { events: [cfp] };
+    };
+    vm.createContext(c2);
+    vm.runInContext(helpers[0] + '\n;globalThis.__sched = _ncaafTeamSchedule;', c2);
+    const events = await c2.__sched(FX.team.id);
+    assert.deepEqual(asked.sort(), [2, 'default'].sort());
+    assert.equal(ctx._espnTeamGames(events, FX.team.id).log.length, 13);
+    assert.ok(events.some(e => e.id === 'cfp-next'), 'the next CFP game stays for the Schedule card');
+});
+
+test('the merge keeps one copy of an event both lists carry', () => {
+    const helpers = read('ncaaf.js').match(/^function _mergeScheduleEvents\([\s\S]*?^}/m);
+    const c3 = { Map, String };
+    vm.createContext(c3);
+    vm.runInContext(helpers[0] + '\n;globalThis.__m = _mergeScheduleEvents;', c3);
+    assert.equal(c3.__m([{ id: 1 }, { id: 2 }], [{ id: '2' }, { id: 3 }]).length, 3);
+});

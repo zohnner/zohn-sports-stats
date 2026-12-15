@@ -1561,6 +1561,24 @@ async function _ncaafTeamAndRoster(id) {
 }
 
 // ── Team detail (D-044 P4) — banner + team leaders ───────────
+// ESPN's /teams/{id}/schedule with no seasontype answers only the postseason
+// once the regular season ends (Utah on 2026-12-15: 1 unplayed CFP game, not
+// its 13 finals), which emptied the Game Log through bowl season. Ask for both:
+// the default list carries the next bowl/CFP game, seasontype=2 the log.
+async function _ncaafTeamSchedule(id) {
+    const [dflt, reg] = await Promise.all([
+        espnNCAAFFetch(`/teams/${id}/schedule`, {}, ApiCache.TTL.MEDIUM).catch(() => null),
+        espnNCAAFFetch(`/teams/${id}/schedule`, { seasontype: 2 }, ApiCache.TTL.MEDIUM).catch(() => null),
+    ]);
+    return _mergeScheduleEvents((dflt && dflt.events) || [], (reg && reg.events) || []);
+}
+
+function _mergeScheduleEvents(...lists) {
+    const byId = new Map();
+    for (const ev of lists.flat()) if (ev && ev.id != null && !byId.has(String(ev.id))) byId.set(String(ev.id), ev);
+    return [...byId.values()];
+}
+
 async function showNCAAFTeam(id) {
     const grid = document.getElementById('playersGrid');
     if (!grid) return;
@@ -1577,7 +1595,7 @@ async function showNCAAFTeam(id) {
     }
     if (!team) { grid.innerHTML = _ncaafErr('Team not found.', 'displayNCAAFTeams'); return; }
     let sched = [], stats = null, stdRow = null;
-    try { const sd = await espnNCAAFFetch(`/teams/${id}/schedule`, {}, ApiCache.TTL.MEDIUM); sched = (sd && sd.events) || []; } catch (err) { Logger.warn('NCAAF schedule fetch failed', err, 'NCAAF'); }
+    try { sched = await _ncaafTeamSchedule(id); } catch (err) { Logger.warn('NCAAF schedule fetch failed', err, 'NCAAF'); }
     try { stats = await _espnFetch(`/api/ncaafstats?season=${_ncaaf.season}`).then(r => r.json()); } catch (err) { Logger.warn('NCAAF team stats fetch failed', err, 'NCAAF'); }
     // Team Record card (mirrors MLB's _mlbTeamStatsCard) — reuses the same
     // fetchNCAAFStandings() the Standings view already calls, ApiCache-backed,
