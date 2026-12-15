@@ -94,9 +94,12 @@ module.exports = {
         },
         {
             id: 'ncaaf-team-schedule',
-            mirrors: 'js/ncaaf.js team page schedule (/teams/{id}/schedule); story source',
+            // seasontype=2: once the regular season ends the default list holds
+            // only the postseason (Utah, 2026-12-15: 1 game), so the client's
+            // game log reads this half (js/ncaaf.js _ncaafTeamSchedule).
+            mirrors: 'js/ncaaf.js _ncaafTeamSchedule game log (/teams/{id}/schedule?seasontype=2); story source',
             sources: [/college-football\/teams\/[^/?\s]+\/schedule/],
-            route: () => '/api/ncaaf?path=/teams/333/schedule',
+            route: () => '/api/ncaaf?path=/teams/333/schedule&seasontype=2',
             paths: [
                 'team.abbreviation',
                 'events[].id',
