@@ -31,7 +31,7 @@ test('fail-safe route matches each template\'s own success route', () => {
     const cases = {
         '/nfl': 'nfl-home', '/nba/': 'nba-home',
         '/nfl/leaders': 'nfl-leaders', '/nfl/standings': 'nfl-standings', '/nba/leaders': 'nba-leaders',
-        '/ncaaf/rankings': 'ncaaf-rankings', '/wnba/standings': 'wnba-standings',
+        '/ncaaf/rankings': 'ncaaf-rankings', '/ncaaf/leaders': 'ncaaf-leaders', '/wnba/standings': 'wnba-standings',
         '/nfl/team/jax': 'nfl-team-JAX', '/nfl/team/lar/los-angeles-rams': 'nfl-team-LAR',
         '/nfl/game/401873182': 'nfl-game-401873182', '/ncaaf/team/2/auburn': 'ncaaf-team-2',
         '/mlb/game/776543': 'mlb-live-776543', '/nba/player/1966/lebron-james': 'nba-player-1966',
