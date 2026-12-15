@@ -552,3 +552,117 @@ export async function ingestSyncPayload(db, payload, now = Date.now()) {
 			+ grading.picksWritten + grading.gamesStamped + stateWritten,
 	};
 }
+
+// --- Health (the monitor's GET ?health=1, D-265) ---
+
+// How late each step may run before the monitor calls it a problem. The
+// sync dispatches every 10 minutes and writes last_checked_at at least
+// hourly, so 3 hours of silence means several missed runs, not one slow one.
+export const HEALTH_LIMITS = {
+	silentMs: 3 * 60 * 60 * 1000,
+	errorMs: 30 * 60 * 1000,
+	freezeMs: 30 * 60 * 1000,
+	gradeMs: 30 * 60 * 1000,
+	// nflverse scores have landed within hours of the final whistle; 12h
+	// after kickoff leaves room for a slow night without waiting a day.
+	scoresMs: 12 * 60 * 60 * 1000,
+	// Week 18 ends Sunday night and Wild Card lines freeze Wednesday noon
+	// ET: 48h with no next game warns by Tuesday night.
+	nextWeekMs: 48 * 60 * 60 * 1000,
+};
+
+function idList(ids) {
+	const shown = ids.slice(0, 5).join(', ');
+	return ids.length > 5 ? `${shown}, +${ids.length - 5} more` : shown;
+}
+
+// Pure: turns what getSyncHealth read into a list of problems. Each one
+// names a step of the pipeline and what the owner can look at.
+export function healthProblems({ state, season, games, ungradedGameIds, summary }, now, limits = HEALTH_LIMITS) {
+	const problems = [];
+	const checkedAt = state?.season === season ? state?.last_checked_at ?? null : null;
+	if (checkedAt == null || now - checkedAt >= limits.silentMs) {
+		problems.push({
+			code: 'sync_silent',
+			detail: checkedAt == null
+				? `No successful check recorded for ${season}.`
+				: `Last successful check ${Math.round((now - checkedAt) / 60000)} minutes ago.`,
+		});
+	}
+	if (state?.last_error && state.last_error_at != null && now - state.last_error_at >= limits.errorMs) {
+		problems.push({
+			code: 'sync_error',
+			detail: `Failing since ${new Date(state.last_error_at).toISOString()}: ${String(state.last_error).slice(0, 200)}`,
+		});
+	}
+	const late = { freeze: [], noLine: [], scores: [] };
+	for (const g of games) {
+		if (g.spread_frozen_at == null && g.freeze_at != null && g.kickoff_at > now
+			&& now - g.freeze_at >= limits.freezeMs) {
+			(g.spread_home == null ? late.noLine : late.freeze).push(g.id);
+		}
+		if (g.status !== 'final' && now - g.kickoff_at >= limits.scoresMs) late.scores.push(g.id);
+	}
+	if (late.freeze.length) {
+		problems.push({ code: 'freeze_late', detail: `Line past its freeze time but not frozen: ${idList(late.freeze)}.` });
+	}
+	if (late.noLine.length) {
+		problems.push({ code: 'no_line', detail: `No spread in nflverse after the freeze time; spread leagues cannot pick: ${idList(late.noLine)}.` });
+	}
+	if (late.scores.length) {
+		problems.push({ code: 'scores_late', detail: `Kicked off over ${limits.scoresMs / 3600000}h ago and not final: ${idList(late.scores)}.` });
+	}
+	if (ungradedGameIds.length) {
+		problems.push({ code: 'grading_late', detail: `Final games with picks still ungraded: ${idList(ungradedGameIds)}.` });
+	}
+	const total = Number(summary?.total || 0);
+	if (total > 0 && Number(summary.upcoming || 0) === 0 && Number(summary.sb_final || 0) === 0
+		&& summary.last_kickoff != null && now - summary.last_kickoff >= limits.nextWeekMs) {
+		problems.push({
+			code: 'next_week_missing',
+			detail: `No game after ${new Date(summary.last_kickoff).toISOString()} and no final Super Bowl: nflverse has not published the next round.`,
+		});
+	}
+	return problems;
+}
+
+// What the monitor reads: four bounded queries, no writes. The pick scan
+// matches the one gradeFinalGames already runs on every ingest.
+export async function getSyncHealth(db, now = Date.now(), limits = HEALTH_LIMITS) {
+	const season = nflverseSeason(new Date(now));
+	const state = await readState(db);
+	const { results: games } = await db.prepare(`
+		SELECT id, kickoff_at, freeze_at, spread_home, spread_frozen_at, status
+		FROM pickem_games
+		WHERE sport = 'nfl' AND season = ? AND (
+			(spread_frozen_at IS NULL AND freeze_at <= ? AND kickoff_at > ?)
+			OR (status != 'final' AND kickoff_at <= ? AND kickoff_at >= ?)
+		)
+		ORDER BY kickoff_at LIMIT 50
+	`).bind(season, now - limits.freezeMs, now, now - limits.scoresMs, now - RECENT_FINAL_MS).all();
+	const { results: ungraded } = await db.prepare(`
+		SELECT DISTINCT p.game_id AS id
+		FROM picks p JOIN pickem_games g ON g.id = p.game_id
+		WHERE g.status = 'final' AND g.synced_at <= ?
+		  AND (p.result IS NULL OR COALESCE(g.graded_at, 0) < g.synced_at)
+		LIMIT 20
+	`).bind(now - limits.gradeMs).all();
+	const summary = await db.prepare(`
+		SELECT COUNT(*) AS total, MAX(kickoff_at) AS last_kickoff,
+		       SUM(CASE WHEN kickoff_at > ? THEN 1 ELSE 0 END) AS upcoming,
+		       SUM(CASE WHEN round = 'SB' AND status = 'final' THEN 1 ELSE 0 END) AS sb_final
+		FROM pickem_games WHERE sport = 'nfl' AND season = ?
+	`).bind(now, season).first();
+	const problems = healthProblems({
+		state, season, games: games || [], ungradedGameIds: (ungraded || []).map((r) => r.id), summary,
+	}, now, limits);
+	return {
+		season,
+		checkedAt: now,
+		lastCheckedAt: state?.season === season ? state?.last_checked_at ?? null : null,
+		lastFetchAt: state?.season === season ? state?.last_fetch_at ?? null : null,
+		games: Number(summary?.total || 0),
+		healthy: problems.length === 0,
+		problems,
+	};
+}
