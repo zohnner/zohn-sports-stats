@@ -76,7 +76,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `js/news.js` | Shared News view + Stories fetch/render; `NEWS_SPORTS` must match `functions/api/news.js` `LEAGUES` |
 | `js/newsletter.js` + `functions/api/newsletter.js` | Weekly email signup, double opt-in; links never act on GET (D-214). Tests: `tests/newsletter` |
 | `js/auth.js` + `css/auth.css` | Accounts + the one follow system: `AuthState.follows`, `toggleFollow`, `renderFollowStar`. Gated calls get their token from `_takeTurnstileToken` (D-249). Tests: `tests/signInCheck` |
-| `js/pickemLeagues.js` + `functions/api/leagues/` | Private NFL pick'em leagues (additive, account-only); nflverse sync parsed in GitHub Actions (D-248 free tier; `tools/pickem-sync.mjs` POSTs to secret-gated `functions/api/leagues/grade.js`, dispatched by `worker/heat-trigger.js`), frozen spread, server kickoff locks, audit log; ingest/grading in `functions/_pickemSync.js`. Tests: `tests/pickemLeagues`, `pickemRoutes`, `pickemClient`, `pickemPlayoffReplay` (real 2025 postseason, D-264) |
+| `js/pickemLeagues.js` + `functions/api/leagues/` | Private NFL pick'em leagues (additive, account-only); nflverse sync parsed in GitHub Actions (D-248 free tier; `tools/pickem-sync.mjs` POSTs to secret-gated `functions/api/leagues/grade.js`, dispatched by `worker/heat-trigger.js`), frozen spread, server kickoff locks, audit log; ingest/grading in `functions/_pickemSync.js`. Tests: `tests/pickemLeagues`, `pickemRoutes`, `pickemClient`, `pickemPlayoffReplay` (real 2025 postseason, D-264), `pickemHealth` (hourly monitor, `grade?health=1`, D-265) |
 | `js/visitBeacon.js` | Page-view payload helpers (D-183/D-237). Tests: `tests/visitBeacon` |
 | `js/clips.js` | "Latest videos" rail, mirrors `tools/videos/rail.cjs`. Tests: `tests/videoRail` |
 | `functions/api/mlb.js` | D1 edge cache proxy for statsapi + Savant |
@@ -99,7 +99,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `tools/videos/` | Video studio (D-225+): render, scripts (`check-scripts.cjs`), captions, post queue, clips upload. Run book `RUNBOOK.md` |
 | `tools/merge/` | Merge steward (D-245): `policy.json`, `tiers.cjs`, `stamp.cjs`. **Agents never write `D-NEXT` numbers or asset versions; a button-merged PR needs a real D-number** |
 | `tools/audit/` / `tools/desk/` / `tools/parity/` / `tools/responder/` | Scheduled-run tooling and run books |
-| `tools/probe/` | Site probe (D-257): every 30 min (after Heat Monitor) counts 1102/5xx on 8 routes; one `site-probe` issue per incident. Tests: `tests/siteProbe` |
+| `tools/probe/` | Site probe (D-257): every 30 min (after Heat Monitor) counts 1102/5xx on 8 routes; one `site-probe` issue per incident. `pickem-health.cjs` does the same for the pick'em sync (`pickem-sync` issue, hourly). Tests: `tests/siteProbe`, `pickemHealth` |
 | `tools/contract-check.cjs` + `tools/contracts/` | Nightly upstream contract monitor. **Change a mirrored client fetch → update its contract in the same commit; a story citing a new route needs a matching contract `sources`** |
 | `tools/heat/` + `tools/insiders/` | Read-only story discovery for the clip pipeline (D-220) |
 | `tools/fields/` + `content/nfl/fields/` | NFL home field profiles; `build-index.cjs --check` is the CI gate |

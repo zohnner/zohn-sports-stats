@@ -174,6 +174,7 @@ All routes require a session except the operator grade trigger.
   work) and payload ingest for the Actions workflow. Requires
   `PICKEM_GRADE_SECRET` in the Pages environment and the same value in
   the `X-Pickem-Secret` header; refuses to run when unconfigured.
+  `GET ?health=1` (same secret) is the monitor's view: which step is late.
 - `GET /api/me/export` — includes `pickemLeagues` (leagues, memberships,
   picks, pick audit). Invite codes appear only for leagues the user
   commissions.
@@ -368,6 +369,15 @@ week starts that day on ESPN's calendar). Week 18 ends Sunday 2027-01-10.
 runs the real 2025 postseason through sync, freeze, locks, grading and
 standings. It also covers two 18-hour sync outages and playoff rows that
 arrive after the freeze. No bugs found, at most 6 D1 queries per ingest.
+
+**Sync monitor (D-265).** The Pick'em Health workflow asks the grade
+endpoint's `?health=1` view once an hour and keeps one `pickem-sync` issue
+open while anything is late: no successful check for 3 hours, an error
+lasting 30 minutes, a line 30 minutes past its freeze, a game with no line
+at its freeze time, a game not final 12 hours after kickoff, a final whose
+picks are ungraded 30 minutes on, or no next game 48 hours after the last
+one before the Super Bowl is final. The issue @-mentions the owner, adds a
+comment at most every 6 hours, and closes when the check comes back clean.
 
 ## Stubbed, deferred, or deliberately absent
 

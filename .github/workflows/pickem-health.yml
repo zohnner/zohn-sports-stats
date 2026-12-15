@@ -1,0 +1,56 @@
+name: Pick'em Health
+
+# D-265: asks the grade endpoint's ?health=1 view whether the pick'em sync is
+# keeping up (checks recorded, errors, freezes, scores, grading, next round
+# published) and keeps one `pickem-sync` issue open while it is not:
+# @-mention on open, a comment at most every 6 hours, closed on recovery.
+#
+# Hourly, piggybacking on the Heat Monitor like the Site Probe (no schedule:,
+# which starts ~8h late here; no new Cloudflare cron). Runs main's code only
+# (workflow_run always does), since the job holds PICKEM_GRADE_SECRET.
+# If the heat trigger stops, the sync and this monitor stop together; the
+# desk brief's "every scheduled workflow ran within 36 hours" check catches that.
+
+on:
+  workflow_run:
+    workflows: ['Heat Monitor']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: pickem-health
+  cancel-in-progress: false
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: One heat run an hour only (minutes 20-29)
+        id: gate
+        run: |
+          m=$(date -u +%M); m=${m#0}
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || [ $(( m / 10 )) -eq 2 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::skipped: minute $m is not a health slot"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: '22'
+
+      - name: Check the sync and file, update or close the incident
+        if: steps.gate.outputs.run == 'true'
+        env:
+          PICKEM_GRADE_SECRET: ${{ secrets.PICKEM_GRADE_SECRET }}
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/probe/pickem-health.cjs https://sportstrata.cc

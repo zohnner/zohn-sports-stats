@@ -10,13 +10,15 @@
 //   GET  -> sync status: season, stored ETag/Last-Modified validators, and
 //           whether clock work (freeze/final/retry/stale check) is due even
 //           if the source file is unchanged.
+//   GET ?health=1 -> the monitor's view (D-265): which pipeline step is
+//           late, if any. Read by tools/probe/pickem-health.cjs.
 //   POST -> ingest a validated payload { season, games, etag, lastModified,
 //           unchanged } or an error report { season, error }. Freeze, final
 //           status and grading are decided server-side from stored rows on
 //           every POST, games or no games.
 //
 // Without the secret configured it refuses to run.
-import { getSyncStatus, ingestSyncPayload, validateSyncPayload } from '../../_pickemSync.js';
+import { getSyncHealth, getSyncStatus, ingestSyncPayload, validateSyncPayload } from '../../_pickemSync.js';
 
 const MAX_BODY_BYTES = 256 * 1024;
 
@@ -42,7 +44,11 @@ function gate(context) {
 export async function onRequestGet(context) {
 	const refused = gate(context);
 	if (refused) return refused;
-	return Response.json(await getSyncStatus(context.env.USER_DB));
+	const db = context.env.USER_DB;
+	if (new URL(context.request.url).searchParams.get('health') === '1') {
+		return Response.json(await getSyncHealth(db));
+	}
+	return Response.json(await getSyncStatus(db));
 }
 
 export async function onRequestPost(context) {

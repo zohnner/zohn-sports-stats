@@ -4771,3 +4771,14 @@ Tests: `tests/gameKit.test.js`.
 **Result.** No bugs found. Every line froze within one tick of Wednesday noon ET, or on first sight when it arrived late. Every pick graded to the independent result, and standings and the Super Bowl tiebreaker matched. Measured: at most 6 D1 queries per ingest (a `db.batch` counts as one against the free plan's 50, per Cloudflare's D1 limits page) and at most 127 rows written in a day. The replay catches each of four injected bugs: the Super Bowl multiplier, a Thursday freeze, skipped clock maintenance, and inverted grading.
 
 **Limits.** nflverse's real publish lag for playoff rows is unknown. If the rows arrive after Wednesday noon, lines freeze when first seen, and ATS members have less time to pick.
+
+## D-265 — Pick'em sync monitor (2026-12-15)
+
+**Why.** The pick'em sync (D-248) runs every 10 minutes with nobody watching. A stall shows up only when a member sees an unfrozen line or an ungraded week, and in the playoffs a stall across a Wednesday freeze or a Sunday slate is the one that matters. Every Actions run being green does not prove the pipeline works: a run that finds nothing due and exits 0 looks the same as one that did its job.
+
+**What.** The grade endpoint gains `GET ?health=1` (same secret), backed by `getSyncHealth` in `functions/_pickemSync.js`: four bounded reads, no writes, judged by the pure `healthProblems`. It reports `sync_silent` (no successful check in 3h), `sync_error` (an error lasting 30 min), `freeze_late` (a line 30 min past its freeze, not frozen, before kickoff), `no_line` (no spread at freeze time), `scores_late` (not final 12h after kickoff, within the last 10 days), `grading_late` (a final whose picks are ungraded or stale 30 min on), and `next_week_missing` (no game 48h after the last, Super Bowl not final). `tools/probe/pickem-health.cjs` asks it and files one `pickem-sync` issue under the site probe's incident rule (open with an @-mention, comment at most every 6h, close on recovery); an endpoint that cannot answer is reported as `endpoint_down`. `.github/workflows/pickem-health.yml` runs hourly off the Heat Monitor, like the Site Probe: no new cron, no `schedule:`.
+
+**Budget.** 24 checks a day, each about 4 D1 queries. The pick scan reads the same rows the grading query reads on every ingest, so it adds about one-sixth to that cost.
+
+**Limits.** The thresholds are judgment, not measurement: the 12-hour score window assumes nflverse posts scores within hours, which I have not timed. If the heat trigger Worker stops, the sync and this monitor stop together; the desk brief's 36-hour workflow check is what notices.
+
