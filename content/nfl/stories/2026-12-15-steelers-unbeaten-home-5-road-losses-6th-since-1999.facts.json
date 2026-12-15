@@ -1,0 +1,256 @@
+{
+ "facts": [
+  {
+   "key": "jax_score",
+   "value": 27,
+   "label": "Jaguars points, PIT at JAX final (Week 14, 2026-12-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123"
+  },
+  {
+   "key": "pit_score",
+   "value": 9,
+   "label": "Steelers points, PIT at JAX final",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123"
+  },
+  {
+   "key": "pit_home_w",
+   "value": 6,
+   "label": "Steelers home wins (ESPN standings Home 6-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_home_l",
+   "value": 0,
+   "label": "Steelers home losses (ESPN standings Home 6-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_road_w",
+   "value": 2,
+   "label": "Steelers road wins (ESPN standings Road 2-5)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_road_l",
+   "value": 5,
+   "label": "Steelers road losses (ESPN standings Road 2-5)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_w",
+   "value": 8,
+   "label": "Steelers wins (ESPN standings 8-5)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_seed",
+   "value": 7,
+   "label": "Steelers AFC playoff seed (ESPN standings playoffSeed)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "games",
+   "value": 13,
+   "label": "games played by Pittsburgh through Week 14",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "rank_6th",
+   "value": 6,
+   "label": "derived: Pittsburgh is the 6th team-season since 1999 with 0 home losses or ties (location Home) and 5+ losses as the designated away team in its first 13 regular-season games: 1999 DAL, 2003 SEA, 2009 NE, 2010 KC, 2012 SEA, 2026 PIT",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_start",
+   "value": 1999,
+   "label": "first season in nflverse games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "prior_teams",
+   "value": 5,
+   "label": "derived: earlier team-seasons with the split (1999 DAL, 2003 SEA, 2009 NE, 2010 KC, 2012 SEA), all of which played a postseason game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "prior_playoff_w",
+   "value": 1,
+   "label": "derived: combined postseason wins of the 5 teams (2012 SEA 24-14 at WAS)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "first_round_losses",
+   "value": 4,
+   "label": "derived: of the 5, teams that lost their first postseason game (1999 DAL, 2003 SEA, 2009 NE, 2010 KC)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2003",
+   "value": 2003,
+   "label": "season, 2003 Seahawks",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2009",
+   "value": 2009,
+   "label": "season, 2009 Patriots",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2010",
+   "value": 2010,
+   "label": "season, 2010 Chiefs",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2012",
+   "value": 2012,
+   "label": "season, 2012 Seahawks",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ne_bal_14",
+   "value": 14,
+   "label": "2009 WC: BAL 33 at NE 14",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ne_bal_33",
+   "value": 33,
+   "label": "2009 WC: BAL 33 at NE 14",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_bal_30",
+   "value": 30,
+   "label": "2010 WC: BAL 30 at KC 7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_bal_7",
+   "value": 7,
+   "label": "2010 WC: BAL 30 at KC 7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sea_was_24",
+   "value": 24,
+   "label": "2012 WC: SEA 24 at WAS 14",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sea_atl_28",
+   "value": 28,
+   "label": "2012 DIV: SEA 28 at ATL 30",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sea_atl_30",
+   "value": 30,
+   "label": "2012 DIV: SEA 28 at ATL 30",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_home_ppg",
+   "value": 25.2,
+   "label": "derived: Steelers points per home game, 151 in 6 (20, 30, 34, 27, 27, 13)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_away_ppg",
+   "value": 16,
+   "label": "derived: Steelers points per away game, 112 in 7 (3, 24, 26, 16, 18, 16, 9)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_home_papg",
+   "value": 13.8,
+   "label": "derived: points allowed per home game, 83 in 6",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_away_papg",
+   "value": 22.9,
+   "label": "derived: points allowed per away game, 160 in 7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rodgers_starts",
+   "value": 10,
+   "label": "derived: games started by Aaron Rodgers (away_qb_name/home_qb_name), weeks 1-11",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rodgers_home_w",
+   "value": 4,
+   "label": "derived: Rodgers starts at home, 4-0",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rodgers_away_l",
+   "value": 4,
+   "label": "derived: Rodgers starts away, 2-4",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rudolph_starts",
+   "value": 3,
+   "label": "derived: games started by Mason Rudolph, weeks 12-14 (home 2-0, away 0-1)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rudolph_away_l",
+   "value": 1,
+   "label": "derived: Rudolph away record 0-1",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "no_score",
+   "value": 16,
+   "label": "Week 7 PIT 16, NO 10 at Dublin (location Neutral, NO designated home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "no_10",
+   "value": 10,
+   "label": "Week 7 PIT 16, NO 10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pit_rz_att",
+   "value": 2,
+   "label": "Steelers red zone made-att 0-2",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123"
+  },
+  {
+   "key": "pit_4th_att",
+   "value": 3,
+   "label": "Steelers 4th down efficiency 0-3",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123"
+  },
+  {
+   "key": "pit_rush_yds",
+   "value": 56,
+   "label": "Steelers rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123"
+  },
+  {
+   "key": "boswell_fg",
+   "value": 3,
+   "label": "Chris Boswell field goals made, 3/3",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873123"
+  },
+  {
+   "key": "games_left",
+   "value": 4,
+   "label": "Steelers regular-season games remaining (BAL, CAR at home; at TEN, at BAL)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "home_left",
+   "value": 2,
+   "label": "remaining home games, BAL and CAR",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}

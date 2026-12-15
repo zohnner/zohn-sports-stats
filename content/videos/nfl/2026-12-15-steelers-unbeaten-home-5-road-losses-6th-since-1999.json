@@ -1,0 +1,19 @@
+{
+  "story": "nfl/2026-12-15-steelers-unbeaten-home-5-road-losses-6th-since-1999",
+  "team": "PIT",
+  "teamName": "Pittsburgh Steelers",
+  "caption": "The Pittsburgh Steelers are 6-0 at home and 2-5 away after a 27-9 loss at Jacksonville. Since 1999, the 5 other teams that started 13 games unbeaten at home with 5 road losses won 1 playoff game between them.",
+  "hashtags": ["#PittsburghSteelers", "#JacksonvilleJaguars", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "The Steelers can't lose at home. History says that *isn't enough*." },
+    { "type": "stat", "kicker": "Pittsburgh, through 13 games", "value": "6-0", "label": "at home, and 2-5 away" },
+    { "type": "bars", "title": "Steelers points per game", "rows": [
+      { "label": "Scored at home", "value": 25.2, "hi": true },
+      { "label": "Scored away", "value": 16.0 },
+      { "label": "Allowed at home", "value": 13.8 },
+      { "label": "Allowed away", "value": 22.9 }
+    ] },
+    { "type": "text", "text": "Since 1999, 5 other teams started this way. All made the playoffs." },
+    { "type": "text", "text": "They won *1 playoff game* between them." }
+  ]
+}

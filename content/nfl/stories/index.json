@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-15-steelers-unbeaten-home-5-road-losses-6th-since-1999",
+      "title": "Steelers: 6th team since 1999 unbeaten at home with 5 road losses after 13 games",
+      "dek": "The 5 teams before them all reached the playoffs and went 1-5 once there; Monday's 27-9 loss at Jacksonville made Pittsburgh 2-5 away.",
+      "date": "2026-12-15",
+      "season": 2026,
+      "week": 14,
+      "teams": [
+        "PIT",
+        "JAX"
+      ],
+      "players": [],
+      "hero_stat": "6-0 at home, 2-5 away through 13 games, the 6th such team since 1999; the first 5 went 1-5 in the playoffs",
+      "url": "/nfl/stories/2026-12-15-steelers-unbeaten-home-5-road-losses-6th-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-14-jaxon-smith-njigba-100-yards-in-10-of-13-games-most-since-1999",
       "title": "Jaxon Smith-Njigba has 100 receiving yards in 10 of 13 games, most since 1999",
       "dek": "His 1,548 yards are the 2nd-most through 13 games since 1999, 16 behind Josh Gordon in 2013.",
