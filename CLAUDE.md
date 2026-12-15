@@ -84,13 +84,14 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `functions/api/news.js` | ESPN news proxy, all six sports |
 | `functions/api/follows.js` | Signed-in follows. **`VALID_SPORTS` must include every sport `renderFollowStar` is used for** (fails silently otherwise) |
 | `functions/api/prefs.js` / `me.js` / `pushSubscribe.js` / `auth/[[route]].js` | Prefs; session info/export/delete; push subscriptions; better-auth |
+| `functions/_session.js` | Who a request is from without building better-auth (D-257): one HMAC + one D1 query. **Every session-reading route uses `getSession(context)`; only `/api/auth/*` builds better-auth.** Keeps the readable `ss_signed_in` hint in step with the session cookie. Tests: `tests/session`, `edgeCache` |
 | `functions/api/track.js` + `functions/api/stats.js` | Anonymous page-view log (sendBeacon, never blocks nav); key-gated aggregates for agents. Tests: `tests/statsRoute` |
 | `functions/api/og.js` + `functions/_og.js` | OG image renderer (satori **pinned 0.32.0**, D-128) |
 | `functions/_shell.js` | SPA shell for every edge template; **never return `env.ASSETS.fetch('/index.html')` directly** (D-180) |
 | `functions/_espnSource.js` + `functions/api/sourcehealth.js` | The one server-side ESPN reader (`readSource`, LIVE/STALE/DOWN); **never inside an `/api/*` proxy**. Tests: `tests/espnSource` |
 | `functions/_nflverse.js` / `_nflStarts.js` / `_sleeper.js` / `_nbaTeams.js` | NFL fallback data (render `NFLVERSE_CREDIT`); start comparisons (first N games, never weeks 1-N); name→Sleeper id join; static NBA team table |
 | `functions/_stories.js` + `functions/_storyLinks.js` | Story pages/indexes/hub; crawlable story links; a slug not in the index 404s |
-| `functions/_middleware.js` + `functions/_private-paths.cjs` | 404 private repo paths. **A new top-level file or folder must be classified there.** Tests: `tests/publicSurface` |
+| `functions/_middleware.js` + `functions/_private-paths.cjs` | 404 private repo paths; serves `public, max-age` pages from the Cache API (D-257). **A new top-level file or folder must be classified there.** Tests: `tests/publicSurface` |
 | `functions/about.js` | `/about`; its method numbers must match the model code (`tests/trustSurfaces`) |
 | `functions/follow.js` + `functions/_videos.js` + `functions/{videos,media,admin,v}/` | `/follow`, video watch pages, media, admin dashboard, short links |
 | `functions/api/youtube.js` + `youtube-insights.html` | Dead since the channel was terminated (D-137); don't debug |
@@ -98,6 +99,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `tools/videos/` | Video studio (D-225+): render, scripts (`check-scripts.cjs`), captions, post queue, clips upload. Run book `RUNBOOK.md` |
 | `tools/merge/` | Merge steward (D-245): `policy.json`, `tiers.cjs`, `stamp.cjs`. **Agents never write `D-NEXT` numbers or asset versions; a button-merged PR needs a real D-number** |
 | `tools/audit/` / `tools/desk/` / `tools/parity/` / `tools/responder/` | Scheduled-run tooling and run books |
+| `tools/probe/` | Site probe (D-257): every 30 min (after Heat Monitor) counts 1102/5xx on 8 routes; one `site-probe` issue per incident. Tests: `tests/siteProbe` |
 | `tools/contract-check.cjs` + `tools/contracts/` | Nightly upstream contract monitor. **Change a mirrored client fetch → update its contract in the same commit; a story citing a new route needs a matching contract `sources`** |
 | `tools/heat/` + `tools/insiders/` | Read-only story discovery for the clip pipeline (D-220) |
 | `tools/fields/` + `content/nfl/fields/` | NFL home field profiles; `build-index.cjs --check` is the CI gate |

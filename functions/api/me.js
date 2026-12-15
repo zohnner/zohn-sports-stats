@@ -1,12 +1,11 @@
 // D-031 Phase 1 — GET current user + linked sign-in methods; DELETE hard-deletes the
 // account. Session-scoped only, per Cipher's spec: "no endpoint accepts a user id from
 // the client. Server authorizes from the session only."
-import { buildAuth } from './auth/_instance.js';
+import { getSession, HINT_CLEAR } from '../_session.js';
 import { transferCommissionership } from '../_pickemApi.js';
 
 export async function onRequestGet(context) {
-	const auth = buildAuth(context.env);
-	const session = await auth.api.getSession({ headers: context.request.headers });
+	const session = await getSession(context);
 	if (!session) {
 		return Response.json({ error: 'not_signed_in' }, { status: 401 });
 	}
@@ -40,8 +39,7 @@ export async function onRequestGet(context) {
 // fast-follow to tighten once the spike-acceptance pass confirms that API's exact
 // behavior against a live session.
 export async function onRequestDelete(context) {
-	const auth = buildAuth(context.env);
-	const session = await auth.api.getSession({ headers: context.request.headers });
+	const session = await getSession(context);
 	if (!session) {
 		return Response.json({ error: 'not_signed_in' }, { status: 401 });
 	}
@@ -71,5 +69,5 @@ export async function onRequestDelete(context) {
 	// leagues.commissioner_id is SET NULL (0012) as a backstop, never CASCADE.
 	await db.prepare('DELETE FROM user WHERE id = ?').bind(session.user.id).run();
 
-	return new Response(null, { status: 204 });
+	return new Response(null, { status: 204, headers: { 'Set-Cookie': HINT_CLEAR } });
 }

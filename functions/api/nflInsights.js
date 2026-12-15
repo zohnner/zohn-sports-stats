@@ -16,7 +16,7 @@
 // SAME max_output_tokens=8192 lesson learned the hard way there (thinking tokens
 // draw from the same budget; 400 was not enough and failed a real deployed
 // request). Applying that fix here from the start instead of rediscovering it.
-import { buildAuth } from './auth/_instance.js';
+import { getSession } from '../_session.js';
 
 const GEMINI_API = 'https://generativelanguage.googleapis.com/v1beta/interactions';
 const MODEL      = 'gemini-3.6-flash';
@@ -27,8 +27,7 @@ const PLAYERS_CACHE_TTL_S = 12 * 60 * 60; // Sleeper's own guidance: don't hit t
 const SYSTEM_INSTRUCTION = 'You are a sharp, concise fantasy football analyst writing for a single team manager. Use ONLY the roster, record, and trending data given to you -- never invent a stat, injury, or matchup detail not present in the input. 3-4 sentences. No bullet points, no headers, no markdown. If nothing meaningful stands out, say so plainly rather than manufacturing a false sense of urgency.';
 
 async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
+	return getSession(context);
 }
 
 async function getPlayersDump(env, ctx) {

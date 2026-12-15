@@ -3,14 +3,13 @@
 // client body — same Cipher-mandated pattern as follows.js/prefs.js. No DELETE in v1:
 // Vera's spec is a silent rolling window, so POST enforces the cap itself by dropping
 // anything beyond MAX_DRAFTS for this user in the same request.
-import { buildAuth } from './auth/_instance.js';
+import { getSession } from '../_session.js';
 
 const MAX_DRAFTS = 20;
 const MAX_RESULT_BYTES = 16384; // a trimmed draft (own picks + summary) is ~1-2KB; generous margin
 
 async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
+	return getSession(context);
 }
 
 export async function onRequestGet(context) {

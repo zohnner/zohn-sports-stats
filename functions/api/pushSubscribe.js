@@ -2,11 +2,10 @@
 // subscription, POST upserts a subscription row, DELETE removes one by endpoint.
 // Session-scoped only -- same discipline as follows.js: user_id always comes from
 // the session, never the client. Modeled directly on functions/api/follows.js.
-import { buildAuth } from './auth/_instance.js';
+import { getSession } from '../_session.js';
 
 async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
+	return getSession(context);
 }
 
 function validateSubscription(body) {

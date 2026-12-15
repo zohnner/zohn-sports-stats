@@ -42,9 +42,32 @@ const AUTH_SCRIPT_TIMEOUT_MS = 10_000;
 // Boot
 // ---------------------------------------------------------------------------
 
+// D-257: only ask the server when a session might exist. The server keeps the readable
+// `ss_signed_in` cookie in step with the real (httpOnly) session cookie. A browser that
+// has never asked yet probes once, which also picks up sessions from before the hint.
+function _authShouldAskServer() {
+    if (/(?:^|;\s*)ss_signed_in=1(?:;|$)/.test(document.cookie)) return true;
+    try { return !localStorage.getItem('ss_auth_probed'); } catch (_) { return true; }
+}
+
+async function _fetchSession() {
+    let res = await fetch('/api/auth/get-session', { credentials: 'same-origin' });
+    // One retry on a server fault, so a single overloaded request doesn't sign a reader out.
+    if (res.status >= 500) res = await fetch('/api/auth/get-session', { credentials: 'same-origin' });
+    if (res.ok) { try { localStorage.setItem('ss_auth_probed', '1'); } catch (_) { /* private mode */ } }
+    return res;
+}
+
 async function initAuth() {
+    if (!_authShouldAskServer()) {
+        AuthState.status = 'signed-out';
+        _renderAuthControl();
+        _wireAuthControlEvents();
+        if (typeof _resolveAuthReady === 'function') _resolveAuthReady();
+        return;
+    }
     try {
-        const res = await fetch('/api/auth/get-session', { credentials: 'same-origin' });
+        const res = await _fetchSession();
         if (res.ok) {
             const data = await res.json().catch(() => null);
             if (data && data.user) {

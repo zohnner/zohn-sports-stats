@@ -2,11 +2,10 @@
 // dark pattern (ISSUES.md "Weekly Fantasy Digest" behavioral spec). Session-scoped,
 // same never-trust-a-client-supplied-user-id discipline as follows.js/prefs.js/
 // sleeperLink.js/draftHistory.js.
-import { buildAuth } from './auth/_instance.js';
+import { getSession } from '../_session.js';
 
 async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
+	return getSession(context);
 }
 
 export async function onRequestGet(context) {
