@@ -10,7 +10,7 @@
 // (same-origin) so season-default logic lives in one place, not duplicated here.
 
 import { shell, rawShell } from '../_shell.js';
-import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
+import { readSource, assetSnapshot, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
 
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
@@ -42,6 +42,7 @@ export async function onRequest(context) {
         if (!env.ASSETS) return shell(env, request.url);
         const src = await readSource('standings:ncaab', new URL('/api/ncaabstandings', request.url), {
             maxStaleMs: TOLERANCE.standings, validate: SHAPES.standings, waitUntil: p => context.waitUntil(p),
+            fileSnapshot: assetSnapshot(env, request.url, 'standings-ncaab'),
             init: { cf: { cacheTtl: 1800, cacheEverything: true } },
         });
         if (!src.data) return shell(env, request.url);

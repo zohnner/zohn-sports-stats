@@ -1,0 +1,50 @@
+name: SportStrata ESPN Snapshots
+
+# D-262: daily snapshots for the edge pages that render empty while ESPN
+# blocks Cloudflare (D-176): college football, men's college basketball, WNBA
+# and NBA standings, and NBA, men's college basketball and WNBA leaders.
+# ESPN answers GitHub's runners, so tools/espn-snapshots.cjs runs each page's
+# own /api proxy here and commits content/espn/*.json, which the templates fall
+# back to (labelled with the as-of time). Commits only when the data changed.
+# Same deploy key and commit pattern as ncaaf-teams.yml.
+
+on:
+  schedule:
+    - cron: '45 11 * * *'   # 6:45 AM ET, after late West Coast finals
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: espn-snapshots
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ssh-key: ${{ secrets.SITEMAP_DEPLOY_KEY }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Build snapshots
+        run: node tools/espn-snapshots.cjs
+
+      - name: Commit if changed
+        run: |
+          if [ -z "$(git status --porcelain -- content/espn)" ]; then
+            echo "snapshots unchanged, nothing to commit"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add content/espn
+          git commit -m "chore: refresh ESPN snapshots [automated]"
+          git pull --rebase --autostash
+          git push

@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+// Daily ESPN snapshots for edge pages that render empty while ESPN blocks
+// Cloudflare (D-176, D-262). ESPN answers GitHub's runners, so this runs each
+// page's own /api proxy handler here, in Node, and commits what it returned to
+// content/espn/<name>.json. The edge template's readSource() falls back to that
+// file (assetSnapshot in functions/_espnSource.js) and labels the page with its
+// as-of time. Run by .github/workflows/espn-snapshots.yml.
+//
+// Standings are trimmed to the fields the templates read: the full NCAAB tree is
+// ~6 MB a day, the trimmed one is small enough to commit.
+//
+// A file is rewritten only when its data changed, so fetchedAt means "the data
+// is as of this run" and an unchanged day makes no commit (and no deploy).
+//
+// Usage: node tools/espn-snapshots.cjs [--only standings-ncaab,...] [--dir content/espn]
+
+const fs = require('fs');
+const path = require('path');
+const { pathToFileURL } = require('url');
+
+const ROOT = path.join(__dirname, '..');
+
+// name -> the proxy the template's readSource() calls, with the same (default) params.
+const SNAPSHOTS = {
+    'standings-ncaaf': { proxy: 'ncaafstandings', kind: 'standings', minTeams: 120 },
+    'standings-ncaab': { proxy: 'ncaabstandings', kind: 'standings', minTeams: 300 },
+    'standings-wnba':  { proxy: 'wnbastandings',  kind: 'standings', minTeams: 12 },
+    'standings-nba':   { proxy: 'nbastandings',   kind: 'standings', minTeams: 30 },
+    'leaders-nba':     { proxy: 'nbastats',       kind: 'leaders',   minCategories: 3 },
+    'leaders-ncaab':   { proxy: 'ncaabstats',     kind: 'leaders',   minCategories: 3 },
+    'leaders-wnba':    { proxy: 'wnbastats',      kind: 'leaders',   minCategories: 3 },
+};
+
+// 'total' is the overall summary: NCAAF entries carry no 'losses' stat.
+const KEEP_STATS = new Set(['wins', 'losses', 'total']);
+
+// Pure: keeps the tree shape collectConfs() walks (name, abbreviation, children,
+// standings.entries[].team, wins/losses), drops everything else.
+function trimStandings(node) {
+    if (!node || typeof node !== 'object') return node;
+    const out = {};
+    for (const k of ['name', 'abbreviation', 'season']) if (node[k] !== undefined) out[k] = node[k];
+    const entries = node.standings && node.standings.entries;
+    if (Array.isArray(entries)) {
+        out.standings = {
+            entries: entries.map(e => {
+                const t = e.team || {};
+                const team = {};
+                for (const k of ['id', 'displayName', 'name', 'location', 'abbreviation']) if (t[k] !== undefined) team[k] = t[k];
+                // collectConfs() takes the FIRST stat whose name or type is the key
+                // (many splits share name 'wins'), so keep exactly that one per key.
+                const stats = [];
+                for (const key of KEEP_STATS) {
+                    const s = (e.stats || []).find(x => x.name === key || x.type === key);
+                    if (s && !stats.includes(s)) stats.push(s);
+                }
+                return { team, stats: stats.map(s => ({ name: s.name, type: s.type, displayValue: s.displayValue })) };
+            }),
+        };
+    }
+    if (Array.isArray(node.children)) out.children = node.children.map(trimStandings);
+    return out;
+}
+
+function countTeams(node) {
+    const here = ((node && node.standings && node.standings.entries) || []).length;
+    return here + ((node && node.children) || []).reduce((n, c) => n + countTeams(c), 0);
+}
+
+// Pure: proxy body -> { data } or { error }. Never writes a body the template
+// would treat as DOWN, or a short one (a partial ESPN answer).
+function shape(spec, body) {
+    if (!body || typeof body !== 'object' || body.ok === false || body.error) {
+        return { error: `proxy error: ${String((body && (body.reason || body.error)) || 'empty body').slice(0, 120)}` };
+    }
+    if (spec.kind === 'standings') {
+        if (!Array.isArray(body.children)) return { error: 'no children' };
+        const data = trimStandings(body);
+        const n = countTeams(data);
+        if (n < spec.minTeams) return { error: `only ${n} teams (need ${spec.minTeams})` };
+        return { data };
+    }
+    if (!Array.isArray(body.categories)) return { error: 'no categories' };
+    if (body.categories.length < spec.minCategories) return { error: `only ${body.categories.length} categories` };
+    return { data: body };
+}
+
+// Pure: what to write, or null when the data didn't change.
+function nextFile(name, spec, data, prev, now) {
+    if (prev && JSON.stringify(prev.data) === JSON.stringify(data)) return null;
+    return { name, source: `/api/${spec.proxy}`, fetchedAt: now, data };
+}
+
+async function runProxy(spec) {
+    const mod = await import(pathToFileURL(path.join(ROOT, 'functions', 'api', `${spec.proxy}.js`)).href);
+    const ctx = {
+        request: new Request(`https://sportstrata.cc/api/${spec.proxy}`),
+        env: {}, params: {}, waitUntil: () => {}, next: () => null,
+    };
+    const res = await mod.onRequest(ctx);
+    if (!res.ok) return { error: `proxy HTTP ${res.status}` };
+    try { return { body: await res.json() }; } catch (_) { return { error: 'proxy sent non-JSON' }; }
+}
+
+async function main() {
+    const args = process.argv.slice(2);
+    const arg = k => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : null; };
+    const dir = path.resolve(arg('--dir') || path.join(ROOT, 'content', 'espn'));
+    const only = arg('--only') ? arg('--only').split(',') : Object.keys(SNAPSHOTS);
+    fs.mkdirSync(dir, { recursive: true });
+
+    let failed = 0;
+    for (const name of only) {
+        const spec = SNAPSHOTS[name];
+        if (!spec) { console.error(`${name}: unknown snapshot`); failed++; continue; }
+        const got = await runProxy(spec).catch(e => ({ error: `threw: ${e.message}` }));
+        const shaped = got.error ? got : shape(spec, got.body);
+        if (shaped.error) {
+            console.error(`::warning title=ESPN snapshot ${name}::${shaped.error}; kept the last file`);
+            failed++;
+            continue;
+        }
+        const file = path.join(dir, `${name}.json`);
+        let prev = null;
+        try { prev = JSON.parse(fs.readFileSync(file, 'utf8')); } catch (_) { /* first run */ }
+        const next = nextFile(name, spec, shaped.data, prev, Date.now());
+        if (!next) { console.log(`${name}: unchanged`); continue; }
+        fs.writeFileSync(file, JSON.stringify(next) + '\n');
+        console.log(`${name}: wrote ${(fs.statSync(file).size / 1024).toFixed(0)} KB`);
+    }
+    // Every snapshot failing means the job itself is broken (or ESPN blocks
+    // GitHub too): fail loudly so the run shows red. One failure keeps its old file.
+    if (failed === only.length) process.exitCode = 1;
+}
+
+module.exports = { SNAPSHOTS, trimStandings, countTeams, shape, nextFile };
+
+if (require.main === module) {
+    main().catch(e => { console.error(e.message); process.exitCode = 1; });
+}

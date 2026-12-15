@@ -10,7 +10,7 @@
 // duplicated at the edge.
 
 import { shell, rawShell } from '../_shell.js';
-import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
+import { readSource, assetSnapshot, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../_espnSource.js';
 
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
@@ -31,7 +31,9 @@ function collectConfs(node, trail, out) {
             const t = e.team || {};
             const stat = (names) => (e.stats || []).find(x => names.includes(x.name) || names.includes(x.type)) || null;
             const w = stat(['wins']), l = stat(['losses']);
-            const record = (w && l) ? `${w.displayValue}-${l.displayValue}` : '';
+            // ESPN's college football entries have no 'losses' stat, only the 'total' summary ("11-2").
+            const tot = stat(['total']);
+            const record = (w && l) ? `${w.displayValue}-${l.displayValue}` : (tot && tot.displayValue) || '';
             return { name: t.displayName || t.name || t.location || '?', record };
         }).filter(t => t.name && t.name !== '?');
         if (teams.length) out.push({ name: label, teams });
@@ -45,6 +47,7 @@ export async function onRequest(context) {
         if (!env.ASSETS) return shell(env, request.url);
         const src = await readSource('standings:ncaaf', new URL('/api/ncaafstandings', request.url), {
             maxStaleMs: TOLERANCE.standings, validate: SHAPES.standings, waitUntil: p => context.waitUntil(p),
+            fileSnapshot: assetSnapshot(env, request.url, 'standings-ncaaf'),
             init: { cf: { cacheTtl: 1800, cacheEverything: true } },
         });
         if (!src.data) return shell(env, request.url);
