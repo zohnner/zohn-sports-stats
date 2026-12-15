@@ -6,7 +6,7 @@
 
 ### Serious stats for serious fans.
 
-[![Live site](https://img.shields.io/badge/live-sportstrata.cc-ff8100?style=flat-square)](https://sportstrata.cc)
+[![Live site](https://img.shields.io/badge/live-sportstrata.cc-4CC9F0?style=flat-square)](https://sportstrata.cc)
 [![CI](https://img.shields.io/github/actions/workflow/status/zohnner/zohn-sports-stats/ci.yml?branch=main&style=flat-square&label=CI)](https://github.com/zohnner/zohn-sports-stats/actions/workflows/ci.yml)
 [![Contract Check](https://img.shields.io/github/actions/workflow/status/zohnner/zohn-sports-stats/contract-check.yml?branch=main&style=flat-square&label=contract%20check)](https://github.com/zohnner/zohn-sports-stats/actions/workflows/contract-check.yml)
 ![No build step](https://img.shields.io/badge/build%20step-none-success?style=flat-square)

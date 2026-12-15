@@ -2,14 +2,14 @@
 // SportStrata — paid-tier entitlement gate unit tests (node:test, zero deps)
 // Run: node --test tests/entitlement.test.js
 //
-// Added 2026-08-08 (full-team audit, docs/full-audit-2026-08-08.md A2) —
+// Added 2026-08-08 (full-team audit, docs/archive/full-audit-2026-08-08.md A2) —
 // functions/api/_entitlement.js is the single gate every paid-tier endpoint
 // (AI League Insights, Personalized Fantasy Grade, and whatever else Stripe
 // eventually unlocks) calls to decide free vs. paid. It had zero test
 // coverage despite being the one place in the codebase where a bug means
 // either a paying user gets rejected or a non-paying user gets a feature
 // for free. This is deliberately the FIRST Pages Function in the repo to
-// get real tests — see docs/roadmap-2026-08-08.md Phase 0.
+// get real tests — see docs/archive/roadmap-2026-08-08.md Phase 0.
 //
 // Loads the real source (not a reimplementation) in a vm sandbox, same
 // pattern tests/stats.test.js already uses for js/mlb.js. The only
