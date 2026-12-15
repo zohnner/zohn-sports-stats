@@ -32,8 +32,11 @@ database_id   = "52b61353-d8a2-4685-8825-8b627c6f6eac"
 # ── Every 10 minutes -- LOOKAHEAD_MIN in push-game-alerts.js is 12, wider than
 # this cadence on purpose so one skipped/delayed run still catches every game;
 # push_sent_log (migrations/0007) is what prevents a double-send from that overlap.
+# D-260: paused. No cron, so the Worker sends nothing and frees a trigger slot
+# (5 per account). To resume, restore crons = ["*/10 * * * *"], redeploy, and
+# make _pushAlertsPaused() in js/auth.js return false in the same PR.
 [triggers]
-crons = ["*/10 * * * *"]
+crons = []
 
 [observability]
 enabled = true

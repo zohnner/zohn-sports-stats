@@ -916,6 +916,11 @@ function _setDashboardHiddenSports(sportsArr) {
 // than showing a control that would silently fail.
 // ---------------------------------------------------------------------------
 
+// D-260: the sender's cron is off, so no alert goes out. Say so beside the
+// toggle and don't advertise the feature in the first-follow nudge. Flip to
+// false in the same PR that turns the cron back on.
+function _pushAlertsPaused() { return true; }
+
 function _pushSupported() {
     return 'serviceWorker' in navigator && 'PushManager' in window && typeof Notification !== 'undefined';
 }
@@ -976,7 +981,7 @@ async function disablePushAlerts() {
 // right after a visitor's very first follow (signed in or not). One-time (localStorage
 // flag) so it never nags a returning user who dismissed or ignored it.
 async function _maybeNudgePushAlerts(sport, entityType, entityId) {
-    if (!_pushSupported()) return;
+    if (_pushAlertsPaused() || !_pushSupported()) return;
     try {
         if (localStorage.getItem('zs_push_nudge_shown') === '1') return;
     } catch (_) { return; }
@@ -1091,6 +1096,7 @@ async function renderAccountView() {
             <section class="auth-account-section">
                 <p class="auth-account-label">Game-start alerts</p>
                 <p class="auth-sheet-note">A browser notification a few minutes before a game starts for any team you follow. Off by default — this is the opt-in.</p>
+                ${_pushAlertsPaused() ? '<p class="auth-sheet-note" id="authPushPaused"><strong>Paused for now:</strong> no game alerts are being sent while we rebuild them. Your choice here is saved and applies when they return.</p>' : ''}
                 <label class="md-check"><input type="checkbox" id="authPushToggle" ${pushSubscribed ? 'checked' : ''}> Notify me before games start</label>
             </section>
             ` : ''}
