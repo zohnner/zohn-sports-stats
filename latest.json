@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T06:51:03.605Z",
+  "ranAt": "2026-12-15T11:20:56.139Z",
   "dryRun": false,
-  "itemCount": 585,
+  "itemCount": 591,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -175,125 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|remarks|2026-12-15",
-      "firedAt": "2026-12-15T06:51:03.605Z",
+      "id": "new-england-patriots|released|2026-12-15",
+      "firedAt": "2026-12-15T11:20:56.139Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
+        "name": "New England Patriots",
         "kind": "team",
         "sport": "nfl",
-        "team": "JAX",
+        "team": "NE",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Dobbins says he was 'done dirty' in Denver and loves his new role in Jaguars' Monday night win - Houston Chronicle",
+      "event": "released",
+      "headline": "Writing was on the wall for Patriots releasing Christian Barmore - Pats Pulpit",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 7,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T06:26:51.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-15T11:07:52.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Dobbins says he was 'done dirty' in Denver and loves his new role in Jaguars' Monday night win - Houston Chronicle",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPYmVNZWkwUGJPZHdkTTVQUFg0a2dpdTVLbE9qM2ZHb0FOQlh1MmZteFRYTnh0M2xxanN5U2pibFVBS1NZd1ZzS01QVUxBU0FJQkRlMm5PMmd6eG5pYnptWTBMZHZEbGJmRFE0Rng2eHFlVFVsa3RRd1Y3eXk4LTBoSV9VZG9FWV9lTzBxTlRxVXJvaGJlUzhYRGFMQ1FJQ0xuNHAxOTRBd0k?oc=5",
-          "at": "2026-12-15T06:26:51.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "‘Mike McCarthy Disasterclass,’ ‘Bad Situational Football’ — Dan Orlovsky, NFL World Rip Steelers HC’s Controversial Call vs. Jaguars on ESPN’s MNF - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeHVHeXVacFZaaThFZUxobkVLUFhLakRnLTBjc2xxWVpLc3ZVRFl1TU81QkhFNzVkN3F1YnlxTFYzVzhHc2FVbXhEbmk5TkZmYmkzSDBPV0MtQ1ZGMklyaGs2UmJDcXowWnpQWVpNb3FDOTFDMWlZNTN6YXMzc0dHdHQzQ1haVW5uWndZSkEwTWFJZVNZNDhMc0d1NEc?oc=5",
-          "at": "2026-12-15T06:28:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jacksonville Jaguars QB Trevor Lawrence is in concussion protocol - Big Cat Country",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQOWVfYzJDcDA0RTJrMzR4SjlfMmdvVzhGdjVnWnhrM1YzNEY1bnVlZjdLb2twMTJiamxvUU1mNTVXX21rRE1NQlF6MFFlb2dxcUF1QUZsdWZVQS1ybFA2MkpHcllCbGp2dFlwVUFaOUdpZk1pTWhFM1ZmVjdZeV95T3I3TmNVaXpFVm95dVd6TGlfdXRRMzRjV1RxTFRQcU1nN190WWxNZkNKa3dXcUNwUlFFUmJWZ2dZbE8yWXJsNzI?oc=5",
-          "at": "2026-12-15T06:29:00.000Z"
+          "title": "Writing was on the wall for Patriots releasing Christian Barmore - Pats Pulpit",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUkV0SGtEOVVwQkN1MWZGQVlfeF9QVVNJeFE1YnFlV1hWSDg3YkJUSXJINloxMUJXYVVoNzhsYXd5d0FyRUl1RE0ydkZkVm5CQWVNVldfR19pMjV1ajZ1S3JlYlNuNmpJeDFGTndoZW9BLVo4OF9jNXdxZHVIN2pWampQSnR5bW1PdkgwMkpZdE1nd3ZmcUdKSVVsR1lUaGVfTGVaWUoyZkVxb3M?oc=5",
+          "at": "2026-12-15T11:07:52.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Jaguars QB Trevor Lawrence is in concussion protocol",
-          "url": "https://sports.yahoo.com/nfl/articles/jaguars-qb-trevor-lawrence-concussion-062944004.html",
-          "at": "2026-12-15T06:29:44.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Dobbins says he was 'done dirty' in Denver and loves his new role in Jaguars' Monday night win - New Haven Register",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPMEF4VGVKOXh4Z3F4amZfTGlJRUR4U08xaTFMUy1za2VjaDlRRWR1TFY1OXE5SFFUT0NkelpzbmVJRFBmSTZWNEpiVXA5RGF5Z1RxRDE2WDBrVDROSVVLaFRoR1h5Z2wzWlgyQUhXbTNtRW9Vbl9BM2hxZHlPaE1QdFl3OHFCLWNFenh1RjJCcW15VUFFT3RQOGdMcVFzVzJP?oc=5",
-          "at": "2026-12-15T06:33:23.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Mike Mccarthy: hugs Pat McAfee before Steelers-Jaguars matchup after Rodgers criticism - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83cldUeldpSXJVSk9yVW9JbTMyY3JXdU51aFZKSGtFOG96NlhndjI1WW9RclNUbXctT2hvWVNibE1lRUJwY3diclJKQ3dNR3pJS19z?oc=5",
-          "at": "2026-12-15T06:34:08.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Trevor Lawrence in concussion protocol after leading Jaguars to dominant win over Steelers",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/trevor-lawrence-in-concussion-protocol-after-leading-jaguars-to-dominant-win-over-steelers-063807556.html",
-          "at": "2026-12-15T06:38:07.000Z"
+          "title": "Writing was on the wall for Patriots releasing Christian Barmore",
+          "url": "https://sports.yahoo.com/nfl/articles/writing-wall-patriots-releasing-christian-110752354.html",
+          "at": "2026-12-15T11:07:52.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars remarks",
-        "Jacksonville Jaguars locker room"
-      ]
-    },
-    {
-      "id": "pittsburgh-steelers|remarks|2026-12-15",
-      "firedAt": "2026-12-15T06:51:03.605Z",
-      "update": false,
-      "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "PIT",
-        "teamId": null
-      },
-      "event": "remarks",
-      "headline": "‘Mike McCarthy Disasterclass,’ ‘Bad Situational Football’ — Dan Orlovsky, NFL World Rip Steelers HC’s Controversial Call vs. Jaguars on ESPN’s MNF - Yahoo Sports",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T06:28:00.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "‘Mike McCarthy Disasterclass,’ ‘Bad Situational Football’ — Dan Orlovsky, NFL World Rip Steelers HC’s Controversial Call vs. Jaguars on ESPN’s MNF - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOeHVHeXVacFZaaThFZUxobkVLUFhLakRnLTBjc2xxWVpLc3ZVRFl1TU81QkhFNzVkN3F1YnlxTFYzVzhHc2FVbXhEbmk5TkZmYmkzSDBPV0MtQ1ZGMklyaGs2UmJDcXowWnpQWVpNb3FDOTFDMWlZNTN6YXMzc0dHdHQzQ1haVW5uWndZSkEwTWFJZVNZNDhMc0d1NEc?oc=5",
-          "at": "2026-12-15T06:28:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Mike Mccarthy: hugs Pat McAfee before Steelers-Jaguars matchup after Rodgers criticism - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE83cldUeldpSXJVSk9yVW9JbTMyY3JXdU51aFZKSGtFOG96NlhndjI1WW9RclNUbXctT2hvWVNibE1lRUJwY3diclJKQ3dNR3pJS19z?oc=5",
-          "at": "2026-12-15T06:34:08.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Trevor Lawrence in concussion protocol after leading Jaguars to dominant win over Steelers",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/trevor-lawrence-in-concussion-protocol-after-leading-jaguars-to-dominant-win-over-steelers-063807556.html",
-          "at": "2026-12-15T06:38:07.000Z"
-        }
-      ],
-      "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers remarks",
-        "Pittsburgh Steelers locker room"
+        "New England Patriots press conference",
+        "New England Patriots released",
+        "New England Patriots locker room"
       ]
     }
   ]
