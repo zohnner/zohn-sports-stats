@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T11:20:56.139Z",
+  "ranAt": "2026-12-15T14:30:54.292Z",
   "dryRun": false,
-  "itemCount": 591,
+  "itemCount": 631,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|released|2026-12-15",
-      "firedAt": "2026-12-15T11:20:56.139Z",
+      "id": "buffalo-bills|injury|2026-12-15",
+      "firedAt": "2026-12-15T14:30:54.292Z",
       "update": false,
       "entity": {
-        "name": "New England Patriots",
+        "name": "Buffalo Bills",
         "kind": "team",
         "sport": "nfl",
-        "team": "NE",
+        "team": "BUF",
         "teamId": null
       },
-      "event": "released",
-      "headline": "Writing was on the wall for Patriots releasing Christian Barmore - Pats Pulpit",
+      "event": "injury",
+      "headline": "Insider Gives Bills Concerning Injury Update on Star Player Before Bears Game - Heavy.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T11:07:52.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-15T14:10:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Writing was on the wall for Patriots releasing Christian Barmore - Pats Pulpit",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOUkV0SGtEOVVwQkN1MWZGQVlfeF9QVVNJeFE1YnFlV1hWSDg3YkJUSXJINloxMUJXYVVoNzhsYXd5d0FyRUl1RE0ydkZkVm5CQWVNVldfR19pMjV1ajZ1S3JlYlNuNmpJeDFGTndoZW9BLVo4OF9jNXdxZHVIN2pWampQSnR5bW1PdkgwMkpZdE1nd3ZmcUdKSVVsR1lUaGVfTGVaWUoyZkVxb3M?oc=5",
-          "at": "2026-12-15T11:07:52.000Z"
+          "family": "trends",
+          "title": "las vegas raiders football",
+          "url": "https://www.espn.com/nfl/game/_/gameId/401873122/bills-packers",
+          "at": "2026-12-15T14:10:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Writing was on the wall for Patriots releasing Christian Barmore",
-          "url": "https://sports.yahoo.com/nfl/articles/writing-wall-patriots-releasing-christian-110752354.html",
-          "at": "2026-12-15T11:07:52.000Z"
+          "family": "google_news",
+          "title": "Insider Gives Bills Concerning Injury Update on Star Player Before Bears Game - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPbXI0RjRlX1kxYTZ0Y0ZSellKYzlPRE50U1A1aWlQVUNXLWc5QTYxeTZJNTZtSEg5U29jUHEwMlJFRzBBeWhtSHJwalllVUR0UmVYNkJwYkx4WVBkVXMtNVhNNWFVQ1NyR01qZXdWZm43VWdQd1d6WmFjYzBVeEtBOW1UTUUzRk02eDFv?oc=5",
+          "at": "2026-12-15T14:10:21.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots released",
-        "New England Patriots locker room"
+        "Buffalo Bills press conference",
+        "Buffalo Bills injury",
+        "Buffalo Bills locker room"
       ]
     }
   ]
