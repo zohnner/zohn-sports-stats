@@ -4720,3 +4720,29 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** Not measured in production yet; the probe is the measure. If page routes still fail on cache misses, the next step is the Functions CPU metrics in the dashboard, per route. The Cache API is per data center, so a low-traffic page still renders on its first view in each one.
 
 **Tests.** `tests/session.test.js` (cookie format, forged/expired/unknown tokens, refresh window, hint set/clear, the client's skip/probe/retry, every reader route off better-auth), `tests/edgeCache.test.js`, `tests/siteProbe.test.js`. Mutation-checked: skipping the signature check, ignoring expiry and dropping the retry each fail a test.
+
+**Result (2026-12-15).** Deployed as v413. A hand-started Site Probe run: 0 of 32 requests failed (6 to 11 before).
+
+## D-258 — Docs cleanup: one pick'em doc, ISSUES history archived, the content queue removed (2026-12-15)
+
+**Why.** `docs/pickem-leagues.md` held two copies of its setup instructions (old lines 341–653), the older one describing a sync path D-248 replaced. `ISSUES.md` was 2,100 lines, nearly all closed history. `.github/workflows/content-queue.yml` had never run, and `bot/content_engine.py` only fed it. GOALS.md still said Muse writes daily stories (its last story merged 2026-12-08).
+
+**What.** The pick'em doc is one copy plus a dated rollout status. ISSUES.md keeps only the open table, and the history moves to `docs/archive/ISSUES-history-2026-12-15.md`. The August and September audits, roadmap and nav concept move to `docs/archive/`. The content queue, its engine and test, and the empty `data/demo-data.js` are deleted. GOALS.md is resynced through D-257. PR #423.
+
+## D-259 — Stories focus on the NFL until the Super Bowl is final (2026-12-15)
+
+**Why.** Owner decision: the NFL playoffs and the pick'em playoff pool (first spread freeze 2027-01-13) are January's focus.
+
+**What.** From 2026-12-16 until the Super Bowl is final, NFL runs first with a cap of 3 and NBA drops to 2. Other sports keep their D-243 caps. The end comes from the `Super Bowl` entry of the NFL scoreboard calendar, never a hardcoded date. After that, D-243 NBA focus resumes as written through 2027-03-02. Pick'em spreads are never a story or a hook. `tools/stories/PLAYBOOK.md` *NFL focus*, `DESK.md`. PR #424.
+
+## D-260 — Game-start push alerts paused, and the Account page says so (2026-12-15)
+
+**Why.** Owner decision: pause rather than offer alerts that may not arrive.
+
+**What.** `worker/wrangler-push.toml` has `crons = []`. The cron must also be removed in the Cloudflare dashboard (or the Worker redeployed), because no workflow deploys it. This frees one of the account's 5 cron slots. `_pushAlertsPaused()` in `js/auth.js` shows a "Paused for now" note under the toggle and silences the first-follow nudge. Saved subscriptions are kept. `tests/pushPause` fails unless the flag and the cron agree, so resuming means flipping both in one PR. PR #425.
+
+## D-261 — ⌘K all-time NFL players search ESPN from the browser when the proxy fails (2026-12-15)
+
+**Why.** `/api/nflsearch` has answered `{results:[], reason:'search failed'}` since D-176, and ⌘K called it with a bare `fetch`, so retired players never appeared.
+
+**What.** ⌘K uses `_espnFetch`, which treats that reason as a down proxy (with the breaker) and searches `site.web.api.espn.com/apis/search/v2` directly (CORS `*`, host already in CSP). `_nflSearchResults` in `js/config.js` mirrors the proxy's parser, and `tests/nflSearchFallback` holds the two together. PR #426. Shipped under v414 with #425; v415 makes browsers fetch the new files.
