@@ -573,9 +573,11 @@ async function _espnProxyAttempt(proxyUrl, init, url, nm) {
     let res = null;
     try { res = await fetch(proxyUrl, init); } catch (err) { if (init?.signal?.aborted) throw err; }
     if (res && res.ok) {
-        if (!nm && !/standings|athlete/.test(url)) return { res, up: true };
+        if (!nm && !/standings|athlete|nflsearch/.test(url)) return { res, up: true };
         const body = await res.clone().json().catch(() => null);
-        if (nm ? body && !/fetch failed/.test(body.reason || '') : body && body.ok !== false && body.found !== false) return { res, up: true };
+        // /api/nflsearch answers 200 {results:[], reason:'search failed'} when ESPN refuses it.
+        const searchFailed = /\/api\/nflsearch\?/.test(url) && !!(body && body.reason);
+        if (nm ? body && !/fetch failed/.test(body.reason || '') : body && !searchFailed && body.ok !== false && body.found !== false) return { res, up: true };
     }
     return { res, up: false };
 }
@@ -589,9 +591,10 @@ async function _espnFetch(proxyUrl, init) {
     const am = url.match(/\/api\/(ncaaf|wnba|nba)athlete\?/);
     const lm = url.match(/\/api\/(nfl|ncaaf|ncaab|wnba|nba)stats/);
     const tm = /\/api\/nfl\?(.*&)?path=(%2F|\/)teams(&|$)/.test(url);
+    const sm = /\/api\/nflsearch\?/.test(url);
     const direct = _espnDirectUrl(url);
     const key = _espnProxyKey(url);
-    const breaker = !!(key && (nm || am || lm || tm || direct) && typeof sessionStorage !== 'undefined');
+    const breaker = !!(key && (nm || am || lm || tm || sm || direct) && typeof sessionStorage !== 'undefined');
     let skip = breaker && _espnProxySkipped(key);
     if (breaker && !skip && _espnProxyProbes.has(key)) skip = !(await _espnProxyProbes.get(key));
     let res = null;
@@ -624,6 +627,10 @@ async function _espnFetch(proxyUrl, init) {
     if (tm) {
         Logger.warn('ESPN teams proxy failed, building from core API', { proxy: String(proxyUrl), status: res?.status }, 'API');
         return _espnNFLTeamsResponse(init);
+    }
+    if (sm) {
+        Logger.warn('ESPN search proxy failed, searching ESPN direct', { proxy: String(proxyUrl), status: res?.status }, 'API');
+        return _espnNFLSearchResponse(new URL(proxyUrl, location.origin).searchParams.get('q') || '', init);
     }
     if (!direct) {
         if (res) return res;
@@ -766,6 +773,36 @@ async function _espnNFLTeamsResponse(init) {
     return new Response(JSON.stringify(ok ? { sports: [{ leagues: [{ teams }] }] } : { error: 'teams unavailable' }), {
         status: ok ? 200 : 502, headers: { 'Content-Type': 'application/json' },
     });
+}
+
+// Mirrors functions/api/nflsearch.js exactly (tests/nflSearchFallback holds them
+// together): NFL players only (uid ~l:28~), at most 10.
+function _nflSearchResults(j) {
+    const out = [];
+    for (const group of ((j && j.results) || [])) {
+        if (group.type !== 'player') continue;
+        for (const it of (group.contents || [])) {
+            const uid = it.uid || '';
+            if (!uid.includes('~l:28~')) continue;
+            const m = /~a:(\d+)/.exec(uid);
+            if (!m) continue;
+            out.push({
+                id: m[1],
+                name: it.displayName || '',
+                team: it.subtitle || '',
+                headshot: (it.image && it.image.default) || `https://a.espncdn.com/i/headshots/nfl/players/full/${m[1]}.png`,
+            });
+            if (out.length >= 10) break;
+        }
+    }
+    return out;
+}
+
+async function _espnNFLSearchResponse(q, init) {
+    const url = `https://site.web.api.espn.com/apis/search/v2?region=us&lang=en&limit=12&query=${encodeURIComponent(q)}`;
+    const j = q.trim().length < 2 ? null : await fetch(url, init).then(r => r.ok ? r.json() : null).catch(() => null);
+    const body = j ? { results: _nflSearchResults(j) } : { results: [], reason: 'search failed' };
+    return new Response(JSON.stringify(body), { status: 200, headers: { 'Content-Type': 'application/json' } });
 }
 
 async function _espnAthleteResponse(sport, id, seasonParam, init) {
