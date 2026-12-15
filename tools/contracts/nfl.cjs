@@ -128,6 +128,22 @@ module.exports = {
             invariants: [L.minCount('categories', 5), L.eachNonEmpty('categories[].leaders')],
         },
         {
+            id: 'nfl-leaders-v3',
+            mirrors: 'story source: ESPN site/v3 leaders',
+            sources: [/site\/v3\/sports\/football\/nfl\/leaders/],
+            route: c => `${ESPN}/site/v3/sports/football/nfl/leaders${c.season == null ? '' : `?season=${c.season}&seasontype=2`}`,
+            paths: [
+                'leaders.categories[].name',
+                'leaders.categories[].leaders[].value',
+                'leaders.categories[].leaders[].athlete.id',
+                'leaders.categories[].leaders[].athlete.displayName',
+            ],
+            invariants: [
+                L.hasNames('leaders.categories', ['passingYards', 'rushingYards', 'receivingYards', 'passingTouchdowns']),
+                L.eachNonEmpty('leaders.categories[].leaders'),
+            ],
+        },
+        {
             // ESPN's own full stats table, read straight from the browser by the
             // NFL Stats page. The response lists every stat group's names whatever
             // the category, so one passing call checks all six tabs' columns.
@@ -297,7 +313,8 @@ module.exports = {
             id: 'nflverse-player-week',
             needs: 'probe',
             mirrors: 'story source: nflverse weekly player stats',
-            sources: [/nflverse-data\/releases\/download\/stats_player\/stats_player_week_\d{4}\.csv/],
+            // Stories cite a span of seasons as stats_player_week_{1999..2026}.csv.
+            sources: [/nflverse-data\/releases\/download\/stats_player\/stats_player_week_(\d{4}|\{\d{4}\.\.\d{4}\})\.csv/],
             route: c => `https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_${c.season}.csv`,
             paths: [],
             invariants: [
