@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-15-cedric-coward-44-points-career-high-was-28",
+      "title": "Cedric Coward scored 44, after never topping 28 in his first 87 NBA games",
+      "dek": "The Grizzlies forward had not reached 30 once before Monday, when his 44 beat Stephen Curry's 40 in a 135-129 win over Golden State.",
+      "date": "2026-12-15",
+      "season": 2027,
+      "teams": [
+        "MEM",
+        "GS"
+      ],
+      "players": [
+        "4903027",
+        "3975"
+      ],
+      "hero_stat": "44 points, 16 more than his previous career high of 28",
+      "url": "/nba/stories/2026-12-15-cedric-coward-44-points-career-high-was-28",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-14-darius-acuff-25-5-points-most-of-any-rookie",
       "title": "Darius Acuff Jr. is averaging 25.5 points through 24 games, most of any rookie",
       "dek": "The Kings' No. 7 pick has 8 games of 30 or more, tied for the 6th-most in the NBA; no other rookie has more than 2.",

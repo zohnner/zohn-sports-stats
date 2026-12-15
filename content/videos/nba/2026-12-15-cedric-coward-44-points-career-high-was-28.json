@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-15-cedric-coward-44-points-career-high-was-28",
+  "team": "MEM",
+  "teamName": "Memphis Grizzlies",
+  "name": "Cedric Coward",
+  "caption": "Memphis Grizzlies forward Cedric Coward scored 44 on 16 of 26 shooting to beat Stephen Curry and the Warriors 135-129. In his first 87 NBA games, he never scored more than 28.",
+  "hashtags": ["#CedricCoward", "#MemphisGrizzlies", "#GoldenStateWarriors", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Cedric Coward had never scored 30. Then he *outscored Steph Curry*." },
+    { "type": "stat", "kicker": "Monday vs Golden State", "value": "44", "label": "points on 16 of 26 shooting" },
+    { "type": "bars", "title": "Cedric Coward's best NBA games", "rows": [
+      { "label": "vs Warriors, Monday", "value": 44, "hi": true },
+      { "label": "vs 76ers, rookie year", "value": 28 },
+      { "label": "vs Denver, rookie year", "value": 27 },
+      { "label": "vs Bucks, Saturday", "value": 25 }
+    ] },
+    { "type": "text", "text": "Curry made 8 of 14 threes for 40. Memphis won *135-129*." }
+  ]
+}
