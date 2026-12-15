@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T15:30:55.062Z",
+  "ranAt": "2026-12-15T17:00:57.864Z",
   "dryRun": false,
-  "itemCount": 605,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,67 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|fired|2026-12-15",
-      "firedAt": "2026-12-15T15:30:55.062Z",
+      "id": "pittsburgh-steelers|released|2026-12-15",
+      "firedAt": "2026-12-15T17:00:57.864Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
+        "name": "Pittsburgh Steelers",
         "kind": "team",
         "sport": "nfl",
-        "team": "JAX",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "“Please Fire That Ice Cream Muncher”: Ex-Steelers Player Demands Mike McCarthy’s Firing After Jaguars Loss - شبكة تواصل الإخبارية",
+      "event": "released",
+      "headline": "Dan Graziano gives emphatic answer when asked if the Steelers ‘regret releasing’ Aaron Rodgers - www.hitc.com",
       "sourceFamilies": [
         "cbs",
-        "google_news",
-        "shows"
+        "google_news"
       ],
-      "sourceCount": 3,
-      "mentionCount": 4,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T15:10:03.000Z",
-      "score": 35,
-      "showUploads": [
-        {
-          "show": "The Dan Patrick Show",
-          "title": "Travis Hunter Picks Off Mason Rudolph",
-          "url": "https://www.youtube.com/watch?v=HZNV5VG9KUk",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-15T16:48:09.000Z",
+      "score": 17,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Travis Hunter Picks Off Mason Rudolph",
-          "url": "https://www.youtube.com/watch?v=HZNV5VG9KUk",
-          "at": "2026-12-15T15:10:03.000Z"
-        },
-        {
           "family": "google_news",
-          "title": "Jaguars QB Trevor Lawrence enters the concussion protocol following a win over the Steelers - Times West Virginian",
-          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOQ3Y2LWw3RkZQSjJMU2t0cDZqcjN0Ym9wNUlGUmlReFJIR0l0enZBWE1GT2gxLUI0ZlN3N3VCcDhmMUJMQklFOHNmTnNoQjhkSENCYmktbTBkUW1FYkY1X3dIc19HQ081NHVSejdRTFFWMWxzVDM1ZXV0ZWQ0OFNJQmwtZHV4NFBJd0Q3bUktbmdsNDBnWHFWblJsUkt3Tm9sZXNWam9LOW5RSklaNHdCT045UmtyTmQwdlBNcllDWXBSaE1rSGN6QllhdVlIRDlsbHRENUZEbnRaLWxFWDFobDdGYTVyUTM4NWpoSVpIYzJJUlVYd3FOT1d0Vkk1UlpWMXc?oc=5",
-          "at": "2026-12-15T15:15:00.000Z"
+          "title": "Dan Graziano gives emphatic answer when asked if the Steelers ‘regret releasing’ Aaron Rodgers - www.hitc.com",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN3Bma2pIbDBkMzVPcFAzUmRiVGNISlp4Nlk4VTF2MGtQTFdITk1yMnJoQnpQcktDTVdBY3BLblJyeF8tRFVoWnlsNVVVT1loWEt5MEd2Z3JibG9TZ2NUOVFDMlNTdThXVjllNy05WGYyMVg4NzY0QWFvTWZSQVppWmtzNk1KeE9rcTIzb2U1VGNZcnRjM3ZwQ19ZVVVVSVBzc1hGRmI1eGFnYklKeDFGdXY4ckc?oc=5",
+          "at": "2026-12-15T16:48:09.000Z"
         },
         {
           "family": "cbs",
-          "title": "J.K. Dobbins says he was 'done dirty' by the Broncos after scoring in Jaguars debut",
-          "url": "https://www.cbssports.com/nfl/news/j-k-dobbins-done-dirty-broncos-jaguars-debut/",
-          "at": "2026-12-15T15:15:28.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "“Please Fire That Ice Cream Muncher”: Ex-Steelers Player Demands Mike McCarthy’s Firing After Jaguars Loss - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFA2c29NWF9BOVdDcUhWVlNhNXJiaktwR1Ztc09Ta3NLck5PZXk5U0ZBV0pEcGtpcENXVUp3Q2hQU1JzUnJXMXJVU1VuSlNsRWpkd2JR?oc=5",
-          "at": "2026-12-15T15:19:45.000Z"
+          "title": "DK Metcalf confronts Travis Hunter after Steelers' loss to Jaguars, gets blunt response",
+          "url": "https://www.cbssports.com/nfl/news/dk-metcalf-travis-hunter-confrontation-steelers-jaguars-2026/",
+          "at": "2026-12-15T16:49:59.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars fired",
-        "Jacksonville Jaguars locker room"
+        "Pittsburgh Steelers press conference",
+        "Pittsburgh Steelers released",
+        "Pittsburgh Steelers locker room"
       ]
     }
   ]
