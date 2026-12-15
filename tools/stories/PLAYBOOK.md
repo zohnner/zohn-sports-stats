@@ -2,7 +2,11 @@
 
 Cadence: daily
 
-Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story), D-240 (MLB in the offseason), D-242 (players first, shelf life, series), D-243 (NBA focus).
+Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story), D-240 (MLB in the offseason), D-242 (players first, shelf life, series), D-243 (NBA focus), D-259 (NFL focus through the Super Bowl).
+
+## What changed in D-259 (read once)
+
+**NFL is the focus sport from 2026-12-16 until the Super Bowl is final** (owner decision, 2026-12-15): the NFL playoffs and the pick'em playoff pool are the site's January. While it lasts, NFL's cap is 3 and NBA's is 2, and NFL runs first. After that, *NBA focus* (D-243) resumes as written, through 2027-03-02. Details: *NFL focus*.
 
 ## What changed in D-243 (read once)
 
@@ -52,9 +56,9 @@ An audit of the first 23 stories found them accurate but thin: 16 restated a lea
 
 | Sport | In season | Cap | `season` value | Extra frontmatter |
 |---|---|---|---|---|
-| NFL | Sep–Feb | 2 (3 after 2027-03-02) | start year (2026) | `week` (required) |
+| NFL | Sep–Feb | 2; **3 during NFL focus**; 3 after 2027-03-02 | start year (2026) | `week` (required) |
 | NCAAF | late Aug–Jan | 1 (3 after 2027-03-02) | start year (2026) | `week` (required) |
-| NBA | late Oct–June | 3 | **end year** (2027 = 2026-27) | optional digit-free `round` |
+| NBA | late Oct–June | 3; **2 during NFL focus** | **end year** (2027 = 2026-27) | optional digit-free `round` |
 | NCAAB | Nov–early Apr | 1 (2 after 2027-03-02) | **end year** (2027 = 2026-27) | optional digit-free `round` |
 | MLB | postseason; offseason only with a hook (see *MLB in the offseason*) | 2 (1 in the offseason) | year (the last completed season in the offseason) | optional digit-free `round` (e.g. `ALDS`) |
 
@@ -62,9 +66,19 @@ WNBA is not a Stories sport yet; skip it until the owner adds it. A sport is in 
 
 **Ramp (D-187):** start with NFL, NCAAF and NBA (plus MLB through the World Series, and in the offseason only as *MLB in the offseason* allows). Add NCAAB once its first full week of games is played *and* the previous 7 daily runs all finished cleanly. If a run can't finish every sport, finish the ones you can and say which you skipped and why — a half-checked story is never pushed.
 
+## NFL focus (D-259)
+
+From 2026-12-16 until the Super Bowl is final, NFL comes first, and this section overrides *NBA focus* below wherever they differ. NFL focus ends with the first run after the Super Bowl is final: find it in the NFL scoreboard for the `Super Bowl` entry of `leagues[0].calendar` (postseason), never from memory. The run that writes the Super Bowl postgame story is still NFL focus.
+
+- **Run NFL first**, every run. If a run can only finish one sport, it is NFL.
+- **NFL cap 3, NBA cap 2.** Every other sport keeps its focus-period cap from the table.
+- **Angles:** playoff stakes with a long shelf life lead: who controls a seed, a streak that a playoff run extends or ends, a player whose season the postseason measures. Pick'em spreads are never a story and never a hook (no betting content).
+- **Video scripts:** every NFL story ships with a script; when the desk scripts older stories, NFL goes first, then NBA.
+- The NFL postgame story (*Primetime postgame*, desk *Postgame run*) stays outside the NFL cap.
+
 ## NBA focus (D-243)
 
-From 2026-12-02 through 2027-03-02, NBA comes first. On 2027-03-03 the caps in brackets apply again unless this section has been changed; the owner reviews the focus before then.
+From 2026-12-02 through 2027-03-02, NBA comes first, **except while *NFL focus* is in effect**, when NBA is second with a cap of 2. On 2027-03-03 the caps in brackets apply again unless this section has been changed; the owner reviews the focus before then.
 
 - **Run NBA first**, every run: gather, prove, write and push NBA before starting another sport. If a run can only finish one sport, it is NBA.
 - **NBA keeps its cap of 3**, and gets the full playbook: players first, shelf life, and a series story most weeks (*Series*). Zero NBA stories is still a valid run; never pad to show focus.
