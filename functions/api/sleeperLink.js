@@ -5,7 +5,7 @@
 //
 // Unlike draftHistory.js (D-064, deliberately no DELETE), this table IS meant to be
 // deleted from directly -- a stale/wrong link is actively harmful, not just clutter.
-import { buildAuth } from './auth/_instance.js';
+import { getSession } from '../_session.js';
 
 // Cipher, 2026-08-08 security pass: every other user-writable endpoint caps its POST
 // body (prefs.js 4KB, draftHistory.js 16KB) -- this one didn't. Low severity (each
@@ -14,8 +14,7 @@ import { buildAuth } from './auth/_instance.js';
 const MAX_BODY_BYTES = 2048;
 
 async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
+	return getSession(context);
 }
 
 export async function onRequestGet(context) {

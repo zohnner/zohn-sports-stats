@@ -1,11 +1,10 @@
 // D-031 Phase 1 — GET /api/me/export. Relay's data-rights spec: "authenticated endpoint
 // returns a JSON bundle of all rows for the user (users, auth_accounts, follows,
 // preferences; sessions summarized, tokens never included)."
-import { buildAuth } from '../auth/_instance.js';
+import { getSession } from '../../_session.js';
 
 export async function onRequestGet(context) {
-	const auth = buildAuth(context.env);
-	const session = await auth.api.getSession({ headers: context.request.headers });
+	const session = await getSession(context);
 	if (!session) {
 		return Response.json({ error: 'not_signed_in' }, { status: 401 });
 	}

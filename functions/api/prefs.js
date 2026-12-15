@@ -1,13 +1,12 @@
 // D-031 Phase 1 — GET/PUT synced preferences. Vera's spec: "server wins on load, client
 // writes win going forward" — this endpoint just stores/returns the blob; the merge
 // policy itself lives client-side in js/auth.js at the point of sign-in.
-import { buildAuth } from './auth/_instance.js';
+import { getSession } from '../_session.js';
 
 const MAX_PREFS_BYTES = 4096; // small JSON blob, not a general-purpose store
 
 async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
+	return getSession(context);
 }
 
 export async function onRequestGet(context) {

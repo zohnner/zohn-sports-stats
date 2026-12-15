@@ -4703,3 +4703,20 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** MLB game pages have no lead-line share card. Built in the offseason, so live behavior was checked by replaying a September game.
 
 **Tests.** `tests/gameStrata.test.js`, `tests/scorebug.test.js`.
+
+## D-257 — Session checks without better-auth, cached edge pages, and a site probe (2026-12-15)
+
+**Why.** On 2026-12-14, about 1 request in 5 failed with Cloudflare error 1102 (a Function over the free plan's 10ms CPU): 7 of 9 `get-session` calls, and 17 of 95 across `/`, `/stories`, standings, leaders, `/api/me`, `/api/leagues` and `/api/follows`. A 32-request probe later that night saw 6 to 11 fail. Every page load called `get-session`, and every session-reading route built a full better-auth instance to answer it: 9.9ms of CPU warm and about 200ms cold, measured locally against better-auth 1.7.30. A failed boot check showed a signed-in reader as signed out, and a failed league call could drop a pick. Edge pages declared `public, max-age` but Pages Functions responses never reach the CDN cache (`cf-cache-status: DYNAMIC`), so every view re-rendered. Nothing measured any of this; it was found by hand during the 2026-12-14 audit. D-248's rollout step 7 (check Function logs for CPU errors before inviting anyone) was this gate.
+
+**What.**
+- `functions/_session.js` reads better-auth's signed session cookie (`__Secure-sportstrata.session_token`, HMAC-SHA256, verified with WebCrypto) and looks the token up in `session` joined to `user`: 0.6ms of CPU. The 12 routes that only need the user (`me`, `me/export`, `follows`, `prefs`, `alertPrefs`, `draftHistory`, `nflInsights`, `pushSubscribe`, `sleeperLink`, every `/api/leagues/*` route) use it. Checked against real better-auth: a magic-link session resolves to the same user and session; a forged, foreign-secret, unknown or expired cookie is no session.
+- `/api/auth/get-session` answers from the same reader when there is no session cookie, or a valid one not due for its rolling refresh (7 days old); everything else, including the refresh and the `dont_remember` case, still goes to better-auth. Sign-in, sign-out, OAuth, passkeys and magic links are unchanged.
+- A readable, non-secret `ss_signed_in` cookie follows the session cookie (set when an auth response sets it, cleared when one clears it, on a null get-session, and on account deletion). `js/auth.js` calls get-session only when the hint is present, or once per browser to pick up sessions that predate it. A 5xx is retried once before a reader is shown as signed out.
+- `functions/_middleware.js` serves a GET page that is 200, `public, max-age>0` and has no Set-Cookie from the Cache API, per data center; `/api`, `/admin`, `/media` and `/v` are never cached.
+- `tools/probe/site-probe.cjs` asks 8 routes 4 times every 30 minutes (after every third Heat Monitor run, D-222; no new cron) and counts 1102, other 5xx and timeouts. More than 8% opens one `site-probe` issue that @-mentions the owner, comments at most every 6 hours, and closes on the first healthy run. About 1,500 Function requests a day of the free plan's 100,000.
+
+**Rejected.** Workers Paid ($5/mo): owner decision to stay on the free plan. A module-level better-auth singleton: D-031 chose per-request instances, and the reader makes it unnecessary for the hot paths.
+
+**Limits.** Not measured in production yet; the probe is the measure. If page routes still fail on cache misses, the next step is the Functions CPU metrics in the dashboard, per route. The Cache API is per data center, so a low-traffic page still renders on its first view in each one.
+
+**Tests.** `tests/session.test.js` (cookie format, forged/expired/unknown tokens, refresh window, hint set/clear, the client's skip/probe/retry, every reader route off better-auth), `tests/edgeCache.test.js`, `tests/siteProbe.test.js`. Mutation-checked: skipping the signature check, ignoring expiry and dropping the retry each fail a test.

@@ -1,7 +1,7 @@
 // D-031 Phase 1 — GET lists the signed-in user's follows, POST adds one, DELETE removes
 // one. Session-scoped only; sport/entity_type/entity_id come from the request body but
 // user_id always comes from the session, never the client (Cipher's spec).
-import { buildAuth } from './auth/_instance.js';
+import { getSession } from '../_session.js';
 
 // 'nba' added 2026-08-05 -- the client-side follow star was extended to NBA team/player
 // cards (js/teams.js, js/players.js, js/playerDetail.js) but this allowlist was never
@@ -20,8 +20,7 @@ const VALID_SPORTS = new Set(['mlb', 'nfl', 'ncaaf', 'nba', 'wnba']);
 const VALID_ENTITY_TYPES = new Set(['team', 'player']);
 
 async function requireSession(context) {
-	const auth = buildAuth(context.env);
-	return auth.api.getSession({ headers: context.request.headers });
+	return getSession(context);
 }
 
 function validateFollow(body) {

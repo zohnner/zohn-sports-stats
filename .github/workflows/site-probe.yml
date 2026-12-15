@@ -1,0 +1,59 @@
+name: Site Probe
+
+# D-257: counts production requests that fail with Cloudflare error 1102 (a
+# Function over its CPU limit), any other 5xx, or a timeout. More than 8% failing
+# opens one `site-probe` issue that @-mentions the owner; while the incident
+# lasts it adds at most one comment every 6 hours; a healthy run closes it.
+#
+# Cadence: every 30 minutes, piggybacking on the Heat Monitor, which
+# worker/heat-trigger.js starts every 10 minutes (D-222). No `schedule:`
+# (GitHub starts those ~8h late here) and no new Cloudflare cron (free plan: 5).
+# If the heat trigger stops, so does this; the desk brief's "every scheduled
+# workflow ran within 36 hours" check is what notices.
+
+on:
+  workflow_run:
+    workflows: ['Heat Monitor']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: site-probe
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Every third heat run only (minutes 00-09 and 30-39)
+        id: gate
+        run: |
+          m=$(date -u +%M); m=${m#0}
+          if [ "${{ github.event_name }}" = workflow_dispatch ] || [ $(( m % 30 )) -lt 10 ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::skipped: minute $m is not a probe slot"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-node@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          node-version: '22'
+
+      - name: Probe production
+        if: steps.gate.outputs.run == 'true'
+        run: node tools/probe/site-probe.cjs https://sportstrata.cc > report.json
+
+      - name: Open, update or close the incident issue
+        if: steps.gate.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node tools/probe/incident.cjs report.json
