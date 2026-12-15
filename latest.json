@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T04:21:01.362Z",
+  "ranAt": "2026-12-15T04:30:54.347Z",
   "dryRun": false,
-  "itemCount": 635,
+  "itemCount": 655,
   "watching": 65,
   "health": [
     {
@@ -175,11 +175,11 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|remarks|2026-12-14",
-      "firedAt": "2026-12-15T04:21:01.362Z",
+      "id": "victor-wembanyama|remarks|2026-12-14",
+      "firedAt": "2026-12-15T04:30:54.347Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
+        "name": "Victor Wembanyama",
         "kind": "player",
         "sport": "nba",
         "team": null,
@@ -189,27 +189,15 @@
       "headline": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - New York Post",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T03:54:45.000Z",
-      "score": 32,
+      "firstSeenAt": "2026-12-15T04:06:00.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Lakers Manage Luka Doncic Injury Ahead of Road Trip - Demokratis.co.id",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5INGdOQ1liT2FhS2NqN2d2OHU1S0R0YUZxd2hxWHQ0M1NnSHhFUjNQZV9aRHpxcEVIa2dHNTNrOXlLb3FtUU9tYzlGNU12WEd2UFRWTm9nNzRlWGJXdzlNRXM4N1BkZTgxbTVQT3UtSEY2SFk?oc=5",
-          "at": "2026-12-15T03:54:45.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "norm nixon",
-          "url": "https://www.ocregister.com/2026/12/14/lakers-honor-norm-nixon-team-is-hopeful-luka-doncic-returns-during-road-trip/",
-          "at": "2026-12-15T04:00:00.000Z"
-        },
         {
           "family": "google_news",
           "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - New York Post",
@@ -221,12 +209,24 @@
           "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - AOL.com",
           "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBjMDU2OHJCQVg4VW5FZ1FfY0Q0a3dha3laWHZwRTNiNmpXLTcxM1dIZlZucXR5WndMdXhGZ3pybWxQaXpFQ3l1N1A4V18zckZKT3hCRUtOX0l4bUtPamZpLXd4SFoxR1o2WmxKV055Vm5TTS1CT2JzTnRR?oc=5",
           "at": "2026-12-15T04:06:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQTGVKZ2JwMUFaZHhqZ3FjdzdwMUM5d0JEUGJFOXM2RHJjaDFMZ19pTFdORHhPeU9SRVMtOUJHbWdPdDNLdGlWU1draFlLZUZmWXVSSFNsU0dCVnc0elRWVEtMRVZYbnQwR2d5RjFCOEtJcFZDV0hydmZoTWl0ODhjVjAzZXVHUQ?oc=5",
+          "at": "2026-12-15T04:06:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "JJ Redick says Luka Doncic’s defense is up there with Victor Wembanyama’s this season",
+          "url": "https://sports.yahoo.com/nba/articles/jj-redick-says-luka-doncic-040606684.html",
+          "at": "2026-12-15T04:06:06.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic remarks",
-        "Luka Doncic locker room"
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama remarks",
+        "Victor Wembanyama locker room"
       ]
     }
   ]
