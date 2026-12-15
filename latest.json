@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-15T06:00:54.195Z",
+  "ranAt": "2026-12-15T06:10:54.268Z",
   "dryRun": false,
-  "itemCount": 584,
+  "itemCount": 580,
   "watching": 65,
   "health": [
     {
@@ -151,8 +151,8 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
@@ -175,94 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "pittsburgh-steelers|injury|2026-12-15",
-      "firedAt": "2026-12-15T06:00:54.195Z",
-      "update": false,
-      "entity": {
-        "name": "Pittsburgh Steelers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "PIT",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Trevor Lawrence lands in concussion protocol after Jaguars' win over Steelers",
-      "sourceFamilies": [
-        "espn",
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 3,
-      "mentionCount": 9,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T05:31:00.000Z",
-      "score": 34,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "‘That’s P.I.,’ ‘Horrendous Referees Every Week’ — Shannon Sharpe, NFL Community Slam Controversial Officiating Decision in Jaguars-Steelers Game - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTk1jcG84QV9icnNXS3VxNjc0T2hiRHJqZHNhYWpGZnhqRGVGMGd4SGZSSEM0c1Bqcm1sLUJoS3JwWHpxenl4ZTlYY0FyaTJGc2FsSk1nMXlvVEg1QlJGS2w2N09ncnhsN2VtRWhqUGlsMXBGX3VDel9aYWloSGo2Zk1fZ1F5MDhQbmVjQ0VB?oc=5",
-          "at": "2026-12-15T05:31:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Trevor Lawrence lands in concussion protocol after Jaguars' win over Steelers",
-          "url": "https://sports.yahoo.com/nfl/articles/trevor-lawrence-lands-concussion-protocol-053504200.html",
-          "at": "2026-12-15T05:35:04.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Jaguars place Trevor Lawrence in concussion protocol after win",
-          "url": "https://www.espn.com/nfl/story/_/id/50786598/jaguars-place-qb-lawrence-concussion-protocol-win",
-          "at": "2026-12-15T05:39:35.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jaguars QB Trevor Lawrence enters the concussion protocol following a win over the Steelers - FOX Sports",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxNSFpvbUpMX0c0MGpNeVU5cm53M1M0azNpRnZkSXZzTkFOdTdGUzNvQlQ3cl9IMV9ocWxLeXRrRDdKTVpGYTZGWTF0UmtXR0stV2R0cU8xUW1fTHRwT3NxTmlNRXRFR1p2NUNZdDV4ZkFDVGFOVHVXTWUzQV9Ib3B3QWhFaFVFX2pQd3F3cGIzRWVKS1NqVVpZcWpVQ0pRVjd3VmdSNllNeGE5VjZCSWVScVItc01oOVJ5aGNVQkxqbV9FQUdRR1I4TDRn?oc=5",
-          "at": "2026-12-15T05:39:51.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jaguars QB Trevor Lawrence enters the concussion protocol following a win over the Steelers - News-Press NOW",
-          "url": "https://news.google.com/rss/articles/CBMilAJBVV95cUxPOGVFN1lJU2Z0TjB5dGtkZmNpTF84LUVWd2pqUVpJUmhTTEo3UWhYMWtwNC1Oa3VpU2UxQUZHUUN5ZGhsRlVmZGxSZjZ0dXRJVWJpOEU0MkJWWHJaTExVUkJ3b1NkbHhjWDhEXzBMM0xZX3Q2amJRVVJadXhBRUd5a3VHaVo4Q09jdnZVbHdhQml5Q01mQi02NWNucXRWNDk5UlNWT0llOUVRQ3FBUmJXSFRDQURZUlAxa09mcDB6YW1Gbi0wdnJ1cllTaklZTm9paUh5ekRKWEZ1MUdEc0VIeEJpVWJ6SFR0U2RxUlgxWjhhWFNSQzJWZDV6RzRNQVNHdmR3N2l2Znh2anlhZGpSdTU1UW0?oc=5",
-          "at": "2026-12-15T05:39:51.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jaguars QB Trevor Lawrence enters the concussion protocol following a win over the Steelers - The Killeen Daily Herald",
-          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOT2M2ZElZaXVJNmFDQXFjVnlBNk1vVG1iT0otLTdaMzBzMjN5N1h5SXpCVUNhTmZ3UFc2OEpsczdqZ3BkaEd0ck5Kel85d0lkUmh2b2xjeWhQU053UFVxdFUwMDFpRm1ZeGpzNE5fVnR6ZXBiMnFfU0JSRTRzZHFTN2w5R1FPRHFiVExISk5TMHdxd3dQcldnaER5eTNBckNod0lIdUtpbWpqXzdVbFZJR0xLMGVSbnhFZjBLM3FKM1RGa0I3UjZJYUZiM2xRYXRpU1U0eGU4bTlHZHVlX0lBSUI2S0FSRkIyT0JhcE8yRXhxWlZFOHFDYWFvVVlGMmRyVVE?oc=5",
-          "at": "2026-12-15T05:39:51.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "\"Cancer to the Steelers org,\" \"Need to let him go\": NFL fans rip DK Metcalf after sideline confrontation with Mason Rudolph during Steelers vs. Jaguars game - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOR2dIeXVXVlZsd2xDREt6eGpORnp4RS1RLTRRZlYwUUdCVTl0VTVKdW9MUzRjMmdJUEJOZGZkWDFGcTJ1bWN0QTUwWDhrMS13T19aOGFOQ1d3Tk0zMEc4bGdEdTEwZVR5TmVqb3lnR3djME5uaVdDZFZmN25majJ6blpTYUNQY1dRaGp3Q09FaXA5dHRBZDdxUU12a3FvZw?oc=5",
-          "at": "2026-12-15T05:42:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jaguars QB Trevor Lawrence enters the concussion protocol following a win over the Steelers - WTOP News",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNZklHQjNCVnBjaTNzUnMyT21Qa19KSmdhSjdzTmZhbUgzVkd1WFdWT1BSc0k4Ry1kZTJPeGZWSUtvbFVNenAxeXdyNE4zckItWFZRWEtBaVk3eVVpZXRlSlNza0g1TVcwWGNUb2hPSzBLUHJsUWFrVWtCM1UtbzRWb1EwMWtMMHdiZVJjZWlHYlJESW0taWZ5NUU3WmNzX2tWMGtYd1NZQVY0MXZkaXR6U2JLd0pILUpCcGFTUUJueU9Kd1VI?oc=5",
-          "at": "2026-12-15T05:42:15.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jaguars QB Trevor Lawrence enters the concussion protocol following a win over the Steelers - Plainview Herald",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQOWtOY0N1R1FxbGlUU2tLMlFPeFJDTnZFNUJVRE9LU3hGWEcwOHRyYXdueGxfbHBDcnd4dmNmZjMtX1paWDF0N0lQNS1xWmp3dWZCTWtKSE5MUnlwUENFQjY0OHphZ1ZTSENVYnE1VEViT1FQT19EU3dsWm9CVlBrY1BmTVBxR2VuQzJTRGVIN29ENjFzRVRfdzBfRmp2SkpnU1ZWWDB5cw?oc=5",
-          "at": "2026-12-15T05:50:11.000Z"
-        }
-      ],
-      "searchHints": [
-        "Pittsburgh Steelers press conference",
-        "Pittsburgh Steelers injury",
-        "Pittsburgh Steelers locker room"
-      ]
-    },
-    {
-      "id": "anthony-davis|trade|2026-12-15",
-      "firedAt": "2026-12-15T06:00:54.195Z",
+      "id": "anthony-davis|injury|2026-12-15",
+      "firedAt": "2026-12-15T06:10:54.268Z",
       "update": false,
       "entity": {
         "name": "Anthony Davis",
@@ -271,8 +185,8 @@
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Celtics Receive Notable Anthony Davis Trade Update - Yahoo Sports",
+      "event": "injury",
+      "headline": "Ex-Laker Anthony Davis trolled by Celtics announcers over injury history - New York Post",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -280,22 +194,10 @@
       "sourceCount": 2,
       "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T05:34:00.000Z",
+      "firstSeenAt": "2026-12-15T05:41:00.000Z",
       "score": 25,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Celtics Receive Notable Anthony Davis Trade Update - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWmE2ejlkelFZekZPV25HZE9hVlNnU1Bhb0tJcS1iaTRENkZvLU5vQ2JHQU4wd3VueG1iR3VZRXQwUkZaTE13dkdOY1czUHkwSGdWWXJvYjcyZDBsLXFYbVhpSDJ4clpkSTduX3o4dDZ0TTBtRzZtWkdGNDcza2RHZ1FkM3haLUhCSDJkclpyVjJwQjBM?oc=5",
-          "at": "2026-12-15T05:34:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Celtics Receive Notable Anthony Davis Trade Update - NESN",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPTEg0ZUNlajk2czZmbWtsLWEwMVFvVzNJQlhlVmxfRzBBRlpLNXU4MEZscjNZOVdiYlZFRlhXbHNJNzY4OXYzQjlYZUJPWTRfb3pkbXpRZmV6QUNUTFhqa1hSVGNnSmV6VThNeW5QWFhiREFCSHBIblZqbVllLV9DNklYdzVwMXdidDhaaGo5Z3BBQVQ0S2FGYkhUSU1zR3lhM0hqMFlPOXRQVVVyZEVBUlRB?oc=5",
-          "at": "2026-12-15T05:34:26.000Z"
-        },
         {
           "family": "google_news",
           "title": "Anthony Davis trade: 76ers emerge with Joel Embiid as potential major piece - BasketNews.com",
@@ -309,59 +211,28 @@
           "at": "2026-12-15T05:42:00.000Z"
         },
         {
+          "family": "google_news",
+          "title": "Anthony Davis trolled by Celtics announcers over injury history - AOL.com",
+          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNMTBheHFMTXNsZktUeE02V0x5WG5qMGVvRFVBUVNqN0dINFBoMEFxdDBEQ2pTSnIzVmxpX1dMQzZGelVtdlJQM19GeGx1SlFmbGEtUW9ZMHFJeVBYR2JmUjdoa0o3clMtZjBIY3QycG9vQlFMcnZRM3BhVVdtN05pUWEzMGszTDVQOE5mNQ?oc=5",
+          "at": "2026-12-15T05:42:00.000Z"
+        },
+        {
           "family": "yahoo",
           "title": "Anthony Davis trolled by Celtics announcers over injury history",
           "url": "https://sports.yahoo.com/nba/articles/anthony-davis-trolled-celtics-announcers-054234203.html",
           "at": "2026-12-15T05:42:34.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Wizards Set Price For Massive Anthony Davis/Joel Embiid Trade - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNNFdfOFpKQ184Q0t6Y2dYR2RJNDFuSmlvWUZScktkODl1WjhwaVhGNWpWcDFTX250bk9uRkY3MXIyN0VjaFljbnpXYmotVnl4LWNZUkhuZmZrZy0yRGJxdVdPUUdXb1Q2ZEpRbllfSmdXTFk5MDluYzdqY2FLbHU2a0N6SkVGZmtNLW1SOXdwbjJkQQ?oc=5",
+          "at": "2026-12-15T06:08:56.000Z"
         }
       ],
       "searchHints": [
         "Anthony Davis press conference",
-        "Anthony Davis trade",
+        "Anthony Davis injury",
         "Anthony Davis locker room"
-      ]
-    },
-    {
-      "id": "luka-doncic|injury|2026-12-15",
-      "firedAt": "2026-12-15T06:00:54.195Z",
-      "update": false,
-      "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Luka Doncic nears injury return amid JJ Redick praise: “Career year” - Eurohoops",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T05:35:00.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Luka Doncic nears injury return amid JJ Redick praise: “Career year” - Eurohoops",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNR3dmQUhQcUc3c0FDSlBsV1hxcGkwMWg0U2VoellxdHdoOWdmU2lFSkRpNHZfNkhSbXUza0JpUlBsYjZRQy0zZ05LLW1LTjZFY0FxWTdZcndWV1p0NkstMDRSUUlwUVplTUtEQzBxT0VyOFpSb3JkVEpPWkRBVUhmclVuNlkycTNsZmNYWDhKRXN1empEZFk0eXJXV19GVVp2TV94MUd3c0JjMnJCNGJtY1dB?oc=5",
-          "at": "2026-12-15T05:35:00.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Austin Reaves scores 31, Lakers hold off Pelicans 111-103 without Luka Doncic",
-          "url": "http://www.espn.com/nba/recap?gameId=401910114",
-          "at": "2026-12-15T05:44:32.000Z"
-        }
-      ],
-      "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
       ]
     }
   ]
