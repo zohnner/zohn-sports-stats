@@ -20,6 +20,7 @@
     <url><loc>https://sportstrata.cc/ncaaf/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/rankings</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/playoff</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+    <url><loc>https://sportstrata.cc/ncaaf/leaders</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/leaders</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/wnba/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
@@ -29,7 +30,8 @@
     <url><loc>https://sportstrata.cc/glossary</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/nfl/glossary</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-    <url><loc>https://sportstrata.cc/nfl/stories</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/stories</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/stories/2026-12-15-steelers-unbeaten-home-5-road-losses-6th-since-1999</loc><lastmod>2026-12-15</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nfl/stories/2026-12-14-jaxon-smith-njigba-100-yards-in-10-of-13-games-most-since-1999</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nfl/stories/2026-12-14-josh-allen-4-td-passes-and-td-run-tied-most-since-1999</loc><lastmod>2026-12-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nfl/stories/2026-12-11-vikings-two-wins-scoring-10-or-fewer-first-since-2016</loc><lastmod>2026-12-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -184,7 +186,7 @@
     <url><loc>https://sportstrata.cc/ncaab/stories/2026-11-14-jeremy-fears-24-points-9-assists-no-turnovers</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/stories/2026-11-14-kentucky-northern-arizona-78-77</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/stories/2026-11-11-michigan-state-duke-33-percent-shooting</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-    <url><loc>https://sportstrata.cc/stories</loc><lastmod>2026-12-14</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/stories</loc><lastmod>2026-12-15</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/videos</loc><changefreq>daily</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/mlb/team/ath</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/mlb/team/pit</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
