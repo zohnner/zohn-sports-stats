@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-16T21:30:56.181Z",
+  "ranAt": "2026-12-16T22:10:53.718Z",
   "dryRun": false,
-  "itemCount": 589,
+  "itemCount": 685,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|injury|2026-12-16",
-      "firedAt": "2026-12-16T21:30:56.181Z",
+      "id": "detroit-lions|remarks|2026-12-16",
+      "firedAt": "2026-12-16T22:10:53.718Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
+        "name": "Detroit Lions",
         "kind": "team",
         "sport": "nfl",
-        "team": "MIN",
+        "team": "DET",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Lions, Vikings Week 15 injury report: Jahmyr Gibbs practices on Wednesday - Pride Of Detroit",
+      "event": "remarks",
+      "headline": "Salary Cap Expert Blasts Hole in Detroit Lions Fans’ Plan to Stick It to Chicago Bears - Detroit Sports Nation",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T21:16:57.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-16T21:44:49.000Z",
+      "score": 27,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Lions, Vikings Week 15 injury report: Jahmyr Gibbs practices on Wednesday - Pride Of Detroit",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNN1J6SF9sY0ItME9oQ0FRUjRDWmpZSVlnbmJtbURKTEp3dDExQUJoMy1zYmRzRWE5T01OQjljc0VJOTVHWmtweTRSTXZqQUNwdnRvZmZMRUJJa0ZUV1JaN05nYmlJUGdFODJhYjd4VWxsVmF0aUwtb09SV2N3QThLazZ6Y3RfZ1RWN2Nwd1k2NVg3dGpaN0prTzM1LW53eVpQV0F0NndKbzgzemRndVU0aGc1NFpaMnF2SHVkRE42UTNKZ0xWc080?oc=5",
-          "at": "2026-12-16T21:16:57.000Z"
+          "title": "Detroit Lions head coach Dan Campbell discusses handling injuries - NFL.com",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wWkF6Rkp5M1hzMzNRRFl3UUVISm0tUkNDZ1dxWFJfT094cTc2RmpIWkwwd0UwSEpiWkM0TzBjeTVORUNNMnZadEVYOExORWphMkQ4SnRUcVNWVEYzNXdBa3RtTWJ3Y3JUeXowYTlHSThFOTg3emc?oc=5",
+          "at": "2026-12-16T21:44:49.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Lions, Vikings Week 15 injury report: Jahmyr Gibbs practices on Wednesday",
-          "url": "https://sports.yahoo.com/nfl/articles/lions-vikings-week-15-injury-211657278.html",
-          "at": "2026-12-16T21:16:57.000Z"
+          "family": "google_news",
+          "title": "Salary Cap Expert Blasts Hole in Detroit Lions Fans’ Plan to Stick It to Chicago Bears - Detroit Sports Nation",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxORE5Xekt4UFNILWV6MjZxN21BYWpocGQ4aEV4UWp3bUhNQzA5TGtyV3RwUzNIb19ObEFmdHNocFJjMzZYeUg5c0o1d0NVNjN1N0dlUUE5Um5hbHNWUWltdHFPdFVyVkZwalhySnRQb2FjZkJYV29CMjhjdm1ydkd6OGFVY0xXX1AzZDdQUHJQS0xYZlFfV0V5SkI0XzhHdXpkMmNHWjlwbHItYUJRMmhEUFZtV0ZQZmhfc1VLd2FUUXJUWm5iVzR4VXhNZzhManhOMHZFZWtR?oc=5",
+          "at": "2026-12-16T21:49:00.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "pro bowl voting",
+          "url": "https://www.prideofdetroit.com/detroit-lions-analysis/185413/why-detroit-lions-fans-vote-chicago-bears-caleb-williams-pro-bowl",
+          "at": "2026-12-16T21:50:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jared Goff Says Clean Communication Up Front Is The Vikings Plan - The Detroit Lions Podcast",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZEc3ZnRSTFF4V0ItenhiR0FZUTNNY3FaWHlPMTZoc2h3aDJHamRQekdJU2NLWDR0bzBpOVNDQXVQWlF6OGZZVnlFd1BwcnpmZU9VU28zS1JNM2ctN3lEOTZDeEJ4YjhxaWl6enRwV3ZjY0JsVnJZa1VGWm1pWXYwTWN3QzFsTlllaVNVbzlXNGZDMWdaZUNTc20zbUJUejJ1dVpXeWlBeGhNTkJaM2wxYXFhVjMtaDhtWXBlaFBTRHc?oc=5",
+          "at": "2026-12-16T22:02:11.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings injury",
-        "Minnesota Vikings locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions remarks",
+        "Detroit Lions locker room"
       ]
     }
   ]
