@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-14",
-  "gamesCounted": 380,
+  "throughDate": "2026-12-15",
+  "gamesCounted": 381,
   "source": "balldontlie",
   "sections": [
     {
@@ -42,12 +42,12 @@
           "record": "10-15"
         },
         {
-          "name": "Cleveland Cavaliers",
+          "name": "Indiana Pacers",
           "record": "10-15"
         },
         {
-          "name": "Indiana Pacers",
-          "record": "10-15"
+          "name": "Cleveland Cavaliers",
+          "record": "10-16"
         },
         {
           "name": "Milwaukee Bucks",
@@ -135,7 +135,7 @@
       "teams": [
         {
           "name": "San Antonio Spurs",
-          "record": "21-5"
+          "record": "22-5"
         },
         {
           "name": "Houston Rockets",
