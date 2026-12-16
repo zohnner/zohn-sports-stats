@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-16T04:10:57.335Z",
+  "ranAt": "2026-12-16T15:50:57.011Z",
   "dryRun": false,
-  "itemCount": 551,
+  "itemCount": 617,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,64 +175,205 @@
   ],
   "candidates": [
     {
-      "id": "damian-lillard|remarks|2026-12-15",
-      "firedAt": "2026-12-16T04:10:57.335Z",
+      "id": "stephen-curry|injury|2026-12-16",
+      "firedAt": "2026-12-16T15:50:57.011Z",
       "update": false,
       "entity": {
-        "name": "Damian Lillard",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Damian Lillard seems to call out NBA insiders over reporting of latest blood clot - AOL.com",
+      "event": "injury",
+      "headline": "Warriors news: Stephen Curry suddenly pops up on injury report for Pacers game - ClutchPoints",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T03:42:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-16T15:40:24.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Damian Lillard seems to call out NBA insiders over reporting of latest blood clot - AOL.com",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TaEFFcnRuNkRDai01a3k2X01hMUNfWlJqdWJTQjYyQlZvb2xkMG5RWjRiWHFXSlVZNzdlLTFZOG1LNWVxSTE5NDJ1UkF4RUZYNENXdnNtNTdrRVpKekxZRjdtVG01RG1MTG95UURCRXUwbzU2R2wwdDhEYTV6Zw?oc=5",
-          "at": "2026-12-16T03:42:00.000Z"
+          "title": "Warriors news: Stephen Curry suddenly pops up on injury report for Pacers game - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNVjlNbEU1dXdJa2s3TTBOaGszT2RaRm02UTF6Mms3NFhwWnlMMVVfdjVTUXB3WU9KblE1ZGd1M2xPQWtwVC1aWXpKUjNVS0liV2lCcDdMS3pVdlhNNXdXdnRaYVNpVWZJNVNDUzZ0MEt3WW0wenJMZkJEYm5yOXRzVUQ3WkV1S3RzWTQ5OXpTWjFkMXM1VmhQamo5cTFWREhUX2w4S2tpbWNuTHBTbzJlajFZTVpGQjJZU3V6Zlp3?oc=5",
+          "at": "2026-12-16T15:40:24.000Z"
         },
         {
           "family": "google_news",
-          "title": "Damian Lillard says he doesn't have a blood clot as Blazers await clearance for his return - WSLS",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZUpxVVNnUjdocGRDRkRXVkpVUExteGlzMHZCcUtnMWdTUkwwSEhwRG9rM1NGVGV6MVZZaE9sV0QxNlNqYlZ2bGVIX0pGVE5lTUJ1RGxpaTNCUGlHdmlsNGo0c3ZwV2w0bnF0TElzYVcyUGNCRDliUmF3S1dIdXgyTmRJanpTdWt3YnVxUzhhNThTSTl0R1IxbUpyLVFWRloyTDctdzJ2NXNYQ3FLWkFxeEpUMTBJZnBSTFdId0hnUWQ4dldtTl9iRw?oc=5",
-          "at": "2026-12-16T03:43:36.000Z"
+          "title": "Stephen Curry hits Warriors' injury report with right elbow issue, listed as questionable vs. Pacers - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQQl8zY1Btd2lQd2htcDZsc1hMR0xHSnNqZG1adm1EWWh1YTFlbWJGRTZrLXFTUzhBX2t4RklkYnNzUHhBcEZweXNKVENwWGdIUzN6aUVwazc1VzdfNU1qSEFNTU9ub1pzUF9jVUI0bU4xa0l4UzJYZm9wTWlienJHYUNyQVVGakxMQnRNR1NYdThzczRvYnRKY0R0dGUtZTdXYVgxQkRpc1N1eDlDZVh3TUtUV3RlUHp3dWhkWkgzaXRULXZ6bnJsQWdfbmxpT0ZmcmFzNlpyUVhjLWJUMWkyaHRBaW93c2pvazhVeGlWT05LMnl3Z0E?oc=5",
+          "at": "2026-12-16T15:41:40.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Stephen Curry hits Warriors' injury report with right elbow issue, listed as questionable vs. Pacers",
+          "url": "https://sports.yahoo.com/nba/breaking-news/article/stephen-curry-hits-warriors-injury-report-with-right-elbow-issue-listed-as-questionable-vs-pacers-154140447.html",
+          "at": "2026-12-16T15:41:40.000Z"
         },
         {
           "family": "google_news",
-          "title": "Damian Lillard says he doesn’t have a blood clot as Blazers await clearance for his return - KTALnews.com",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSmpraHU4WDZYd3ZlUWt1ZnJKZmFOd1pQdjNXaVdJOEJUNHZMam1IcDlaZnlSeHZRUTVLZGY5ZU9MQzNZQjJhaVQzTEgwZ0FXdGxlTS1nS1E3ajE3d1RQaF9TQTRfZDJicEN5YW8ySE1BTnhmcWJIeFdBSm1ObldCb3NQY2NZeTRnOWctWFlEbHJ1QU15UzJOT19nc0xjWGQzTXF4M05wZDBqSnpvYnVNdXRiTjVmcWp3V2hZdkJZNlozVWPSAcgBQVVfeXFMTlp1c0loT1JJT1NHTkd1elNxczRMcC00WDRKd015SEdkWHBmY0o3bDNEb016bHFTR1NYR3lnaXVDQzFaY292LXVfMWk3UU5NaEl5ckdvb3ZsUFdVMjdoXzlnbTQ3VG4wanRHZFB4Zm50endBQnQ3R1lFWkxubGFqMnhKTlhBb3JtaVFvNkpCYXludnhRN0lLSE9abGpvUVl6aXZhXzhkSFVOSnBjTEJ4TFFtWVZib0VQTEpmeGViZ0U5dGN3ZDNTbnk?oc=5",
-          "at": "2026-12-16T03:43:37.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Damian Lillard says he doesn’t have a blood clot as Blazers await clearance for his return - Toronto Star",
-          "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPdTYyWkpxMGxyMDVTWHhkMEZLcjA0NXRIcVpqRnB0X0dVWFZSaHhUQ2c2akZrdU1KQXYzcjRaMlgtLUdIVDdxS2xKUzg0cDNJWVAwdnhJZzF2V1Z6RnRuTUNHdnYyODE1dFRDdS04X0dMM1lIUGhhVURadXdTd2NVM2pJUzlrRG1HemxveXVfcTN3LXIxdFNyTV81ZUh5SXVhMWU3cjR6aDFIRUJlQ2M1ajBsRGw3MURuNG5sOUpYN1oxMkt1R3RjUTdEVjAxOUNqb21TMUZWdGgtRmZXZHJZellabXpIN1ZNQ3hsRGFYeHFjRkRsZ2ktb3dPa2I3VFJqaGFGWVMwckl3eXRfeGcw?oc=5",
-          "at": "2026-12-16T03:44:54.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Blazers' Damian Lillard says he doesn't have blood clot",
-          "url": "https://www.espn.com/nba/story/_/id/50795368/blazers-damian-lillard-says-blood-clot",
-          "at": "2026-12-16T04:09:53.000Z"
+          "title": "Steph Curry injury update: Warriors announce uncertainty for Pacers game - The Big Lead",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPT19TNzdjTUx5UkhBdlhDcmxKQWhBdjdzYXhYc1ktZ2x3WkNHV21ibUZDRUJBMXJIdkoxdkxtam5YX2dHSmFsbTRGenZnWXlMWWF4aVR6OHlyU2w5aF9wNEcydDI3QzdWSVdEdDFlaUZlek9veWhfaWtobThLLWxpWHNTd1JUWDR3YmhVWFhmaw?oc=5",
+          "at": "2026-12-16T15:47:48.000Z"
         }
       ],
       "searchHints": [
-        "Damian Lillard press conference",
-        "Damian Lillard remarks",
-        "Damian Lillard locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
+      ]
+    },
+    {
+      "id": "jerry-jones|remarks|2026-12-16",
+      "firedAt": "2026-12-16T15:50:57.011Z",
+      "update": false,
+      "entity": {
+        "name": "Jerry Jones",
+        "kind": "owner",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Patriots Legend Gets Strong Statement From Jerry Jones - Heavy.com",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-16T15:22:19.000Z",
+      "score": 23,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Patriots Legend Gets Strong Statement From Jerry Jones - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQXZUUlVlUjAtbzl6VXRxcHFrY3U1WnZadlpwR0FOa0N6Y3hqMUtpMnBQaHBvb0ZvR0VZQW42VVpubGtDdWNTY2pha3R2MDBQVDk1Mk5Pb0xhbzUtZnJaWTUwVl9OYlF2dGw1dThsN25EVzJsa18tNS1vVFo5YzR0cHVTLXhYSU54dURfQ2h3b2R0WHBkX2JubFlWWDFJS1JiXzRLb0ZKRG9LNEpIU3ZV?oc=5",
+          "at": "2026-12-16T15:22:19.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Jerry Jones on Bill Belichick: \"He's a great football mind\"",
+          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-bill-belichick-hes-152753677.html",
+          "at": "2026-12-16T15:27:53.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "What Cowboys owner Jerry Jones just said about Bill Belichick amid breathless rumors - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMHBuQ2ViTWZndFJEMXc0TGhkVnlNcXNZcHFucEVib0xONzhsSzhDeE10UlJqTHhUN2UzajR1SDZlZ0w3Z3Vmc0NxcWVWVjBoLTVZVkJtMTJha2FTR3c2OFBCbVlGc0FxRXdBLVdrb3dtSEhuOUpPVW5LQjlXM25IZzVEeXF0ck5uVXBzbndwVWdxSVp2enhuelBtT3lzQlJzMk1STG1UdXpkUGpKeFcyWlphVUgxclRQdWhzX0xnLWVOYmxQeFdj?oc=5",
+          "at": "2026-12-16T15:40:48.000Z"
+        }
+      ],
+      "searchHints": [
+        "Jerry Jones press conference",
+        "Jerry Jones remarks",
+        "Jerry Jones locker room"
+      ]
+    },
+    {
+      "id": "bill-belichick|fired|2026-12-16",
+      "firedAt": "2026-12-16T15:50:57.011Z",
+      "update": false,
+      "entity": {
+        "name": "Bill Belichick",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UNC",
+        "teamId": 153
+      },
+      "event": "fired",
+      "headline": "Jerry Jones on Bill Belichick: \"He's a great football mind\"",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-16T15:27:53.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Jerry Jones on Bill Belichick: \"He's a great football mind\"",
+          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-bill-belichick-hes-152753677.html",
+          "at": "2026-12-16T15:27:53.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "What Cowboys owner Jerry Jones just said about Bill Belichick amid breathless rumors - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOMHBuQ2ViTWZndFJEMXc0TGhkVnlNcXNZcHFucEVib0xONzhsSzhDeE10UlJqTHhUN2UzajR1SDZlZ0w3Z3Vmc0NxcWVWVjBoLTVZVkJtMTJha2FTR3c2OFBCbVlGc0FxRXdBLVdrb3dtSEhuOUpPVW5LQjlXM25IZzVEeXF0ck5uVXBzbndwVWdxSVp2enhuelBtT3lzQlJzMk1STG1UdXpkUGpKeFcyWlphVUgxclRQdWhzX0xnLWVOYmxQeFdj?oc=5",
+          "at": "2026-12-16T15:40:48.000Z"
+        }
+      ],
+      "searchHints": [
+        "Bill Belichick press conference",
+        "Bill Belichick fired",
+        "Bill Belichick locker room"
+      ]
+    },
+    {
+      "id": "new-england-patriots|injury|2026-12-16",
+      "firedAt": "2026-12-16T15:50:57.011Z",
+      "update": false,
+      "entity": {
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Garafolo delivers injury update for upcoming Patriots-Chiefs 'MNF' matchup 'GMFB' - Yahoo Sports",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 4,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-16T15:22:19.000Z",
+      "score": 19,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Patriots Legend Gets Strong Statement From Jerry Jones - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPQXZUUlVlUjAtbzl6VXRxcHFrY3U1WnZadlpwR0FOa0N6Y3hqMUtpMnBQaHBvb0ZvR0VZQW42VVpubGtDdWNTY2pha3R2MDBQVDk1Mk5Pb0xhbzUtZnJaWTUwVl9OYlF2dGw1dThsN25EVzJsa18tNS1vVFo5YzR0cHVTLXhYSU54dURfQ2h3b2R0WHBkX2JubFlWWDFJS1JiXzRLb0ZKRG9LNEpIU3ZV?oc=5",
+          "at": "2026-12-16T15:22:19.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Garafolo delivers injury update for upcoming Patriots-Chiefs 'MNF' matchup 'GMFB' - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQS2I4TGtRNF9IVkF2VWJ1a3g4RnFTRndaVGhKV211OTZ6Z1U2NmpOV3VDUV9zbW5fa1N5cE9LaG5DOUZZMnd0SVBSR0R2RDZ5UGVHb3Bnazl5b2d0a0Z3eURQNTRaMHpFT2lfZ0syV1JydkcxZEY2Ymd5QkVPMUlNMDNJdHdfZExvMU5oZ29MNmlBOUFLQThLMWtzNktBQQ?oc=5",
+          "at": "2026-12-16T15:26:42.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Jerry Jones on Bill Belichick: \"He's a great football mind\"",
+          "url": "https://sports.yahoo.com/nfl/articles/jerry-jones-bill-belichick-hes-152753677.html",
+          "at": "2026-12-16T15:27:53.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Garafolo delivers injury update for upcoming Patriots-Chiefs 'MNF' matchup | 'GMFB' - NFL.com",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQcllpQm04eUwwTHY3UzZlRzlpUExfMTYyaGJINnhQMGhJQVZvU2d0a3FNZFRaVWx5LVI2TEtDWVU4Zk5mUVZMR280NjhwY3hEUzVjYllXYzd0S3VwdHIzTzFGdEp6d3M3bHVRVkF3ZjdQWjN6eXVpOWRjZjVDaFpfLWZmcml0YVNtSDhySUhqWlpiZGt5cFZWcjJES3V3bDV1ZUJmQ0F6QQ?oc=5",
+          "at": "2026-12-16T15:34:10.000Z"
+        }
+      ],
+      "searchHints": [
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
