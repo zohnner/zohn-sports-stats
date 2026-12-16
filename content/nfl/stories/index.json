@@ -1,6 +1,26 @@
 {
   "stories": [
     {
+      "slug": "2026-12-16-nfc-north-3-teams-10-wins-through-13-games-first-since-2002",
+      "title": "The NFC North has 3 teams with 10 wins through 13 games, a first since 2002",
+      "dek": "Chicago, Detroit and Minnesota have each beaten one of the others, and the 3 rematches that settle it are all still to play.",
+      "date": "2026-12-16",
+      "season": 2026,
+      "hook": "NFL Week 15 playoff picture: Clinching scenarios for postseason spots, divisions",
+      "hook_url": "https://www.espn.com/nfl/story/_/id/50790629/nfl-playoff-picture-2026-clinching-scenarios-week-15",
+      "week": 14,
+      "series": "First Since",
+      "teams": [
+        "CHI",
+        "DET",
+        "MIN"
+      ],
+      "players": [],
+      "hero_stat": "0 of 192 divisions from 2002 to 2025 had 3 teams with 10 wins through 13 games",
+      "url": "/nfl/stories/2026-12-16-nfc-north-3-teams-10-wins-through-13-games-first-since-2002",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-15-steelers-unbeaten-home-5-road-losses-6th-since-1999",
       "title": "Steelers: 6th team since 1999 unbeaten at home with 5 road losses after 13 games",
       "dek": "The 5 teams before them all reached the playoffs and went 1-5 once there; Monday's 27-9 loss at Jacksonville made Pittsburgh 2-5 away.",

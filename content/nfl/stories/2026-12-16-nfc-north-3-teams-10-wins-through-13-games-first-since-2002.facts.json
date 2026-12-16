@@ -1,0 +1,340 @@
+{
+ "facts": [
+  {
+   "key": "chi_w",
+   "value": 11,
+   "label": "Bears wins through 13 games",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "chi_l",
+   "value": 2,
+   "label": "Bears losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "det_w",
+   "value": 10,
+   "label": "Lions wins (Vikings also 10)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "det_l",
+   "value": 3,
+   "label": "Lions losses (Vikings also 3)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "gb_w",
+   "value": 7,
+   "label": "Packers wins",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "gb_l",
+   "value": 6,
+   "label": "Packers losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "games",
+   "value": 13,
+   "label": "Games played by each NFC North team",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "nfcn_10w",
+   "value": 3,
+   "label": "NFC North teams with 10+ wins through 13 games; also the rematches left among them and the count of teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "yr_2002",
+   "value": 2002,
+   "label": "2002, the first season of the 8-division, 4-team alignment; start of the span checked",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "yr_2025",
+   "value": 2025,
+   "label": "2025, the last season checked",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "div_seasons",
+   "value": 192,
+   "label": "derived: division-seasons 2002-2025 (8 divisions x 24 seasons), each team record through its first 13 regular-season games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "none",
+   "value": 0,
+   "label": "derived: division-seasons 2002-2025 with 3 teams at 10+ wins through 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "two_teams",
+   "value": 2,
+   "label": "derived: number of teams (2) in the comparison case; also the 2 most recent seasons; also Chicago losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "two_count",
+   "value": 10,
+   "label": "derived: division-seasons 2002-2025 with exactly 2 teams at 10+ wins through 13 games (2010 NFCS, 2011 AFCN, 2013 AFCW, 2016 AFCW, 2018 AFCW, 2019 NFCW, 2022 NFCE, 2023 NFCE, 2024 NFCN, 2025 NFCW)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "third_best",
+   "value": 9,
+   "label": "derived: most wins through 13 games by the 3rd team in those 10 divisions (GB 2024, SF 2025)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "det24_w",
+   "value": 12,
+   "label": "2024 Lions wins through 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "det24_l",
+   "value": 1,
+   "label": "2024 Lions losses through 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_w",
+   "value": 11,
+   "label": "2024 Vikings wins through 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_l",
+   "value": 2,
+   "label": "2024 Vikings losses through 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gb24_w",
+   "value": 9,
+   "label": "2024 Packers wins through 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gb24_l",
+   "value": 4,
+   "label": "2024 Packers losses through 13 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sea25",
+   "value": 10,
+   "label": "2025 Seahawks and Rams wins through 13 games (10-3)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf25_w",
+   "value": 9,
+   "label": "2025 49ers wins through 13 games (9-4)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nfcw25_min_final",
+   "value": 12,
+   "label": "2025 Seahawks (14-3), Rams (12-5) and 49ers (12-5) final regular-season wins: all at least 12",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sb_sea",
+   "value": 29,
+   "label": "Seattle points in the Super Bowl ending the 2025 season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sb_ne",
+   "value": 13,
+   "label": "New England points in that Super Bowl",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_final_w",
+   "value": 14,
+   "label": "2024 Vikings final regular-season wins (14-3)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_final_l",
+   "value": 3,
+   "label": "2024 Vikings final regular-season losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_wc_la",
+   "value": 27,
+   "label": "Rams points vs Minnesota, 2024 wild-card round",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_wc_min",
+   "value": 9,
+   "label": "Minnesota points at the Rams, 2024 wild-card round",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "w2_min",
+   "value": 9,
+   "label": "Week 2 2026: Minnesota 9 at Chicago 3",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "w2_chi",
+   "value": 3,
+   "label": "Week 2 2026: Chicago points vs Minnesota",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "w8_det",
+   "value": 19,
+   "label": "Week 8 2026: Detroit 19, Minnesota 15",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "w8_min",
+   "value": 15,
+   "label": "Week 8 2026: Minnesota points at Detroit",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "w12_chi",
+   "value": 39,
+   "label": "Week 12 2026: Chicago 39 at Detroit 35",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "w12_det",
+   "value": 35,
+   "label": "Week 12 2026: Detroit points vs Chicago",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "week_2",
+   "value": 2,
+   "label": "Week of the Minnesota at Chicago game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "week_8",
+   "value": 8,
+   "label": "Week of the Minnesota at Detroit game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "week_12",
+   "value": 12,
+   "label": "Week of the Chicago at Detroit game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "week_17",
+   "value": 17,
+   "label": "Week of the Detroit at Chicago game (remaining)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "week_18",
+   "value": 18,
+   "label": "Week of the Chicago at Minnesota game (remaining)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "weeks_left",
+   "value": 4,
+   "label": "Regular-season weeks left (15 through 18)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "chi_div_w",
+   "value": 1,
+   "label": "Bears division wins (1-2 inside the NFC North)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "chi_div_l",
+   "value": 2,
+   "label": "Bears division losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "det_div",
+   "value": 2,
+   "label": "Lions division record 2-1",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "min_div_w",
+   "value": 3,
+   "label": "Vikings division record 3-1",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "chi_seed",
+   "value": 2,
+   "label": "Bears NFC playoff seed today",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "det_seed",
+   "value": 5,
+   "label": "Lions NFC playoff seed today (5th)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "min_seed",
+   "value": 6,
+   "label": "Vikings NFC playoff seed today (6th)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "sf_w",
+   "value": 12,
+   "label": "49ers wins (12-1), NFC No. 1 seed",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "chi_pd",
+   "value": 93,
+   "label": "Bears point differential (+93)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "det_pd",
+   "value": 79,
+   "label": "Lions point differential (+79)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "min_pd",
+   "value": 53,
+   "label": "Vikings point differential (+53)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "seasons",
+   "value": 24,
+   "label": "derived: seasons from 2002 through 2025",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "yr_2024",
+   "value": 2024,
+   "label": "2024 season, the NFC North comparison case",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "divs",
+   "value": 8,
+   "label": "Divisions in the NFL since 2002 (each of 4 teams)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}

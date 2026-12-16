@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-16-nfc-north-3-teams-10-wins-through-13-games-first-since-2002",
+  "team": "CHI",
+  "teamName": "Chicago Bears",
+  "caption": "The Chicago Bears, Detroit Lions and Minnesota Vikings all have 10 wins through 13 games, a first for any division since 2002. Each has beaten one of the others. The 3 rematches are all still to play.",
+  "hashtags": ["#ChicagoBears", "#DetroitLions", "#MinnesotaVikings", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "No NFL division has had a race like the *NFC North's* since 2002." },
+    { "type": "bars", "title": "NFC North wins through 13 games", "rows": [{ "label": "Bears", "value": 11, "hi": true }, { "label": "Lions", "value": 10 }, { "label": "Vikings", "value": 10 }, { "label": "Packers", "value": 7 }] },
+    { "type": "stat", "kicker": "Divisions from 2002 to 2025", "value": "0 of 192", "label": "had 3 teams at 10 wins" },
+    { "type": "text", "text": "Each has beaten one of the others and lost to the last." },
+    { "type": "text", "text": "All 3 rematches are still to play, in the last 4 weeks." }
+  ]
+}
