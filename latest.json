@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-16T18:01:00.122Z",
+  "ranAt": "2026-12-16T18:50:54.584Z",
   "dryRun": false,
-  "itemCount": 615,
+  "itemCount": 664,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|injury|2026-12-16",
-      "firedAt": "2026-12-16T18:01:00.122Z",
+      "id": "san-francisco-49ers|remarks|2026-12-16",
+      "firedAt": "2026-12-16T18:50:54.584Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "San Francisco 49ers",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "SF",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Fantasy football injury report: Week 15 updates on Trevor Lawrence, Jahmyr Gibbs",
+      "event": "remarks",
+      "headline": "\"Why are you still questioning Brock Purdy\": Emmanuel Acho calls out Cam Newton for \"egregious\" remark about 49ers QB - Sportskeeda",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T17:40:37.000Z",
-      "score": 17,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-16T18:28:00.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "NFL Network’s Kurt Warner: How 49ers QB Brock Purdy Can Become “Elite” | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=Vikk34_lI2Q",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Fantasy football injury report: Week 15 updates on Trevor Lawrence, Jahmyr Gibbs",
-          "url": "https://sports.yahoo.com/fantasy/articles/fantasy-football-injury-report-week-174037900.html",
-          "at": "2026-12-16T17:40:37.000Z"
+          "family": "google_news",
+          "title": "\"Why are you still questioning Brock Purdy\": Emmanuel Acho calls out Cam Newton for \"egregious\" remark about 49ers QB - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQaHFDUGVMeG14bjZha2dLT19QNDgzWnI4eWZiZGdaMFpQNl9MUnFYVjZ1Y1VxTjNXZ0FZT2VtUm55blhaMVd2bGx6cHBybDk0ZW03VjVJeks1cVgxYUt4NHFqbDhnbHVLOE5QNkR3Y3BtRDJPcDZFQTJLN1NEOWVjRk9FanBfam56M040UjNjenFXQzJtWEZPR1hTRHBTVXFYSDlwRTVKNjB2cERxdzFJS1hnX1BER3dacVBQaWVuajdUYVpnMnc?oc=5",
+          "at": "2026-12-16T18:28:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Detroit Lions once again lean into option bonuses and void years with Sam LaPorta’s extension; what it means - Detroit Football Network",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5jZElkS2VuYUctNkJQbXdycTU5R3FWaXBYUXNHYWRWbDFnbkVzZV9XT2xJQ0FjTlAwXzFkZnV2LXFOMHJJbkttLXc2QVB6YS1qbEVXUWwyRGFNOXk4TXFmRmI4WWdvTllxN1BXYmMyV2NPaHJEZ3FF?oc=5",
-          "at": "2026-12-16T17:57:50.000Z"
+          "family": "shows",
+          "title": "NFL Network’s Kurt Warner: How 49ers QB Brock Purdy Can Become “Elite” | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=Vikk34_lI2Q",
+          "at": "2026-12-16T18:30:10.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions injury",
-        "Detroit Lions locker room"
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers remarks",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
