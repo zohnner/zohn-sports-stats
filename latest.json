@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-16T19:21:01.319Z",
+  "ranAt": "2026-12-16T19:30:56.375Z",
   "dryRun": false,
-  "itemCount": 629,
+  "itemCount": 662,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|fired|2026-12-16",
-      "firedAt": "2026-12-16T19:21:01.319Z",
+      "id": "damian-lillard|injury|2026-12-16",
+      "firedAt": "2026-12-16T19:30:56.375Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Damian Lillard",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Nick Nurse says 76ers aren't looking to trade Joel Embiid amid Anthony Davis rumor",
+      "event": "injury",
+      "headline": "NBA Week 9 Injury Report: Damian Lillard's status up in the air due to calf injury",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T19:00:00.000Z",
+      "firstSeenAt": "2026-12-16T19:27:28.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Blockbuster Mock Trade Sends Spurs’ $174 Million Trio to Wizards for Anthony Davis, Forms New Frontcourt Duo With Victor Wembanyama - Athlon Sports",
-          "url": "https://news.google.com/rss/articles/CBMihgJBVV95cUxOaEJXNnQ0d0VQNFhkXzBaU01GNDRmNklSd2VQZjNXMmxYUEMyVUFzendJalZIQ0Q3Z3pqM2lWRkRpNWpmby1tdEhjZXd0MmdvNktIbUU4ZFZienJBN2RuZURqYzl6eDBvNUtWY3BIb0MtUnZxTG5tbEdZS0NxVS1nMWlIWm9oYWVaMUZvaEZjbDlSaDhKQkxKTlctbHZqSzZSdXhSTFhvZ2RTalNCVTh2cUtfUF8yd0lLdUhMR2VmLWJTZW9mMGJ6emZTRXpKNkNEcEJzMTdoeXBRNzFVVXpJeC1VUUx3LUxETkxybGRDYXVEQm9DVjc0czEwaXhQMm5aV003aFVn?oc=5",
-          "at": "2026-12-16T19:00:00.000Z"
+          "family": "yahoo",
+          "title": "NBA Week 9 Injury Report: Damian Lillard's status up in the air due to calf injury",
+          "url": "https://sports.yahoo.com/nba/articles/nba-week-9-injury-report-192728837.html",
+          "at": "2026-12-16T19:27:28.000Z"
         },
         {
-          "family": "espn",
-          "title": "Nick Nurse says 76ers aren't looking to trade Joel Embiid amid Anthony Davis rumor",
-          "url": "https://www.espn.com/nba/story/_/id/50801114/nick-nurse-says-76ers-looking-trade-joel-embiid",
-          "at": "2026-12-16T19:18:35.000Z"
+          "family": "google_news",
+          "title": "NBA Week 9 Injury Report: Damian Lillard’s status up in the air due to calf injury - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNGY2TUZUXy1fc2E3RU1Zci1YbzlMRHJ5LVlxV0ZILURCSDNKSjFNd1FVNVlUNkpJQzF2bjRNWUJvdnhSMVZuN1FEbVhyMjVMS0pwSWljaURJR3JNNEcxQ1FIZzJLWnNKcUhET2t0OWljbDZqcHlpbWhoWEJzZWFxZmhxMnVlOWQ3NFM0VlJaS3dtazRuMk95NnRIZkxGX3ZONm9GVXdiNl9rbEhCRzV4dlRvSWJ6MUxoX3FHM2lMNXhVakktVVZKQTln?oc=5",
+          "at": "2026-12-16T19:30:07.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis fired",
-        "Anthony Davis locker room"
+        "Damian Lillard press conference",
+        "Damian Lillard injury",
+        "Damian Lillard locker room"
       ]
     }
   ]
