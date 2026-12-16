@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-16T01:50:55.537Z",
+  "ranAt": "2026-12-16T04:10:57.335Z",
   "dryRun": false,
-  "itemCount": 566,
+  "itemCount": 551,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -25,14 +25,14 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,64 @@
   ],
   "candidates": [
     {
-      "id": "victor-wembanyama|injury|2026-12-15",
-      "firedAt": "2026-12-16T01:50:55.537Z",
+      "id": "damian-lillard|remarks|2026-12-15",
+      "firedAt": "2026-12-16T04:10:57.335Z",
       "update": false,
       "entity": {
-        "name": "Victor Wembanyama",
+        "name": "Damian Lillard",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "is dylan harper playing tonight",
+      "event": "remarks",
+      "headline": "Damian Lillard seems to call out NBA insiders over reporting of latest blood clot - AOL.com",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T01:30:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-16T03:42:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "is dylan harper playing tonight",
-          "url": "https://sports.yahoo.com/nba/articles/deaaron-fox-dylan-harper-playing-200437700.html",
-          "at": "2026-12-16T01:30:00.000Z"
+          "family": "google_news",
+          "title": "Damian Lillard seems to call out NBA insiders over reporting of latest blood clot - AOL.com",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE1TaEFFcnRuNkRDai01a3k2X01hMUNfWlJqdWJTQjYyQlZvb2xkMG5RWjRiWHFXSlVZNzdlLTFZOG1LNWVxSTE5NDJ1UkF4RUZYNENXdnNtNTdrRVpKekxZRjdtVG01RG1MTG95UURCRXUwbzU2R2wwdDhEYTV6Zw?oc=5",
+          "at": "2026-12-16T03:42:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Kendrick Perkins calls out Victor Wembanyama for fourth quarter struggles - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPd1dwT3VxWjJTRk53Z3hmbWNoOWFXTXB4R0xpemtDNXJpZi1abVRaamxBVTRPanU5OFJCbXhVWXdvcjhhTTNHSDM0RDdvZkk4UnRYMjFYczU1STNYa0FrZDlLdEZpV1ptRnA3dTVhRWxlQ1dqMlBWcHpOZ3hUV29jUzBuaTJZUGZFeU40QXZucUVSMG5kMUp3cQ?oc=5",
-          "at": "2026-12-16T01:31:00.000Z"
+          "title": "Damian Lillard says he doesn't have a blood clot as Blazers await clearance for his return - WSLS",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxPZUpxVVNnUjdocGRDRkRXVkpVUExteGlzMHZCcUtnMWdTUkwwSEhwRG9rM1NGVGV6MVZZaE9sV0QxNlNqYlZ2bGVIX0pGVE5lTUJ1RGxpaTNCUGlHdmlsNGo0c3ZwV2w0bnF0TElzYVcyUGNCRDliUmF3S1dIdXgyTmRJanpTdWt3YnVxUzhhNThTSTl0R1IxbUpyLVFWRloyTDctdzJ2NXNYQ3FLWkFxeEpUMTBJZnBSTFdId0hnUWQ4dldtTl9iRw?oc=5",
+          "at": "2026-12-16T03:43:36.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Damian Lillard says he doesn’t have a blood clot as Blazers await clearance for his return - KTALnews.com",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQSmpraHU4WDZYd3ZlUWt1ZnJKZmFOd1pQdjNXaVdJOEJUNHZMam1IcDlaZnlSeHZRUTVLZGY5ZU9MQzNZQjJhaVQzTEgwZ0FXdGxlTS1nS1E3ajE3d1RQaF9TQTRfZDJicEN5YW8ySE1BTnhmcWJIeFdBSm1ObldCb3NQY2NZeTRnOWctWFlEbHJ1QU15UzJOT19nc0xjWGQzTXF4M05wZDBqSnpvYnVNdXRiTjVmcWp3V2hZdkJZNlozVWPSAcgBQVVfeXFMTlp1c0loT1JJT1NHTkd1elNxczRMcC00WDRKd015SEdkWHBmY0o3bDNEb016bHFTR1NYR3lnaXVDQzFaY292LXVfMWk3UU5NaEl5ckdvb3ZsUFdVMjdoXzlnbTQ3VG4wanRHZFB4Zm50endBQnQ3R1lFWkxubGFqMnhKTlhBb3JtaVFvNkpCYXludnhRN0lLSE9abGpvUVl6aXZhXzhkSFVOSnBjTEJ4TFFtWVZib0VQTEpmeGViZ0U5dGN3ZDNTbnk?oc=5",
+          "at": "2026-12-16T03:43:37.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Damian Lillard says he doesn’t have a blood clot as Blazers await clearance for his return - Toronto Star",
+          "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxPdTYyWkpxMGxyMDVTWHhkMEZLcjA0NXRIcVpqRnB0X0dVWFZSaHhUQ2c2akZrdU1KQXYzcjRaMlgtLUdIVDdxS2xKUzg0cDNJWVAwdnhJZzF2V1Z6RnRuTUNHdnYyODE1dFRDdS04X0dMM1lIUGhhVURadXdTd2NVM2pJUzlrRG1HemxveXVfcTN3LXIxdFNyTV81ZUh5SXVhMWU3cjR6aDFIRUJlQ2M1ajBsRGw3MURuNG5sOUpYN1oxMkt1R3RjUTdEVjAxOUNqb21TMUZWdGgtRmZXZHJZellabXpIN1ZNQ3hsRGFYeHFjRkRsZ2ktb3dPa2I3VFJqaGFGWVMwckl3eXRfeGcw?oc=5",
+          "at": "2026-12-16T03:44:54.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Blazers' Damian Lillard says he doesn't have blood clot",
+          "url": "https://www.espn.com/nba/story/_/id/50795368/blazers-damian-lillard-says-blood-clot",
+          "at": "2026-12-16T04:09:53.000Z"
         }
       ],
       "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama injury",
-        "Victor Wembanyama locker room"
+        "Damian Lillard press conference",
+        "Damian Lillard remarks",
+        "Damian Lillard locker room"
       ]
     }
   ]
