@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-16T21:10:54.268Z",
+  "ranAt": "2026-12-16T21:30:56.181Z",
   "dryRun": false,
-  "itemCount": 642,
+  "itemCount": 589,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "drake-maye|injury|2026-12-16",
-      "firedAt": "2026-12-16T21:10:54.268Z",
+      "id": "minnesota-vikings|injury|2026-12-16",
+      "firedAt": "2026-12-16T21:30:56.181Z",
       "update": false,
       "entity": {
-        "name": "Drake Maye",
-        "kind": "qb",
+        "name": "Minnesota Vikings",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "MIN",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Drake Maye set to make first Patriots road trip since injury - Pats Pulpit",
+      "headline": "Lions, Vikings Week 15 injury report: Jahmyr Gibbs practices on Wednesday - Pride Of Detroit",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T20:56:26.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-16T21:16:57.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Drake Maye set to make first Patriots road trip since injury - Pats Pulpit",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMTgyZDY0NW53OHJkejJwT1BEenVRaVo5aS1ISzhVdjNnNjMtam9wZlZuWTNOTTBKd3AyNm1mS3p3dGRmMWlqMXhBNnE0ek9KV0g2NTRYZXhhTzF3YjZpLWZOR19Bc3B5bFVFc1E5V3I5LUtoRGZVX1J3cjBtVVBHd0JpMXBUZnpwMUl5ZlJmZVQ1RlRYRnc5RXR6NHZVU2s5dV85VUs3WjhmV2JxRHp4dlUtR3FjUm16NXY1bm02SG5jc0dhTi1Ob3NfQnpJblI5UDFv?oc=5",
-          "at": "2026-12-16T20:56:26.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Drake Maye set to make first Patriots road trip since injury - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcnYwYmF6RWNoR3hibXlCTUpLaTdIZk8xSXJVVTdvazI2UXVWVy1LcDFDOEdMcGc3Tk9qSzl4Wl9DV2E5cWtUR2F2N214NFRJeTdqRzBmdEJtdW1nSGF0WVVxYktqN3JHcVpKT3pMSndOd21DdHBGWHhaTUM2cGNNUVZuNFRpaVJnZGc?oc=5",
-          "at": "2026-12-16T20:56:26.000Z"
+          "title": "Lions, Vikings Week 15 injury report: Jahmyr Gibbs practices on Wednesday - Pride Of Detroit",
+          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNN1J6SF9sY0ItME9oQ0FRUjRDWmpZSVlnbmJtbURKTEp3dDExQUJoMy1zYmRzRWE5T01OQjljc0VJOTVHWmtweTRSTXZqQUNwdnRvZmZMRUJJa0ZUV1JaN05nYmlJUGdFODJhYjd4VWxsVmF0aUwtb09SV2N3QThLazZ6Y3RfZ1RWN2Nwd1k2NVg3dGpaN0prTzM1LW53eVpQV0F0NndKbzgzemRndVU0aGc1NFpaMnF2SHVkRE42UTNKZ0xWc080?oc=5",
+          "at": "2026-12-16T21:16:57.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Drake Maye set to make first Patriots road trip since injury",
-          "url": "https://sports.yahoo.com/nfl/articles/drake-maye-set-first-patriots-205626405.html",
-          "at": "2026-12-16T20:56:26.000Z"
+          "title": "Lions, Vikings Week 15 injury report: Jahmyr Gibbs practices on Wednesday",
+          "url": "https://sports.yahoo.com/nfl/articles/lions-vikings-week-15-injury-211657278.html",
+          "at": "2026-12-16T21:16:57.000Z"
         }
       ],
       "searchHints": [
-        "Drake Maye press conference",
-        "Drake Maye injury",
-        "Drake Maye locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings injury",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
