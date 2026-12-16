@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-16T19:30:56.375Z",
+  "ranAt": "2026-12-16T19:50:56.349Z",
   "dryRun": false,
-  "itemCount": 662,
+  "itemCount": 585,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -55,14 +55,14 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "damian-lillard|injury|2026-12-16",
-      "firedAt": "2026-12-16T19:30:56.375Z",
+      "id": "san-francisco-49ers|injury|2026-12-16",
+      "firedAt": "2026-12-16T19:50:56.349Z",
       "update": false,
       "entity": {
-        "name": "Damian Lillard",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "San Francisco 49ers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "SF",
         "teamId": null
       },
       "event": "injury",
-      "headline": "NBA Week 9 Injury Report: Damian Lillard's status up in the air due to calf injury",
+      "headline": "Why 49ers’ Brock Purdy is BEST QB in NFL + Bears, Bills, Texas Tech | Colin Cowherd: THE HERD",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T19:27:28.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-16T19:27:45.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Why 49ers’ Brock Purdy is BEST QB in NFL + Bears, Bills, Texas Tech | Colin Cowherd: THE HERD",
+          "url": "https://www.youtube.com/watch?v=RQHTQrkByAU",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "NBA Week 9 Injury Report: Damian Lillard's status up in the air due to calf injury",
-          "url": "https://sports.yahoo.com/nba/articles/nba-week-9-injury-report-192728837.html",
-          "at": "2026-12-16T19:27:28.000Z"
+          "family": "google_news",
+          "title": "Dan Orlovsky Calls Out Cam Newton Over Statement on 49ers QB Brock Purdy - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNTFhleXFGbUw3WVpWQTZibk53a0lqd2RKblRaRnl2NXI1UzJsdUk5VFltSGtLQWJaNjNLSG41OTZ0YnBPM3J2RFF0T1JaVG8zX180TVVZTW1qT2NzY25meDZLZkxNbnoxTDlxZ3Zaa2dYVTBvTG9NTURfbG1xUG9VSEFWdTZ4Q1k3YXdLNGJuWWFjZE9mcEZCVHQ5MkVHbkpJc2QtUnJHVGI4bTY3b3U1cmdZakZMbVRiU3dyUTh6bw?oc=5",
+          "at": "2026-12-16T19:27:45.000Z"
         },
         {
-          "family": "google_news",
-          "title": "NBA Week 9 Injury Report: Damian Lillard’s status up in the air due to calf injury - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPNGY2TUZUXy1fc2E3RU1Zci1YbzlMRHJ5LVlxV0ZILURCSDNKSjFNd1FVNVlUNkpJQzF2bjRNWUJvdnhSMVZuN1FEbVhyMjVMS0pwSWljaURJR3JNNEcxQ1FIZzJLWnNKcUhET2t0OWljbDZqcHlpbWhoWEJzZWFxZmhxMnVlOWQ3NFM0VlJaS3dtazRuMk95NnRIZkxGX3ZONm9GVXdiNl9rbEhCRzV4dlRvSWJ6MUxoX3FHM2lMNXhVakktVVZKQTln?oc=5",
-          "at": "2026-12-16T19:30:07.000Z"
+          "family": "shows",
+          "title": "Why 49ers’ Brock Purdy is BEST QB in NFL + Bears, Bills, Texas Tech | Colin Cowherd: THE HERD",
+          "url": "https://www.youtube.com/watch?v=RQHTQrkByAU",
+          "at": "2026-12-16T19:29:50.000Z"
         }
       ],
       "searchHints": [
-        "Damian Lillard press conference",
-        "Damian Lillard injury",
-        "Damian Lillard locker room"
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers injury",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
