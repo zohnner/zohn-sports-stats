@@ -21,6 +21,28 @@
       "sport": "nfl"
     },
     {
+      "slug": "2026-12-16-ravens-4-1-start-8-straight-losses-first-since-2012",
+      "title": "Ravens follow a 4-1 start with 8 straight losses, first since the 2012 Cardinals",
+      "dek": "5 of the 8 losses came by 3 points or fewer, and Baltimore has started 4 quarterbacks in 13 games.",
+      "date": "2026-12-16",
+      "season": 2026,
+      "week": 14,
+      "series": "First Since",
+      "teams": [
+        "BAL",
+        "TB"
+      ],
+      "players": [
+        "3916387",
+        "4035671",
+        "4429582",
+        "2578570"
+      ],
+      "hero_stat": "4-1 after 5 games, 4-9 after 13; 3 of the 193 teams to start 4-1 or better since 1999 went on to lose 8 straight",
+      "url": "/nfl/stories/2026-12-16-ravens-4-1-start-8-straight-losses-first-since-2012",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-15-steelers-unbeaten-home-5-road-losses-6th-since-1999",
       "title": "Steelers: 6th team since 1999 unbeaten at home with 5 road losses after 13 games",
       "dek": "The 5 teams before them all reached the playoffs and went 1-5 once there; Monday's 27-9 loss at Jacksonville made Pittsburgh 2-5 away.",

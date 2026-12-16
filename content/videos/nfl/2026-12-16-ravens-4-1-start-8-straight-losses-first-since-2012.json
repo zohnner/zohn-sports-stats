@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-16-ravens-4-1-start-8-straight-losses-first-since-2012",
+  "team": "BAL",
+  "teamName": "Baltimore Ravens",
+  "caption": "The Baltimore Ravens started 4-1 and have lost 8 straight since. Of 193 teams to start 4-1 or better since 1999, only the 2004 Giants and 2012 Cardinals did that. 5 of the 8 losses came by 3 points or fewer.",
+  "hashtags": ["#BaltimoreRavens", "#TampaBayBuccaneers", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "The Ravens started 4-1. They *haven't won since*." },
+    { "type": "stat", "kicker": "Baltimore, after the 4-1 start", "value": "8", "label": "straight losses" },
+    { "type": "text", "text": "Since 1999, 193 teams started 4-1 or better. Only 3 lost 8 straight." },
+    { "type": "stat", "kicker": "Of the 8 losses", "value": "5", "label": "came by 3 points or fewer" },
+    { "type": "text", "text": "The last team to do it: the *2012 Cardinals*." }
+  ]
+}
