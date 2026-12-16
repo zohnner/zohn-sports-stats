@@ -1,0 +1,106 @@
+{
+ "facts": [
+  {
+   "key": "seasons",
+   "value": 27,
+   "label": "Seasons 1999 through 2025, inclusive, in both leagues",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "start_year",
+   "value": 1999,
+   "label": "First season compared (first season in the nflverse schedules file)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "end_year",
+   "value": 2025,
+   "label": "Last season compared (the last completed NFL season)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mlb_distinct",
+   "value": 16,
+   "label": "derived: distinct World Series winners, seasons 1999-2025 (statsapi schedule gameType=W per season, winner = team with 4 series wins; NYY, ARI, ANA, FLA, BOS, CWS, STL, PHI, SF, KC, CHC, HOU, WSH, LAD, ATL, TEX); one call per season, 1999 through 2025",
+   "source": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=W&season=1999"
+  },
+  {
+   "key": "nfl_distinct",
+   "value": 13,
+   "label": "derived: distinct Super Bowl winners by franchise, seasons 1999-2025 (game_type SB; STL and LA counted as one Rams franchise): STL/LA, BAL, NE, TB, PIT, IND, NYG, NO, GB, SEA, DEN, PHI, KC",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nfl_teams",
+   "value": 32,
+   "label": "NFL teams (ESPN standings entries)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "mlb_teams",
+   "value": 30,
+   "label": "MLB teams (statsapi teams, sportId=1)",
+   "source": "https://statsapi.mlb.com/api/v1/teams?sportId=1&season=2026"
+  },
+  {
+   "key": "mlb_2026",
+   "value": 2026,
+   "label": "Season of the Milwaukee Brewers' World Series title",
+   "source": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=W&season=2026"
+  },
+  {
+   "key": "mlb_distinct_28",
+   "value": 17,
+   "label": "derived: distinct World Series winners, seasons 1999-2026 (16 plus Milwaukee, 2026)",
+   "source": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=W&season=2026"
+  },
+  {
+   "key": "seasons_28",
+   "value": 28,
+   "label": "Seasons 1999 through 2026, inclusive",
+   "source": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=W&season=2026"
+  },
+  {
+   "key": "ne_titles",
+   "value": 6,
+   "label": "derived: Patriots Super Bowl wins, seasons 1999-2025 (2001, 2003, 2004, 2014, 2016, 2018)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ne_share",
+   "value": 22,
+   "label": "derived: Patriots share of the 27 Super Bowls, 6/27 = 22.2%, shown as 22%",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "bos_titles",
+   "value": 4,
+   "label": "derived: Red Sox World Series wins, seasons 1999-2025 (2004, 2007, 2013, 2018), the most of any MLB team; one call per season, 1999 through 2025",
+   "source": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=W&season=2018"
+  },
+  {
+   "key": "three_titles_nfl",
+   "value": 3,
+   "label": "derived: Chiefs Super Bowl wins, seasons 1999-2025 (2019, 2022, 2023)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "three_titles_mlb",
+   "value": 3,
+   "label": "derived: World Series wins 1999-2025 for Yankees (1999, 2000, 2009), Giants (2010, 2012, 2014), Dodgers (2020, 2024, 2025); one statsapi call per season",
+   "source": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=W&season=2025"
+  },
+  {
+   "key": "repeats_nfl",
+   "value": 2,
+   "label": "derived: NFL back-to-back champions within 1999-2025: NE 2003-2004, KC 2022-2023",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "repeats_mlb",
+   "value": 2,
+   "label": "derived: MLB back-to-back champions within 1999-2025: NYY 1999-2000, LAD 2024-2025; one statsapi call per season",
+   "source": "https://statsapi.mlb.com/api/v1/schedule?sportId=1&gameType=W&season=2025"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "story": "mlb/2026-12-16-mlb-16-champions-nfl-13-since-1999",
+  "caption": "MLB has no salary cap and had 16 different World Series champions from 1999 through 2025. The capped NFL had 13 different Super Bowl champions, and the Patriots won 6 of them. Does a cap level the field?",
+  "hashtags": ["#MLBLockout", "#SalaryCap", "#BaseballHistory"],
+  "beats": [
+    { "type": "hook", "text": "Baseball has no salary cap. It still crowns *more different champions*." },
+    { "type": "stat", "kicker": "World Series winners since 1999", "value": "16", "label": "different teams in 27 seasons" },
+    { "type": "bars", "title": "Different champions, 1999 to 2025 seasons", "rows": [
+      { "label": "MLB", "value": 16, "hi": true },
+      { "label": "NFL", "value": 13 }
+    ] },
+    { "type": "text", "text": "The Patriots alone won *6* Super Bowls in that span." },
+    { "type": "text", "text": "No baseball team won more than 4." }
+  ]
+}
