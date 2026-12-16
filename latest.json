@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-16T22:10:53.718Z",
+  "ranAt": "2026-12-16T22:50:53.894Z",
   "dryRun": false,
-  "itemCount": 685,
+  "itemCount": 649,
   "watching": 65,
   "health": [
     {
@@ -175,58 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|remarks|2026-12-16",
-      "firedAt": "2026-12-16T22:10:53.718Z",
+      "id": "victor-wembanyama|injury|2026-12-16",
+      "firedAt": "2026-12-16T22:50:53.894Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DET",
+        "name": "Victor Wembanyama",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Salary Cap Expert Blasts Hole in Detroit Lions Fans’ Plan to Stick It to Chicago Bears - Detroit Sports Nation",
+      "event": "injury",
+      "headline": "spurs injury report",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T21:44:49.000Z",
-      "score": 27,
+      "firstSeenAt": "2026-12-16T22:30:00.000Z",
+      "score": 30,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "trends",
+          "title": "spurs injury report",
+          "url": "https://www.expressnews.com/sports/spurs/article/spurs-lengthy-injury-report-wednesday-includes-22584212.php",
+          "at": "2026-12-16T22:30:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Spurs Injury Report: Victor Wembanyama not listed as questionable in Cleveland - شبكة تواصل الإخبارية",
+          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAzcDZza0xWQTdEdVNNUGVfR3d0N1Y4NEZ3aUkwdXp4VjVDYUh0SXlDRmNGelFBWThJcGNPWTZEYnpIeTMxeV9JeTNnWGVjblZKQVlR?oc=5",
+          "at": "2026-12-16T22:48:06.000Z"
+        }
+      ],
+      "searchHints": [
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama injury",
+        "Victor Wembanyama locker room"
+      ]
+    },
+    {
+      "id": "kansas-city-chiefs|benched|2026-12-16",
+      "firedAt": "2026-12-16T22:50:53.894Z",
+      "update": false,
+      "entity": {
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
+        "teamId": null
+      },
+      "event": "benched",
+      "headline": "With Drake Maye watching from the Patriots sideline, Tommy DeVito set to start against Chiefs - The Boston Globe",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-16T22:26:52.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Detroit Lions head coach Dan Campbell discusses handling injuries - NFL.com",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9wWkF6Rkp5M1hzMzNRRFl3UUVISm0tUkNDZ1dxWFJfT094cTc2RmpIWkwwd0UwSEpiWkM0TzBjeTVORUNNMnZadEVYOExORWphMkQ4SnRUcVNWVEYzNXdBa3RtTWJ3Y3JUeXowYTlHSThFOTg3emc?oc=5",
-          "at": "2026-12-16T21:44:49.000Z"
+          "title": "With Drake Maye watching from the Patriots sideline, Tommy DeVito set to start against Chiefs - The Boston Globe",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWUE1a0NmNjlVRmM4ZVo0UFJRU21HNWJvMzNpeWJBZVZONHYwZERJWkdma3V5RTBqcXhJVk43czBWWEhIcEVTSW56Xzd6c1dBS0RRUTNwYWc5MXprVmRVQ2JNVFROeWk2eXpPSmRCek5vQ25yVTRGTjVidUZQUTgxTk1xTUhxQQ?oc=5",
+          "at": "2026-12-16T22:26:52.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Salary Cap Expert Blasts Hole in Detroit Lions Fans’ Plan to Stick It to Chicago Bears - Detroit Sports Nation",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxORE5Xekt4UFNILWV6MjZxN21BYWpocGQ4aEV4UWp3bUhNQzA5TGtyV3RwUzNIb19ObEFmdHNocFJjMzZYeUg5c0o1d0NVNjN1N0dlUUE5Um5hbHNWUWltdHFPdFVyVkZwalhySnRQb2FjZkJYV29CMjhjdm1ydkd6OGFVY0xXX1AzZDdQUHJQS0xYZlFfV0V5SkI0XzhHdXpkMmNHWjlwbHItYUJRMmhEUFZtV0ZQZmhfc1VLd2FUUXJUWm5iVzR4VXhNZzhManhOMHZFZWtR?oc=5",
-          "at": "2026-12-16T21:49:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "pro bowl voting",
-          "url": "https://www.prideofdetroit.com/detroit-lions-analysis/185413/why-detroit-lions-fans-vote-chicago-bears-caleb-williams-pro-bowl",
-          "at": "2026-12-16T21:50:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jared Goff Says Clean Communication Up Front Is The Vikings Plan - The Detroit Lions Podcast",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxPZEc3ZnRSTFF4V0ItenhiR0FZUTNNY3FaWHlPMTZoc2h3aDJHamRQekdJU2NLWDR0bzBpOVNDQXVQWlF6OGZZVnlFd1BwcnpmZU9VU28zS1JNM2ctN3lEOTZDeEJ4YjhxaWl6enRwV3ZjY0JsVnJZa1VGWm1pWXYwTWN3QzFsTlllaVNVbzlXNGZDMWdaZUNTc20zbUJUejJ1dVpXeWlBeGhNTkJaM2wxYXFhVjMtaDhtWXBlaFBTRHc?oc=5",
-          "at": "2026-12-16T22:02:11.000Z"
+          "family": "yahoo",
+          "title": "Justin Tucker signs with Chiefs 53-man roster, joining Harrison Butker",
+          "url": "https://sports.yahoo.com/nfl/articles/justin-tucker-signs-chiefs-53-223140079.html",
+          "at": "2026-12-16T22:31:40.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions remarks",
-        "Detroit Lions locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs benched",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
