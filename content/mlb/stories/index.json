@@ -1,6 +1,20 @@
 {
   "stories": [
     {
+      "slug": "2026-12-16-mlb-16-champions-nfl-13-since-1999",
+      "title": "In 27 seasons since 1999, MLB had 16 different champions to the capped NFL's 13",
+      "dek": "The Patriots alone won 6 Super Bowls in that span; no baseball team won more than 4 World Series.",
+      "date": "2026-12-16",
+      "season": 2026,
+      "hook": "Poll: Most baseball fans think salary caps are important for level playing field",
+      "hook_url": "https://www.espn.com/mlb/story/_/id/50797691/poll-most-mlb-fans-think-salary-cap-important-level-playing-field",
+      "teams": [],
+      "players": [],
+      "hero_stat": "16 different World Series winners vs 13 different Super Bowl winners, 1999 to 2025 seasons",
+      "url": "/mlb/stories/2026-12-16-mlb-16-champions-nfl-13-since-1999",
+      "sport": "mlb"
+    },
+    {
       "slug": "2026-12-05-past-strikes-cost-1724-games-lockouts-none",
       "title": "MLB strikes cut 1,724 games from 4 seasons. Its last 2 lockouts cut none",
       "dek": "The 1981 and 1994 seasons each lost more than 650 games; the 1990 and 2022 seasons both finished at 162.",
