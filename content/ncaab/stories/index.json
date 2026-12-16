@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-16-high-point-13-0-best-start-previous-best-5-0",
+      "title": "High Point is 13-0, after never starting better than 5-0 since 2002-03",
+      "dek": "The Panthers have the most wins of Division I's 6 unbeaten teams, and they have won by 21.2 points a game.",
+      "date": "2026-12-16",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "HPU",
+        "NCCU"
+      ],
+      "players": [
+        "5183925"
+      ],
+      "hero_stat": "13-0, after a best start of 5-0 in High Point's previous 24 seasons of ESPN records",
+      "url": "/ncaab/stories/2026-12-16-high-point-13-0-best-start-previous-best-5-0",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-15-lsu-beats-no-1-houston-first-since-2002",
       "title": "LSU beat a No. 1 team in the regular season for the first time since 2002",
       "dek": "The 76-63 win over Houston was the Cougars' first loss and moved LSU to 11-0; the Tigers had lost all 3 of their regular-season games against a No. 1 in between.",

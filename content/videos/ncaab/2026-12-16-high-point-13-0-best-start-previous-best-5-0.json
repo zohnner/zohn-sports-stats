@@ -1,0 +1,14 @@
+{
+  "story": "ncaab/2026-12-16-high-point-13-0-best-start-previous-best-5-0",
+  "team": "HPU",
+  "teamName": "High Point Panthers",
+  "caption": "The High Point Panthers are 13-0, the most wins of Division I's 6 unbeaten teams. Their best start in the 24 seasons before this one was 5-0.",
+  "hashtags": ["#HighPointPanthers", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "High Point has never started a season like *this* in ESPN records." },
+    { "type": "stat", "kicker": "High Point, this season", "value": "13-0", "label": "the most wins of any unbeaten team" },
+    { "type": "bars", "title": "High Point's longest opening win streak", "rows": [{ "label": "This season", "value": 13, "hi": true }, { "label": "2024-25", "value": 5 }, { "label": "2025-26", "value": 3 }] },
+    { "type": "text", "text": "Last season's team went *30-4* and still started 3-0." },
+    { "type": "text", "text": "Nobody carries it: the top scorer averages 14.5 points." }
+  ]
+}

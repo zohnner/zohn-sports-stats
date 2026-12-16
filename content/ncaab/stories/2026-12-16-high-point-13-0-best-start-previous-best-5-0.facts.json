@@ -1,0 +1,292 @@
+{
+ "facts": [
+  {
+   "key": "hpu_w",
+   "value": 13,
+   "label": "High Point wins (13-0) through 2026-12-15",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "hpu_l",
+   "value": 0,
+   "label": "High Point losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "nccu_hpu",
+   "value": 86,
+   "label": "High Point points vs North Carolina Central, 2026-12-15",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "nccu_pts",
+   "value": 58,
+   "label": "North Carolina Central points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "prior_best",
+   "value": 5,
+   "label": "derived: High Point longest opening win streak, 2002-03 through 2025-26 seasons (5-0 in 2024-25), from ESPN schedules season=2003..2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2025"
+  },
+  {
+   "key": "prior_seasons",
+   "value": 24,
+   "label": "derived: seasons of ESPN High Point schedules checked before this one (2002-03 through 2025-26)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2003"
+  },
+  {
+   "key": "yr_0203",
+   "value": 2002,
+   "label": "2002-03 season, earliest ESPN High Point schedule (season=2003)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2003"
+  },
+  {
+   "key": "yr_0203b",
+   "value": 3,
+   "label": "2002-03 season (second part); also 3-0 starts in 2014-15, 2022-23, 2025-26",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2003"
+  },
+  {
+   "key": "yr_2025",
+   "value": 2025,
+   "label": "2025-26 season (season=2026); also 2024-25 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2026"
+  },
+  {
+   "key": "yr_26",
+   "value": 26,
+   "label": "2025-26 season suffix",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2026"
+  },
+  {
+   "key": "yr_2024",
+   "value": 2024,
+   "label": "2024-25 season (season=2025)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2025"
+  },
+  {
+   "key": "yr_25",
+   "value": 25,
+   "label": "2024-25 season suffix",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2025"
+  },
+  {
+   "key": "yr_2014",
+   "value": 2014,
+   "label": "2014-15 season (season=2015), 3-0 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2015"
+  },
+  {
+   "key": "yr_15",
+   "value": 15,
+   "label": "2014-15 season suffix",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2015"
+  },
+  {
+   "key": "yr_2022",
+   "value": 2022,
+   "label": "2022-23 season (season=2023), 3-0 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2023"
+  },
+  {
+   "key": "yr_23",
+   "value": 23,
+   "label": "2022-23 season suffix",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2023"
+  },
+  {
+   "key": "last_w",
+   "value": 30,
+   "label": "2025-26 High Point final record wins (30-4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2026"
+  },
+  {
+   "key": "last_l",
+   "value": 4,
+   "label": "2025-26 High Point losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2026"
+  },
+  {
+   "key": "last_start",
+   "value": 3,
+   "label": "2025-26 High Point opening win streak (3-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2026"
+  },
+  {
+   "key": "unbeaten",
+   "value": 6,
+   "label": "Division I teams with no losses (HPU 13-0, IU 12-0, ORST 12-0, TEX 11-0, VAN 11-0, LSU 10-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "iu_w",
+   "value": 12,
+   "label": "Indiana and Oregon State wins (12-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "tex_w",
+   "value": 11,
+   "label": "Texas and Vanderbilt wins (11-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "lsu_w",
+   "value": 10,
+   "label": "LSU wins (10-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "avg_margin",
+   "value": 21.2,
+   "label": "derived: High Point average margin, 13 games (275 total)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "home",
+   "value": 9,
+   "label": "derived: true home games (not neutral site) of 13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "neutral",
+   "value": 3,
+   "label": "derived: neutral-site games (Liberty, Duquesne, Miami OH)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "road",
+   "value": 1,
+   "label": "true road games (at Saint Louis)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "slu_hpu",
+   "value": 68,
+   "label": "High Point points at Saint Louis, 2026-11-15",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "slu_pts",
+   "value": 58,
+   "label": "Saint Louis points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "slu_w",
+   "value": 8,
+   "label": "Saint Louis wins (8-4); also Duquesne 8-4",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "slu_l",
+   "value": 4,
+   "label": "Saint Louis losses; also Duquesne",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "wpea_hpu",
+   "value": 127,
+   "label": "High Point points vs William Peace (non-Division I), 2026-12-06",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "wpea_pts",
+   "value": 61,
+   "label": "William Peace points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "d1_games",
+   "value": 12,
+   "label": "Division I opponents played",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "opp_w",
+   "value": 65,
+   "label": "derived: combined wins of the 12 Division I opponents (current overall records)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "opp_l",
+   "value": 77,
+   "label": "derived: combined losses of the 12 Division I opponents",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "d1_margin",
+   "value": 17.4,
+   "label": "derived: average margin vs Division I opponents, (275-66)/12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "duq_hpu",
+   "value": 75,
+   "label": "High Point points vs Duquesne, 2026-11-25 (closest game)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "duq_pts",
+   "value": 70,
+   "label": "Duquesne points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "brown_ppg",
+   "value": 14.5,
+   "label": "derived: CJ Brown points per game (188 in 13 games), from the 13 ESPN box scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "brown_share",
+   "value": 17.3,
+   "label": "derived: CJ Brown share of High Point points, 188 of 1,085",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "team_pts",
+   "value": 1085,
+   "label": "derived: High Point points in 13 games, sum of box scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2272/schedule?season=2027"
+  },
+  {
+   "key": "brown_ast",
+   "value": 54,
+   "label": "derived: CJ Brown assists, team high, 13 box scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "ten_plus",
+   "value": 4,
+   "label": "derived: High Point players averaging 10+ points (Brown 14.5, Rivera-Torres 11.5, Fletcher 10.9, Garrett 10.4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "ten",
+   "value": 10,
+   "label": "10 points per game threshold",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "lo",
+   "value": 5.1,
+   "label": "derived: lowest of the next 5 scoring averages (Sherman 5.1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "hi",
+   "value": 6.5,
+   "label": "derived: highest of the next 5 scoring averages (Hausen 6.5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  },
+  {
+   "key": "five_more",
+   "value": 5,
+   "label": "derived: players averaging 5.1 to 6.5 points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401920418"
+  }
+ ]
+}
