@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-16T20:31:01.768Z",
+  "ranAt": "2026-12-16T21:10:54.268Z",
   "dryRun": false,
-  "itemCount": 607,
+  "itemCount": 642,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -49,20 +49,20 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,97 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|injury|2026-12-16",
-      "firedAt": "2026-12-16T20:31:01.768Z",
+      "id": "drake-maye|injury|2026-12-16",
+      "firedAt": "2026-12-16T21:10:54.268Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Drake Maye",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Steelers’ Mason McCormick gets big injury update from Mike McCarthy before Ravens clash - ClutchPoints",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T20:05:30.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Why Sean McDermott will coach Dallas Cowboys + Steelers, CFB Playoffs | Colin Cowherd: THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=IkCeRQtk_-U",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Steelers’ Mason McCormick gets big injury update from Mike McCarthy before Ravens clash - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOeVl0VEIzc1pzSVZfOGlReld4WW9IdjhfRFI0WWkxNFN1dDUxVVdqOWVoWHNPSDl1V1lOTDU5MjNXUm9nemwwR2M3RWoyLWZSWWJIZDRqMi1CM09SUEFPeldsNi1jQUNHakV2N3RNOUVZeGVhXzNVZ2t2YmNSSFZPZkpHaVljdHBNT2FZWHBiamQzamJxVWt6SGlrWHRsRFROMzhKNElLd09wQjd5cXFkQjNjZlFIMnkxcUE?oc=5",
-          "at": "2026-12-16T20:05:30.000Z"
-        },
-        {
-          "family": "shows",
-          "title": "Why Sean McDermott will coach Dallas Cowboys + Steelers, CFB Playoffs | Colin Cowherd: THE HERD NFL",
-          "url": "https://www.youtube.com/watch?v=IkCeRQtk_-U",
-          "at": "2026-12-16T20:26:39.000Z"
-        }
-      ],
-      "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy injury",
-        "Mike McCarthy locker room"
-      ]
-    },
-    {
-      "id": "detroit-lions|signed|2026-12-16",
-      "firedAt": "2026-12-16T20:31:01.768Z",
-      "update": false,
-      "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DET",
-        "teamId": null
-      },
-      "event": "signed",
-      "headline": "Detroit Lions sign 2 new OTs, including former Detroit draft pick",
+      "headline": "Drake Maye set to make first Patriots road trip since injury - Pats Pulpit",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T20:11:54.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-16T20:56:26.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Dan Campbell Says The Lions Are Spreading The Load Across The Roster - The Detroit Lions Podcast",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQdkFBWTZxUzFsOGo1bDktUnNWX2dTQXBQSVROYUdDUFZTRHdjV1h4dVVwdWNocUJOZkZfelBWM1BMcDgwZVZheDgxNFZMQWtBcFJYLUppNjFSdE1RdnNfUVFfSzhjcENvWTNISHlicHNGZ1FmMW5mZmJ4c0FQV0o4ZjhBVFhQVlJ4Z20xYWlMcXdiN1lTbkhhSzJTbU5ra0RPalVXeldHbjVYUEQ3a0ZDNFpXbUNVVWVjY3gtRmdhenp6RXM?oc=5",
-          "at": "2026-12-16T20:11:54.000Z"
+          "title": "Drake Maye set to make first Patriots road trip since injury - Pats Pulpit",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOMTgyZDY0NW53OHJkejJwT1BEenVRaVo5aS1ISzhVdjNnNjMtam9wZlZuWTNOTTBKd3AyNm1mS3p3dGRmMWlqMXhBNnE0ek9KV0g2NTRYZXhhTzF3YjZpLWZOR19Bc3B5bFVFc1E5V3I5LUtoRGZVX1J3cjBtVVBHd0JpMXBUZnpwMUl5ZlJmZVQ1RlRYRnc5RXR6NHZVU2s5dV85VUs3WjhmV2JxRHp4dlUtR3FjUm16NXY1bm02SG5jc0dhTi1Ob3NfQnpJblI5UDFv?oc=5",
+          "at": "2026-12-16T20:56:26.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Drake Maye set to make first Patriots road trip since injury - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPcnYwYmF6RWNoR3hibXlCTUpLaTdIZk8xSXJVVTdvazI2UXVWVy1LcDFDOEdMcGc3Tk9qSzl4Wl9DV2E5cWtUR2F2N214NFRJeTdqRzBmdEJtdW1nSGF0WVVxYktqN3JHcVpKT3pMSndOd21DdHBGWHhaTUM2cGNNUVZuNFRpaVJnZGc?oc=5",
+          "at": "2026-12-16T20:56:26.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Detroit Lions sign 2 new OTs, including former Detroit draft pick",
-          "url": "https://sports.yahoo.com/nfl/articles/detroit-lions-sign-2-ots-201408882.html",
-          "at": "2026-12-16T20:14:08.000Z"
+          "title": "Drake Maye set to make first Patriots road trip since injury",
+          "url": "https://sports.yahoo.com/nfl/articles/drake-maye-set-first-patriots-205626405.html",
+          "at": "2026-12-16T20:56:26.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions signed",
-        "Detroit Lions locker room"
+        "Drake Maye press conference",
+        "Drake Maye injury",
+        "Drake Maye locker room"
       ]
     }
   ]
