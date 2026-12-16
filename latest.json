@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-16T00:10:59.042Z",
+  "ranAt": "2026-12-16T01:50:55.537Z",
   "dryRun": false,
-  "itemCount": 593,
+  "itemCount": 566,
   "watching": 65,
   "health": [
     {
@@ -19,20 +19,20 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jamal-murray|trade|2026-12-15",
-      "firedAt": "2026-12-16T00:10:59.042Z",
+      "id": "victor-wembanyama|injury|2026-12-15",
+      "firedAt": "2026-12-16T01:50:55.537Z",
       "update": false,
       "entity": {
-        "name": "Jamal Murray",
+        "name": "Victor Wembanyama",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "jamal murray",
+      "event": "injury",
+      "headline": "is dylan harper playing tonight",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-15T23:50:00.000Z",
+      "firstSeenAt": "2026-12-16T01:30:00.000Z",
       "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "jamal murray",
-          "url": "https://www.espn.com/nba/story/_/id/50792077/sourcesjokic-nuggets-only-untouchable-trade-talks",
-          "at": "2026-12-15T23:50:00.000Z"
+          "title": "is dylan harper playing tonight",
+          "url": "https://sports.yahoo.com/nba/articles/deaaron-fox-dylan-harper-playing-200437700.html",
+          "at": "2026-12-16T01:30:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jamal Murray’s Future in Question After Nuggets Trade Report - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQeG14UkdNTkRnYUV1cG9JR0lEWHQxU085N240NnlTRWdjQWF5U2R3bEdSeHdLbC1HcGFBcmlpaXh6RGx3ekNhM0hrNnZDcHdYTnlvOTRRajBhbHVBUTV5OTJEb09rNUMxMDFSX0R4THNseUFmUTBxU2xWWXlNS04ycmk4UWpNdkRhZHR2TXo3QQ?oc=5",
-          "at": "2026-12-16T00:06:56.000Z"
+          "title": "Kendrick Perkins calls out Victor Wembanyama for fourth quarter struggles - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPd1dwT3VxWjJTRk53Z3hmbWNoOWFXTXB4R0xpemtDNXJpZi1abVRaamxBVTRPanU5OFJCbXhVWXdvcjhhTTNHSDM0RDdvZkk4UnRYMjFYczU1STNYa0FrZDlLdEZpV1ptRnA3dTVhRWxlQ1dqMlBWcHpOZ3hUV29jUzBuaTJZUGZFeU40QXZucUVSMG5kMUp3cQ?oc=5",
+          "at": "2026-12-16T01:31:00.000Z"
         }
       ],
       "searchHints": [
-        "Jamal Murray press conference",
-        "Jamal Murray trade",
-        "Jamal Murray locker room"
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama injury",
+        "Victor Wembanyama locker room"
       ]
     }
   ]
