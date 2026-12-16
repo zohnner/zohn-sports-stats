@@ -118,6 +118,7 @@
 /* Playoff Odds view (js/nflOdds.js) */
 .nodds-wrap { min-height: 640px; }
 .nodds-note { margin-top: var(--space-4); font-size: var(--text-xs); line-height: 1.5; color: var(--text-muted); max-width: 72ch; }
+.nodds-note .ss-fresh { margin-left: 0.4em; }
 .nodds-table td.nodds-col { width: 6.5rem; }
 .nodds-pct { display: inline-block; min-width: 3.4rem; padding: var(--space-0-5) var(--space-1); border-radius: var(--radius); font-weight: 700; color: var(--text-primary); background: linear-gradient(90deg, var(--color-win-subtle) var(--p), transparent var(--p)); }
 .nodds-tag { display: inline-block; min-width: 3.4rem; padding: var(--space-0-5) var(--space-1); border-radius: var(--radius); font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
