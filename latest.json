@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T23:01:00.175Z",
+  "ranAt": "2026-12-17T23:21:01.175Z",
   "dryRun": false,
-  "itemCount": 676,
+  "itemCount": 629,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -175,46 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|remarks|2026-12-17",
-      "firedAt": "2026-12-17T23:01:00.175Z",
+      "id": "los-angeles-chargers|trade|2026-12-17",
+      "firedAt": "2026-12-17T23:21:01.175Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "Los Angeles Chargers",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "LAC",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Lions' Jahmyr Gibbs says ankle feels '90-95%,' trending toward return",
+      "event": "trade",
+      "headline": "Polymarket Promo Code STREET: Get $25 Bonus for 49ers-Chargers, NBA Trades (Dec. 17) - Russell Street Report",
       "sourceFamilies": [
-        "espn",
+        "cbs",
         "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T22:44:10.000Z",
+      "firstSeenAt": "2026-12-17T23:03:45.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Lions' Jahmyr Gibbs says ankle feels '90-95%,' trending toward return",
-          "url": "https://www.espn.com/nfl/story/_/id/50812796/lions-rb-jahmyr-gibbs-trending-return-vs-vikings",
-          "at": "2026-12-17T22:44:10.000Z"
+          "family": "google_news",
+          "title": "Polymarket Promo Code STREET: Get $25 Bonus for 49ers-Chargers, NBA Trades (Dec. 17) - Russell Street Report",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSUdXWlNlQkpVb0pLaFhrRV9McWU3Qk8zcHczb2JILUFiSHdISWxmVzZLT3EzN0VEZm5XS1cxcjFqY3VtcTluS3pMSkk1R3Blem5ELTczaUUxMGIxVThOaWNHbkgteDRiUFBRMXBxYnI1WW9QVHZnbmRKWnlsY3AxMUdUTFNWaU5YQTM3dHZ2MjdmMGs5bTRvWlQ2U05XUWFRSGdDelpEa091UVJOTDdzTktlNWN4aklONnhBVnU1S0I4NHFaMGtWUFd3?oc=5",
+          "at": "2026-12-17T23:03:45.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Lions’ Gibbs says ankle feels ’90-95 per cent,’ trending toward return - TSN",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPTUl2TFB0bDZuUk9EeEF2NVZTbFVHRTY1MTRrYlRPUkJ0ZXBKMmg5eUtJR2c3RzRYa2xWNGJna0tkLVhvemtYaENpOXp5WHFCSElPZ0NTbXg2UjB4UXpZXzVveXJ4bWtxdnhBaE1HbUNOeXNfbVZOYl9ibEthYnNHLUxONG5qajZFMUdQdVROWXlPYjRWREVLSDIwSXI5clRwOWJ2RUNWQ3p5Rlp5dnZR?oc=5",
-          "at": "2026-12-17T22:49:30.000Z"
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for 49ers vs. Chargers, NFL Week 15 Thursday Night Football",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-49ers-vs-chargers-nfl-week-15-thursday-night-football/",
+          "at": "2026-12-17T23:06:05.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions remarks",
-        "Detroit Lions locker room"
+        "Los Angeles Chargers press conference",
+        "Los Angeles Chargers trade",
+        "Los Angeles Chargers locker room"
+      ]
+    },
+    {
+      "id": "san-francisco-49ers|trade|2026-12-17",
+      "firedAt": "2026-12-17T23:21:01.175Z",
+      "update": false,
+      "entity": {
+        "name": "San Francisco 49ers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "SF",
+        "teamId": null
+      },
+      "event": "trade",
+      "headline": "Polymarket Promo Code STREET: Get $25 Bonus for 49ers-Chargers, NBA Trades (Dec. 17) - Russell Street Report",
+      "sourceFamilies": [
+        "cbs",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-17T23:03:45.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Polymarket Promo Code STREET: Get $25 Bonus for 49ers-Chargers, NBA Trades (Dec. 17) - Russell Street Report",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPSUdXWlNlQkpVb0pLaFhrRV9McWU3Qk8zcHczb2JILUFiSHdISWxmVzZLT3EzN0VEZm5XS1cxcjFqY3VtcTluS3pMSkk1R3Blem5ELTczaUUxMGIxVThOaWNHbkgteDRiUFBRMXBxYnI1WW9QVHZnbmRKWnlsY3AxMUdUTFNWaU5YQTM3dHZ2MjdmMGs5bTRvWlQ2U05XUWFRSGdDelpEa091UVJOTDdzTktlNWN4aklONnhBVnU1S0I4NHFaMGtWUFd3?oc=5",
+          "at": "2026-12-17T23:03:45.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for 49ers vs. Chargers, NFL Week 15 Thursday Night Football",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-49ers-vs-chargers-nfl-week-15-thursday-night-football/",
+          "at": "2026-12-17T23:06:05.000Z"
+        }
+      ],
+      "searchHints": [
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers trade",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
