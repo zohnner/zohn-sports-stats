@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-17-49ers-12-1-at-chargers-2-11-first-since-2004",
+      "title": "The 12-1 49ers visit the 2-11 Chargers, a pairing last seen in 2004",
+      "dek": "Since 1999, teams at least 10 games apart in the standings have met 20 times, and the better team won 15.",
+      "date": "2026-12-17",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "SF",
+        "LAC"
+      ],
+      "players": [],
+      "hero_stat": "12-1 at 2-11: the 2nd such game since 1999, and the 21st between teams 10 or more games apart",
+      "url": "/nfl/stories/2026-12-17-49ers-12-1-at-chargers-2-11-first-since-2004",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-16-nfc-north-3-teams-10-wins-through-13-games-first-since-2002",
       "title": "The NFC North has 3 teams with 10 wins through 13 games, a first since 2002",
       "dek": "Chicago, Detroit and Minnesota have each beaten one of the others, and the 3 rematches that settle it are all still to play.",
