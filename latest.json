@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T05:40:54.335Z",
+  "ranAt": "2026-12-17T11:01:23.547Z",
   "dryRun": false,
-  "itemCount": 592,
+  "itemCount": 521,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -61,14 +61,14 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|injury|2026-12-17",
-      "firedAt": "2026-12-17T05:40:54.335Z",
+      "id": "los-angeles-chargers|injury|2026-12-17",
+      "firedAt": "2026-12-17T11:01:23.547Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Los Angeles Chargers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "LAC",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Lakers’ Luka Doncic, Bronny James land on injury report for Timberwolves clash - ClutchPoints",
+      "headline": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T05:25:59.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-17T10:40:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Lakers’ Luka Doncic, Bronny James land on injury report for Timberwolves clash - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNeGk1VlY2TXNkRVRjU1E1cFAwTmp5eVk0U3poZlpPdUQyRnhHNWI2NHhNT01FTE83eGNWS3ZVcjhMaUZoaEc1dnJxc21pVS1RV1hSZ0lCOW5Ka25pNG1hbWltQk8zclVLWUpVWjhUeGdMYjlyaVNuTFBRNFJNQ0RTbk11bERiQjVvWkZBMlU2dEJIYXIzV2dFM3pjd2t2cENZbFhsWXRMaUM3OGg1eTY3bW1udXpTRHhpVXNSMmU1NnBVekhKN1lnNQ?oc=5",
-          "at": "2026-12-17T05:25:59.000Z"
+          "title": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObjhua3RUekc5M3c0MFhiZlZMbTV5RllaOUFHS3JDYjRPaDI1dTkwUjZ3S1NubThaV3Q5Q05BQ0ZpeTE3WGU3MWgxV2tEZGF1c0QtcVFwNlU5SGF3X2tNQmVyWl9QMDNWZWtPYnZhSk0wWkIzT1RGNkZxT09yX1JtXzlfX1BLenUzalVONzVqTjBUaGR6RzBYME9jVjQtSU02N19wRU1lN2NIOVA1LWdJbDJNdw?oc=5",
+          "at": "2026-12-17T10:40:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Lakers hold off Timberwolves 121-118 with Luka Doncic's 42 points and tough late defense",
-          "url": "http://www.espn.com/nba/recap?gameId=401910129",
-          "at": "2026-12-17T05:33:32.000Z"
+          "family": "trends",
+          "title": "thursday night football this week",
+          "url": "https://www.chargers.com/news/49ers-game-preview-week-15",
+          "at": "2026-12-17T10:40:00.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Los Angeles Chargers press conference",
+        "Los Angeles Chargers injury",
+        "Los Angeles Chargers locker room"
+      ]
+    },
+    {
+      "id": "san-francisco-49ers|injury|2026-12-17",
+      "firedAt": "2026-12-17T11:01:23.547Z",
+      "update": false,
+      "entity": {
+        "name": "San Francisco 49ers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "SF",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
+      "sourceFamilies": [
+        "google_news",
+        "trends"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-17T10:40:00.000Z",
+      "score": 25,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObjhua3RUekc5M3c0MFhiZlZMbTV5RllaOUFHS3JDYjRPaDI1dTkwUjZ3S1NubThaV3Q5Q05BQ0ZpeTE3WGU3MWgxV2tEZGF1c0QtcVFwNlU5SGF3X2tNQmVyWl9QMDNWZWtPYnZhSk0wWkIzT1RGNkZxT09yX1JtXzlfX1BLenUzalVONzVqTjBUaGR6RzBYME9jVjQtSU02N19wRU1lN2NIOVA1LWdJbDJNdw?oc=5",
+          "at": "2026-12-17T10:40:00.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "thursday night football this week",
+          "url": "https://www.chargers.com/news/49ers-game-preview-week-15",
+          "at": "2026-12-17T10:40:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers injury",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
