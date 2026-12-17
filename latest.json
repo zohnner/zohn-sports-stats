@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T14:40:54.571Z",
+  "ranAt": "2026-12-17T15:00:58.074Z",
   "dryRun": false,
-  "itemCount": 627,
+  "itemCount": 555,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -31,26 +31,26 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|injury|2026-12-17",
-      "firedAt": "2026-12-17T14:40:54.571Z",
+      "id": "new-england-patriots|injury|2026-12-17",
+      "firedAt": "2026-12-17T15:00:58.074Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
+        "name": "New England Patriots",
         "kind": "team",
         "sport": "nfl",
-        "team": "MIN",
+        "team": "NE",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Vikes Views: Cluster OL Injuries Give Vikings an Edge Sunday Night - Daily Norseman",
+      "headline": "Bills sign former Patriots safety who was released off IR",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T14:30:24.000Z",
+      "firstSeenAt": "2026-12-17T14:51:15.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Vikes Views: Cluster OL Injuries Give Vikings an Edge Sunday Night - Daily Norseman",
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxQWGxXOVhZYTg3bFQzdWZSUmR4WEs5b1hyZlJBQzNzeC1CZHRzejlEM3A5TFE1LW14M2hCZVVZOTQ5Tk9EdUMyNkJ0YVViY3FTZmJTTG55MmlpcUZvcXBwLW5XUkVBbkdMdUQ3cGNNbTJLRHhKUVJ6b1lMTDlTWDVyeG51V09rVFZOWUpaWVdyUzRqZjBEZWFEN0J5M3NUOE9EQ0VFMnl3OW9FYTRnUGd6SVM4czFTNFh5YjM1b0d5RndNV0UyeEtodFYtMXBMNVBEdi1zSmNEd0Vmbl9faF9OYm5MdWM?oc=5",
-          "at": "2026-12-17T14:30:24.000Z"
+          "family": "yahoo",
+          "title": "Bills sign former Patriots safety who was released off IR",
+          "url": "https://sports.yahoo.com/nfl/articles/bills-sign-former-patriots-safety-145115908.html",
+          "at": "2026-12-17T14:51:15.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Vikes Views: Cluster OL Injuries Give Vikings an Edge Sunday Night",
-          "url": "https://sports.yahoo.com/nfl/articles/vikes-views-cluster-ol-injuries-143024034.html",
-          "at": "2026-12-17T14:30:24.000Z"
+          "family": "google_news",
+          "title": "Buffalo Bills Signing Former New England Patriots Safety Ahead of Week 15 Game - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOU1dvRFplSlVQejdyZGNNOWhKZ29Hcm12T3AwM3VqdU9HbTRMZUlXeFRScWRnZ1B1OFFRVEl6V3B3YlRMU2RtNWZsYzRCT2RYOXdpc2RHLU9rZkhfX2VqbjdQcGVkSmMwR2gyQUtaTThJNkZWRDZEMGQ3WnY1ME9RWFJ3dXk5MjZCV3JFVm0tTkdJNGU2WGE4ZzhDZm5ZWF9vU3FHZlZn?oc=5",
+          "at": "2026-12-17T14:53:09.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings injury",
-        "Minnesota Vikings locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
