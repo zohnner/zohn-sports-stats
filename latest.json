@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T22:40:57.779Z",
+  "ranAt": "2026-12-17T22:50:58.782Z",
   "dryRun": false,
-  "itemCount": 637,
+  "itemCount": 660,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "dak-prescott|trade|2026-12-17",
-      "firedAt": "2026-12-17T22:40:57.779Z",
+      "id": "lane-kiffin|remarks|2026-12-17",
+      "firedAt": "2026-12-17T22:50:58.782Z",
       "update": false,
       "entity": {
-        "name": "Dak Prescott",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
+        "name": "Lane Kiffin",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "LSU",
+        "teamId": 99
       },
-      "event": "trade",
-      "headline": "Does Dak Prescott want the same trade that Matthew Stafford got? - Turf Show Times",
+      "event": "remarks",
+      "headline": "Kiffin says Leavitt is LSU's bowl QB, names new offensive coordinators, downplays staff defections - Eagle-Tribune",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T22:19:07.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-17T22:28:26.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Does Dak Prescott want the same trade that Matthew Stafford got? - Turf Show Times",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOSENybUliQXpuS2RiVHkyNFZUQ3VFc3VIZkZlOXUtMVgzOElqY3RqZ0NmZ2pQX2xnMDJLVnY4VTJxZUIyVDA0cEdlVHlfZFh2Y0hLcXU1QTVQSTR1UW1hUkI1em94VzcxczVaRzBueWphN3lENDd4dUFmM3lPRHFzNlNDeWYxSl9BVEVScXJ4elZ5NTRfMzB2bk5n?oc=5",
-          "at": "2026-12-17T22:19:07.000Z"
+          "title": "Kiffin says Leavitt is LSU's bowl QB, names new offensive coordinators, downplays staff defections - Eagle-Tribune",
+          "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxNQkNpRDgycFQxNUxOVFczMEQwTFgtMF9TNGx4WXQzSDBfVDBMNS1IMlVwaXpTeEZxZU1naUdveDdsbm9Id25sT1JOMVprcnItRGJ3UVRTdmgyZ3N6dVlTRFAwTHZmU0VKbWZna2hVR1ZYVjA4T0pXVDJFRTJHMExTT2JFMjVHaVhyaldWWWNmdmxDVEJGQ1BQaHg5WDIxY2NacWlOX2xFQjFxQTZFWWJwb1BzLWxaZlpINGlHQ2ZhZi1qdUxhU2k1bHc5YjlzVVNKMkozQjJLNDRkNlkwRHJGQkZhMk53WjRWWDE5R192b182dWpMU1pJNlFLNGpNQUtLMzNDbw?oc=5",
+          "at": "2026-12-17T22:28:26.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Does Dak Prescott want the same trade that Matthew Stafford got?",
-          "url": "https://sports.yahoo.com/nfl/articles/does-dak-prescott-want-same-221907400.html",
-          "at": "2026-12-17T22:19:07.000Z"
+          "family": "google_news",
+          "title": "Kiffin says Leavitt is LSU's bowl QB, names new offensive coordinators, downplays staff defections - Seattle Post-Intelligencer",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOamRaN3BhOHozQXJGZ3VjM2NwOEZPcHd2dlNMazJzVkEzbkFMNnRwbWNZNlA2UWJ4NWxIeTR1aC01c2NzNmw1WmlxWng3WmxWUnBZRVNrUHpfWVpmZ0pteFJSTkhQSjlzWkkyLURhX2Y1d2ZWRmF3dXJERWhMcGlSaTJVaGpCZHdsdF9CZ0VjSnB1T3c?oc=5",
+          "at": "2026-12-17T22:33:50.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Kiffin says Leavitt will be LSU's QB in bowl game, names OCs",
+          "url": "https://www.espn.com/college-football/story/_/id/50812689/kiffin-says-leavitt-lsu-qb-bowl-game-names-ocs",
+          "at": "2026-12-17T22:48:39.000Z"
         }
       ],
       "searchHints": [
-        "Dak Prescott press conference",
-        "Dak Prescott trade",
-        "Dak Prescott locker room"
+        "Lane Kiffin press conference",
+        "Lane Kiffin remarks",
+        "Lane Kiffin locker room"
       ]
     }
   ]
