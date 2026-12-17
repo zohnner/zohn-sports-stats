@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-17-texas-12-0-longest-opening-streak-since-2009-10",
+      "title": "Texas is 12-0, its longest opening win streak since the 2009-10 season",
+      "dek": "Matas Vokietaitis had 27 points and 13 rebounds in an 88-76 win over Memphis; in 24 seasons of ESPN schedules before this one, only the 2009-10 team opened longer.",
+      "date": "2026-12-17",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "TEX",
+        "MEM"
+      ],
+      "players": [
+        "5239838"
+      ],
+      "hero_stat": "12-0, a start only the 2009-10 season's 17-0 team has topped since the 2002-03 season",
+      "url": "/ncaab/stories/2026-12-17-texas-12-0-longest-opening-streak-since-2009-10",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-16-high-point-13-0-best-start-previous-best-5-0",
       "title": "High Point is 13-0, after never starting better than 5-0 since 2002-03",
       "dek": "The Panthers have the most wins of Division I's 6 unbeaten teams, and they have won by 21.2 points a game.",
