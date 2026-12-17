@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T11:01:23.547Z",
+  "ranAt": "2026-12-17T11:10:53.389Z",
   "dryRun": false,
-  "itemCount": 521,
+  "itemCount": 588,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -61,14 +61,14 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "los-angeles-chargers|injury|2026-12-17",
-      "firedAt": "2026-12-17T11:01:23.547Z",
+      "id": "los-angeles-chargers|fired|2026-12-17",
+      "firedAt": "2026-12-17T11:10:53.389Z",
       "update": false,
       "entity": {
         "name": "Los Angeles Chargers",
@@ -185,41 +185,41 @@
         "team": "LAC",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
+      "event": "fired",
+      "headline": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T10:40:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-17T10:51:16.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObjhua3RUekc5M3c0MFhiZlZMbTV5RllaOUFHS3JDYjRPaDI1dTkwUjZ3S1NubThaV3Q5Q05BQ0ZpeTE3WGU3MWgxV2tEZGF1c0QtcVFwNlU5SGF3X2tNQmVyWl9QMDNWZWtPYnZhSk0wWkIzT1RGNkZxT09yX1JtXzlfX1BLenUzalVONzVqTjBUaGR6RzBYME9jVjQtSU02N19wRU1lN2NIOVA1LWdJbDJNdw?oc=5",
-          "at": "2026-12-17T10:40:00.000Z"
+          "title": "Chargers’ Derwin James’ status for 49ers game unclear after official injury designation - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTlFibm0wQ0J5eTNVbEdZOWhSbk8xb2U3VnVWRy1GREtDalFSaHRhU04yNDRfSUhhMU1VTDZTbXk4bkZOTkU0RjkwZUgySHBUb0hTamp6bFRQQWNsdllucTZWZTBCSnNRMzR3bGtvbmhRZ0l2QlVFNklWWTI2VnRkOENmR0ZqRlBOaFFKR2lPZ2E1T1N1cUg2b2FIZm5NVkVuSDdJdmdR?oc=5",
+          "at": "2026-12-17T10:51:16.000Z"
         },
         {
-          "family": "trends",
-          "title": "thursday night football this week",
-          "url": "https://www.chargers.com/news/49ers-game-preview-week-15",
-          "at": "2026-12-17T10:40:00.000Z"
+          "family": "espn",
+          "title": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
+          "url": "https://www.espn.com/nfl/story/_/id/50800762/los-angeles-chargers-justin-herbert-shane-day-first-game",
+          "at": "2026-12-17T11:00:01.000Z"
         }
       ],
       "searchHints": [
         "Los Angeles Chargers press conference",
-        "Los Angeles Chargers injury",
+        "Los Angeles Chargers fired",
         "Los Angeles Chargers locker room"
       ]
     },
     {
-      "id": "san-francisco-49ers|injury|2026-12-17",
-      "firedAt": "2026-12-17T11:01:23.547Z",
+      "id": "san-francisco-49ers|fired|2026-12-17",
+      "firedAt": "2026-12-17T11:10:53.389Z",
       "update": false,
       "entity": {
         "name": "San Francisco 49ers",
@@ -228,35 +228,35 @@
         "team": "SF",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
+      "event": "fired",
+      "headline": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T10:40:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-17T10:51:16.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Is Deebo Samuel Sr. Playing Tonight? (Injury Update, Betting Impact for 49ers vs. Chargers in NFL Week 15) - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxObjhua3RUekc5M3c0MFhiZlZMbTV5RllaOUFHS3JDYjRPaDI1dTkwUjZ3S1NubThaV3Q5Q05BQ0ZpeTE3WGU3MWgxV2tEZGF1c0QtcVFwNlU5SGF3X2tNQmVyWl9QMDNWZWtPYnZhSk0wWkIzT1RGNkZxT09yX1JtXzlfX1BLenUzalVONzVqTjBUaGR6RzBYME9jVjQtSU02N19wRU1lN2NIOVA1LWdJbDJNdw?oc=5",
-          "at": "2026-12-17T10:40:00.000Z"
+          "title": "Chargers’ Derwin James’ status for 49ers game unclear after official injury designation - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTlFibm0wQ0J5eTNVbEdZOWhSbk8xb2U3VnVWRy1GREtDalFSaHRhU04yNDRfSUhhMU1VTDZTbXk4bkZOTkU0RjkwZUgySHBUb0hTamp6bFRQQWNsdllucTZWZTBCSnNRMzR3bGtvbmhRZ0l2QlVFNklWWTI2VnRkOENmR0ZqRlBOaFFKR2lPZ2E1T1N1cUg2b2FIZm5NVkVuSDdJdmdR?oc=5",
+          "at": "2026-12-17T10:51:16.000Z"
         },
         {
-          "family": "trends",
-          "title": "thursday night football this week",
-          "url": "https://www.chargers.com/news/49ers-game-preview-week-15",
-          "at": "2026-12-17T10:40:00.000Z"
+          "family": "espn",
+          "title": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
+          "url": "https://www.espn.com/nfl/story/_/id/50800762/los-angeles-chargers-justin-herbert-shane-day-first-game",
+          "at": "2026-12-17T11:00:01.000Z"
         }
       ],
       "searchHints": [
         "San Francisco 49ers press conference",
-        "San Francisco 49ers injury",
+        "San Francisco 49ers fired",
         "San Francisco 49ers locker room"
       ]
     }
