@@ -1,5 +1,5 @@
 {
-  "ranAt": "2026-12-17T12:10:53.941Z",
+  "ranAt": "2026-12-17T13:00:57.196Z",
   "dryRun": false,
   "itemCount": 600,
   "watching": 65,
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|remarks|2026-12-17",
-      "firedAt": "2026-12-17T12:10:53.941Z",
+      "id": "lamar-jackson|injury|2026-12-17",
+      "firedAt": "2026-12-17T13:00:57.196Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Lamar Jackson",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Cowboys news: Jerry Jones says Brian Schottenheimer’s deal no influence on decision - Blogging The Boys",
+      "event": "injury",
+      "headline": "Miami Dolphins news roundup: Packers preview, injury updates, Lamar Jackson rumors - The Phinsider",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T12:00:00.000Z",
+      "firstSeenAt": "2026-12-17T12:38:38.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cowboys news: Jerry Jones says Brian Schottenheimer’s deal no influence on decision - Blogging The Boys",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSjREV1FhWEYycVVlSDdjRXU3M2d3ZnZIVk5nYlFaMkJfZi0xNVY0UG1RMnZuZHhIVWNTXzladUh1ak5ZYTN2YkVvRkxjeENpNlZHQmQ0am5YR05aWHk1V0h5VFdRN2VoeDNfX25XY2xGbXh4RlZubEQwczVnWUYtdWxMUWI2TWl0dUhVRU1iUThSbFdYUTBhVnBfYlByb2pCdjdxZTJXT0xWQ1VJOWdUVDNraUNlY3Z4SnE1ZkpSbm1oWWtBZnFUdkdR?oc=5",
-          "at": "2026-12-17T12:00:00.000Z"
+          "title": "Miami Dolphins news roundup: Packers preview, injury updates, Lamar Jackson rumors - The Phinsider",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNREtGTEFJYnEybXp0c0g3cTBkZ2N4Tkt3YjF5OURtX0FuSTdqYzVRaGVtQ0ZhNlZsbG5fLVVmZmYxX3FlT3hoYkh3VF9DcEhHUmdzUzcxV2RfM09ZY0pseVd3UUxGRms3V1k4a19uVmRtcGp3OE5TNTdndkZJYXFDRmUyR0NINmxzRFNrVXNFWXR6Ylg0ajhaQ2JSeFBKX243Z255RFVqbG1xZ3pzbnRIckttMTAwZTM4TGV2MmU2czdPWGY4cWc?oc=5",
+          "at": "2026-12-17T12:38:38.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Cowboys news: Jerry Jones says Brian Schottenheimer’s deal no influence on decision",
-          "url": "https://sports.yahoo.com/nfl/articles/cowboys-news-jerry-jones-says-120000573.html",
-          "at": "2026-12-17T12:00:00.000Z"
+          "title": "Miami Dolphins news roundup: Packers preview, injury updates, Lamar Jackson rumors",
+          "url": "https://sports.yahoo.com/nfl/articles/miami-dolphins-news-roundup-packers-123838628.html",
+          "at": "2026-12-17T12:38:38.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones remarks",
-        "Jerry Jones locker room"
+        "Lamar Jackson press conference",
+        "Lamar Jackson injury",
+        "Lamar Jackson locker room"
       ]
     }
   ]
