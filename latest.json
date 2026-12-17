@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T20:10:56.398Z",
+  "ranAt": "2026-12-17T20:20:55.254Z",
   "dryRun": false,
-  "itemCount": 623,
+  "itemCount": 629,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|benched|2026-12-17",
-      "firedAt": "2026-12-17T20:10:56.398Z",
+      "id": "patrick-mahomes|injury|2026-12-17",
+      "firedAt": "2026-12-17T20:20:55.254Z",
       "update": false,
       "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "NE",
+        "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Patriots rookie Behren Morton will be ready to start ‘if moment presents itself’ - Boston Herald",
+      "event": "injury",
+      "headline": "Patrick Mahomes Makes Telling Injury Comments Before Chiefs-Patriots Game - Heavy.com",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T19:42:13.000Z",
+      "firstSeenAt": "2026-12-17T20:16:21.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Patrick Mahomes Makes Telling Injury Comments Before Chiefs-Patriots Game - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVGNJWWkxaXJKa2p4TE83eE1TeWd0aU5LWER6S3EwQ01BZkU4b25hcy1NWGxnZlVCaWdKVmxMMEhnajB5QzRNaUtOcWo3cjdncFoyUzFxN09FeTRKU3gwZVRPb2JnY1ozSm85Mm52YUlWUmVGSHdjUWMwdkR0MWFTNllGVFdHX3NIamVGRWlKRW5sdk9Ha0E0dEJfTU9zdV9yQVh1MVB6MmNUSGZXaEN0eg?oc=5",
+          "at": "2026-12-17T20:16:21.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Chiefs' Patrick Mahomes (hamstring) expects to play Monday against Patriots",
+          "url": "https://www.espn.com/nfl/story/_/id/50811759/chiefs-mahomes-hamstring-expects-play-monday-vs-patriots",
+          "at": "2026-12-17T20:17:29.000Z"
+        }
+      ],
+      "searchHints": [
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes injury",
+        "Patrick Mahomes locker room"
+      ]
+    },
+    {
+      "id": "kansas-city-chiefs|injury|2026-12-17",
+      "firedAt": "2026-12-17T20:20:55.254Z",
+      "update": false,
+      "entity": {
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Patrick Mahomes Makes Telling Injury Comments Before Chiefs-Patriots Game - Heavy.com",
+      "sourceFamilies": [
+        "espn",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-17T20:16:21.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Dell Pettus joins division rival after Patriots release",
-          "url": "https://sports.yahoo.com/nfl/articles/dell-pettus-joins-division-rival-194213555.html",
-          "at": "2026-12-17T19:42:13.000Z"
+          "family": "google_news",
+          "title": "Patrick Mahomes Makes Telling Injury Comments Before Chiefs-Patriots Game - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVGNJWWkxaXJKa2p4TE83eE1TeWd0aU5LWER6S3EwQ01BZkU4b25hcy1NWGxnZlVCaWdKVmxMMEhnajB5QzRNaUtOcWo3cjdncFoyUzFxN09FeTRKU3gwZVRPb2JnY1ozSm85Mm52YUlWUmVGSHdjUWMwdkR0MWFTNllGVFdHX3NIamVGRWlKRW5sdk9Ha0E0dEJfTU9zdV9yQVh1MVB6MmNUSGZXaEN0eg?oc=5",
+          "at": "2026-12-17T20:16:21.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Patriots rookie Behren Morton will be ready to start ‘if moment presents itself’ - Boston Herald",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWlN0eUtITFhURGFqWlBIM3ZpYWdCR2tFMVJsYW5RR0pRbXI4bnBOR0pCazloOEFyMW1yb1U5SWFGRVJfV1hDTHlGbS11MndUZV9TNFdvNFAyaVotSnFOaDhDZU41dFNUUzZJSFYyWTRpaHdFQWhPOWMzRlM4dl9pWWZBTEZzY3g2RGNSWlpXZFhiZXZuTzdQSXd0aEdHYXZ6T3dFSFlId3JOQVBYM3Rfem9LdU05TFNXcWo0?oc=5",
-          "at": "2026-12-17T19:54:23.000Z"
+          "family": "espn",
+          "title": "Chiefs' Patrick Mahomes (hamstring) expects to play Monday against Patriots",
+          "url": "https://www.espn.com/nfl/story/_/id/50811759/chiefs-mahomes-hamstring-expects-play-monday-vs-patriots",
+          "at": "2026-12-17T20:17:29.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots benched",
-        "New England Patriots locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs injury",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
