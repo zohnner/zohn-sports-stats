@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T03:31:18.991Z",
+  "ranAt": "2026-12-17T05:11:05.241Z",
   "dryRun": false,
-  "itemCount": 569,
+  "itemCount": 604,
   "watching": 65,
   "health": [
     {
@@ -19,14 +19,14 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -43,26 +43,26 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,95 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "nikola-jokic|trade|2026-12-16",
-      "firedAt": "2026-12-17T03:31:18.991Z",
+      "id": "lane-kiffin|trade|2026-12-17",
+      "firedAt": "2026-12-17T05:11:05.241Z",
       "update": false,
       "entity": {
-        "name": "Nikola Jokic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
+        "name": "Lane Kiffin",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "LSU",
+        "teamId": 99
       },
       "event": "trade",
-      "headline": "Nikola Jokic 'Frustrated'; Nuggets In Active Trade Talks For 4 Players - www.bballrumors.com",
-      "sourceFamilies": [
-        "google_news",
-        "trends"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T03:06:00.000Z",
-      "score": 30,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Nikola Jokic 'Frustrated'; Nuggets In Active Trade Talks For 4 Players - www.bballrumors.com",
-          "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPWjVGNHRmbVJHUUNHRVZYZUh6V1o5Rl84S2MwcWhGWGF0MkYtUkJLOVJnU0ZRMl82Y1kxaVp6QlBmS2JYVE1NOTRrX0p0XzVtVUlaN0NodW9PVktHUnB0aXpEY1VEQmRqRzU1aWgtV0M0NS1RdjRMaWh6Z3NNSjh3dw?oc=5",
-          "at": "2026-12-17T03:06:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "aaron gordon",
-          "url": "https://www.hoopsrumors.com/2026/12/nuggets-hornets-have-discussed-gordon-reid-swap.html",
-          "at": "2026-12-17T03:10:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Nikola Jokic press conference",
-        "Nikola Jokic trade",
-        "Nikola Jokic locker room"
-      ]
-    },
-    {
-      "id": "luka-doncic|injury|2026-12-16",
-      "firedAt": "2026-12-17T03:31:18.991Z",
-      "update": false,
-      "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Luka Dončić returns from injury with 31 first-quarter points, breaking Kobe Bryant's Lakers record",
+      "headline": "LSU’s Lane Kiffin finalize deal with ex-Giants coach to become new OC - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T03:18:38.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-17T04:49:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "LSU’s Lane Kiffin finalize deal with ex-Giants coach to become new OC - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQVBnQmRRbDRFNmNBNVpwVWNYdG1UUW1MblNXSEx0Z2xDR2VqSGhYazdwZml6MllfRWR0UWZCUkl3VVBuR3lDZmJhTEp1Si1UbURJNkdLNXExVWRYbTZ3RlNpdFU3RXJkTjJVaHM3dGtobUR1VmFaa05pTkxRRkdkeGpfdmp6ZFZvOVJOWU5BT1dOdkhEWjh4NWhCSQ?oc=5",
+          "at": "2026-12-17T04:49:00.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Luka Dončić returns from injury with 31 first-quarter points, breaking Kobe Bryant's Lakers record",
-          "url": "https://sports.yahoo.com/nba/article/luka-doncic-returns-from-injury-with-31-first-quarter-points-breaking-kobe-bryants-lakers-record-032149858.html",
-          "at": "2026-12-17T03:18:38.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Luka Doncic returns to Lakers with 31-point 1st quarter vs. Wolves after brief calf injury absence - WWLP",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxQTWdXUmVTZi11NWNzYnB4NEJBSFBYRzZUQ3VacHB5SDM0NTM4NTI1NXVXVUdYMWtzTW9tb3Znc1pja1RCZXBOUndpV3dxQ0dWNmh1X09qUHlEdnh1OGJjTGJIWnBXY1EtSlVyOXNETzlNYVUyNThhZVhENlVqTTNOcGhySHF1MXVpcnFmMExDWFlyMGgwdk11QW54aFBsRlpSMjBHUExOMkxCdHFLdk13SW9UNWFzTWhDdC1RajZXQXVneVhyNzh1X9IBzgFBVV95cUxQQkFNVzFERms1M1ljOE9rY2FYWko3Qmh1RnRNQ3piUlYyMnV1YVlPNTNHdE9QZnBYR3FOa1g5UDFSVHdKTHdEUm9DRlF5Qzd1dy16MXFFWWM2SHM1czAxb0c5SDJtT01PS3M3X2o4VE1OMnBmc3hhQmwxcVN3MzNVdnRjTTFJcEtGRmxHbUUyOXVvY0pSNUR2RXZEREpzUDVrYV9ONm9IUVVTMmQxNDRjOVgxRndYM0x6NmZYMXlESUJpamNIR1h6X3Y3OHl2QQ?oc=5",
-          "at": "2026-12-17T03:22:06.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Luka Doncic returns to Lakers with 31-point 1st quarter vs. Wolves after brief calf injury absence - The Register-Herald",
-          "url": "https://news.google.com/rss/articles/CBMiqgJBVV95cUxPbF9zaUdwMmc3MUpBWWxUSWZsQk5sMk5Eb2M4TncwbElVeGRTNjhxUW4yd0dkdmtPTmVBbnpCYTQwUlJIMzg5QVp6cmZIWThZUmNvSUsyeXBUMEEzaU9xZnVPYUNzYmhBNFI1V2ZaZEMwbmhXbUNVY2d3TWxMZDVyajZLS2NmdXlrR01wZFBlVEFGQXE5bEtrdm1zX2tCNmpvVm9QczNqZGlwMjFTN2Jpb2NRek5mNjdvRlRiVFpjV29ZNFBzTUFSWDJFbE1JZ05uLUM4R1I0ZzJxc0d1ZVZicm5mMGVsQWx1eWRwRFUwZlBNSzUza2FLVHhNRHZ2NWtQaWJibjF2eW9hVDItaHhwN3R0ckhwZ3V6T2pZR04yTlY4eTVrV3J3UHVn?oc=5",
-          "at": "2026-12-17T03:22:06.000Z"
+          "title": "LSU’s Lane Kiffin finalize deal with ex-Giants coach to become new OC",
+          "url": "https://sports.yahoo.com/college-football/articles/lsu-lane-kiffin-finalize-deal-044941396.html",
+          "at": "2026-12-17T04:49:41.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Lane Kiffin press conference",
+        "Lane Kiffin trade",
+        "Lane Kiffin locker room"
       ]
     }
   ]
