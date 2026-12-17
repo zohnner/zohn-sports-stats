@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T11:10:53.389Z",
+  "ranAt": "2026-12-17T12:10:53.941Z",
   "dryRun": false,
-  "itemCount": 588,
+  "itemCount": 600,
   "watching": 65,
   "health": [
     {
@@ -175,89 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "los-angeles-chargers|fired|2026-12-17",
-      "firedAt": "2026-12-17T11:10:53.389Z",
+      "id": "jerry-jones|remarks|2026-12-17",
+      "firedAt": "2026-12-17T12:10:53.941Z",
       "update": false,
       "entity": {
-        "name": "Los Angeles Chargers",
-        "kind": "team",
+        "name": "Jerry Jones",
+        "kind": "owner",
         "sport": "nfl",
-        "team": "LAC",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
+      "event": "remarks",
+      "headline": "Cowboys news: Jerry Jones says Brian Schottenheimer’s deal no influence on decision - Blogging The Boys",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T10:51:16.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-17T12:00:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Chargers’ Derwin James’ status for 49ers game unclear after official injury designation - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTlFibm0wQ0J5eTNVbEdZOWhSbk8xb2U3VnVWRy1GREtDalFSaHRhU04yNDRfSUhhMU1VTDZTbXk4bkZOTkU0RjkwZUgySHBUb0hTamp6bFRQQWNsdllucTZWZTBCSnNRMzR3bGtvbmhRZ0l2QlVFNklWWTI2VnRkOENmR0ZqRlBOaFFKR2lPZ2E1T1N1cUg2b2FIZm5NVkVuSDdJdmdR?oc=5",
-          "at": "2026-12-17T10:51:16.000Z"
+          "title": "Cowboys news: Jerry Jones says Brian Schottenheimer’s deal no influence on decision - Blogging The Boys",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQSjREV1FhWEYycVVlSDdjRXU3M2d3ZnZIVk5nYlFaMkJfZi0xNVY0UG1RMnZuZHhIVWNTXzladUh1ak5ZYTN2YkVvRkxjeENpNlZHQmQ0am5YR05aWHk1V0h5VFdRN2VoeDNfX25XY2xGbXh4RlZubEQwczVnWUYtdWxMUWI2TWl0dUhVRU1iUThSbFdYUTBhVnBfYlByb2pCdjdxZTJXT0xWQ1VJOWdUVDNraUNlY3Z4SnE1ZkpSbm1oWWtBZnFUdkdR?oc=5",
+          "at": "2026-12-17T12:00:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
-          "url": "https://www.espn.com/nfl/story/_/id/50800762/los-angeles-chargers-justin-herbert-shane-day-first-game",
-          "at": "2026-12-17T11:00:01.000Z"
+          "family": "yahoo",
+          "title": "Cowboys news: Jerry Jones says Brian Schottenheimer’s deal no influence on decision",
+          "url": "https://sports.yahoo.com/nfl/articles/cowboys-news-jerry-jones-says-120000573.html",
+          "at": "2026-12-17T12:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Los Angeles Chargers press conference",
-        "Los Angeles Chargers fired",
-        "Los Angeles Chargers locker room"
-      ]
-    },
-    {
-      "id": "san-francisco-49ers|fired|2026-12-17",
-      "firedAt": "2026-12-17T11:10:53.389Z",
-      "update": false,
-      "entity": {
-        "name": "San Francisco 49ers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "SF",
-        "teamId": null
-      },
-      "event": "fired",
-      "headline": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T10:51:16.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Chargers’ Derwin James’ status for 49ers game unclear after official injury designation - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOTlFibm0wQ0J5eTNVbEdZOWhSbk8xb2U3VnVWRy1GREtDalFSaHRhU04yNDRfSUhhMU1VTDZTbXk4bkZOTkU0RjkwZUgySHBUb0hTamp6bFRQQWNsdllucTZWZTBCSnNRMzR3bGtvbmhRZ0l2QlVFNklWWTI2VnRkOENmR0ZqRlBOaFFKR2lPZ2E1T1N1cUg2b2FIZm5NVkVuSDdJdmdR?oc=5",
-          "at": "2026-12-17T10:51:16.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Can Shane Day keep Chargers' offense, Justin Herbert rolling against 49ers?",
-          "url": "https://www.espn.com/nfl/story/_/id/50800762/los-angeles-chargers-justin-herbert-shane-day-first-game",
-          "at": "2026-12-17T11:00:01.000Z"
-        }
-      ],
-      "searchHints": [
-        "San Francisco 49ers press conference",
-        "San Francisco 49ers fired",
-        "San Francisco 49ers locker room"
+        "Jerry Jones press conference",
+        "Jerry Jones remarks",
+        "Jerry Jones locker room"
       ]
     }
   ]
