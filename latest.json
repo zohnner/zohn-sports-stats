@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T17:50:57.004Z",
+  "ranAt": "2026-12-17T18:50:54.243Z",
   "dryRun": false,
-  "itemCount": 623,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|remarks|2026-12-17",
-      "firedAt": "2026-12-17T17:50:57.004Z",
+      "id": "victor-wembanyama|injury|2026-12-17",
+      "firedAt": "2026-12-17T18:50:54.243Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Victor Wembanyama",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Joe Burrow Rips Ohio State Coaches as Embarrassing Urban Meyer Story Surfaces",
+      "event": "injury",
+      "headline": "Scottie Barnes escapes serious knee injury, but his fall shook Wembanyama - Lente Desportiva",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T17:43:11.000Z",
+      "firstSeenAt": "2026-12-17T18:44:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Joe Burrow Rips Ohio State Coaches as Embarrassing Urban Meyer Story Surfaces",
-          "url": "https://sports.yahoo.com/college-football/articles/joe-burrow-rips-ohio-state-174311450.html",
-          "at": "2026-12-17T17:43:11.000Z"
+          "family": "google_news",
+          "title": "Scottie Barnes escapes serious knee injury, but his fall shook Wembanyama - Lente Desportiva",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNTDlEX0ViMVVBckY2Ri1DXzV0ZGY5OXphcmRqNXBqNUhLMmlpX1lUejNBMnNVdjgwUXJQM3ZkU0YyOTBGdnB5Yi00aHBKQkNqT3c2eXpCcW1LSTMzc1JGS21GM0d3QllCVkxqNThMY2FGb0w1dHppWE12Vi1ONUlFZVRZSlA1ajFVMUlzQVBwblpkb0lZb0pOREN2ekxkR09ZR05B?oc=5",
+          "at": "2026-12-17T18:44:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Joe Burrow Rips Ohio State Coaches as Embarrassing Urban Meyer Story Surfaces - Detroit Sports Nation",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNaWNSOEItLUFhblZvbGYzTFVJQnZzbXJCdmh1XzJPby05Zndady1GczlUQmxITlpUdHpFV0N4R2ZmQnJLRVRCUjlyRjNOMkh3Z0RRRGZZZ0UtbU5oYmpoNTFEWk9oaUloajVGTEdobU9rbnhUTXIySGdoXzUzeGk1OV9oOEdNOHZVNVBKc1p5eVFSdFFfVjNtVVpTSkpXVkdfNFFfVkF5WGxnOHhheFpyMDFwS3piRjNjTzhjQzAyTDg?oc=5",
-          "at": "2026-12-17T17:45:38.000Z"
+          "family": "espn",
+          "title": "Fantasy hoops points league rankings update: Wemby takes the top spot",
+          "url": "https://www.espn.com/fantasy/basketball/story/_/id/49960162/fantasy-basketball-points-league-rankings-2026-27-nba-season",
+          "at": "2026-12-17T18:44:49.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow remarks",
-        "Joe Burrow locker room"
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama injury",
+        "Victor Wembanyama locker room"
       ]
     }
   ]
