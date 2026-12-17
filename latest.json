@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T13:00:57.196Z",
+  "ranAt": "2026-12-17T13:20:57.676Z",
   "dryRun": false,
-  "itemCount": 600,
+  "itemCount": 608,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "lamar-jackson|injury|2026-12-17",
-      "firedAt": "2026-12-17T13:00:57.196Z",
+      "id": "detroit-lions|injury|2026-12-17",
+      "firedAt": "2026-12-17T13:20:57.676Z",
       "update": false,
       "entity": {
-        "name": "Lamar Jackson",
-        "kind": "qb",
+        "name": "Detroit Lions",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DET",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Miami Dolphins news roundup: Packers preview, injury updates, Lamar Jackson rumors - The Phinsider",
+      "headline": "The Lions deserve an apology from anyone who doubted them early because they're on the precipice of clinching a playoff spot despite major injuries. See link below ⬇️ 📸 Junfu Han, Detroit Free Press - Facebook",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T12:38:38.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-17T13:00:10.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Miami Dolphins news roundup: Packers preview, injury updates, Lamar Jackson rumors - The Phinsider",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNREtGTEFJYnEybXp0c0g3cTBkZ2N4Tkt3YjF5OURtX0FuSTdqYzVRaGVtQ0ZhNlZsbG5fLVVmZmYxX3FlT3hoYkh3VF9DcEhHUmdzUzcxV2RfM09ZY0pseVd3UUxGRms3V1k4a19uVmRtcGp3OE5TNTdndkZJYXFDRmUyR0NINmxzRFNrVXNFWXR6Ylg0ajhaQ2JSeFBKX243Z255RFVqbG1xZ3pzbnRIckttMTAwZTM4TGV2MmU2czdPWGY4cWc?oc=5",
-          "at": "2026-12-17T12:38:38.000Z"
+          "title": "The Lions deserve an apology from anyone who doubted them early because they're on the precipice of clinching a playoff spot despite major injuries. See link below ⬇️ 📸 Junfu Han, Detroit Free Press - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxORDN2VVMtbWRXd1c0a1dxSzNoazVpbi1KWkZJZzJfcUI0a1hqeUtSSnlzeU15a3k3WXktQUhwTXZCYUdGV3BVMHpIdS1wNGpFRk0wY05Rdm5wNVN2M1EwdnVENTNwM2o3bUxqNmdfX0NuODZwbnNqc2NUS1Vpakw4OXAtWU1xemVRemNBSlJOLXpOTDI0V01YSEZ0NHdDUHVMemFXa0lqbHpNTHB6YUxtUkpLc0UzLW5wOUgydy1wandDQkVNYnJiN2l6MVdqZGI1bnZFWFB3UDFtWnpoTXZkYg?oc=5",
+          "at": "2026-12-17T13:00:10.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Lions mailbag: Why Detroit can survive, adjust with OT injuries - Pride Of Detroit",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQTm9OS1liQ2RlUEJwdDVGaEVwbVdwcHoxbG9ITndzOHU1bzBJeWJNa1dsRVFwQVgtRXdSVFZLcm1iN0U5cmNJbUxFLTN6YWREVG82SUNsRUpHbXRRT3AwSy1nWFdKeWE4OXprbExubmNTV3ZFRW1UUE5FR09haVM4ZDZHU01BZXN4WEF1S1pINVJrWFJjOU9YaDFtNG1STVgwTjJSLTB1QXkySU1OTWVVcG5VUUtaOXBER2ZfUGpn?oc=5",
+          "at": "2026-12-17T13:01:09.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Miami Dolphins news roundup: Packers preview, injury updates, Lamar Jackson rumors",
-          "url": "https://sports.yahoo.com/nfl/articles/miami-dolphins-news-roundup-packers-123838628.html",
-          "at": "2026-12-17T12:38:38.000Z"
+          "title": "Lions mailbag: Why Detroit can survive, adjust with OT injuries",
+          "url": "https://sports.yahoo.com/nfl/articles/lions-mailbag-why-detroit-survive-130109644.html",
+          "at": "2026-12-17T13:01:09.000Z"
         }
       ],
       "searchHints": [
-        "Lamar Jackson press conference",
-        "Lamar Jackson injury",
-        "Lamar Jackson locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions injury",
+        "Detroit Lions locker room"
       ]
     }
   ]
