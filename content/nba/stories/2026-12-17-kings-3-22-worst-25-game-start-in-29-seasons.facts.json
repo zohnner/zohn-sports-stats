@@ -1,0 +1,262 @@
+{
+ "facts": [
+  {
+   "key": "w",
+   "value": 3,
+   "label": "Sacramento wins through 25 games, 2026-27 (3-22); also 3 = losses by 3 or fewer points in wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "l",
+   "value": 22,
+   "label": "Sacramento losses through 25 games, 2026-27 (3-22); also 2025-26 final wins (22-60)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "g",
+   "value": 25,
+   "label": "games played, 2026-27 (the 25-game checkpoint used for every season)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "seasons",
+   "value": 29,
+   "label": "derived: Kings regular seasons with ESPN schedules, season=1999 (1998-99) through season=2027 (2026-27)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=1999"
+  },
+  {
+   "key": "yr98",
+   "value": 1998,
+   "label": "1998-99 season, earliest ESPN Kings schedule (season=1999, 50-game season)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=1999"
+  },
+  {
+   "key": "okc",
+   "value": 113,
+   "label": "Oklahoma City points vs Sacramento, 2026-12-16",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910127"
+  },
+  {
+   "key": "sac",
+   "value": 102,
+   "label": "Sacramento points at Oklahoma City, 2026-12-16",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910127"
+  },
+  {
+   "key": "w11",
+   "value": 5,
+   "label": "derived: Kings record through 25 games, 2010-11 season (5-20), previous low; also 5 = chart rows",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "l11",
+   "value": 20,
+   "label": "Kings losses through 25 games, 2010-11 (5-20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "w26",
+   "value": 6,
+   "label": "Kings wins through 25 games, 2025-26 (6-19)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "l26",
+   "value": 19,
+   "label": "Kings losses through 25 games, 2025-26 (6-19); also 2010-11 wins after game 25 (24-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "fw26",
+   "value": 22,
+   "label": "Kings final wins 2025-26 (22-60)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "fl26",
+   "value": 60,
+   "label": "Kings final losses 2025-26 (22-60)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "w09",
+   "value": 7,
+   "label": "Kings wins through 25 games, 2008-09 (7-18) and 2013-14 (7-18); also 7th game of 2026-27 was the win at Dallas",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2009"
+  },
+  {
+   "key": "w14",
+   "value": 7,
+   "label": "Kings wins through 25 games, 2013-14 (7-18)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2014"
+  },
+  {
+   "key": "big",
+   "value": 17,
+   "label": "derived: Kings losses by 10+ points in 2026-27 first 25 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "ten",
+   "value": 10,
+   "label": "10-point threshold for a double-digit loss",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "diff",
+   "value": 306,
+   "label": "derived: Kings points allowed minus scored, 2026-27 first 25 games (2,959 - 2,653)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "diff11",
+   "value": 182,
+   "label": "derived: Kings points allowed minus scored, 2010-11 first 25 games (2,540 - 2,358)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "big11",
+   "value": 9,
+   "label": "derived: Kings losses by 10+ points, 2010-11 first 25 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "diff26",
+   "value": 286,
+   "label": "derived: Kings points allowed minus scored, 2025-26 first 25 games (3,065 - 2,779)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "big26",
+   "value": 13,
+   "label": "derived: Kings losses by 10+ points, 2025-26 first 25 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "two",
+   "value": 2,
+   "label": "wins of the 3 decided by 3 points or fewer (97-96 BOS, 109-106 MIN); also MIL/LAC lead over SAC in wins (5 vs 3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "one",
+   "value": 1,
+   "label": "Kings record after 7 games (1-6); also 1-point win vs BOS",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "six",
+   "value": 6,
+   "label": "Kings losses in first 7 games (1-6)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "bos_sac",
+   "value": 97,
+   "label": "Sacramento points vs Boston, 2026-11-21 ET",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "bos",
+   "value": 96,
+   "label": "Boston points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "min_sac",
+   "value": 109,
+   "label": "Sacramento points vs Minnesota, 2026-12-10 ET",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "min",
+   "value": 106,
+   "label": "Minnesota points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "dal_sac",
+   "value": 115,
+   "label": "Sacramento points at Dallas, 2026-11-02 ET",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "dal",
+   "value": 100,
+   "label": "Dallas points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "mil_w",
+   "value": 5,
+   "label": "Milwaukee wins (5-23); also Clippers wins (5-20)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+  },
+  {
+   "key": "mil_l",
+   "value": 23,
+   "label": "Milwaukee losses (5-23)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+  },
+  {
+   "key": "lac_l",
+   "value": 20,
+   "label": "LA Clippers losses (5-20)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+  },
+  {
+   "key": "f11w",
+   "value": 24,
+   "label": "Kings final wins 2010-11 (24-58)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "f11l",
+   "value": 58,
+   "label": "Kings final losses 2010-11 (24-58)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "r11w",
+   "value": 19,
+   "label": "derived: 2010-11 Kings wins after game 25 (24-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "r11l",
+   "value": 38,
+   "label": "derived: 2010-11 Kings losses after game 25 (58-20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "yr2010",
+   "value": 2010,
+   "label": "2010-11 season (season=2011)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  },
+  {
+   "key": "yr2025",
+   "value": 2025,
+   "label": "2025-26 season (season=2026)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "yr2008",
+   "value": 2008,
+   "label": "2008-09 season (season=2009)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2009"
+  },
+  {
+   "key": "yr2013",
+   "value": 2013,
+   "label": "2013-14 season (season=2014)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2014"
+  },
+  {
+   "key": "yr11",
+   "value": 11,
+   "label": "2010-11 season suffix (season=2011)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sac/schedule?seasontype=2&season=2011"
+  }
+ ]
+}

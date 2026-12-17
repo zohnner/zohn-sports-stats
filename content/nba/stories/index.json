@@ -1,6 +1,39 @@
 {
   "stories": [
     {
+      "slug": "2026-12-17-cooper-flagg-35-points-10-assists-twice-after-none-in-92-games",
+      "title": "Cooper Flagg has 2 straight 35-point, 10-assist games after 0 in his first 92",
+      "dek": "Before Monday the Mavericks forward had never had even 30 points and 10 assists in one game; on Wednesday he added a career-high 13 assists.",
+      "date": "2026-12-17",
+      "season": 2027,
+      "teams": [
+        "DAL",
+        "BKN",
+        "MIL"
+      ],
+      "players": [
+        "5041939"
+      ],
+      "hero_stat": "35 points and 10 or more assists in 2 straight games, after 0 such games in 92",
+      "url": "/nba/stories/2026-12-17-cooper-flagg-35-points-10-assists-twice-after-none-in-92-games",
+      "sport": "nba"
+    },
+    {
+      "slug": "2026-12-17-kings-3-22-worst-25-game-start-in-29-seasons",
+      "title": "The Kings are 3-22, their worst start through 25 games in 29 seasons of data",
+      "dek": "Sacramento has lost 17 games by 10 points or more and been outscored by 306; the previous low, 5-20 in the 2010-11 season, came with a deficit of 182.",
+      "date": "2026-12-17",
+      "season": 2027,
+      "teams": [
+        "SAC",
+        "OKC"
+      ],
+      "players": [],
+      "hero_stat": "3-22, the Kings' worst record through 25 games since the 1998-99 season",
+      "url": "/nba/stories/2026-12-17-kings-3-22-worst-25-game-start-in-29-seasons",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-15-cedric-coward-44-points-career-high-was-28",
       "title": "Cedric Coward scored 44, after never topping 28 in his first 87 NBA games",
       "dek": "The Grizzlies forward had not reached 30 once before Monday, when his 44 beat Stephen Curry's 40 in a 135-129 win over Golden State.",

@@ -1,0 +1,21 @@
+{
+  "story": "nba/2026-12-17-cooper-flagg-35-points-10-assists-twice-after-none-in-92-games",
+  "team": "DAL",
+  "teamName": "Dallas Mavericks",
+  "name": "Cooper Flagg",
+  "caption": "Dallas Mavericks forward Cooper Flagg had 35 points and 11 assists Monday, then 35 and 13 Wednesday. In his first 92 NBA games he never had 30 points and 10 assists in the same game.",
+  "hashtags": ["#CooperFlagg", "#DallasMavericks", "#BrooklynNets", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Cooper Flagg had never had 30 points and 10 assists. Until *this week*." },
+    { "type": "stat", "kicker": "Monday and Wednesday", "value": "35", "label": "points both nights, 11 and 13 assists" },
+    { "type": "bars", "title": "Points in his 10-assist games", "rows": [
+      { "label": "at Nets, Wednesday", "value": 35, "hi": true },
+      { "label": "vs Bucks, Monday", "value": 35 },
+      { "label": "at Heat, October", "value": 29 },
+      { "label": "vs Magic, December", "value": 28 },
+      { "label": "at Cavaliers, rookie", "value": 27 }
+    ] },
+    { "type": "text", "text": "Before this week, his best on a 10-assist night was *29*." },
+    { "type": "text", "text": "Both wins came against losing teams. Dallas is now *15-10*." }
+  ]
+}
