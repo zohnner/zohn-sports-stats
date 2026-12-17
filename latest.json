@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T19:41:02.568Z",
+  "ranAt": "2026-12-17T20:10:56.398Z",
   "dryRun": false,
-  "itemCount": 574,
+  "itemCount": 623,
   "watching": 65,
   "health": [
     {
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,26 +49,26 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
-    },
-    {
-      "id": "google-news-10",
-      "family": "google_news",
       "ok": true,
       "status": 200
     },
     {
-      "id": "google-news-11",
+      "id": "google-news-10",
       "family": "google_news",
       "ok": false,
       "status": 429
+    },
+    {
+      "id": "google-news-11",
+      "family": "google_news",
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,137 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kawhi-leonard|injury|2026-12-17",
-      "firedAt": "2026-12-17T19:41:02.568Z",
+      "id": "new-england-patriots|benched|2026-12-17",
+      "firedAt": "2026-12-17T20:10:56.398Z",
       "update": false,
       "entity": {
-        "name": "Kawhi Leonard",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Kawhi Leonard Undergoes Arthroscopic Knee Surgery, Out Until After All-Star Break - RealGM",
+      "event": "benched",
+      "headline": "Patriots rookie Behren Morton will be ready to start ‘if moment presents itself’ - Boston Herald",
       "sourceFamilies": [
         "google_news",
-        "trends",
         "yahoo"
       ],
-      "sourceCount": 3,
-      "mentionCount": 17,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T19:18:25.000Z",
-      "score": 48,
+      "firstSeenAt": "2026-12-17T19:42:13.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Kawhi Leonard Undergoes Arthroscopic Knee Surgery, Out Until After All-Star Break - RealGM",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQaXd6S0FBdUNVd2lJRWRhb0JLZkJnZzBiaTFLcVZXUzR0WFctM2pIbmJQYTJiUERMU1dqbkJUNEhmNzFMWDhRcWRvOVdUaGdhSjhaWUY3d3RDWFBDaXAwbXNTdTNGNGlXQXFKZl9SMXNGZXdvSUNTLUI1ZVVTcnhiN3dCZk9xTThoRjVZWFAwb3FMZy0yajRlNl9RZnhkeGRNMVBZWWFmMWlaTmdaS20xdTFPMldDbzNzSTVDN2RLaXdPVk0?oc=5",
-          "at": "2026-12-17T19:18:25.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "kawhi leonard",
-          "url": "https://www.espn.com/nba/story/_/id/50789886/kawhi-leonard-investigation-nba-la-clippers-steve-ballmer",
-          "at": "2026-12-17T19:20:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors' Kawhi Leonard undergoes knee surgery, out at least two months - Sportsnet.ca",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQbmdHZ1VaZlRoWDRkemZBcUNWWXJ1SXJyU25xajdLMUZld044cDlkOHRTMnBKc20wYllBNVlBY083N3c3TmtCLXZZTkloNzVadXRyNWJaSzFTaXlxWmh1S1VlN2dnT25SekxJaHFpVzUwdVg3ZUNILWJQMGRYMFNLYW1vU1prZHVUbWYwNXIzbUttNks4ZzU3VDRqcFpjZnBJWVhGQkNkWFloUQ?oc=5",
-          "at": "2026-12-17T19:22:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors get brutal Kawhi Leonard injury update, new timeline revealed - BasketNews.com",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPU1hiaF9YZXJrNWRWRlJzSHZFa1NNcnJMNXJBYkI0UUNlTHZ3emY1enkzT1Q0QTlseG1oWEFsLVc5VjZXblItY215NXRPM1hWdkJnYWxEYUx3QUhwQUJ6S2I1SnFMM3puVTQ2bHRzc3VkR09Eb3pUMmtMeUVoY0tic0xPUEI2TFpKNjFRWGdBa0Mwcy0tN284R1hCV1ZLMkZfRF9nWmpYbkdfUE40?oc=5",
-          "at": "2026-12-17T19:22:32.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Kawhi Leonard (Knee) Undergoes Arthroscopic Surgery, Out Through All-Star Break - Hoops Rumors",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNOXBBUlZ6UGRlTWtwQ2RURWc3b0l5bWFsc1dGWEU4MDJISW1hdW5kYkNkVzhDaVdodVRSZko4MHRsdkp3NTl0a0xIdmlsb2EyVTc5dFcwRWZUcVpPM2JCRVB2OC1kc0tkSnFzVzRTSENpNERSbmtlTFd6UDN3aGFCTnJUVVlyVkI4ZEFkMk1CUW1MRjJzZkt1Nzc2RmtxdDRYNkYyTDhiWkg1dmdQSWYxLTFQNDFUVGFP?oc=5",
-          "at": "2026-12-17T19:22:35.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors’ Kawhi Leonard undergoes knee surgery, out until after All-Star break - Hoops Wire",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLWYtMEFNMmZLOWFJTHNEUld4MGt5bm9tRVVGRTJJSHVXYi16OFNUd0RYLVdBbEdhTlJfS0VhWXRtTzNwcFk5TTNncnF0eWRuM1JqVmtzc3gxX3VwMXAxa0xMOXhZSGt6MG0zc01KRjJxWm1HRF94UEJ0R2J6YkFTejhDRHFpYmNJRDZfck94WjhfcXRUMEV2RmVsR2dSY2c?oc=5",
-          "at": "2026-12-17T19:24:32.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Kawhi Leonard undergoes left knee surgery, out at least two months - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOMlhSZDBxaTRnNVU5RjlLbUd5WVZSazBJYTRrbUVjZ2dObnp1cXdHYU1IUFdSa2lXN1VscElWWXZYaE5acThnWXpFX2owOEZfRWh3ZlFDNDdpRlRKSGs2M250OURWNlFxVG9tZW1nLTZfbHdyd3Q0LTBIdXV5TllseDdSdlA4YUlvQTd1MXJlVTFmeUtEb2hkX0FLMjRFYlhBdk5sTk45NmhFSjZsalphX2FRMWxMOW52MTF2TEszaDV1c3N6VVN3Zl9ZMA?oc=5",
-          "at": "2026-12-17T19:26:21.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Kawhi Leonard undergoes left knee surgery, out at least two months",
-          "url": "https://sports.yahoo.com/nba/breaking-news/article/kawhi-leonard-undergoes-left-knee-surgery-out-at-least-two-months-192621044.html",
-          "at": "2026-12-17T19:26:21.000Z"
+          "title": "Dell Pettus joins division rival after Patriots release",
+          "url": "https://sports.yahoo.com/nfl/articles/dell-pettus-joins-division-rival-194213555.html",
+          "at": "2026-12-17T19:42:13.000Z"
         },
         {
           "family": "google_news",
-          "title": "Raptors news: Kawhi Leonard’s knee surgery comes with 2-month timeline - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQU2RMNFc3R0VuMk8yYndia29HeVU0OV9lWmFuN2w2Ml9NaFlJSkNBeUE2RW5hckVaS3FkVnNnR2FJemdhT3l5cGIwalNyaFhhOFhwSG96UXFKN214bEFHNXZWMjh3cFNhbHdiNGdjMU1jR0NWNE5aTWJXVTFGa1ZmWmFPWEY3ODF5LXEwM0Z3OWdWbXdfN29uMUlOYzJRakJNYVZB?oc=5",
-          "at": "2026-12-17T19:26:23.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Kawhi Leonard Injury: To miss at least two more months - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZTRmVUoyQ29KSzdXWVdYWE03VFFTcHZUQWFWTDFTZlBVVXlBV3Nsa1BSLVU1c282OGVFdVpfbnhZTTQ5cG1aSDFxcTNUVTZJR3U5OUxkMzFnenZ0TVYwVnRxcDZreDN5WWtqUDg5LW8zbDNaTkI3UWt5VUxKb0JteVd1a1B2MVoxdFV0R1B3VlU2Y2psajljYVF5am53N3JZeTBqV01tSUE5dw?oc=5",
-          "at": "2026-12-17T19:26:50.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "CP NewsAlert: Raptors forward Kawhi Leonard undergoes arthroscopic surgery on knee - CP24",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcUU3VWg0RjBtWjd4RjB0azh1UGVWOGljR0pxMERjYkFyRVd2eVAxUTE4WF91YkRybFdMVElxcjVxdUJ4dm9NNjFNdTFPbkdwLWViaEdDZTZIaWZPSVVEem9rTmo2YUtIS2dUR3hkaDFOeHJsWEQySVZWQmZqN2VvNHRwQk42TVBVaGt4UEpFalBJcm9TdXVMV3oxbGJySUY3QnM0UWt3M2ItWEZZRzg1THJ5dw?oc=5",
-          "at": "2026-12-17T19:28:09.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors forward Kawhi Leonard undergoes arthroscopic surgery on knee - CTV News",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPOUN4NVprYWNWdDEtT0p0QUtPQ1hOMXBITTljMlVsb2Fva3I0N215TWpNc0hBYi1VTDJHSzMtNngxWnpIak5lMUFZREdfdjU1NU5EZll5d1BKNmp2TWhyTFZqWW1vZ3U3Wms2dGxyMXZHLWtZRnJSUW1vSkUxdHV6dE5mTWlSaWlDcHVmQVV4NGgzRmd6RnJ5endVNEl3a09jWm4zb1lMWUV2YmlQT0tHVnltc1M2U0NPX2pJTzFDVUc1Z1RQbWc?oc=5",
-          "at": "2026-12-17T19:28:09.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors forward Kawhi Leonard undergoes arthroscopic surgery on knee - CTV News",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQYzczd3JNb24ySkJ5OFhnbV9jbGQtOUpCbU00Mm9wVjN0MTl4ajdLT0RUc0xQOHlZSmE1T01jbDVtcFM3THpkWDBvUnpTRTY5YzhrZ0FrOHRhMjIzVDBSSmtLVXRNdDBaYVBSUlZSTi1XdDBJVjdNdm5aR3RjcmZaaU85aFptQnoyZXJ2Y3FIUURBUWFMRDhqTVAtTWtueEdfTG84dllseWVKb3k2bE9SSkptVEJEZw?oc=5",
-          "at": "2026-12-17T19:28:09.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors’ Kawhi Leonard undergoes knee surgery - The Globe and Mail",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOekpFaG15YTl4OW5SOXp1QTNMYjlCeGxtQllGYmhkNDRlQUxFdzZGVkl2VWVjMU1zN2hwclljcWJlLXI2cXdqMnl1YzhYLWVQSWE2TlZmS0VZakdoMXQteFBCSWlKVllpdzJQWVhyaksybmthaThxczNZYnRUMEVCd3dnNkpQZmxUNWI0N093UGZXbmVRczdQNGxITjR2Y01KRUxnbFZB?oc=5",
-          "at": "2026-12-17T19:28:46.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors superstar Kawhi Leonard undergoes knee surgery - Toronto Star",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZVI1TkxpVUN2cjFWTEhpLWFCNkdXMmFZTUQwQmlXMllGdTBrZXVGVGdQY3lmWmlINnc4UEJmVHFBNE15cHhBaXRGTU5EY1A3ZUFvQXF6Q0dSMWtaTDY2ZVk2ZndTcEt1WXlDaENoSVdDLWtaZmRRVGRHTGFDYk5zSDByODRGaURpTlMzWDlqVFh5dXFGcFR1b3VLZml4Y2JXUFJZSkJlX1BFNlZPdVRkREZaQi1UWjExRHVuWER5ZllPZGoxZmJMeWZ4d1Q3TVhwLUlXTFk2cl9wSTA?oc=5",
-          "at": "2026-12-17T19:30:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Kawhi Leonard undergoes knee surgery, timetable revealed as misery continues after leaving Clippers - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOdkJqS185U25BNUwxVWt1MUhTZmZwYlNhVnp6LXdnd3lUZkY2S25JY2ZFQjY4SGhqYnBJNHJUdXcyYi1UejAtVWVLbWlaY1BmYTdUZmUzYW1OLTVON1pMX0JxQ3ViNXRkZ2p1OXcxbENlTW5reG1UejRXa2NTSUctRngwcVZVVi05Q1QtdE43R2JiajlVRlE?oc=5",
-          "at": "2026-12-17T19:36:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors’ Kawhi Leonard undergoes knee surgery, out at least two months - CityNews Toronto",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMmYzcjliaVlxVmV2aGk5OGFlaTFHWTBxYVp6R3h0cUdBNDlOU2NpUjkzQzF5YWRVeG9GZEs4QWVPcnF6c1ZOVWVZUEFSZ2JXSjJEdjB1b0xWbmZpd09URlR3VDcwXzBiOHhtQmlTd2JkSm9PTjhtVEI2UVMwZ1V5X1E1cGlfRVVrLUQ1R2ppaDZobkRiVXZGcDNwZ21QLTF0M253ajJmTko2emty?oc=5",
-          "at": "2026-12-17T19:38:00.000Z"
+          "title": "Patriots rookie Behren Morton will be ready to start ‘if moment presents itself’ - Boston Herald",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPWlN0eUtITFhURGFqWlBIM3ZpYWdCR2tFMVJsYW5RR0pRbXI4bnBOR0pCazloOEFyMW1yb1U5SWFGRVJfV1hDTHlGbS11MndUZV9TNFdvNFAyaVotSnFOaDhDZU41dFNUUzZJSFYyWTRpaHdFQWhPOWMzRlM4dl9pWWZBTEZzY3g2RGNSWlpXZFhiZXZuTzdQSXd0aEdHYXZ6T3dFSFlId3JOQVBYM3Rfem9LdU05TFNXcWo0?oc=5",
+          "at": "2026-12-17T19:54:23.000Z"
         }
       ],
       "searchHints": [
-        "Kawhi Leonard press conference",
-        "Kawhi Leonard injury",
-        "Kawhi Leonard locker room"
+        "New England Patriots press conference",
+        "New England Patriots benched",
+        "New England Patriots locker room"
       ]
     }
   ]
