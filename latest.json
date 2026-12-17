@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-17T05:11:05.241Z",
+  "ranAt": "2026-12-17T05:40:54.335Z",
   "dryRun": false,
-  "itemCount": 604,
+  "itemCount": 592,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "lane-kiffin|trade|2026-12-17",
-      "firedAt": "2026-12-17T05:11:05.241Z",
+      "id": "luka-doncic|injury|2026-12-17",
+      "firedAt": "2026-12-17T05:40:54.335Z",
       "update": false,
       "entity": {
-        "name": "Lane Kiffin",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "LSU",
-        "teamId": 99
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
       },
-      "event": "trade",
-      "headline": "LSU’s Lane Kiffin finalize deal with ex-Giants coach to become new OC - Yahoo Sports",
+      "event": "injury",
+      "headline": "Lakers’ Luka Doncic, Bronny James land on injury report for Timberwolves clash - ClutchPoints",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-17T04:49:00.000Z",
+      "firstSeenAt": "2026-12-17T05:25:59.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "LSU’s Lane Kiffin finalize deal with ex-Giants coach to become new OC - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOQVBnQmRRbDRFNmNBNVpwVWNYdG1UUW1MblNXSEx0Z2xDR2VqSGhYazdwZml6MllfRWR0UWZCUkl3VVBuR3lDZmJhTEp1Si1UbURJNkdLNXExVWRYbTZ3RlNpdFU3RXJkTjJVaHM3dGtobUR1VmFaa05pTkxRRkdkeGpfdmp6ZFZvOVJOWU5BT1dOdkhEWjh4NWhCSQ?oc=5",
-          "at": "2026-12-17T04:49:00.000Z"
+          "title": "Lakers’ Luka Doncic, Bronny James land on injury report for Timberwolves clash - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNeGk1VlY2TXNkRVRjU1E1cFAwTmp5eVk0U3poZlpPdUQyRnhHNWI2NHhNT01FTE83eGNWS3ZVcjhMaUZoaEc1dnJxc21pVS1RV1hSZ0lCOW5Ka25pNG1hbWltQk8zclVLWUpVWjhUeGdMYjlyaVNuTFBRNFJNQ0RTbk11bERiQjVvWkZBMlU2dEJIYXIzV2dFM3pjd2t2cENZbFhsWXRMaUM3OGg1eTY3bW1udXpTRHhpVXNSMmU1NnBVekhKN1lnNQ?oc=5",
+          "at": "2026-12-17T05:25:59.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "LSU’s Lane Kiffin finalize deal with ex-Giants coach to become new OC",
-          "url": "https://sports.yahoo.com/college-football/articles/lsu-lane-kiffin-finalize-deal-044941396.html",
-          "at": "2026-12-17T04:49:41.000Z"
+          "family": "espn",
+          "title": "Lakers hold off Timberwolves 121-118 with Luka Doncic's 42 points and tough late defense",
+          "url": "http://www.espn.com/nba/recap?gameId=401910129",
+          "at": "2026-12-17T05:33:32.000Z"
         }
       ],
       "searchHints": [
-        "Lane Kiffin press conference",
-        "Lane Kiffin trade",
-        "Lane Kiffin locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
