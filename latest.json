@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-16T22:50:53.894Z",
+  "ranAt": "2026-12-17T01:50:54.931Z",
   "dryRun": false,
-  "itemCount": 649,
+  "itemCount": 582,
   "watching": 65,
   "health": [
     {
@@ -175,89 +175,76 @@
   ],
   "candidates": [
     {
-      "id": "victor-wembanyama|injury|2026-12-16",
-      "firedAt": "2026-12-16T22:50:53.894Z",
+      "id": "tyrese-haliburton|injury|2026-12-16",
+      "firedAt": "2026-12-17T01:50:54.931Z",
       "update": false,
       "entity": {
-        "name": "Victor Wembanyama",
+        "name": "Tyrese Haliburton",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "spurs injury report",
-      "sourceFamilies": [
-        "google_news",
-        "trends"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T22:30:00.000Z",
-      "score": 30,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "trends",
-          "title": "spurs injury report",
-          "url": "https://www.expressnews.com/sports/spurs/article/spurs-lengthy-injury-report-wednesday-includes-22584212.php",
-          "at": "2026-12-16T22:30:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Spurs Injury Report: Victor Wembanyama not listed as questionable in Cleveland - شبكة تواصل الإخبارية",
-          "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAzcDZza0xWQTdEdVNNUGVfR3d0N1Y4NEZ3aUkwdXp4VjVDYUh0SXlDRmNGelFBWThJcGNPWTZEYnpIeTMxeV9JeTNnWGVjblZKQVlR?oc=5",
-          "at": "2026-12-16T22:48:06.000Z"
-        }
-      ],
-      "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama injury",
-        "Victor Wembanyama locker room"
-      ]
-    },
-    {
-      "id": "kansas-city-chiefs|benched|2026-12-16",
-      "firedAt": "2026-12-16T22:50:53.894Z",
-      "update": false,
-      "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "KC",
-        "teamId": null
-      },
-      "event": "benched",
-      "headline": "With Drake Maye watching from the Patriots sideline, Tommy DeVito set to start against Chiefs - The Boston Globe",
+      "headline": "Stephen Curry to miss Warriors' game in Indiana with elbow injury, but Tyrese Haliburton will play - Greenwich Time",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 7,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-16T22:26:52.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-17T01:24:24.000Z",
+      "score": 27,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "With Drake Maye watching from the Patriots sideline, Tommy DeVito set to start against Chiefs - The Boston Globe",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxOWUE1a0NmNjlVRmM4ZVo0UFJRU21HNWJvMzNpeWJBZVZONHYwZERJWkdma3V5RTBqcXhJVk43czBWWEhIcEVTSW56Xzd6c1dBS0RRUTNwYWc5MXprVmRVQ2JNVFROeWk2eXpPSmRCek5vQ25yVTRGTjVidUZQUTgxTk1xTUhxQQ?oc=5",
-          "at": "2026-12-16T22:26:52.000Z"
+          "title": "Stephen Curry to miss Warriors' game in Indiana with elbow injury, but Tyrese Haliburton will play - Greenwich Time",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWlJiWnUyOHhvdkh3SGtiQjk2SUVTQnV5RWhSd3hCUUppY0UzUWJzNVRXRDFCdHhXSF9tNi1taTBlZ1pRUlFWRE41dXBZRmU5cERiV3RZSG5MaHAyaXNjQU93YW8zcXlNeXBlOWhiVDBhS2NhV2tqS3BWLWlvTEtUYk9UNG5oN1JWVnNhN21RdE1rVENsZGI4UG9xMmpSZEJKbHZqdTY4MA?oc=5",
+          "at": "2026-12-17T01:24:24.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Pacers star Tyrese Haliburton suddenly leaves game vs. Warriors early with left leg injury - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQR2RTNnNRZlBwMmJqSk9SSUo1eFJQTm9wRFZlRXBOSi1VbW50dlVzcU5qdHpmOFQ4WnpqZWM4WkZSRklFODhaRHUxN01HMElGcnJCQzR6ZWkzMG81LWduSl9xQnoyZzNwbFV0ZUpfT0J5dDY5RWNUZ1NmRmYzNHd3RFZZV1MxOTFyb0NIeGwzWkUyYVh4NEZLcy1VRE1iVlNqMm14eHkxcUY3VHRXSVhsd3F2NW1lU09fSV9HUVNEQVhCS2JWcm1kT3NWanFhTHkwYl9MOU1Gc1dRNDVCeG4xeWxpbkJsUzdiUmVF?oc=5",
+          "at": "2026-12-17T01:42:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Justin Tucker signs with Chiefs 53-man roster, joining Harrison Butker",
-          "url": "https://sports.yahoo.com/nfl/articles/justin-tucker-signs-chiefs-53-223140079.html",
-          "at": "2026-12-16T22:31:40.000Z"
+          "title": "Pacers star Tyrese Haliburton suddenly leaves game vs. Warriors early with left leg injury",
+          "url": "https://sports.yahoo.com/nba/breaking-news/article/pacers-star-tyrese-haliburton-suddenly-leaves-game-vs-warriors-early-with-left-leg-injury-014222803.html",
+          "at": "2026-12-17T01:42:22.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Tyrese Haliburton Injury: Won't return to Wednesday's game - RotoWire",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNeHhJaXExUXJ1aGVRWGs2X0tmUTR3Wk9TM2ZNS3F4U3JZNW9iRmJVS243Y1BGQUNyRmtLeHpUTE1saVZuU3hQamdpemRxUE9weUNwekhONmM1d0NrMFdaUjAzaUc2TUtmOVc5dFQ1WUlJZWFNc0RFaUo5cWNRUEp4MnNtQ0VGSWlJcFRuSUFmNHowV0FtYWpGZ19xTUloWUtTUU9Fb2RqcFNGME4y?oc=5",
+          "at": "2026-12-17T01:43:02.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "What happened to Tyrese Haliburton? Live injury updates for Warriors vs. Pacers on Wednesday 12/16/26 - DraftKings Network",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOVk5PcHBPTm16MWx0aG1ta2xtczJwbXhobWdYMnhlQmJna0JSZW5Sa2VTcjRBanIySEhfZk1tMEFPZ1VZdzFKdFYtZnFSTG82MDlIRWtYU1F2REotYkNPRThUb0ZFamRpclA0SWxOSXN1SklZTXVYZTBrY3lyZmlGdXVkTUUwN0pxTzhmcmw4VmpTWC1XV0stZ1FNNlF1MDE2VFBKeFNVMDV6VXI3NmV6NVMwOVVCMW1YVnN4ekJVSEJDVzctdnFFVTBqRThlSVRLUzlzQ1V4Zk5ZMjFq?oc=5",
+          "at": "2026-12-17T01:46:28.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Tyrese Haliburton Injured, Latest Updates on Pacers Star After Being Ruled Out vs. Warriors - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPcXJpcVE2NlozRUNEa0ZwRGJwYTVxNy1kYmlKekY1SXhicno4QVVuOEFtR2pISTJDU3o5T3hZLUFtRFZrTWszMXZHcUY4V2t6bWFnUVhqMGxqdXlXaGdkbkQ2ZmpjTzJLaElvSE5zTjZxUXdRNHVlOTl1QUdCaW1WSGwxVDM3OFhEMG5KVFg1UGp4SmIxUU1ieEdBbGJkWmotUnBlNVhYR0txNDdSRVdMdjdfTVVqRmQ5bjVxUThzVTlxZzlWWTc1OG5FVQ?oc=5",
+          "at": "2026-12-17T01:47:21.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Will Tyrese Haliburton bets be refunded after injury during Warriors vs. Pacers on Wednesday, 12/16/26? - DraftKings Network",
+          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNcnc4YjFuakJNS1RNN1pTT3dDaDNPZ2JsVmZYZmk5dllYVmNGc05URUJ4VmN4M2REMjA3aVZ3czRCNDl0ZUg1WWJfb0ZQU0hnZzNabzFVSVZYb2oteEl2dGs5TUtIT2ptMU9QcUFHNTBRUl9nelZtNUxEMEZxNnhyYjBtYW5uM0gtSDUyZjhUWkRxZU56NXl2LUp1d1pvWTVYQndpaFRzdTRPeHhKU3ZrTGVKU3A4OUFWYWpCeDdaUVNUdFM3d0RBWUItcDhxS2RfdUxfRkJxdG9NNUY2R3c?oc=5",
+          "at": "2026-12-17T01:49:16.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs benched",
-        "Kansas City Chiefs locker room"
+        "Tyrese Haliburton press conference",
+        "Tyrese Haliburton injury",
+        "Tyrese Haliburton locker room"
       ]
     }
   ]
