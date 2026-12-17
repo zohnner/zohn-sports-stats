@@ -1,0 +1,262 @@
+{
+ "facts": [
+  {
+   "key": "sf_record_w",
+   "value": 12,
+   "label": "SF record before the game, wins; also the 2004 Patriots' wins (12-1) entering Week 15",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_record_l",
+   "value": 1,
+   "label": "SF record before the game, losses; also the 2004 Patriots' losses (12-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_record_w",
+   "value": 2,
+   "label": "LAC record before the game, wins; also the 2004 Dolphins' wins (2-11) entering Week 15, and the 2 non-final-week exceptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_record_l",
+   "value": 11,
+   "label": "LAC record before the game, losses; also the 2004 Dolphins' losses (2-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "games_apart",
+   "value": 10,
+   "label": "derived: games apart in the standings, ((12-2)+(11-1))/2; also the threshold for the 10-or-more list",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "since_year",
+   "value": 1999,
+   "label": "First season in the nflverse schedules file",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2004",
+   "value": 2004,
+   "label": "Season of the only previous regular-season game between a 12-1 team and a 2-11 team, 1999-2026 (2004 Week 15, NE 28 at MIA 29, Monday 2004-12-20)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "prior_12_1_vs_2_11",
+   "value": 1,
+   "label": "derived: regular-season games 1999-2026 where one team entered 12-1 and the other 2-11 (records computed from games.csv in week order)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nth_12_1_vs_2_11",
+   "value": 2,
+   "label": "derived: tonight is the 2nd such game since 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mia_2004_pts",
+   "value": 29,
+   "label": "Dolphins points, 2004 Week 15 NE at MIA",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ne_2004_pts",
+   "value": 28,
+   "label": "Patriots points, 2004 Week 15 NE at MIA",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gap_games_prior",
+   "value": 20,
+   "label": "derived: regular-season games 1999-2026 (through Week 14 of 2026) between teams 10 or more games apart in the standings entering the game, games apart = ((W1-W2)+(L2-L1))/2; also the 2009 Buccaneers' 20 points",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gap_games_nth",
+   "value": 21,
+   "label": "derived: SF at LAC is the 21st such game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gap_better_won",
+   "value": 15,
+   "label": "derived: of the 20, games won by the team with the better record",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gap_worse_won",
+   "value": 5,
+   "label": "derived: of the 20, games won by the team with the worse record (2004 MIA over NE, 2005 GB over SEA, 2009 TB over NO, 2021 DET over GB, 2024 NE over BUF)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "gap_final_week",
+   "value": 3,
+   "label": "derived: of the 5, games played in the last week of that regular season (2005 Week 17 of 17, 2021 Week 18 of 18, 2024 Week 18 of 18)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2005",
+   "value": 2005,
+   "label": "Season of SEA (13-2) at GB (3-12), GB won 23-17 in Week 17",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2021",
+   "value": 2021,
+   "label": "Season of GB (13-3) at DET (2-13), DET won 37-30 in Week 18",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2024",
+   "value": 2024,
+   "label": "Season of BUF (13-3) at NE (3-13), NE won 23-16 in Week 18",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2009",
+   "value": 2009,
+   "label": "Season of TB (2-12) at NO (13-1), TB won 20-17 in overtime in Week 16",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "tb_2009_w",
+   "value": 2,
+   "label": "Buccaneers' wins entering 2009 Week 16 (2-12)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "tb_2009_l",
+   "value": 12,
+   "label": "Buccaneers' losses entering 2009 Week 16 (2-12)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "no_2009_w",
+   "value": 13,
+   "label": "Saints' wins entering 2009 Week 16 (13-1); also SF's games played through Week 14 of 2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "tb_2009_pts",
+   "value": 20,
+   "label": "Buccaneers points, 2009 Week 16 TB at NO (overtime)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "no_2009_pts",
+   "value": 17,
+   "label": "Saints points, 2009 Week 16 TB at NO (overtime)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "seasons_span",
+   "value": 26,
+   "label": "derived: seasons 1999-2024, the span covered by the 20 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf_totalPointsPerGame",
+   "value": 30.5,
+   "label": "SF points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_totalPointsPerGameAllowed",
+   "value": 19.8,
+   "label": "SF points allowed, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_rushingYardsPerGame",
+   "value": 136.8,
+   "label": "SF rushing yards, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_passingYardsPerGame",
+   "value": 259.9,
+   "label": "SF passing yards, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_totalPointsPerGame",
+   "value": 17.8,
+   "label": "LAC points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_totalPointsPerGameAllowed",
+   "value": 26.1,
+   "label": "LAC points allowed, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_rushingYardsPerGame",
+   "value": 119.2,
+   "label": "LAC rushing yards, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_passingYardsPerGame",
+   "value": 193.5,
+   "label": "LAC passing yards, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_road_w",
+   "value": 4,
+   "label": "SF road record before the game, wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_road_l",
+   "value": 1,
+   "label": "SF road record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_home_w",
+   "value": 0,
+   "label": "LAC home record before the game, wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_home_l",
+   "value": 6,
+   "label": "LAC home record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_espn_projection",
+   "value": 86,
+   "label": "SF win chance, ESPN Matchup Predictor",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_espn_projection",
+   "value": 13.9,
+   "label": "LAC win chance, ESPN Matchup Predictor",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "sf_best_record",
+   "value": 12,
+   "label": "SF's 12 wins are the most of the 32 teams entering Week 15 (no other team has more than 11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard"
+  },
+  {
+   "key": "sf_game_no",
+   "value": 14,
+   "label": "derived: SF at LAC is San Francisco's 14th regular-season game of 2026 (13 played, 12-1)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf_games_left_after",
+   "value": 3,
+   "label": "derived: SF regular-season games scheduled after this one (17-game season, 2026 Weeks 16-18)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}

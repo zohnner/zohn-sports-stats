@@ -1,0 +1,21 @@
+{
+  "story": "nfl/2026-12-17-49ers-12-1-at-chargers-2-11-first-since-2004",
+  "team": "SF",
+  "teamName": "San Francisco 49ers",
+  "name": "SF at LAC",
+  "caption": "The 12-1 San Francisco 49ers visit the 2-11 Los Angeles Chargers on Thursday night. The only other 12-1 vs 2-11 game since 1999 was in 2004, and the Dolphins beat the Patriots 29-28.",
+  "hashtags": ["#SanFrancisco49ers", "#LosAngelesChargers", "#ThursdayNightFootball", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "The NFL's best record visits one of its *worst* tonight." },
+    { "type": "stat", "kicker": "The only other time, 2004", "value": "29-28", "label": "the 2-11 Dolphins won" },
+    { "type": "text", "text": "Teams 10 or more games apart since 1999: the better team won 15 of 20." },
+    { "type": "matchup", "event": "401873124", "away": "SF", "home": "LAC", "kicker": "Thursday night in Los Angeles",
+      "records": { "away": "12-1", "home": "2-11" },
+      "splits": { "away": "4-1", "home": "0-6" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "30.5", "home": "17.8" },
+        { "stat": "totalPointsPerGameAllowed", "away": "19.8", "home": "26.1" }
+      ],
+      "predictor": { "away": "86", "home": "13.9" } }
+  ]
+}
