@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T21:00:59.520Z",
+  "ranAt": "2026-12-18T22:01:01.065Z",
   "dryRun": false,
-  "itemCount": 580,
+  "itemCount": 556,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -49,26 +49,26 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|injury|2026-12-18",
-      "firedAt": "2026-12-18T21:00:59.520Z",
+      "id": "new-england-patriots|injury|2026-12-18",
+      "firedAt": "2026-12-18T22:01:01.065Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
+        "name": "New England Patriots",
         "kind": "team",
         "sport": "nfl",
-        "team": "MIN",
+        "team": "NE",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Lions at Vikings injury report: Dec. 18 - Detroit Lions",
+      "headline": "Patriots vs. Chiefs Friday injury report: Nine project as limited, including Tommy DeVito - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T20:37:17.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "WEEK 15 PREDICTIONS: Bears-Bills, Bengals-Panthers, Lions-Vikings | Colin Cowherd: HERD Blazin’ 5",
-          "url": "https://www.youtube.com/watch?v=TfLcXsbYVNk",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-18T21:43:08.000Z",
+      "score": 17,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "WEEK 15 PREDICTIONS: Bears-Bills, Bengals-Panthers, Lions-Vikings | Colin Cowherd: HERD Blazin’ 5",
-          "url": "https://www.youtube.com/watch?v=TfLcXsbYVNk",
-          "at": "2026-12-18T20:37:17.000Z"
+          "family": "google_news",
+          "title": "Patriots vs. Chiefs Friday injury report: Nine project as limited, including Tommy DeVito - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPZkFWbm1oS3h5dFdRbVhSX0JJRU8yYV81VTRTYV82WVB3OFNyVWkwQmdPRGJJdHl4ZHE1bl9Cc2hjVFZDSTRnRXlPT2F2ajd2OUZRcVpUTGplaG9Qd01faGRRdnVTYVNrekNDN0xXM0U0TWg5WktoQjlWRUgtMTF4X3A5SjkxdmhVVFVOOTNR?oc=5",
+          "at": "2026-12-18T21:43:08.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Lions at Vikings injury report: Dec. 18 - Detroit Lions",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNzVYU2JudElqYjRudldUX2V1c3kwVEphQWlHc0lqRDVhNnd2UmdqWG9nVkpDRm1ZQVpFLVJwVnJka0VkOC1qTlltWG5va1BlQ1dZR2tkMEFoYkdLckhMNlBjN2tPbFN1c2N0R2tYYUd2VUlQQXVZb2FIUEoxNUZIM1ppZzlYajVMR1hneV84QXpMYl9QMk1SZzJ3?oc=5",
-          "at": "2026-12-18T20:46:48.000Z"
+          "family": "yahoo",
+          "title": "Patriots vs. Chiefs Friday injury report: Nine project as limited, including Tommy DeVito",
+          "url": "https://sports.yahoo.com/nfl/articles/patriots-vs-chiefs-friday-injury-214308668.html",
+          "at": "2026-12-18T21:43:08.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings injury",
-        "Minnesota Vikings locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
