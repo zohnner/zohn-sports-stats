@@ -41,6 +41,8 @@
 
 /* Conference seeding view */
 .nstd-conf-cols { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); }
+/* a grid item won't shrink below its table, so the table's own scroller never engages on a phone */
+.nstd-conf-cols > .nstd-conf { min-width: 0; }
 .nstd-tablewrap { overflow-x: auto; border: 1px solid var(--border-default); border-radius: var(--radius); }
 .nstd-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
 .nstd-table thead th { position: sticky; top: 0; background: var(--bg-surface); color: var(--text-muted); font-weight: 700; font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; padding: var(--space-2) var(--space-2); text-align: center; border-bottom: 1px solid var(--border-default); }
@@ -112,3 +114,24 @@
 .nstd-bkr-empty { font-size: var(--text-xs); color: var(--text-subtle); padding: var(--space-2); text-align: center; }
 .nstd-bkr-champtag { margin-top: var(--space-1); text-align: center; font-size: var(--text-2xs); font-weight: 800; color: var(--accent-light); letter-spacing: 0.03em; }
 @media (max-width: 768px) { .nstd-bkr-col { min-width: 108px; } }
+
+/* Playoff Odds view (js/nflOdds.js) */
+.nodds-wrap { min-height: 640px; }
+.nodds-note { margin-top: var(--space-4); font-size: var(--text-xs); line-height: 1.5; color: var(--text-muted); max-width: 72ch; }
+.nodds-note .ss-fresh { margin-left: 0.4em; }
+.nodds-table td.nodds-col { width: 6.5rem; }
+.nodds-pct { display: inline-block; min-width: 3.4rem; padding: var(--space-0-5) var(--space-1); border-radius: var(--radius); font-weight: 700; color: var(--text-primary); background: linear-gradient(90deg, var(--color-win-subtle) var(--p), transparent var(--p)); }
+.nodds-tag { display: inline-block; min-width: 3.4rem; padding: var(--space-0-5) var(--space-1); border-radius: var(--radius); font-size: var(--text-2xs); font-weight: 700; letter-spacing: var(--tracking-label); text-transform: uppercase; }
+.nodds-tag--in { background: var(--color-win-subtle); color: var(--color-win); border: 1px solid var(--color-win-border); }
+.nodds-tag--out { color: var(--text-subtle); border: 1px solid var(--border-subtle); }
+
+.nodds-stakes { margin-bottom: var(--space-6); }
+.nodds-stakes__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--space-4); }
+.nodds-stake { background: var(--bg-card); border: 1px solid var(--border-default); border-radius: var(--radius); overflow: hidden; }
+.nodds-stake__head { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-3); background: var(--bg-raised); border-bottom: 1px solid var(--border-default); font-weight: 700; font-size: var(--text-sm); color: var(--text-primary); }
+.nodds-stake__head img, .nodds-stake__table img { width: 18px; height: 18px; object-fit: contain; }
+.nodds-stake__table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); }
+.nodds-stake__table th { color: var(--text-muted); font-weight: 700; font-size: var(--text-2xs); letter-spacing: var(--tracking-label); text-transform: uppercase; padding: var(--space-2); text-align: center; }
+.nodds-stake__table th:first-child { text-align: left; padding-left: var(--space-3); }
+.nodds-stake__table td { padding: var(--space-1) var(--space-2); text-align: center; font-variant-numeric: tabular-nums; color: var(--text-secondary); border-top: 1px solid var(--border-subtle); }
+.nodds-stake__table td.nstd-teamcell { display: flex; align-items: center; gap: var(--space-2); padding-left: var(--space-3); font-weight: 700; color: var(--text-primary); text-align: left; }
