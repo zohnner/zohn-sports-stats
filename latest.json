@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T18:20:58.002Z",
+  "ranAt": "2026-12-18T18:50:57.060Z",
   "dryRun": false,
-  "itemCount": 582,
+  "itemCount": 626,
   "watching": 65,
   "health": [
     {
@@ -19,20 +19,20 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,52 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|injury|2026-12-18",
-      "firedAt": "2026-12-18T18:20:58.002Z",
+      "id": "lane-kiffin|remarks|2026-12-18",
+      "firedAt": "2026-12-18T18:50:57.060Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DET",
-        "teamId": null
+        "name": "Lane Kiffin",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "LSU",
+        "teamId": 99
       },
-      "event": "injury",
-      "headline": "Dan Campbell delivers good, bad news about Detroit Lions RBs",
+      "event": "remarks",
+      "headline": "What Ohio State football’s Ryan Day said about stealing DC from LSU’s Lane Kiffin",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T17:53:00.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-18T18:22:49.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Lions' Campbell says RB Jahmyr Gibbs should return vs. Vikings - Sportsnet.ca",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLWtQcWJmMjBQNU01YjlGczhQdmo4TUxjMFRWWWNkbHV2b2ZOV1l6OHkwekhoR1g3VE9zVGVyVXZzLWlCNHh5bVhCZENqMGRLTWRleUgxZlNTSGNKQUtEcUx6ZlJiRkpKUGg0Vm5tUlI3V3JlMTJJQzlwQ2o5LXJubFNReDl0ZXVTNkMwcXNOU3puWVFjV0pKc1NDSU4weVE?oc=5",
-          "at": "2026-12-18T17:53:00.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Dan Campbell delivers good, bad news about Detroit Lions RBs",
-          "url": "https://sports.yahoo.com/nfl/articles/dan-campbell-delivers-good-bad-180426671.html",
-          "at": "2026-12-18T18:04:26.000Z"
+          "title": "What Ohio State football’s Ryan Day said about stealing DC from LSU’s Lane Kiffin",
+          "url": "https://sports.yahoo.com/college-football/articles/ohio-state-football-ryan-day-182249620.html",
+          "at": "2026-12-18T18:22:49.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lions' Dan Campbell provides hopeful Jahmyr Gibbs, concerning Isiah Pacheco injury updates - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFZUZDhKU1ZxLUI0TWdJUFAzaWJyX0pPQUlQWVJVVHBGUEx2SWlxTENaMk1LcEZOYUttSmlrQzZyZzJ0ZEh2d1dtRUI0RUoxT3NHYkY0Unl4T1psZU44SUc2VGpvMW5NZjlrMUUwNUpfdFlkUHpnSVNQLXI5NDAyNXBHNFJoOVQzNlBvUHpxc2tEMzlZck03Z3BUeU14aXlvR3BSTXpuVFpLb281cFpxdzZaaUZ1NmdoU3J2Uzc4VHFlS21peXpRbjAyYzNfNzBqdmc?oc=5",
-          "at": "2026-12-18T18:05:28.000Z"
+          "title": "What Ohio State football’s Ryan Day said about stealing DC from LSU’s Lane Kiffin - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWFltRVZkNEctbVpxbFZPRVdqZFY1VlpQU29qRjQ3c3F6WGJ3S1R1eUJHT1d6dzRhaUN5N3VDT2FIMHEwdng2eDQwMEd1SjBGY0Z5TWpHWlZSTnpFQy1zeVRBdW9fUkt3amZ1c25MZTdDVnhwZ0p2dWp6QzJIdHg4TXRyNnhfdTJTQkU2Z1ZjYWxMTm5uVmluYjBB?oc=5",
+          "at": "2026-12-18T18:22:49.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions injury",
-        "Detroit Lions locker room"
+        "Lane Kiffin press conference",
+        "Lane Kiffin remarks",
+        "Lane Kiffin locker room"
+      ]
+    },
+    {
+      "id": "ryan-day|remarks|2026-12-18",
+      "firedAt": "2026-12-18T18:50:57.060Z",
+      "update": false,
+      "entity": {
+        "name": "Ryan Day",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "OSU",
+        "teamId": 194
+      },
+      "event": "remarks",
+      "headline": "What Ohio State football’s Ryan Day said about stealing DC from LSU’s Lane Kiffin",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-18T18:22:49.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "What Ohio State football’s Ryan Day said about stealing DC from LSU’s Lane Kiffin",
+          "url": "https://sports.yahoo.com/college-football/articles/ohio-state-football-ryan-day-182249620.html",
+          "at": "2026-12-18T18:22:49.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "What Ohio State football’s Ryan Day said about stealing DC from LSU’s Lane Kiffin - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPWFltRVZkNEctbVpxbFZPRVdqZFY1VlpQU29qRjQ3c3F6WGJ3S1R1eUJHT1d6dzRhaUN5N3VDT2FIMHEwdng2eDQwMEd1SjBGY0Z5TWpHWlZSTnpFQy1zeVRBdW9fUkt3amZ1c25MZTdDVnhwZ0p2dWp6QzJIdHg4TXRyNnhfdTJTQkU2Z1ZjYWxMTm5uVmluYjBB?oc=5",
+          "at": "2026-12-18T18:22:49.000Z"
+        }
+      ],
+      "searchHints": [
+        "Ryan Day press conference",
+        "Ryan Day remarks",
+        "Ryan Day locker room"
       ]
     }
   ]
