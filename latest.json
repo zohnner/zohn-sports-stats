@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T17:01:00.010Z",
+  "ranAt": "2026-12-18T18:20:58.002Z",
   "dryRun": false,
-  "itemCount": 592,
+  "itemCount": 582,
   "watching": 65,
   "health": [
     {
@@ -13,26 +13,26 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -61,14 +61,14 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "san-francisco-49ers|benched|2026-12-18",
-      "firedAt": "2026-12-18T17:01:00.010Z",
+      "id": "detroit-lions|injury|2026-12-18",
+      "firedAt": "2026-12-18T18:20:58.002Z",
       "update": false,
       "entity": {
-        "name": "San Francisco 49ers",
+        "name": "Detroit Lions",
         "kind": "team",
         "sport": "nfl",
-        "team": "SF",
+        "team": "DET",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Fantasy football buzz: Counting on 49ers stars? Maybe they need to start losing.",
+      "event": "injury",
+      "headline": "Dan Campbell delivers good, bad news about Detroit Lions RBs",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T16:40:06.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-18T17:53:00.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Fantasy football buzz: Counting on 49ers stars? Maybe they need to start losing.",
-          "url": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
-          "at": "2026-12-18T16:40:06.000Z"
+          "family": "google_news",
+          "title": "Lions' Campbell says RB Jahmyr Gibbs should return vs. Vikings - Sportsnet.ca",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQLWtQcWJmMjBQNU01YjlGczhQdmo4TUxjMFRWWWNkbHV2b2ZOV1l6OHkwekhoR1g3VE9zVGVyVXZzLWlCNHh5bVhCZENqMGRLTWRleUgxZlNTSGNKQUtEcUx6ZlJiRkpKUGg0Vm5tUlI3V3JlMTJJQzlwQ2o5LXJubFNReDl0ZXVTNkMwcXNOU3puWVFjV0pKc1NDSU4weVE?oc=5",
+          "at": "2026-12-18T17:53:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Dan Campbell delivers good, bad news about Detroit Lions RBs",
+          "url": "https://sports.yahoo.com/nfl/articles/dan-campbell-delivers-good-bad-180426671.html",
+          "at": "2026-12-18T18:04:26.000Z"
         },
         {
           "family": "google_news",
-          "title": "Mike Evans, Deebo Samuel Exit 49ers' Win Over Chargers With Injuries - RealGM",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMVZQRUJnYThPWHdHVC0yejB6My1Cd0VVU1RKdWhCVy10Nm1KcUt0S1BxdzVXeTFTektOa09vbUhoVEN0ckhKRVEyczRfc2dqNC1BY0FUbnMxUTRseXEyMVhIaVYyb1dJZXBsRG5Ub04zMlpyY1lXLUxHS0N5ZEIwY2pqRGVGeUFVME5ub3BOVGxEcENKdV9ENmFqVlc2bDRqTzJGUGk1OTVYMGM0?oc=5",
-          "at": "2026-12-18T16:47:06.000Z"
+          "title": "Lions' Dan Campbell provides hopeful Jahmyr Gibbs, concerning Isiah Pacheco injury updates - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNbFZUZDhKU1ZxLUI0TWdJUFAzaWJyX0pPQUlQWVJVVHBGUEx2SWlxTENaMk1LcEZOYUttSmlrQzZyZzJ0ZEh2d1dtRUI0RUoxT3NHYkY0Unl4T1psZU44SUc2VGpvMW5NZjlrMUUwNUpfdFlkUHpnSVNQLXI5NDAyNXBHNFJoOVQzNlBvUHpxc2tEMzlZck03Z3BUeU14aXlvR3BSTXpuVFpLb281cFpxdzZaaUZ1NmdoU3J2Uzc4VHFlS21peXpRbjAyYzNfNzBqdmc?oc=5",
+          "at": "2026-12-18T18:05:28.000Z"
         }
       ],
       "searchHints": [
-        "San Francisco 49ers press conference",
-        "San Francisco 49ers benched",
-        "San Francisco 49ers locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions injury",
+        "Detroit Lions locker room"
       ]
     }
   ]
