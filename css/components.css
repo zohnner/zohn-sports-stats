@@ -2129,6 +2129,15 @@
 .nst-table tbody tr[data-go]:hover .nst-name { background: linear-gradient(var(--bg-card-hover), var(--bg-card-hover)), var(--bg-surface); }
 .nst-table tbody tr[data-go]:hover .nst-pn { color: var(--accent); }
 .nst-table td.nst-sorted { font-weight: 800; color: var(--text-primary); }
+/* Compact density on wide screens: name and team on one line, smaller
+   headshot, so a screen holds about half again as many rows. Phones keep the
+   two-line name, since the pinned column is narrow there. */
+@media (min-width: 641px) {
+    .nst-table tbody td { padding-top: var(--space-1); padding-bottom: var(--space-1); }
+    .nst-table .nst-name { max-width: 260px; }
+    .nst-pl img { width: 22px; height: 22px; }
+    .nst-pt { flex-direction: row; align-items: baseline; gap: var(--space-2); }
+}
 .nst-hi2 { background: color-mix(in srgb, var(--color-win) 22%, transparent); }
 .nst-hi1 { background: color-mix(in srgb, var(--color-win) 10%, transparent); }
 .nst-lo1 { background: color-mix(in srgb, var(--color-loss) 12%, transparent); }

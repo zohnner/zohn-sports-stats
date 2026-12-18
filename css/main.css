@@ -2233,11 +2233,13 @@ a.hgc-name:hover { text-decoration: underline; }
     /* Fixed white chip, not a theme token -- team logos (esp. NCAAF's, many
        with black linework/lettering) are drawn for a white card and vanish
        against --bg-card's near-black dark-mode value otherwise. No-op in
-       light mode, where --bg-card is already white. */
+       light mode, where --bg-card is already white, so a hairline ring keeps
+       the chip visible there (DESIGN.md: logos are never naked). */
     background: #fff;
     border-radius: 50%;
     padding: var(--space-1);
     box-sizing: border-box;
+    box-shadow: 0 0 0 1px var(--border-default);
 }
 .hero-row-abbr {
     flex: 1;

@@ -1375,7 +1375,7 @@ function displayNFLStats() {
             <thead><tr><th class="nst-rk" scope="col">#</th><th class="nst-name" scope="col">Player</th>${cols.map(th).join('')}</tr></thead>
             <tbody id="nstBody"></tbody>
         </table></div>
-        <p class="nst-foot">Source: ESPN, ${_nst.data.season} regular season. Green and red mark the top and bottom quarter among qualified players with ${T.MIN_GP}+ games.</p>
+        <p class="nst-foot">Source: ESPN, ${_nst.data.season} regular season. Green and red mark the top and bottom quarter among qualified players with ${T.MIN_GP}+ games, the same pool the leader cards rank.</p>
     </div>`;
     _nstRenderBody();
     _nstWire(grid);

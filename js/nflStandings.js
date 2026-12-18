@@ -146,7 +146,8 @@ async function loadNFLStandings() {
     document.getElementById('viewHeader')?.style.setProperty('display', 'block');
     if (window.setBreadcrumb) setBreadcrumb('nfl-standings', null);
     if (!_nstd.season) _nstd.season = _nstdSeasonDefault();
-    grid.innerHTML = `<div class="nstd-loading"><div class="skeleton-line" style="height:40px;width:55%;margin:3rem auto"></div><p style="text-align:center;color:var(--text-muted)">Loading ${_nstd.season} standings…</p></div>`;
+    const skelCard = `<div class="nstd-skel-card">${'<div class="skeleton-line"></div>'.repeat(5)}</div>`;
+    grid.innerHTML = `<div class="nstd-loading" aria-busy="true" aria-label="Loading ${_nstd.season} standings"><div class="nstd-skel-grid">${skelCard.repeat(4)}</div></div>`;
     try {
         if (!_nstd.bySeason[_nstd.season]) {
             _nstd.bySeason[_nstd.season] = await fetchNFLStandings(_nstd.season);
