@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-18T06:50:56.971Z",
+  "ranAt": "2026-12-18T11:31:01.093Z",
   "dryRun": false,
-  "itemCount": 508,
+  "itemCount": 553,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -37,14 +37,14 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -151,42 +151,42 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "los-angeles-chargers|injury|2026-12-18",
-      "firedAt": "2026-12-18T06:50:56.971Z",
+      "id": "san-francisco-49ers|remarks|2026-12-18",
+      "firedAt": "2026-12-18T11:31:01.093Z",
       "update": false,
       "entity": {
-        "name": "Los Angeles Chargers",
+        "name": "San Francisco 49ers",
         "kind": "team",
         "sport": "nfl",
-        "team": "LAC",
+        "team": "SF",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Mike Evans injures Achilles in other leg during 49ers' 31-21 win over Chargers - New Haven Register",
+      "event": "remarks",
+      "headline": "What Chargers’ Quentin Johnston said about three brutal drops during 49ers game - ClutchPoints",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,33 +194,33 @@
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T06:35:54.000Z",
+      "firstSeenAt": "2026-12-18T11:03:45.000Z",
       "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Mike Evans injures Achilles in other leg during 49ers' 31-21 win over Chargers - New Haven Register",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNM2gxZjVsMmNWWUR5YlpXMGtMQ0dmV1ljUFBuZm9hNWZ0VUVmUzQ0NTNzOUM2RG9mOHRSR0duTTdmNXA2QTFxeldwTmlONk9aTWhUcVpRU2ttZTNaZGN2QVdKVVJncHdPZFl5Z3ZFalFzVmt3VzcwNXJiTThzOWVXeXliaFZWZEY3U2dEOXg0dVY4aU1meGtVekF4S3lIRjNnOUZSTQ?oc=5",
-          "at": "2026-12-18T06:35:54.000Z"
+          "title": "What Chargers’ Quentin Johnston said about three brutal drops during 49ers game - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPNW85bmVaaTdPTTdTQXoxR1NaOVlBMnNJVmZyRlVtQURNdlN4YWFvamZYSnBIbjRDem50eFBnWExDTGo0MjlwOFJuajBpNnVCYzhoNDZiMHRlVUdnSmVSbmxBYk0tZ2hjNVVqY3dBTVZwRzJJekRiLTdoclJrbFdiZU5OeUxqSWFmZGVPel9PRkJSZjJaMi02cVJHTFM4LVRHNEtrcTNPY01tVHVxcUNFWnd6SjI0bEt4UmNqTQ?oc=5",
+          "at": "2026-12-18T11:03:45.000Z"
         },
         {
           "family": "google_news",
-          "title": "‘If This Was (Patrick) Mahomes, The Guy Would’ve Been Ejected’ — NFL Fans Rip 49ers-Chargers Refs for ‘Egregious’ No-Call on Brock Purdy Hit - AOL.com",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9jeERPYUtNaGNMRV9mc0dPR1Z2ZURZWkJ3OXlvVVlQc2NOenR4aERZLUZkMXhZVTFxcENRNlhLM2lwQVNxZk5IQkM2WHVzODJ3R3VFN3Jaci03Uy15WkcwVENubXQ2bkUxV19OWElKTTVfV1ZybElWczkxNlVxYWM?oc=5",
-          "at": "2026-12-18T06:37:00.000Z"
+          "title": "“Quentin Johnston Should Never Play Another Down for Chargers,” “Cut Him”: NFL Fans React As Wide Receiver Makes Costly Mistake vs. 49ers - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNYkZLdF92a2pwRHd0UHM2SVc0T1czZXVxZDJ2aXkxVWhiaTRtNktqQWY1cGtHcmF0WW53RkNNaEFVcDlSREttektaVnhhWTBRV1hzYkxBNzhwRmlBMzlJNkdkX0dBMURVV2F1TnJhUHFCekdNZkRCaktHQ2V1bklhWWYyNjlCTjJYSTdXNlJ3ZDUxdw?oc=5",
+          "at": "2026-12-18T11:10:30.000Z"
         },
         {
           "family": "espn",
-          "title": "Niners lose Mike Evans to new Achilles injury, Deebo Samuel to shoulder issue",
-          "url": "https://www.espn.com/nfl/story/_/id/50816194/niners-lose-mike-evans-deebo-samuel-injuries-vs-chargers",
-          "at": "2026-12-18T06:47:06.000Z"
+          "title": "2027 NFL offseason: 10 players who could be surprise cuts, trade candidates",
+          "url": "https://www.espn.com/nfl/story/_/id/50809766/2027-offseason-surprise-cuts-trades-cap-move-graziano",
+          "at": "2026-12-18T11:29:04.000Z"
         }
       ],
       "searchHints": [
-        "Los Angeles Chargers press conference",
-        "Los Angeles Chargers injury",
-        "Los Angeles Chargers locker room"
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers remarks",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
