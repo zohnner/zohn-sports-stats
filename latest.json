@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T16:41:19.817Z",
+  "ranAt": "2026-12-18T17:01:00.010Z",
   "dryRun": false,
-  "itemCount": 647,
+  "itemCount": 592,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "san-francisco-49ers|fired|2026-12-18",
-      "firedAt": "2026-12-18T16:41:19.817Z",
+      "id": "san-francisco-49ers|benched|2026-12-18",
+      "firedAt": "2026-12-18T17:01:00.010Z",
       "update": false,
       "entity": {
         "name": "San Francisco 49ers",
@@ -185,41 +185,35 @@
         "team": "SF",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "\"No wonder ESPN fired him,\" \"Cry more\": NFL fans rip 2x Super Bowl champion's \"ridiculous\" criticism of 49ers - Sportskeeda",
+      "event": "benched",
+      "headline": "Fantasy football buzz: Counting on 49ers stars? Maybe they need to start losing.",
       "sourceFamilies": [
         "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T16:15:35.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-18T16:40:06.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "49ers WRs Mike Evans, Deebo Samuel Sr. suffer injuries vs. Chargers - WSAU",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeFVHanlIaDBtUkdENUo0U0Z0eFhMQm5QMEFWdVluc1NubnlmcW4zSFVmLWJSX3JPUjBuS1hFNXZibTVBdXJQTHgtVlo0OWp4bDBDTjNQVzZJM2pNLW5LQkpwYkZUOGZyUlkwQnZBZ3pnT0dPVmlVaU5samVCbkwzVkNPWnRMbW1CS0gtMDU2dmplaGFvZkRWYQ?oc=5",
-          "at": "2026-12-18T16:15:35.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "\"No wonder ESPN fired him,\" \"Cry more\": NFL fans rip 2x Super Bowl champion's \"ridiculous\" criticism of 49ers - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZG4yV0ZPWUpXUl9vNnVBSWdZZVZtRUFLNjBVMnBxQXJQZDZuemZoTFNjZk4tZ0JPWDBBMGZ2MmRaN0VvWERYc0JWSmw0WllvNXFrMGw1VnZfVGg5TzBSd003aU9UUFpKNFY1SjgyV2p5U2NLVGNMZ0Q2cHhKdHYwNHo4TkZ4VHlfS1BTOGVWQXU3bnpKWjYteVhISE9WLURpSU90SXVuY0pxUV9wMnhUX1hvSWkxb2h4WGdLWXVJWDNJc01NbE1RcmFVXzIzTjFv?oc=5",
-          "at": "2026-12-18T16:16:00.000Z"
-        },
         {
           "family": "espn",
           "title": "Fantasy football buzz: Counting on 49ers stars? Maybe they need to start losing.",
           "url": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
           "at": "2026-12-18T16:40:06.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Mike Evans, Deebo Samuel Exit 49ers' Win Over Chargers With Injuries - RealGM",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNMVZQRUJnYThPWHdHVC0yejB6My1Cd0VVU1RKdWhCVy10Nm1KcUt0S1BxdzVXeTFTektOa09vbUhoVEN0ckhKRVEyczRfc2dqNC1BY0FUbnMxUTRseXEyMVhIaVYyb1dJZXBsRG5Ub04zMlpyY1lXLUxHS0N5ZEIwY2pqRGVGeUFVME5ub3BOVGxEcENKdV9ENmFqVlc2bDRqTzJGUGk1OTVYMGM0?oc=5",
+          "at": "2026-12-18T16:47:06.000Z"
         }
       ],
       "searchHints": [
         "San Francisco 49ers press conference",
-        "San Francisco 49ers fired",
+        "San Francisco 49ers benched",
         "San Francisco 49ers locker room"
       ]
     }
