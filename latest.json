@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T16:11:00.667Z",
+  "ranAt": "2026-12-18T16:41:19.817Z",
   "dryRun": false,
-  "itemCount": 660,
+  "itemCount": 647,
   "watching": 65,
   "health": [
     {
@@ -175,89 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "donovan-mitchell|fired|2026-12-18",
-      "firedAt": "2026-12-18T16:11:00.667Z",
+      "id": "san-francisco-49ers|fired|2026-12-18",
+      "firedAt": "2026-12-18T16:41:19.817Z",
       "update": false,
       "entity": {
-        "name": "Donovan Mitchell",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "San Francisco 49ers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "SF",
         "teamId": null
       },
       "event": "fired",
-      "headline": "NBA rumors: Joel Embiid dismisses trade rumblings; Cavs insist they won't move Donovan Mitchell, Evan Mobley - CBS Sports",
+      "headline": "\"No wonder ESPN fired him,\" \"Cry more\": NFL fans rip 2x Super Bowl champion's \"ridiculous\" criticism of 49ers - Sportskeeda",
       "sourceFamilies": [
-        "cbs",
+        "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T16:05:33.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-18T16:15:35.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "NBA rumors: Joel Embiid dismisses trade rumblings; Cavs insist they won't move Donovan Mitchell, Evan Mobley - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVDVGRHQ3WE1ocFhjQjRPZG1LRkV0bnI3bmp0VzZHb3NwcUo5R3BZWEVzb2lwTWxOdDZvX1V5VVZ1d0NIMUZhM1gxZjAwc1Q4RnpZRUJmSEJ2QW1RVmZBQmJlblhYMDBzV2xrb3Q3RmdjU0VRSVMyV0ZETlZCRm8zU0V4UWhOMURWeEMxWkJvVjVoV1RPWlFmYlpjMTZBc3RzblItVjVn?oc=5",
-          "at": "2026-12-18T16:05:33.000Z"
+          "title": "49ers WRs Mike Evans, Deebo Samuel Sr. suffer injuries vs. Chargers - WSAU",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPeFVHanlIaDBtUkdENUo0U0Z0eFhMQm5QMEFWdVluc1NubnlmcW4zSFVmLWJSX3JPUjBuS1hFNXZibTVBdXJQTHgtVlo0OWp4bDBDTjNQVzZJM2pNLW5LQkpwYkZUOGZyUlkwQnZBZ3pnT0dPVmlVaU5samVCbkwzVkNPWnRMbW1CS0gtMDU2dmplaGFvZkRWYQ?oc=5",
+          "at": "2026-12-18T16:15:35.000Z"
         },
-        {
-          "family": "cbs",
-          "title": "NBA rumors: Joel Embiid dismisses trade rumblings; Cavs insist they won't move Donovan Mitchell, Evan Mobley",
-          "url": "https://www.cbssports.com/nba/news/nba-rumors-joel-embiid-trade-cavaliers-donovan-mitchell-evan-mobley/",
-          "at": "2026-12-18T16:05:33.000Z"
-        }
-      ],
-      "searchHints": [
-        "Donovan Mitchell press conference",
-        "Donovan Mitchell fired",
-        "Donovan Mitchell locker room"
-      ]
-    },
-    {
-      "id": "evan-mobley|fired|2026-12-18",
-      "firedAt": "2026-12-18T16:11:00.667Z",
-      "update": false,
-      "entity": {
-        "name": "Evan Mobley",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "fired",
-      "headline": "NBA rumors: Joel Embiid dismisses trade rumblings; Cavs insist they won't move Donovan Mitchell, Evan Mobley - CBS Sports",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T16:05:33.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
         {
           "family": "google_news",
-          "title": "NBA rumors: Joel Embiid dismisses trade rumblings; Cavs insist they won't move Donovan Mitchell, Evan Mobley - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNVDVGRHQ3WE1ocFhjQjRPZG1LRkV0bnI3bmp0VzZHb3NwcUo5R3BZWEVzb2lwTWxOdDZvX1V5VVZ1d0NIMUZhM1gxZjAwc1Q4RnpZRUJmSEJ2QW1RVmZBQmJlblhYMDBzV2xrb3Q3RmdjU0VRSVMyV0ZETlZCRm8zU0V4UWhOMURWeEMxWkJvVjVoV1RPWlFmYlpjMTZBc3RzblItVjVn?oc=5",
-          "at": "2026-12-18T16:05:33.000Z"
+          "title": "\"No wonder ESPN fired him,\" \"Cry more\": NFL fans rip 2x Super Bowl champion's \"ridiculous\" criticism of 49ers - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxPZG4yV0ZPWUpXUl9vNnVBSWdZZVZtRUFLNjBVMnBxQXJQZDZuemZoTFNjZk4tZ0JPWDBBMGZ2MmRaN0VvWERYc0JWSmw0WllvNXFrMGw1VnZfVGg5TzBSd003aU9UUFpKNFY1SjgyV2p5U2NLVGNMZ0Q2cHhKdHYwNHo4TkZ4VHlfS1BTOGVWQXU3bnpKWjYteVhISE9WLURpSU90SXVuY0pxUV9wMnhUX1hvSWkxb2h4WGdLWXVJWDNJc01NbE1RcmFVXzIzTjFv?oc=5",
+          "at": "2026-12-18T16:16:00.000Z"
         },
         {
-          "family": "cbs",
-          "title": "NBA rumors: Joel Embiid dismisses trade rumblings; Cavs insist they won't move Donovan Mitchell, Evan Mobley",
-          "url": "https://www.cbssports.com/nba/news/nba-rumors-joel-embiid-trade-cavaliers-donovan-mitchell-evan-mobley/",
-          "at": "2026-12-18T16:05:33.000Z"
+          "family": "espn",
+          "title": "Fantasy football buzz: Counting on 49ers stars? Maybe they need to start losing.",
+          "url": "https://www.espn.com/fantasy/football/story/_/id/40699880/fantasy-football-injuries-position-battles-nfl-news-analysis",
+          "at": "2026-12-18T16:40:06.000Z"
         }
       ],
       "searchHints": [
-        "Evan Mobley press conference",
-        "Evan Mobley fired",
-        "Evan Mobley locker room"
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers fired",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
