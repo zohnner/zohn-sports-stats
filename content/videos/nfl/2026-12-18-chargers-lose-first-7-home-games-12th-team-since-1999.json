@@ -1,0 +1,17 @@
+{
+  "story": "nfl/2026-12-18-chargers-lose-first-7-home-games-12th-team-since-1999",
+  "team": "LAC",
+  "teamName": "Los Angeles Chargers",
+  "caption": "The Los Angeles Chargers are 0-7 at home after a 31-21 loss to the 49ers. Since 1999, none of the 11 teams that lost their first 7 home games won more than 1 at home that season.",
+  "hashtags": ["#LosAngelesChargers", "#SanFrancisco49ers", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "The Chargers have not won a single game at *home* this season." },
+    { "type": "stat", "kicker": "Chargers at SoFi Stadium", "value": "0-7", "label": "12th team since 1999" },
+    { "type": "bars", "title": "Chargers points allowed per game", "rows": [
+      { "label": "At home", "value": 30.3, "hi": true },
+      { "label": "Away", "value": 22.6 }
+    ] },
+    { "type": "text", "text": "The 11 teams before them won *1 home game* at most that season." },
+    { "type": "text", "text": "6 of them never won at home at all." }
+  ]
+}
