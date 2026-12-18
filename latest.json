@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T20:50:57.204Z",
+  "ranAt": "2026-12-18T21:00:59.520Z",
   "dryRun": false,
-  "itemCount": 606,
+  "itemCount": 580,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -61,14 +61,14 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|remarks|2026-12-18",
-      "firedAt": "2026-12-18T20:50:57.204Z",
+      "id": "minnesota-vikings|injury|2026-12-18",
+      "firedAt": "2026-12-18T21:00:59.520Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Minnesota Vikings",
+        "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "MIN",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "\"Absolute embarrassment,\" \"This guy is delusional\": NFL fans rip \"egomaniac\" Jerry Jones for defending Cowboys' Super Bowl drought - Sportskeeda",
+      "event": "injury",
+      "headline": "Lions at Vikings injury report: Dec. 18 - Detroit Lions",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,13 +194,13 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T20:30:17.000Z",
-      "score": 28,
+      "firstSeenAt": "2026-12-18T20:37:17.000Z",
+      "score": 23,
       "showUploads": [
         {
-          "show": "The Rich Eisen Show",
-          "title": "Cowboys Owner Jerry Jones Unwittingly Helped the Giants Reach Super Bowl XLII? | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=DWXlKKoGHxI",
+          "show": "The Herd with Colin Cowherd",
+          "title": "WEEK 15 PREDICTIONS: Bears-Bills, Bengals-Panthers, Lions-Vikings | Colin Cowherd: HERD Blazin’ 5",
+          "url": "https://www.youtube.com/watch?v=TfLcXsbYVNk",
           "fullShow": false,
           "namesEntity": true
         }
@@ -208,21 +208,21 @@
       "sources": [
         {
           "family": "shows",
-          "title": "Cowboys Owner Jerry Jones Unwittingly Helped the Giants Reach Super Bowl XLII? | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=DWXlKKoGHxI",
-          "at": "2026-12-18T20:30:17.000Z"
+          "title": "WEEK 15 PREDICTIONS: Bears-Bills, Bengals-Panthers, Lions-Vikings | Colin Cowherd: HERD Blazin’ 5",
+          "url": "https://www.youtube.com/watch?v=TfLcXsbYVNk",
+          "at": "2026-12-18T20:37:17.000Z"
         },
         {
           "family": "google_news",
-          "title": "\"Absolute embarrassment,\" \"This guy is delusional\": NFL fans rip \"egomaniac\" Jerry Jones for defending Cowboys' Super Bowl drought - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxNUFg5ZnQyaFEtaTU3czFPSkw5dzljTjd1bzA5MWs4WjhFYzVnczlRVmVKY01hWnhEM2RPRG1YVDdtRlRWX0JEUkZtZHBLdDhPdzY4RVhzY0FMZnBLQ1k2Rk53ZER6cWtCVy1ucnQ0bGlSUVhOcDY2VjFreFhqTnA0UW5yRi1oc1lHWUI4NVE5SXB0dlg4NWtUVU1JdDFXdG50WmhBcGZiNm9iTWZvbF92Mm02SkJUNTlnSHphVU5SOVJscE1obkY1b1ZUR20wcFRqQ1hEak1IN05LWTFYMlNUeWhsV1ZEdw?oc=5",
-          "at": "2026-12-18T20:46:00.000Z"
+          "title": "Lions at Vikings injury report: Dec. 18 - Detroit Lions",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQNzVYU2JudElqYjRudldUX2V1c3kwVEphQWlHc0lqRDVhNnd2UmdqWG9nVkpDRm1ZQVpFLVJwVnJka0VkOC1qTlltWG5va1BlQ1dZR2tkMEFoYkdLckhMNlBjN2tPbFN1c2N0R2tYYUd2VUlQQXVZb2FIUEoxNUZIM1ppZzlYajVMR1hneV84QXpMYl9QMk1SZzJ3?oc=5",
+          "at": "2026-12-18T20:46:48.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones remarks",
-        "Jerry Jones locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings injury",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
