@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-18T13:31:17.672Z",
+  "ranAt": "2026-12-18T14:01:21.354Z",
   "dryRun": false,
-  "itemCount": 579,
+  "itemCount": 563,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -19,32 +19,32 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "dak-prescott|trade|2026-12-18",
-      "firedAt": "2026-12-18T13:31:17.672Z",
+      "id": "kawhi-leonard|injury|2026-12-18",
+      "firedAt": "2026-12-18T14:01:21.354Z",
       "update": false,
       "entity": {
-        "name": "Dak Prescott",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Kawhi Leonard",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like - CBS Sports",
+      "event": "injury",
+      "headline": "College Football Playoff first-round picks; Thomas Castellanos cleared to play; Mike Evans injured",
       "sourceFamilies": [
         "cbs",
         "google_news"
@@ -194,33 +194,33 @@
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T13:11:22.000Z",
+      "firstSeenAt": "2026-12-18T13:46:43.000Z",
       "score": 23,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQSktYbVdsSzVWR2pLNllNVTBucjl0bWxSWmM1Q29rREdzbXYxLV9ZYWFrRWVSenluZExHUjZYYVhzMFF6SWJsMjNoUHFhVHlVbVZ1Zk54cnY1RU1fZmxpVTV2TVQ4ZUlvMzNVbVprYm13VkpabEc2M0M0LTR0WVFHWFlidG1mOUdab1BXVjV0M1VOUGRkaUNfaTZzei0zSTlnQk5JZDYwMlAtbDZ3eGlkYmwwVUZldw?oc=5",
-          "at": "2026-12-18T13:11:22.000Z"
-        },
-        {
           "family": "cbs",
-          "title": "Should Dak Prescott consider his future with the Cowboys? What potential trades, landing spots look like",
-          "url": "https://www.cbssports.com/nfl/news/should-dak-prescott-consider-future-with-cowboys-potential-trades-landing-spots/",
-          "at": "2026-12-18T13:11:22.000Z"
+          "title": "College Football Playoff first-round picks; Thomas Castellanos cleared to play; Mike Evans injured",
+          "url": "https://www.cbssports.com/college-football/news/college-football-playoff-picks-cfp-thomas-castellanos-texas-tech-49ers-chargers-tnf-mike-evans-injury/",
+          "at": "2026-12-18T13:46:43.000Z"
         },
         {
           "family": "google_news",
-          "title": "'None of that's even in my mind': Dak Prescott responds to question on if he would consider Cowboys exit - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxPcE0xcFNlZml1dzFmYlM0a2FSakRnUEJpTS1VYmRxazNZbmd6Nl9JSHl6dWNFLTRIaW12V052YzFyMm42MUFiZVl5ejQwcU9MaUdJWFY5NTdPVDZjODVCa01HbjBsQ29ITjR1eE5Jd0tVTldIaUJLbDRYMWlrbEp4ekU5MFhjWFY1QnAtVTlZNnZ6SU9WMGpFT1RqRVdwbTFvdXZvclhNVXBhSFdxUUo1OHE5YnVVRFJWLXRlV1pkUXJlazh4WVYxbV9qZVpYRm1NRjF4RXlCRW5HbC1MLUdLM1pNWU1tM09LUHlESWdZcw?oc=5",
-          "at": "2026-12-18T13:17:46.000Z"
+          "title": "NBA: Kawhi Leonard has left knee surgery, Raptors star out for two months - Sport News Africa",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUDlIaDZGVXlGTW1HN2tfemNmelBDTlNPNUhJZDFySHRoQ1FMdUVjcmlvOXpsckZ3UFVfVGttQ3RFRUlTdHotSXl2YTZMRXpCMDZZNm14dm1fZ2l2ZVdGUTRwVjhmS2p0TGVabUs5bV9IV1R2ZDRTazItTGxnX0QwS0g1aU1JM3g3eG1XN0NHbVpnaEdMcW9vTm5laE5kYkFXdkNmZEt0STA3OFBY?oc=5",
+          "at": "2026-12-18T13:48:20.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Raptors should bow out of Anthony Davis trade race after Kawhi Leonard's knee surgery - FanSided",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMExiZ2hITks5eUlPc2VraGV4cDJOYmQ2TlptRjItWkhiZ29VQ3Npak1CM1J4d1ZpQm1pZk1QNXZ4SFBNTXVSRXQ2ZDdSaWNvWnM5dmZaNGZ4aXo0SzdZakFVbW44dVZNbEFoZWJ5bnV0Ql9FS2NZbGFOaEw5MXlrSDJQRFNGNDc5aVpzRldYNlUyOFhZZUJlU3N4cUo3bzd4T1BaeHFqSzFMMlht?oc=5",
+          "at": "2026-12-18T13:50:01.000Z"
         }
       ],
       "searchHints": [
-        "Dak Prescott press conference",
-        "Dak Prescott trade",
-        "Dak Prescott locker room"
+        "Kawhi Leonard press conference",
+        "Kawhi Leonard injury",
+        "Kawhi Leonard locker room"
       ]
     }
   ]
