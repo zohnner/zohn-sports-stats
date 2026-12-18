@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-18-jahmyr-gibbs-19-touchdowns-in-12-games-tied-4th-most-since-1999",
+  "team": "DET",
+  "teamName": "Detroit Lions",
+  "name": "Jahmyr Gibbs",
+  "caption": "Jahmyr Gibbs has 19 touchdowns in 12 games for the Detroit Lions, tied for 4th-most through 12 games since 1999. Only Tomlinson, Holmes and Alexander scored more that fast. How many does he finish with?",
+  "hashtags": ["#JahmyrGibbs", "#DetroitLions", "#FantasyFootball"],
+  "beats": [
+    { "type": "hook", "text": "Jahmyr Gibbs is scoring at a pace almost nobody has *matched*." },
+    { "type": "stat", "kicker": "Touchdowns in 12 games", "value": "19", "label": "17 rushing, 2 receiving" },
+    { "type": "bars", "title": "Touchdowns through 12 games, since 1999", "rows": [{ "label": "Tomlinson, 2006", "value": 26 }, { "label": "Holmes, 2002", "value": 22 }, { "label": "Alexander, 2005", "value": 22 }, { "label": "Gibbs, 2026", "value": 19, "hi": true }, { "label": "Faulk, 2000", "value": 19 }, { "label": "Gurley, 2018", "value": 19 }] },
+    { "type": "text", "text": "Those seasons finished with *20 to 31* touchdowns. Detroit has 4 games left." }
+  ]
+}
