@@ -4911,14 +4911,13 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
    module duplicating the same /api/news fetch above it -- same neutral,
    no-color-coding treatment the standalone banner used (nothing about a
    breaking headline is a live-game state, so no semantic token applies). */
-.editorial-breaking-tag { display: inline-block; vertical-align: middle; font-family: var(--font-sans, inherit); font-size: var(--text-2xs); font-weight: 800; letter-spacing: 0.06em; color: var(--text-primary); border: 1px solid var(--border-strong); border-radius: var(--radius-full); padding: var(--space-0-5) var(--space-2); margin-right: var(--space-2); }
 .editorial-lead__dek { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.45; margin: 0 0 var(--space-2); }
 .editorial-list { display: flex; flex-direction: column; }
 .editorial-headline-row { display: flex; flex-direction: column; gap: var(--space-0-5); padding: var(--space-3) 0; border-bottom: 1px solid var(--border-default); color: var(--text-primary); text-decoration: none; }
 .editorial-headline-row:last-child { border-bottom: none; }
 .editorial-headline-row:hover .editorial-headline-row__text { color: var(--accent); }
 .editorial-headline-row__text { font-size: var(--text-sm); font-weight: 700; line-height: 1.3; transition: color 0.12s ease; }
-.editorial-meta { font-size: var(--text-xs); color: var(--text-muted); text-transform: uppercase; letter-spacing: var(--tracking-label); }
+.editorial-meta { font-size: var(--text-xs); color: var(--text-muted); }
 @media (max-width: 640px) { .editorial-grid { grid-template-columns: 1fr; } }
 
 /* Skip-to-content link (F7): visually hidden until focused, then a pill top-left.

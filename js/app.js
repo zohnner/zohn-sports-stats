@@ -74,11 +74,7 @@ const _SPORT_LANDING = {
         ['mlb-standings', 'table', 'Standings & Odds', 'Divisions + Monte Carlo playoff odds'],
         ['mlb-players', 'player', 'Players', 'Statcast profiles, splits, compare'],
         ['mlb-prep', 'clipboard', 'Game Prep', 'Matchups · lineups · print-ready'] ] },
-    nfl:   { tag: _nflLandingTag, cards: [
-        ['nfl-mock', 'board', 'Mock Draft', 'Live Monte Carlo + value board'],
-        ['nfl-draftkit', 'clipboard', 'Draft HQ', 'VORP rankings, tiers, sleepers'],
-        ['nfl-standings', 'table', 'Standings', 'Divisions, seeds, playoff picture'],
-        ['nfl-games', 'scores', 'Scores', 'Live scoreboard + game viewer'] ] },
+    nfl:   { tag: _nflLandingTag, cards: _nflLandingCards },
     ncaaf: { tag: 'College football, the whole board — free, no login.', cards: [
         ['ncaaf-playoff', 'trophy', 'Playoff', 'Projected field, then the live bracket'],
         ['ncaaf-rankings', 'bars', 'Rankings', 'AP · Coaches · CFP polls'],
@@ -120,6 +116,22 @@ const _SPORT_LANDING = {
 // function's dispatch is ever reached. Porting the whole richer loadNFLHome() layout here
 // would break D-045's "clean, generic across sports" scope; the seasonal line alone is the
 // piece _renderSportLanding was always meant to carry.
+// Draft tools lead only while people are drafting; once games count, the
+// season's own pages take those two slots.
+function _nflLandingCards() {
+    const phase = (typeof _nflSeasonPhase === 'function') ? _nflSeasonPhase() : 'offseason';
+    const inSeason = phase === 'regular' || phase === 'postseason';
+    return [
+        ...(inSeason
+            ? [['nfl-leaders', 'bars', 'Stats', 'Every qualified player, sortable'],
+               ['nfl-powerrankings', 'trophy', 'Power Rankings', 'Opponent-adjusted team ratings']]
+            : [['nfl-mock', 'board', 'Mock Draft', 'Live Monte Carlo + value board'],
+               ['nfl-draftkit', 'clipboard', 'Draft HQ', 'VORP rankings, tiers, sleepers']]),
+        ['nfl-standings', 'table', 'Standings', 'Divisions, seeds, playoff picture'],
+        ['nfl-games', 'scores', 'Scores', 'Live scoreboard + game viewer'],
+    ];
+}
+
 function _nflLandingTag() {
     const phase = (typeof _nflSeasonPhase === 'function') ? _nflSeasonPhase() : 'offseason';
     if (phase === 'preseason') return 'Preseason is live — no-login fantasy tools that give you the edge for kickoff.';
@@ -2114,7 +2126,7 @@ async function _heroFromStandings() {
         <div class="hero-main">
             <span class="hero-kicker hero-kicker--race">${_esc(best.div)} RACE</span>
             <h2 class="hero-headline">${headline}</h2>
-            <p class="hero-hook">${hook}</p>
+            ${hook ? `<p class="hero-hook">${hook}</p>` : ''}
             <div class="hero-meta"><span class="hero-cta">See the standings →</span></div>
         </div>
         <div class="hero-visual">
@@ -2154,6 +2166,16 @@ function _mlbHeroMarquee(g) {
 // already a date and time ("12/2 - 7:00 PM EST"), and the heroes printed it and
 // then the start time again. This is the score cards' own label: Eastern time,
 // the weekday when not today, or Postponed / Delayed / TBD.
+// An upcoming hero's second line: both records when the feed has them, else
+// nothing. The kicker already carries the start time, so "Kickoff soon" said
+// nothing the reader didn't have.
+function _heroRecordsLine(g) {
+    const a = g.awayTeam || {}, h = g.homeTeam || {};
+    if (!a.record || !h.record) return '';
+    const esc = s => typeof _escHtml === 'function' ? _escHtml(s) : String(s == null ? '' : s);
+    return `${esc(a.abbr || a.name)} ${esc(a.record)} · ${esc(h.abbr || h.name)} ${esc(h.record)}`;
+}
+
 function _heroStartLine(g) {
     const label = typeof Scorebug !== 'undefined' ? Scorebug.upcomingLabels(g.date, g.statusText).pillLabel : 'Upcoming';
     return g.broadcast ? `${label} · ${g.broadcast}` : label;
@@ -2168,7 +2190,7 @@ function _heroFromGame(g, kind) {
         kicker = `<span class="hero-kicker hero-kicker--live">LIVE</span>`;
         hook   = _heroLiveHook(g);
         board  = _heroBoard(g, true);
-        cta    = 'Watch live →';
+        cta    = 'Open game →';
         // D-047 S2 reuse: base/outs/count come from Scorebug's own normalized
         // model (same fragment the grid cards already render via .hgc-live) —
         // the hero previously showed zero live-state detail beyond the score.
@@ -2184,7 +2206,7 @@ function _heroFromGame(g, kind) {
             && g.teams?.away?.team?.division?.id === g.teams?.home?.team?.division?.id;
         kicker = `<span class="hero-kicker">TODAY · ${_esc(time)}</span>`;
         const ppStr = (awayPP && homePP) ? `${_esc(awayPP.split(' ').slice(-1)[0])} vs ${_esc(homePP.split(' ').slice(-1)[0])}` : '';
-        hook = [ppStr, rivals ? 'division rivals' : ''].filter(Boolean).join(' · ') || 'First pitch soon';
+        hook = [ppStr, rivals ? 'division rivals' : ''].filter(Boolean).join(' · ');
         board = _heroBoard(g, false);
         cta = 'Game preview →';
     }
@@ -2192,7 +2214,7 @@ function _heroFromGame(g, kind) {
         <div class="hero-main">
             ${kicker}
             <h2 class="hero-headline">${matchupTitle}</h2>
-            <p class="hero-hook">${_esc(hook)}</p>
+            ${hook ? `<p class="hero-hook">${_esc(hook)}</p>` : ''}
             <div class="hero-meta"><span class="hero-cta">${cta}</span></div>
         </div>
         <div class="hero-visual">${board}${liveDetail}</div>`;
@@ -2324,11 +2346,11 @@ function _heroFromNFLGame(g, kind) {
             ? `${_esc(leadTeam.name || leadTeam.abbr)} lead by ${diff} · ${_esc(g.statusText || '')}`
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
         board = _heroNFLBoard(g, true);
-        cta = 'Watch live →';
+        cta = 'Open game →';
         liveDetail = _heroNFLLiveDetail(g);
     } else {
         kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
-        hook = 'Kickoff soon';
+        hook = _heroRecordsLine(g);
         board = _heroNFLBoard(g, false);
         cta = 'Game preview →';
     }
@@ -2336,7 +2358,7 @@ function _heroFromNFLGame(g, kind) {
         <div class="hero-main">
             ${kicker}
             <h2 class="hero-headline">${matchupTitle}</h2>
-            <p class="hero-hook">${hook}</p>
+            ${hook ? `<p class="hero-hook">${hook}</p>` : ''}
             <div class="hero-meta"><span class="hero-cta">${cta}</span></div>
         </div>
         <div class="hero-visual">
@@ -2402,11 +2424,11 @@ function _heroFromNCAAFGame(g, kind) {
             ? `${_esc(leadTeam.name || leadTeam.abbr)} lead by ${diff} · ${_esc(g.statusText || '')}`
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
         board = _heroLogoBoard(g, true);
-        cta = 'Watch live →';
+        cta = 'Open game →';
         liveDetail = _heroNCAAFLiveDetail(g);
     } else {
         kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
-        hook = (g.homeTeam.rank && g.awayTeam.rank) ? `#${g.awayTeam.rank} vs #${g.homeTeam.rank}` : 'Kickoff soon';
+        hook = (g.homeTeam.rank && g.awayTeam.rank) ? `#${g.awayTeam.rank} vs #${g.homeTeam.rank}` : _heroRecordsLine(g);
         board = _heroLogoBoard(g, false);
         cta = 'Game preview →';
     }
@@ -2414,7 +2436,7 @@ function _heroFromNCAAFGame(g, kind) {
         <div class="hero-main">
             ${kicker}
             <h2 class="hero-headline">${matchupTitle}</h2>
-            <p class="hero-hook">${hook}</p>
+            ${hook ? `<p class="hero-hook">${hook}</p>` : ''}
             <div class="hero-meta"><span class="hero-cta">${cta}</span></div>
         </div>
         <div class="hero-visual">${board}${liveDetail}</div>`;
@@ -2440,10 +2462,10 @@ function _heroFromNCAABGame(g, kind) {
         hook = leadTeam
             ? `${_esc(leadTeam.name || leadTeam.abbr)} lead by ${diff} · ${_esc(g.statusText || '')}`
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
-        cta = 'Watch live →';
+        cta = 'Open game →';
     } else {
         kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
-        hook = (g.homeTeam.rank && g.awayTeam.rank) ? `#${g.awayTeam.rank} vs #${g.homeTeam.rank}` : 'Tip-off soon';
+        hook = (g.homeTeam.rank && g.awayTeam.rank) ? `#${g.awayTeam.rank} vs #${g.homeTeam.rank}` : _heroRecordsLine(g);
         cta = 'Game preview →';
     }
     const board = _heroLogoBoard(g, kind === 'live');
@@ -2451,7 +2473,7 @@ function _heroFromNCAABGame(g, kind) {
         <div class="hero-main">
             ${kicker}
             <h2 class="hero-headline">${matchupTitle}</h2>
-            <p class="hero-hook">${hook}</p>
+            ${hook ? `<p class="hero-hook">${hook}</p>` : ''}
             <div class="hero-meta"><span class="hero-cta">${cta}</span></div>
         </div>
         <div class="hero-visual">${board}</div>`;
@@ -2480,10 +2502,10 @@ function _heroFromWNBAGame(g, kind) {
         hook = leadTeam
             ? `${_esc(leadTeam.name || leadTeam.abbr)} lead by ${diff} · ${_esc(g.statusText || '')}`
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
-        cta = 'Watch live →';
+        cta = 'Open game →';
     } else {
         kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
-        hook = 'Tip-off soon';
+        hook = _heroRecordsLine(g);
         cta = 'Game preview →';
     }
     const board = _heroLogoBoard(g, kind === 'live');
@@ -2491,7 +2513,7 @@ function _heroFromWNBAGame(g, kind) {
         <div class="hero-main">
             ${kicker}
             <h2 class="hero-headline">${matchupTitle}</h2>
-            <p class="hero-hook">${hook}</p>
+            ${hook ? `<p class="hero-hook">${hook}</p>` : ''}
             <div class="hero-meta"><span class="hero-cta">${cta}</span></div>
         </div>
         <div class="hero-visual">${board}</div>`;
@@ -2513,10 +2535,10 @@ function _heroFromNBAGame(g, kind) {
         hook = leadTeam
             ? `${_esc(leadTeam.name || leadTeam.abbr)} lead by ${diff} · ${_esc(g.statusText || '')}`
             : `Tied at ${g.homeTeam.score ?? 0} · ${_esc(g.statusText || '')}`;
-        cta = 'Watch live →';
+        cta = 'Open game →';
     } else {
         kicker = `<span class="hero-kicker">${_esc(_heroStartLine(g))}</span>`;
-        hook = 'Tip-off soon';
+        hook = _heroRecordsLine(g);
         cta = 'Game preview →';
     }
     const board = _heroLogoBoard(g, kind === 'live');
@@ -2524,7 +2546,7 @@ function _heroFromNBAGame(g, kind) {
         <div class="hero-main">
             ${kicker}
             <h2 class="hero-headline">${matchupTitle}</h2>
-            <p class="hero-hook">${hook}</p>
+            ${hook ? `<p class="hero-hook">${hook}</p>` : ''}
             <div class="hero-meta"><span class="hero-cta">${cta}</span></div>
         </div>
         <div class="hero-visual">${board}</div>`;
@@ -3199,7 +3221,8 @@ function _renderSportLanding(sport) {
     if (!grid) return;
     if (typeof _applySportUI === 'function') _applySportUI(sport);
     const meta = (typeof SPORTS_META !== 'undefined' && SPORTS_META[sport]) || { icon: 'house', label: sport.toUpperCase(), accent: 'var(--accent)' };
-    const cfg = _SPORT_LANDING[sport] || { tag: '', cards: [] };
+    const raw = _SPORT_LANDING[sport] || { tag: '', cards: [] };
+    const cfg = { ...raw, cards: (typeof raw.cards === 'function') ? raw.cards() : raw.cards };
     const tag = (typeof cfg.tag === 'function') ? cfg.tag() : cfg.tag;
     const st = (typeof _sportPickerStatus === 'function') ? _sportPickerStatus(sport) : { cls: 'idle', label: '' };
     grid.className = 'sport-landing';
@@ -3609,7 +3632,7 @@ async function _loadNFLLandingSpotlight() {
 // The standalone Breaking News banner (a separate module, separate fetch of
 // the exact same /api/news?sport=nfl data) has been folded in here rather
 // than kept alongside it: a recency-qualifying story (_isNewsBreaking,
-// js/news.js) is promoted to the lead slot with a BREAKING tag instead of
+// js/news.js) is promoted to the lead slot (no tag; its age shows) instead of
 // duplicating the fetch and the "here's what's urgent" job in two places on
 // one page. No breaking story -> the lead is just the newest article, same
 // as before, no manufactured urgency.
@@ -3650,11 +3673,10 @@ async function _loadSportLandingNews(sport, label) {
         const lead = breaking || articles[0];
         const rest = articles.filter(a => a !== lead).slice(0, 4);
         const leadImg = (lead.images && lead.images[0] && lead.images[0].url) || '';
-        const breakingTag = lead === breaking ? `<span class="editorial-breaking-tag">BREAKING</span>` : '';
         const leadHtml = `
             <a class="editorial-lead" href="${_escHtml(lead.links.web.href)}" target="_blank" rel="noopener">
                 ${leadImg ? `<div class="editorial-lead__thumb"><img src="${_escHtml(leadImg)}" alt="" loading="lazy" data-hide-on-error></div>` : ''}
-                <h3 class="editorial-lead__headline">${breakingTag}${_escHtml(lead.headline)}</h3>
+                <h3 class="editorial-lead__headline">${_escHtml(lead.headline)}</h3>
                 ${lead.description ? `<p class="editorial-lead__dek">${_escHtml(lead.description)}</p>` : ''}
                 <span class="editorial-meta">${lead.byline ? _escHtml(lead.byline) + ' · ' : ''}${_escHtml(_ago(lead.published || lead.lastModified))}</span>
             </a>`;

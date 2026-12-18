@@ -1164,6 +1164,13 @@ function _staleCodeReload(route, env = {
 function _loadFromHash() {
     // D-041 Phase 1: edge-prerendered path URLs (e.g. /mlb/team/nyy) set window.__SS_ROUTE
     // so the SPA boots straight to the entity. Additive — normal loads never set it.
+    // In-app moves to a view with no path of its own keep the old path and set
+    // only the hash (/mlb#arcade), so a hash naming a different view is where
+    // the reader was: it wins over the path's route, or a refresh lands on the hub.
+    const _bootHash = window.location.hash.slice(1).toLowerCase();
+    if (window.__SS_ROUTE && _bootHash && !_bootHash.startsWith(String(window.__SS_ROUTE).toLowerCase())) {
+        window.__SS_ROUTE = '';
+    }
     if (window.__SS_ROUTE) {
         const _r = window.__SS_ROUTE; window.__SS_ROUTE = '';
         let _m;
