@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-18T14:01:21.354Z",
+  "ranAt": "2026-12-18T15:21:20.297Z",
   "dryRun": false,
-  "itemCount": 563,
+  "itemCount": 619,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -31,26 +31,26 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kawhi-leonard|injury|2026-12-18",
-      "firedAt": "2026-12-18T14:01:21.354Z",
+      "id": "kansas-city-chiefs|injury|2026-12-18",
+      "firedAt": "2026-12-18T15:21:20.297Z",
       "update": false,
       "entity": {
-        "name": "Kawhi Leonard",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
         "teamId": null
       },
       "event": "injury",
-      "headline": "College Football Playoff first-round picks; Thomas Castellanos cleared to play; Mike Evans injured",
+      "headline": "Checking in on the Chiefs’ injured reserve situation",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T13:46:43.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-18T15:00:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "College Football Playoff first-round picks; Thomas Castellanos cleared to play; Mike Evans injured",
-          "url": "https://www.cbssports.com/college-football/news/college-football-playoff-picks-cfp-thomas-castellanos-texas-tech-49ers-chargers-tnf-mike-evans-injury/",
-          "at": "2026-12-18T13:46:43.000Z"
+          "family": "yahoo",
+          "title": "Checking in on the Chiefs’ injured reserve situation",
+          "url": "https://sports.yahoo.com/nfl/articles/checking-chiefs-injured-situation-150000289.html",
+          "at": "2026-12-18T15:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "NBA: Kawhi Leonard has left knee surgery, Raptors star out for two months - Sport News Africa",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNUDlIaDZGVXlGTW1HN2tfemNmelBDTlNPNUhJZDFySHRoQ1FMdUVjcmlvOXpsckZ3UFVfVGttQ3RFRUlTdHotSXl2YTZMRXpCMDZZNm14dm1fZ2l2ZVdGUTRwVjhmS2p0TGVabUs5bV9IV1R2ZDRTazItTGxnX0QwS0g1aU1JM3g3eG1XN0NHbVpnaEdMcW9vTm5laE5kYkFXdkNmZEt0STA3OFBY?oc=5",
-          "at": "2026-12-18T13:48:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Raptors should bow out of Anthony Davis trade race after Kawhi Leonard's knee surgery - FanSided",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOMExiZ2hITks5eUlPc2VraGV4cDJOYmQ2TlptRjItWkhiZ29VQ3Npak1CM1J4d1ZpQm1pZk1QNXZ4SFBNTXVSRXQ2ZDdSaWNvWnM5dmZaNGZ4aXo0SzdZakFVbW44dVZNbEFoZWJ5bnV0Ql9FS2NZbGFOaEw5MXlrSDJQRFNGNDc5aVpzRldYNlUyOFhZZUJlU3N4cUo3bzd4T1BaeHFqSzFMMlht?oc=5",
-          "at": "2026-12-18T13:50:01.000Z"
+          "title": "Patrick Mahomes shares crucial assessment of injury ahead of Week 15 - Chiefs Wire",
+          "url": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxPT0xLSFZRaUxWbGtqSkRXbVk5bVhYNnNJNlpoa1k5Z3IxNDA2TGx5VjlMM1FpNnpTNm5QZWU3aDNLaDFsVE1VbFNQaHNFWEZ4WTlWek81QjJ0UWJHQk9rZENTaXBTQXhvQTNzSHpPdFQ3a25KTEZXQ2s5RlpkZDQwZHlLNTBEU2hjOHlROGo1OXdtZGlsN003VFRwejJXMHRXeUJuTFJsR3diU05veHktQUxpQ3ByUWVkUy04VjJodENRQmJGMzBuQzdMOGR0LUdCT3lLTUlmNWgtaFMwajdPYXBIc1lwUzJicERVMmszTU0zNlU0cGxZN1VjMUl4VDA?oc=5",
+          "at": "2026-12-18T15:01:00.000Z"
         }
       ],
       "searchHints": [
-        "Kawhi Leonard press conference",
-        "Kawhi Leonard injury",
-        "Kawhi Leonard locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs injury",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
