@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T23:21:03.292Z",
+  "ranAt": "2026-12-18T23:40:59.210Z",
   "dryRun": false,
-  "itemCount": 604,
+  "itemCount": 615,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|injury|2026-12-18",
-      "firedAt": "2026-12-18T23:21:03.292Z",
+      "id": "anthony-davis|trade|2026-12-18",
+      "firedAt": "2026-12-18T23:40:59.210Z",
       "update": false,
       "entity": {
         "name": "Anthony Davis",
@@ -185,67 +185,19 @@
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Anthony Davis Injury: Questionable for Friday - RotoWire",
+      "event": "trade",
+      "headline": "Warriors’ Nikola Jokic Dream Gets Unexpected Boost Amid Anthony Davis Trade Talks - heavy.com",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 10,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T22:55:21.000Z",
-      "score": 38,
+      "firstSeenAt": "2026-12-18T23:15:51.000Z",
+      "score": 34,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Anthony Davis Injury: Questionable for Friday - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNX05YMW5CbTJ5RXJqNVRMTWVaTjdGZlRpR2JtR2NVLUx6bUFkd3dGOUpqRGhCMGs3MnRzT19tczFfSzdCY2pGbzhZaWNnUFU3ZXVBZzFpWnVKS2NmZVJaTUduSUZobTBmNWFpWjBrWGdhd2ZIMklhM3N0R19WaExwTy1faldqUUNVOFlSYngyeTlCeDVER1Z6VW1UNXA0QQ?oc=5",
-          "at": "2026-12-18T22:55:21.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Boston Celtics Trade Rumors: Why C's Should Avoid Anthony Davis in Trade Talks - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSzZaSFgwUnlycjFicEFSTHo1UU81WUlKZ0JENnp0aDdONW8xWURvdi1SVFJBc0ZSeEJfZmc4eWRBekV5dW0wbUpJZDBFcHpqQ3FYc3htRUNMd3hUSHlyeHVMV3l5SWh3NVk3ZXlMN0M4Z2NkR3VrSVJMcXdNby1nWWxiYVFwYW02bWJCdVlXWXhsVXdHYmJvNV8zMDZkdnZMdGJjdlh5bHJkYUJ0R05qeHR1R0lReVJjUVlyLXV2Yw?oc=5",
-          "at": "2026-12-18T22:58:17.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "knicks vs wizards",
-          "url": "https://www.sportsgambler.com/betting-tips/basketball/new-york-knicks-vs-washington-wizards-prediction-odds-6019978/",
-          "at": "2026-12-18T23:00:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "is anthony davis playing tonight",
-          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-18/wendell-carter-jr-ankle-questionable-friday",
-          "at": "2026-12-18T23:00:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Wizards Make Sudden Anthony Davis Injury Announcement Amid Trade Talks - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYlVFT3Zpc3R0VEx3T2hCWGZ3SF9sMzVwcmstZDFPQVJNR2pCdFQ3eW41eks1cjB5S2gweVlkY3ROZ0pkZmJFcTN3LXpzZzhMLWxBdXZId1pnb2NscEVxR21QU2ZiZUd1YWtDMDgtYlkyOFFYSkNwRnlhZXI5QTBuandPOWhiVXNVY1FwU0NRZlJaekpjMnhPUm01TFlFbUN4M2hDaVBLaw?oc=5",
-          "at": "2026-12-18T23:03:23.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Wizards provide injury update on Anthony Davis - TalkBasket.net",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQQXJrVVBkRDRHVXVqZk1XS0YtR0tlRzVCaDZnYkZ4LXNKdWJicHdmR0xscHZ5OENXSHJVd0VTLW55cFF5Z2wtYzFMa25mVF9VQnFjWW1lQlp5UGZjcXdOYWxiWlR6alh0YmdqTkY5VldlU3k0MEhLS0dtM3U0cFR0cjAtQlNwSE0?oc=5",
-          "at": "2026-12-18T23:03:41.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Wizards announce brutal Anthony Davis final injury status vs Knicks - BasketNews.com",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQczZJbndkV3NjVGt4WkNJWXhyZk9wZWlBUDMtbUpnSUZ4S3Zid3A3VG9IVHItRzNiMTdqZW40X191TGUyYWREOHBhZzR3WUNwczNiVk8tajhHMG0yYUhERzh0ZEt5aTVYMHFuNjV5cDhWbXJiOEhub0lnSEFmaFZFbU5LV1NETy1Gak91LU9NMzI5VGJtVjJzeUR5bjlzR1RIVUtGckQyVmJJaFU?oc=5",
-          "at": "2026-12-18T23:07:25.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Anthony Davis Injury: Out Friday - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNNi1KWHFwVTBDMU84VE00bXFOX1BxYmdNOUhMa3pvOTdiUGh3bzc2WmpKRUNOSU5yWXZ0ZkwyekVSYWNPcEVYanVoZ0Q2cjR0aGs3TlFrSGZOLXJ6NEY3alRoN2NYMG43NmphTDJnQ210U2dEM2hxZjlQYURyTUJPNmI5NFZUMmQtNFF1bw?oc=5",
-          "at": "2026-12-18T23:07:31.000Z"
-        },
         {
           "family": "google_news",
           "title": "Warriors’ Nikola Jokic Dream Gets Unexpected Boost Amid Anthony Davis Trade Talks - heavy.com",
@@ -257,11 +209,35 @@
           "title": "Celtics Explore Anthony Davis Trade Amid Contract Uncertainty - Peradaban.id",
           "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JWHJPTklyTU1Vb1VBYmllQWJhWnhtS24ya2RhdW9FelVuaDZLQzhiU3ZhenFzQWJwVzRWb3U2S1FUQ0pqYkxkdnNKSjlHdXJYLWI3VXkwaHBRcVlQb1ZpYVRtREJxZDhrMGc?oc=5",
           "at": "2026-12-18T23:18:00.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "knicks - wizards",
+          "url": "https://www.bulletsforever.com/washington-wizards-preview/74871/washington-wizards-new-york-knicks-nba-game-preview",
+          "at": "2026-12-18T23:20:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Celtics Weigh Anthony Davis Trade as Center Rotation Improves - BeritaJejaring.co.id",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91eEtlQ2U1b2pxSzFVZHp2R3NwS3RRY0VSZDFiWW9LOFhvb1RMWXlUd0RDUzhSRW5ibno5c2R5TDB5X2RidVNpdEtNaVRnZ09Hb2hucU12NDVLY1RKOUlORm9LNkJSVWxKNXBv?oc=5",
+          "at": "2026-12-18T23:28:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Anthony Davis Injured, Latest on Wizards Star's Status, Return Timeline Amid NBA Trade Rumors - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNanpVRWQ3SktqbEZON2tQRTNVaHU4NXRCX21lLWExenZHbU01S3NiQVllU1NKVzZ5eFRZTHA4YnVxNVhSbXFCTlR3NS1ybHhCNXVzTEU0T3F3bDNzS0ZzX2xxUUIxYXpqbFgzZ2ZYbzdHVkU1TWl1OE0xSkxmQ1lUd3pvV0ViRU9WNWFDb0lVX1RLUWY1STg5RTcyTmFHaGQzenBjM1BnQnNVeXVOTlp5Q2V4bXA0YzJ1U3RtWjV3WGxpYW1YSzRKSGlNcXQ?oc=5",
+          "at": "2026-12-18T23:30:32.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Celtics Weigh Anthony Davis Trade Amid Roster and Salary Concerns - cwibc.co.id",
+          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5tbGppZWxUZzAyUmk2UFdpVEVFUUF6Z3V4TFRvUDRTT19CaUFHc3V5dWE2dUwxTldrYzctNDNRZ1p4ZkVDR2hKWjk4RFFybmtJSGo2SVRjdENxdHZGd3V3?oc=5",
+          "at": "2026-12-18T23:31:00.000Z"
         }
       ],
       "searchHints": [
         "Anthony Davis press conference",
-        "Anthony Davis injury",
+        "Anthony Davis trade",
         "Anthony Davis locker room"
       ]
     }
