@@ -4588,7 +4588,6 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
     padding: var(--space-3) var(--space-4);
     background: var(--bg-card);
     border: 1px solid var(--border-default);
-    border-left: 3px solid var(--sport-accent, var(--accent));
     border-radius: var(--radius);
     cursor: pointer;
     text-align: left;
@@ -4857,9 +4856,9 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 
 /* 3+10: scoreboard, not a grid of floating cards. Same .home-game-card markup
    (data-game-key intact for _wireHomeGameCardClicks) -- de-carded and laid
-   out as a flush, divided row list instead of a bordered-tile grid. Follow-up
-   pass: brought back the team-color identity bar (--hgc-team-color is already
-   set inline per card by Scorebug, css/scorebug.js) and bigger logos -- the
+   out as a flush, divided row list instead of a bordered-tile grid. The
+   one-color left bar is gone (one team's color on a two-team row says nothing
+   about identity); the logos carry it. Bigger logos stay -- the
    first cut removed too much, reading as empty text rows instead of a real
    scoreboard. .hgc-row+.hgc-row (not nth-of-type, which only counts by tag
    name) targets the second (home) row specifically to grid-place it under
@@ -4868,9 +4867,9 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 .sport-landing--editorial #slGames .sl-games { display: flex; flex-direction: column; gap: 0; }
 .sport-landing--editorial #slGames .home-game-card {
     display: grid; grid-template-columns: minmax(150px, auto) 1fr; column-gap: var(--space-5); align-items: center;
-    background: transparent; border: none; border-left: 3px solid var(--hgc-team-color);
+    background: transparent; border: none;
     border-bottom: 1px solid var(--border-default);
-    border-radius: 0; box-shadow: none; padding: var(--space-3) 0 var(--space-3) var(--space-4);
+    border-radius: 0; box-shadow: none; padding: var(--space-3) 0;
 }
 .sport-landing--editorial #slGames .home-game-card:last-child { border-bottom: none; }
 .sport-landing--editorial #slGames .hgc-row { grid-column: 1; grid-row: 1; padding: var(--space-0-5) 0; background: none; }
@@ -4878,7 +4877,7 @@ td.sos-bye, th.sos-bye { text-align: center; color: var(--text-muted); font-size
 .sport-landing--editorial #slGames .hgc-team-logo { width: 34px; height: 34px; }
 .sport-landing--editorial #slGames .hgc-abbr { font-size: var(--text-md); }
 .sport-landing--editorial #slGames .hgc-score { font-size: var(--text-md); }
-.sport-landing--editorial #slGames .hgc-pitchers { grid-column: 2; grid-row: 1; align-self: end; margin: 0; padding: 0; border: none; background: none; font-size: var(--text-xs); color: var(--text-muted); }
+.sport-landing--editorial #slGames .hgc-pitchers { grid-column: 2; grid-row: 1; align-self: end; justify-self: end; text-align: right; margin: 0; padding: 0; border: none; background: none; font-size: var(--text-xs); color: var(--text-muted); }
 .sport-landing--editorial #slGames .hgc-card-footer {
     grid-column: 2; grid-row: 2; align-self: start; justify-content: flex-end;
     border-top: none; margin: 0; padding: 0;
