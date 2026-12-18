@@ -1,0 +1,21 @@
+{
+  "name": "Patrick Mahomes",
+  "approved": null,
+  "sightings": [
+    {
+      "call": "It f---ing, never f---ing works, man",
+      "callType": "fake-out",
+      "date": "2025-10-19",
+      "week": 7,
+      "team": "KC",
+      "opponent": "LV",
+      "sourceUrl": "https://www.si.com/nfl/patrick-mahomes-sneaky-line-before-fourth-down-play-vs-raiders-caught-by-hot-mic",
+      "sourceKind": "article",
+      "sourceLabel": "SI, Oct 19, 2025",
+      "heardBy": "publication",
+      "confidence": "medium",
+      "checked": "2026-12-18",
+      "note": "4th-and-1, first play of the 2nd quarter: four 'hut' calls drew no one offside, he stood up, said this toward Andy Reid, then snapped it; Kareem Hunt gained 3 for a first down. Wording as SI masks it. Not a go-to word."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Jordan Love",
+  "approved": null,
+  "sightings": [
+    {
+      "call": "Green 19",
+      "callType": "snap-word",
+      "date": "2023-12-26",
+      "team": "GB",
+      "sourceUrl": "https://africa.espn.com/nfl/story/_/id/39173730/cowboys-dak-prescott-nfl-qbs-here-go",
+      "sourceKind": "article",
+      "sourceLabel": "ESPN, Dec 26, 2023",
+      "heardBy": "publication",
+      "confidence": "low",
+      "checked": "2026-12-18",
+      "note": "Lead only. ESPN says Love kept Aaron Rodgers' 'Green 19'; no clip found yet. Packers.com (Jan 2, 2024) discusses his cadence but does not name the word. Needs a mic'd-up clip before it can show."
+    }
+  ]
+}

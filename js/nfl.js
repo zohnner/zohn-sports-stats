@@ -1574,6 +1574,7 @@ function _renderNFLPlayerDetail(p) {
                     </div>
                 </div>
                 <div id="nfl-stat-line"></div>
+                <div id="nfl-at-the-line"></div>
                 <div id="nfl-advanced"></div>
                 <div id="nfl-gamelog"></div>
                 <div id="nfl-career"></div>
@@ -1591,7 +1592,74 @@ function _renderNFLPlayerDetail(p) {
     _nflCareerEspnId = null;
     _loadNFLPlayerStats(p, NFL_STATS_SEASON);
     _loadNFLAdvanced(p, NFL_STATS_SEASON);
+    _loadNFLCadence(p);
     if (typeof initTrophyCase === 'function') initTrophyCase('nfl', p.full_name, 'nfl-trophy-case');
+}
+
+// ── At the line: hand-sourced QB cadence (D-NEXT) ─────────────
+// content/nfl/cadence/index.json, built by tools/cadence/build-index.cjs from
+// dated, sourced sightings. Approved QBs only; the whole card stays hidden
+// until the index says "live". Keyed like the trophy case: lowercased name.
+const _NFL_CADENCE_TYPE = { 'snap-word': 'Snap word', 'dummy-count': 'Dummy count', audible: 'Audible',
+    'protection-id': 'Protection call', alert: 'Alert', 'fake-out': 'Fake-out' };
+let _nflCadenceIndex = null;
+
+async function _loadNFLCadence(p) {
+    const host = document.getElementById('nfl-at-the-line');
+    if (!host || !p || !p.full_name) return;
+    try {
+        if (!_nflCadenceIndex) {
+            const r = await fetch('/content/nfl/cadence/index.json');
+            if (!r.ok) return;
+            _nflCadenceIndex = await r.json();
+        }
+    } catch (_) { return; }
+    if (_nflDetailPlayer !== p) return;
+    const key = String(p.full_name).toLowerCase().replace(/\s+/g, ' ').trim();
+    const entry = _nflCadenceIndex && _nflCadenceIndex.live && _nflCadenceIndex.players ? _nflCadenceIndex.players[key] : null;
+    host.innerHTML = entry ? _nflCadenceCardHtml(entry, NFL_STATS_SEASON) : '';
+}
+
+function _nflCadenceCardHtml(entry, season) {
+    const esc = _escHtml;
+    const calls = ((entry && entry.calls) || []).slice();
+    if (!calls.length) return '';
+    const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmt = (d) => { const [y, m, dd] = String(d).split('-').map(Number); return `${MON[m - 1]} ${dd}, ${y}`; };
+    const seasonOf = (d) => { const [y, m] = String(d).split('-').map(Number); return m >= 9 ? y : y - 1; };
+    const n = (c) => (c.seasons && c.seasons[season]) || 0;
+    const cur = (c) => !c.retired && n(c) > 0;
+    calls.sort((a, b) => (cur(b) - cur(a)) || ((a.callType === 'fake-out') - (b.callType === 'fake-out'))
+        || (n(b) - n(a)) || String(b.last.date).localeCompare(String(a.last.date)));
+    const where = (l) => [l.week ? `Wk ${l.week}` : '', l.opponent ? `vs ${l.opponent}` : ''].filter(Boolean).join(' ');
+    const href = (l) => {
+        let u = String(l.sourceUrl || '');
+        if (l.timestamp != null && /^https:\/\/(www\.)?(youtube\.com|youtu\.be)\//.test(u)) u += (u.includes('?') ? '&' : '?') + 't=' + Math.floor(l.timestamp);
+        return u;
+    };
+    const meta = (c) => {
+        const l = c.last;
+        const w = where(l);
+        const heard = cur(c)
+            ? `Last heard ${w || fmt(l.date)} \u00b7 ${n(c)} time${n(c) === 1 ? '' : 's'} this season`
+            : `${c.retired ? 'Dropped \u00b7 l' : 'L'}ast heard ${seasonOf(l.date)} season${w ? ` (${w})` : ''}`;
+        const src = /^https:\/\//.test(l.sourceUrl || '') ? ` \u00b7 <a href="${esc(href(l))}" target="_blank" rel="noopener">${esc(l.sourceLabel || 'Source')}</a>` : '';
+        return `<p class="cad-meta${cur(c) ? '' : ' cad-past'}">${esc(heard)}${src}</p>`;
+    };
+    const chips = (c) => `<span class="cad-chip">${esc(_NFL_CADENCE_TYPE[c.callType] || c.callType)}</span>`
+        + (c.confidence === 'medium' ? '<span class="cad-chip cad-chip-muted" title="From a published report; not yet heard by SportStrata">Reported</span>' : '');
+    const meaning = (c) => c.meaning && /^https:\/\//.test(c.meaningSource || '') ? `<p class="cad-meaning">${esc(c.meaning)}</p>` : '';
+    const row = (c, lead) => `<div class="cad-row${lead ? ' cad-lead' : ''}">
+            <div class="cad-call-line"><span class="cad-call">\u201c${esc(c.call)}\u201d</span>${chips(c)}</div>
+            ${meta(c)}${meaning(c)}
+        </div>`;
+    const [lead, ...rest] = calls;
+    const shown = rest.slice(0, 2).map(c => row(c, false)).join('');
+    const more = rest.slice(2);
+    const moreHtml = more.length ? `<details class="cad-more"><summary>More calls (${more.length})</summary>${more.map(c => row(c, false)).join('')}</details>` : '';
+    const body = `${row(lead, true)}${shown}${moreHtml}
+        <p class="detail-note">What he says before the snap, each call linked to where it was heard. Hand-sourced by SportStrata.</p>`;
+    return detailSection({ title: 'At the line', className: 'cad-card', body });
 }
 
 let _nflDetailPlayer = null, _nflDetailSeason = null, _nflCareerEspnId = null, _nflEspnId = null, _nflEspnSeason = null;

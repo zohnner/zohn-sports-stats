@@ -4792,3 +4792,17 @@ Tests: `tests/gameKit.test.js`.
 
 **Limits.** From March, `defaultSeason()` moves to the next season. Until that season's schedule is released, the live path fails and the page says "not available yet". That is true, and it matches what it said before.
 
+
+## D-NEXT — QB "At the line": hand-sourced cadence calls (2026-12-18)
+
+**Why.** Owner idea (2026-12-18): stats no feed carries. A QB's snap words, dummy counts and named audibles live in game audio and interviews, so a sourced list of them is something other sites cannot scrape. Plan: Claude Doc "QB cadence pilot: plan for SportStrata".
+
+**What.** `content/nfl/cadence/<name-slug>.json`, one file per QB, holds sightings: each one time a call was heard, with the date, game, source URL and label, who heard it and a confidence. `tools/cadence/build-index.cjs` turns approved files into `index.json` (calls with per-season counts and their latest source); `approve.cjs` is the owner's stamp, as with field profiles (D-174). The NFL player page renders an "At the line" card under the stat line (main column, so phones see it early), and the crawlable page prints the go-to call in plain text. Files are keyed by lowercased full name, like the trophy case, because Sleeper ids could not be looked up from the build machine.
+
+**Rules.** High confidence means someone at SportStrata heard the clip; a publication's report tops out at medium and shows as "Reported"; low rows are leads and never reach the page. A meaning needs its own source. A call with no sighting this season shows as past ("Last heard 2025 season") without anyone editing it.
+
+**Launch gate.** The card stays hidden site-wide until 8 approved QBs have a high-confidence call from the current season (`LIVE_MIN_QBS`), so a half-empty feature never ships. The first commit seeds four QBs from published reports (Prescott, Mahomes, Stafford, Love), all unapproved; the index is empty and not live.
+
+**Collection.** Muse logs candidates from mic'd-up videos to `cadence/sightings.jsonl` in the clips repo; someone listens before a candidate becomes a sighting here.
+
+**Not done here.** `build-index.cjs --check` is not in CI yet (`.github/` is owner-only): add a step next to the field-profile gate. The card was not checked in a browser. "Flags drawn by his cadence" from nflverse play-by-play is a later spike.

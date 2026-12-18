@@ -1,0 +1,22 @@
+{
+  "name": "Matthew Stafford",
+  "approved": null,
+  "sightings": [
+    {
+      "call": "Give me Kershaw here, Kershaw",
+      "callType": "audible",
+      "date": "2017-09-18",
+      "team": "DET",
+      "opponent": "NYG",
+      "sourceUrl": "https://www.nbcsports.com/mlb/news/matthew-stafford-audibles-with-kershaw-kershaw",
+      "sourceKind": "article",
+      "sourceLabel": "NBC Sports, Sep 19, 2017",
+      "heardBy": "publication",
+      "confidence": "medium",
+      "meaning": "A run up the middle, called after he saw five rushers and press-man coverage",
+      "meaningSource": "https://www.nbcsports.com/mlb/news/matthew-stafford-audibles-with-kershaw-kershaw",
+      "checked": "2026-12-18",
+      "note": "Monday night, Lions at Giants. Named for his high school teammate Clayton Kershaw. Gained 8 yards. Past call: no sighting since 2017."
+    }
+  ]
+}

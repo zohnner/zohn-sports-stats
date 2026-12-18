@@ -23,6 +23,23 @@ function esc(s) {
 const NFL_TEAM_ALIAS = { WAS: 'WSH', JAC: 'JAX', OAK: 'LV', SD: 'LAC', STL: 'LAR' };
 const NFL_TEAM_CODES = new Set(['ARI','ATL','BAL','BUF','CAR','CHI','CIN','CLE','DAL','DEN','DET','GB','HOU','IND','JAX','KC','LAC','LAR','LV','MIA','MIN','NE','NO','NYG','NYJ','PHI','PIT','SEA','SF','TB','TEN','WSH']);
 
+// At the line (D-NEXT): the QB's go-to cadence call, in plain text, so the page
+// can match "what does <QB> say before the snap". Only when the index is live
+// and the player has a call heard this season; never blocks the page.
+async function cadenceLine(env, url, name) {
+    try {
+        const r = await env.ASSETS.fetch(new URL('/content/nfl/cadence/index.json', url));
+        if (!r.ok) return '';
+        const idx = await r.json();
+        const entry = idx && idx.live && idx.players ? idx.players[String(name).toLowerCase().replace(/\s+/g, ' ').trim()] : null;
+        const season = idx && idx.season;
+        const c = entry && (entry.calls || []).find(x => !x.retired && x.callType !== 'fake-out' && x.seasons && x.seasons[season]);
+        if (!c || !/^https:\/\//.test((c.last && c.last.sourceUrl) || '')) return '';
+        return `<p>At the line: ${esc(name)} says \u201c${esc(c.call)}\u201d, last heard ${esc(c.last.date)} ` +
+            `(<a href="${esc(c.last.sourceUrl)}" rel="noopener">${esc(c.last.sourceLabel || 'source')}</a>).</p>`;
+    } catch (_) { return ''; }
+}
+
 export async function onRequest(context) {
     const { request, env, params } = context;
     const id = String(params.id || '').replace(/[^A-Za-z0-9]/g, '');
@@ -58,6 +75,7 @@ export async function onRequest(context) {
         const snapshot =
             `<section class="ss-prerender"><h1>${esc(name)}</h1>` +
             `<p>${bioLine}</p>` +
+            (await cadenceLine(env, request.url, name)) +
             `<p>${esc(name)} NFL season stats, fantasy value, advanced metrics and game logs on SportStrata — free, no login, no ads.</p>` +
             `<p><a href="/nfl">NFL Home</a> · <a href="/nfl/leaders">NFL Stat Leaders</a></p></section>`;
 

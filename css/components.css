@@ -5127,3 +5127,17 @@ td > .cfp-chip { margin-left: 0; }
     .cfp-bub-cut { flex-basis: 100%; border-left: 0; border-top: 2px dashed var(--border-strong); padding: var(--space-1) 0 0; }
     .cfp-bub-cut span { writing-mode: horizontal-tb; transform: none; }
 }
+
+/* At the line: hand-sourced QB cadence card on NFL player pages (D-NEXT). */
+.cad-card .cad-row { padding: var(--space-3) 0; border-top: 1px solid var(--border-default); }
+.cad-card .cad-row:first-of-type, .cad-card .cad-lead { border-top: 0; padding-top: 0; }
+.cad-call-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); }
+.cad-call { font-weight: 700; font-size: var(--text-base); color: var(--text-primary); overflow-wrap: anywhere; }
+.cad-lead .cad-call { font-size: var(--text-xl); }
+.cad-chip { font-size: var(--text-xs); font-weight: 600; padding: 2px var(--space-2); border-radius: var(--radius); background: var(--accent-subtle); color: var(--accent); white-space: nowrap; }
+.cad-chip-muted { background: transparent; border: 1px solid var(--border-default); color: var(--text-muted); }
+.cad-meta { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--text-secondary); }
+.cad-meta.cad-past { color: var(--text-muted); }
+.cad-meaning { margin: var(--space-1) 0 0; font-size: var(--text-sm); color: var(--text-muted); }
+.cad-more { margin-top: var(--space-2); }
+.cad-more summary { cursor: pointer; font-size: var(--text-sm); color: var(--text-secondary); padding: var(--space-2) 0; }

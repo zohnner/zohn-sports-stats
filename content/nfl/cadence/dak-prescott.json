@@ -1,0 +1,21 @@
+{
+  "name": "Dak Prescott",
+  "approved": null,
+  "sightings": [
+    {
+      "call": "Here we go!",
+      "callType": "snap-word",
+      "date": "2023-12-26",
+      "team": "DAL",
+      "sourceUrl": "https://africa.espn.com/nfl/story/_/id/39173730/cowboys-dak-prescott-nfl-qbs-here-go",
+      "sourceKind": "article",
+      "sourceLabel": "ESPN, Dec 26, 2023",
+      "heardBy": "publication",
+      "confidence": "medium",
+      "meaning": "Tells the line to stop communicating and get set for the snap",
+      "meaningSource": "https://africa.espn.com/nfl/story/_/id/39173730/cowboys-dak-prescott-nfl-qbs-here-go",
+      "checked": "2026-12-18",
+      "note": "2023 season. SI (May 29, 2025) quotes Schottenheimer saying the Cowboys are changing the cadence: https://www.si.com/nfl/cowboys/news/dallas-cowboys-tweaking-dak-prescott-famous-here-we-go-cadence. Use in 2025 or 2026 not yet heard."
+    }
+  ]
+}
