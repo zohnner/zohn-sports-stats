@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-18-oregon-state-13-0-best-start-previous-best-4-0",
+      "title": "Oregon State is 13-0; its best start in the previous 24 seasons was 4-0",
+      "dek": "The Beavers have played 10 of the 13 at home and none on an opponent's floor, and their 2 closest games came against the 2 best opponents.",
+      "date": "2026-12-18",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "ORST",
+        "CLE"
+      ],
+      "players": [
+        "5101672"
+      ],
+      "hero_stat": "13-0, after a best start of 4-0 in Oregon State's previous 24 seasons of ESPN records",
+      "url": "/ncaab/stories/2026-12-18-oregon-state-13-0-best-start-previous-best-4-0",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-17-texas-12-0-longest-opening-streak-since-2009-10",
       "title": "Texas is 12-0, its longest opening win streak since the 2009-10 season",
       "dek": "Matas Vokietaitis had 27 points and 13 rebounds in an 88-76 win over Memphis; in 24 seasons of ESPN schedules before this one, only the 2009-10 team opened longer.",
