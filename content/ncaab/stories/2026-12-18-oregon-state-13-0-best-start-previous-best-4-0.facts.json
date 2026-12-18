@@ -1,0 +1,274 @@
+{
+ "facts": [
+  {
+   "key": "orst_w",
+   "value": 13,
+   "label": "Oregon State wins (13-0) through 2026-12-17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "orst_l",
+   "value": 0,
+   "label": "Oregon State losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "orst_pts",
+   "value": 107,
+   "label": "Oregon State points vs Cleveland State, 2026-12-17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "cle_pts",
+   "value": 76,
+   "label": "Cleveland State points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "prior_best",
+   "value": 4,
+   "label": "derived: Oregon State longest opening win streak, 2002-03 through 2025-26 seasons (4 in 2015-16 and 2024-25; both lost game 5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2025"
+  },
+  {
+   "key": "game5",
+   "value": 5,
+   "label": "game number of the first loss in 2015-16 and 2024-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2016"
+  },
+  {
+   "key": "prior_seasons",
+   "value": 24,
+   "label": "derived: seasons of ESPN Oregon State schedules checked before this one (season=2003 through season=2026)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2003"
+  },
+  {
+   "key": "yr_2002",
+   "value": 2002,
+   "label": "2002-03 season, earliest ESPN Oregon State schedule checked (season=2003)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2003"
+  },
+  {
+   "key": "yr_03",
+   "value": 3,
+   "label": "2002-03 season suffix; also the 3-0 start of 2025-26 and the Tulsa margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2003"
+  },
+  {
+   "key": "yr_2025",
+   "value": 2025,
+   "label": "2025-26 season (season=2026), 3-0 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2026"
+  },
+  {
+   "key": "yr_26",
+   "value": 26,
+   "label": "2025-26 season suffix",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2026"
+  },
+  {
+   "key": "yr_2024",
+   "value": 2024,
+   "label": "2024-25 season (season=2025), 4-0 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2025"
+  },
+  {
+   "key": "yr_25",
+   "value": 25,
+   "label": "2024-25 season suffix",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2025"
+  },
+  {
+   "key": "yr_2015",
+   "value": 2015,
+   "label": "2015-16 season (season=2016), 4-0 start",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2016"
+  },
+  {
+   "key": "yr_16",
+   "value": 16,
+   "label": "2015-16 season suffix",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2016"
+  },
+  {
+   "key": "unbeaten",
+   "value": 6,
+   "label": "Division I teams with no losses (HPU 13-0, ORST 13-0, IU 12-0, TEX 12-0, VAN 11-0, LSU 10-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "hpu_13",
+   "value": 13,
+   "label": "High Point wins (13-0)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "d1_teams",
+   "value": 365,
+   "label": "Division I teams in ESPN standings",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "two",
+   "value": 2,
+   "label": "teams with 13 wins and no losses (High Point, Oregon State); also Arizona State margin",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027"
+  },
+  {
+   "key": "home",
+   "value": 10,
+   "label": "derived: true home games (not neutral site) of 13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "neutral",
+   "value": 3,
+   "label": "derived: neutral-site games (Oregon, Tulsa, San Francisco)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "road",
+   "value": 0,
+   "label": "true road games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "opp_w",
+   "value": 71,
+   "label": "derived: combined wins of the 13 opponents (current records from each team's ESPN team route, e.g. Tulsa)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/202"
+  },
+  {
+   "key": "opp_l",
+   "value": 70,
+   "label": "derived: combined losses of the 13 opponents excluding their 13 losses to Oregon State (83 total - 13)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/202"
+  },
+  {
+   "key": "avg_margin",
+   "value": 18.8,
+   "label": "derived: Oregon State average margin, 13 games (1,211 points for, 967 against)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "hundred",
+   "value": 100,
+   "label": "100-point threshold",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "hundred_n",
+   "value": 4,
+   "label": "derived: games with 100+ points (102 Weber State, 109 East Texas A&M, 117 Lamar, 107 Cleveland State); also teammates averaging 11.2-15.5",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "tul_w",
+   "value": 9,
+   "label": "Tulsa wins (9-3), best record among Oregon State opponents",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/202"
+  },
+  {
+   "key": "tul_l",
+   "value": 3,
+   "label": "Tulsa losses (9-3); also Oregon State's margin over Tulsa",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/202"
+  },
+  {
+   "key": "asu_w",
+   "value": 8,
+   "label": "Arizona State wins (8-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/9"
+  },
+  {
+   "key": "orst_tul",
+   "value": 69,
+   "label": "Oregon State points vs Tulsa (neutral, 2026-11-22)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "tul_pts",
+   "value": 66,
+   "label": "Tulsa points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "orst_asu",
+   "value": 83,
+   "label": "Oregon State points vs Arizona State (home, 2026-12-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "asu_pts",
+   "value": 81,
+   "label": "Arizona State points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "orst_mil",
+   "value": 85,
+   "label": "Oregon State points vs Milwaukee (home, 2026-11-29)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "mil_pts",
+   "value": 76,
+   "label": "Milwaukee points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "freitag_ppg",
+   "value": 20.0,
+   "label": "derived: Daniel Freitag points per game, 240 in 12 games, from the 13 ESPN box scores (missed the Milwaukee game)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "freitag_gp",
+   "value": 12,
+   "label": "games Daniel Freitag played",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "freitag_share",
+   "value": 19.8,
+   "label": "derived: Daniel Freitag share of Oregon State points, 240 of 1,211",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "team_pts",
+   "value": 1211,
+   "label": "derived: Oregon State points in 13 games, sum of box scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "lo",
+   "value": 11.2,
+   "label": "derived: Chris Johnson points per game (145 in 13), lowest of the 4 teammates",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "hi",
+   "value": 15.5,
+   "label": "derived: Josiah Lake II points per game (202 in 13), highest of the 4 teammates",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "five",
+   "value": 5,
+   "label": "derived: Oregon State players averaging 10+ points (Freitag 20.0, Lake 15.5, Smiley 14.3, Gory 12.8, Johnson 11.2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921172"
+  },
+  {
+   "key": "orst_ore",
+   "value": 82,
+   "label": "Oregon State points vs Oregon (neutral, 2026-11-20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  },
+  {
+   "key": "ore_pts",
+   "value": 71,
+   "label": "Oregon points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/204/schedule?season=2027"
+  }
+ ]
+}
