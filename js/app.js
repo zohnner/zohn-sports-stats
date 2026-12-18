@@ -1013,8 +1013,8 @@ function loadHome() {
     grid.innerHTML = `
         ${isFirstVisit ? `
         <div class="home-welcome">
-            <strong class="home-welcome-headline">Serious stats for serious fans — no login, ever.</strong>
-            <span class="home-welcome-sub">Live scores and stats for MLB, NFL, NBA, WNBA and college football and basketball. Every number we compute shows how we got it. Free, no account.</span>
+            <strong class="home-welcome-headline">Serious stats for serious fans. No account needed.</strong>
+            <span class="home-welcome-sub">Live scores and stats for MLB, NFL, NBA, WNBA and college football and basketball. Every number we compute shows how we got it.</span>
         </div>` : ''}
         <div class="sl-layout home-hub-layout">
             <div class="sl-primary">

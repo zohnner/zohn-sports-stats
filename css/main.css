@@ -163,7 +163,10 @@ header {
     text-transform: uppercase;
 }
 
+/* The sport is already named by the pressed sport pill; a second label under
+   the wordmark read as a tagline. Kept in the DOM for screen readers. */
 .brand-sub {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
     font-size: var(--text-xs);
     font-weight: 600;
     color: var(--text-muted);
@@ -494,9 +497,11 @@ a.nav-tab { text-decoration: none; }
     .ticker-viewport::-webkit-scrollbar { display: none; }
 }
 
-/* ── Menu button (mobile only) ──────────────────────────────── */
+/* ── Menu button ──────────────────────────────────────────────
+   Hidden at every width: on phones the bottom bar's More opens the same
+   panel, and a second menu control in the header only doubled it. */
 .menu-btn {
-    display: flex;
+    display: none;
     align-items: center;
     justify-content: center;
     width: 40px;
@@ -3507,9 +3512,9 @@ a:focus:not(:focus-visible),
     color: var(--text-secondary);
 }
 .home-filter-pill.active {
-    background: var(--color-chip-bg);
-    border-color: var(--color-chip-border);
-    color: var(--color-chip);
+    background: var(--accent-subtle);
+    border-color: var(--accent-border);
+    color: var(--accent);
 }
 .home-filter-pill--live.active {
     background: var(--color-live-subtle);
