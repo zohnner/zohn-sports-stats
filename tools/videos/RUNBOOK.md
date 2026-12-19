@@ -2,7 +2,7 @@
 
 | | Data video | Interview clip | Footage clip |
 |---|---|---|---|
-| What | Vertical 1080x1920, 15-30s, rendered from a published story | A presser/postgame moment built from a Muse packet: karaoke captions, Data and Verdict cards | A cut of someone else's video (presser, show segment) |
+| What | Vertical 1080x1920, 15-32s, rendered from a published story | A presser/postgame moment built from a Muse packet: karaoke captions, Data and Verdict cards | A cut of someone else's video (presser, show segment) |
 | Made by | `render-story.cjs`, automatically for every new story | A Claude build session, from a packet in the private `zohnner/sportstrata-clips` repo | `cut-clip.cjs`, from a source file you have |
 | Numbers | Only the story's own, which passed the story number checker | Only the packet's, each with Muse's citation | None added |
 | Stored | Workers KV, on the free plan | Workers KV, private, only after Muse's QA passes (`upload-clip.cjs`) | Your computer only. Never uploaded |
@@ -68,7 +68,7 @@ Every story gets a video from its own text with no script. A script makes it a b
 }
 ```
 
-Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light), `board` (3-8 teams that slide from one order into another, such as records into playoff seeds, with an optional cut line; the format is in `tools/stories/PLAYBOOK.md`, *Playoff Picture*). The first beat must be a hook, at most 6 beats, at most 30 seconds.
+Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light), `board` (3-8 teams that slide from one order into another, such as records into playoff seeds, with an optional cut line; the format is in `tools/stories/PLAYBOOK.md`, *Playoff Picture*). The first beat must be a hook, at most 6 beats, at most 32 seconds.
 
 **Reading pace (D-NEXT).** Every line stays whole on screen for its words at 3 a second plus a 1-second hold, the pace the owner found readable on a phone. A long hook therefore makes a longer video; short lines keep it quick.
 

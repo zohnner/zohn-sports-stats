@@ -33,7 +33,7 @@ test('the hook also leaves time to read the teaser under it', () => {
     assert.ok(teased - bare > 1.2, `teaser label adds ${teased - bare}s`);
 });
 
-test('every committed script still fits in the 30-second limit at the new pace', () => {
+test('every committed script still fits in the length limit at the new pace', () => {
     const root = path.join(__dirname, '..');
     for (const sport of fs.readdirSync(path.join(root, 'content', 'videos'))) {
         for (const f of fs.readdirSync(path.join(root, 'content', 'videos', sport))) {

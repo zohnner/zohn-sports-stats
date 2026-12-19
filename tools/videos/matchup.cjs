@@ -24,12 +24,15 @@ const STATS = {
 };
 
 // Beat timing, seconds: the face-off, then each optional panel in turn.
-const T = { HEAD: 3.6, FORM: 2.8, TAPE_IN: 0.5, ROW: 1.1, TAPE_HOLD: 0.7, PRED: 3.4 };
+// Slowed to the reading pace (D-NEXT) after the owner found the HOU at PIT
+// sample "a little fast": each tape row holds long enough to read its label
+// and both values, and every panel holds a second after its last motion.
+const T = { HEAD: 4.6, FORM: 4.0, TAPE_IN: 0.5, ROW: 2.0, TAPE_HOLD: 0.7, PRED: 4.2 };
 
 function sections(b) {
     const out = [{ kind: 'head', len: T.HEAD }];
     if (b.form) out.push({ kind: 'form', len: T.FORM });
-    if (b.rows && b.rows.length) out.push({ kind: 'tape', len: T.TAPE_IN + b.rows.length * T.ROW + T.TAPE_HOLD });
+    if (b.rows && b.rows.length) out.push({ kind: 'tape', len: T.TAPE_IN + b.rows.length * T.ROW + T.TAPE_HOLD, rowIn: T.TAPE_IN, row: T.ROW });
     if (b.predictor) out.push({ kind: 'pred', len: T.PRED });
     let t = 0;
     return out.map(s => { const r = { ...s, l0: +t.toFixed(2), l1: +(t + s.len).toFixed(2) }; t += s.len; return r; });

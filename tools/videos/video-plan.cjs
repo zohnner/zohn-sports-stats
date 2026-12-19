@@ -197,7 +197,7 @@ const OUTRO_SEC = 0.8;
 const CTA_SEC = 0.8;
 
 // ---- script validation
-const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 30, nameChars: 24 };
+const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 32, nameChars: 24 };
 const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'board', 'winprob', 'matchup'];
 const GAME_BEATS = ['winprob', 'matchup'];
 const WP_SPORTS = ['nfl', 'ncaaf'];

@@ -46,7 +46,7 @@ function soundEvents(plan) {
             for (const sec of b.sections) {
                 const at = s + sec.l0;
                 if (sec.kind === 'form') ['away', 'home'].forEach((ha, r) => b.form[ha].split('').forEach((g, i) => add(at + 0.3 + i * 0.36 + r * 0.04, 'tick', g === 'W' ? 0.9 : 0.15)));
-                if (sec.kind === 'tape') b.rows.forEach((_, k) => add(at + 0.5 + k * 1.1, 'pluck', k / Math.max(1, b.rows.length - 1)));
+                if (sec.kind === 'tape') b.rows.forEach((_, k) => add(at + sec.rowIn + k * sec.row, 'pluck', k / Math.max(1, b.rows.length - 1)));
                 if (sec.kind === 'pred') { add(at + 0.1, 'whoosh'); countUp(at + 0.4, at + 1.7); add(at + 1.7, 'hit'); }
             }
         }

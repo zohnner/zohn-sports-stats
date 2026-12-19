@@ -621,7 +621,7 @@ function muAnim(b, el, l) {
     if (sec.kind === 'tape') {
       var rows = p.querySelectorAll('.mu-row'), n = rows.length;
       rows.forEach(function (row, k) {
-        var r0 = 0.5 + k * 1.1, r1 = r0 + 1.1, isLast = k === n - 1;
+        var r0 = sec.rowIn + k * sec.row, r1 = r0 + sec.row, isLast = k === n - 1;
         var qi = ease((t - r0) / 0.25), qo = isLast ? 1 : clamp((r1 - t) / 0.2);
         row.style.opacity = t >= r0 && (t < r1 || isLast) ? Math.min(qi, qo) : 0;
         var qb = ease((t - r0 - 0.15) / 0.5);
