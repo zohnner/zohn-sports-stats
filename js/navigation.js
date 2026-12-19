@@ -1164,6 +1164,13 @@ function _staleCodeReload(route, env = {
 function _loadFromHash() {
     // D-041 Phase 1: edge-prerendered path URLs (e.g. /mlb/team/nyy) set window.__SS_ROUTE
     // so the SPA boots straight to the entity. Additive — normal loads never set it.
+    // In-app moves to a view with no path of its own keep the old path and set
+    // only the hash (/mlb#arcade), so a hash naming a different view is where
+    // the reader was: it wins over the path's route, or a refresh lands on the hub.
+    const _bootHash = window.location.hash.slice(1).toLowerCase();
+    if (window.__SS_ROUTE && _bootHash && !_bootHash.startsWith(String(window.__SS_ROUTE).toLowerCase())) {
+        window.__SS_ROUTE = '';
+    }
     if (window.__SS_ROUTE) {
         const _r = window.__SS_ROUTE; window.__SS_ROUTE = '';
         let _m;
@@ -1434,8 +1441,8 @@ const SUB_NAV_TABS = {
         ] },
         { l: 'Tools', cols: [
             { items: [
-                { v: 'mlb-builder', l: 'Builder' }, { v: 'mlb-prep', l: 'Prep' },
-                { v: 'mlb-highlight-card', l: 'Highlight' }, { v: 'arcade', l: 'Arcade' },
+                { v: 'mlb-builder', l: 'Stat Builder' }, { v: 'mlb-prep', l: 'Game Prep' },
+                { v: 'mlb-highlight-card', l: 'Highlight Card' }, { v: 'arcade', l: 'Arcade' },
             ] },
         ] },
         { href: '/mlb/stories', l: 'Stories' },
@@ -1446,7 +1453,7 @@ const SUB_NAV_TABS = {
         { v: 'nfl-teams', l: 'Teams' },
         { v: 'nfl-standings', l: 'Standings' },
         { l: 'Analytics', cols: [
-            { items: [{ v: 'nfl-powerrankings', l: 'Power Rankings' }, { v: 'nfl-compare', l: 'Compare' }, { v: 'nfl-highlight-card', l: 'Highlight' }] },
+            { items: [{ v: 'nfl-powerrankings', l: 'Power Rankings' }, { v: 'nfl-compare', l: 'Compare' }, { v: 'nfl-highlight-card', l: 'Highlight Card' }] },
         ] },
         // Grouped into Draft Prep / In-Season (D-103) — mirrors what MENU_TABS.nfl's
         // mobile grouping already did; the desktop dropdown was the one place this
@@ -1610,8 +1617,8 @@ const MENU_TABS = {
         { v:'mlb-teams', l:'Teams', i:'teams' }, { v:'mlb-standings', l:'Standings', i:'standings' },
         { v:'mlb-games', l:'Scores', i:'scores' }, { v:'mlb-compare', l:'Compare', i:'compare' }, { href:'/mlb/stories', l:'Stories', i:'extra' }, { v:'news', l:'News', i:'extra' },
         { group:'Tools' },
-        { v:'mlb-builder', l:'Builder', i:'builder' },
-        { v:'mlb-prep', l:'Prep', i:'extra' }, { v:'mlb-highlight-card', l:'Highlight', i:'extra' }, { v:'arcade', l:'Arcade', i:'arcade' },
+        { v:'mlb-builder', l:'Stat Builder', i:'builder' },
+        { v:'mlb-prep', l:'Game Prep', i:'extra' }, { v:'mlb-highlight-card', l:'Highlight Card', i:'extra' }, { v:'arcade', l:'Arcade', i:'arcade' },
     ],
     nfl: [
         { group:'Stats & Leaders' },
@@ -1629,7 +1636,7 @@ const MENU_TABS = {
         { v:'nfl-waivers', l:'Waiver Wire', i:'extra' }, { v:'nfl-pickem', l:"Pick'em", i:'extra' },
         { v:'nfl-leagues', l:'Leagues', i:'extra' },
         { group:'Tools' },
-        { v:'nfl-highlight-card', l:'Highlight', i:'extra' },
+        { v:'nfl-highlight-card', l:'Highlight Card', i:'extra' },
     ],
     ncaaf: [
         { group:'College Football' },
@@ -1684,7 +1691,7 @@ function _renderMenuPanel(sport) {
 const BOTTOM_NAV_TABS = {
     home: [
         { v: 'home', l: 'Today', i: 'scores' }, { href: '/stories', l: 'Stories', i: 'trending' },
-        { search: true, l: 'Search', i: 'search' }, { href: '/about', l: 'About', i: 'leaders' },
+        { search: true, l: 'Search', i: 'search' }, { href: '/videos', l: 'Videos', i: 'leaders' },
         { more: true, l: 'More', i: 'extra' },
     ],
     mlb: [

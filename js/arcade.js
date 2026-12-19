@@ -79,7 +79,7 @@ function loadArcade() {
                 <p class="arcade-game-desc">${desc}</p>
                 <div class="arcade-game-meta"><span>${difficulty}</span></div>
                 <button class="arcade-play-btn${isDone ? ' arcade-play-btn--replay' : ''}" onclick="${onplay}">
-                    ${isDone ? replayLabel : (isFeatured ? 'Play Now →' : 'Play')}
+                    ${isDone ? replayLabel : 'Play'}
                 </button>
             </div>`;
     };
@@ -130,7 +130,7 @@ function loadArcade() {
                     ${_card('trade', tradeSave,
                         `<div class="arcade-completed-badge">${_iconSvg('check', 14)} ${tradeSave?.correct ? 'Correct' : 'Missed'}</div>`,
                         'Trade Tree Tracker',
-                        'Fill in the missing player from a famous MLB trade chain. Deep knowledge rewarded.',
+                        'Fill in the missing player from a famous MLB trade chain.',
                         'Hard',
                         'startTradeTree()',
                         'Play Again'

@@ -195,3 +195,13 @@ test('fmt shows dashes for missing, decimals for rates, one place per game', () 
     assert.equal(T.fmt(pct, 63, true), '63.0');
     assert.equal(T.fmt({ k: 'defensive.sacks', l: 'SACK' }, 9.5, false), '9.5');
 });
+
+test('leaders skip players under the games floor, like the shading does', () => {
+    const { rows } = T.parse(FIX, 'passing');
+    const k = T.category('passing').lead[T.category('passing').lead.length - 1];
+    const backup = { ...rows[0], id: 'backup', name: 'Short Sample', v: { ...rows[0].v, [k]: 9999, [T.GP_KEY]: 1 } };
+    const all = [...rows, backup];
+    const groups = T.leaders(all, 'passing', new Set(all.map(r => r.id)));
+    const g = groups.find(x => x.col.k === k);
+    assert.ok(g && !g.top.some(r => r.id === 'backup'), 'a one-game backup never tops a leader card');
+});
