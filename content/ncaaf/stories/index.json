@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-19-defending-champions-0-2-in-12-team-playoff",
+      "title": "Defending champions are 0-2 in the 12-team College Football Playoff",
+      "dek": "No. 8 BYU beat No. 9 Indiana 31-21 in the first round on Friday, a year after the Hoosiers went 16-0, and Ohio State's title defense ended in its first playoff game too.",
+      "date": "2026-12-19",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "IU",
+        "BYU",
+        "OSU"
+      ],
+      "players": [
+        "5141367"
+      ],
+      "hero_stat": "0-2 for defending champions in the 12-team playoff",
+      "url": "/ncaaf/stories/2026-12-19-defending-champions-0-2-in-12-team-playoff",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-12-08-utah-13-0-first-since-2008",
       "title": "Utah is 13-0 for the first time since 2008",
       "dek": "Devon Dampier threw for 401 yards and ran for 94 in a 34-33 Big 12 title win over Texas Tech, and he has 45 total touchdowns this season.",

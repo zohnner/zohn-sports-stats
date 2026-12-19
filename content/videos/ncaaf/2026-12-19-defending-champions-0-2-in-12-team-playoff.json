@@ -1,0 +1,14 @@
+{
+  "story": "ncaaf/2026-12-19-defending-champions-0-2-in-12-team-playoff",
+  "team": "IU",
+  "teamName": "Indiana Hoosiers",
+  "caption": "The Indiana Hoosiers went 16-0 and won the national title. A year later BYU knocked them out of the College Football Playoff 31-21 in the first round. Defending champions are now 0-2 in the 12-team playoff.",
+  "hashtags": ["#IndianaHoosiers", "#BYUCougars", "#OhioStateBuckeyes", "#CFBPlayoff"],
+  "beats": [
+    { "type": "hook", "text": "No defending champion has won a game in the *12-team playoff*." },
+    { "type": "stat", "kicker": "Defending champions", "value": "0-2", "label": "in playoff games" },
+    { "type": "text", "text": "Ohio State lost its first playoff game the next year, *24-14* to Miami." },
+    { "type": "text", "text": "Indiana went 16-0 last year. On Friday, BYU won *31-21*." },
+    { "type": "text", "text": "Bear Bachmeier threw 3 touchdown passes on 15 of 20." }
+  ]
+}
