@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-18T23:40:59.210Z",
+  "ranAt": "2026-12-19T00:40:59.255Z",
   "dryRun": false,
-  "itemCount": 615,
+  "itemCount": 626,
   "watching": 65,
   "health": [
     {
@@ -175,70 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-18",
-      "firedAt": "2026-12-18T23:40:59.210Z",
+      "id": "luka-doncic|injury|2026-12-18",
+      "firedAt": "2026-12-19T00:40:59.255Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Luka Doncic",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Warriors’ Nikola Jokic Dream Gets Unexpected Boost Amid Anthony Davis Trade Talks - heavy.com",
+      "event": "injury",
+      "headline": "Lakers receive positive Luka Doncic injury update against Timberwolves - New York Post",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 6,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-18T23:15:51.000Z",
-      "score": 34,
+      "firstSeenAt": "2026-12-19T00:29:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Warriors’ Nikola Jokic Dream Gets Unexpected Boost Amid Anthony Davis Trade Talks - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaktoQUxWNmFiWkFvMFAteDRaUm0yYmlLU0ZVMk1QUUFpVC1QRFhxaUp5YmhIUkU2cGRiSjN3c1k5VVdkakpvT0F0bGZqNjdKbDVHY0NNU1FNcGhLNFlJTjM5ZEl2Q2xKVTVYTXBEWXNLT0VKd0FJbXVpU0h5dGI4X0JhckpLX09YT212WkRtRXkyWTVsSzZGZUprOGpEZXhlOFNEWkZHMm80alE?oc=5",
-          "at": "2026-12-18T23:15:51.000Z"
+          "title": "Lakers receive positive Luka Doncic injury update against Timberwolves - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNMGprdjRaUG1YR183dlpMa2pvN3J2c3FIOGdwcmd0eXpwbHVQNmdmbjlNRll5Ui1kd0hSbFk1RE5YaGFxMG5vTUNjY3hkcGN4NnJSRlRBeE1tY1AzNlJ1Zjlzd252OUtmS0lFaUpEY1ZXaG1YajZUQ2o5RGMtYVdSN3VPTERFamxWc3Vtbkl3?oc=5",
+          "at": "2026-12-19T00:29:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Celtics Explore Anthony Davis Trade Amid Contract Uncertainty - Peradaban.id",
-          "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5JWHJPTklyTU1Vb1VBYmllQWJhWnhtS24ya2RhdW9FelVuaDZLQzhiU3ZhenFzQWJwVzRWb3U2S1FUQ0pqYkxkdnNKSjlHdXJYLWI3VXkwaHBRcVlQb1ZpYVRtREJxZDhrMGc?oc=5",
-          "at": "2026-12-18T23:18:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "knicks - wizards",
-          "url": "https://www.bulletsforever.com/washington-wizards-preview/74871/washington-wizards-new-york-knicks-nba-game-preview",
-          "at": "2026-12-18T23:20:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Celtics Weigh Anthony Davis Trade as Center Rotation Improves - BeritaJejaring.co.id",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE91eEtlQ2U1b2pxSzFVZHp2R3NwS3RRY0VSZDFiWW9LOFhvb1RMWXlUd0RDUzhSRW5ibno5c2R5TDB5X2RidVNpdEtNaVRnZ09Hb2hucU12NDVLY1RKOUlORm9LNkJSVWxKNXBv?oc=5",
-          "at": "2026-12-18T23:28:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Anthony Davis Injured, Latest on Wizards Star's Status, Return Timeline Amid NBA Trade Rumors - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNanpVRWQ3SktqbEZON2tQRTNVaHU4NXRCX21lLWExenZHbU01S3NiQVllU1NKVzZ5eFRZTHA4YnVxNVhSbXFCTlR3NS1ybHhCNXVzTEU0T3F3bDNzS0ZzX2xxUUIxYXpqbFgzZ2ZYbzdHVkU1TWl1OE0xSkxmQ1lUd3pvV0ViRU9WNWFDb0lVX1RLUWY1STg5RTcyTmFHaGQzenBjM1BnQnNVeXVOTlp5Q2V4bXA0YzJ1U3RtWjV3WGxpYW1YSzRKSGlNcXQ?oc=5",
-          "at": "2026-12-18T23:30:32.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Celtics Weigh Anthony Davis Trade Amid Roster and Salary Concerns - cwibc.co.id",
-          "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5tbGppZWxUZzAyUmk2UFdpVEVFUUF6Z3V4TFRvUDRTT19CaUFHc3V5dWE2dUwxTldrYzctNDNRZ1p4ZkVDR2hKWjk4RFFybmtJSGo2SVRjdENxdHZGd3V3?oc=5",
-          "at": "2026-12-18T23:31:00.000Z"
+          "family": "yahoo",
+          "title": "Lakers receive positive Luka Doncic injury update against Timberwolves",
+          "url": "https://sports.yahoo.com/nba/articles/lakers-receive-positive-luka-doncic-002938859.html",
+          "at": "2026-12-19T00:29:38.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
