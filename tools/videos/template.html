@@ -56,6 +56,22 @@ body{font-family:Inter,system-ui,sans-serif;color:var(--text);font-feature-setti
 .col em{position:absolute;font-style:normal;font-size:44px;font-weight:700;color:var(--accent);opacity:0;white-space:nowrap}
 .collabs{display:flex;gap:12px;margin-top:14px}
 .collabs span{flex:1;text-align:center;font-size:24px;font-weight:600;color:var(--muted)}
+.bhead{position:relative;height:56px;margin:-14px 0 22px}
+.bhead span{position:absolute;left:0;top:0;font-size:38px;font-weight:600;color:var(--muted);letter-spacing:.01em;white-space:nowrap}
+.bhead .bto{color:var(--accent);font-weight:700}
+.board{position:relative;width:840px}
+.brow{position:absolute;left:0;width:840px;display:flex;align-items:center;gap:22px;font-weight:700;opacity:0}
+.brow .sd{width:74px;text-align:right;font-size:44px;color:var(--muted);opacity:0}
+.brow .ch{width:14px;align-self:stretch;margin:14px 0;border-radius:4px}
+.brow .tm{flex:1;font-size:66px;letter-spacing:.01em}
+.brow .rc{font-size:66px;letter-spacing:-.02em;color:var(--muted)}
+.brow.hi .tm{color:var(--text)}
+.brow.hi .rc{color:var(--accent)}
+.brow.hi::before{content:"";position:absolute;left:96px;right:-18px;top:6px;bottom:6px;border-radius:12px;background:color-mix(in srgb,var(--accent) 16%,transparent);opacity:var(--g,0)}
+.bcut{position:absolute;left:0;width:840px;height:5px;margin-top:-2px;background:var(--text);border-radius:3px;transform-origin:left;transform:scaleX(0)}
+.bcl{position:absolute;margin-top:-24px;height:48px;line-height:48px;padding:0 16px;background:var(--ink);font-size:30px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;opacity:0}
+.bcl.up{left:96px;color:var(--text)}
+.bcl.dn{right:0;color:var(--muted)}
 .name{align-self:flex-start;margin-bottom:34px;padding:12px 22px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-size:40px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .tease{display:flex;align-items:baseline;gap:22px;margin-top:56px;opacity:0}
 .tease .tn{font-size:150px;font-weight:700;letter-spacing:-.04em;line-height:.9;color:var(--accent);white-space:nowrap}
@@ -194,6 +210,28 @@ var BUILD = {
       c.appendChild(col); labs.appendChild(mk('span', null, p.label));
     });
     el.appendChild(c); el.appendChild(labs);
+  },
+  // Rows in the first order, each sliding to its place in the second (D-NEXT).
+  board: function (b, el) {
+    el.appendChild(mk('div', 'title', b.title));
+    var hd = mk('div', 'bhead');
+    hd.appendChild(mk('span', 'bfrom', b.from)); hd.appendChild(mk('span', 'bto', b.to)); el.appendChild(hd);
+    var n = b.rows.length, gap = b.cut ? 72 : 0, rh = Math.min(104, Math.floor((700 - gap) / n));
+    var bd = mk('div', 'board'); bd.style.height = (n * rh + gap) + 'px'; bd.dataset.rh = rh; bd.dataset.gap = gap;
+    b.rows.forEach(function (r, i) {
+      var row = mk('div', 'brow' + (r.hi ? ' hi' : '')); row.style.height = rh + 'px';
+      row.dataset.from = i; row.dataset.to = r.seed - 1;
+      row.appendChild(mk('span', 'sd', String(r.seed)));
+      var ch = mk('span', 'ch'); ch.style.background = (b.colors && b.colors[r.team]) || 'var(--slate)'; row.appendChild(ch);
+      row.appendChild(mk('span', 'tm', r.team)); row.appendChild(mk('span', 'rc', r.record));
+      bd.appendChild(row);
+    });
+    if (b.cut) {
+      var y = b.cut.after * rh + gap / 2, line = mk('div', 'bcut'); line.style.top = y + 'px'; bd.appendChild(line);
+      var up = mk('div', 'bcl up', b.cut.above); up.style.top = y + 'px'; bd.appendChild(up);
+      var dn = mk('div', 'bcl dn', b.cut.below); dn.style.top = y + 'px'; bd.appendChild(dn);
+    }
+    el.appendChild(bd);
   },
   winprob: function (b, el) {
     var C = b.chart, W = 840, H = 440, TOP = 30, PH = 380, NS = 'http://www.w3.org/2000/svg';
@@ -583,7 +621,7 @@ function muAnim(b, el, l) {
     if (sec.kind === 'tape') {
       var rows = p.querySelectorAll('.mu-row'), n = rows.length;
       rows.forEach(function (row, k) {
-        var r0 = 0.5 + k * 1.1, r1 = r0 + 1.1, isLast = k === n - 1;
+        var r0 = sec.rowIn + k * sec.row, r1 = r0 + sec.row, isLast = k === n - 1;
         var qi = ease((t - r0) / 0.25), qo = isLast ? 1 : clamp((r1 - t) / 0.2);
         row.style.opacity = t >= r0 && (t < r1 || isLast) ? Math.min(qi, qo) : 0;
         var qb = ease((t - r0 - 0.15) / 0.5);
@@ -600,7 +638,39 @@ function muAnim(b, el, l) {
   });
 }
 
+var eio = function (x) { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+
+// Board: rows slide in, hold in the first order, then cross to the second at
+// once (risers drift right, fallers left, so the paths read as a swap), the
+// seeds pop in, and the cut line draws across with its two labels.
+function boardAnim(b, el, l) {
+  var T = b.timing, bd = $('.board', el), rh = Number(bd.dataset.rh), gap = Number(bd.dataset.gap), sw = (l - T.shuffleAt) / 0.9;
+  var cutAfter = b.cut ? b.cut.after : 1e9;
+  var a = $('.bfrom', el), z = $('.bto', el), hq = ease((l - T.shuffleAt) / 0.4);
+  $('.title', el).style.opacity = ease(l / 0.3);
+  a.style.opacity = ease(l / 0.3) * (1 - hq); a.style.transform = 'translateY(' + (-hq * 24) + 'px)';
+  z.style.opacity = hq; z.style.transform = 'translateY(' + ((1 - hq) * 24) + 'px)';
+  el.querySelectorAll('.brow').forEach(function (row, i) {
+    var f = Number(row.dataset.from), to = Number(row.dataset.to), q = ease((l - 0.3 - i * 0.1) / 0.35);
+    var s = eio(sw - Math.abs(to - f) * 0.015), arc = Math.sin(Math.PI * s), dir = to < f ? 1 : to > f ? -1 : 0;
+    row.style.opacity = q;
+    // Rows below the cut drop by the gap as they reach the second order.
+    row.style.top = ((f + (to - f) * s) * rh + (to >= cutAfter ? gap * s : 0)) + 'px';
+    row.style.zIndex = dir > 0 ? 3 : dir < 0 ? 1 : 2;
+    row.style.transform = 'translateX(' + ((1 - q) * -70 + dir * arc * 46) + 'px) scale(' + (1 + Math.abs(dir) * arc * 0.05) + ')';
+    var sd = $('.sd', row), sp = (l - T.seedAt - to * 0.04) / 0.3;
+    sd.style.opacity = ease(sp); sd.style.transform = 'scale(' + punch(sp - 1) + ')';
+    if (row.classList.contains('hi')) row.style.setProperty('--g', ease((l - T.cutAt - 0.2) / 0.4));
+  });
+  var cut = $('.bcut', el);
+  if (cut) {
+    cut.style.transform = 'scaleX(' + ease((l - T.cutAt) / 0.4) + ')';
+    el.querySelectorAll('.bcl').forEach(function (c) { var p = ease((l - T.cutAt - 0.25) / 0.3); c.style.opacity = p; c.style.transform = 'translateY(' + ((1 - p) * (c.classList.contains('up') ? 14 : -14)) + 'px)'; });
+  }
+}
+
 var ANIM = {
+  board: boardAnim,
   matchup: muAnim,
   winprob: wpAnim,
   hook: animHook, text: animSay,

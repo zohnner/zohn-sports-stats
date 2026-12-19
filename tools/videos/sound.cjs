@@ -1,7 +1,8 @@
 // Sound effects for a data video (D-241), synthesized from the plan's own
 // timings: a whoosh on each beat change, rising ticks while a number counts,
 // a low hit when it lands, a pluck per bar, and for a win-probability line a
-// riser into each swing and a chord on the final; for a pregame matchup a
+// riser into each swing and a chord on the final; for a board a pluck per row,
+// a riffle while the rows swap and a thud on the cut line; for a pregame matchup a
 // run-in, a helmet clack at the clash, a flip per form chip, a pluck per tape row. Made from sine waves and seeded
 // noise, so there is nothing to license and the same plan always sounds the
 // same. Kept quiet: the owner can still lay a TikTok sound over it.
@@ -45,9 +46,18 @@ function soundEvents(plan) {
             for (const sec of b.sections) {
                 const at = s + sec.l0;
                 if (sec.kind === 'form') ['away', 'home'].forEach((ha, r) => b.form[ha].split('').forEach((g, i) => add(at + 0.3 + i * 0.36 + r * 0.04, 'tick', g === 'W' ? 0.9 : 0.15)));
-                if (sec.kind === 'tape') b.rows.forEach((_, k) => add(at + 0.5 + k * 1.1, 'pluck', k / Math.max(1, b.rows.length - 1)));
+                if (sec.kind === 'tape') b.rows.forEach((_, k) => add(at + sec.rowIn + k * sec.row, 'pluck', k / Math.max(1, b.rows.length - 1)));
                 if (sec.kind === 'pred') { add(at + 0.1, 'whoosh'); countUp(at + 0.4, at + 1.7); add(at + 1.7, 'hit'); }
             }
+        }
+        if (b.type === 'board' && b.timing) {
+            // Timings follow template.html's boardAnim: a pluck as each row lands,
+            // a rattle while the rows swap, a tick per seed, a thud as the cut line draws.
+            const T = b.timing;
+            b.rows.forEach((r, i) => add(s + 0.3 + i * 0.1 + 0.2, 'pluck', i / Math.max(1, b.rows.length - 1)));
+            add(s + T.shuffleAt, 'shuffle');
+            b.rows.forEach(r => add(s + T.seedAt + (r.seed - 1) * 0.04 + 0.15, 'tick', 1 - (r.seed - 1) / Math.max(1, b.rows.length - 1)));
+            if (b.cut) { add(s + T.cutAt, 'thud'); add(s + T.cutAt + 0.25, 'hit'); }
         }
         if (b.type === 'columns') b.points.forEach((pt, i) => add(s + 0.4 + i * 0.07, i === b.hi ? 'hit' : 'pluck', i / Math.max(1, b.points.length - 1)));
     });
@@ -100,6 +110,18 @@ function paint(buf, e, noise) {
             const env = Math.min(1, i / (0.02 * RATE)) * Math.exp(-i / (0.6 * RATE));
             put(i, 0.09 * env * (Math.sin(2 * Math.PI * 220 * i / RATE) + Math.sin(2 * Math.PI * 330 * i / RATE) + 0.5 * Math.sin(2 * Math.PI * 440 * i / RATE)));
         }
+    } else if (e.kind === 'shuffle') {
+        // Cards riffling: a run of short filtered clicks over the swap, densest mid-way.
+        for (let k = 0; k < 18; k++) {
+            const x = k / 17, off = Math.round((0.05 + 0.8 * x) * RATE), amp = 0.22 * Math.sin(Math.PI * (0.15 + 0.85 * x));
+            let y = 0;
+            for (let i = 0; i < Math.round(0.025 * RATE); i++) { y += 0.35 * (noise() - y); put(off + i, amp * y * Math.exp(-i / (0.005 * RATE))); }
+        }
+    } else if (e.kind === 'thud') {
+        // The cut line landing: a low, short drum.
+        const n = Math.round(0.28 * RATE);
+        let ph = 0;
+        for (let i = 0; i < n; i++) { const f = 60 + 40 * Math.exp(-i / (0.03 * RATE)); ph += 2 * Math.PI * f / RATE; put(i, 0.45 * Math.sin(ph) * Math.exp(-i / (0.07 * RATE))); }
     } else if (e.kind === 'whoosh') {
         // Noise through a one-pole low-pass whose cutoff sweeps up then down.
         const n = Math.round(0.32 * RATE);
