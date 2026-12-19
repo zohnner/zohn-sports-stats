@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T17:41:11.760Z",
+  "ranAt": "2026-12-19T18:20:59.397Z",
   "dryRun": false,
-  "itemCount": 668,
+  "itemCount": 622,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|remarks|2026-12-19",
-      "firedAt": "2026-12-19T17:41:11.760Z",
+      "id": "luka-doncic|remarks|2026-12-19",
+      "firedAt": "2026-12-19T18:20:59.397Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "KC",
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "remarks",
-      "headline": "Eric Bieniemy calls apologetic Travis Kelce’s outburst ‘wrong’ after stunning sideline meltdown",
+      "headline": "Forget All-Star, Luka Doncic says Austin Reaves should be All-NBA - New York Post",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T17:15:18.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-19T17:55:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Forget All-Star, Luka Doncic says Austin Reaves should be All-NBA - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNS1dZVXJ3Si02Nl83a3hFQWV0eWd0VU1qd0VZcVJobXh1MmdRejhnUVBKenRWcDUzc1JfbGx3MURGQVV5S1B2alNVVnEzREhtX2tyVGVmM3g4QkNtUXJzTzZrVmtwLUZ5ckg4N01IOXk1aXUtR3BKN0VaQjA0QWVSVFlyMmN2dXUwQXc?oc=5",
+          "at": "2026-12-19T17:55:00.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Eric Bieniemy calls apologetic Travis Kelce’s outburst ‘wrong’ after stunning sideline meltdown",
-          "url": "https://sports.yahoo.com/nfl/articles/eric-bieniemy-calls-apologetic-travis-171518277.html",
-          "at": "2026-12-19T17:15:18.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patrick Mahomes not concerned by injury and believes Kansas City Chiefs have shown they cannot be stopped when at their best - Sky Sports",
-          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPZ0xsaDlIa1lMNnRaOWtmOUZnal9LYWh6aWM4Y3pRQnZ6RUx1Tkx2MUNELXJQY1pxU09XMGJKckdEZFF3T0FCc0plTnNsYng5VHFsWk1PWEZpb3phS0RVMDB0X3Brb3FlOVZtWlU5U2xHRms2ZkVXOTcxNWFpbEtweFVhS0JqVGhxZ2I1dWZMNkRzUjRZaGxNZTI4blhjdF9ZZHJ5OFdpeDJPSTZwcXFzLTNjUnhnUTRYa0NZWGV4VkwtdUxkTU1aemxCZXk2aTRkR1lLOVg0emphMEhFLTF5Wm5ucTI2NzhlQkJLUk5JNFhuNy03QnNoUDJ3bEQ?oc=5",
-          "at": "2026-12-19T17:16:56.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "“They’re mad at you for telling truth”: 3x Super Bowl champ doubles down on Travis Kelce criticism as Chiefs fans accuse him of unfair targeting - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPWVNZT1BNSFcxWVBzdk5seUdKWHdWQTBSSnZSUWFYRVlWV2UyTTNSS3VBNGxGTjBJRjg0N21XSV9PcWlyQXVuZnpsc1E2RmgwdmNnVXdwbnRJN2xPUHF1Rkh5OVBYckF0U2wwdF9GenNRZmdqOVNqcnJqQUlNdXNHLVI5U0s0ckl5ODk5YVhHa041X193MkhkcXc4SUd6WjFWeDR5Y2l6R3RRaTloVWZBNTZyTE9xb0kzTjJ2bTVnSWhWMlRZbWZyNkltZTkzeXJsdFZhVXFWSm1iVnVXTmVTQ3Z4dw?oc=5",
-          "at": "2026-12-19T17:21:00.000Z"
+          "title": "Forget All-Star, Luka Doncic says Austin Reaves should be All-NBA",
+          "url": "https://sports.yahoo.com/nba/articles/forget-star-luka-doncic-says-175529715.html",
+          "at": "2026-12-19T17:55:29.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs remarks",
-        "Kansas City Chiefs locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic remarks",
+        "Luka Doncic locker room"
       ]
     }
   ]
