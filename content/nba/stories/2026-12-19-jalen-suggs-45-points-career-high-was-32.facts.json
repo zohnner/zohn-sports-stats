@@ -1,0 +1,196 @@
+{
+ "facts": [
+  {
+   "key": "suggs_pts",
+   "value": 45,
+   "label": "Jalen Suggs points at Brooklyn, 2026-12-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_fgm",
+   "value": 17,
+   "label": "Suggs field goals made (17-28); also his 4th-quarter points (17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_fga",
+   "value": 28,
+   "label": "Suggs field goal attempts (17-28)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_3pm",
+   "value": 3,
+   "label": "Suggs threes made (3-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_3pa",
+   "value": 9,
+   "label": "Suggs three attempts (3-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_ftm",
+   "value": 8,
+   "label": "Suggs free throws made (8-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_fta",
+   "value": 11,
+   "label": "Suggs free throw attempts (8-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_reb_ast",
+   "value": 7,
+   "label": "Suggs rebounds; also assists (7 each)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_min",
+   "value": 36,
+   "label": "Suggs minutes",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "orl_pts",
+   "value": 101,
+   "label": "Orlando Magic final score at Brooklyn",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "bkn_pts",
+   "value": 97,
+   "label": "Brooklyn Nets final score vs Orlando",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_q2",
+   "value": 19,
+   "label": "derived: Suggs points in the 2nd quarter, summed from scoring plays where he is the first participant",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_q4",
+   "value": 17,
+   "label": "derived: Suggs points in the 4th quarter, summed from scoring plays",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "orl_q4",
+   "value": 26,
+   "label": "Orlando 4th-quarter points (linescore)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "tie_score",
+   "value": 95,
+   "label": "Score was tied 95-95 with 1:29 left before Suggs's floater with 50.2 seconds left (plays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "suggs_last6",
+   "value": 6,
+   "label": "derived: Orlando's last 6 points (97, 99, 101) all scored by Suggs in the final 51 seconds (plays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  },
+  {
+   "key": "orl_wins",
+   "value": 14,
+   "label": "Orlando record after the game: 14 wins (14-12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218"
+  },
+  {
+   "key": "orl_losses",
+   "value": 12,
+   "label": "Orlando record after the game: 12 losses (14-12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20261218"
+  },
+  {
+   "key": "prev_high",
+   "value": 32,
+   "label": "Suggs's previous career high: 32 vs Milwaukee, 2024-25 regular season; highest in every regular-season, play-in and postseason game in his game logs 2021-22 through 2026-27 before Friday",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2025"
+  },
+  {
+   "key": "second_high",
+   "value": 31,
+   "label": "Suggs 31 vs Chicago, 2024-25 regular season, his 2nd-highest before Friday",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2025"
+  },
+  {
+   "key": "third_high",
+   "value": 29,
+   "label": "Suggs 29 vs Miami, 2024-25 regular season",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2025"
+  },
+  {
+   "key": "fourth_high",
+   "value": 28,
+   "label": "Suggs 28 vs Washington, 2025-26 regular season (also 28 vs Cleveland, 2024-25)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2026"
+  },
+  {
+   "key": "jump",
+   "value": 13,
+   "label": "derived: 45 minus previous career high 32",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2027"
+  },
+  {
+   "key": "games_30",
+   "value": 2,
+   "label": "derived: Suggs games of 30+ points before Friday (32 and 31), from game logs 2021-22 through 2026-27",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2025"
+  },
+  {
+   "key": "reg_games_before",
+   "value": 285,
+   "label": "derived: Suggs regular-season games before Friday, summed from game logs: 48 (2021-22) + 53 + 75 + 35 + 57 + 17 (2026-27)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2027"
+  },
+  {
+   "key": "po_games",
+   "value": 14,
+   "label": "derived: Suggs postseason games, 7 in 2023-24 and 7 in 2025-26",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2026"
+  },
+  {
+   "key": "po_high",
+   "value": 24,
+   "label": "Suggs's highest postseason game: 24, 2023-24",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2024"
+  },
+  {
+   "key": "season_games_before",
+   "value": 17,
+   "label": "Suggs 2026-27 regular-season games before Friday",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2027"
+  },
+  {
+   "key": "season_avg_before",
+   "value": 10.5,
+   "label": "Suggs 2026-27 scoring average before Friday (179 points in 17 games)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2027"
+  },
+  {
+   "key": "season_high_before",
+   "value": 26,
+   "label": "Suggs 2026-27 high before Friday: 26 vs Philadelphia on 2026-12-14 (ET)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2027"
+  },
+  {
+   "key": "threshold_30",
+   "value": 30,
+   "label": "threshold: games of 30 or more points (see games_30)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4432165/gamelog?season=2025"
+  },
+  {
+   "key": "late_ft",
+   "value": 4,
+   "label": "derived: Suggs free throws made after his go-ahead floater, 2 with 29.4 seconds left and 2 with 14.5 left (plays)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910137"
+  }
+ ]
+}

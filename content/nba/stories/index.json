@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-19-jalen-suggs-45-points-career-high-was-32",
+      "title": "Jalen Suggs scored 45 after a career high of 32 in 285 NBA games",
+      "dek": "Suggs came into Friday averaging 10.5 points this season, then scored 17 of Orlando's 26 fourth-quarter points, including the last 6, to win at Brooklyn 101-97.",
+      "date": "2026-12-19",
+      "season": 2027,
+      "teams": [
+        "ORL",
+        "BKN"
+      ],
+      "players": [
+        "4432165"
+      ],
+      "hero_stat": "45 points, 13 more than his previous career high of 32",
+      "url": "/nba/stories/2026-12-19-jalen-suggs-45-points-career-high-was-32",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-17-cooper-flagg-35-points-10-assists-twice-after-none-in-92-games",
       "title": "Cooper Flagg has 2 straight 35-point, 10-assist games after 0 in his first 92",
       "dek": "Before Monday the Mavericks forward had never had even 30 points and 10 assists in one game; on Wednesday he added a career-high 13 assists.",

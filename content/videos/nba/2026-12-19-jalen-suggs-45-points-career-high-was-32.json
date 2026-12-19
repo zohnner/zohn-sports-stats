@@ -1,0 +1,20 @@
+{
+  "story": "nba/2026-12-19-jalen-suggs-45-points-career-high-was-32",
+  "team": "ORL",
+  "teamName": "Orlando Magic",
+  "name": "Jalen Suggs",
+  "caption": "Orlando Magic guard Jalen Suggs scored 45 at Brooklyn, 13 more than his career high of 32. He came in averaging 10.5 points this season, then scored the Magic's last 6 to win 101-97.",
+  "hashtags": ["#JalenSuggs", "#OrlandoMagic", "#BrooklynNets", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Jalen Suggs just topped his career high, and *not by a little*." },
+    { "type": "stat", "kicker": "Friday at Brooklyn", "value": "45", "label": "points on 17 of 28" },
+    { "type": "bars", "title": "Jalen Suggs's best NBA games", "rows": [
+      { "label": "at Nets, Friday", "value": 45, "hi": true },
+      { "label": "vs Bucks", "value": 32 },
+      { "label": "vs Bulls", "value": 31 },
+      { "label": "vs Heat", "value": 29 }
+    ] },
+    { "type": "text", "text": "He came in averaging *10.5* points this season." },
+    { "type": "text", "text": "Then he scored Orlando's last 6 points to win *101-97*." }
+  ]
+}
