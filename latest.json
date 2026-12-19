@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T11:10:57.841Z",
+  "ranAt": "2026-12-19T13:41:15.590Z",
   "dryRun": false,
-  "itemCount": 562,
+  "itemCount": 596,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "arch-manning|injury|2026-12-19",
-      "firedAt": "2026-12-19T11:10:57.841Z",
+      "id": "giannis-antetokounmpo|injury|2026-12-19",
+      "firedAt": "2026-12-19T13:41:15.590Z",
       "update": false,
       "entity": {
-        "name": "Arch Manning",
-        "kind": "qb",
-        "sport": "ncaaf",
+        "name": "Giannis Antetokounmpo",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Arch Manning injury update: Is Texas QB playing vs Boise State in CFP? - USA Today",
+      "headline": "Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury - Heavy.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T11:03:00.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-19T13:20:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Arch Manning injury update: Is Texas QB playing vs Boise State in CFP? - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQN3REWndSdVNDaEVBaUhHcWlmcVkyZE1QYmQxaU55N1pFUkpKNE9HYmg2SWgzX1c4MmExTUlTS0N2THBvUThhYXh4Skc2a3c3UXl0eDBnbzdRUDVsSFZsVXY4UkJFS05yaEd6aXg5SDJTTUZzbDNYU1c5TXBHeWxjLWp4VVlvS2dsV0JMYWJncm1pb3ZKZXpKMm9YVW9SS29TeXE0UXRxT2tOZ0ZXRVp5SnhjUF9ubG1zNFNfR18xSkUxRUYxN3BaSG14czg4b0J0dW0wclV0MkhOZw?oc=5",
-          "at": "2026-12-19T11:03:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Arch Manning injury update: Is Texas QB playing vs Boise State in CFP?",
-          "url": "https://sports.yahoo.com/college-football/articles/arch-manning-injury-texas-qb-110314375.html",
-          "at": "2026-12-19T11:03:14.000Z"
+          "family": "trends",
+          "title": "adebayo",
+          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-19/bam-adebayo-records-double-double-vs-clippers",
+          "at": "2026-12-19T13:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Tony Grossi explains why he’d trade away Shedeur Sanders for Arch Manning - www.hitc.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQRkhJOG9qSWdQTDBWc3Noa1RyYWhDWjB0dHZLd2ZDNGVGYlEwSlBzZ1UxaGhVckh5YVpydmRwQTNxbjJ5bEtfcXRFODY1eHhZa2owLVFwX2RoX1YtUkNFbGJnT2FRaGRTRFI0QUdXRFVvQl9yQ0daWElCRzNydEpGOWRZdmJrUEtNSGs3aFJqZ1QtNm9PWHFpTTR3?oc=5",
-          "at": "2026-12-19T11:05:00.000Z"
+          "title": "Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1NOUkg4ekFJS25pc2NzdEFfR29UcGJjcTk0YnkwQ0lIZzNCSGpGVkhYd0tUVkNzQ3hTc3Q4cHVXbjhobXFSWjZENjNzTlhGX3V2YWQwTmkwZWItcHhNbmVEbHVNcGNhTmk5MVVGQ2hkYXRXdjdmbWJ4a1FscnJjcVdnRlg5VENxZDhNdUhGOW9BdzNPUEdnMXlDczk3dw?oc=5",
+          "at": "2026-12-19T13:27:35.000Z"
         }
       ],
       "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning injury",
-        "Arch Manning locker room"
+        "Giannis Antetokounmpo press conference",
+        "Giannis Antetokounmpo injury",
+        "Giannis Antetokounmpo locker room"
       ]
     }
   ]
