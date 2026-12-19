@@ -1,0 +1,226 @@
+{
+ "facts": [
+  {
+   "key": "chi_record_w",
+   "value": 11,
+   "label": "CHI record before the game, wins (also BUF's: both 11-2); also the 11-win threshold for the meeting list",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_record_l",
+   "value": 2,
+   "label": "CHI record before the game, losses (BUF also 2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_record_w",
+   "value": 11,
+   "label": "BUF record before the game, wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_record_l",
+   "value": 2,
+   "label": "BUF record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_road_w",
+   "value": 5,
+   "label": "CHI road record before the game, wins (5-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_road_l",
+   "value": 1,
+   "label": "CHI road record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_home_w",
+   "value": 5,
+   "label": "BUF home record before the game, wins (5-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_home_l",
+   "value": 1,
+   "label": "BUF home record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_vsconf_w",
+   "value": 7,
+   "label": "CHI record vs NFC before the game, wins (7-2); BUF vs AFC also 7-2",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_vsconf_l",
+   "value": 2,
+   "label": "CHI record vs NFC before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_totalPointsPerGame",
+   "value": 27.5,
+   "label": "CHI points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_totalPointsPerGameAllowed",
+   "value": 20.3,
+   "label": "CHI points allowed per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_rushingYardsPerGame",
+   "value": 136.5,
+   "label": "CHI rushing yards per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_passingYardsPerGame",
+   "value": 253.2,
+   "label": "CHI passing yards per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_totalPointsPerGame",
+   "value": 30,
+   "label": "BUF points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_totalPointsPerGameAllowed",
+   "value": 21.6,
+   "label": "BUF points allowed per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_rushingYardsPerGame",
+   "value": 146.9,
+   "label": "BUF rushing yards per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_passingYardsPerGame",
+   "value": 239.3,
+   "label": "BUF passing yards per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "ppg_gap",
+   "value": 2.5,
+   "label": "derived: BUF points per game minus CHI, 30.0 - 27.5",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "papg_gap",
+   "value": 1.3,
+   "label": "derived: BUF points allowed per game minus CHI, 21.6 - 20.3",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_espn_projection",
+   "value": 39.4,
+   "label": "CHI win chance, ESPN Matchup Predictor",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_espn_projection",
+   "value": 60.3,
+   "label": "BUF win chance, ESPN Matchup Predictor",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "games_played",
+   "value": 13,
+   "label": "Games each team played before this one (11-2); also the 13 home wins among the 16 prior meetings",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "since_year",
+   "value": 1999,
+   "label": "First season in the nflverse schedules file",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "prior_meetings",
+   "value": 16,
+   "label": "derived: regular-season games 1999-2026 where both teams entered with 11+ wins, before this one (records computed from games.csv in date order); all 16 were Week 16 or later",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nth_meeting",
+   "value": 17,
+   "label": "derived: this game is the 17th such meeting since 1999; also games per team on the regular-season schedule since the 2021 season (17)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "home_wins",
+   "value": 13,
+   "label": "derived: home team won 13 of the 16 prior meetings",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "road_wins",
+   "value": 3,
+   "label": "derived: road team won 3 of 16 (SF at SEA 2019 Week 17, BAL at SF 2023 Week 16, SEA at SF 2025 Week 18); also 8 of 16 came in the last 3 seasons (2023-2025); also games left after this one (17 - 14) and the last 3 weeks of the season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "road_wins_final_week",
+   "value": 2,
+   "label": "derived: road wins that came in a season's final week (2019 Week 17, 2025 Week 18)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_games_played",
+   "value": 14,
+   "label": "derived: fewest games either team had played entering any of the 16 prior meetings",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "last3_meetings",
+   "value": 8,
+   "label": "derived: prior meetings in the 2023, 2024 and 2025 seasons (2+2+4)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "seasons_span",
+   "value": 27,
+   "label": "derived: seasons 1999-2025 covered by the 16 prior meetings",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lar_2025_w",
+   "value": 11,
+   "label": "LA Rams record entering 2025 Week 16 at SEA, wins (11-3; SEA also 11-3)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lar_2025_l",
+   "value": 3,
+   "label": "LA Rams record entering 2025 Week 16 at SEA, losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sea_2025_pts",
+   "value": 38,
+   "label": "SEA points, 2025 Week 16 LA at SEA (overtime)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lar_2025_pts",
+   "value": 37,
+   "label": "LA points, 2025 Week 16 LA at SEA (overtime)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "week4",
+   "value": 4,
+   "label": "derived: weeks left including this one (Weeks 15-18)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}
