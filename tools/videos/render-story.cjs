@@ -156,6 +156,8 @@ async function renderPlan(plan, outRoot, { log = console.log } = {}) {
         await browser.close();
     }
     fs.writeFileSync(path.join(dir, 'meta.json'), JSON.stringify(videoPlan.planMeta(plan), null, 2) + '\n');
+    // A beat-grid video (Light Trails) says where a laid-over song's drop goes.
+    if (plan.soundSheet) fs.writeFileSync(path.join(dir, 'sound.txt'), videoPlan.soundSheetText(plan.soundSheet));
     return { dir, plan };
 }
 

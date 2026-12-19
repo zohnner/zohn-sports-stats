@@ -1,0 +1,122 @@
+{
+ "team": "DET",
+ "teamName": "Detroit Lions",
+ "name": "Jahmyr Gibbs",
+ "caption": "Every Jahmyr Gibbs touchdown this season, drawn on one field. Shortest first, longest last.",
+ "hashtags": [
+  "#JahmyrGibbs",
+  "#DetroitLions"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "text": "Every Jahmyr Gibbs *touchdown*. One field."
+  },
+  {
+   "type": "trails",
+   "title": "Every touchdown this season",
+   "bpm": 120,
+   "plays": [
+    {
+     "yards": 1,
+     "side": "middle",
+     "kind": "run"
+    },
+    {
+     "yards": 1,
+     "side": "left",
+     "kind": "run"
+    },
+    {
+     "yards": 11,
+     "side": "right",
+     "kind": "catch"
+    },
+    {
+     "yards": 17,
+     "side": "right",
+     "kind": "run"
+    },
+    {
+     "yards": 1,
+     "side": "middle",
+     "kind": "run"
+    },
+    {
+     "yards": 11,
+     "side": "right",
+     "kind": "catch"
+    },
+    {
+     "yards": 1,
+     "side": "left",
+     "kind": "run"
+    },
+    {
+     "yards": 1,
+     "side": "middle",
+     "kind": "run"
+    },
+    {
+     "yards": 3,
+     "side": "right",
+     "kind": "run"
+    },
+    {
+     "yards": 30,
+     "side": "middle",
+     "kind": "run"
+    },
+    {
+     "yards": 8,
+     "side": "right",
+     "kind": "run"
+    },
+    {
+     "yards": 5,
+     "side": "left",
+     "kind": "run"
+    },
+    {
+     "yards": 28,
+     "side": "right",
+     "kind": "run"
+    },
+    {
+     "yards": 1,
+     "side": "middle",
+     "kind": "run"
+    },
+    {
+     "yards": 4,
+     "side": "right",
+     "kind": "run"
+    },
+    {
+     "yards": 1,
+     "side": "left",
+     "kind": "run"
+    },
+    {
+     "yards": 1,
+     "side": "left",
+     "kind": "run"
+    },
+    {
+     "yards": 70,
+     "side": "left",
+     "kind": "run"
+    },
+    {
+     "yards": 3,
+     "side": "left",
+     "kind": "run"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "*8* of the 19 came from the 1-yard line."
+  }
+ ]
+}
