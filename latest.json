@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T22:00:57.199Z",
+  "ranAt": "2026-12-19T22:21:18.833Z",
   "dryRun": false,
-  "itemCount": 580,
+  "itemCount": 625,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,58 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|suspended|2026-12-19",
-      "firedAt": "2026-12-19T22:00:57.199Z",
+      "id": "dak-prescott|trade|2026-12-19",
+      "firedAt": "2026-12-19T22:21:18.833Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
+        "name": "Dak Prescott",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DET",
+        "team": null,
         "teamId": null
       },
-      "event": "suspended",
-      "headline": "Titans OL JC Latham fined more than $30k for altercation that led to Lions DB Chuck Clark's ejection, suspension",
+      "event": "trade",
+      "headline": "eagles qb",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T21:32:30.000Z",
-      "score": 19,
+      "firstSeenAt": "2026-12-19T22:00:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Giovanni Manu Admits He Kept Injury History From Detroit Lions - Detroit Sports Nation",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcUl2NXpqYmM3dFVJOXpaR0JMZXNSUGNsWFhMUm5za1d6Q2RMY1dFS1RMSXZDdUc4Z1p0MENzdXJ4Vm5vTW9ObUNRVEJjdUVETEZBQS04TDB5SklVeU1oX3FDMThEZTJZMVZlUWczWjM4QnVGcWxtUlVOaEJkM0VqSnVqWWdWVWxmem1ZRWRfeERtWkxwVmRSMEIyQkZaV3ZtMmJNSDNpMlZoQnJlUDRoUGlUd0NtT21FVkZRcWY3VEdGYlA3WW13V0lvOFd1Ql9TSDMya1VTc1hwUQ?oc=5",
-          "at": "2026-12-19T21:32:30.000Z"
+          "family": "trends",
+          "title": "eagles qb",
+          "url": "https://bleacherreport.com/articles/25546437-jalen-hurts-reportedly-begins-light-workouts-after-returning-eagles-amid-blood-clot-recovery",
+          "at": "2026-12-19T22:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lions Suddenly Waive Player to Make Room for New Weapon - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQMUtpVDhlX295cmxaWUdQRFRwT01xUXNoa1lvN192LVVWTVdHVHZlSmY1V25ya1dJa2dvMmdCekx5UDBNT1FTV041LUQxOHY5czJySmRnM05sZHFZWkVnWU1tSENIX3gzYjJtRE1UWG5RQk5Ka09KbVJIbEhpNll3dG9keDhtQ1ZHa2c?oc=5",
-          "at": "2026-12-19T21:38:58.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Titans OL JC Latham fined more than $30k for altercation that led to Lions DB Chuck Clark's ejection, suspension",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/titans-ol-jc-latham-fined-more-than-30k-for-altercation-that-led-to-lions-db-chuck-clarks-ejection-suspension-214357360.html",
-          "at": "2026-12-19T21:43:57.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Titans offensive tackle JC Latham fined more than $30k for altercation that led to Lions DB Chuck Clark's ejection, suspension",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/titans-offensive-tackle-jc-latham-fined-more-than-30k-for-altercation-that-led-to-lions-db-chuck-clarks-ejection-suspension-215333693.html",
-          "at": "2026-12-19T21:43:57.000Z"
+          "title": "Ed Werder Eliminates Potential Suitor For Dak Prescott Trade - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPQ0pfSEZuWEJoTGxaenRwMTBBenl5V3JvcFNWTlE4eVVNOGpkU3ZOMkxvaW5nS1h0YmE2emZja1NqWlFORm5kd1o2Mm1pd014dFR4dEFKeG4xSWxWTDRBTlIyeVdBWkkzOXVBSkgwTVlGUnBlSU10UldsRU95S01pVGc0N2hiNUlLcUh5UFpXQzBCX0ht?oc=5",
+          "at": "2026-12-19T22:19:01.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions suspended",
-        "Detroit Lions locker room"
+        "Dak Prescott press conference",
+        "Dak Prescott trade",
+        "Dak Prescott locker room"
       ]
     }
   ]
