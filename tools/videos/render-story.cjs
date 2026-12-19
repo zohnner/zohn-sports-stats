@@ -65,6 +65,36 @@ function coverTime(plan) {
     return +Math.min(hook.start + 1.9, hook.end - 0.2).toFixed(2);
 }
 
+// Review aids written beside the video (D-NEXT): contact.jpg, a sheet of
+// frames every 0.5 s so a person can check a render without playing it, and
+// the loop seam, the PSNR between the first and last frames of the encoded
+// file (above SEAM_MIN_DB the replay has no visible jump). Neither is
+// uploaded, and a seam warning never stops a render.
+const SEAM_MIN_DB = 30;
+function runFfmpeg(args) {
+    return new Promise((resolve, reject) => {
+        const proc = spawn('ffmpeg', ['-hide_banner', '-nostats', ...args], { stdio: ['ignore', 'ignore', 'pipe'] });
+        let err = '';
+        proc.stderr.on('data', d => { err += d; });
+        proc.on('error', reject);
+        proc.on('close', code => (code === 0 ? resolve(err) : reject(new Error(`ffmpeg exited ${code}: ${err.slice(-300)}`))));
+    });
+}
+async function reviewFiles(dir, plan, log) {
+    const video = path.join(dir, 'video.mp4');
+    const rows = Math.ceil(plan.durationSec * 2 / 8);
+    await runFfmpeg(['-y', '-i', video, '-vf', `fps=2,scale=216:384,tile=8x${rows}:padding=4:color=0x070b16`, '-frames:v', '1', '-q:v', '4', path.join(dir, 'contact.jpg')]);
+    const last = Math.round(plan.durationSec * FPS) - 1;
+    const out = await runFfmpeg(['-i', video, '-i', video, '-filter_complex',
+        `[0:v]select=eq(n\\,0),setpts=PTS-STARTPTS[a];[1:v]select=eq(n\\,${last}),setpts=PTS-STARTPTS[b];[a][b]psnr`, '-frames:v', '1', '-f', 'null', '-']);
+    const m = /average:(inf|[\d.]+)/.exec(out);
+    const db = m ? (m[1] === 'inf' ? Infinity : Number(m[1])) : null;
+    const seam = { psnrDb: db === Infinity ? 'inf' : db, ok: db != null && db >= SEAM_MIN_DB };
+    fs.writeFileSync(path.join(dir, 'checks.json'), JSON.stringify({ seam, contactSheet: 'contact.jpg', fps: 2 }, null, 2) + '\n');
+    log(seam.ok ? `loop seam ok: first and last frames match (PSNR ${seam.psnrDb} dB)` : `::warning::${plan.id}: loop seam PSNR ${seam.psnrDb} dB is under ${SEAM_MIN_DB}; the replay may jump`);
+    return seam;
+}
+
 async function render(file, outRoot, opts = {}) {
     // A winprob beat draws ESPN's own series; this throws if the script disagrees with it.
     // A matchup beat is checked against ESPN's pregame summary and skipped after kickoff.
@@ -109,6 +139,7 @@ async function renderPlan(plan, outRoot, { log = console.log } = {}) {
         await page.evaluate(t => window.seek(t), coverTime(plan));
         fs.writeFileSync(path.join(dir, 'poster.jpg'), await page.screenshot({ type: 'jpeg', quality: 85 }));
         log(`rendered ${plan.id}${plan.scripted ? ' (scripted)' : ''}: ${frames} frames, ${plan.durationSec}s`);
+        await reviewFiles(dir, plan, log);
     } finally {
         await browser.close();
     }
@@ -127,4 +158,4 @@ if (require.main === module) {
     else job.catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 
-module.exports = { render, renderPlan, samplePlan, planFor, coverTime };
+module.exports = { render, renderPlan, samplePlan, planFor, coverTime, reviewFiles, SEAM_MIN_DB };
