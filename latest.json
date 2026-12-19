@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T19:10:56.515Z",
+  "ranAt": "2026-12-19T20:20:57.784Z",
   "dryRun": false,
-  "itemCount": 608,
+  "itemCount": 561,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|injury|2026-12-19",
-      "firedAt": "2026-12-19T19:10:56.515Z",
+      "id": "luka-doncic|injury|2026-12-19",
+      "firedAt": "2026-12-19T20:20:57.784Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "MIN",
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Vikings vs. Lions: Minnesota aims to clinch playoff berth against ailing Detroit offense",
+      "headline": "Luka Doncic Injury: Out against Nuggets - RotoWire",
       "sourceFamilies": [
-        "cbs",
+        "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T18:45:35.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-19T20:07:54.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Vikings vs. Lions: Minnesota aims to clinch playoff berth against ailing Detroit offense",
-          "url": "https://www.cbssports.com/nfl/news/vikings-vs-lions-minnesota-clinch-playoff-berth-ailing-detroit-offense/",
-          "at": "2026-12-19T18:45:35.000Z"
+          "family": "espn",
+          "title": "Nuggets' newcomers to make team debut vs. Lakers; Doncic ruled out",
+          "url": "https://www.espn.com/nba/story/_/id/50829165/hachimura-jones-dunn-make-nuggets-debut-vs-lakers",
+          "at": "2026-12-19T20:07:54.000Z"
         },
         {
           "family": "google_news",
-          "title": "Vikings Week 15 Injury Report: T.J. Hockenson Ruled Questionable - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWW16cW0yZWs5WGhUOGQ3dUU2R19pTkEtaWlfLS1JM3hoVDkwZGFObnlSNC0yb3lJLXo0aTJ6NHlBMjZYNHlxNlF3VjlzdHdmY2tsdGEwR1FNbUNDdzhjRFlqM0NMNHlkZTRTOS0zcWxZMFZmY2JHMDJEWi1xeUx0NFM4ZmhzSG94NGpZTmZUNzVhRmdSWEdIblNXQnFCQUpCZXJka3FlQ1F0eElL?oc=5",
-          "at": "2026-12-19T19:02:46.000Z"
+          "title": "Luka Doncic Injury: Out against Nuggets - RotoWire",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNM2RYb0VaWFBXbFh3STNMY3NNb3BrdHdoczJDVndCRDZzZkUyOWc3a0Y5TjFMOFdvSHEwTkJVQjdNRXJTcmZmcHVoc0UzeVYyZXZsd2U3YXhjZG84Wmx6SEYwem1fS2NxV05ic3UtUjg4SW5VaGZ1MWFSX1QzN0FMV0hXOXlYY2FLa2JOeTc4UWdNV2Zubnc?oc=5",
+          "at": "2026-12-19T20:10:49.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Lakers provide injury update on Luka Doncic - TalkBasket.net",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNV3R0VFRieHFLTENOOUYweE1VTGNWMmdabFVaa004SUl4WTVZQVhDY3J2aVhqNUhYWEpCRG5iSTQyeHJDWGw2eXFReURTbzJsZHZDTnE4WTJyV292UGtzd2RNQ29FMEV4YTEtWVkyWFNOQVdaQVFGU0ZBSFNqMWVhZ2JjdUJIdw?oc=5",
+          "at": "2026-12-19T20:11:55.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings injury",
-        "Minnesota Vikings locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
