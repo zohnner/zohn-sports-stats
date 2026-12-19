@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T01:31:00.218Z",
+  "ranAt": "2026-12-19T03:10:59.071Z",
   "dryRun": false,
-  "itemCount": 563,
+  "itemCount": 553,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -61,14 +61,14 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|remarks|2026-12-18",
-      "firedAt": "2026-12-19T01:31:00.218Z",
+      "id": "giannis-antetokounmpo|injury|2026-12-18",
+      "firedAt": "2026-12-19T03:10:59.071Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
+        "name": "Giannis Antetokounmpo",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
       },
-      "event": "remarks",
-      "headline": "NFL-Bound Big Ten Starter Admits Leaving Kirby Smart’s Georgia Is His Biggest Regret - EssentiallySports",
+      "event": "injury",
+      "headline": "Brandon Ingram takes injury exit for Clippers vs Miami Heat after Giannis incident - BasketNews.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T01:08:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-19T02:47:14.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "NFL-Bound Big Ten Starter Admits Leaving Kirby Smart’s Georgia Is His Biggest Regret - EssentiallySports",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNTzJIRHhZU3BtdndiY0NFZVZaX01hdjJEODN2ZWdDRXdxejF3d3ZweGI5VTR2Y3U1YU5WNG1UcTBRY1JlWTlTQXdoUEpGbVR5QnpuTkpfUlFuQm4zMmhSNkYyeGtOenY4WDI2MnVWTUtyQ3piUXNhWTgtdmk3dUthX3h3MWNtc3U2S2JRTUtFcnFoUDhNT3p4TjF0M1R5WnE0WnJBQWxjd1dLMTlJZDB0Smc4YUlkdnI2XzBqRDl3elB2bmZfRkJKbXF3c28tMGliY1lCREJXYUtuRkNjWEE?oc=5",
-          "at": "2026-12-19T01:08:00.000Z"
+          "title": "Brandon Ingram takes injury exit for Clippers vs Miami Heat after Giannis incident - BasketNews.com",
+          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE84dnZERGFyek9CSWllb1hNa0QwQTU2bUIzWXc0TGxRMXdQbTNDbW9IUkotRzYwY0w2VXN5SVF5MzhDTHI4MHNIYTFyTWdDREJoRnc?oc=5",
+          "at": "2026-12-19T02:47:14.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "NFL-Bound Big Ten Starter Admits Leaving Kirby Smart’s Georgia Is His Biggest Regret",
-          "url": "https://sports.yahoo.com/college-football/articles/nfl-bound-big-ten-starter-010812872.html",
-          "at": "2026-12-19T01:08:12.000Z"
+          "family": "trends",
+          "title": "brandon ingram",
+          "url": "https://bleacherreport.com/articles/25546826-brandon-ingram-injured-latest-clippers-star-after-being-hit-head-pass-giannis",
+          "at": "2026-12-19T02:50:00.000Z"
         }
       ],
       "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart remarks",
-        "Kirby Smart locker room"
+        "Giannis Antetokounmpo press conference",
+        "Giannis Antetokounmpo injury",
+        "Giannis Antetokounmpo locker room"
       ]
     }
   ]
