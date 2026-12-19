@@ -1,5 +1,5 @@
 // ============================================================
-// NFL live field viewer — drawn in real pixels (1 SVG unit = 1 CSS px).
+// Live football field viewer (NFL and NCAAF) — drawn in real pixels (1 SVG unit = 1 CSS px).
 // The D-148 renderer drew in a fixed 1000x400 viewBox stretched with
 // preserveAspectRatio="none"; the trapezoid constants below are that
 // shape expressed as fractions of the box, so every point lands exactly
@@ -15,6 +15,10 @@ const FieldViewer = (() => {
     const GLYPH_REF = 100, GLYPH_ADV = 55, GLYPH_CAP = 70;
     const EZ_TEXT_Y0 = 0.1, EZ_TEXT_Y1 = 0.9, EZ_LETTER_YDS = 6;
     const GLIDE_MIN_MS = 220, GLIDE_MAX_MS = 640, GLIDE_REF_PX = 400;
+    // Hash marks as fractions of the field's width. NFL: 70'9" apart on a
+    // 160'-wide field, 27.9% in from each sideline. College: 40' apart, 60'
+    // in from each sideline (37.5%).
+    const HASH_YF = { pro: [0.28, 0.72], college: [0.375, 0.625] };
     // Free lookalikes for each team's end zone lettering style. Official team
     // typefaces are licensed and never ship (spec 2026-10-05).
     const EZ_FONTS = {
@@ -121,14 +125,19 @@ const FieldViewer = (() => {
     }
 
     // Built only from facts true of any team's field (its colors, names, logo),
-    // so it never claims stadium-specific paint.
-    function generatedProfile({ homeLocation, homeName, homeColor, neutral }) {
-        const ez = (text) => ({ fill: homeColor || '#3a3f47', text: String(text || '').toUpperCase(), textColor: '#ffffff' });
+    // so it never claims stadium-specific paint. Given the away team, a
+    // neutral site gives each team one end zone the way bowl games paint them:
+    // away on the left (the goal it defends in display space), home right.
+    function generatedProfile({ homeLocation, homeName, homeColor, neutral, awayLocation, awayColor }) {
+        const ez = (text, fill) => ({ fill: fill || '#3a3f47', text: String(text || '').toUpperCase(), textColor: '#ffffff' });
+        const split = !!neutral && !!awayLocation;
         return {
             generated: true,
             surface: 'natural',
             mow: neutral ? 'none' : 'stripes-5',
-            endzones: { left: ez(homeLocation), right: ez(homeName) },
+            endzones: split
+                ? { left: ez(awayLocation, awayColor), right: ez(homeLocation, homeColor) }
+                : { left: ez(homeLocation, homeColor), right: ez(homeName, homeColor) },
             midfield: neutral ? 'none' : 'primary-logo',
             border: '#2a2f37',
             signature: [],
@@ -177,7 +186,7 @@ const FieldViewer = (() => {
         return `<g transform="translate(${f1(m.x)},${f1(m.y)}) scale(1,${m.squash.toFixed(4)})"><image class="fv-midfield" href="${_escHtml(href)}" x="${f1(-m.size / 2)}" y="${f1(-m.size / 2)}" width="${f1(m.size)}" height="${f1(m.size)}" preserveAspectRatio="xMidYMid meet"/></g>`;
     }
 
-    function linesSvg(g) {
+    function linesSvg(g, hashes) {
         const u = g.unit;
         let s = '';
         [0, 1].forEach(yF => { s += line(g.proj(-10, yF), g.proj(110, yF), 'rgba(255,255,255,0.85)', 3 * u); });
@@ -185,9 +194,8 @@ const FieldViewer = (() => {
             const goal = x === 0 || x === 100;
             s += line(g.proj(x, 0), g.proj(x, 1), `rgba(255,255,255,${goal ? 0.85 : 0.45})`, (goal ? 3 : 1.6) * u);
         }
-        // Real hash marks sit 70'9" apart on a 160'-wide field: 27.9% in from each sideline.
         for (let x = 5; x < 100; x += 10) {
-            [0.28, 0.72].forEach(yF => {
+            (HASH_YF[hashes] || HASH_YF.pro).forEach(yF => {
                 const c = g.proj(x, yF), k = g.scaleAt(yF) * u;
                 s += line({ x: c.x - 5 * k, y: c.y }, { x: c.x + 5 * k, y: c.y }, 'rgba(255,255,255,0.4)', 2 * k);
             });
@@ -270,7 +278,7 @@ const FieldViewer = (() => {
             + endzoneSvg(g, profile.endzones.right, 'right')
             + midfieldSvg(g, profile, opts)
             + `<g data-fv="rz"></g>`
-            + linesSvg(g) + numbersSvg(g)
+            + linesSvg(g, opts.hashes) + numbersSvg(g)
             + refLine('fd', 'var(--color-first-down)', 3.5)
             + refLine('scrim', 'var(--color-scrimmage)', 3)
             + `<g data-fv="arrow"></g>`
@@ -436,7 +444,7 @@ const FieldViewer = (() => {
             svg.setAttribute('width', String(w));
             svg.setAttribute('height', String(h));
             ensureFonts(st.profile);
-            svg.innerHTML = buildStaticSvg(st.g, st.profile, { idp, homeLogo: o.home.logo, awayLogo: o.away.logo });
+            svg.innerHTML = buildStaticSvg(st.g, st.profile, { idp, homeLogo: o.home.logo, awayLogo: o.away.logo, hashes: o.hashes });
             apply(st.sit, true);
             cancelAnimationFrame(motionRaf);
             motionRaf = requestAnimationFrame(() => root.classList.add('fv-motion'));

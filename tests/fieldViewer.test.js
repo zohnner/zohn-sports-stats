@@ -146,6 +146,33 @@ test('generatedProfile paints both end zones in home colors with city and nickna
     assert.equal(n.mow, 'none');
 });
 
+test('generatedProfile: a neutral site with the away team paints one team per end zone, away left', () => {
+    const FV = load();
+    const p = FV.generatedProfile({ homeLocation: 'Texas', homeName: 'Longhorns', homeColor: '#BF5700', awayLocation: 'Boise State', awayColor: '#0033A0', neutral: true });
+    assert.equal(p.endzones.left.text, 'BOISE STATE');
+    assert.equal(p.endzones.left.fill, '#0033A0');
+    assert.equal(p.endzones.right.text, 'TEXAS');
+    assert.equal(p.endzones.right.fill, '#BF5700');
+    assert.equal(p.midfield, 'none');
+    const home = FV.generatedProfile({ homeLocation: 'Texas', homeName: 'Longhorns', homeColor: '#BF5700', awayLocation: 'Boise State', awayColor: '#0033A0', neutral: false });
+    assert.equal(home.endzones.left.text, 'TEXAS', 'a home game keeps both end zones for the home team');
+    assert.equal(home.endzones.right.text, 'LONGHORNS');
+    const noAway = FV.generatedProfile({ homeLocation: 'Washington', homeName: 'Commanders', homeColor: '#5A1414', neutral: true });
+    assert.equal(noAway.endzones.right.text, 'COMMANDERS', 'NFL neutral fields are unchanged without an away team');
+    assert.equal(FV.generatedProfile({ homeLocation: 'A', homeName: 'B', homeColor: null, neutral: false }).endzones.left.fill, '#3a3f47');
+});
+
+test('static SVG: college hash marks sit 37.5% in from each sideline, NFL marks 28%', () => {
+    const FV = load();
+    const g = FV.geometry(773, 240);
+    const hashYs = (s) => [...new Set([...s.matchAll(/<line x1="[^"]+" y1="([^"]+)" x2="[^"]+" y2="\1" stroke="rgba\(255,255,255,0.4\)"/g)].map(m => m[1]))].map(Number).sort((a, b) => a - b);
+    const ys = (yFs) => yFs.map(yF => Number(g.proj(5, yF).y.toFixed(1))).sort((a, b) => a - b);
+    const opts = { idp: 'h-', homeLogo: '', awayLogo: '' };
+    assert.deepEqual(hashYs(FV.buildStaticSvg(g, PROFILE, opts)), ys([0.28, 0.72]));
+    assert.deepEqual(hashYs(FV.buildStaticSvg(g, PROFILE, { ...opts, hashes: 'pro' })), ys([0.28, 0.72]));
+    assert.deepEqual(hashYs(FV.buildStaticSvg(g, PROFILE, { ...opts, hashes: 'college' })), ys([0.375, 0.625]));
+});
+
 const PROFILE = {
     surface: 'artificial', mow: 'checker', border: '#123456', midfield: 'primary-logo', signature: [],
     endzones: { left: { fill: '#203731', text: 'GREEN BAY', textColor: '#FFFFFF' }, right: { fill: '#203731', text: 'PACK<ERS', textColor: '#FFB612' } },
