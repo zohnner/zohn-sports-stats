@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T20:31:04.286Z",
+  "ranAt": "2026-12-19T21:50:59.468Z",
   "dryRun": false,
-  "itemCount": 575,
+  "itemCount": 626,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|injury|2026-12-19",
-      "firedAt": "2026-12-19T20:31:04.286Z",
+      "id": "detroit-lions|released|2026-12-19",
+      "firedAt": "2026-12-19T21:50:59.468Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
-        "kind": "qb",
+        "name": "Detroit Lions",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DET",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Patrick Mahomes II (hamstring) off injury report for Monday night - FantasyPros",
+      "event": "released",
+      "headline": "Lions Release Sudden New Jameson Williams Update - Heavy.com",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,39 +194,39 @@
       "sourceCount": 2,
       "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T20:11:52.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-19T21:22:25.000Z",
+      "score": 19,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Patrick Mahomes II (hamstring) off injury report for Monday night - FantasyPros",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbTlJZG9WQ0lEMHd6QWNuUmVhS0ZPNjFfR1VJS1hCdlltY3M0LThxZS1PZ0Qxb0tpXzdtXzhqc2RVcnJMOEFVN3drTTlNTWFxanBfN1RZMWZIdTRWazRHTzlLdHFYcWRVdUpxM045RkllWENJRlF5djJYc1Y0OTg1SENsZEZDeTNjM0wwNzVKdkx4ejZtTWNoMkxkdlRiaWpGVzBNNHhTSkRnVVXSAbABQVVfeXFMTVhLaDAzelMzWnc2eFY2U0ZBUklNTDR1U3RBYmJ1cjBEcDYtaDExeG9jZzdmMTlXRVZiQ181amtiajVjUVNhd0l4Wm9XQ0wyaWpoSmh0VHZfZGl2Rm1xdVUxeGdQdXJhLS0xNE5KX1pqeGxPTXhYRUFaY1hmeFVwam9kRF9xVVFuNEZ4TTVUNlB2MjE0eURmMVNmdnN2dVgwYllvbzRrVWk3R0toTllkR0E?oc=5",
-          "at": "2026-12-19T20:11:52.000Z"
+          "title": "Lions Release Sudden New Jameson Williams Update - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdzVaVHIzY1lGcDBtYzViNUtrU2xHZ05VbzUxeDhiRnRLYjY5eDBfQXQ2aWpaTUlteE9oajhQZTM5c2dWZ1pIcUZ2RVlReVFGSWJVSzVoTW1rcUpuVTNPRVF4ajR6b3dfUW1qUEtGRHp3NWlVNWVhY2ZkSnVqUGRMeTU2ekp5SzBwd3pIUEgyMA?oc=5",
+          "at": "2026-12-19T21:22:25.000Z"
         },
         {
           "family": "google_news",
-          "title": "Patrick Mahomes not on Week 15 injury report - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSW11Q1ZrLUZVTTVrdE9TdGZGU3FoVXhocXRiVHlLM0RLZkZDdW92bVpnS3ZCVll0NGUtTFFwa0ZGQmJweWZUdlhDUlRuRjNIT1F2dnE3bXhKcnFCZVRFcXAxVldmR2J2NGJZT3N6RXdQWFhlbmVIYlFrSE11bk42QWdBRkxmaWc?oc=5",
-          "at": "2026-12-19T20:16:34.000Z"
+          "title": "Giovanni Manu Admits He Kept Injury History From Detroit Lions - Detroit Sports Nation",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNcUl2NXpqYmM3dFVJOXpaR0JMZXNSUGNsWFhMUm5za1d6Q2RMY1dFS1RMSXZDdUc4Z1p0MENzdXJ4Vm5vTW9ObUNRVEJjdUVETEZBQS04TDB5SklVeU1oX3FDMThEZTJZMVZlUWczWjM4QnVGcWxtUlVOaEJkM0VqSnVqWWdWVWxmem1ZRWRfeERtWkxwVmRSMEIyQkZaV3ZtMmJNSDNpMlZoQnJlUDRoUGlUd0NtT21FVkZRcWY3VEdGYlA3WW13V0lvOFd1Ql9TSDMya1VTc1hwUQ?oc=5",
+          "at": "2026-12-19T21:32:30.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Lions Suddenly Waive Player to Make Room for New Weapon - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQMUtpVDhlX295cmxaWUdQRFRwT01xUXNoa1lvN192LVVWTVdHVHZlSmY1V25ya1dJa2dvMmdCekx5UDBNT1FTV041LUQxOHY5czJySmRnM05sZHFZWkVnWU1tSENIX3gzYjJtRE1UWG5RQk5Ka09KbVJIbEhpNll3dG9keDhtQ1ZHa2c?oc=5",
+          "at": "2026-12-19T21:38:58.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Patrick Mahomes not on Week 15 injury report",
-          "url": "https://sports.yahoo.com/nfl/articles/patrick-mahomes-not-week-15-201634678.html",
-          "at": "2026-12-19T20:16:34.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patrick Mahomes Off Final Week 15 Injury Report - Draft Sharks",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTXdMT1lOWnIzVHp1QzhNT3V6cjdqeGwxYWdzekJ3TEJ0NlhoX3BnWHFFbHptdlJsbHpQZ2RSekIxU0I1TnlBLVVDMnRGUEUxZFBOZC1CREhjU19nZFh4QWdkcGpBcnh6akVtNFdaSVVRSkVCdy1pRk1wOU9SU3pVcjJPXzV4VWpaMkFreVZqcWNjX2VCY2tJbEhJWU1HaE5UemRSem5R?oc=5",
-          "at": "2026-12-19T20:25:41.000Z"
+          "title": "Titans OL JC Latham fined more than $30k for altercation that led to Lions DB Chuck Clark's ejection, suspension",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/titans-ol-jc-latham-fined-more-than-30k-for-altercation-that-led-to-lions-db-chuck-clarks-ejection-suspension-214357360.html",
+          "at": "2026-12-19T21:43:57.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes injury",
-        "Patrick Mahomes locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions released",
+        "Detroit Lions locker room"
       ]
     }
   ]
