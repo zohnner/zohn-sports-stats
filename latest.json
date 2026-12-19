@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T18:50:59.790Z",
+  "ranAt": "2026-12-19T19:10:56.515Z",
   "dryRun": false,
-  "itemCount": 587,
+  "itemCount": 608,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|injury|2026-12-19",
-      "firedAt": "2026-12-19T18:50:59.790Z",
+      "id": "minnesota-vikings|injury|2026-12-19",
+      "firedAt": "2026-12-19T19:10:56.515Z",
       "update": false,
       "entity": {
-        "name": "New England Patriots",
+        "name": "Minnesota Vikings",
         "kind": "team",
         "sport": "nfl",
-        "team": "NE",
+        "team": "MIN",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Patriots coach Mike Vrabel provides Tommy DeVito injury update as Drake Maye remains out vs. Chiefs - ClutchPoints",
+      "headline": "Vikings vs. Lions: Minnesota aims to clinch playoff berth against ailing Detroit offense",
       "sourceFamilies": [
-        "espn",
+        "cbs",
         "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T18:26:58.000Z",
+      "firstSeenAt": "2026-12-19T18:45:35.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Patriots coach Mike Vrabel provides Tommy DeVito injury update as Drake Maye remains out vs. Chiefs - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRlRjTmZJbzdkdFZHOExoVVE2eWhyNm1lTG5Fa1FnTk5LQURvTUx0a2lRUjVsMjhDblZOQWJ2LWRfUkxpQk5oUXJfcnBfakZxRGVKVi1JTXRaUnE4VWRnTm1ZU0FZbDhVU1E2MUUxY0twTVowTGNYWU1IVktHdm5VZFNNNk1BenNUSmtvRUVUOU8wV3RpNUpRR2Vud2YtTkFGS05xZFNqdXp4QmRnZC1Tci13SjJ3RzM4NXQ5WXdJbnJqeEZ1LVN6N2twZVdiTVhoX3h5dl9OUWgybjNfS2U0cA?oc=5",
-          "at": "2026-12-19T18:26:58.000Z"
+          "family": "cbs",
+          "title": "Vikings vs. Lions: Minnesota aims to clinch playoff berth against ailing Detroit offense",
+          "url": "https://www.cbssports.com/nfl/news/vikings-vs-lions-minnesota-clinch-playoff-berth-ailing-detroit-offense/",
+          "at": "2026-12-19T18:45:35.000Z"
         },
         {
-          "family": "espn",
-          "title": "Patriots QB Tommy DeVito (ribs) questionable for MNF",
-          "url": "https://www.espn.com/nfl/story/_/id/50828840/patriots-qb-tommy-devito-ribs-questionable-mnf",
-          "at": "2026-12-19T18:47:19.000Z"
+          "family": "google_news",
+          "title": "Vikings Week 15 Injury Report: T.J. Hockenson Ruled Questionable - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNWW16cW0yZWs5WGhUOGQ3dUU2R19pTkEtaWlfLS1JM3hoVDkwZGFObnlSNC0yb3lJLXo0aTJ6NHlBMjZYNHlxNlF3VjlzdHdmY2tsdGEwR1FNbUNDdzhjRFlqM0NMNHlkZTRTOS0zcWxZMFZmY2JHMDJEWi1xeUx0NFM4ZmhzSG94NGpZTmZUNzVhRmdSWEdIblNXQnFCQUpCZXJka3FlQ1F0eElL?oc=5",
+          "at": "2026-12-19T19:02:46.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings injury",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
