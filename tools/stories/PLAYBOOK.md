@@ -304,8 +304,8 @@ One per story, at `content/videos/<sport>/<slug>.json`, same slug as the story. 
 (The numbers in that example are placeholders; a real script uses only the story's facts.)
 
 - **`story`** must be `<sport>/<slug>` matching the file name. **`team`** is the abbreviation the video takes its colors from (the story's subject team, `teams[0]`). `teamName`, `name`, `caption` and `hashtags` are optional. **`name`** (24 characters max) is who the video is about, shown in a tag on the first frame and the cover. Set it to the player in every player story (`"LeBron James"`, D-242); in a team story leave it out and the team name is used (D-241); without a caption the story title is used, and without hashtags the video gets the league, its team by name and `#SportsStats`. **No links or web addresses anywhere in a script, caption included** (D-233): TikTok holds back posts that carry them, and the checker refuses one. The end card says "Link in bio" on its own.
-- **Beats:** `hook` and `text` (`*word*` underlines a word in team color), `stat` (`value` up to 9 characters like `"58"`, `"41.7%"`, `"7-1"`; optional `kicker` above it and `label` under it), `rank` (`rank` of `of`, 2-40, plus a `label`), `bars` (2-8 rows, `label` 22 characters max, one `hi` row at most), `columns` (3-17 `points`, `label` 6 characters max such as `W10`, optional `hi` index).
-- **Limits** (the checker enforces them): the first beat is a hook; at most 6 beats; hook 14 words, text 16, stat label 9, kicker 7, chart title 9. The whole video runs under 30 seconds. A "Link in bio" line is added over the last data beat, and the video loops back to the hook frame (D-241).
+- **Beats:** `hook` and `text` (`*word*` underlines a word in team color), `stat` (`value` up to 9 characters like `"58"`, `"41.7%"`, `"7-1"`; optional `kicker` above it and `label` under it), `rank` (`rank` of `of`, 2-40, plus a `label`), `bars` (2-8 rows, `label` 22 characters max, one `hi` row at most), `columns` (3-17 `points`, `label` 6 characters max such as `W10`, optional `hi` index), `board` (3-8 teams that reorder: see *Playoff Picture* below).
+- **Limits** (the checker enforces them): the first beat is a hook; at most 6 beats; hook 14 words, text 16, stat label 9, kicker 7, chart title 9. The whole video runs 32 seconds at most. Each line is held for its words at 3 a second plus a 1-second hold (D-NEXT), so every word you add costs a third of a second: aim for hooks of 8 words or fewer and text lines of 10. A "Link in bio" line is added over the last data beat, and the video loops back to the hook frame (D-241).
 - **Every number** on screen, chart values and ranks included, must be in the story's `.facts.json`, exactly as in the story. A bars or columns chart can only show numbers the facts file already holds. Add nothing to the facts file for the video that the story doesn't use.
 - **The topic gate applies** the same way it does in a story.
 
@@ -316,6 +316,22 @@ How to write one that holds a thumb:
 - **Pick the chart by the finding:** bars for "this team against the field", columns for "how it built up over time". Highlight the subject, nothing else.
 - **Read it with the sound off.** Every beat has to make sense on its own in about three seconds.
 - **No hype words**, the same house voice as the story.
+
+### Playoff Picture (NFL, weekly, D-NEXT)
+
+From Week 15 through Week 18, on the first run after each Sunday slate, check both conferences' playoff picture "if the season ended today" (ESPN standings, seeds 1-7). When the seeds tell a different story than the records, for example a better-record wild card opening on the road at a worse-record division winner, that is an NFL story for the day, inside the NFL cap, and its video uses a `board`:
+
+```json
+{ "type": "board", "title": "NFC, if the season ended today", "from": "Ranked by record", "to": "Seeded for the playoffs",
+  "rows": [{ "team": "SF", "record": "13-1", "seed": 1 }, { "team": "DET", "record": "10-3", "seed": 5, "hi": true }],
+  "cut": { "after": 4, "above": "Host a game", "below": "On the road" } }
+```
+
+- **`rows`** are the teams in the first order (`from`), 3-8 of them, each with its `record` and its place in the second order as `seed`. Seeds run 1 to the number of rows, each used once. `hi` marks up to three teams the story is about.
+- **`cut`** (optional) draws a line after `after` rows of the second order, labelled above and below in 3 words or fewer each.
+- **Every record and seed needs a fact**, the same as any number: a record's wins, losses and ties are each a fact, and so is each seed.
+- Script shape: a hook that names the tension ("10-3 on the *road*. 7-6 at *home*."), the board, one text line with the consequence, and a closing question. The test fixture `tests/fixtures/videos/playoff-nfc` is the reference.
+- When the picture holds no such tension, skip it: zero Playoff Picture stories in a week is fine.
 
 ### Caption and hashtags (D-236)
 

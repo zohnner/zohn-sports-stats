@@ -95,6 +95,14 @@ function matchupColors(sport, away, home, root = ROOT) {
     return { away: { abbr: away, color: awayC, name: a.name || away }, home: { abbr: home, color: homeC, name: h.name || home } };
 }
 
+// One readable chip color per team on a board, from the site's own tables.
+function boardColors(sport, teams, root = ROOT) {
+    const tc = teamColors(sport, root);
+    const out = {};
+    for (const t of teams) out[t] = tc[t] ? readableAccent(tc[t].primary, tc[t].secondary) : NEUTRAL;
+    return out;
+}
+
 // ---- source line from the facts file's routes
 const SOURCE_LABELS = [
     [/espn\.com/, 'ESPN'], [/statsapi\.mlb\.com/, 'MLB Stats API'], [/baseballsavant/, 'Baseball Savant'],
@@ -141,16 +149,41 @@ function heroBeat(heroStat, kicker) {
 }
 
 // ---- durations
+// Reading pace (D-NEXT): every line stays whole on screen for its words at 3 a
+// second plus a 1 s hold, the pace the owner found readable on a phone after
+// two faster cuts of the NFC short (2026-12-18). Motion that runs while a line
+// holds (a number counting, rows reshuffling) is what keeps it from feeling slow.
+const READ = { wps: 3, hold: 1.0, fadeOut: 0.22 };
+const readSec = n => n / READ.wps + READ.hold;
 const words = s => String(s || '').replace(/\*/g, '').trim().split(/\s+/).filter(Boolean).length;
 const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
-function beatLength(b) {
+const r2 = x => +x.toFixed(2);
+
+// Board choreography in beat-local seconds, shared by template.html and
+// sound.cjs: rows slide in, hold long enough to read the first order, swap
+// into the second order, then the seeds and the cut line land and hold.
+function boardTiming(b) {
+    const n = b.rows.length;
+    const rowsIn = 0.3 + (n - 1) * 0.1 + 0.35;
+    const readA = (words(b.title) + words(b.from) + n * 0.5) / READ.wps;
+    const shuffleAt = Math.max(rowsIn + 0.6, readA + 0.3);
+    const seedAt = shuffleAt + 0.85;
+    const cutAt = shuffleAt + 1.0;
+    const cutWords = b.cut ? words(b.cut.above) + words(b.cut.below) : 0;
+    const readB = (words(b.to) + cutWords + n * 0.5) / READ.wps + READ.hold;
+    return { rowsIn: r2(rowsIn), shuffleAt: r2(shuffleAt), seedAt: r2(seedAt), cutAt: r2(cutAt), len: r2(cutAt + 0.4 + readB + READ.fadeOut) };
+}
+
+// teaser: the hook's teaser ({label}) when b is the hook, since its label is read too.
+function beatLength(b, teaser = null) {
     switch (b.type) {
-        case 'hook': return clamp(1.6 + words(b.text) * 0.28, 2.4, 4.2);
-        case 'text': return clamp(1.6 + words(b.text) * 0.26, 2.4, 4.0);
-        case 'stat': return 3.4 + (words(b.label) > 6 ? 0.6 : 0);
-        case 'rank': return 3.8;
-        case 'bars': return clamp(2.6 + b.rows.length * 0.35, 3.2, 5.4);
-        case 'columns': return clamp(2.8 + b.points.length * 0.16, 3.4, 5.6);
+        case 'hook': return Math.max(2.4, readSec(words(b.text) + (teaser && teaser.label ? words(teaser.label) : 0)) + READ.fadeOut);
+        case 'text': return Math.max(2.4, 0.1 + readSec(words(b.text)) + READ.fadeOut);
+        case 'stat': return Math.max(3.4 + (words(b.label) > 6 ? 0.6 : 0), 1.8 + readSec(words(b.label)) + READ.fadeOut);
+        case 'rank': return Math.max(3.8, readSec(words(b.label)) + READ.fadeOut);
+        case 'bars': return Math.max(clamp(2.6 + b.rows.length * 0.35, 3.2, 5.4), Math.max(words(b.title) / READ.wps, 1.1 + (b.rows.length - 1) * 0.22) + READ.hold + READ.fadeOut);
+        case 'columns': return Math.max(clamp(2.8 + b.points.length * 0.16, 3.4, 5.6), Math.max(words(b.title) / READ.wps, 0.9 + b.points.length * 0.07) + READ.hold + READ.fadeOut);
+        case 'board': return boardTiming(b).len;
         case 'winprob': return winprob.beatSeconds(b.moments.length);
         case 'matchup': return matchup.beatSeconds(b);
         case 'outro': return OUTRO_SEC;
@@ -164,8 +197,8 @@ const OUTRO_SEC = 0.8;
 const CTA_SEC = 0.8;
 
 // ---- script validation
-const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 30, nameChars: 24 };
-const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'winprob', 'matchup'];
+const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 32, nameChars: 24 };
+const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'board', 'winprob', 'matchup'];
 const GAME_BEATS = ['winprob', 'matchup'];
 const WP_SPORTS = ['nfl', 'ncaaf'];
 const WHEN_RE = /^(?:Q[1-4]|OT|[2-9]OT) \d{1,2}:\d{2}$/;
@@ -225,9 +258,40 @@ function scriptShapeProblems(script) {
             });
             if (b.hi !== undefined && (!Number.isInteger(b.hi) || !Array.isArray(b.points) || b.hi < 0 || b.hi >= b.points.length)) p.push(`${at}: hi must be a point index`);
         }
+        if (b.type === 'board') p.push(...boardShapeProblems(b, at, str));
         if (b.type === 'winprob') p.push(...winprobShapeProblems(b, at, str));
         if (b.type === 'matchup') p.push(...matchupShapeProblems(b, at, str));
     });
+    return p;
+}
+
+// board {title, from, to, rows:[{team, record, seed, hi?}], cut?:{after, above, below}}:
+// teams in the first order (from), each with its place in the second (seed);
+// the cut line falls after `after` rows of the second order (D-NEXT).
+const BOARD_REC_RE = /^\d{1,2}-\d{1,2}(?:-\d{1,2})?$/;
+function boardShapeProblems(b, at, str) {
+    const p = [];
+    if (!str(b.title, LIMITS.titleWords)) p.push(`${at}: title required, ${LIMITS.titleWords} words max`);
+    for (const k of ['from', 'to']) if (!str(b[k], 4) || b[k].length > 26) p.push(`${at}: ${k} required, 4 words and 26 chars max (what orders the rows)`);
+    if (!Array.isArray(b.rows) || b.rows.length < 3 || b.rows.length > 8) { p.push(`${at}: 3-8 rows`); return p; }
+    const teams = new Set(), seeds = new Set();
+    b.rows.forEach((r, j) => {
+        const rt = `${at}.rows[${j}]`;
+        if (!r || typeof r.team !== 'string' || !/^[A-Z0-9]{2,5}$/.test(r.team)) { p.push(`${rt}: team is an abbreviation like DET`); return; }
+        if (teams.has(r.team)) p.push(`${rt}: ${r.team} is listed twice`);
+        teams.add(r.team);
+        if (typeof r.record !== 'string' || !BOARD_REC_RE.test(r.record)) p.push(`${rt}: record like "10-3" or "7-5-1"`);
+        if (!Number.isInteger(r.seed) || r.seed < 1 || r.seed > b.rows.length) p.push(`${rt}: seed is its place in the second order, 1-${b.rows.length}`);
+        else if (seeds.has(r.seed)) p.push(`${rt}: seed ${r.seed} is used twice`);
+        seeds.add(r.seed);
+        if (r.hi !== undefined && typeof r.hi !== 'boolean') p.push(`${rt}: hi is true or left out`);
+    });
+    if (b.rows.filter(r => r && r.hi).length > 3) p.push(`${at}: highlight three rows at most`);
+    if (b.cut !== undefined) {
+        const c = b.cut;
+        if (!c || !Number.isInteger(c.after) || c.after < 1 || c.after >= b.rows.length) p.push(`${at}: cut.after is how many rows sit above the line, 1-${b.rows.length - 1}`);
+        for (const k of ['above', 'below']) if (!c || !str(c[k], 3) || c[k].length > 16) p.push(`${at}: cut.${k} required, 3 words and 16 chars max`);
+    }
     return p;
 }
 
@@ -322,6 +386,11 @@ function scriptText(script) {
         if (b.type === 'rank') { add(b.rank); add(b.of); }
         for (const r of b.rows || []) { add(r.label); add(r.display !== undefined ? r.display : r.value); }
         for (const r of b.points || []) add(r.value);
+        if (b.type === 'board') {
+            add(b.from); add(b.to);
+            for (const r of b.rows || []) { add(r.record); add(`seed ${r.seed}`); }
+            if (b.cut) { add(b.cut.above); add(b.cut.below); }
+        }
         if (b.type === 'winprob') {
             add(String(b.final || '').split('-').join(' and '));
             for (const m of b.moments || []) { add(m.when); add(m.label); add(`${m.from}%`); add(`${m.to}%`); }
@@ -371,10 +440,10 @@ function autoBeats(meta, body, teamName) {
     return beats;
 }
 
-function withTimes(beats) {
+function withTimes(beats, teaser = null) {
     let t = 0;
     return beats.map((b, i) => {
-        const len = beatLength(b) + (i === beats.length - 2 ? CTA_SEC : 0);
+        const len = beatLength(b, i === 0 ? teaser : null) + (i === beats.length - 2 ? CTA_SEC : 0);
         const out = { ...b, start: +t.toFixed(2), end: +(t + len).toFixed(2) };
         t += len;
         return out;
@@ -384,13 +453,18 @@ function withTimes(beats) {
 function prepBeat(b) {
     if (b.type === 'stat') return { ...b, display: displayValue(b.value) };
     if (b.type === 'bars') return { ...b, rows: b.rows.map(r => ({ ...r, display: r.display !== undefined ? String(r.display) : String(r.value) })) };
+    if (b.type === 'board') return { ...b, timing: boardTiming(b) };
     return b;
 }
 
 // The number the hook teases while it is on screen: the first data beat's.
 function teaserFor(beats) {
-    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns', 'winprob', 'matchup'].includes(x.type));
+    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns', 'board', 'winprob', 'matchup'].includes(x.type));
     if (!b) return null;
+    if (b.type === 'board') {
+        const r = b.rows.find(x => x.hi) || b.rows[0];
+        return { display: displayValue(r.record), label: `${r.team}, seed ${r.seed}` };
+    }
     if (b.type === 'matchup') {
         if (b.predictor) return { display: displayValue(`${b.predictor.home}%`), label: `${b.home} win chance, ESPN` };
         return { display: displayValue(b.records.home), label: `${b.home} hosts ${b.away}` };
@@ -427,8 +501,10 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const teamName = (script && script.teamName) || (tc && tc.name) || '';
     const accent = tc ? readableAccent(tc.primary, tc.secondary) : readableAccent(meta.accent || ICE, null);
     const raw = script && script.beats ? script.beats : autoBeats(meta, body, teamName);
-    const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
+    const prepped = raw.map(prepBeat);
+    const beats = withTimes([...prepped, { type: 'outro' }], teaserFor(prepped));
     for (const b of beats) if (GAME_BEATS.includes(b.type)) b.colors = matchupColors(sport, b.away, b.home, root);
+    for (const b of beats) if (b.type === 'board') b.colors = boardColors(sport, b.rows.map(r => r.team), root);
     const id = `${sport}-${slug}`.slice(0, 97);
     // No URL anywhere in a TikTok post (D-233): TikTok holds back posts that
     // carry links. The end card points to the bio; /follow does the rest.
@@ -481,5 +557,5 @@ function planForStory(sport, slug, root = ROOT) {
 module.exports = {
     LIMITS, teamColors, readableAccent, onAccent, contrast, sourceLine, displayValue, heroBeat,
     scriptShapeProblems, scriptText, checkScript, hashtagProblems, captionTags, MAX_TAGS, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
-    RECORD_RE, core, teaserFor, OUTRO_SEC, CTA_SEC, matchupColors, labDist,
+    RECORD_RE, core, teaserFor, OUTRO_SEC, CTA_SEC, matchupColors, labDist, READ, readSec, boardTiming,
 };

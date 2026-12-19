@@ -1,0 +1,41 @@
+{
+ "team": "DET",
+ "teamName": "Detroit Lions",
+ "name": "NFC playoff picture",
+ "caption": "Detroit and Minnesota are both 10-3. If the season ended today, both would open the playoffs on the road.",
+ "hashtags": [
+  "#DetroitLions",
+  "#MinnesotaVikings",
+  "#NFLPlayoffs"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "text": "10-3 on the *road*. 7-6 at *home*."
+  },
+  {
+   "type": "board",
+   "title": "NFC, if the season ended today",
+   "from": "Ranked by record",
+   "to": "Seeded for the playoffs",
+   "rows": [
+    { "team": "SF", "record": "13-1", "seed": 1 },
+    { "team": "CHI", "record": "11-2", "seed": 2 },
+    { "team": "DET", "record": "10-3", "seed": 5, "hi": true },
+    { "team": "MIN", "record": "10-3", "seed": 6, "hi": true },
+    { "team": "SEA", "record": "8-5", "seed": 7 },
+    { "team": "NYG", "record": "7-5-1", "seed": 3 },
+    { "team": "CAR", "record": "7-6", "seed": 4 }
+   ],
+   "cut": { "after": 4, "above": "Host a game", "below": "On the road" }
+  },
+  {
+   "type": "text",
+   "text": "3 more wins than Carolina. Still the *road team*."
+  },
+  {
+   "type": "text",
+   "text": "Should 10-3 travel to *7-6*?"
+  }
+ ]
+}

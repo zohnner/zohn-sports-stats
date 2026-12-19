@@ -1,0 +1,142 @@
+{
+ "facts": [
+  {
+   "key": "sf_w",
+   "value": 13,
+   "label": "SF wins after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "sf_l",
+   "value": 1,
+   "label": "SF losses after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "chi_w",
+   "value": 11,
+   "label": "CHI wins after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "chi_l",
+   "value": 2,
+   "label": "CHI losses after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "det_w",
+   "value": 10,
+   "label": "DET wins after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "det_l",
+   "value": 3,
+   "label": "DET losses after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "min_w",
+   "value": 10,
+   "label": "MIN wins after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "min_l",
+   "value": 3,
+   "label": "MIN losses after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "sea_w",
+   "value": 8,
+   "label": "SEA wins after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "sea_l",
+   "value": 5,
+   "label": "SEA losses after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "nyg_w",
+   "value": 7,
+   "label": "NYG wins after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "nyg_l",
+   "value": 5,
+   "label": "NYG losses after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "car_w",
+   "value": 7,
+   "label": "CAR wins after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "car_l",
+   "value": 6,
+   "label": "CAR losses after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "nyg_t",
+   "value": 1,
+   "label": "NYG ties after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "sf_seed",
+   "value": 1,
+   "label": "SF NFC seed if the season ended after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "chi_seed",
+   "value": 2,
+   "label": "CHI NFC seed if the season ended after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "nyg_seed",
+   "value": 3,
+   "label": "NYG NFC seed if the season ended after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "car_seed",
+   "value": 4,
+   "label": "CAR NFC seed if the season ended after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "det_seed",
+   "value": 5,
+   "label": "DET NFC seed if the season ended after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "min_seed",
+   "value": 6,
+   "label": "MIN NFC seed if the season ended after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "sea_seed",
+   "value": 7,
+   "label": "SEA NFC seed if the season ended after Thu Dec 17",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  },
+  {
+   "key": "det_more_wins",
+   "value": 3,
+   "label": "DET wins over CAR (10 minus 7)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings"
+  }
+ ]
+}

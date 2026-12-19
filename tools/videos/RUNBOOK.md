@@ -2,7 +2,7 @@
 
 | | Data video | Interview clip | Footage clip |
 |---|---|---|---|
-| What | Vertical 1080x1920, 15-30s, rendered from a published story | A presser/postgame moment built from a Muse packet: karaoke captions, Data and Verdict cards | A cut of someone else's video (presser, show segment) |
+| What | Vertical 1080x1920, 15-32s, rendered from a published story | A presser/postgame moment built from a Muse packet: karaoke captions, Data and Verdict cards | A cut of someone else's video (presser, show segment) |
 | Made by | `render-story.cjs`, automatically for every new story | A Claude build session, from a packet in the private `zohnner/sportstrata-clips` repo | `cut-clip.cjs`, from a source file you have |
 | Numbers | Only the story's own, which passed the story number checker | Only the packet's, each with Muse's citation | None added |
 | Stored | Workers KV, on the free plan | Workers KV, private, only after Muse's QA passes (`upload-clip.cjs`) | Your computer only. Never uploaded |
@@ -68,7 +68,11 @@ Every story gets a video from its own text with no script. A script makes it a b
 }
 ```
 
-Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light). The first beat must be a hook, at most 6 beats, at most 30 seconds.
+Beat types: `hook` and `text` (`*word*` gets the team-color underline), `stat` (`value`, `label`, `kicker`; numbers count up, records like `7-1` scale in), `rank` (`rank` of `of`), `bars` (up to 8 rows), `columns` (`points` with short labels, `hi` for the one to light), `board` (3-8 teams that slide from one order into another, such as records into playoff seeds, with an optional cut line; the format is in `tools/stories/PLAYBOOK.md`, *Playoff Picture*). The first beat must be a hook, at most 6 beats, at most 32 seconds.
+
+**Reading pace (D-NEXT).** Every line stays whole on screen for its words at 3 a second plus a 1-second hold, the pace the owner found readable on a phone. A long hook therefore makes a longer video; short lines keep it quick.
+
+**Review files.** Each render also writes `contact.jpg` (a frame every half second, for checking a render without playing it) and `checks.json` (the loop seam: the PSNR between the first and last frames, which should be 30 dB or more). Neither is uploaded. A low seam logs a warning and never stops a render.
 
 **What the renderer adds (D-241).** Frame 0 is a finished frame: the brand, the name tag and the hook are on screen before playback starts, and the first data beat's number counts in under the hook. Nothing sits in the top 280px, where TikTok's tabs are. A "Link in bio · Follow @sportstrata" line rides the last data beat, then a 0.8s loop-back returns to the hook frame, so TikTok's replay has no seam. The sound track is synthesized from the plan (`sound.cjs`: whooshes, count ticks, a hit when a number lands, nothing licensed). `poster.jpg` is the cover: the hook frame once the number has landed. Save it from the post queue and pick it as the TikTok cover.
 
