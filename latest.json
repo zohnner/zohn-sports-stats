@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T17:30:58.512Z",
+  "ranAt": "2026-12-19T17:41:11.760Z",
   "dryRun": false,
-  "itemCount": 664,
+  "itemCount": 668,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|injury|2026-12-19",
-      "firedAt": "2026-12-19T17:30:58.512Z",
+      "id": "kansas-city-chiefs|remarks|2026-12-19",
+      "firedAt": "2026-12-19T17:41:11.760Z",
       "update": false,
       "entity": {
         "name": "Kansas City Chiefs",
@@ -185,25 +185,19 @@
         "team": "KC",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Chiefs Get Major Patrick Mahomes Injury News Ahead of Week 15 - Heavy.com",
+      "event": "remarks",
+      "headline": "Eric Bieniemy calls apologetic Travis Kelce’s outburst ‘wrong’ after stunning sideline meltdown",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T17:03:22.000Z",
-      "score": 19,
+      "firstSeenAt": "2026-12-19T17:15:18.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Chiefs Get Major Patrick Mahomes Injury News Ahead of Week 15 - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNcS1uRkdMcExaa1NvQWEybGt5djcyNWI0MVlaMzZmM1JsR0MweXhCc0k2azg2NVB0TUE1MGxvUmNEWnBXbmFacEszdE1zN05UN0hsOU40SWRsS1NSRWZHOF9oOUZrWjhyY3RKT1JoQ1RpcWY5LVVwcmtPNzhQUGFtN0hScjZ2N1BjOE9TMQ?oc=5",
-          "at": "2026-12-19T17:03:22.000Z"
-        },
         {
           "family": "yahoo",
           "title": "Eric Bieniemy calls apologetic Travis Kelce’s outburst ‘wrong’ after stunning sideline meltdown",
@@ -225,7 +219,7 @@
       ],
       "searchHints": [
         "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
+        "Kansas City Chiefs remarks",
         "Kansas City Chiefs locker room"
       ]
     }
