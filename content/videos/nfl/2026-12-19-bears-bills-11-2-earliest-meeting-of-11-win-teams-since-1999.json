@@ -1,0 +1,22 @@
+{
+  "story": "nfl/2026-12-19-bears-bills-11-2-earliest-meeting-of-11-win-teams-since-1999",
+  "team": "CHI",
+  "teamName": "Chicago Bears",
+  "name": "CHI at BUF",
+  "caption": "The 11-2 Chicago Bears visit the 11-2 Buffalo Bills on Saturday night. Since 1999, teams with 11 or more wins had met 16 times, and never before Week 16.",
+  "hashtags": ["#ChicagoBears", "#BuffaloBills", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "These 11-win teams meet *earlier* than any such pair since 1999." },
+    { "type": "stat", "kicker": "11-win teams meeting, since 1999", "value": "16", "label": "games, none before Week 16" },
+    { "type": "text", "text": "The home team won 13 of those 16." },
+    { "type": "matchup", "event": "401873126", "away": "CHI", "home": "BUF", "kicker": "Saturday night in Orchard Park",
+      "records": { "away": "11-2", "home": "11-2" },
+      "splits": { "away": "5-1", "home": "5-1" },
+      "form": { "away": "WWWWW", "home": "WWWLW" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "27.5", "home": "30.0" },
+        { "stat": "totalPointsPerGameAllowed", "away": "20.3", "home": "21.6" }
+      ],
+      "predictor": { "away": "39.4", "home": "60.3" } }
+  ]
+}

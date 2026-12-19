@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-19-bears-bills-11-2-earliest-meeting-of-11-win-teams-since-1999",
+      "title": "The 11-2 Bears visit the 11-2 Bills, the earliest 11-win meeting since 1999",
+      "dek": "Teams with at least 11 wins had met 16 times since 1999, all in Week 16 or later, and the home team won 13.",
+      "date": "2026-12-19",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "CHI",
+        "BUF"
+      ],
+      "players": [],
+      "hero_stat": "11-2 at 11-2: the 17th meeting of 11-win teams since 1999, and the first before Week 16",
+      "url": "/nfl/stories/2026-12-19-bears-bills-11-2-earliest-meeting-of-11-win-teams-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-18-chargers-lose-first-7-home-games-12th-team-since-1999",
       "title": "The Chargers lost their first 7 home games, the 12th team since 1999 to do it",
       "dek": "None of the 11 teams before them won more than 1 home game that season, and 6 of them won none.",
