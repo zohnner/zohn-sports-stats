@@ -174,6 +174,52 @@ function boardTiming(b) {
     return { rowsIn: r2(rowsIn), shuffleAt: r2(shuffleAt), seedAt: r2(seedAt), cutAt: r2(cutAt), len: r2(cutAt + 0.4 + readB + READ.fadeOut) };
 }
 
+// Light Trails (D-NEXT): one streak per scoring play, each landing on a beat
+// of a fixed tempo so a song at that tempo lines up with no editing. Streaks
+// land in order of length, shortest first, so the longest lands last, on the
+// drop. No streak lands sooner than TRAILS.minStep after the one before (the
+// owner found faster motion hard to follow), and the finished field holds at
+// least TRAILS.hold before the readout fades. Shared by template.html and sound.cjs.
+const TRAILS = { bpm: 120, minStep: 0.5, draw: 0.45, intro: 1.0, settle: 0.6, hold: 2.0 };
+const TRAILS_SIDES = ['left', 'middle', 'right'];
+const TRAILS_KINDS = ['run', 'catch', 'pass'];
+function trailsOrder(b) {
+    return b.plays.map((pl, i) => i).sort((x, y) => b.plays[x].yards - b.plays[y].yards || x - y);
+}
+const trailsUnit = b => b.unit || 'touchdowns';
+const trailsLongest = b => Math.max(...b.plays.map(pl => pl.yards));
+const trailsReadout = b => `${b.plays.length} ${trailsUnit(b)}. Longest: ${trailsLongest(b)} yards`;
+function trailsTiming(b) {
+    const bpm = b.bpm || TRAILS.bpm, beat = 60 / bpm;
+    const every = Math.ceil(TRAILS.minStep / beat - 1e-9), step = every * beat;
+    const draw = Math.min(TRAILS.draw, step * 0.9);
+    const intro = Math.max(TRAILS.intro, words(b.title) / READ.wps);
+    const first = Math.ceil((intro + draw) / beat - 1e-9) * beat;
+    const lands = b.plays.map((_, k) => r2(first + k * step));
+    const last = lands[lands.length - 1];
+    const readAt = last + TRAILS.settle;
+    const len = readAt + Math.max(TRAILS.hold, readSec(words(trailsReadout(b)))) + READ.fadeOut;
+    return { bpm, beat: +beat.toFixed(4), every, step: +step.toFixed(4), draw: r2(draw), lands, drop: last, readAt: r2(readAt), len: r2(len) };
+}
+
+// trails {title, plays:[{yards, side, kind}], bpm?, unit?}: every scoring play
+// of one player, each drawn from its start spot (yards from the goal line,
+// the side from play-by-play) into the end zone.
+function trailsShapeProblems(b, at, str) {
+    const p = [];
+    if (!str(b.title, LIMITS.titleWords)) p.push(`${at}: title required, ${LIMITS.titleWords} words max`);
+    if (b.unit !== undefined && (!str(b.unit, 2) || b.unit.length > 18)) p.push(`${at}: unit is 1-2 words, like "touchdowns"`);
+    if (b.bpm !== undefined && (!Number.isInteger(b.bpm) || b.bpm < 80 || b.bpm > 160)) p.push(`${at}: bpm is a whole tempo 80-160`);
+    if (!Array.isArray(b.plays) || b.plays.length < 3 || b.plays.length > 24) { p.push(`${at}: 3-24 plays`); return p; }
+    b.plays.forEach((pl, j) => {
+        const pt = `${at}.plays[${j}]`;
+        if (!pl || !Number.isInteger(pl.yards) || pl.yards < 1 || pl.yards > 99) p.push(`${pt}: yards is the whole yards from the goal line, 1-99`);
+        if (!pl || !TRAILS_SIDES.includes(pl.side)) p.push(`${pt}: side is ${TRAILS_SIDES.join('/')}`);
+        if (!pl || !TRAILS_KINDS.includes(pl.kind)) p.push(`${pt}: kind is ${TRAILS_KINDS.join('/')}`);
+    });
+    return p;
+}
+
 // teaser: the hook's teaser ({label}) when b is the hook, since its label is read too.
 function beatLength(b, teaser = null) {
     switch (b.type) {
@@ -184,6 +230,7 @@ function beatLength(b, teaser = null) {
         case 'bars': return Math.max(clamp(2.6 + b.rows.length * 0.35, 3.2, 5.4), Math.max(words(b.title) / READ.wps, 1.1 + (b.rows.length - 1) * 0.22) + READ.hold + READ.fadeOut);
         case 'columns': return Math.max(clamp(2.8 + b.points.length * 0.16, 3.4, 5.6), Math.max(words(b.title) / READ.wps, 0.9 + b.points.length * 0.07) + READ.hold + READ.fadeOut);
         case 'board': return boardTiming(b).len;
+        case 'trails': return trailsTiming(b).len;
         case 'winprob': return winprob.beatSeconds(b.moments.length);
         case 'matchup': return matchup.beatSeconds(b);
         case 'outro': return OUTRO_SEC;
@@ -198,7 +245,7 @@ const CTA_SEC = 0.8;
 
 // ---- script validation
 const LIMITS = { hookWords: 14, textWords: 16, labelWords: 9, kickerWords: 7, titleWords: 9, rowLabel: 22, maxBeats: 6, maxSeconds: 32, nameChars: 24 };
-const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'board', 'winprob', 'matchup'];
+const TYPES = ['hook', 'text', 'stat', 'rank', 'bars', 'columns', 'board', 'trails', 'winprob', 'matchup'];
 const GAME_BEATS = ['winprob', 'matchup'];
 const WP_SPORTS = ['nfl', 'ncaaf'];
 const WHEN_RE = /^(?:Q[1-4]|OT|[2-9]OT) \d{1,2}:\d{2}$/;
@@ -259,6 +306,7 @@ function scriptShapeProblems(script) {
             if (b.hi !== undefined && (!Number.isInteger(b.hi) || !Array.isArray(b.points) || b.hi < 0 || b.hi >= b.points.length)) p.push(`${at}: hi must be a point index`);
         }
         if (b.type === 'board') p.push(...boardShapeProblems(b, at, str));
+        if (b.type === 'trails') p.push(...trailsShapeProblems(b, at, str));
         if (b.type === 'winprob') p.push(...winprobShapeProblems(b, at, str));
         if (b.type === 'matchup') p.push(...matchupShapeProblems(b, at, str));
     });
@@ -386,6 +434,10 @@ function scriptText(script) {
         if (b.type === 'rank') { add(b.rank); add(b.of); }
         for (const r of b.rows || []) { add(r.label); add(r.display !== undefined ? r.display : r.value); }
         for (const r of b.points || []) add(r.value);
+        if (b.type === 'trails') {
+            add(trailsReadout(b));
+            for (const pl of b.plays || []) add(`${pl.yards} yards`);
+        }
         if (b.type === 'board') {
             add(b.from); add(b.to);
             for (const r of b.rows || []) { add(r.record); add(`seed ${r.seed}`); }
@@ -454,13 +506,15 @@ function prepBeat(b) {
     if (b.type === 'stat') return { ...b, display: displayValue(b.value) };
     if (b.type === 'bars') return { ...b, rows: b.rows.map(r => ({ ...r, display: r.display !== undefined ? String(r.display) : String(r.value) })) };
     if (b.type === 'board') return { ...b, timing: boardTiming(b) };
+    if (b.type === 'trails') return { ...b, timing: trailsTiming(b), order: trailsOrder(b), readout: { count: b.plays.length, unit: trailsUnit(b), longest: trailsLongest(b) } };
     return b;
 }
 
 // The number the hook teases while it is on screen: the first data beat's.
 function teaserFor(beats) {
-    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns', 'board', 'winprob', 'matchup'].includes(x.type));
+    const b = beats.find(x => ['stat', 'rank', 'bars', 'columns', 'board', 'trails', 'winprob', 'matchup'].includes(x.type));
     if (!b) return null;
+    if (b.type === 'trails') return { display: displayValue(String(b.plays.length)), label: trailsUnit(b) };
     if (b.type === 'board') {
         const r = b.rows.find(x => x.hi) || b.rows[0];
         return { display: displayValue(r.record), label: `${r.team}, seed ${r.seed}` };
@@ -522,8 +576,28 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
         caption: script && script.caption ? script.caption : null,
         hashtags: script && Array.isArray(script.hashtags) ? script.hashtags : null,
     };
+    const tr = beats.find(b => b.type === 'trails');
+    if (tr) plan.soundSheet = trailsSoundSheet(tr);
     if (plan.durationSec > LIMITS.maxSeconds) throw new Error(`${plan.id}: runs ${plan.durationSec}s, over ${LIMITS.maxSeconds}s; cut a beat`);
     return plan;
+}
+
+// The beat grid in video time, for the person who lays a song over the video:
+// pick a sound near this tempo and start it so its drop lands at dropSec.
+function trailsSoundSheet(b) {
+    const T = b.timing;
+    return { bpm: T.bpm, step: T.step, firstHitSec: r2(b.start + T.lands[0]), dropSec: r2(b.start + T.drop), hits: T.lands.length };
+}
+function soundSheetText(sheet) {
+    if (!sheet) return '';
+    return [
+        'Light Trails sound sheet',
+        `Tempo: ${sheet.bpm} BPM, one streak every ${sheet.step} s`,
+        `First streak lands: ${sheet.firstHitSec.toFixed(2)} s`,
+        `Drop (the longest play lands): ${sheet.dropSec.toFixed(2)} s`,
+        `In TikTok: pick a sound near ${sheet.bpm} BPM, trim its start so the drop lands at ${sheet.dropSec.toFixed(1)} s, and turn the original sound down (not off).`,
+        '',
+    ].join('\n');
 }
 
 function planMeta(plan) {
@@ -558,4 +632,5 @@ module.exports = {
     LIMITS, teamColors, readableAccent, onAccent, contrast, sourceLine, displayValue, heroBeat,
     scriptShapeProblems, scriptText, checkScript, hashtagProblems, captionTags, MAX_TAGS, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
     RECORD_RE, core, teaserFor, OUTRO_SEC, CTA_SEC, matchupColors, labDist, READ, readSec, boardTiming,
+    TRAILS, trailsTiming, trailsOrder, trailsReadout, trailsShapeProblems, trailsSoundSheet, soundSheetText,
 };

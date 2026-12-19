@@ -77,7 +77,8 @@ jobs:
       # changes the renderer renders the Titans script (stat, bars, rank), the
       # Corum script (columns), one unscripted chart story, the KC at BUF
       # win-probability fixture (winprob), the HOU at PIT preview (matchup) and
-      # the NFC Playoff Picture fixture (board). Each render also writes
+      # the NFC Playoff Picture fixture (board) and the Gibbs Light Trails
+      # fixture (trails, with its sound.txt). Each render also writes
       # contact.jpg (a frame every 0.5 s) and checks.json (the loop seam).
       - name: Render the changed scripts (or a fixed sample when the renderer changed)
         env:
@@ -89,6 +90,7 @@ jobs:
             node tools/videos/render-story.cjs --sample tests/fixtures/videos/winprob-kcbuf --out smoke
             node tools/videos/render-story.cjs --sample tests/fixtures/videos/matchup-houpit --out smoke
             node tools/videos/render-story.cjs --sample tests/fixtures/videos/playoff-nfc --out smoke
+            node tools/videos/render-story.cjs --sample tests/fixtures/videos/trails-gibbs --out smoke
             for f in $(grep -l '^::chart bars' content/*/stories/*.md); do
               sport=$(echo "$f" | cut -d/ -f2); slug=$(basename "$f" .md)
               if [ ! -f "content/videos/$sport/$slug.json" ]; then node tools/videos/render-story.cjs "$f" --out smoke; break; fi

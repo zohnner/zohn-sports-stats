@@ -1,0 +1,88 @@
+{
+ "facts": [
+  {
+   "key": "gibbs_scrimmage_td",
+   "value": 19,
+   "label": "Jahmyr Gibbs touchdowns from scrimmage, 2026 regular season through Week 15",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_rush_td",
+   "value": 17,
+   "label": "Gibbs rushing touchdowns, 2026 (NFL.com game logs agree)",
+   "source": "https://www.nfl.com/players/jahmyr-gibbs/stats/logs/2026/"
+  },
+  {
+   "key": "gibbs_rec_td",
+   "value": 2,
+   "label": "Gibbs receiving touchdowns, 2026 (NFL.com game logs agree)",
+   "source": "https://www.nfl.com/players/jahmyr-gibbs/stats/logs/2026/"
+  },
+  {
+   "key": "gibbs_long_td",
+   "value": 70,
+   "label": "Longest Gibbs touchdown, 2026 (Week 12 vs CHI, NFL.com longest rush agrees)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_goal_line_td",
+   "value": 8,
+   "label": "Gibbs touchdowns from the 1-yard line, 2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_1yd",
+   "value": 1,
+   "label": "Gibbs touchdown(s) of 1 yards, 2026: weeks 1, 1, 3, 4, 5, 11, 12, 12",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_3yd",
+   "value": 3,
+   "label": "Gibbs touchdown(s) of 3 yards, 2026: weeks 5, 13",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_4yd",
+   "value": 4,
+   "label": "Gibbs touchdown(s) of 4 yards, 2026: weeks 11",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_5yd",
+   "value": 5,
+   "label": "Gibbs touchdown(s) of 5 yards, 2026: weeks 10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_8yd",
+   "value": 8,
+   "label": "Gibbs touchdown(s) of 8 yards, 2026: weeks 9",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_11yd",
+   "value": 11,
+   "label": "Gibbs touchdown(s) of 11 yards, 2026: weeks 2, 3",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_17yd",
+   "value": 17,
+   "label": "Gibbs touchdown(s) of 17 yards, 2026: weeks 3",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_28yd",
+   "value": 28,
+   "label": "Gibbs touchdown(s) of 28 yards, 2026: weeks 10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "gibbs_td_30yd",
+   "value": 30,
+   "label": "Gibbs touchdown(s) of 30 yards, 2026: weeks 8",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  }
+ ]
+}

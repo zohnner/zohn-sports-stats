@@ -59,6 +59,14 @@ function soundEvents(plan) {
             b.rows.forEach(r => add(s + T.seedAt + (r.seed - 1) * 0.04 + 0.15, 'tick', 1 - (r.seed - 1) / Math.max(1, b.rows.length - 1)));
             if (b.cut) { add(s + T.cutAt, 'thud'); add(s + T.cutAt + 0.25, 'hit'); }
         }
+        if (b.type === 'trails' && b.timing) {
+            // Timings follow template.html's trailsAnim: a pluck, rising, as each
+            // streak lands on the beat grid; a hit and a chord when the longest lands.
+            const T = b.timing, n = T.lands.length;
+            T.lands.forEach((at, k) => { if (k < n - 1) add(s + at, 'pluck', k / Math.max(1, n - 2)); });
+            add(s + T.drop, 'hit');
+            add(s + T.drop, 'chord');
+        }
         if (b.type === 'columns') b.points.forEach((pt, i) => add(s + 0.4 + i * 0.07, i === b.hi ? 'hit' : 'pluck', i / Math.max(1, b.points.length - 1)));
     });
     return ev.sort((a, b) => a.t - b.t);
