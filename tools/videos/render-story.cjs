@@ -80,18 +80,30 @@ function runFfmpeg(args) {
         proc.on('close', code => (code === 0 ? resolve(err) : reject(new Error(`ffmpeg exited ${code}: ${err.slice(-300)}`))));
     });
 }
+function frameCount(video) {
+    return new Promise((resolve, reject) => {
+        const proc = spawn('ffprobe', ['-v', 'error', '-select_streams', 'v:0', '-count_packets', '-show_entries', 'stream=nb_read_packets', '-of', 'csv=p=0', video], { stdio: ['ignore', 'pipe', 'inherit'] });
+        let out = '';
+        proc.stdout.on('data', d => { out += d; });
+        proc.on('error', reject);
+        proc.on('close', code => (code === 0 && /^\d+/.test(out.trim()) ? resolve(parseInt(out, 10)) : reject(new Error(`ffprobe could not count frames in ${video}`))));
+    });
+}
 async function reviewFiles(dir, plan, log) {
     const video = path.join(dir, 'video.mp4');
     const rows = Math.ceil(plan.durationSec * 2 / 8);
     await runFfmpeg(['-y', '-i', video, '-vf', `fps=2,scale=216:384,tile=8x${rows}:padding=4:color=0x070b16`, '-frames:v', '1', '-q:v', '4', path.join(dir, 'contact.jpg')]);
-    const last = Math.round(plan.durationSec * FPS) - 1;
+    // Count the encoded frames: -shortest can drop the last rendered one when
+    // the sound track ends a fraction of a frame earlier.
+    const last = await frameCount(video) - 1;
     const out = await runFfmpeg(['-i', video, '-i', video, '-filter_complex',
         `[0:v]select=eq(n\\,0),setpts=PTS-STARTPTS[a];[1:v]select=eq(n\\,${last}),setpts=PTS-STARTPTS[b];[a][b]psnr`, '-frames:v', '1', '-f', 'null', '-']);
     const m = /average:(inf|[\d.]+)/.exec(out);
     const db = m ? (m[1] === 'inf' ? Infinity : Number(m[1])) : null;
-    const seam = { psnrDb: db === Infinity ? 'inf' : db, ok: db != null && db >= SEAM_MIN_DB };
+    const seam = { psnrDb: db === Infinity ? 'inf' : db, ok: db != null && db >= SEAM_MIN_DB, lastFrame: last };
     fs.writeFileSync(path.join(dir, 'checks.json'), JSON.stringify({ seam, contactSheet: 'contact.jpg', fps: 2 }, null, 2) + '\n');
-    log(seam.ok ? `loop seam ok: first and last frames match (PSNR ${seam.psnrDb} dB)` : `::warning::${plan.id}: loop seam PSNR ${seam.psnrDb} dB is under ${SEAM_MIN_DB}; the replay may jump`);
+    if (db == null) log(`::warning::${plan.id}: could not measure the loop seam`);
+    else log(seam.ok ? `loop seam ok: first and last frames match (PSNR ${seam.psnrDb} dB)` : `::warning::${plan.id}: loop seam PSNR ${seam.psnrDb} dB is under ${SEAM_MIN_DB}; the replay may jump`);
     return seam;
 }
 
