@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T21:50:59.468Z",
+  "ranAt": "2026-12-19T22:00:57.199Z",
   "dryRun": false,
-  "itemCount": 626,
+  "itemCount": 580,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|released|2026-12-19",
-      "firedAt": "2026-12-19T21:50:59.468Z",
+      "id": "detroit-lions|suspended|2026-12-19",
+      "firedAt": "2026-12-19T22:00:57.199Z",
       "update": false,
       "entity": {
         "name": "Detroit Lions",
@@ -185,8 +185,8 @@
         "team": "DET",
         "teamId": null
       },
-      "event": "released",
-      "headline": "Lions Release Sudden New Jameson Williams Update - Heavy.com",
+      "event": "suspended",
+      "headline": "Titans OL JC Latham fined more than $30k for altercation that led to Lions DB Chuck Clark's ejection, suspension",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,16 +194,10 @@
       "sourceCount": 2,
       "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T21:22:25.000Z",
+      "firstSeenAt": "2026-12-19T21:32:30.000Z",
       "score": 19,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Lions Release Sudden New Jameson Williams Update - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOdzVaVHIzY1lGcDBtYzViNUtrU2xHZ05VbzUxeDhiRnRLYjY5eDBfQXQ2aWpaTUlteE9oajhQZTM5c2dWZ1pIcUZ2RVlReVFGSWJVSzVoTW1rcUpuVTNPRVF4ajR6b3dfUW1qUEtGRHp3NWlVNWVhY2ZkSnVqUGRMeTU2ekp5SzBwd3pIUEgyMA?oc=5",
-          "at": "2026-12-19T21:22:25.000Z"
-        },
         {
           "family": "google_news",
           "title": "Giovanni Manu Admits He Kept Injury History From Detroit Lions - Detroit Sports Nation",
@@ -221,11 +215,17 @@
           "title": "Titans OL JC Latham fined more than $30k for altercation that led to Lions DB Chuck Clark's ejection, suspension",
           "url": "https://sports.yahoo.com/nfl/breaking-news/article/titans-ol-jc-latham-fined-more-than-30k-for-altercation-that-led-to-lions-db-chuck-clarks-ejection-suspension-214357360.html",
           "at": "2026-12-19T21:43:57.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Titans offensive tackle JC Latham fined more than $30k for altercation that led to Lions DB Chuck Clark's ejection, suspension",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/titans-offensive-tackle-jc-latham-fined-more-than-30k-for-altercation-that-led-to-lions-db-chuck-clarks-ejection-suspension-215333693.html",
+          "at": "2026-12-19T21:43:57.000Z"
         }
       ],
       "searchHints": [
         "Detroit Lions press conference",
-        "Detroit Lions released",
+        "Detroit Lions suspended",
         "Detroit Lions locker room"
       ]
     }
