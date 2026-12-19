@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T18:20:59.397Z",
+  "ranAt": "2026-12-19T18:50:59.790Z",
   "dryRun": false,
-  "itemCount": 622,
+  "itemCount": 587,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|remarks|2026-12-19",
-      "firedAt": "2026-12-19T18:20:59.397Z",
+      "id": "new-england-patriots|injury|2026-12-19",
+      "firedAt": "2026-12-19T18:50:59.790Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Forget All-Star, Luka Doncic says Austin Reaves should be All-NBA - New York Post",
+      "event": "injury",
+      "headline": "Patriots coach Mike Vrabel provides Tommy DeVito injury update as Drake Maye remains out vs. Chiefs - ClutchPoints",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T17:55:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-19T18:26:58.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Forget All-Star, Luka Doncic says Austin Reaves should be All-NBA - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNS1dZVXJ3Si02Nl83a3hFQWV0eWd0VU1qd0VZcVJobXh1MmdRejhnUVBKenRWcDUzc1JfbGx3MURGQVV5S1B2alNVVnEzREhtX2tyVGVmM3g4QkNtUXJzTzZrVmtwLUZ5ckg4N01IOXk1aXUtR3BKN0VaQjA0QWVSVFlyMmN2dXUwQXc?oc=5",
-          "at": "2026-12-19T17:55:00.000Z"
+          "title": "Patriots coach Mike Vrabel provides Tommy DeVito injury update as Drake Maye remains out vs. Chiefs - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRlRjTmZJbzdkdFZHOExoVVE2eWhyNm1lTG5Fa1FnTk5LQURvTUx0a2lRUjVsMjhDblZOQWJ2LWRfUkxpQk5oUXJfcnBfakZxRGVKVi1JTXRaUnE4VWRnTm1ZU0FZbDhVU1E2MUUxY0twTVowTGNYWU1IVktHdm5VZFNNNk1BenNUSmtvRUVUOU8wV3RpNUpRR2Vud2YtTkFGS05xZFNqdXp4QmRnZC1Tci13SjJ3RzM4NXQ5WXdJbnJqeEZ1LVN6N2twZVdiTVhoX3h5dl9OUWgybjNfS2U0cA?oc=5",
+          "at": "2026-12-19T18:26:58.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Forget All-Star, Luka Doncic says Austin Reaves should be All-NBA",
-          "url": "https://sports.yahoo.com/nba/articles/forget-star-luka-doncic-says-175529715.html",
-          "at": "2026-12-19T17:55:29.000Z"
+          "family": "espn",
+          "title": "Patriots QB Tommy DeVito (ribs) questionable for MNF",
+          "url": "https://www.espn.com/nfl/story/_/id/50828840/patriots-qb-tommy-devito-ribs-questionable-mnf",
+          "at": "2026-12-19T18:47:19.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic remarks",
-        "Luka Doncic locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
