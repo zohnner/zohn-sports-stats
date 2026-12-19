@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T03:10:59.071Z",
+  "ranAt": "2026-12-19T05:41:00.953Z",
   "dryRun": false,
-  "itemCount": 553,
+  "itemCount": 542,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -151,20 +151,20 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "giannis-antetokounmpo|injury|2026-12-18",
-      "firedAt": "2026-12-19T03:10:59.071Z",
+      "id": "detroit-lions|injury|2026-12-19",
+      "firedAt": "2026-12-19T05:41:00.953Z",
       "update": false,
       "entity": {
-        "name": "Giannis Antetokounmpo",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Detroit Lions",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DET",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Brandon Ingram takes injury exit for Clippers vs Miami Heat after Giannis incident - BasketNews.com",
+      "headline": "Isiah Pacheco suffered an ankle injury in practice Thursday, which could open the door for Jacob Saylors to play as the Lions' No. 2 RB vs. the Vikings See link below ⬇️ 📸 Junfu Han, Detroit Free Press - Facebook",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T02:47:14.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-19T05:17:48.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Brandon Ingram takes injury exit for Clippers vs Miami Heat after Giannis incident - BasketNews.com",
-          "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE84dnZERGFyek9CSWllb1hNa0QwQTU2bUIzWXc0TGxRMXdQbTNDbW9IUkotRzYwY0w2VXN5SVF5MzhDTHI4MHNIYTFyTWdDREJoRnc?oc=5",
-          "at": "2026-12-19T02:47:14.000Z"
+          "title": "Isiah Pacheco suffered an ankle injury in practice Thursday, which could open the door for Jacob Saylors to play as the Lions' No. 2 RB vs. the Vikings See link below ⬇️ 📸 Junfu Han, Detroit Free Press - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS0x1TTQ0NFJXVGZLUjdhYmU5WGZrcVoxSmRJZXZsa1BWTzBBaUl2aF96NkZQTHc4U2ZIVHdvOE1rU3hGcVJPX29vZkRKeGp3VDBla1JUVjc3dElBUW9KRUwybDZDeXRkYlVyMkdBY2d3RFpEdVpXenpCTnZDSHRsRklkT1plYTdIZUdCOEN0T3hYVnRKeGJpYUw3VEt3aWlYdW9vMGFiTWI5cGNYQTNVM0h2T0l5UGd1U0c3Unk4ZVI4c2hDSWhKaS1DLW5fWVFFckdDWEVnd1ljLW9NWW1j?oc=5",
+          "at": "2026-12-19T05:17:48.000Z"
         },
         {
-          "family": "trends",
-          "title": "brandon ingram",
-          "url": "https://bleacherreport.com/articles/25546826-brandon-ingram-injured-latest-clippers-star-after-being-hit-head-pass-giannis",
-          "at": "2026-12-19T02:50:00.000Z"
+          "family": "cbs",
+          "title": "NFL Week 15 injury report: Lions' Jahmyr Gibbs back in action, Rams' Myles Garrett questionable",
+          "url": "https://www.cbssports.com/nfl/news/nfl-week-15-injury-report-lions-jahmyr-gibbs-back-rams-myles-garrett-questionable/",
+          "at": "2026-12-19T05:29:27.000Z"
         }
       ],
       "searchHints": [
-        "Giannis Antetokounmpo press conference",
-        "Giannis Antetokounmpo injury",
-        "Giannis Antetokounmpo locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions injury",
+        "Detroit Lions locker room"
       ]
     }
   ]
