@@ -4792,3 +4792,13 @@ Tests: `tests/gameKit.test.js`.
 
 **Limits.** From March, `defaultSeason()` moves to the next season. Until that season's schedule is released, the live path fails and the page says "not available yet". That is true, and it matches what it said before.
 
+
+## D-NEXT — NCAAF live field moves onto the shared field viewer (2026-12-19)
+
+**Why.** The NCAAF game page still drew the flat, div-based field that NFL left behind in D-148, so college games had no perspective field, no glide between polls, no 4th-down cue, no painted end zones and no neutral-site field. D-148 logged the port as a scoped follow-up. Every college game after the Dec 19 campus playoff games is at a neutral site, through the Jan 25 title game.
+
+**What.** `js/ncaafLiveGame.js` mounts `FieldViewer` once per game in the same header layout NFL uses (pinned score row, field slot) and calls `update(sit)` each poll. The profile is `FieldViewer.generatedProfile` from ESPN's team location, name and color, since no college stadium is researched. Two renderer options are new, both defaulting to the NFL behavior: `hashes: 'college'` draws hash marks 60 ft in from each sideline (37.5% of the width) instead of the NFL's 27.9%, and a neutral-site profile given the away team paints one team per end zone, away on the left. `fetchNCAAFLiveSituation` now reports `venueIndoor`. The old `_nclgFieldViewerHtml`/`_nclgPlayArrowHtml` and the `.fv-field`/`.fv-track`/`.fv-endzone`/`.fv-yardnums` CSS they alone used are removed. D-130's reason for a separate copy (shared NFL module state) no longer applies: the renderer keeps its state per mounted instance.
+
+**Not in this change.** The break card, situation flash, big-play toasts and Catch Me Up are still NFL-only, and no college field is researched. Neutral sites usually paint each team in one end zone, but not every bowl does.
+
+**Tests.** `tests/fieldViewer.test.js` (college vs NFL hash positions, two-team neutral end zones, NFL neutral unchanged), `tests/ncaafField.test.js` (college hashes, one mount per game, neutral profile and venue label, hex-only end zone fills, old field removed, `venueIndoor`).

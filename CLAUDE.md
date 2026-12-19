@@ -57,11 +57,11 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `js/nfl.js` | NFL: season model, scores, teams, team page adapter, Stats page render |
 | `js/nflStatsTable.js` | NFL Stats page logic (D-203); columns keyed `group.field`, never by label. Tests: `tests/nflStatsTable` |
 | `js/nflLiveGame.js` | NFL game viewer (D-080): pregame preview vs live tabs re-chosen every poll; break card; WP chart. Tests: `tests/nflBreakCard`, `nflGameParity` |
-| `js/fieldViewer.js` | NFL live field in real pixels (D-174). Tests: `tests/fieldViewer` |
+| `js/fieldViewer.js` | Live football field in real pixels (D-174), NFL and NCAAF; NCAAF mounts it with `hashes: 'college'` and generated fields. Tests: `tests/fieldViewer`, `ncaafField` |
 | `js/nhl.js` | NHL preview only |
 | `js/ncaaf.js` | NCAAF: scores (**always `groups: 80`**, D-135), rankings, standings, teams, leaders + player detail, playoff page |
 | `js/cfpBracket.js` | CFP rules, pure, keyed by season (D-247). Tests: `tests/cfpBracket` |
-| `js/ncaafLiveGame.js` | NCAAF game viewer, cloned from NFL's; header rank from `/summary` `c.rank` |
+| `js/ncaafLiveGame.js` | NCAAF game viewer, cloned from NFL's; header rank from `/summary` `c.rank`; field via `FieldViewer` |
 | `js/ncaab.js` | NCAAB: scores (**always `groups: 50`**), standings, teams, team page `ncaab-team-{id}` (in-app only, on NBA's cards), rankings, leaders (D-210), game via shared viewer. Tests: `tests/ncaabTeam` |
 | `js/wnba.js` | WNBA: scores, standings, teams, leaders + player, playoff picture, game via shared viewer |
 | `js/nba.js` | NBA (D-161): scores, standings, teams, team page keyed by ESPN abbr (`_nbaTeamKey` aliases), leaders + player, game log. **Never read ESPN `/teams` or `/teams/{id}` from the client** (no CORS). Tests: `tests/nbaTeam`, `nbaGameLog` |
