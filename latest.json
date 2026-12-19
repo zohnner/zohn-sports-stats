@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T13:41:15.590Z",
+  "ranAt": "2026-12-19T17:11:05.497Z",
   "dryRun": false,
-  "itemCount": 596,
+  "itemCount": 606,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "giannis-antetokounmpo|injury|2026-12-19",
-      "firedAt": "2026-12-19T13:41:15.590Z",
+      "id": "los-angeles-chargers|injury|2026-12-19",
+      "firedAt": "2026-12-19T17:11:05.497Z",
       "update": false,
       "entity": {
-        "name": "Giannis Antetokounmpo",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Los Angeles Chargers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "LAC",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury - Heavy.com",
+      "headline": "ESPN’s Jeremy Fowler on Chances the Steelers Would Bench Mason Rudolph | The Rich Eisen Show",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T13:20:00.000Z",
-      "score": 30,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-19T16:52:00.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "ESPN’s Jeremy Fowler on Chances the Steelers Would Bench Mason Rudolph | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=O8NuP0vATiM",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "trends",
-          "title": "adebayo",
-          "url": "https://www.nbcsports.com/fantasy/basketball/player-news/2026-12-19/bam-adebayo-records-double-double-vs-clippers",
-          "at": "2026-12-19T13:20:00.000Z"
+          "family": "google_news",
+          "title": "\"They will have this team in the depths of h*ll\": Breiden Fehoko rips Chargers owners after Justin Herbert's viral interaction with ex-teammate - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOWGx6czdXalZhSkNNSS1WWnRveDg1ZlNtUzVDSGJYTENReGlqTjNiaGtmSHJ1d2NQZjNQTWtqZ2pqUzNsSGU3SzdyNUhTMmJXSEN4S0VkYTJndm9ENEx4TVotVTZTQkRnRXVBTi1QV2ZoYlpJLUVZVU80S0d6UGxXRWFzUjJUX1dqTjE4ZENpampRNVR2WXVGbV9Pa2hZdDRKY0JCVXFkRDFZVGxrSkhvNDRtWTNkVDdQRGRjRTA4UkNITGM5djhGTU5oYjEtOVpYSUQwNE9jNkxpY1g0bEhv?oc=5",
+          "at": "2026-12-19T16:52:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Clippers’ 29-Year-Old Star Blames Miami Heat’s Giannis For Injury - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPV1NOUkg4ekFJS25pc2NzdEFfR29UcGJjcTk0YnkwQ0lIZzNCSGpGVkhYd0tUVkNzQ3hTc3Q4cHVXbjhobXFSWjZENjNzTlhGX3V2YWQwTmkwZWItcHhNbmVEbHVNcGNhTmk5MVVGQ2hkYXRXdjdmbWJ4a1FscnJjcVdnRlg5VENxZDhNdUhGOW9BdzNPUEdnMXlDczk3dw?oc=5",
-          "at": "2026-12-19T13:27:35.000Z"
+          "family": "shows",
+          "title": "ESPN’s Jeremy Fowler on Chances the Steelers Would Bench Mason Rudolph | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=O8NuP0vATiM",
+          "at": "2026-12-19T17:00:37.000Z"
         }
       ],
       "searchHints": [
-        "Giannis Antetokounmpo press conference",
-        "Giannis Antetokounmpo injury",
-        "Giannis Antetokounmpo locker room"
+        "Los Angeles Chargers press conference",
+        "Los Angeles Chargers injury",
+        "Los Angeles Chargers locker room"
       ]
     }
   ]
