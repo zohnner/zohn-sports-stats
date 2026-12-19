@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T20:20:57.784Z",
+  "ranAt": "2026-12-19T20:31:04.286Z",
   "dryRun": false,
-  "itemCount": 561,
+  "itemCount": 575,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,20 +49,20 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,52 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|injury|2026-12-19",
-      "firedAt": "2026-12-19T20:20:57.784Z",
+      "id": "patrick-mahomes|injury|2026-12-19",
+      "firedAt": "2026-12-19T20:31:04.286Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Luka Doncic Injury: Out against Nuggets - RotoWire",
+      "headline": "Patrick Mahomes II (hamstring) off injury report for Monday night - FantasyPros",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T20:07:54.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-19T20:11:52.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Nuggets' newcomers to make team debut vs. Lakers; Doncic ruled out",
-          "url": "https://www.espn.com/nba/story/_/id/50829165/hachimura-jones-dunn-make-nuggets-debut-vs-lakers",
-          "at": "2026-12-19T20:07:54.000Z"
+          "family": "google_news",
+          "title": "Patrick Mahomes II (hamstring) off injury report for Monday night - FantasyPros",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbTlJZG9WQ0lEMHd6QWNuUmVhS0ZPNjFfR1VJS1hCdlltY3M0LThxZS1PZ0Qxb0tpXzdtXzhqc2RVcnJMOEFVN3drTTlNTWFxanBfN1RZMWZIdTRWazRHTzlLdHFYcWRVdUpxM045RkllWENJRlF5djJYc1Y0OTg1SENsZEZDeTNjM0wwNzVKdkx4ejZtTWNoMkxkdlRiaWpGVzBNNHhTSkRnVVXSAbABQVVfeXFMTVhLaDAzelMzWnc2eFY2U0ZBUklNTDR1U3RBYmJ1cjBEcDYtaDExeG9jZzdmMTlXRVZiQ181amtiajVjUVNhd0l4Wm9XQ0wyaWpoSmh0VHZfZGl2Rm1xdVUxeGdQdXJhLS0xNE5KX1pqeGxPTXhYRUFaY1hmeFVwam9kRF9xVVFuNEZ4TTVUNlB2MjE0eURmMVNmdnN2dVgwYllvbzRrVWk3R0toTllkR0E?oc=5",
+          "at": "2026-12-19T20:11:52.000Z"
         },
         {
           "family": "google_news",
-          "title": "Luka Doncic Injury: Out against Nuggets - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNM2RYb0VaWFBXbFh3STNMY3NNb3BrdHdoczJDVndCRDZzZkUyOWc3a0Y5TjFMOFdvSHEwTkJVQjdNRXJTcmZmcHVoc0UzeVYyZXZsd2U3YXhjZG84Wmx6SEYwem1fS2NxV05ic3UtUjg4SW5VaGZ1MWFSX1QzN0FMV0hXOXlYY2FLa2JOeTc4UWdNV2Zubnc?oc=5",
-          "at": "2026-12-19T20:10:49.000Z"
+          "title": "Patrick Mahomes not on Week 15 injury report - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxNSW11Q1ZrLUZVTTVrdE9TdGZGU3FoVXhocXRiVHlLM0RLZkZDdW92bVpnS3ZCVll0NGUtTFFwa0ZGQmJweWZUdlhDUlRuRjNIT1F2dnE3bXhKcnFCZVRFcXAxVldmR2J2NGJZT3N6RXdQWFhlbmVIYlFrSE11bk42QWdBRkxmaWc?oc=5",
+          "at": "2026-12-19T20:16:34.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patrick Mahomes not on Week 15 injury report",
+          "url": "https://sports.yahoo.com/nfl/articles/patrick-mahomes-not-week-15-201634678.html",
+          "at": "2026-12-19T20:16:34.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lakers provide injury update on Luka Doncic - TalkBasket.net",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNV3R0VFRieHFLTENOOUYweE1VTGNWMmdabFVaa004SUl4WTVZQVhDY3J2aVhqNUhYWEpCRG5iSTQyeHJDWGw2eXFReURTbzJsZHZDTnE4WTJyV292UGtzd2RNQ29FMEV4YTEtWVkyWFNOQVdaQVFGU0ZBSFNqMWVhZ2JjdUJIdw?oc=5",
-          "at": "2026-12-19T20:11:55.000Z"
+          "title": "Patrick Mahomes Off Final Week 15 Injury Report - Draft Sharks",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPTXdMT1lOWnIzVHp1QzhNT3V6cjdqeGwxYWdzekJ3TEJ0NlhoX3BnWHFFbHptdlJsbHpQZ2RSekIxU0I1TnlBLVVDMnRGUEUxZFBOZC1CREhjU19nZFh4QWdkcGpBcnh6akVtNFdaSVVRSkVCdy1pRk1wOU9SU3pVcjJPXzV4VWpaMkFreVZqcWNjX2VCY2tJbEhJWU1HaE5UemRSem5R?oc=5",
+          "at": "2026-12-19T20:25:41.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes injury",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
