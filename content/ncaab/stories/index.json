@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "slug": "2026-12-20-gonzaga-5-losses-more-than-12-of-last-24-seasons",
+      "title": "Gonzaga has 5 losses, more than it had in 12 of its last 24 regular seasons",
+      "dek": "All 5 came by 8 points or fewer, and the Bulldogs have still outscored opponents by 13.3 points a game.",
+      "date": "2026-12-20",
+      "season": 2027,
+      "teams": [
+        "GONZ",
+        "MSU"
+      ],
+      "players": [],
+      "hero_stat": "7-5, tied for Gonzaga's worst 12-game start in 25 seasons",
+      "url": "/ncaab/stories/2026-12-20-gonzaga-5-losses-more-than-12-of-last-24-seasons",
+      "sport": "ncaab"
+    },
+    {
       "slug": "2026-12-18-oregon-state-13-0-best-start-previous-best-4-0",
       "title": "Oregon State is 13-0; its best start in the previous 24 seasons was 4-0",
       "dek": "The Beavers have played 10 of the 13 at home and none on an opponent's floor, and their 2 closest games came against the 2 best opponents.",
