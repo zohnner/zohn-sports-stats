@@ -1,20 +1,20 @@
 {
-  "ranAt": "2026-12-20T05:20:57.008Z",
+  "ranAt": "2026-12-20T12:30:59.122Z",
   "dryRun": false,
-  "itemCount": 568,
+  "itemCount": 591,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -163,8 +163,8 @@
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-dan-patrick-show",
@@ -175,107 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "nikola-jokic|remarks|2026-12-20",
-      "firedAt": "2026-12-20T05:20:57.008Z",
+      "id": "new-england-patriots|injury|2026-12-20",
+      "firedAt": "2026-12-20T12:30:59.122Z",
       "update": false,
       "entity": {
-        "name": "Nikola Jokic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "remarks",
-      "headline": "Green Says Jokić Pressures Nuggets to Upgrade Roster - Demokratis.co.id",
-      "sourceFamilies": [
-        "google_news",
-        "trends"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 5,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T04:58:15.000Z",
-      "score": 33,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Green Says Jokić Pressures Nuggets to Upgrade Roster - Demokratis.co.id",
-          "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9WakhVVnlldzNiQ09JQnZrekVMb1hUX1NiNDZfZVN2WmZNa1dzN01qbWhKX0dCNUEwQUxpMjhGR0NEdDZTWTk5NEFNZTAzWWhncHNNVTNoYzZFMG9aUF9VX3E0ZXJDallZOWR2NmJvcHI?oc=5",
-          "at": "2026-12-20T04:58:15.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Green Accuses Jokic of Pressuring Nuggets to Strengthen Roster - bsinews.id",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9qb1JSZXV3MG5YalhULWFvTllZVW0yX21LaUJIMVRiaHRGMUpRa1ZBR0VWRUZZa3RLOUFrS2FFQXQ3MzNuUTJlcUZqVUlaOVZVLXdRWVV1OF9LMTRtZlBkRzRaa1NPdjZj?oc=5",
-          "at": "2026-12-20T04:59:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "los angeles lakers",
-          "url": "https://bleacherreport.com/articles/25547209-lakers-top-nuggets-box-score-stats-highlights-jokic-reaves-top-players-luka-out-injured",
-          "at": "2026-12-20T05:00:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Green Says Jokic Pressures Nuggets to Strengthen Roster - Limapagi",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB1em93eEpvYnEyaC1rdVU4SzlmVlFmcHREbmF0aXJkUkNVTkN2NXU5VFIyc3dTZjN1RFgtYVJKQUZxc1l3ZVBSbGtLcHJIQV9iZUFrZ1J3TGczSXV0U1MwUDJLaG1VVllDY19tZ2xOdw?oc=5",
-          "at": "2026-12-20T05:00:15.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Green Says Jokic Pressures Nuggets to Strengthen Roster - BeritaJejaring.co.id",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9pZkQ4RlR4YUphS3pzVy1EbndkRGJRZTREcDFaV0pWTXU0YXg1OW9kTjZfN0tiUDIzM3lldDZHWXB0TVNMdjlVX3ZtSGNnRm1OT0c5X2FoOFJlazdScUp6b0IxU3FTdVZ2aVdycE1uOVd2MW1FYUE?oc=5",
-          "at": "2026-12-20T05:04:11.000Z"
-        }
-      ],
-      "searchHints": [
-        "Nikola Jokic press conference",
-        "Nikola Jokic remarks",
-        "Nikola Jokic locker room"
-      ]
-    },
-    {
-      "id": "luka-doncic|injury|2026-12-20",
-      "firedAt": "2026-12-20T05:20:57.008Z",
-      "update": false,
-      "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Lakers star Luka Doncic out vs. Nuggets with calf injury - Field Level Media",
+      "headline": "Patriots QB Tommy DeVito (ribs) questionable for MNF",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T04:56:14.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-20T12:20:46.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Lakers star Luka Doncic out vs. Nuggets with calf injury - Field Level Media",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOYWJDTXlod0ZoVFhPWmhvZWlkZXRvZ1pGbXpuQzJJNnJUZUIwQW9GMFpIS3dsUTc5SDBHRGZ5TnZoZXhtWmo2bWF6ZlMwTVp3ZnpBeGptZTdGZlpQb2FLaUhQSXpVSFpROXFSdUhBWk9iYUhXcFJleW1ZVC04cTgzLVJGN2VpUU9PazBScU5KNnVkQQ?oc=5",
-          "at": "2026-12-20T04:56:14.000Z"
+          "family": "espn",
+          "title": "Patriots QB Tommy DeVito (ribs) questionable for MNF",
+          "url": "https://www.espn.com/nfl/story/_/id/50828840/patriots-qb-tommy-devito-ribs-questionable-mnf",
+          "at": "2026-12-20T12:20:46.000Z"
         },
         {
-          "family": "trends",
-          "title": "los angeles lakers",
-          "url": "https://bleacherreport.com/articles/25547209-lakers-top-nuggets-box-score-stats-highlights-jokic-reaves-top-players-luka-out-injured",
-          "at": "2026-12-20T05:00:00.000Z"
+          "family": "google_news",
+          "title": "Mahomes Will Go Into Patriots Game With No Injury Designation - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdzZsQ01XVDYwQnZPSHh1UVhPdThNTTZ3QkVCYmJuSXNhaWtPYkhKLWhiMENRWDJ4bEluV21XS21PZERzVHRjOTg3NFpkRU1Nd0lCSk52ZTBRZlZLb1NpaGhHMGNqdWlsWTI2c3NhRTQ4TllIdmpmQlo4NURCUnk2b2laZ3dUNzkxS1AyZHIyYzVQY0FQTzJic2JSMXdrcW03SmNyaXRBaXdQUQ?oc=5",
+          "at": "2026-12-20T12:25:08.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
