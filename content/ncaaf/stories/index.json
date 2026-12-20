@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-20-iowa-first-11-or-12-seed-to-win-a-cfp-game",
+      "title": "Iowa is the first 11 or 12 seed to win in 3 seasons of the 12-team CFP",
+      "dek": "Seeds that low had lost all 5 of their first-round games by an average of 23.2 points; Iowa won 25-24 at No. 6 Tennessee.",
+      "date": "2026-12-20",
+      "season": 2026,
+      "week": 16,
+      "series": "First Since",
+      "teams": [
+        "IOWA",
+        "TENN"
+      ],
+      "players": [
+        "5089314"
+      ],
+      "hero_stat": "0-5 for No. 11 and 12 seeds before Iowa's 25-24 win",
+      "url": "/ncaaf/stories/2026-12-20-iowa-first-11-or-12-seed-to-win-a-cfp-game",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-12-19-defending-champions-0-2-in-12-team-playoff",
       "title": "Defending champions are 0-2 in the 12-team College Football Playoff",
       "dek": "No. 8 BYU beat No. 9 Indiana 31-21 in the first round on Friday, a year after the Hoosiers went 16-0, and Ohio State's title defense ended in its first playoff game too.",
