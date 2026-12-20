@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-20T12:30:59.122Z",
+  "ranAt": "2026-12-20T13:40:57.169Z",
   "dryRun": false,
-  "itemCount": 591,
+  "itemCount": 558,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|injury|2026-12-20",
-      "firedAt": "2026-12-20T12:30:59.122Z",
+      "id": "minnesota-vikings|benched|2026-12-20",
+      "firedAt": "2026-12-20T13:40:57.169Z",
       "update": false,
       "entity": {
-        "name": "New England Patriots",
+        "name": "Minnesota Vikings",
         "kind": "team",
         "sport": "nfl",
-        "team": "NE",
+        "team": "MIN",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Patriots QB Tommy DeVito (ribs) questionable for MNF",
+      "event": "benched",
+      "headline": "chris hubbard",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T12:20:46.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-20T13:20:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Patriots QB Tommy DeVito (ribs) questionable for MNF",
-          "url": "https://www.espn.com/nfl/story/_/id/50828840/patriots-qb-tommy-devito-ribs-questionable-mnf",
-          "at": "2026-12-20T12:20:46.000Z"
+          "family": "trends",
+          "title": "chris hubbard",
+          "url": "https://www.espn.com/nfl/story/_/id/50834837/sources-lions-expected-start-chris-hubbard-lt",
+          "at": "2026-12-20T13:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Mahomes Will Go Into Patriots Game With No Injury Designation - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdzZsQ01XVDYwQnZPSHh1UVhPdThNTTZ3QkVCYmJuSXNhaWtPYkhKLWhiMENRWDJ4bEluV21XS21PZERzVHRjOTg3NFpkRU1Nd0lCSk52ZTBRZlZLb1NpaGhHMGNqdWlsWTI2c3NhRTQ4TllIdmpmQlo4NURCUnk2b2laZ3dUNzkxS1AyZHIyYzVQY0FQTzJic2JSMXdrcW03SmNyaXRBaXdQUQ?oc=5",
-          "at": "2026-12-20T12:25:08.000Z"
+          "title": "T.J. Hockenson Injury Update: Vikings TE’s Week 15 Status Revealed - Last Word On Sports",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA2alpIWlYyRHo0V0ZJdzEyYTc5WVJkd0dJa0c2S1NIWlFNYjZqMERPYXBncl94RDNWR2FKbFBWSVFoMkc3aGFvTm1fZHk4TkpVVkI5R3dtNFRrUDZrRll4OWFZZFdtN09jWGRjTUFkczl2all6cU15dy1CTzg3QQ?oc=5",
+          "at": "2026-12-20T13:30:02.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings benched",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
