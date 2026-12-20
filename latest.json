@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-20T03:11:00.868Z",
+  "ranAt": "2026-12-20T03:20:57.524Z",
   "dryRun": false,
-  "itemCount": 597,
+  "itemCount": 520,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -25,26 +25,26 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "jamal-murray|trade|2026-12-19",
-      "firedAt": "2026-12-20T03:11:00.868Z",
+      "id": "josh-allen|injury|2026-12-19",
+      "firedAt": "2026-12-20T03:20:57.524Z",
       "update": false,
       "entity": {
-        "name": "Jamal Murray",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Josh Allen",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "jamal murray",
+      "event": "injury",
+      "headline": "Bears DB Dillon Thieneman ruled out with concussion after controversial interception on Josh Allen is upheld - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T02:50:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-20T02:59:36.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "jamal murray",
-          "url": "https://www.denverpost.com/2026/12/18/nuggets-nba-trade-rumors-jamal-murray-aaron-gordon/",
-          "at": "2026-12-20T02:50:00.000Z"
+          "family": "google_news",
+          "title": "“Scary Hours in Buffalo”: NFL Fans React to Caleb Williams Arriving With “Not Even a Shred of a Smile” To Face Josh Allen and Bills - College Sports Network",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOc00xdUtXdHpFUUF2QVB0bmkzeEJMM0VSVE1QZWZxYXdpc2pUQ21fVXBrUXJfWTl1ejdIRWJ2a0Q5S21nVnVCUzBXQVYxc0laN0ZZUEt3eEZJTG9qYVlDbXY3bVQwdXVYeGp5OTk0Qm9MSHU3OFRzMklHeE50X2NBRDUzVXMwMjBaZU4zZWJSSkN2Sjh3RkNQUVFVOEY1Wmh5ZUZUQ29KVEswbmFSWk1ER25wY0d5eDBldFgybUdUTE0zQmJnYWtuMC1pVFJ4ck9hMWVWYXp4TnNoa1Zrdmc2bDUySExYUjE5ZjBITDJBNkJEU0lZU1pvdXJR?oc=5",
+          "at": "2026-12-20T02:59:36.000Z"
         },
         {
           "family": "google_news",
-          "title": "Nuggets Struggles Fuel Jamal Murray Trade Speculation - Demokratis.co.id",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vdGdBem9ReTAtcTFsRHBoYzloT1FPR0xjdVg1UGQ5R2tsOXBoRG92RDJuMG1WZ2VtR1VDVjB3QlF6MVpTNDNDMXZVQ2VBMGo2QkdEOHJTRS12SGd4dVdRQ2tLODMzWlIzRXNnbmwtZk1tRHJU?oc=5",
-          "at": "2026-12-20T03:07:38.000Z"
+          "title": "Bears DB Dillon Thieneman ruled out with concussion after controversial interception on Josh Allen is upheld - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPeGc1bU5lTFJTNUhmdFBhb0dnR0VpY1o0Y2JLemhBOHh2S1lNSWJUUm5zaE1uSnFjNFhybHFTZC1maHNyU2NSYjdRalVaSmNyOWVoUzlWRk1ycUlSUUE2S2FwaENTSF9yNlB4Y3B5RUhucHd0aEk3N0prTEF5R01rRzhXRHh6RjZhd2ZQR1RZMjc2MXhYRHZtbkRMZF9adTFYWkhNNkp0dlp3aGd6UXhHOGZ6cmxMUGhVSW1BTXA1VEJmRzdiajR3ampZdVdUU1d2N0IzQW1lWFB3TG8yQ3NOYzNHRExJdUpqcHZrVDVZQlg2QQ?oc=5",
+          "at": "2026-12-20T03:08:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Bears DB Dillon Thieneman ruled out with concussion after controversial interception on Josh Allen is upheld",
+          "url": "https://sports.yahoo.com/nfl/article/bears-db-dillon-thieneman-ruled-out-with-concussion-after-controversial-interception-on-josh-allen-is-upheld-030829176.html",
+          "at": "2026-12-20T03:08:29.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "\"Josh Allen would rather stat pad than play winning football\": NFL fans rip Bills QB as James Cook doesn't get the ball at 1-yard line to score TD - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOX2hValdtZUZmY2UxOHNTdFpqSDRJNXZVS3Vja3pvN0F6T0ZweHFaZkdiNndoS041ZHlzRzFPQVdjaWhWSnZYaVJJMnNGeTkxVWY1MjUwM3J0ZFh3Mjg5NVdIWldwcWlSR2dpWmNnemJXbXhYTUg3NDhmdFMydHkwaUllYXhkNHZ1WDVKQ3U5VHVNeUlZM01WZEtScDNLZXg1ZEhnZGNobXBGc2lEYkVj?oc=5",
+          "at": "2026-12-20T03:11:00.000Z"
         }
       ],
       "searchHints": [
-        "Jamal Murray press conference",
-        "Jamal Murray trade",
-        "Jamal Murray locker room"
+        "Josh Allen press conference",
+        "Josh Allen injury",
+        "Josh Allen locker room"
       ]
     }
   ]
