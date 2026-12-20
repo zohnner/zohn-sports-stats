@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-19T23:30:58.112Z",
+  "ranAt": "2026-12-20T00:11:16.137Z",
   "dryRun": false,
-  "itemCount": 558,
+  "itemCount": 590,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|signed|2026-12-19",
-      "firedAt": "2026-12-19T23:30:58.112Z",
+      "id": "detroit-lions|signed|2026-12-19",
+      "firedAt": "2026-12-20T00:11:16.137Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
-        "kind": "qb",
+        "name": "Detroit Lions",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DET",
         "teamId": null
       },
       "event": "signed",
-      "headline": "Beyond Patrick Mahomes' $450 million NFL contract: How Brittany Mahomes' stake in a $325 million soccer f - The Times of India",
+      "headline": "Cashman’s Extension Push and Lions Rematch Preview - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T23:10:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-19T23:45:33.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Beyond Patrick Mahomes' $450 million NFL contract: How Brittany Mahomes' stake in a $325 million soccer f - The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMi5gJBVV95cUxOUFFVbDdUVDNYMG9wTWNnYnpZNGpuZy1Ob210VENobU0yQTlZMkRQV25xUVB5d2xsWXU2WVFRMV9WZ0tpZ2JXa0owTEZXejk1cmo2Q1dFNGwwSy1CN2pBVGtpanZTT1plZVpsZEpZM0Z3Z3ZPQUJsQy1wbXM0TVdMUHpOTlNNZW4tZFdvVFo4SVZld1NWR01PZTh6eFBUYkpBZEhYbkZnTi1oSnlNZHA3bGZ3dmVLRmZVR2ZOdElaN3lHNWs1ZERhdmo4ZnB3Mjc4OXVLTlQya0JEQkY5WE83Y25QMjBFdXM4TXh6STVNM2VreGJKYUk3Z20tUllBUFR6VzUtUk1ibkFhMV9zRWlRbUpjOGE0NmdxWE9zNjJ2MUVTRUpFNkw4YWIwZm12RmpsU1hrM2JXTzRQdXhTcFBrclNjeEZlRldkd2EyUTFuM0Y0bXA2NE5uOGRocG9DZW1wZ243UU1R0gHrAkFVX3lxTE1UVGFBVGxSNEVsSk00aVg3aUg0Qk1tOWNFUGIyLUZIeEMxY0ZoS0VENm8wMkw4Nlc2ZUJGczNxemhQUW1hQVZHbHU5LTR1Qjd5cTkza0FpUHhQM2ZvVXBocVdTTTExOWhuWnI3eXRXSVhXV2RKYUI5TTZRUWl5V1lBUW1ZY0pKWFhITDByVC1ZeEtHOXg0aDNEWGFSdzcxaHA3VVdjZG9Ta1ZmaDZCREg2VUIzWUxXZC1WN3EzcFBUNUh6RTZTbUZtVUVrNkZlNmJvU1F6NU9Ram9rcVY3SllvZjNsT0M5dEVOMmZjVWNTNHJXUC1CcXg5MFAtQW1hZy03blRkRnM1Y0dQaVdrRE14RFZxbTlOUHE4OVJZZDN1OG9IR3E5VGVHMXhINEpGbnktWURPTlhFWE5hY0dDbnE1QkkzOXkxcXBraTlUU2FDZE50a09ZUjNRMHFSNWpCYVBtVFZqMjZmTWVIaw?oc=5",
-          "at": "2026-12-19T23:10:00.000Z"
+          "title": "Cashman’s Extension Push and Lions Rematch Preview - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOS3gyeUFzd2ZIcXRkVDhZUWtya1A5bDhkbW9sRGFxN2RkMWozVk05UllISjVBLWVmbUtzRl9BbWg3NktoMVZiaFZOZ1hMUU9Hb0tHeHYzOTRkV3J1cWxYejR3ZlBIeVNQWXJsbXdjSW5WeWkteno4RUFVTXlkbmEwMlVWc1NWeVFZUFF6d0k5Yy10NEk?oc=5",
+          "at": "2026-12-19T23:45:33.000Z"
         },
         {
           "family": "trends",
-          "title": "rob gronkowski",
-          "url": "https://sports.yahoo.com/nfl/articles/chiefs-te-travis-kelce-pays-195809028.html",
-          "at": "2026-12-19T23:10:00.000Z"
+          "title": "aj epenesa",
+          "url": "https://www.prideofdetroit.com/detroit-lions-news/185857/detroit-lions-elevate-2-from-practice-squad-make-ol-swap",
+          "at": "2026-12-19T23:50:00.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes signed",
-        "Patrick Mahomes locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions signed",
+        "Detroit Lions locker room"
       ]
     }
   ]
