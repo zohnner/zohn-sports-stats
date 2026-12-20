@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T02:10:58.410Z",
+  "ranAt": "2026-12-20T03:11:00.868Z",
   "dryRun": false,
-  "itemCount": 608,
+  "itemCount": 597,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "arch-manning|benched|2026-12-19",
-      "firedAt": "2026-12-20T02:10:58.410Z",
+      "id": "jamal-murray|trade|2026-12-19",
+      "firedAt": "2026-12-20T03:11:00.868Z",
       "update": false,
       "entity": {
-        "name": "Arch Manning",
-        "kind": "qb",
-        "sport": "ncaaf",
+        "name": "Jamal Murray",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Three Boise State players most to blame for brutal CFP loss to Texas",
+      "event": "trade",
+      "headline": "jamal murray",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T01:49:05.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-20T02:50:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Three Boise State players most to blame for brutal CFP loss to Texas",
-          "url": "https://sports.yahoo.com/college-football/articles/three-boise-state-players-most-014905190.html",
-          "at": "2026-12-20T01:49:05.000Z"
+          "family": "trends",
+          "title": "jamal murray",
+          "url": "https://www.denverpost.com/2026/12/18/nuggets-nba-trade-rumors-jamal-murray-aaron-gordon/",
+          "at": "2026-12-20T02:50:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Everything Arch Manning Said About Injury After Sling Photo, Texas' Blowout CFP Win vs. Boise State - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPTnJ2OVVYalk5dUZRY0h2RkQ2NEhiRjlVZlp0US1US0ZoZkRub1FEc1RHVnF6ZVBDZ2h1R0laM1VqUlZ4NkJYRHFlZEJXSGFGcURGbW9ZdzIzcXJJU1lPOFppaGpzdndJRWRyZG5YQ3I1YTVqUWcxUWV5ZjNqZWdvZVpaWTZnQXNndjFUOXBwSVczSDg5T3RSZDBPU0hQY1lCbkF0cXFtZTZkM3VfdVVEWkFUREkxTEdmZGhSS2c4aVlCNGl4c3BRSlZKT2w1VVBoOFpUelRleEM?oc=5",
-          "at": "2026-12-20T01:57:23.000Z"
+          "title": "Nuggets Struggles Fuel Jamal Murray Trade Speculation - Demokratis.co.id",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vdGdBem9ReTAtcTFsRHBoYzloT1FPR0xjdVg1UGQ5R2tsOXBoRG92RDJuMG1WZ2VtR1VDVjB3QlF6MVpTNDNDMXZVQ2VBMGo2QkdEOHJTRS12SGd4dVdRQ2tLODMzWlIzRXNnbmwtZk1tRHJU?oc=5",
+          "at": "2026-12-20T03:07:38.000Z"
         }
       ],
       "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning benched",
-        "Arch Manning locker room"
+        "Jamal Murray press conference",
+        "Jamal Murray trade",
+        "Jamal Murray locker room"
       ]
     }
   ]
