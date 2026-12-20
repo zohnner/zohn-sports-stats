@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-20T16:10:58.096Z",
+  "ranAt": "2026-12-20T17:31:08.239Z",
   "dryRun": false,
-  "itemCount": 571,
+  "itemCount": 602,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -175,46 +175,53 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|benched|2026-12-20",
-      "firedAt": "2026-12-20T16:10:58.096Z",
+      "id": "minnesota-vikings|injury|2026-12-20",
+      "firedAt": "2026-12-20T17:31:08.239Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "Minnesota Vikings",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "MIN",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Detroit Lions to start Chris Hubbard at left tackle vs Vikings: Report - Detroit Free Press",
+      "event": "injury",
+      "headline": "tj hockenson",
       "sourceFamilies": [
         "cbs",
-        "google_news"
+        "google_news",
+        "trends"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T15:47:00.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-20T17:10:00.000Z",
+      "score": 36,
       "showUploads": [],
       "sources": [
         {
+          "family": "trends",
+          "title": "tj hockenson",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/t-j-hockenson-is-expected-to-play-on-sunday-night",
+          "at": "2026-12-20T17:10:00.000Z"
+        },
+        {
           "family": "google_news",
-          "title": "Detroit Lions to start Chris Hubbard at left tackle vs Vikings: Report - Detroit Free Press",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdTdCWHZ1Nm9IWUkyUm81X1g4QnpyLXN4dzNSbk5VRWRwUnp4dDFwd2liYU9ha0xCZkVtRGlOSFlaQmVHUUJMWEREN2lHR3djWHg1M1paLWJLYmRfYWZ4UnRKc3Z4dTc1V1QyVVVrMlJ1Z0xvS2ozNklfOXl0a2QzS3FSVDhLS0hCektSclA3S19VT2hER29naGZJcjdyemZVMHFvTUhmckxjUi03R011X2RPQS0?oc=5",
-          "at": "2026-12-20T15:47:00.000Z"
+          "title": "Is T.J. Hockenson playing tonight? Vikings Week 15 injury report with TE questionable - FanSided",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOU3k0aHFfeEZaVndrc0ZuZG9XcjZ2NVdpYTJVWnZlTlBoX0N4YkwxYkFTYU5wWno0NUo5NTdNWVFzQ083cnVfcjZPMHA2QjBsaEtsUldQOW1uT0szLURZX200WG0yTGExM2V3MHNCWEFKdXZfbFdONVFLRF9mYjdHOGhBTmlUWUZHc0RnbWkyZjBvdU5paDgxd2U5NGlQSzEyUE1kbW9wQUtFNEtiZ0ZtTGQwNkg2YmtDUHprTjBB?oc=5",
+          "at": "2026-12-20T17:17:49.000Z"
         },
         {
           "family": "cbs",
           "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Broncos-Raiders, Lions-Vikings, NFL predictions",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-broncos-raiders-lions-vikings-nfl-predictions/",
-          "at": "2026-12-20T15:52:10.000Z"
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-raiders-broncos-lions-vikings-nfl-predictions/",
+          "at": "2026-12-20T17:22:45.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions benched",
-        "Detroit Lions locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings injury",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
