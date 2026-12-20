@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T00:11:16.137Z",
+  "ranAt": "2026-12-20T01:10:59.107Z",
   "dryRun": false,
-  "itemCount": 590,
+  "itemCount": 609,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|signed|2026-12-19",
-      "firedAt": "2026-12-20T00:11:16.137Z",
+      "id": "arch-manning|remarks|2026-12-19",
+      "firedAt": "2026-12-20T01:10:59.107Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DET",
+        "name": "Arch Manning",
+        "kind": "qb",
+        "sport": "ncaaf",
+        "team": null,
         "teamId": null
       },
-      "event": "signed",
-      "headline": "Cashman’s Extension Push and Lions Rematch Preview - Yahoo Sports",
+      "event": "remarks",
+      "headline": "Arch Manning Makes a Statement in First Career CFP Victory - Yahoo Sports",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-19T23:45:33.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-20T00:42:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cashman’s Extension Push and Lions Rematch Preview - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOS3gyeUFzd2ZIcXRkVDhZUWtya1A5bDhkbW9sRGFxN2RkMWozVk05UllISjVBLWVmbUtzRl9BbWg3NktoMVZiaFZOZ1hMUU9Hb0tHeHYzOTRkV3J1cWxYejR3ZlBIeVNQWXJsbXdjSW5WeWkteno4RUFVTXlkbmEwMlVWc1NWeVFZUFF6d0k5Yy10NEk?oc=5",
-          "at": "2026-12-19T23:45:33.000Z"
+          "title": "Arch Manning Makes a Statement in First Career CFP Victory - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPNDFZNF9CemhLRnBaX3Z6QXJfbDd5VmFYY1B2TjVLSjdmLWR4UVFLREh3MU8yM1B4QXpzbzIweXpQaVl4WUNPUmZfVFRid3hnWEdqZTNvSVZqTU15ZS1yY25ENjhRc1JIMjRidnRBSWZFaThsZXV4TGhwYTdYaFNlQkxDZmEta3BvNGwtdzlXeVN5dVR0VHdYOEYzU3ZBNmVDWmc?oc=5",
+          "at": "2026-12-20T00:42:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "aj epenesa",
-          "url": "https://www.prideofdetroit.com/detroit-lions-news/185857/detroit-lions-elevate-2-from-practice-squad-make-ol-swap",
-          "at": "2026-12-19T23:50:00.000Z"
+          "family": "espn",
+          "title": "Wingo praises Texas' offensive execution, Manning's toughness",
+          "url": "https://www.espn.com/video/clip/_/id/50832697/wingo-praises-texas-offensive-execution-manning-toughness",
+          "at": "2026-12-20T01:01:20.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions signed",
-        "Detroit Lions locker room"
+        "Arch Manning press conference",
+        "Arch Manning remarks",
+        "Arch Manning locker room"
       ]
     }
   ]
