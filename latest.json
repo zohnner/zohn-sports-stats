@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T21:30:59.094Z",
+  "ranAt": "2026-12-20T21:33:19.023Z",
   "dryRun": false,
-  "itemCount": 584,
+  "itemCount": 632,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-20",
-      "firedAt": "2026-12-20T21:30:59.094Z",
+      "id": "san-francisco-49ers|remarks|2026-12-20",
+      "firedAt": "2026-12-20T21:33:19.023Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
+        "name": "San Francisco 49ers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "SF",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "buccaneers injury",
+      "event": "remarks",
+      "headline": "NFL Legend Drew Brees Makes Strong Statement on 49ers QB Brock Purdy - Heavy.com",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T21:10:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-20T21:14:06.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "buccaneers injury",
-          "url": "https://www.nfl.com/videos/joe-burrow-locates-ja-marr-chase-for-27-yard-td-in-fourth-quarter",
-          "at": "2026-12-20T21:10:00.000Z"
+          "family": "google_news",
+          "title": "NFL Legend Drew Brees Makes Strong Statement on 49ers QB Brock Purdy - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQeHRJdGVqQnk2N3hNUEtoeUl4aG9GQzdibExMQ3QyM3J6YWItMTdYSWJFMkEwUDY4M2N6YU95SmRCcnNjUTNSNVpHaWNUdU5TUjA2ZW4zVTVENVpfcEY4UV9OS2J4bkZNRkRKS19WdTZQX080ZUl5OF8wT2puaEw4S0FGNU1kNVZoNHM2bC1ELWFJaUVEUTVnd1FhUTF1bWZPbzAxTWhFNFI5d1cxOWtPRlYtZkNSZ01RekE?oc=5",
+          "at": "2026-12-20T21:14:06.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Bengals Clear Joe Burrow to Face Panthers Despite Injury Concerns - BeritaJejaring.co.id",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ra3F4eXF4UGZRZ1ZRVWF3RnFSc19wc0lkTW10TXBYaWtuWTVmWGt2TDJSTVlYTXlveHZnU3VpeTg5SHc0NzBHRzdJU3FtMXlOM0NEemFFb2N6cjVoSmhqZ0Vmbk1hRGpveTFnZHdlbzVEdzNkVF9MLQ?oc=5",
-          "at": "2026-12-20T21:11:00.000Z"
+          "family": "trends",
+          "title": "blake corum",
+          "url": "https://theramswire.usatoday.com/story/sports/nfl/rams/2026/12/16/rams-blake-corum-rushing-stats-lead-nfl/93260718007/",
+          "at": "2026-12-20T21:20:00.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow injury",
-        "Joe Burrow locker room"
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers remarks",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
