@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T18:35:04.072Z",
+  "ranAt": "2026-12-20T20:21:01.009Z",
   "dryRun": false,
-  "itemCount": 610,
+  "itemCount": 609,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|remarks|2026-12-20",
-      "firedAt": "2026-12-20T18:35:04.072Z",
+      "id": "detroit-lions|trade|2026-12-20",
+      "firedAt": "2026-12-20T20:21:01.009Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
+        "name": "Detroit Lions",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DET",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "“MVP campaign relaunches today”: NFL fans react as Joe Burrow brings “bane energy” in fur jacket for Panthers game - Sportskeeda",
+      "event": "trade",
+      "headline": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Raiders-Broncos, Lions-Vikings, NFL predictions",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T18:10:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-20T20:10:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "bryce young",
-          "url": "https://www.cincyjungle.com/cincinnati-bengals-analysis/208935/joe-burrow-vs-bryce-young-2-no-1-picks-2-very-different-roads-to-sunday",
-          "at": "2026-12-20T18:10:00.000Z"
+          "family": "google_news",
+          "title": "Former Lions defender reportedly signing with Bears for second stint - MLive.com",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYnFJVVdTV3FKUjBQUXNkUEdvY3RLaE1IZzNhUmtnNzdIWWdmQ2pDVnJSM1pJeGNmcHVGdGdtRVFla1l2cHYwRmljcV9WSTlJcDZ6d2FMemZSclZ1NFB6V0ZrUmlYVVJVY1BPeDBubHpNeDhac2xHMjZlM0g3U0dNVXhyd21FZF8zMEFhaFdUeXVsX0huZnhITDhMeksybzdpS3pRLWgyUWVxLXZGSnc?oc=5",
+          "at": "2026-12-20T20:10:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "“MVP campaign relaunches today”: NFL fans react as Joe Burrow brings “bane energy” in fur jacket for Panthers game - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOd2x6THdqNngzSUh1WTJ2U1ZmR2UwdFZtYzY1T1RZNi1GWFctNDR3TzRsMC1wVUhBQnlFZXlJeWE4OHBZMXVQTVBSWlpPZlFEQjExRndkaHRZZVEwOUNMM0R6cXZ1VGdTWWE5WTd6TExiQWdha0xaOVNILWpoajk2bEgzbU1nR3k1RXdydG1zbVZ1RjZxbUpmRjhMX0pxWDFnMXdhZzFYXzZkZlBtR3lZTVlvTUpFNzZVTlc1TllFa3N4RHFscElhQ0dtRHJCSVZrZWc?oc=5",
-          "at": "2026-12-20T18:29:00.000Z"
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Raiders-Broncos, Lions-Vikings, NFL predictions",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-broncos-raiders-lions-vikings-nfl-predictions/",
+          "at": "2026-12-20T20:12:09.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow remarks",
-        "Joe Burrow locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions trade",
+        "Detroit Lions locker room"
       ]
     }
   ]
