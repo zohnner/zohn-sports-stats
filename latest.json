@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T20:21:01.009Z",
+  "ranAt": "2026-12-20T21:30:59.094Z",
   "dryRun": false,
-  "itemCount": 609,
+  "itemCount": 584,
   "watching": 65,
   "health": [
     {
@@ -19,14 +19,14 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|trade|2026-12-20",
-      "firedAt": "2026-12-20T20:21:01.009Z",
+      "id": "joe-burrow|injury|2026-12-20",
+      "firedAt": "2026-12-20T21:30:59.094Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
+        "name": "Joe Burrow",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DET",
+        "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Raiders-Broncos, Lions-Vikings, NFL predictions",
+      "event": "injury",
+      "headline": "buccaneers injury",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T20:10:00.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-20T21:10:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Former Lions defender reportedly signing with Bears for second stint - MLive.com",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOYnFJVVdTV3FKUjBQUXNkUEdvY3RLaE1IZzNhUmtnNzdIWWdmQ2pDVnJSM1pJeGNmcHVGdGdtRVFla1l2cHYwRmljcV9WSTlJcDZ6d2FMemZSclZ1NFB6V0ZrUmlYVVJVY1BPeDBubHpNeDhac2xHMjZlM0g3U0dNVXhyd21FZF8zMEFhaFdUeXVsX0huZnhITDhMeksybzdpS3pRLWgyUWVxLXZGSnc?oc=5",
-          "at": "2026-12-20T20:10:00.000Z"
+          "family": "trends",
+          "title": "buccaneers injury",
+          "url": "https://www.nfl.com/videos/joe-burrow-locates-ja-marr-chase-for-27-yard-td-in-fourth-quarter",
+          "at": "2026-12-20T21:10:00.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Raiders-Broncos, Lions-Vikings, NFL predictions",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-broncos-raiders-lions-vikings-nfl-predictions/",
-          "at": "2026-12-20T20:12:09.000Z"
+          "family": "google_news",
+          "title": "Bengals Clear Joe Burrow to Face Panthers Despite Injury Concerns - BeritaJejaring.co.id",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1ra3F4eXF4UGZRZ1ZRVWF3RnFSc19wc0lkTW10TXBYaWtuWTVmWGt2TDJSTVlYTXlveHZnU3VpeTg5SHc0NzBHRzdJU3FtMXlOM0NEemFFb2N6cjVoSmhqZ0Vmbk1hRGpveTFnZHdlbzVEdzNkVF9MLQ?oc=5",
+          "at": "2026-12-20T21:11:00.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions trade",
-        "Detroit Lions locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow injury",
+        "Joe Burrow locker room"
       ]
     }
   ]
