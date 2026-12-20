@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T23:10:59.827Z",
+  "ranAt": "2026-12-20T23:18:46.791Z",
   "dryRun": false,
-  "itemCount": 652,
+  "itemCount": 634,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|injury|2026-12-20",
-      "firedAt": "2026-12-20T23:10:59.827Z",
+      "id": "mike-mccarthy|remarks|2026-12-20",
+      "firedAt": "2026-12-20T23:18:46.791Z",
       "update": false,
       "entity": {
         "name": "Mike McCarthy",
@@ -185,17 +185,17 @@
         "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Steelers' Mason Rudolph confirms injury after tie vs. Ravens",
+      "event": "remarks",
+      "headline": "Mike McCarthy admits he 'should've been more aggressive' in tie | See link below ⬇️ 📸 Charles LeClaire, IMAGN IMAGES via Reuters Connect - Facebook",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-20T22:56:52.000Z",
-      "score": 22,
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
@@ -209,11 +209,17 @@
           "title": "Mike McCarthy admits he 'should've been more aggressive' in tie | See link below ⬇️ 📸 Charles LeClaire, IMAGN IMAGES via Reuters Connect - Facebook",
           "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNdkd6aGM5ZEVZY29TNWhBZHhJLWxkeGpfZm9sMHpCOEpyRjUyZERkZmF3T05fdE0wMU94dUhlVTJZTVo0TzN6U1BQU3BELVBMaVR2SVA5czdCRjlGTGhSRlJJRGVRUVpWR1Rvb2EwZl9tQmhjU18yVmJfcTZydFVKSFp3dUVDOG9Zb1ZvdFpVblh4d01UUzFvYm94WjkwNXdBaExiZWJXRHo3R2RSdGtwRHdBdUxKR29RdURxOHlHZEdVcE85WlpDVEpQU0I2NzluS0JHaEZFLVF1UQ?oc=5",
           "at": "2026-12-20T23:00:12.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Pat Freiermuth Seemingly Calls out Mike McCarthy After Steelers ‘Embarrassing’ Tie - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPTkdIdDFab2pTWkhQOGxLM2doNGpSekxETEZvTEJYVmtaZUtZb19uTTRRaE1YWm5GejNkeW5rd2F3V2tzenhGOENjLVVMOElNRzVHVF94ZHRzSmJYV1RRbzhJcUQ4N0RSZ0drdnRxeVg3RnZJaV9IU2N0ZHVrazJZRmdtM1dXWnluRVNwMGlTY0wtWHVjSDVn?oc=5",
+          "at": "2026-12-20T23:17:04.000Z"
         }
       ],
       "searchHints": [
         "Mike McCarthy press conference",
-        "Mike McCarthy injury",
+        "Mike McCarthy remarks",
         "Mike McCarthy locker room"
       ]
     }
