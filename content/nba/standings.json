@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-18",
-  "gamesCounted": 410,
+  "throughDate": "2026-12-19",
+  "gamesCounted": 414,
   "source": "balldontlie",
   "sections": [
     {
@@ -39,7 +39,7 @@
         },
         {
           "name": "Chicago Bulls",
-          "record": "12-15"
+          "record": "12-16"
         },
         {
           "name": "Indiana Pacers",
@@ -64,11 +64,11 @@
         },
         {
           "name": "Atlanta Hawks",
-          "record": "16-10"
+          "record": "17-10"
         },
         {
           "name": "Orlando Magic",
-          "record": "14-12"
+          "record": "14-13"
         },
         {
           "name": "Washington Wizards",
@@ -76,7 +76,7 @@
         },
         {
           "name": "Charlotte Hornets",
-          "record": "9-17"
+          "record": "9-18"
         }
       ]
     },
@@ -89,11 +89,11 @@
         },
         {
           "name": "Portland Trail Blazers",
-          "record": "16-11"
+          "record": "17-11"
         },
         {
           "name": "Denver Nuggets",
-          "record": "14-11"
+          "record": "14-12"
         },
         {
           "name": "Oklahoma City Thunder",
@@ -110,7 +110,7 @@
       "teams": [
         {
           "name": "Los Angeles Lakers",
-          "record": "21-6"
+          "record": "22-6"
         },
         {
           "name": "Golden State Warriors",
@@ -147,7 +147,7 @@
         },
         {
           "name": "Dallas Mavericks",
-          "record": "15-11"
+          "record": "16-11"
         },
         {
           "name": "New Orleans Pelicans",
