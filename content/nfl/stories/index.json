@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-20-bills-12-2-best-start-through-14-games-since-1999",
+      "title": "The Bills are 12-2 through 14 games, their best start in any season since 1999",
+      "dek": "Buffalo had peaked at 11-3 in 3 seasons with Josh Allen, and got to 12-2 by scoring 24 straight points after Chicago led 14-0.",
+      "date": "2026-12-20",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "BUF",
+        "CHI"
+      ],
+      "players": [
+        "3918298"
+      ],
+      "hero_stat": "12-2 through 14 games; no Buffalo team since 1999 had done better than 11-3",
+      "url": "/nfl/stories/2026-12-20-bills-12-2-best-start-through-14-games-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-19-bears-bills-11-2-earliest-meeting-of-11-win-teams-since-1999",
       "title": "The 11-2 Bears visit the 11-2 Bills, the earliest 11-win meeting since 1999",
       "dek": "Teams with at least 11 wins had met 16 times since 1999, all in Week 16 or later, and the home team won 13.",
