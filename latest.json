@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T13:40:57.169Z",
+  "ranAt": "2026-12-20T16:10:58.096Z",
   "dryRun": false,
-  "itemCount": 558,
+  "itemCount": 571,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -37,20 +37,20 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
-    },
-    {
-      "id": "google-news-7",
-      "family": "google_news",
       "ok": true,
       "status": 200
     },
     {
-      "id": "google-news-8",
+      "id": "google-news-7",
       "family": "google_news",
       "ok": false,
       "status": 429
+    },
+    {
+      "id": "google-news-8",
+      "family": "google_news",
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|benched|2026-12-20",
-      "firedAt": "2026-12-20T13:40:57.169Z",
+      "id": "detroit-lions|benched|2026-12-20",
+      "firedAt": "2026-12-20T16:10:58.096Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
+        "name": "Detroit Lions",
         "kind": "team",
         "sport": "nfl",
-        "team": "MIN",
+        "team": "DET",
         "teamId": null
       },
       "event": "benched",
-      "headline": "chris hubbard",
+      "headline": "Detroit Lions to start Chris Hubbard at left tackle vs Vikings: Report - Detroit Free Press",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T13:20:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-20T15:47:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "chris hubbard",
-          "url": "https://www.espn.com/nfl/story/_/id/50834837/sources-lions-expected-start-chris-hubbard-lt",
-          "at": "2026-12-20T13:20:00.000Z"
+          "family": "google_news",
+          "title": "Detroit Lions to start Chris Hubbard at left tackle vs Vikings: Report - Detroit Free Press",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPdTdCWHZ1Nm9IWUkyUm81X1g4QnpyLXN4dzNSbk5VRWRwUnp4dDFwd2liYU9ha0xCZkVtRGlOSFlaQmVHUUJMWEREN2lHR3djWHg1M1paLWJLYmRfYWZ4UnRKc3Z4dTc1V1QyVVVrMlJ1Z0xvS2ozNklfOXl0a2QzS3FSVDhLS0hCektSclA3S19VT2hER29naGZJcjdyemZVMHFvTUhmckxjUi03R011X2RPQS0?oc=5",
+          "at": "2026-12-20T15:47:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "T.J. Hockenson Injury Update: Vikings TE’s Week 15 Status Revealed - Last Word On Sports",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFA2alpIWlYyRHo0V0ZJdzEyYTc5WVJkd0dJa0c2S1NIWlFNYjZqMERPYXBncl94RDNWR2FKbFBWSVFoMkc3aGFvTm1fZHk4TkpVVkI5R3dtNFRrUDZrRll4OWFZZFdtN09jWGRjTUFkczl2all6cU15dy1CTzg3QQ?oc=5",
-          "at": "2026-12-20T13:30:02.000Z"
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Broncos-Raiders, Lions-Vikings, NFL predictions",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-broncos-raiders-lions-vikings-nfl-predictions/",
+          "at": "2026-12-20T15:52:10.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings benched",
-        "Minnesota Vikings locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions benched",
+        "Detroit Lions locker room"
       ]
     }
   ]
