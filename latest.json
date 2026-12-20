@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-20T17:31:08.239Z",
+  "ranAt": "2026-12-20T17:40:59.543Z",
   "dryRun": false,
-  "itemCount": 602,
+  "itemCount": 601,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,53 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|injury|2026-12-20",
-      "firedAt": "2026-12-20T17:31:08.239Z",
+      "id": "patrick-mahomes|benched|2026-12-20",
+      "firedAt": "2026-12-20T17:40:59.543Z",
       "update": false,
       "entity": {
-        "name": "Minnesota Vikings",
-        "kind": "team",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "MIN",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "tj hockenson",
+      "event": "benched",
+      "headline": "Patrick Mahomes Cleared to Start Monday Night for Chiefs - Picks and Parlays",
       "sourceFamilies": [
-        "cbs",
         "google_news",
         "trends"
       ],
-      "sourceCount": 3,
-      "mentionCount": 3,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-20T17:10:00.000Z",
-      "score": 36,
+      "firstSeenAt": "2026-12-20T17:20:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "tj hockenson",
-          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/t-j-hockenson-is-expected-to-play-on-sunday-night",
-          "at": "2026-12-20T17:10:00.000Z"
+          "title": "drew brees",
+          "url": "https://nesn.com/new-england-patriots/news/patriots-cam-newton-better-tom-brady/33241a2a51ac499070142a49",
+          "at": "2026-12-20T17:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Is T.J. Hockenson playing tonight? Vikings Week 15 injury report with TE questionable - FanSided",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOU3k0aHFfeEZaVndrc0ZuZG9XcjZ2NVdpYTJVWnZlTlBoX0N4YkwxYkFTYU5wWno0NUo5NTdNWVFzQ083cnVfcjZPMHA2QjBsaEtsUldQOW1uT0szLURZX200WG0yTGExM2V3MHNCWEFKdXZfbFdONVFLRF9mYjdHOGhBTmlUWUZHc0RnbWkyZjBvdU5paDgxd2U5NGlQSzEyUE1kbW9wQUtFNEtiZ0ZtTGQwNkg2YmtDUHprTjBB?oc=5",
-          "at": "2026-12-20T17:17:49.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Broncos-Raiders, Lions-Vikings, NFL predictions",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-raiders-broncos-lions-vikings-nfl-predictions/",
-          "at": "2026-12-20T17:22:45.000Z"
+          "title": "Patrick Mahomes Cleared to Start Monday Night for Chiefs - Picks and Parlays",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQeERZOTczQWlsSVBJNHlsLUIwSDlYZ0lRSktvMVVrX2dGZFJFdE15TTJnSmhndmV5RTV4eGgxX3FfLXdGeEZ5bTZ3UDl0N2Q4MWtFOFpSWkppVEtvd085Um1JMTlqZTdiTDlOc3hTYjVNek13alFER0NNOFI5LUM3VWYyNTVwU0xQak1UZ25JSzNsTVE?oc=5",
+          "at": "2026-12-20T17:33:00.000Z"
         }
       ],
       "searchHints": [
-        "Minnesota Vikings press conference",
-        "Minnesota Vikings injury",
-        "Minnesota Vikings locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes benched",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
