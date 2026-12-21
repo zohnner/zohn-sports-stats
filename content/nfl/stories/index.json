@@ -17,6 +17,22 @@
       "sport": "nfl"
     },
     {
+      "slug": "2026-12-21-patriots-at-chiefs-55-percent-of-8-6-teams-made-playoffs-since-2021",
+      "title": "Patriots at KC: since 2021, 55% of 8-6 teams made the playoffs, 29% of 7-7 teams",
+      "dek": "The 7-6 Patriots are 8th in the AFC, one spot outside the field, and tonight's game decides whether they join the 8-6 group or the 7-7 one.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "NE",
+        "KC"
+      ],
+      "players": [],
+      "hero_stat": "11 of 20 teams at 8-6 made the playoffs since 2021; 7 of 24 at 7-7",
+      "url": "/nfl/stories/2026-12-21-patriots-at-chiefs-55-percent-of-8-6-teams-made-playoffs-since-2021",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-21-texans-5-9-plus-28-second-best-margin-since-1999",
       "title": "The Texans are 5-9 but +28; only one 5-win team since 1999 had a bigger margin",
       "dek": "Houston has lost 8 games by 8 points or fewer, the most in the NFL through Week 15, and won 3 others by 22 or more.",

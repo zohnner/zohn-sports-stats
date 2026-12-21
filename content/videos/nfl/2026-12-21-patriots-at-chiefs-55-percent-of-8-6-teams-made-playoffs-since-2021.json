@@ -1,0 +1,22 @@
+{
+  "story": "nfl/2026-12-21-patriots-at-chiefs-55-percent-of-8-6-teams-made-playoffs-since-2021",
+  "team": "NE",
+  "teamName": "New England Patriots",
+  "name": "NE at KC",
+  "caption": "The 7-6 New England Patriots play at the 9-4 Kansas City Chiefs tonight. Since 2021, 55% of teams at 8-6 made the playoffs and 29% at 7-7.",
+  "hashtags": ["#NewEnglandPatriots", "#KansasCityChiefs", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Tonight decides which side of the *playoff line* the Patriots stand on." },
+    { "type": "stat", "kicker": "8-6 teams since 2021", "value": "55%", "label": "made the playoffs" },
+    { "type": "text", "text": "At 7-7, only 7 of 24 made it." },
+    { "type": "matchup", "event": "401873139", "away": "NE", "home": "KC", "kicker": "Monday night in Kansas City",
+      "records": { "away": "7-6", "home": "9-4" },
+      "splits": { "away": "3-4", "home": "5-0" },
+      "form": { "away": "LLWWL", "home": "WWLWL" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "22.4", "home": "24.5" },
+        { "stat": "totalPointsPerGameAllowed", "away": "22.0", "home": "16.6" }
+      ],
+      "predictor": { "away": "14.4", "home": "85.5" } }
+  ]
+}
