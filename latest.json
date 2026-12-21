@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T21:01:01.744Z",
+  "ranAt": "2026-12-21T21:11:01.325Z",
   "dryRun": false,
-  "itemCount": 623,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,52 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|benched|2026-12-21",
-      "firedAt": "2026-12-21T21:01:01.744Z",
+      "id": "josh-allen|remarks|2026-12-21",
+      "firedAt": "2026-12-21T21:11:01.325Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Josh Allen",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Cowboys COO Stephen Jones rules out rebuild, says Jerry Jones 'doesn't have 10 to 20 seasons to get this right'",
+      "event": "remarks",
+      "headline": "“That’s how you lose great players”: Josh Allen’s ex-teammate calls out Joe Brady for keeping James Cook from breaking LT's record - Sportskeeda",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T20:48:28.000Z",
-      "score": 23,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-21T20:52:00.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Josh Allen & Buffalo Bills a LOCK for the Super Bowl?",
+          "url": "https://www.youtube.com/shorts/qVriOF6XePk",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cowboys EVP Stephen Jones rules out rebuild, says Jerry Jones 'doesn't have 10 to 20 seasons to get this right' - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQeFFMOUJ2Rk5tMFBIWS05Z3JOckswSURsUE5vaEdsSG9samlLd0tIOUFtcTNYdnAySjM4Sm1LRE5VNEdDSVF2TnRmaHJ3aTdyWi0wdDlGZXFJLUxjenRfRHNnOWlGd0FURlZHaUJEcHRhSmFfV1U4dDA1OGZLcXFSdTRrZmc5TmZEcm9NQmNSdkFhQlVYMm9venZxaEV5clZiWTBnZXc0VDVWd2RGQ1Q5MFdZcldKV3FCOS1iNmRzNnl1NWJ3ZVhJNUI4cFh0N05TYTRSeW5ZUGJwU2hFbUJyaG1DdXV5a3h3aEhOOGgxUng?oc=5",
-          "at": "2026-12-21T20:48:28.000Z"
+          "title": "“That’s how you lose great players”: Josh Allen’s ex-teammate calls out Joe Brady for keeping James Cook from breaking LT's record - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPc09JaGU1d3Zxc0dNUWQxTDdwZUNGMlJtdW5KekVNWFpVbzU5TEs2M0JWcm5VZ25EaGFGUURteTFDdG16aDRjVmxfRmFoRXhNcFRKOHQ3Unl5UkRsUXFSOEozajR0ZGdQckN0WDQwMjBKVEFKNzdfRGhmNDVqNkhHRV9hMUlOcS1BZlc2V1plUE11dld0YmpqSjJScVVkODhLXzQzOWVPSEtSeEhmdUVoREI3cjFxWnBwdEdRQ08ySXIwSHJRV0xZTVRsZW44ZGxYb1lfVTdHMWI4bnc?oc=5",
+          "at": "2026-12-21T20:52:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Cowboys COO Stephen Jones rules out rebuild, says Jerry Jones 'doesn't have 10 to 20 seasons to get this right'",
-          "url": "https://sports.yahoo.com/nfl/article/cowboys-coo-stephen-jones-rules-out-rebuild-says-jerry-jones-doesnt-have-10-to-20-seasons-to-get-this-right-205246575.html",
-          "at": "2026-12-21T20:48:28.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "\"He Fell Short\": Jerry Jones' Son Cuts Down Chances of Cowboys Signing George Pickens Long-Term After Benching - EssentiallySports",
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNQnBjT2stNURzdjRNLXN0Yk0xYTk5RmF0UkcwMmU3MHVHcF8zaWdTTTNLODdXOXYzVXFNNWlPdjA3N0FiUjRsWjFLWEFSY2VSSVVIeVVBbl9tQXkwekxueFUta1FDeWJ3YjBPQkwzWHlmWjQwUmFpSEV3MlBqbjBiWDFUYXg2a3V5dm9Pd1Z0T1c5WXVORWtiVG11blB0OWNlUHRGdEFlX3c5STY2WDRnRU44STYxTHdZWlQxVlJveDBLZWlzaWtYa003VEc5bzFsU2VGOW85RU5hcUp0M3BGMkFTc2J0YmMyT3pOYkRR?oc=5",
-          "at": "2026-12-21T20:55:00.000Z"
+          "family": "shows",
+          "title": "Josh Allen & Buffalo Bills a LOCK for the Super Bowl?",
+          "url": "https://www.youtube.com/shorts/qVriOF6XePk",
+          "at": "2026-12-21T21:00:23.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones benched",
-        "Jerry Jones locker room"
+        "Josh Allen press conference",
+        "Josh Allen remarks",
+        "Josh Allen locker room"
       ]
     }
   ]
