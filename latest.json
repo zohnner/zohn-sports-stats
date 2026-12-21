@@ -1,38 +1,38 @@
 {
-  "ranAt": "2026-12-21T17:01:00.477Z",
+  "ranAt": "2026-12-21T17:21:02.447Z",
   "dryRun": false,
-  "itemCount": 589,
+  "itemCount": 602,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
-      "family": "google_news",
-      "ok": false,
-      "status": 429
-    },
-    {
-      "id": "google-news-4",
       "family": "google_news",
       "ok": true,
       "status": 200
     },
     {
-      "id": "google-news-5",
+      "id": "google-news-4",
       "family": "google_news",
       "ok": false,
       "status": 429
+    },
+    {
+      "id": "google-news-5",
+      "family": "google_news",
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,52 +175,105 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|benched|2026-12-21",
-      "firedAt": "2026-12-21T17:01:00.477Z",
+      "id": "minnesota-vikings|remarks|2026-12-21",
+      "firedAt": "2026-12-21T17:21:02.447Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
-        "kind": "qb",
+        "name": "Minnesota Vikings",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "MIN",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "How will Cleveland Browns QB Shedeur Sanders respond to his first REAL adversity as a starting QB? - WKYC",
+      "event": "remarks",
+      "headline": "Vikings Slammed for Controversial Call on $44 Million Star After Lions’ Loss - Heavy.com",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T16:33:18.000Z",
+      "firstSeenAt": "2026-12-21T17:02:03.000Z",
       "score": 23,
-      "showUploads": [],
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "NFL Week 15: Steelers/Bengals Stumble & More | Overreaction Monday w/ Rich Eisen & Chris Brockman",
+          "url": "https://www.youtube.com/watch?v=h3HnuDKHuaE",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "cbs",
-          "title": "2027 NFL mock draft: Jeremiah Smith makes history, Mahomes gets a playmaker, Browns replace Shedeur Sanders",
-          "url": "https://www.cbssports.com/nfl/draft/news/2027-nfl-mock-draft-jeremiah-smith-history-mahomes-playmaker-browns-shedeur-sanders/",
-          "at": "2026-12-21T16:33:18.000Z"
+          "family": "google_news",
+          "title": "Vikings Slammed for Controversial Call on $44 Million Star After Lions’ Loss - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbzJJTVVHdmRYTkVNbHg5ODFiTjRyWEtyMUduSk56VHh2TXlqMTFJbUFJcllmb2oxSHI0SDZTd05ibDZsbnZ6TWtJYWhWUERhckhMZURQZEVUWV9faTNpeFFrSkZITTM0U0x0WlFDYWlZZVQ5YzZ3cmRHODJ5LXdYTHZfaXBBSmdHWUg0YlgtUFNwLUtGbW04bERvN044LVVNUEV0RU9iOTlTMXlB?oc=5",
+          "at": "2026-12-21T17:02:03.000Z"
         },
         {
-          "family": "google_news",
-          "title": "\"Pure North Korean Propaganda\" - Fans Rip Josina Anderson Over Her Shedeur Sanders Post - TotalProSports",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRmpZeGcwMUJGM1hiX3FRTHpwLXdoM3JTejFHeDhhQ3JCaFJqQ0w0cWc1RnpReV94djRZdjZkSExMVHZ4aGxRbWNZdEtxQXdGb1ktNFBMb2hwa1lIZWRLRjNoQnJ5aEN3NGpnSnc3b29odTNLVFFqMHF3elJzUEliVkZ6cGRtMkxuQUtrMmxXXzhPZHc?oc=5",
-          "at": "2026-12-21T16:34:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "How will Cleveland Browns QB Shedeur Sanders respond to his first REAL adversity as a starting QB? - WKYC",
-          "url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxNOVJwNVpOaVJZVllTMjktMHI0aXVTTmlfY09keldWN0ROY1NzRV9xcTY2QjV3TmRvVndESkUxUTNEZzdQbVpCR0Nha3JYY3dmVHphWGpaYlBHSzQtLWJLVzlMdDc1dDZCU3hTX295N05fT3cwOWdUTnA4TXhYWFlaUjFuMVljTk5HWjQwcmowb0xmQXZVd1ZHXy10Z29uY1ZHRHQ0Y09LT2NuNmlRWjdTR21NRU9JUXU0NGgxd0tQSUVsT0htdG43VDU4a0Z4RGotWUNHajhBOVlTaUlJU1lEUThQc0pBbWtlSURDYTZ3T2tqcHZUdkZPT3htcDNvUmJwX05OeDFhdmgyWW03RXBNeVRkS3lqQW1wVUpFNHdFMURXNDV0aTNPclJLRHBScGVrdEQybDhEbkM1T1g5WWZZYktzUjRZU3hm?oc=5",
-          "at": "2026-12-21T16:43:00.000Z"
+          "family": "shows",
+          "title": "NFL Week 15: Steelers/Bengals Stumble & More | Overreaction Monday w/ Rich Eisen & Chris Brockman",
+          "url": "https://www.youtube.com/watch?v=h3HnuDKHuaE",
+          "at": "2026-12-21T17:08:59.000Z"
         }
       ],
       "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders benched",
-        "Shedeur Sanders locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings remarks",
+        "Minnesota Vikings locker room"
+      ]
+    },
+    {
+      "id": "detroit-lions|remarks|2026-12-21",
+      "firedAt": "2026-12-21T17:21:02.447Z",
+      "update": false,
+      "entity": {
+        "name": "Detroit Lions",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DET",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Vikings Slammed for Controversial Call on $44 Million Star After Lions’ Loss - Heavy.com",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-21T17:02:03.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "NFL Week 15: Steelers/Bengals Stumble & More | Overreaction Monday w/ Rich Eisen & Chris Brockman",
+          "url": "https://www.youtube.com/watch?v=h3HnuDKHuaE",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Vikings Slammed for Controversial Call on $44 Million Star After Lions’ Loss - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQbzJJTVVHdmRYTkVNbHg5ODFiTjRyWEtyMUduSk56VHh2TXlqMTFJbUFJcllmb2oxSHI0SDZTd05ibDZsbnZ6TWtJYWhWUERhckhMZURQZEVUWV9faTNpeFFrSkZITTM0U0x0WlFDYWlZZVQ5YzZ3cmRHODJ5LXdYTHZfaXBBSmdHWUg0YlgtUFNwLUtGbW04bERvN044LVVNUEV0RU9iOTlTMXlB?oc=5",
+          "at": "2026-12-21T17:02:03.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "NFL Week 15: Steelers/Bengals Stumble & More | Overreaction Monday w/ Rich Eisen & Chris Brockman",
+          "url": "https://www.youtube.com/watch?v=h3HnuDKHuaE",
+          "at": "2026-12-21T17:08:59.000Z"
+        }
+      ],
+      "searchHints": [
+        "Detroit Lions press conference",
+        "Detroit Lions remarks",
+        "Detroit Lions locker room"
       ]
     }
   ]
