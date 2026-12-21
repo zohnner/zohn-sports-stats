@@ -16,6 +16,24 @@
       "sport": "nba"
     },
     {
+      "slug": "2026-12-21-heat-12-straight-home-wins-after-losing-first-3-first-in-27-seasons",
+      "title": "Heat lost their first 3 home games, then won 12 straight, a first in 27 seasons",
+      "dek": "No other team since the 2000-01 season that opened with at least 3 home losses won more than its next 9 home games in a row.",
+      "date": "2026-12-21",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "MIA",
+        "SAC"
+      ],
+      "players": [
+        "3032977"
+      ],
+      "hero_stat": "0-3 at home, then 12-0: the longest such turnaround of 75 teams since the 2000-01 season",
+      "url": "/nba/stories/2026-12-21-heat-12-straight-home-wins-after-losing-first-3-first-in-27-seasons",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-19-jalen-suggs-45-points-career-high-was-32",
       "title": "Jalen Suggs scored 45 after a career high of 32 in 285 NBA games",
       "dek": "Suggs came into Friday averaging 10.5 points this season, then scored 17 of Orlando's 26 fourth-quarter points, including the last 6, to win at Brooklyn 101-97.",
