@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T13:41:00.960Z",
+  "ranAt": "2026-12-21T13:51:02.351Z",
   "dryRun": false,
-  "itemCount": 609,
+  "itemCount": 564,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,138 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|remarks|2026-12-21",
-      "firedAt": "2026-12-21T13:41:00.960Z",
+      "id": "anthony-davis|trade|2026-12-21",
+      "firedAt": "2026-12-21T13:51:02.351Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
-        "sport": "nfl",
-        "team": "PIT",
+        "name": "Anthony Davis",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Rex slams Mike McCarthy for OT clock management in Steelers tie - ESPN",
+      "event": "trade",
+      "headline": "Celtics Receive Insider Update on Anthony Davis Trade After Pistons Game - Heavy.com",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T13:27:57.000Z",
+      "firstSeenAt": "2026-12-21T13:22:53.000Z",
       "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Rex slams Mike McCarthy for OT clock management in Steelers tie - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPU0k0cDFOWXMtTWxxaTc1Wk1ZcjBHcDVPd3hrRGJkaEY3MXppMFEwa19GVTIxOVh6dVc5QkpKLTZkdWJDM1M1UU1DU2tmYzd1WWZHQXN5Z1IzWlN2RTc0aDYxeWdGWUJPcG93NndXNE9JQ25KSU5RbXk5Y2NZZE1DQVhwcXkyWmVrOTdRRGZ4cmxLd3ZEd21fbGxDVm1IT3BZTUU3UA?oc=5",
-          "at": "2026-12-21T13:27:57.000Z"
+          "title": "Celtics Receive Insider Update on Anthony Davis Trade After Pistons Game - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE81eFhNU21EcF9uVUh5N2NoWV8tZmtySUFBMW1VcWV2eU1OeDlaaDF6X1R2aElHV1FtUVN6RkliRFR6V2ZDUnJvdzlvUXR3SWZRRnFFVGN6UmtWeHZvM0tXMDVXUnBJRTB6MHVwNTVOV0d6N3k3d2tJRW9PTVA?oc=5",
+          "at": "2026-12-21T13:22:53.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "2026-27 NBA Trade Candidates: Anthony Davis, Domantas Sabonis, Julius Randle, more",
+          "url": "https://sports.yahoo.com/nba/articles/2026-27-nba-trade-candidates-133238734.html",
+          "at": "2026-12-21T13:32:38.000Z"
         },
         {
           "family": "google_news",
-          "title": "Rex slams Mike McCarthy for OT clock management in Steelers tie - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE55RTFBbFBuY2dLLXpHaTUwNzVCWXBna1doSVNZeklVZFptVVVKY1BtRGNHOTRibUdaUUQwSGE0NkdxcnNIbFloMllGWW1RcE04cWtsWG02ajBnQQ?oc=5",
-          "at": "2026-12-21T13:28:38.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Rex slams Mike McCarthy for OT clock management in Steelers tie",
-          "url": "https://www.espn.com/video/clip/_/id/50848084/rex-slams-mike-mccarthy-ot-clock-management-steelers-tie",
-          "at": "2026-12-21T13:37:06.000Z"
+          "title": "2026-27 NBA Trade Candidates: Anthony Davis, Domantas Sabonis, Julius Randle, more - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdTBwOVVpZ3A2bGRBNHRET3c5ZWhVVE9HUGN5SVNfU0x3VHdGZURkLUFQM0RBcUN0eWMzNUtvRjRpajdfOS1SMWRMcEVNVjZlYVlIUU9pQXM4QlN4b21XdlI0eGFvcmFzdUpZa1lTUzZIbjBPd1dlR2hDbWFfaXhEdFNwQkVrT0gxUUN1UHdabnhQTnRZQ1p3eHBIcHlRS1pKRHc0cjBlNGpteTFlMHhvZ1lzcw?oc=5",
+          "at": "2026-12-21T13:35:15.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy remarks",
-        "Mike McCarthy locker room"
-      ]
-    },
-    {
-      "id": "patrick-mahomes|injury|2026-12-21",
-      "firedAt": "2026-12-21T13:41:00.960Z",
-      "update": false,
-      "entity": {
-        "name": "Patrick Mahomes",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Chiefs-Patriots: Can Mahomes, Walker III bounce back against frisky, injured Patriots team?",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T13:11:52.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "cbs",
-          "title": "Chiefs-Patriots: Can Mahomes, Walker III bounce back against frisky, injured Patriots team?",
-          "url": "https://www.cbssports.com/nfl/news/chiefs-patriots-preview-prediction-how-to-watch-odds/",
-          "at": "2026-12-21T13:11:52.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Will Patrick Mahomes play today? Injury news, update for Chiefs QB - Chiefs Wire",
-          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOem1JQ2ZYc29fSk91enhyRjVqc19PN2tNWUp6VTF1dkRESGhvYklwRWx0WHllNzJsS0pOYzFkbFVyU0hCNUdnbnRKSDlNMExrS01uWmVsdkRJb2tEbkZ1RXJaR0VxUndOUTJBekZHTVhBN1NseGFWR3hyYTBkeDRvQUoyV1BvS1hxRVdHcGYwNWJzaFRKMTZ0UkhQVEE0WnJ6MUFrdmw0WUpBR2VQRnBjZGQ4Zm5nMHZqQ2xyUkgwYlYwc05WMXNlTFVDMmJEeFRTdEZhQlE3Z0FZb3FHcjQtZ0RDN2xiX003M2NrblljSEJNeEJSOXMtQnQ4aXAyejhHRS1qT1ZsZzA?oc=5",
-          "at": "2026-12-21T13:30:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes injury",
-        "Patrick Mahomes locker room"
-      ]
-    },
-    {
-      "id": "kansas-city-chiefs|injury|2026-12-21",
-      "firedAt": "2026-12-21T13:41:00.960Z",
-      "update": false,
-      "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "KC",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Chiefs-Patriots: Can Mahomes, Walker III bounce back against frisky, injured Patriots team?",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T13:11:52.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "cbs",
-          "title": "Chiefs-Patriots: Can Mahomes, Walker III bounce back against frisky, injured Patriots team?",
-          "url": "https://www.cbssports.com/nfl/news/chiefs-patriots-preview-prediction-how-to-watch-odds/",
-          "at": "2026-12-21T13:11:52.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Will Patrick Mahomes play today? Injury news, update for Chiefs QB - Chiefs Wire",
-          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxOem1JQ2ZYc29fSk91enhyRjVqc19PN2tNWUp6VTF1dkRESGhvYklwRWx0WHllNzJsS0pOYzFkbFVyU0hCNUdnbnRKSDlNMExrS01uWmVsdkRJb2tEbkZ1RXJaR0VxUndOUTJBekZHTVhBN1NseGFWR3hyYTBkeDRvQUoyV1BvS1hxRVdHcGYwNWJzaFRKMTZ0UkhQVEE0WnJ6MUFrdmw0WUpBR2VQRnBjZGQ4Zm5nMHZqQ2xyUkgwYlYwc05WMXNlTFVDMmJEeFRTdEZhQlE3Z0FZb3FHcjQtZ0RDN2xiX003M2NrblljSEJNeEJSOXMtQnQ4aXAyejhHRS1qT1ZsZzA?oc=5",
-          "at": "2026-12-21T13:30:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
-        "Kansas City Chiefs locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis trade",
+        "Anthony Davis locker room"
       ]
     }
   ]
