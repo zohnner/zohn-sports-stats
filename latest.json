@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T20:31:00.298Z",
+  "ranAt": "2026-12-21T21:01:01.744Z",
   "dryRun": false,
-  "itemCount": 599,
+  "itemCount": 623,
   "watching": 65,
   "health": [
     {
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,84 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|benched|2026-12-21",
-      "firedAt": "2026-12-21T20:31:00.298Z",
+      "id": "jerry-jones|benched|2026-12-21",
+      "firedAt": "2026-12-21T21:01:01.744Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Jerry Jones",
+        "kind": "owner",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "DAL",
         "teamId": null
       },
       "event": "benched",
-      "headline": "Steelers to start QB Will Howard vs. Panthers",
+      "headline": "Cowboys COO Stephen Jones rules out rebuild, says Jerry Jones 'doesn't have 10 to 20 seasons to get this right'",
       "sourceFamilies": [
-        "espn",
         "google_news",
-        "trends",
         "yahoo"
       ],
-      "sourceCount": 4,
-      "mentionCount": 8,
+      "sourceCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T20:03:19.000Z",
-      "score": 56,
+      "firstSeenAt": "2026-12-21T20:48:28.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Eisen: Mike McCarthy's Struggles Give 'Full Credence To What Aaron Rodgers' Said About Him - Steelers Depot",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPbWF0ZVdmQmlucFNJN0xJbl9kUU9Scm4xUTZKa3VhRTlFYzNnYUVuRE5WSjVtMTR6YWlJRksyNmRhZ0JKYm0xMFBOcFJMSlo2bDhNZ1lDTDQwRzcwaTVuWEowUllRcllZM2JmSTFSLTk0Yk5ZQm92N1hNU1R2RDA2cUQ1V09xWDBwNWVrUkJldGJqeWZ0VVowVWxteXZ2dzNwRGVKcXpieHRkcldodzQ4X0JNWUdGd3ZIMHBoQ3p3?oc=5",
-          "at": "2026-12-21T20:03:19.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Stephen A. Smith Blasts Mike McCarthy, Defends Aaron Rodgers - Steelers Wire",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNSF92WFZ4Y2VLcUNjRTdQUEJPOGNDWmc2S3pHMlloZWRteXRIMVF1alQ2Q243cl9FQVFsczNRS0ViVnZPS1ZSS2dKWDF3N3k4VDlDa0RraHlDTXF3Nm1lWmhZWFk3cW5HV3NPSGU0dnB1QU10VFhzMW14c1FWMGxBaUo3dDk1V05YUGV3TWN1ZWNDNDdqOHBFQ0N3SVh0VVoxdmtuTlJtWkJfWVpmV2cwSGV0bTM4UzYwVVRCekVjUWlnZzJteEE?oc=5",
-          "at": "2026-12-21T20:05:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "drew allar",
-          "url": "https://www.behindthesteelcurtain.com/pittsburgh-steelers-news/179770/steelers-wr-sees-bright-future-for-drew-allar",
-          "at": "2026-12-21T20:10:00.000Z"
+          "title": "Cowboys EVP Stephen Jones rules out rebuild, says Jerry Jones 'doesn't have 10 to 20 seasons to get this right' - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxQeFFMOUJ2Rk5tMFBIWS05Z3JOckswSURsUE5vaEdsSG9samlLd0tIOUFtcTNYdnAySjM4Sm1LRE5VNEdDSVF2TnRmaHJ3aTdyWi0wdDlGZXFJLUxjenRfRHNnOWlGd0FURlZHaUJEcHRhSmFfV1U4dDA1OGZLcXFSdTRrZmc5TmZEcm9NQmNSdkFhQlVYMm9venZxaEV5clZiWTBnZXc0VDVWd2RGQ1Q5MFdZcldKV3FCOS1iNmRzNnl1NWJ3ZVhJNUI4cFh0N05TYTRSeW5ZUGJwU2hFbUJyaG1DdXV5a3h3aEhOOGgxUng?oc=5",
+          "at": "2026-12-21T20:48:28.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Steelers to start QB Will Howard vs. Panthers",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-start-qb-howard-vs-201526148.html",
-          "at": "2026-12-21T20:15:26.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Steelers turn to Will Howard as QB1 with Mason Rudolph out with hamstring injury",
-          "url": "https://www.espn.com/nfl/story/_/id/50850741/steelers-start-howard-qb-rudolph-hamstring-injured",
-          "at": "2026-12-21T20:17:42.000Z"
+          "title": "Cowboys COO Stephen Jones rules out rebuild, says Jerry Jones 'doesn't have 10 to 20 seasons to get this right'",
+          "url": "https://sports.yahoo.com/nfl/article/cowboys-coo-stephen-jones-rules-out-rebuild-says-jerry-jones-doesnt-have-10-to-20-seasons-to-get-this-right-205246575.html",
+          "at": "2026-12-21T20:48:28.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steelers’ Mike McCarthy Announces QB Change for Panthers Matchup - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPRmZycWhQTjZJZkU3dFdDWWkxTlNic0gtQTh4UjZqbi13cnpMSGpLR0h4YTFLRjhMSWVmSVdpXy12NFNEMGZBa2ZfOWk1Z3RBanRPcWdNTmpQcEZpbFE0Y0xVOWU1WjBtTXh5aVBRRTJOaUd4SERER3k3OWVZYmItTnRPWGpLSERHMEJzLU1GeXMtbndrR1pZSEZfVWZMc1U?oc=5",
-          "at": "2026-12-21T20:18:12.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Dan Orlovsky's Daring Claim: Steelers Should Have Kept Aaron Rodgers, Fired Mike McCarthy - Steeler Nation",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNenF4ckctMWZZU3ZtWEpaYlpJYUdtMXFJM013RHZxLVdJeGc4MGdZbFNvOVhRQ1MtSEZ5Q3ZYUHdHQURnOVBOdDhIVklfblVzOW85UVdiYnZETEk3aDBEWXcyTWVLUTJUVFNBRk1icEJUamVBZ3I5bTIwSkd6UlBZZ1FybTNHQzd0U3Vz?oc=5",
-          "at": "2026-12-21T20:22:12.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Mike McCarthy Says He’s Isn’t Giving Up Play-Calling Duties - Steelers Depot",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQN3NuVEpaeWlTc19GWnRld0tWUnJTcTh6cy1MelpXcjRfZ25NVzJ0ZWdWNzFkMU1fakIxNTJZamdqRHZoQlBOMDJ1d1V1T19GSTdUSUtQTHRPd3ZnNnNWR1B1MDBSMjVvYzVBQUF4REVJajBRYnRYSDZJTnNqYjl6U1JEY3gtRFBwYTBCMzU2NzYtYjBMTm1N?oc=5",
-          "at": "2026-12-21T20:22:45.000Z"
+          "title": "\"He Fell Short\": Jerry Jones' Son Cuts Down Chances of Cowboys Signing George Pickens Long-Term After Benching - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxNQnBjT2stNURzdjRNLXN0Yk0xYTk5RmF0UkcwMmU3MHVHcF8zaWdTTTNLODdXOXYzVXFNNWlPdjA3N0FiUjRsWjFLWEFSY2VSSVVIeVVBbl9tQXkwekxueFUta1FDeWJ3YjBPQkwzWHlmWjQwUmFpSEV3MlBqbjBiWDFUYXg2a3V5dm9Pd1Z0T1c5WXVORWtiVG11blB0OWNlUHRGdEFlX3c5STY2WDRnRU44STYxTHdZWlQxVlJveDBLZWlzaWtYa003VEc5bzFsU2VGOW85RU5hcUp0M3BGMkFTc2J0YmMyT3pOYkRR?oc=5",
+          "at": "2026-12-21T20:55:00.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy benched",
-        "Mike McCarthy locker room"
+        "Jerry Jones press conference",
+        "Jerry Jones benched",
+        "Jerry Jones locker room"
       ]
     }
   ]
