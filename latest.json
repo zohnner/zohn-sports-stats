@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T18:20:58.653Z",
+  "ranAt": "2026-12-21T18:31:00.198Z",
   "dryRun": false,
-  "itemCount": 691,
+  "itemCount": 676,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|released|2026-12-21",
-      "firedAt": "2026-12-21T18:20:58.653Z",
+      "id": "aaron-rodgers|fired|2026-12-21",
+      "firedAt": "2026-12-21T18:31:00.198Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
+        "name": "Aaron Rodgers",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "Experts release Patriots vs. Chiefs prediction after Patrick Mahomes, Tommy DeVito cleared to play - SILive.com",
+      "event": "fired",
+      "headline": "adam schefter",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T17:57:10.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Dan Patrick Show",
-          "title": "Does Brock Purdy Do Anything Better Than Steve Young?",
-          "url": "https://www.youtube.com/watch?v=B0RGSTzVZRs",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-21T18:10:00.000Z",
+      "score": 30,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Does Brock Purdy Do Anything Better Than Steve Young?",
-          "url": "https://www.youtube.com/watch?v=B0RGSTzVZRs",
-          "at": "2026-12-21T17:57:10.000Z"
+          "family": "trends",
+          "title": "adam schefter",
+          "url": "https://www.cbssports.com/nfl/news/how-to-fix-slumping-steelers-mike-mccarthy-take-aaron-rodgers-advice/",
+          "at": "2026-12-21T18:10:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Experts release Patriots vs. Chiefs prediction after Patrick Mahomes, Tommy DeVito cleared to play - SILive.com",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxORTRKWkRkZXR6UkRHVWpNYjRhbEpack1Xa2RMQVc4UkJETWFwUUJiMDlxemZWazRvUWlzR0Nzc19BVmM2aDNQYWZHdHFyOHNsVkE5VFI0Ry1VWjRaNU5ZSXpnUEtBQVE2ZVdQUW9tUlc3NUo1SFgxT2IyRUJxS0lvZk9ab2Ffbjh2STh4MHBqejV2bXg1MFZTNWxWNGppS0o2bm42VGVkUmJIb2lJNnVyaHJVMzF2Ymd0dDg1THFjWXN6WnRMdXhPYTM2YVV5bWlEZXZ6VEhBTkFVNjVWUHpyX1BEbWVLUQ?oc=5",
+          "title": "Damien Harris says he's realising Aaron Rodgers was 'more right' about Mike McCarthy than he thought - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPZHZQalgzZkRKV19DYy1YUVRISGVfTlFWcWJtUG9kMUVpSU81Y0dfTEFFQ0t4LVdlMkg0SWJZRGp6RjltYzBBdzdEMGxSTTZ6VzdwRDYzRGs0Z0VPMlMwS1lQQXExY0hGMEl2NzFkY0luUjQ0MDAyNFk0V09teExMYlZ5dGlyelk?oc=5",
           "at": "2026-12-21T18:15:00.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes released",
-        "Patrick Mahomes locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers fired",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
