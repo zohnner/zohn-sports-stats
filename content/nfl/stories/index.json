@@ -1,6 +1,60 @@
 {
   "stories": [
     {
+      "slug": "2026-12-21-broncos-8-0-one-score-games-1-of-4-since-1999",
+      "title": "Denver is 8-0 in one-score games through 14, 1 of 4 teams since 1999 to do it",
+      "dek": "The Broncos trailed or were tied after 3 quarters in 7 of those 8 wins, and outscored those opponents 93-38 in the 4th quarter.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "DEN",
+        "LV"
+      ],
+      "players": [],
+      "hero_stat": "8-0 in games decided by 8 points or fewer; 3-3 in the rest",
+      "url": "/nfl/stories/2026-12-21-broncos-8-0-one-score-games-1-of-4-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-21-texans-5-9-plus-28-second-best-margin-since-1999",
+      "title": "The Texans are 5-9 but +28; only one 5-win team since 1999 had a bigger margin",
+      "dek": "Houston has lost 8 games by 8 points or fewer, the most in the NFL through Week 15, and won 3 others by 22 or more.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "HOU",
+        "JAX"
+      ],
+      "players": [],
+      "hero_stat": "+28 through 14 games; of 291 teams since 1999 with 5 or fewer wins, only the 2008 Packers (+32) were better",
+      "url": "/nfl/stories/2026-12-21-texans-5-9-plus-28-second-best-margin-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-21-vikings-10-4-three-starting-qbs-1-of-7-since-1999",
+      "title": "The Vikings are 10-4 with 3 starting QBs, 1 of 7 teams to do it since 1999",
+      "dek": "Kirk Cousins, their 3rd starter, is 4-2, and his 2 interceptions in the 4th quarter decided a 27-24 loss to Detroit.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "MIN",
+        "DET"
+      ],
+      "players": [
+        "14880",
+        "4429795",
+        "4262921",
+        "3139387",
+        "4361939"
+      ],
+      "hero_stat": "7 of 182 teams since 1999 that won at least 10 of their first 14 games used 3 starting QBs",
+      "url": "/nfl/stories/2026-12-21-vikings-10-4-three-starting-qbs-1-of-7-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-20-bills-12-2-best-start-through-14-games-since-1999",
       "title": "The Bills are 12-2 through 14 games, their best start in any season since 1999",
       "dek": "Buffalo had peaked at 11-3 in 3 seasons with Josh Allen, and got to 12-2 by scoring 24 straight points after Chicago led 14-0.",
