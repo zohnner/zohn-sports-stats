@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T00:41:01.116Z",
+  "ranAt": "2026-12-21T05:31:20.151Z",
   "dryRun": false,
-  "itemCount": 602,
+  "itemCount": 622,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "minnesota-vikings|trade|2026-12-20",
-      "firedAt": "2026-12-21T00:41:01.116Z",
+      "id": "minnesota-vikings|injury|2026-12-21",
+      "firedAt": "2026-12-21T05:31:20.151Z",
       "update": false,
       "entity": {
         "name": "Minnesota Vikings",
@@ -185,42 +185,79 @@
         "team": "MIN",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for NFL Week 15, Lions vs. Vikings Sunday Night Football",
+      "event": "injury",
+      "headline": "Lions’ critical NFC North win over Vikings comes with Amon-Ra St. Brown injury concern",
       "sourceFamilies": [
-        "cbs",
-        "trends"
+        "espn",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T00:20:00.000Z",
-      "score": 26,
+      "firstSeenAt": "2026-12-21T05:22:23.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "kirk cousins stats",
-          "url": "https://www.nytimes.com/athletic/7870831/2026/12/20/lions-vikings-result-takeaways/",
-          "at": "2026-12-21T00:20:00.000Z"
+          "family": "yahoo",
+          "title": "Lions’ critical NFC North win over Vikings comes with Amon-Ra St. Brown injury concern",
+          "url": "https://sports.yahoo.com/nfl/articles/lions-critical-nfc-north-win-052223845.html",
+          "at": "2026-12-21T05:22:23.000Z"
         },
         {
-          "family": "trends",
-          "title": "detroit lions schedule",
-          "url": "https://www.detroitlions.com/news/inactives-lions-at-vikings-vaki-pacheco-miller",
-          "at": "2026-12-21T00:20:00.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for NFL Week 15, Lions vs. Vikings Sunday Night Football",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-vikings-lions-sunday-night-football/",
-          "at": "2026-12-21T00:20:43.000Z"
+          "family": "espn",
+          "title": "Lions' Amon-Ra St. Brown to have rib injury reevaluated Monday",
+          "url": "https://www.espn.com/nfl/story/_/id/50845031/lions-amon-ra-st-brown-ribs-ruled-vs-vikings",
+          "at": "2026-12-21T05:25:29.000Z"
         }
       ],
       "searchHints": [
         "Minnesota Vikings press conference",
-        "Minnesota Vikings trade",
+        "Minnesota Vikings injury",
         "Minnesota Vikings locker room"
+      ]
+    },
+    {
+      "id": "detroit-lions|injury|2026-12-21",
+      "firedAt": "2026-12-21T05:31:20.151Z",
+      "update": false,
+      "entity": {
+        "name": "Detroit Lions",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DET",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Lions’ critical NFC North win over Vikings comes with Amon-Ra St. Brown injury concern",
+      "sourceFamilies": [
+        "espn",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-21T05:22:23.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Lions’ critical NFC North win over Vikings comes with Amon-Ra St. Brown injury concern",
+          "url": "https://sports.yahoo.com/nfl/articles/lions-critical-nfc-north-win-052223845.html",
+          "at": "2026-12-21T05:22:23.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Lions' Amon-Ra St. Brown to have rib injury reevaluated Monday",
+          "url": "https://www.espn.com/nfl/story/_/id/50845031/lions-amon-ra-st-brown-ribs-ruled-vs-vikings",
+          "at": "2026-12-21T05:25:29.000Z"
+        }
+      ],
+      "searchHints": [
+        "Detroit Lions press conference",
+        "Detroit Lions injury",
+        "Detroit Lions locker room"
       ]
     }
   ]
