@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T21:11:01.325Z",
+  "ranAt": "2026-12-21T22:21:02.407Z",
   "dryRun": false,
-  "itemCount": 644,
+  "itemCount": 672,
   "watching": 65,
   "health": [
     {
@@ -31,20 +31,20 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,54 +175,84 @@
   ],
   "candidates": [
     {
-      "id": "josh-allen|remarks|2026-12-21",
-      "firedAt": "2026-12-21T21:11:01.325Z",
-      "update": false,
+      "id": "new-england-patriots|injury|2026-12-21",
+      "firedAt": "2026-12-21T22:21:02.407Z",
+      "update": true,
       "entity": {
-        "name": "Josh Allen",
-        "kind": "qb",
+        "name": "New England Patriots",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "NE",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "“That’s how you lose great players”: Josh Allen’s ex-teammate calls out Joe Brady for keeping James Cook from breaking LT's record - Sportskeeda",
+      "event": "injury",
+      "headline": "Chiefs make official IR decision for L’Jarius Sneed right before MNF clash with Patriots - ClutchPoints",
       "sourceFamilies": [
+        "cbs",
+        "espn",
         "google_news",
-        "shows"
+        "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 4,
+      "mentionCount": 8,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T20:52:00.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Josh Allen & Buffalo Bills a LOCK for the Super Bowl?",
-          "url": "https://www.youtube.com/shorts/qVriOF6XePk",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-21T21:52:54.000Z",
+      "score": 43,
+      "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "“That’s how you lose great players”: Josh Allen’s ex-teammate calls out Joe Brady for keeping James Cook from breaking LT's record - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPc09JaGU1d3Zxc0dNUWQxTDdwZUNGMlJtdW5KekVNWFpVbzU5TEs2M0JWcm5VZ25EaGFGUURteTFDdG16aDRjVmxfRmFoRXhNcFRKOHQ3Unl5UkRsUXFSOEozajR0ZGdQckN0WDQwMjBKVEFKNzdfRGhmNDVqNkhHRV9hMUlOcS1BZlc2V1plUE11dld0YmpqSjJScVVkODhLXzQzOWVPSEtSeEhmdUVoREI3cjFxWnBwdEdRQ08ySXIwSHJRV0xZTVRsZW44ZGxYb1lfVTdHMWI4bnc?oc=5",
-          "at": "2026-12-21T20:52:00.000Z"
+          "title": "Chiefs make official IR decision for L’Jarius Sneed right before MNF clash with Patriots - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOU0F5UWp2Y09EYUN3dmNCb3U1ZFRvRlBtLXMwSGk1LTZKWUxNN0tyV2hDcUlnX1pfcUppTlZmdjFBZ0VkOUIwZWFXRVRnYkxiMXRpSXZpVWo5NzBteTdoVGNIeFdsckxTY0ZOaVFMa2g0UVdTcmFPckNkMmpaLVludVdQR2lBaUlURzhTNmV4T05pMlJYTDdHWDZVWnM0YVUzNDlDZFBlT0MtR2I1MzU0SDZ1Y0M4cVJ2aTRHVVlVUkpIUUVCdm1NQS15V09YTDFWMGdUd0gyNDdmd2s?oc=5",
+          "at": "2026-12-21T21:52:54.000Z"
         },
         {
-          "family": "shows",
-          "title": "Josh Allen & Buffalo Bills a LOCK for the Super Bowl?",
-          "url": "https://www.youtube.com/shorts/qVriOF6XePk",
-          "at": "2026-12-21T21:00:23.000Z"
+          "family": "espn",
+          "title": "Patriots place 1st-round pick OT Caleb Lomu (knee) on injured reserve",
+          "url": "https://www.espn.com/nfl/story/_/id/50851497/patriots-place-1st-round-pick-caleb-lomu-injured-reserve",
+          "at": "2026-12-21T21:53:50.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patriots place first-round rookie OT Caleb Lomu on IR",
+          "url": "https://sports.yahoo.com/nfl/articles/patriots-place-first-round-rookie-215734302.html",
+          "at": "2026-12-21T21:57:34.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "What placing Caleb Lomu on injured reserve means for the Patriots",
+          "url": "https://sports.yahoo.com/nfl/articles/placing-caleb-lomu-injured-means-220039365.html",
+          "at": "2026-12-21T22:00:39.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots Place Standout Rookie On Season-Ending Injured Reserve Prior to MNF - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNR2ZCaUh5ZGYzZ1ZiSm9veURYVWJ3V1hCVHRmcjhZVGFOT2laQXVNSjZGc254N2dUREQySmlOYUl1UzR2RTc0UVBEYUpGbFZOMTBnOU5OZ2FfSjA4QTVSdG9zYTUwNVR3YXBRUEt6d0tDbUpkZUo2azNuWHJvVTVSZmUtalpRNmlCc3F5RFRCc1R5UHVieUZlRmdFSzBDWkVvT01rUHZuN3NDVDd5NVFwMjhSYUppU3Q5bEpz?oc=5",
+          "at": "2026-12-21T22:02:25.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots place rookie OT Lomu on injured reserve with knee injury - TSN",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNUJfSEFQTXEyTE0yVXVCeENfRXNId1o4MURyV2RKVHNpTXFJM3VEMUw4MmxWdl9kOC1tdERtZXFFZVl2NGNOc1NIUTFJRVpYQjRjd1N3VUpxRnFEZ2xoUDhDUS1OUGhXdHphaEtOeVUyMDhISXlfdm5UX2dKMENRT1FoazZYaDRTXzF1MnVmc2RzU3RlMTZEUkpwMmkxdw?oc=5",
+          "at": "2026-12-21T22:06:26.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Final Injury Report for Patriots-Chiefs: Will Patrick Mahomes, Tommy DeVito Play? - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObVVVNkg5RWpUQmhES1pXaEhvZlNiM3F1Z2xQeXFIS2RJakhqMko1NGtSbmFSc3p1X0QwdDhpcGQzbGxBOEkwUHU3dEZxbEV3WUdJVWFyY2ZIdEN0S0hfRXFDOWZaMndzSVJMNUJaWllHQVhGZUVNeXdFSE9Wb0VWUnAxbmVjTW53V2RYRXBDeFdEa2paWm5TMWJLWDBuR3VHZ1kwOU5nOXVmQnBjRFBsSXg4QjV0OWxBU3NKZ0lZUHp4cVN1LUVlUnJOSzU0NW04Unc?oc=5",
+          "at": "2026-12-21T22:09:26.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-patriots-vs-chiefs-monday-night-football-nfl-week-15/",
+          "at": "2026-12-21T22:12:57.000Z"
         }
       ],
       "searchHints": [
-        "Josh Allen press conference",
-        "Josh Allen remarks",
-        "Josh Allen locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
