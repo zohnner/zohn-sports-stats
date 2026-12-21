@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "slug": "2026-12-21-clippers-5-22-worst-27-game-start-since-1998-99",
+      "title": "The Clippers are 5-22, their worst 27-game start since the 1998-99 season",
+      "dek": "They were 6-21 at this point last season, and 5 of this season's 22 losses came by 2 points or fewer.",
+      "date": "2026-12-21",
+      "season": 2027,
+      "teams": [
+        "LAC",
+        "IND"
+      ],
+      "players": [],
+      "hero_stat": "5-22 through 27 games; in 29 seasons of data, only the 1998-99 season's Clippers (2-25) started worse",
+      "url": "/nba/stories/2026-12-21-clippers-5-22-worst-27-game-start-since-1998-99",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-19-jalen-suggs-45-points-career-high-was-32",
       "title": "Jalen Suggs scored 45 after a career high of 32 in 285 NBA games",
       "dek": "Suggs came into Friday averaging 10.5 points this season, then scored 17 of Orlando's 26 fourth-quarter points, including the last 6, to win at Brooklyn 101-97.",

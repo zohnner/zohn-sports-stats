@@ -1,0 +1,13 @@
+{
+  "story": "nba/2026-12-21-clippers-5-22-worst-27-game-start-since-1998-99",
+  "team": "LAC",
+  "teamName": "LA Clippers",
+  "caption": "The LA Clippers lost 132-124 to the Indiana Pacers and are 5-22, their worst start through 27 games since the 1998-99 season. Last season they were 6-21 at this point and went 36-19 after it.",
+  "hashtags": ["#LAClippers", "#IndianaPacers", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "The Clippers haven't started this badly in *a generation*." },
+    { "type": "stat", "kicker": "Clippers, through 27 games", "value": "5-22", "label": "worst since the 1998-99 season" },
+    { "type": "bars", "title": "Clippers wins through 27 games", "rows": [{ "label": "1998-99 season", "value": 2 }, { "label": "2026-27 season", "value": 5, "hi": true }, { "label": "2010-11 season", "value": 6 }, { "label": "2025-26 season", "value": 6 }, { "label": "2008-09 season", "value": 8 }] },
+    { "type": "text", "text": "Last season they were 6-21 at this point, then went *36-19*." }
+  ]
+}
