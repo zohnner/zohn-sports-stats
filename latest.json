@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T16:31:02.725Z",
+  "ranAt": "2026-12-21T17:01:00.477Z",
   "dryRun": false,
-  "itemCount": 607,
+  "itemCount": 589,
   "watching": 65,
   "health": [
     {
@@ -19,20 +19,20 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
-    },
-    {
-      "id": "google-news-4",
-      "family": "google_news",
       "ok": false,
       "status": 429
     },
     {
-      "id": "google-news-5",
+      "id": "google-news-4",
       "family": "google_news",
       "ok": true,
       "status": 200
+    },
+    {
+      "id": "google-news-5",
+      "family": "google_news",
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,26 +43,26 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
-    },
-    {
-      "id": "google-news-9",
-      "family": "google_news",
       "ok": true,
       "status": 200
     },
     {
-      "id": "google-news-10",
+      "id": "google-news-9",
       "family": "google_news",
       "ok": false,
       "status": 429
+    },
+    {
+      "id": "google-news-10",
+      "family": "google_news",
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,52 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|fired|2026-12-21",
-      "firedAt": "2026-12-21T16:31:02.725Z",
+      "id": "shedeur-sanders|benched|2026-12-21",
+      "firedAt": "2026-12-21T17:01:00.477Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Shedeur Sanders",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Brandt Isn't Sure Steelers Want To Give Aaron Rodgers 'Victory Lap' By Firing Mike McCarthy - Steelers Depot",
+      "event": "benched",
+      "headline": "How will Cleveland Browns QB Shedeur Sanders respond to his first REAL adversity as a starting QB? - WKYC",
       "sourceFamilies": [
-        "espn",
+        "cbs",
         "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T16:03:40.000Z",
+      "firstSeenAt": "2026-12-21T16:33:18.000Z",
       "score": 23,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Brandt Isn't Sure Steelers Want To Give Aaron Rodgers 'Victory Lap' By Firing Mike McCarthy - Steelers Depot",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTTMtZk9ZOEtRUlA5b3pvbW5fSXgtMG1TTVdydFluRHMzNldFc2w5MXhfb2M1UW5DTFNvaTZUcEh1amVwSGFaLXI0cF9BeTQ4WlR5SlVzS1BJQkw2WkFQUGgyREFFaVM2MG84SllmZTlIRlBvUGhQdm9xSkNiTXVhMW9TYWNIenBTcFNLS3dZRUhRRXVLX0pGYVBoVGxGTGZsNkd6X0FEd3gwTzNMRFJqYWxQUmxxQjYwb3VTekJLRUE?oc=5",
-          "at": "2026-12-21T16:03:40.000Z"
+          "family": "cbs",
+          "title": "2027 NFL mock draft: Jeremiah Smith makes history, Mahomes gets a playmaker, Browns replace Shedeur Sanders",
+          "url": "https://www.cbssports.com/nfl/draft/news/2027-nfl-mock-draft-jeremiah-smith-history-mahomes-playmaker-browns-shedeur-sanders/",
+          "at": "2026-12-21T16:33:18.000Z"
         },
         {
           "family": "google_news",
-          "title": "“Mike McCarthy has completely proven Aaron Rodgers right”: Emmanuel Acho slams Steelers HC’s “fireable” blunder in 13-13 tie with Ravens - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPQzBLbUFmQnQ1Zi1sYnRxVTJtX2RVbjhfNDBQQXR6ZU1ER3JRelBQNnJDLTdFUFRUejh2UDdBLThiTHUwZ245ZllJaVo1UmlaQTB1M1V5U253U3J5Y3BfaWtCU0RIS29OUTlVZmpPRGE2MXI4R3pXdnhaRW9XdUpxZXdrVVo0Uk5KdGY4cU1vVUpTVFhySlFDQm9oX1hSZ1dPZEp1d2UxQXQxckRDS0FlYmctLWpIb0FkUUg4VWFpTXpNUUZUS3ZPazV1RXNsV0dKNXFJX3JkQXJZRk9qeDBkVXMxc05JbVFDYUNYcA?oc=5",
-          "at": "2026-12-21T16:05:00.000Z"
+          "title": "\"Pure North Korean Propaganda\" - Fans Rip Josina Anderson Over Her Shedeur Sanders Post - TotalProSports",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPRmpZeGcwMUJGM1hiX3FRTHpwLXdoM3JTejFHeDhhQ3JCaFJqQ0w0cWc1RnpReV94djRZdjZkSExMVHZ4aGxRbWNZdEtxQXdGb1ktNFBMb2hwa1lIZWRLRjNoQnJ5aEN3NGpnSnc3b29odTNLVFFqMHF3elJzUEliVkZ6cGRtMkxuQUtrMmxXXzhPZHc?oc=5",
+          "at": "2026-12-21T16:34:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Stephen A: 'Mike McCarthy should be fired the minute the season is over'",
-          "url": "https://www.espn.com/video/clip/_/id/50848749/mike-mccarthy-fired-minute-season-over",
-          "at": "2026-12-21T16:30:15.000Z"
+          "family": "google_news",
+          "title": "How will Cleveland Browns QB Shedeur Sanders respond to his first REAL adversity as a starting QB? - WKYC",
+          "url": "https://news.google.com/rss/articles/CBMiyAJBVV95cUxNOVJwNVpOaVJZVllTMjktMHI0aXVTTmlfY09keldWN0ROY1NzRV9xcTY2QjV3TmRvVndESkUxUTNEZzdQbVpCR0Nha3JYY3dmVHphWGpaYlBHSzQtLWJLVzlMdDc1dDZCU3hTX295N05fT3cwOWdUTnA4TXhYWFlaUjFuMVljTk5HWjQwcmowb0xmQXZVd1ZHXy10Z29uY1ZHRHQ0Y09LT2NuNmlRWjdTR21NRU9JUXU0NGgxd0tQSUVsT0htdG43VDU4a0Z4RGotWUNHajhBOVlTaUlJU1lEUThQc0pBbWtlSURDYTZ3T2tqcHZUdkZPT3htcDNvUmJwX05OeDFhdmgyWW03RXBNeVRkS3lqQW1wVUpFNHdFMURXNDV0aTNPclJLRHBScGVrdEQybDhEbkM1T1g5WWZZYktzUjRZU3hm?oc=5",
+          "at": "2026-12-21T16:43:00.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy fired",
-        "Mike McCarthy locker room"
+        "Shedeur Sanders press conference",
+        "Shedeur Sanders benched",
+        "Shedeur Sanders locker room"
       ]
     }
   ]
