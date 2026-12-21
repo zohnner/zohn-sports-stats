@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T14:20:59.239Z",
+  "ranAt": "2026-12-21T14:31:07.962Z",
   "dryRun": false,
-  "itemCount": 658,
+  "itemCount": 653,
   "watching": 65,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -175,105 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|released|2026-12-21",
-      "firedAt": "2026-12-21T14:20:59.239Z",
+      "id": "aaron-rodgers|remarks|2026-12-21",
+      "firedAt": "2026-12-21T14:31:07.962Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "KC",
+        "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
+      "event": "remarks",
+      "headline": "T.J. Watt calls out ESPN’s Laura Rutledge over ‘private’ Mike McCarthy conversation",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T14:00:07.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
-          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-21T14:03:21.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
-          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
-          "at": "2026-12-21T14:00:07.000Z"
+          "family": "yahoo",
+          "title": "T.J. Watt calls out ESPN’s Laura Rutledge over ‘private’ Mike McCarthy conversation",
+          "url": "https://sports.yahoo.com/nfl/articles/t-j-watt-calls-espn-140321811.html",
+          "at": "2026-12-21T14:03:21.000Z"
         },
         {
           "family": "google_news",
-          "title": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOdk5RSHh6cGZEVWJLTmwxZ0FpTS1iN0lDdWpITGRpbXBOWWRfX2c3UlM3bFJXYnllNzNialNMLWFBOE1QOVZJTVAtUTFmR3dZcFp4RjY5ak5HR3ZucWtuX2ZFSHdoMk95N01aZjNnXzhjbGc2SHRJcUNUeXZpQ084SUtIY3dmc1hHRHJianIwNWpFc2xjWmpncEg0Qk1tR1RXTFpqUHZHaVJaOTRYaVlFQWdfa0pqZzNic1dZWmZRRmNhNEV2bDVPWkxBTDMtX0hORkQyUVFjNEw?oc=5",
-          "at": "2026-12-21T14:15:00.000Z"
+          "title": "It's time to admit the inescapable truth about Aaron Rodgers - Daily Mail",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQX0QtVkJTdEsxVjVGTEdWX01hZ1kwUlFVZWEtV1lEN0N3cFhxTWt1MERKVUNNTTdSUHhmZGFQVzU1RVNLVWdfa1J5V2FVa0VUNGJJemMzOW03dDdUaWtyUWVJdmRnWDFtcHd2Q084b2h5b1hZNHV3Yi01dk8zRjhIT25lUGFGcTZUVG1yRW9UeVRsZkJaVHQ0TkFGSnVaZGZ2ME5tRU16aw?oc=5",
+          "at": "2026-12-21T14:12:39.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs released",
-        "Kansas City Chiefs locker room"
-      ]
-    },
-    {
-      "id": "new-england-patriots|released|2026-12-21",
-      "firedAt": "2026-12-21T14:20:59.239Z",
-      "update": false,
-      "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NE",
-        "teamId": null
-      },
-      "event": "released",
-      "headline": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T14:00:07.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
-          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
-      "sources": [
-        {
-          "family": "shows",
-          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
-          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
-          "at": "2026-12-21T14:00:07.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOdk5RSHh6cGZEVWJLTmwxZ0FpTS1iN0lDdWpITGRpbXBOWWRfX2c3UlM3bFJXYnllNzNialNMLWFBOE1QOVZJTVAtUTFmR3dZcFp4RjY5ak5HR3ZucWtuX2ZFSHdoMk95N01aZjNnXzhjbGc2SHRJcUNUeXZpQ084SUtIY3dmc1hHRHJianIwNWpFc2xjWmpncEg0Qk1tR1RXTFpqUHZHaVJaOTRYaVlFQWdfa0pqZzNic1dZWmZRRmNhNEV2bDVPWkxBTDMtX0hORkQyUVFjNEw?oc=5",
-          "at": "2026-12-21T14:15:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots released",
-        "New England Patriots locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers remarks",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
