@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T15:10:59.593Z",
+  "ranAt": "2026-12-21T16:31:02.725Z",
   "dryRun": false,
-  "itemCount": 689,
+  "itemCount": 607,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,101 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "justin-herbert|fired|2026-12-21",
-      "firedAt": "2026-12-21T15:10:59.593Z",
+      "id": "mike-mccarthy|fired|2026-12-21",
+      "firedAt": "2026-12-21T16:31:02.725Z",
       "update": false,
       "entity": {
-        "name": "Justin Herbert",
-        "kind": "qb",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
       "event": "fired",
-      "headline": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing - Bolts From The Blue",
+      "headline": "Brandt Isn't Sure Steelers Want To Give Aaron Rodgers 'Victory Lap' By Firing Mike McCarthy - Steelers Depot",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T14:59:26.000Z",
+      "firstSeenAt": "2026-12-21T16:03:40.000Z",
       "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing - Bolts From The Blue",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQX2FYZ19Vc2w2QUxhWjJUV3N1Q05kS3k2OUF3OHdrNU52Sm92MXo0T1B0NUc0SGtpMFVLdkEtcG9LX2JORU1WN2FVaVBLdDViVTBJUEN2WmtuWk5JbFdBNUlEM0trYmdYSTlfaDZwTEMxdUlwc213dU5rTFlkU3psZGxJS1l4VU9EamdEbkdYblR2T2pXdXd5cENoQV9QRUZxcWdhOFFzOWlQSnBRc0ZPbHBEcTdtWkFTVC01TkcyQjlfZ1p3WW1iZjB2el9EbkxLbzQweHFKSHBTcDJzbUI5OQ?oc=5",
-          "at": "2026-12-21T14:59:26.000Z"
+          "title": "Brandt Isn't Sure Steelers Want To Give Aaron Rodgers 'Victory Lap' By Firing Mike McCarthy - Steelers Depot",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQTTMtZk9ZOEtRUlA5b3pvbW5fSXgtMG1TTVdydFluRHMzNldFc2w5MXhfb2M1UW5DTFNvaTZUcEh1amVwSGFaLXI0cF9BeTQ4WlR5SlVzS1BJQkw2WkFQUGgyREFFaVM2MG84SllmZTlIRlBvUGhQdm9xSkNiTXVhMW9TYWNIenBTcFNLS3dZRUhRRXVLX0pGYVBoVGxGTGZsNkd6X0FEd3gwTzNMRFJqYWxQUmxxQjYwb3VTekJLRUE?oc=5",
+          "at": "2026-12-21T16:03:40.000Z"
         },
         {
           "family": "google_news",
-          "title": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWFpGRVJfWVh4clUtQmFENGVPYXA1WVBTREF6ZlY5NU1tYm9kRGJrWS1vc0ZVZUU1WXpnSmJ1bTQ5ZGcwQ1pYS2F5c0pyUzRNdFpraV91UTdLbmo1RnBlRDBsV0xISV8xeXJ1MnhnZkdDVWIxWG9XQ01QQTM3aXBCTkUwR1J5SmJnbDNCc0JB?oc=5",
-          "at": "2026-12-21T14:59:26.000Z"
+          "title": "“Mike McCarthy has completely proven Aaron Rodgers right”: Emmanuel Acho slams Steelers HC’s “fireable” blunder in 13-13 tie with Ravens - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxPQzBLbUFmQnQ1Zi1sYnRxVTJtX2RVbjhfNDBQQXR6ZU1ER3JRelBQNnJDLTdFUFRUejh2UDdBLThiTHUwZ245ZllJaVo1UmlaQTB1M1V5U253U3J5Y3BfaWtCU0RIS29OUTlVZmpPRGE2MXI4R3pXdnhaRW9XdUpxZXdrVVo0Uk5KdGY4cU1vVUpTVFhySlFDQm9oX1hSZ1dPZEp1d2UxQXQxckRDS0FlYmctLWpIb0FkUUg4VWFpTXpNUUZUS3ZPazV1RXNsV0dKNXFJX3JkQXJZRk9qeDBkVXMxc05JbVFDYUNYcA?oc=5",
+          "at": "2026-12-21T16:05:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing",
-          "url": "https://sports.yahoo.com/nfl/articles/los-angeles-chargers-news-justin-145926865.html",
-          "at": "2026-12-21T14:59:26.000Z"
+          "family": "espn",
+          "title": "Stephen A: 'Mike McCarthy should be fired the minute the season is over'",
+          "url": "https://www.espn.com/video/clip/_/id/50848749/mike-mccarthy-fired-minute-season-over",
+          "at": "2026-12-21T16:30:15.000Z"
         }
       ],
       "searchHints": [
-        "Justin Herbert press conference",
-        "Justin Herbert fired",
-        "Justin Herbert locker room"
-      ]
-    },
-    {
-      "id": "los-angeles-chargers|fired|2026-12-21",
-      "firedAt": "2026-12-21T15:10:59.593Z",
-      "update": false,
-      "entity": {
-        "name": "Los Angeles Chargers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "LAC",
-        "teamId": null
-      },
-      "event": "fired",
-      "headline": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing - Bolts From The Blue",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T14:59:26.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing - Bolts From The Blue",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQX2FYZ19Vc2w2QUxhWjJUV3N1Q05kS3k2OUF3OHdrNU52Sm92MXo0T1B0NUc0SGtpMFVLdkEtcG9LX2JORU1WN2FVaVBLdDViVTBJUEN2WmtuWk5JbFdBNUlEM0trYmdYSTlfaDZwTEMxdUlwc213dU5rTFlkU3psZGxJS1l4VU9EamdEbkdYblR2T2pXdXd5cENoQV9QRUZxcWdhOFFzOWlQSnBRc0ZPbHBEcTdtWkFTVC01TkcyQjlfZ1p3WW1iZjB2el9EbkxLbzQweHFKSHBTcDJzbUI5OQ?oc=5",
-          "at": "2026-12-21T14:59:26.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNWFpGRVJfWVh4clUtQmFENGVPYXA1WVBTREF6ZlY5NU1tYm9kRGJrWS1vc0ZVZUU1WXpnSmJ1bTQ5ZGcwQ1pYS2F5c0pyUzRNdFpraV91UTdLbmo1RnBlRDBsV0xISV8xeXJ1MnhnZkdDVWIxWG9XQ01QQTM3aXBCTkUwR1J5SmJnbDNCc0JB?oc=5",
-          "at": "2026-12-21T14:59:26.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Los Angeles Chargers news: Justin Herbert cool under pressure since McDaniel firing",
-          "url": "https://sports.yahoo.com/nfl/articles/los-angeles-chargers-news-justin-145926865.html",
-          "at": "2026-12-21T14:59:26.000Z"
-        }
-      ],
-      "searchHints": [
-        "Los Angeles Chargers press conference",
-        "Los Angeles Chargers fired",
-        "Los Angeles Chargers locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy fired",
+        "Mike McCarthy locker room"
       ]
     }
   ]
