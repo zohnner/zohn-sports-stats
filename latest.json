@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T13:51:02.351Z",
+  "ranAt": "2026-12-21T14:20:59.239Z",
   "dryRun": false,
-  "itemCount": 564,
+  "itemCount": 658,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,52 +175,105 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-21",
-      "firedAt": "2026-12-21T13:51:02.351Z",
+      "id": "kansas-city-chiefs|released|2026-12-21",
+      "firedAt": "2026-12-21T14:20:59.239Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Kansas City Chiefs",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "KC",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Celtics Receive Insider Update on Anthony Davis Trade After Pistons Game - Heavy.com",
+      "event": "released",
+      "headline": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T13:22:53.000Z",
+      "firstSeenAt": "2026-12-21T14:00:07.000Z",
       "score": 23,
-      "showUploads": [],
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
+          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Celtics Receive Insider Update on Anthony Davis Trade After Pistons Game - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE81eFhNU21EcF9uVUh5N2NoWV8tZmtySUFBMW1VcWV2eU1OeDlaaDF6X1R2aElHV1FtUVN6RkliRFR6V2ZDUnJvdzlvUXR3SWZRRnFFVGN6UmtWeHZvM0tXMDVXUnBJRTB6MHVwNTVOV0d6N3k3d2tJRW9PTVA?oc=5",
-          "at": "2026-12-21T13:22:53.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "2026-27 NBA Trade Candidates: Anthony Davis, Domantas Sabonis, Julius Randle, more",
-          "url": "https://sports.yahoo.com/nba/articles/2026-27-nba-trade-candidates-133238734.html",
-          "at": "2026-12-21T13:32:38.000Z"
+          "family": "shows",
+          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
+          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
+          "at": "2026-12-21T14:00:07.000Z"
         },
         {
           "family": "google_news",
-          "title": "2026-27 NBA Trade Candidates: Anthony Davis, Domantas Sabonis, Julius Randle, more - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPdTBwOVVpZ3A2bGRBNHRET3c5ZWhVVE9HUGN5SVNfU0x3VHdGZURkLUFQM0RBcUN0eWMzNUtvRjRpajdfOS1SMWRMcEVNVjZlYVlIUU9pQXM4QlN4b21XdlI0eGFvcmFzdUpZa1lTUzZIbjBPd1dlR2hDbWFfaXhEdFNwQkVrT0gxUUN1UHdabnhQTnRZQ1p3eHBIcHlRS1pKRHc0cjBlNGpteTFlMHhvZ1lzcw?oc=5",
-          "at": "2026-12-21T13:35:15.000Z"
+          "title": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOdk5RSHh6cGZEVWJLTmwxZ0FpTS1iN0lDdWpITGRpbXBOWWRfX2c3UlM3bFJXYnllNzNialNMLWFBOE1QOVZJTVAtUTFmR3dZcFp4RjY5ak5HR3ZucWtuX2ZFSHdoMk95N01aZjNnXzhjbGc2SHRJcUNUeXZpQ084SUtIY3dmc1hHRHJianIwNWpFc2xjWmpncEg0Qk1tR1RXTFpqUHZHaVJaOTRYaVlFQWdfa0pqZzNic1dZWmZRRmNhNEV2bDVPWkxBTDMtX0hORkQyUVFjNEw?oc=5",
+          "at": "2026-12-21T14:15:00.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs released",
+        "Kansas City Chiefs locker room"
+      ]
+    },
+    {
+      "id": "new-england-patriots|released|2026-12-21",
+      "firedAt": "2026-12-21T14:20:59.239Z",
+      "update": false,
+      "entity": {
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
+        "teamId": null
+      },
+      "event": "released",
+      "headline": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-21T14:00:07.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
+          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
+      "sources": [
+        {
+          "family": "shows",
+          "title": "Rich Eisen Previews the Big-Time Playoffs Stakes in Patriots vs Chiefs on Monday Night Football",
+          "url": "https://www.youtube.com/watch?v=fAinRvLnsT0",
+          "at": "2026-12-21T14:00:07.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Experts release Patriots vs. Chiefs prediction as DeVito, Mahomes top BetMGM player props for MNF - Syracuse.com",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOdk5RSHh6cGZEVWJLTmwxZ0FpTS1iN0lDdWpITGRpbXBOWWRfX2c3UlM3bFJXYnllNzNialNMLWFBOE1QOVZJTVAtUTFmR3dZcFp4RjY5ak5HR3ZucWtuX2ZFSHdoMk95N01aZjNnXzhjbGc2SHRJcUNUeXZpQ084SUtIY3dmc1hHRHJianIwNWpFc2xjWmpncEg0Qk1tR1RXTFpqUHZHaVJaOTRYaVlFQWdfa0pqZzNic1dZWmZRRmNhNEV2bDVPWkxBTDMtX0hORkQyUVFjNEw?oc=5",
+          "at": "2026-12-21T14:15:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "New England Patriots press conference",
+        "New England Patriots released",
+        "New England Patriots locker room"
       ]
     }
   ]
