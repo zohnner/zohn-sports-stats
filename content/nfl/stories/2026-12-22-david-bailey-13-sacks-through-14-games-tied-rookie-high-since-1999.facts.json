@@ -1,0 +1,190 @@
+{
+ "facts": [
+  {
+   "key": "bailey_sacks",
+   "value": 13,
+   "label": "David Bailey 2026 regular-season sacks, ESPN athlete statistics defensive.sacks (nflverse weekly rows sum to the same 13)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/athletes/4685248/statistics"
+  },
+  {
+   "key": "bailey_games",
+   "value": 13,
+   "label": "David Bailey 2026 games played, ESPN athlete statistics general.gamesPlayed",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/athletes/4685248/statistics"
+  },
+  {
+   "key": "nyj_games",
+   "value": 14,
+   "label": "Jets 2026 team games played, ESPN athlete statistics defensive.teamGamesPlayed",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/athletes/4685248/statistics"
+  },
+  {
+   "key": "bailey_missed",
+   "value": 1,
+   "label": "derived: Jets games Bailey missed, 14 team games minus 13 played (no nflverse row in Week 13)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/athletes/4685248/statistics"
+  },
+  {
+   "key": "bailey_pick",
+   "value": 2,
+   "label": "David Bailey draft pick number, 2026 draft round 1 (nflverse players draft_pick)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv"
+  },
+  {
+   "key": "nyj_sacks",
+   "value": 39,
+   "label": "Jets 2026 team sacks, ESPN team statistics defensive.sacks (nflverse sums to 39)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/teams/20/statistics"
+  },
+  {
+   "key": "nyj_w",
+   "value": 5,
+   "label": "Jets 2026 wins (record 5-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/teams/20"
+  },
+  {
+   "key": "nyj_l",
+   "value": 9,
+   "label": "Jets 2026 losses (record 5-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/teams/20"
+  },
+  {
+   "key": "first_season",
+   "value": 1999,
+   "label": "first season in nflverse stats_player_week files; Jevon Kearse's rookie season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_1999.csv"
+  },
+  {
+   "key": "smith_year",
+   "value": 2011,
+   "label": "Aldon Smith's rookie season (nflverse players rookie_season)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv"
+  },
+  {
+   "key": "smith_14",
+   "value": 13,
+   "label": "derived: Aldon Smith (SF) sacks through the 49ers' first 14 regular-season games of the 2011 season; method: sum def_sacks over his rows whose game_id is among the team's first 14 REG games in games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2011.csv"
+  },
+  {
+   "key": "kearse_14",
+   "value": 12.5,
+   "label": "derived: Jevon Kearse (TEN) sacks through the Titans' first 14 REG games, 1999, same method",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_1999.csv"
+  },
+  {
+   "key": "peppers_year",
+   "value": 2002,
+   "label": "Julius Peppers's and Dwight Freeney's rookie season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv"
+  },
+  {
+   "key": "peppers_14",
+   "value": 12,
+   "label": "derived: Julius Peppers (CAR) sacks through Carolina's first 14 REG games, 2002, same method; also Bradley Chubb (DEN, 2018) and Micah Parsons (DAL, 2021)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2002.csv"
+  },
+  {
+   "key": "chubb_year",
+   "value": 2018,
+   "label": "Bradley Chubb's rookie season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv"
+  },
+  {
+   "key": "parsons_year",
+   "value": 2021,
+   "label": "Micah Parsons's rookie season, the first 17-game regular season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "bailey_year",
+   "value": 2026,
+   "label": "David Bailey's rookie season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/players/players.csv"
+  },
+  {
+   "key": "kearse_full",
+   "value": 14.5,
+   "label": "derived: Jevon Kearse 1999 regular-season sacks, the most by any rookie in a season in nflverse stats_player_week 1999-2026 (rookies by players.csv rookie_season)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_1999.csv"
+  },
+  {
+   "key": "smith_full",
+   "value": 14,
+   "label": "derived: Aldon Smith 2011 regular-season sacks",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2011.csv"
+  },
+  {
+   "key": "parsons_full",
+   "value": 13,
+   "label": "derived: Micah Parsons 2021 and Dwight Freeney 2002 regular-season sacks (each 13)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv"
+  },
+  {
+   "key": "games_with_sack",
+   "value": 9,
+   "label": "derived: Bailey 2026 games with at least 0.5 sacks (Weeks 1, 2, 5, 7, 9, 11, 12, 14, 15)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "half",
+   "value": 0.5,
+   "label": "half sack (Bailey's Weeks 7 and 15)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "best_game",
+   "value": 3,
+   "label": "Bailey's most sacks in a game, Week 5 vs Cleveland",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "week_best",
+   "value": 5,
+   "label": "week of Bailey's 3-sack game vs Cleveland",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "multi_games",
+   "value": 4,
+   "label": "derived: Bailey 2026 games with 2 or more sacks (Weeks 5, 9, 11, 12)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "multi_thresh",
+   "value": 2,
+   "label": "threshold for a multi-sack game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "without_cle",
+   "value": 10,
+   "label": "derived: Bailey sacks excluding the Week 5 Cleveland game (13 - 3)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "without_cle_g",
+   "value": 12,
+   "label": "derived: Bailey games excluding the Week 5 Cleveland game (13 - 1)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "season16",
+   "value": 16,
+   "label": "regular-season games per team before 2021",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "season17",
+   "value": 17,
+   "label": "regular-season games per team since 2021",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nyj_left",
+   "value": 3,
+   "label": "derived: Jets regular-season games left, 17 minus 14 played",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/teams/20"
+  }
+ ]
+}
