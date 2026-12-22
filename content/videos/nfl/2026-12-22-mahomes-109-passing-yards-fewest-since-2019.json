@@ -1,0 +1,25 @@
+{
+  "story": "nfl/2026-12-22-mahomes-109-passing-yards-fewest-since-2019",
+  "team": "KC",
+  "teamName": "Kansas City Chiefs",
+  "name": "Patrick Mahomes",
+  "caption": "Patrick Mahomes threw for 109 yards in the Kansas City Chiefs' 23-20 loss to the New England Patriots, his fewest since 2019. Only 1 of his 161 career games came in lower. Tommy DeVito won it with a touchdown pass to Hunter Henry with 8 seconds left.",
+  "hashtags": ["#KansasCityChiefs", "#NewEnglandPatriots", "#PatrickMahomes", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Patrick Mahomes just had his *lowest* passing night in years." },
+    { "type": "stat", "kicker": "Mahomes vs New England", "value": "109", "label": "passing yards, his fewest since 2019" },
+    {
+      "type": "winprob",
+      "event": "401873139",
+      "away": "NE",
+      "home": "KC",
+      "final": "23-20",
+      "title": "How Monday night swung in Kansas City",
+      "moments": [
+        { "play": "4018731394250", "when": "Q4 0:52", "team": "NE", "from": 9, "to": 31, "label": "Douglas 14-yd catch" },
+        { "play": "4018731394332", "when": "Q4 0:23", "team": "NE", "from": 34, "to": 55, "label": "Hollins pitch to Stevenson" },
+        { "play": "4018731394374", "when": "Q4 0:08", "team": "NE", "from": 36, "to": 99, "label": "Henry 9-yd TD" }
+      ]
+    }
+  ]
+}
