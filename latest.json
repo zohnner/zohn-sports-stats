@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-22T15:40:58.580Z",
+  "ranAt": "2026-12-22T16:00:59.179Z",
   "dryRun": false,
-  "itemCount": 624,
+  "itemCount": 600,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -175,8 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|remarks|2026-12-22",
-      "firedAt": "2026-12-22T15:40:58.580Z",
+      "id": "minnesota-vikings|trade|2026-12-22",
+      "firedAt": "2026-12-22T16:00:59.179Z",
+      "update": false,
+      "entity": {
+        "name": "Minnesota Vikings",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "MIN",
+        "teamId": null
+      },
+      "event": "trade",
+      "headline": "darius slayton",
+      "sourceFamilies": [
+        "espn",
+        "google_news",
+        "trends"
+      ],
+      "sourceCount": 3,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-22T15:40:00.000Z",
+      "score": 36,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "trends",
+          "title": "darius slayton",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-vikings-to-sign-darius-slayton",
+          "at": "2026-12-22T15:40:00.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Source: Vikings, still seeking dependable No. 3 WR, reach deal with Slayton",
+          "url": "https://www.espn.com/nfl/story/_/id/50858521/vikings-reach-deal-wr-darius-slayton",
+          "at": "2026-12-22T15:40:09.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Vikings GM Nolan Teasley makes an intriguing signing with one player’s future uncertain - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQX2dZUzlBSDZnTmZlT1B2N0JscW5pZTZhdm16d0hTdXRJNmx2R2Z1TGludk80QWhnVFFzZVRhRmRodU96WEt4NVJfamFocGotdlF2OFpMcDZIQTZ0eTV2RWtKZ0F2Q0h2QnVzNWtoeDhadlpGT2tqZXJFakZFcjM3NVQtMzZRQVZUVm90MHl6ZE02aHp5U2xqbFZHczUyS3ZFaWxXYzFoM3JiR0FTTTVVZkpfY2VEY0s3N1M2OC1oekVQLWtDankyVXFCNjBscDJuV3FZ?oc=5",
+          "at": "2026-12-22T15:56:41.000Z"
+        }
+      ],
+      "searchHints": [
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings trade",
+        "Minnesota Vikings locker room"
+      ]
+    },
+    {
+      "id": "new-england-patriots|injury|2026-12-22",
+      "firedAt": "2026-12-22T16:00:59.179Z",
       "update": false,
       "entity": {
         "name": "New England Patriots",
@@ -185,17 +235,18 @@
         "team": "NE",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Former Patriots Tight End Calls Out Bill Belichick For Cutting Him On Christmas Day - BroBible",
+      "event": "injury",
+      "headline": "Patriots injury analysis: Backfield suffers another loss vs. Chiefs",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "shows",
+        "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 5,
+      "sourceCount": 3,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T15:21:17.000Z",
-      "score": 26,
+      "firstSeenAt": "2026-12-22T15:34:43.000Z",
+      "score": 34,
       "showUploads": [
         {
           "show": "The Dan Patrick Show",
@@ -208,24 +259,6 @@
       "sources": [
         {
           "family": "google_news",
-          "title": "Former Patriots Tight End Calls Out Bill Belichick For Cutting Him On Christmas Day - BroBible",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSUJxWEY3TFRhRVVTMC1MYjRxY0FBVTV5bFFUdV9jbUI1TlBiNDk2VldjWXA3NlRGRDFPZjhKamsxbHlFRWw1aml0N2pkdFB3UnNtblVFS01KY1ExLWMtbHZkZVBCaTZLOEl2VkxWdUVaU3RJdFU1TkpMREg3UmItZU9uNUU3V1lnV25ObE51eDBoZ3VadmFoOTFyOHhadG42ajZjWUVMQTR2OE43V0x4Sng5RQ?oc=5",
-          "at": "2026-12-22T15:21:17.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "“Force feeding his BFF with famous wife”: NFL fans react as Patrick Mahomes reveals what went wrong on crucial 4th&1 play vs. Patriots - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPVFlXQ1c3OUh4R3UzeVlBU1VCeTVjOWtQdEY4VmxLMFhHckVOWXRrMUxUd1ZUZDZselkyWkM0cVE0aGk1TkdfOE9EUG5nUzh6RW1JSVBVSnZsaGxBUTlJeUJ1X3B2SUdyVDRKWG1hVDgzb3haVzRDS3E0clJoMTBTb3I4M2ZuVi13SXdYa3ZxYWxKWk5fdVY0U1g0aGhmbTRkR0RRMkhoYnFTZFdWWFhZWGpDSEZqcGhTbHM0YjRHMDhmeExGNmhwdVdTWDNUMWZjblZiSVlaNkx6RWxTT0hsNw?oc=5",
-          "at": "2026-12-22T15:22:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Andy Reid Delivers Devastating Injury Update on Chiefs Starter After Patriots Game - EssentiallySports",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOM2Z2S1pkaXhvUmhxbjdtVGJtanJYdkhDUjlnYWRjakVyeGVadXJVdV9TXzBlX3I2VnRQbW1MaHNZY0NNaUZSdV92OTVZdmY2Rk5hR0JMZkhBYXg5S3lRcWE1Z05yZEh0WVlUUHNvOUs5LVFNTFNPalJzUXhtNE1Ta1Y2T0tRenhpVV8ySEhSNjVheU5Oc2RCS3VhSXlXRllOSEJ6RFh6TDlMNnhLV2V6VmtmU2tIN0NTX2gxZVVGQ25EdXl1VXAzcUhIeV83MmJMb29Hbnd0S0J3WG0yd2IxbEVQR2FmTW8?oc=5",
-          "at": "2026-12-22T15:30:00.000Z"
-        },
-        {
-          "family": "google_news",
           "title": "Kevin Harlan, ManningCast react to stunning Patriots win over Chiefs - Awful Announcing",
           "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOGU4NE1idXZqcjhYZzFqYkFDNUdXNklxVFU4SUhPSXRDdXg3RXF4YTRkM01NbUt3djVRUWdMc1hGYzFjT3VRV3pPUkxTNVdWSkg3YkN1WHVwNnJlZHpYWVRLQVJKX3ZSamY0Qlc3d3BHMG9qTUFzeWh6VUc1WVNCd0QzTEFVcnBFd1lxZFExejh2ODBzS2hXZXJnTVljOXlWYkdfVF91OA?oc=5",
           "at": "2026-12-22T15:34:43.000Z"
@@ -235,61 +268,18 @@
           "title": "Tommy DeVito Throws The Game-Winning Touchdown To Hunter Henry",
           "url": "https://www.youtube.com/watch?v=dmx0PZOFyQQ",
           "at": "2026-12-22T15:35:45.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patriots injury analysis: Backfield suffers another loss vs. Chiefs",
+          "url": "https://sports.yahoo.com/nfl/articles/patriots-injury-analysis-backfield-suffers-153625579.html",
+          "at": "2026-12-22T15:36:25.000Z"
         }
       ],
       "searchHints": [
         "New England Patriots press conference",
-        "New England Patriots remarks",
+        "New England Patriots injury",
         "New England Patriots locker room"
-      ]
-    },
-    {
-      "id": "kansas-city-chiefs|remarks|2026-12-22",
-      "firedAt": "2026-12-22T15:40:58.580Z",
-      "update": false,
-      "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "KC",
-        "teamId": null
-      },
-      "event": "remarks",
-      "headline": "Chris Jones: Super Bowl 'farfetched' for Chiefs after another close loss",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T15:17:28.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "espn",
-          "title": "Chris Jones: Super Bowl 'farfetched' for Chiefs after another close loss",
-          "url": "https://www.espn.com/nfl/story/_/id/50858296/super-bowl-farfetched-chiefs-vet-says-loss-pats",
-          "at": "2026-12-22T15:17:28.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Andy Reid Delivers Devastating Injury Update on Chiefs Starter After Patriots Game - EssentiallySports",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOM2Z2S1pkaXhvUmhxbjdtVGJtanJYdkhDUjlnYWRjakVyeGVadXJVdV9TXzBlX3I2VnRQbW1MaHNZY0NNaUZSdV92OTVZdmY2Rk5hR0JMZkhBYXg5S3lRcWE1Z05yZEh0WVlUUHNvOUs5LVFNTFNPalJzUXhtNE1Ta1Y2T0tRenhpVV8ySEhSNjVheU5Oc2RCS3VhSXlXRllOSEJ6RFh6TDlMNnhLV2V6VmtmU2tIN0NTX2gxZVVGQ25EdXl1VXAzcUhIeV83MmJMb29Hbnd0S0J3WG0yd2IxbEVQR2FmTW8?oc=5",
-          "at": "2026-12-22T15:30:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Kevin Harlan, ManningCast react to stunning Patriots win over Chiefs - Awful Announcing",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOGU4NE1idXZqcjhYZzFqYkFDNUdXNklxVFU4SUhPSXRDdXg3RXF4YTRkM01NbUt3djVRUWdMc1hGYzFjT3VRV3pPUkxTNVdWSkg3YkN1WHVwNnJlZHpYWVRLQVJKX3ZSamY0Qlc3d3BHMG9qTUFzeWh6VUc1WVNCd0QzTEFVcnBFd1lxZFExejh2ODBzS2hXZXJnTVljOXlWYkdfVF91OA?oc=5",
-          "at": "2026-12-22T15:34:43.000Z"
-        }
-      ],
-      "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs remarks",
-        "Kansas City Chiefs locker room"
       ]
     }
   ]
