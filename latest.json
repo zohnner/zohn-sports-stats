@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T15:21:00.659Z",
+  "ranAt": "2026-12-22T15:40:58.580Z",
   "dryRun": false,
-  "itemCount": 620,
+  "itemCount": 624,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,77 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|injury|2026-12-22",
-      "firedAt": "2026-12-22T15:21:00.659Z",
+      "id": "new-england-patriots|remarks|2026-12-22",
+      "firedAt": "2026-12-22T15:40:58.580Z",
+      "update": false,
+      "entity": {
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Former Patriots Tight End Calls Out Bill Belichick For Cutting Him On Christmas Day - BroBible",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 5,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-22T15:21:17.000Z",
+      "score": 26,
+      "showUploads": [
+        {
+          "show": "The Dan Patrick Show",
+          "title": "Tommy DeVito Throws The Game-Winning Touchdown To Hunter Henry",
+          "url": "https://www.youtube.com/watch?v=dmx0PZOFyQQ",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Former Patriots Tight End Calls Out Bill Belichick For Cutting Him On Christmas Day - BroBible",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNSUJxWEY3TFRhRVVTMC1MYjRxY0FBVTV5bFFUdV9jbUI1TlBiNDk2VldjWXA3NlRGRDFPZjhKamsxbHlFRWw1aml0N2pkdFB3UnNtblVFS01KY1ExLWMtbHZkZVBCaTZLOEl2VkxWdUVaU3RJdFU1TkpMREg3UmItZU9uNUU3V1lnV25ObE51eDBoZ3VadmFoOTFyOHhadG42ajZjWUVMQTR2OE43V0x4Sng5RQ?oc=5",
+          "at": "2026-12-22T15:21:17.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "“Force feeding his BFF with famous wife”: NFL fans react as Patrick Mahomes reveals what went wrong on crucial 4th&1 play vs. Patriots - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxPVFlXQ1c3OUh4R3UzeVlBU1VCeTVjOWtQdEY4VmxLMFhHckVOWXRrMUxUd1ZUZDZselkyWkM0cVE0aGk1TkdfOE9EUG5nUzh6RW1JSVBVSnZsaGxBUTlJeUJ1X3B2SUdyVDRKWG1hVDgzb3haVzRDS3E0clJoMTBTb3I4M2ZuVi13SXdYa3ZxYWxKWk5fdVY0U1g0aGhmbTRkR0RRMkhoYnFTZFdWWFhZWGpDSEZqcGhTbHM0YjRHMDhmeExGNmhwdVdTWDNUMWZjblZiSVlaNkx6RWxTT0hsNw?oc=5",
+          "at": "2026-12-22T15:22:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Andy Reid Delivers Devastating Injury Update on Chiefs Starter After Patriots Game - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOM2Z2S1pkaXhvUmhxbjdtVGJtanJYdkhDUjlnYWRjakVyeGVadXJVdV9TXzBlX3I2VnRQbW1MaHNZY0NNaUZSdV92OTVZdmY2Rk5hR0JMZkhBYXg5S3lRcWE1Z05yZEh0WVlUUHNvOUs5LVFNTFNPalJzUXhtNE1Ta1Y2T0tRenhpVV8ySEhSNjVheU5Oc2RCS3VhSXlXRllOSEJ6RFh6TDlMNnhLV2V6VmtmU2tIN0NTX2gxZVVGQ25EdXl1VXAzcUhIeV83MmJMb29Hbnd0S0J3WG0yd2IxbEVQR2FmTW8?oc=5",
+          "at": "2026-12-22T15:30:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Kevin Harlan, ManningCast react to stunning Patriots win over Chiefs - Awful Announcing",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOGU4NE1idXZqcjhYZzFqYkFDNUdXNklxVFU4SUhPSXRDdXg3RXF4YTRkM01NbUt3djVRUWdMc1hGYzFjT3VRV3pPUkxTNVdWSkg3YkN1WHVwNnJlZHpYWVRLQVJKX3ZSamY0Qlc3d3BHMG9qTUFzeWh6VUc1WVNCd0QzTEFVcnBFd1lxZFExejh2ODBzS2hXZXJnTVljOXlWYkdfVF91OA?oc=5",
+          "at": "2026-12-22T15:34:43.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Tommy DeVito Throws The Game-Winning Touchdown To Hunter Henry",
+          "url": "https://www.youtube.com/watch?v=dmx0PZOFyQQ",
+          "at": "2026-12-22T15:35:45.000Z"
+        }
+      ],
+      "searchHints": [
+        "New England Patriots press conference",
+        "New England Patriots remarks",
+        "New England Patriots locker room"
+      ]
+    },
+    {
+      "id": "kansas-city-chiefs|remarks|2026-12-22",
+      "firedAt": "2026-12-22T15:40:58.580Z",
       "update": false,
       "entity": {
         "name": "Kansas City Chiefs",
@@ -185,35 +254,41 @@
         "team": "KC",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "“Guarantee We Get a Report”: Chad Johnson Makes Patrick Mahomes’ Injury Admission as Shannon Sharpe Calls it “Excuses” After Chiefs’ Loss - AOL.com",
+      "event": "remarks",
+      "headline": "Chris Jones: Super Bowl 'farfetched' for Chiefs after another close loss",
       "sourceFamilies": [
         "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T15:01:31.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-22T15:17:28.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "“Guarantee We Get a Report”: Chad Johnson Makes Patrick Mahomes’ Injury Admission as Shannon Sharpe Calls it “Excuses” After Chiefs’ Loss - AOL.com",
-          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNNGFJOFR3WEpjN294dEVJSU9maVRXWVR5VlZpU3ZnU1pENXZ2SzFJZ25NZDB4RW4zbzl2b0RJNEVpQzRIZXk4VjI3bTZYSHlNUUloWmFZR2lCTUtGLXNYVG00NXVIZVR0UE9laW5pR2hFT2VtWmxWaFE5SzBDUVpZN0Iyd3VaQQ?oc=5",
-          "at": "2026-12-22T15:01:31.000Z"
-        },
         {
           "family": "espn",
           "title": "Chris Jones: Super Bowl 'farfetched' for Chiefs after another close loss",
           "url": "https://www.espn.com/nfl/story/_/id/50858296/super-bowl-farfetched-chiefs-vet-says-loss-pats",
           "at": "2026-12-22T15:17:28.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Andy Reid Delivers Devastating Injury Update on Chiefs Starter After Patriots Game - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOM2Z2S1pkaXhvUmhxbjdtVGJtanJYdkhDUjlnYWRjakVyeGVadXJVdV9TXzBlX3I2VnRQbW1MaHNZY0NNaUZSdV92OTVZdmY2Rk5hR0JMZkhBYXg5S3lRcWE1Z05yZEh0WVlUUHNvOUs5LVFNTFNPalJzUXhtNE1Ta1Y2T0tRenhpVV8ySEhSNjVheU5Oc2RCS3VhSXlXRllOSEJ6RFh6TDlMNnhLV2V6VmtmU2tIN0NTX2gxZVVGQ25EdXl1VXAzcUhIeV83MmJMb29Hbnd0S0J3WG0yd2IxbEVQR2FmTW8?oc=5",
+          "at": "2026-12-22T15:30:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Kevin Harlan, ManningCast react to stunning Patriots win over Chiefs - Awful Announcing",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPOGU4NE1idXZqcjhYZzFqYkFDNUdXNklxVFU4SUhPSXRDdXg3RXF4YTRkM01NbUt3djVRUWdMc1hGYzFjT3VRV3pPUkxTNVdWSkg3YkN1WHVwNnJlZHpYWVRLQVJKX3ZSamY0Qlc3d3BHMG9qTUFzeWh6VUc1WVNCd0QzTEFVcnBFd1lxZFExejh2ODBzS2hXZXJnTVljOXlWYkdfVF91OA?oc=5",
+          "at": "2026-12-22T15:34:43.000Z"
         }
       ],
       "searchHints": [
         "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
+        "Kansas City Chiefs remarks",
         "Kansas City Chiefs locker room"
       ]
     }
