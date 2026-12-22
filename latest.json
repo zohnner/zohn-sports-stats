@@ -1,20 +1,20 @@
 {
-  "ranAt": "2026-12-22T06:01:01.459Z",
+  "ranAt": "2026-12-22T12:10:58.900Z",
   "dryRun": false,
-  "itemCount": 523,
+  "itemCount": 576,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -151,42 +151,42 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "caleb-williams|fired|2026-12-22",
-      "firedAt": "2026-12-22T06:01:01.459Z",
+      "id": "mike-mccarthy|signed|2026-12-22",
+      "firedAt": "2026-12-22T12:10:58.900Z",
       "update": false,
       "entity": {
-        "name": "Caleb Williams",
-        "kind": "qb",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Chicago Bears sign C.J. Gardner-Johnson and Caleb Williams is fired up! - Windy City Gridiron",
+      "event": "signed",
+      "headline": "Mike McCarthy’s lucrative contract could make coaching change difficult for Steelers - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T05:37:00.000Z",
+      "firstSeenAt": "2026-12-22T12:00:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Chicago Bears sign C.J. Gardner-Johnson and Caleb Williams is fired up! - Windy City Gridiron",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVTg4bWRiem5FZV9VUFUta0Z3VFBkZE84QzJMdmI5VGVobXJYQzNvTVlFbnFKMTdVY2xPUXYzRjhJdU1lR1lqekpMZGpKMWhoMnNoblkzOHppWmFkNVphSzRwWmJzRXpOanNhOEZlMzdiZ1AzUmFJaVlZeUtZNHZiRGN4Q3M2aFk5RGRvNWZDYndXU3NoM3E4TFM2R0JtV0JJSjk0cHpZSkNKVk9jN2oxUkdRVTdJZnZmT0t3dTF2Szcwdw?oc=5",
-          "at": "2026-12-22T05:37:00.000Z"
+          "title": "Mike McCarthy’s lucrative contract could make coaching change difficult for Steelers - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQ29TVC05MlJSd29BOF9MX3dmYU5xQVdPVDViU1dpVmx5UWhEUEY3OGZqdUhXaU9CaGhOSXZaSVNwUlc0UXpfTGk2UXRQNzZTZVB5X25LWGNsaFlCR3BORGswX3l6ZWE1N2lOSFAyVzM0ekliZEdQWEZ6RElzc0NlLU8xcGJnc2tqaDM4WUR2ZDZfZjVjSmc?oc=5",
+          "at": "2026-12-22T12:00:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Chicago Bears sign C.J. Gardner-Johnson and Caleb Williams is fired up!",
-          "url": "https://sports.yahoo.com/nfl/articles/chicago-bears-sign-c-j-053718712.html",
-          "at": "2026-12-22T05:37:18.000Z"
+          "title": "Mike McCarthy’s lucrative contract could make coaching change difficult for Steelers",
+          "url": "https://sports.yahoo.com/nfl/articles/mike-mccarthy-lucrative-contract-could-120000267.html",
+          "at": "2026-12-22T12:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams fired",
-        "Caleb Williams locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy signed",
+        "Mike McCarthy locker room"
       ]
     }
   ]
