@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T16:51:01.678Z",
+  "ranAt": "2026-12-22T17:20:57.364Z",
   "dryRun": false,
-  "itemCount": 683,
+  "itemCount": 725,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|remarks|2026-12-22",
-      "firedAt": "2026-12-22T16:51:01.678Z",
+      "id": "shedeur-sanders|injury|2026-12-22",
+      "firedAt": "2026-12-22T17:20:57.364Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
+        "name": "Shedeur Sanders",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
       },
-      "event": "remarks",
-      "headline": "What BYU coach Kalani Sitake said about Georgia football",
+      "event": "injury",
+      "headline": "Mary Kay Cabot on Shedeur Sanders, Harold Fannin Jr., Browns injury updates & CLE's playoff hopes - WKYC",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T16:32:24.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-22T16:52:00.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Rich Eisen on the Giants’ Improving Chances to Win the NFC East This Season",
+          "url": "https://www.youtube.com/watch?v=UPNXPhjQPas",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "What BYU coach Kalani Sitake said about Georgia football",
-          "url": "https://sports.yahoo.com/college-football/articles/byu-coach-kalani-sitake-said-163224345.html",
-          "at": "2026-12-22T16:32:24.000Z"
+          "family": "google_news",
+          "title": "Mary Kay Cabot on Shedeur Sanders, Harold Fannin Jr., Browns injury updates & CLE's playoff hopes - WKYC",
+          "url": "https://news.google.com/rss/articles/CBMiwAJBVV95cUxObXdITzBDa1V6ZkMtQmhjazBIb3VGOHlORWlaT1p3Q25qeDN0Snc3NWg2UmQwT29rTU9Jc3FzbUxCVG4wd1Q1QkFfTWVWU1RDVlQyYU9WdVZGYjFCVmZwLUZ6Rlc1LWx4aENtVW1nT1F0eE1NVWp0SDFiUVVSdEFZdHFRWF9ubVRncVh2RXdfWm9qZ3UyQUIyaDhYQ0pIM1VnS0RVLUEzdVlnbFk3aWdvSlNKOTNhT2tRMEhHRzBHSk0zR3JpUGlwQmZOVGJHd2d2X2djZE1XVnZCcFFLSkJjRWtobkZ1d09zNnZIS0tlS2xTcC00OGZ5Um5EanlWMEo1YktGSlRNMGdJR1FMSzNONG9PVEpJVmJ4amp5WEZWZU56WlgxTmRVc19ZaElRaVI5OWNsc3JaYjRRcm1rSVJLVw?oc=5",
+          "at": "2026-12-22T16:52:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Georgia Football Kirby Smart Makes Eye-Opening Statement About BYU Cougars And The Big 12 Conference - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPbUEwcGFxTlhGNTgtU0Z2NXYwOXJFbTk1YU1tenZuRkJYQVY2UTlaRUdXSkxEdXg3MW9OY3ItNkpqcUcwQmgwZzFjSndMWEFnU3hGX0pKOWU4RkZlLVZzQUdLTnFZRm5tcEh1eWE3RlpNNXRIall3R2lWZmM3Uk9aNWRSbHJzWEZ6SFBEVkZjSGZpVjNzb3lNQlhTQUwwMV9qbW5ZVjlhUkNSZHd5RTFWZmVFcXdOdE5talRWdFlwU1ZkTmNfZ3E2VUR3LTNBWE05dnRWYV9ZSHA0UnJMSlFCdWZsd3JRMm1reEllbGh3?oc=5",
-          "at": "2026-12-22T16:41:40.000Z"
+          "family": "shows",
+          "title": "Rich Eisen on the Giants’ Improving Chances to Win the NFC East This Season",
+          "url": "https://www.youtube.com/watch?v=UPNXPhjQPas",
+          "at": "2026-12-22T17:00:24.000Z"
         }
       ],
       "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart remarks",
-        "Kirby Smart locker room"
+        "Shedeur Sanders press conference",
+        "Shedeur Sanders injury",
+        "Shedeur Sanders locker room"
       ]
     }
   ]
