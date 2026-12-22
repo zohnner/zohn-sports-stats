@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T00:50:59.183Z",
+  "ranAt": "2026-12-22T01:20:58.802Z",
   "dryRun": false,
-  "itemCount": 617,
+  "itemCount": 618,
   "watching": 65,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -175,101 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|trade|2026-12-21",
-      "firedAt": "2026-12-22T00:50:59.183Z",
+      "id": "karl-anthony-towns|trade|2026-12-21",
+      "firedAt": "2026-12-22T01:20:58.802Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "KC",
+        "name": "Karl-Anthony Towns",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "trade",
-      "headline": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
+      "headline": "Knicks Projected to Land $29M Young Star PF in Major Karl-Anthony Towns Trade to East Rival - Heavy.com",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T00:30:48.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-22T00:54:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Patriots vs. Chiefs Injury Report: Final Inactive Players List for Week 15 Game - NESN",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdGpFaXFoeXQzY0tzbENCYXFXZ2szSUNWd052dWY0TWlRUGFpSThqbERZbkpIcmlGVE9oeFluQjNERXNKUEx2a0cyUFNWMWdwcUVVU0hnSGNCbklnS3NKd1dhb3dmM1I0WEdOZHo2YmVlYko1WF90VmxwTkF0bThGdjN6dEx6T0luS21VUUl6dE1NQjBtUE5uTk9zeUlNdi1Qd01nc0s5cnpOVjctXzZBWWFkbDhMOHN3R2h6ejhEM2lpOTZtTWs3UjZjOEF0Nmp1?oc=5",
-          "at": "2026-12-22T00:30:48.000Z"
+          "title": "Knicks Projected to Land $29M Young Star PF in Major Karl-Anthony Towns Trade to East Rival - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNdGxHZDNjWS1hREtUREV1UVRHSDhUdEN3akhFMEJtQk5kUFFnbHRWdXptMjM0TDYwSHc0MzQ1WEZwbFhLQkJOOXEzQlJDSWVjbUNiOGpGVmQ0eEFIdjBUc3VyR19yQ0tkT2NfZTdUTldFNFpCZzI0WW1vUEF4Y3Y3dFoxY1Y?oc=5",
+          "at": "2026-12-22T00:54:00.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-patriots-vs-chiefs-monday-night-football-in-nfl-week-15/",
-          "at": "2026-12-22T00:36:11.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Patriots vs. Chiefs NFL Week 15 Monday Night Football",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-for-patriots-vs-chiefs-nfl-week-15-monday-night-football/",
-          "at": "2026-12-22T00:43:59.000Z"
+          "family": "trends",
+          "title": "karl anthony towns",
+          "url": "https://sports.yahoo.com/nba/articles/knicks-karl-anthony-towns-teams-183509275.html",
+          "at": "2026-12-22T01:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs trade",
-        "Kansas City Chiefs locker room"
-      ]
-    },
-    {
-      "id": "new-england-patriots|trade|2026-12-21",
-      "firedAt": "2026-12-22T00:50:59.183Z",
-      "update": false,
-      "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NE",
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T00:30:48.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Patriots vs. Chiefs Injury Report: Final Inactive Players List for Week 15 Game - NESN",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdGpFaXFoeXQzY0tzbENCYXFXZ2szSUNWd052dWY0TWlRUGFpSThqbERZbkpIcmlGVE9oeFluQjNERXNKUEx2a0cyUFNWMWdwcUVVU0hnSGNCbklnS3NKd1dhb3dmM1I0WEdOZHo2YmVlYko1WF90VmxwTkF0bThGdjN6dEx6T0luS21VUUl6dE1NQjBtUE5uTk9zeUlNdi1Qd01nc0s5cnpOVjctXzZBWWFkbDhMOHN3R2h6ejhEM2lpOTZtTWs3UjZjOEF0Nmp1?oc=5",
-          "at": "2026-12-22T00:30:48.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-patriots-vs-chiefs-monday-night-football-in-nfl-week-15/",
-          "at": "2026-12-22T00:36:11.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Patriots vs. Chiefs NFL Week 15 Monday Night Football",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-for-patriots-vs-chiefs-nfl-week-15-monday-night-football/",
-          "at": "2026-12-22T00:43:59.000Z"
-        }
-      ],
-      "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots trade",
-        "New England Patriots locker room"
+        "Karl-Anthony Towns press conference",
+        "Karl-Anthony Towns trade",
+        "Karl-Anthony Towns locker room"
       ]
     }
   ]
