@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-21T22:21:02.407Z",
+  "ranAt": "2026-12-22T00:11:03.014Z",
   "dryRun": false,
-  "itemCount": 672,
+  "itemCount": 654,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,84 +175,66 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|injury|2026-12-21",
-      "firedAt": "2026-12-21T22:21:02.407Z",
+      "id": "kansas-city-chiefs|injury|2026-12-21",
+      "firedAt": "2026-12-22T00:11:03.014Z",
       "update": true,
       "entity": {
-        "name": "New England Patriots",
+        "name": "Kansas City Chiefs",
         "kind": "team",
         "sport": "nfl",
-        "team": "NE",
+        "team": "KC",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Chiefs make official IR decision for L’Jarius Sneed right before MNF clash with Patriots - ClutchPoints",
+      "headline": "Patriots Week 15 Inactives vs. Chiefs: TreVeyon Henderson Doesn't Return from IR - Sports Illustrated",
       "sourceFamilies": [
         "cbs",
-        "espn",
         "google_news",
+        "trends",
         "yahoo"
       ],
       "sourceCount": 4,
-      "mentionCount": 8,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T21:52:54.000Z",
-      "score": 43,
+      "firstSeenAt": "2026-12-21T23:45:10.000Z",
+      "score": 48,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Chiefs make official IR decision for L’Jarius Sneed right before MNF clash with Patriots - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxOU0F5UWp2Y09EYUN3dmNCb3U1ZFRvRlBtLXMwSGk1LTZKWUxNN0tyV2hDcUlnX1pfcUppTlZmdjFBZ0VkOUIwZWFXRVRnYkxiMXRpSXZpVWo5NzBteTdoVGNIeFdsckxTY0ZOaVFMa2g0UVdTcmFPckNkMmpaLVludVdQR2lBaUlURzhTNmV4T05pMlJYTDdHWDZVWnM0YVUzNDlDZFBlT0MtR2I1MzU0SDZ1Y0M4cVJ2aTRHVVlVUkpIUUVCdm1NQS15V09YTDFWMGdUd0gyNDdmd2s?oc=5",
-          "at": "2026-12-21T21:52:54.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Patriots place 1st-round pick OT Caleb Lomu (knee) on injured reserve",
-          "url": "https://www.espn.com/nfl/story/_/id/50851497/patriots-place-1st-round-pick-caleb-lomu-injured-reserve",
-          "at": "2026-12-21T21:53:50.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Patriots place first-round rookie OT Caleb Lomu on IR",
-          "url": "https://sports.yahoo.com/nfl/articles/patriots-place-first-round-rookie-215734302.html",
-          "at": "2026-12-21T21:57:34.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "What placing Caleb Lomu on injured reserve means for the Patriots",
-          "url": "https://sports.yahoo.com/nfl/articles/placing-caleb-lomu-injured-means-220039365.html",
-          "at": "2026-12-21T22:00:39.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots Place Standout Rookie On Season-Ending Injured Reserve Prior to MNF - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNR2ZCaUh5ZGYzZ1ZiSm9veURYVWJ3V1hCVHRmcjhZVGFOT2laQXVNSjZGc254N2dUREQySmlOYUl1UzR2RTc0UVBEYUpGbFZOMTBnOU5OZ2FfSjA4QTVSdG9zYTUwNVR3YXBRUEt6d0tDbUpkZUo2azNuWHJvVTVSZmUtalpRNmlCc3F5RFRCc1R5UHVieUZlRmdFSzBDWkVvT01rUHZuN3NDVDd5NVFwMjhSYUppU3Q5bEpz?oc=5",
-          "at": "2026-12-21T22:02:25.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots place rookie OT Lomu on injured reserve with knee injury - TSN",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQNUJfSEFQTXEyTE0yVXVCeENfRXNId1o4MURyV2RKVHNpTXFJM3VEMUw4MmxWdl9kOC1tdERtZXFFZVl2NGNOc1NIUTFJRVpYQjRjd1N3VUpxRnFEZ2xoUDhDUS1OUGhXdHphaEtOeVUyMDhISXlfdm5UX2dKMENRT1FoazZYaDRTXzF1MnVmc2RzU3RlMTZEUkpwMmkxdw?oc=5",
-          "at": "2026-12-21T22:06:26.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Final Injury Report for Patriots-Chiefs: Will Patrick Mahomes, Tommy DeVito Play? - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxObVVVNkg5RWpUQmhES1pXaEhvZlNiM3F1Z2xQeXFIS2RJakhqMko1NGtSbmFSc3p1X0QwdDhpcGQzbGxBOEkwUHU3dEZxbEV3WUdJVWFyY2ZIdEN0S0hfRXFDOWZaMndzSVJMNUJaWllHQVhGZUVNeXdFSE9Wb0VWUnAxbmVjTW53V2RYRXBDeFdEa2paWm5TMWJLWDBuR3VHZ1kwOU5nOXVmQnBjRFBsSXg4QjV0OWxBU3NKZ0lZUHp4cVN1LUVlUnJOSzU0NW04Unc?oc=5",
-          "at": "2026-12-21T22:09:26.000Z"
-        },
-        {
           "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-patriots-vs-chiefs-monday-night-football-nfl-week-15/",
-          "at": "2026-12-21T22:12:57.000Z"
+          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Patriots vs. Chiefs NFL Week 15 Monday Night Football",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-patriots-vs-chiefs-nfl-week-15-monday-night-football/",
+          "at": "2026-12-21T23:45:10.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "jason kelce",
+          "url": "https://www.kmbc.com/article/jason-kelce-santa-claus-arrowhead-stadium-chiefs-patriots/74764455",
+          "at": "2026-12-21T23:50:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots Week 15 Inactives vs. Chiefs: TreVeyon Henderson Doesn't Return from IR - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcUNVdTV0WVM3Tlh0YjNuWDJzc0lCVENkdVJjdjQ3NVFpdkEwcmdCSFhjU2V4RGJZUTVmd3k2Q1lUblNJMDZTN0NPUUl3SzVCbnh5VG5aUjZBVXdrTFdFZGQwcTI4UjdTX05NMGNOVGs4Z3NKa0xJUTNteXpDajlBaHlZbTd3Q0I2QkVlTG1CZGtUMzEwUVo5TDBJVWhRc1E4TzJyc0ZwRlY0WWVudzV4anBfYzZTQQ?oc=5",
+          "at": "2026-12-21T23:50:38.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Monday Night Football: Patriots QB Tommy DeVito, WR DeMario Douglas officially active vs. Chiefs",
+          "url": "https://sports.yahoo.com/nfl/articles/monday-night-football-patriots-qb-235857971.html",
+          "at": "2026-12-21T23:58:57.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Chiefs-Patriots Inactives: Tackle Jaylon Moore will not play",
+          "url": "https://sports.yahoo.com/nfl/articles/chiefs-patriots-inactives-tackle-jaylon-000000699.html",
+          "at": "2026-12-22T00:00:00.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs injury",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
