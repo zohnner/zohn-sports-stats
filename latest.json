@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T20:50:59.299Z",
+  "ranAt": "2026-12-22T21:21:03.512Z",
   "dryRun": false,
-  "itemCount": 632,
+  "itemCount": 631,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -175,54 +175,61 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|injury|2026-12-22",
-      "firedAt": "2026-12-22T20:50:59.299Z",
+      "id": "kansas-city-chiefs|fired|2026-12-22",
+      "firedAt": "2026-12-22T21:21:03.512Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Kansas City Chiefs",
+        "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "KC",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Steelers HC Mike McCarthy defends strange QB injury decision - Steelers Wire",
+      "event": "fired",
+      "headline": "Andy Reid suffers worst days as Chiefs coach, with calls coming for his dismissal - MARCA",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "shows",
+        "trends"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T20:39:55.000Z",
-      "score": 28,
+      "firstSeenAt": "2026-12-22T21:00:00.000Z",
+      "score": 42,
       "showUploads": [
         {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Nick Wright DEBATE: Chiefs COLLAPSE vs. Patriots, more Mahomes MISTAKES | Colin Cowherd: HERD NFL",
-          "url": "https://www.youtube.com/watch?v=L5yhaSt4_P0",
+          "show": "The Pat McAfee Show",
+          "title": "Tommy DeVito Just Performed A Christmas Miracle, Stunned The World In Win vs Chiefs",
+          "url": "https://www.youtube.com/watch?v=qy77rx2tZjs",
           "fullShow": false,
-          "namesEntity": false
+          "namesEntity": true
         }
       ],
       "sources": [
         {
+          "family": "trends",
+          "title": "joe buck",
+          "url": "https://www.foxnews.com/outkick-sports/troy-aikman-hall-of-fame-jab-steals-show-tommy-devito-stuns-chiefs-23-20",
+          "at": "2026-12-22T21:00:00.000Z"
+        },
+        {
           "family": "shows",
-          "title": "Nick Wright DEBATE: Chiefs COLLAPSE vs. Patriots, more Mahomes MISTAKES | Colin Cowherd: HERD NFL",
-          "url": "https://www.youtube.com/watch?v=L5yhaSt4_P0",
-          "at": "2026-12-22T20:39:55.000Z"
+          "title": "Tommy DeVito Just Performed A Christmas Miracle, Stunned The World In Win vs Chiefs",
+          "url": "https://www.youtube.com/watch?v=qy77rx2tZjs",
+          "at": "2026-12-22T21:00:13.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steelers HC Mike McCarthy defends strange QB injury decision - Steelers Wire",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMDJGRTRQeGRpNlVSVzBRTEw1cWRuUlUyRkpqVXZCcVM3c2k2dkp6OWpFTUUyb3hBa082U1hiTTJ1UGpMaVdRYW1qZXcwNWhhcDUwU3BIMFVvRkphbWJYMkJFd3hyTnJ1eDVvWjI1N2xkMU5ZZjRYN0dEMGZ3WmdsUXMwWTQ4dG1hLTFLcDRPN045THlWV2dIZlRsSE5Kcm1kZm01Y3NCd2lkNzc5OTR4YUxJeDl5RTVKYlE4UnZQQ2JjajN2UVpsVk9tYk52QkVxMlBV?oc=5",
-          "at": "2026-12-22T20:45:00.000Z"
+          "title": "Andy Reid suffers worst days as Chiefs coach, with calls coming for his dismissal - MARCA",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNaVBsOXFhaUk1dnpMT1hVWENZZGtZOHpuNjBiM3VGYmh3V1N3WUlQeHlwUzlCSnIxbWVteDZSOUVocXU5RVByWXVwTWxjSGNhd21Cb3pfekRCT0NQMGZuckR3d1pFRy1OSDloQU5jRHVieGhySktObFhNdDIzYWNlWnNBa2tENXc5WFZfd3ppb3dJNTBULU16SnlQZ2w5cDJBam84QXAySHhGREhjLXZJdDJoZlJXYTAzYzNFVHBqejlZWVc2SmpfQTlzYkotVGZySDFiQkNBVVpXaENR0gHcAUFVX3lxTE1VM0w1N3p1THB6RlJkQnhxb193Tk90b012X3U3SnBrSEcybjhzZ1daSGh1em1YNWdvUEFaNmZMb3oxUTdnUWRpWXJLT0dyTTFocExqelBrY1hOOFU5N3Z6M1V0UllIaFpuWFczQXVNZllZNXhYX3hpeEcteGZORFU1Vkt0OXdOVlNXbnBkVFNqTTBydXdNR05pdUo1UHRLU09xZWlRS0JTbVFLclBfZGg0U1lyQWRYYnVKUVJxXzlFdGpVNDZyTHBzSjkwLUVrYUdEelg2SDZlYU52dmY?oc=5",
+          "at": "2026-12-22T21:13:25.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy injury",
-        "Mike McCarthy locker room"
+        "Kansas City Chiefs press conference",
+        "Kansas City Chiefs fired",
+        "Kansas City Chiefs locker room"
       ]
     }
   ]
