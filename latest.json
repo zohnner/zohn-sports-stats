@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T22:41:00.504Z",
+  "ranAt": "2026-12-22T22:50:56.753Z",
   "dryRun": false,
-  "itemCount": 639,
+  "itemCount": 584,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,69 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|signed|2026-12-22",
-      "firedAt": "2026-12-22T22:41:00.504Z",
+      "id": "minnesota-vikings|injury|2026-12-22",
+      "firedAt": "2026-12-22T22:50:56.753Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
+        "name": "Minnesota Vikings",
         "kind": "team",
         "sport": "nfl",
-        "team": "KC",
+        "team": "MIN",
         "teamId": null
       },
-      "event": "signed",
-      "headline": "49ers star Trent Williams recalls being close to signing with Chiefs in 2021 - NBC Sports Bay Area & California",
-      "sourceFamilies": [
-        "google_news",
-        "shows"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T22:15:17.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "What is wrong with Patrick Mahomes & the Chiefs? | THE HERD",
-          "url": "https://www.youtube.com/shorts/DAW5jHMeWiE",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
-      "sources": [
-        {
-          "family": "shows",
-          "title": "What is wrong with Patrick Mahomes & the Chiefs? | THE HERD",
-          "url": "https://www.youtube.com/shorts/DAW5jHMeWiE",
-          "at": "2026-12-22T22:15:17.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "49ers star Trent Williams recalls being close to signing with Chiefs in 2021 - NBC Sports Bay Area & California",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOGhWT0FERk9UUk1aNS1HLVIyVjhoTFRDYnQ1OHpYdjJoTFNPRTNfOVZ2cWpGQkVzUk0wcGVWX3VTQnRpLUlTeEIwUkFOWUN4SWM0aXlZN3VQaEcwYkpTWTV3VVBsNUxXb1pOeFM1VEYwb2hzLS04SEJnVTRLUTBTcjVYcDVWOXJnbnZiclZWVVpTdGRUMGJOVHItdzMwR0lyV05rQkhNLUt4OEtwVFBkSdIBuAFBVV95cUxQOFlzMHlRbVRQOGdJaEh3WjRhOG5XSTFqdFA4YnNLX1QwWFdIYjdMbEMzd09kSzMtVnVyYUtPVlNUQWVpSDYtdVJnVW9rQmZuM25YLUQzam5TenJiLWc2SEVjaHVsc2llMTd1Q21wbWk5YkJfQXVxMUQyVjdJQmtURFBPaEVoeEZOa0tnaUhQNlpWTm5uTzZWaFljdkw4R3dqbXJRSU9RR0g5Q1ptT3F5aHpNT1Rqdkow?oc=5",
-          "at": "2026-12-22T22:22:48.000Z"
-        }
-      ],
-      "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs signed",
-        "Kansas City Chiefs locker room"
-      ]
-    },
-    {
-      "id": "san-francisco-49ers|released|2026-12-22",
-      "firedAt": "2026-12-22T22:41:00.504Z",
-      "update": false,
-      "entity": {
-        "name": "San Francisco 49ers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "SF",
-        "teamId": null
-      },
-      "event": "released",
-      "headline": "49ers release RB from practice squad ahead of Week 16",
+      "event": "injury",
+      "headline": "Vikings Drop Concerning Injury Report With Big Names Involved - Heavy.com",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -245,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T22:13:34.000Z",
+      "firstSeenAt": "2026-12-22T22:30:18.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "49ers release RB from practice squad ahead of Week 16",
-          "url": "https://sports.yahoo.com/nfl/articles/49ers-release-rb-practice-squad-221334120.html",
-          "at": "2026-12-22T22:13:34.000Z"
+          "family": "google_news",
+          "title": "Vikings Drop Concerning Injury Report With Big Names Involved - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNbFZiRU5OOFV0R2pFQlg5V09ZTkExY1FDaGFOQ0VuajBfMW45c3g1b2JpMllrbHRyRjRmaDM4U2duLTN0VHVqNURHekFLYmVIdFVVTnhwRzUyc1Boc1F0WHVCVG9CNFk1engyVDFTSlhwdUh3ZUhMekx1Ui05STFLd1FzZ1JDMUVRUkpj?oc=5",
+          "at": "2026-12-22T22:30:18.000Z"
         },
         {
-          "family": "google_news",
-          "title": "49ers star Trent Williams recalls being close to signing with Chiefs in 2021 - NBC Sports Bay Area & California",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNOGhWT0FERk9UUk1aNS1HLVIyVjhoTFRDYnQ1OHpYdjJoTFNPRTNfOVZ2cWpGQkVzUk0wcGVWX3VTQnRpLUlTeEIwUkFOWUN4SWM0aXlZN3VQaEcwYkpTWTV3VVBsNUxXb1pOeFM1VEYwb2hzLS04SEJnVTRLUTBTcjVYcDVWOXJnbnZiclZWVVpTdGRUMGJOVHItdzMwR0lyV05rQkhNLUt4OEtwVFBkSdIBuAFBVV95cUxQOFlzMHlRbVRQOGdJaEh3WjRhOG5XSTFqdFA4YnNLX1QwWFdIYjdMbEMzd09kSzMtVnVyYUtPVlNUQWVpSDYtdVJnVW9rQmZuM25YLUQzam5TenJiLWc2SEVjaHVsc2llMTd1Q21wbWk5YkJfQXVxMUQyVjdJQmtURFBPaEVoeEZOa0tnaUhQNlpWTm5uTzZWaFljdkw4R3dqbXJRSU9RR0g5Q1ptT3F5aHpNT1Rqdkow?oc=5",
-          "at": "2026-12-22T22:22:48.000Z"
+          "family": "yahoo",
+          "title": "Commanders vs. Vikings injury report: Banged up receiver corps keeps taking hits",
+          "url": "https://sports.yahoo.com/nfl/articles/antonio-williams-still-limited-mend-223633598.html",
+          "at": "2026-12-22T22:36:33.000Z"
         }
       ],
       "searchHints": [
-        "San Francisco 49ers press conference",
-        "San Francisco 49ers released",
-        "San Francisco 49ers locker room"
+        "Minnesota Vikings press conference",
+        "Minnesota Vikings injury",
+        "Minnesota Vikings locker room"
       ]
     }
   ]
