@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-22T02:10:58.415Z",
+  "ranAt": "2026-12-22T06:01:01.459Z",
   "dryRun": false,
-  "itemCount": 584,
+  "itemCount": 523,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -43,14 +43,14 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -151,76 +151,70 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|benched|2026-12-21",
-      "firedAt": "2026-12-22T02:10:58.415Z",
+      "id": "caleb-williams|fired|2026-12-22",
+      "firedAt": "2026-12-22T06:01:01.459Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
+        "name": "Caleb Williams",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Kenneth Walker III becomes Chiefs' first 1,000-yard rusher since Patrick Mahomes took over as starting quarterback",
+      "event": "fired",
+      "headline": "Chicago Bears sign C.J. Gardner-Johnson and Caleb Williams is fired up! - Windy City Gridiron",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T02:03:14.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-22T05:37:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Patrick Mahomes Takes Playful Jab At Wife Brittany With Custom Christmas Sweatshirt - The Blast",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8zR3JsQ3JmSnNnQ0pqblFMUzNiRkVuQWQ5TmRBQ3JXT1NjTkp0c190ZVg3bUJNTDJpelJad1pCa0V0MFNQSHlTYXp4QzRSUU5vdTFyVFE3RFBBMGh2c0QwOXdtYkNkeS1jV0dvLTAtbFh4M1hQODJvRUZZRDdiSEk?oc=5",
-          "at": "2026-12-22T02:03:14.000Z"
+          "title": "Chicago Bears sign C.J. Gardner-Johnson and Caleb Williams is fired up! - Windy City Gridiron",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxQVTg4bWRiem5FZV9VUFUta0Z3VFBkZE84QzJMdmI5VGVobXJYQzNvTVlFbnFKMTdVY2xPUXYzRjhJdU1lR1lqekpMZGpKMWhoMnNoblkzOHppWmFkNVphSzRwWmJzRXpOanNhOEZlMzdiZ1AzUmFJaVlZeUtZNHZiRGN4Q3M2aFk5RGRvNWZDYndXU3NoM3E4TFM2R0JtV0JJSjk0cHpZSkNKVk9jN2oxUkdRVTdJZnZmT0t3dTF2Szcwdw?oc=5",
+          "at": "2026-12-22T05:37:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Kenneth Walker III becomes Chiefs' first 1,000-yard rusher since Patrick Mahomes took over as starting quarterback",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/kenneth-walker-iii-becomes-chiefs-first-1000-yard-rusher-since-patrick-mahomes-took-over-as-starting-quarterback-020828505.html",
-          "at": "2026-12-22T02:08:28.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Kenneth Walker III becomes Chiefs' first 1,000-yard rusher since Patrick Mahomes took over as starting quarterback - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOR19HeUMwcEZsUmRKVGNzelNFMjE4bUM1OGlWdm5EMjZxZ1U3VFFOUjNjUHpSQllsd3pVUENtTkZNS2NucGZXN2RraHUwVThfMk5vX3gtTE5Wczlha19laFc4bWhMZ0lXMF94SDd0RUhoVXFyUFdfU1dyLTM0MVBoc3hfdm51Q3pfUjNlb1lqLWN2RUR0SURXZW82VVMzUlhJZndUOU5DZERtb2R3M29xUmktenlDLXFpWHdJUlNtb2Z4TVdWTzNOUUc5Zy1tTWc4YnZhZHYzNHl3Tmx6alBodk5IandaeExlUF9tV3h4Z3BvTDNCNWdtcG42X3hCZWNZOFVoYkwyOHRHQQ?oc=5",
-          "at": "2026-12-22T02:09:00.000Z"
+          "title": "Chicago Bears sign C.J. Gardner-Johnson and Caleb Williams is fired up!",
+          "url": "https://sports.yahoo.com/nfl/articles/chicago-bears-sign-c-j-053718712.html",
+          "at": "2026-12-22T05:37:18.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes benched",
-        "Patrick Mahomes locker room"
+        "Caleb Williams press conference",
+        "Caleb Williams fired",
+        "Caleb Williams locker room"
       ]
     }
   ]
