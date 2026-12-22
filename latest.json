@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T21:50:59.031Z",
+  "ranAt": "2026-12-22T22:00:58.123Z",
   "dryRun": false,
-  "itemCount": 616,
+  "itemCount": 630,
   "watching": 65,
   "health": [
     {
@@ -175,33 +175,32 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|released|2026-12-22",
-      "firedAt": "2026-12-22T21:50:59.031Z",
+      "id": "san-francisco-49ers|remarks|2026-12-22",
+      "firedAt": "2026-12-22T22:00:58.123Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "San Francisco 49ers",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "SF",
         "teamId": null
       },
-      "event": "released",
-      "headline": "Lions Suddenly Waive Wideout While Bringing Back Familiar Face - Heavy.com",
+      "event": "remarks",
+      "headline": "‘Just So Goofy and Idiotic’ — NFL Analyst Rips Critics of 49ers QB Brock Purdy for Their ‘Disrespect’ of the MVP Frontrunner - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
-        "shows",
-        "yahoo"
+        "shows"
       ],
-      "sourceCount": 3,
-      "mentionCount": 6,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T21:32:09.000Z",
-      "score": 37,
+      "firstSeenAt": "2026-12-22T21:36:59.000Z",
+      "score": 23,
       "showUploads": [
         {
-          "show": "The Pat McAfee Show",
-          "title": "Kelvin Sheppard Reveals How The Lions Turned Their Defense Around",
-          "url": "https://www.youtube.com/watch?v=NYRfYqKyAX8",
+          "show": "The Herd with Colin Cowherd",
+          "title": "Week 16 Herd Hierarchy: 49ers, Bears, Bills, Seahawks, Broncos, Lions | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=748a3DmkioU",
           "fullShow": false,
           "namesEntity": true
         }
@@ -209,45 +208,21 @@
       "sources": [
         {
           "family": "google_news",
-          "title": "Lions Suddenly Waive Wideout While Bringing Back Familiar Face - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBRMkpnaXo1Z0ZjREJnSUk2U3VzN2VVeWs2VndXYUFWUjhMMkJJdl9WWW1ROWlXV28xMDF1WmFfZ090OG92a1kwb0J6WWsxTUVKa0wxYkM3b1dSd2tNS0VYN2gweDJJdDdLaUpZNTVQTEJROThRVUQycHRkekh0dw?oc=5",
-          "at": "2026-12-22T21:32:09.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Chicago Bears Receive Encouraging Injury Update Ahead of Detroit Lions Rematch - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOQU9neU1EYVZuWG0zU2xGNWtlNGltTTJXbEZZV01ZQW1jUXg0amQwb3hrcjd6WkxxVU9HNU1HcGZmNE5UWnp0NEx5ZGkxRFZaXy00NFNWdTQ5S3RpVjhabFNBRnQ2ZmZRVndMU3Nxb3hDY1pPU1N3ZTR0MUZmWi1IZ3F1RUhvTEc0X044V1RrdEw0RmVWR1hSZQ?oc=5",
-          "at": "2026-12-22T21:35:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Lions waive veteran return specialist, re-sign backup center to practice squad - MLive.com",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNGpqTGpwVXpRUWM2XzlsdWhSYU0zV2hzaldzYW9qYWpBSHNuQW9HNFA1RDVwaC1makY4dkV1c2hrVkgtZEtiLTFQWG9Ic3VGc0FWQVBYc1FTbFBqZEgtemNMa2RGSmhzb0FZZVRCMHcxOGlyaHBHd3Z1amR1Y2RUMUVrQ1dQMFU3NkUxMDc2cWV1UUlLclVxeU8zXzFoU1NQbjZqS1dOOEVucGtFenIydWM3eDRGOWpuMkE?oc=5",
-          "at": "2026-12-22T21:40:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Detroit Lions waive returner DeAndre Carter, re-sign Center to practice squad - Pride Of Detroit",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPWUJxaUVvcDZQZnZ0LWlid0dKYTFJbEtiTFlKMU9NS1NSelhEakhaTlVGRkpBdDdwaW1WdFZYMTl5OVdZSlg5NS11RWQ1U21GQXVTWlNxaGxWYTlHVHVraENpRDBXUV81U2hXbTVqa2o2ZmdEZkd5SUN4dF9YZFc5ZDM5WGdFRUVuM1Zpd1dhdmhXMHFxWWJfRk9uNHpMVVJFOXNpT2F5QkhGMlpuQWwyb2QzYjVxSnpoX0VGRWd5Z05FQTRBeXZKaEpUWWxUdw?oc=5",
-          "at": "2026-12-22T21:42:01.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Detroit Lions waive returner DeAndre Carter, re-sign Center to practice squad",
-          "url": "https://sports.yahoo.com/nfl/articles/detroit-lions-waive-returner-deandre-214201601.html",
-          "at": "2026-12-22T21:42:01.000Z"
+          "title": "‘Just So Goofy and Idiotic’ — NFL Analyst Rips Critics of 49ers QB Brock Purdy for Their ‘Disrespect’ of the MVP Frontrunner - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdFNvRHpVVzNjeTNMQlJlQzlPSjE3SDJPVFRxZHNiSTRqak9jV19taU5DMC1rZGo3OXZWVjN0SE12MkpKZmZQYzVGV2pteGQxXzJUeWxGODVyQnlOWGl5WGVtSXRFRVdkTGFQLTgzS0Ftb2xyaWRpVHFtejZkN3dxRmlzblhYT3lZd2ow?oc=5",
+          "at": "2026-12-22T21:36:59.000Z"
         },
         {
           "family": "shows",
-          "title": "Kelvin Sheppard Reveals How The Lions Turned Their Defense Around",
-          "url": "https://www.youtube.com/watch?v=NYRfYqKyAX8",
-          "at": "2026-12-22T21:45:03.000Z"
+          "title": "Week 16 Herd Hierarchy: 49ers, Bears, Bills, Seahawks, Broncos, Lions | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=748a3DmkioU",
+          "at": "2026-12-22T21:45:24.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions released",
-        "Detroit Lions locker room"
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers remarks",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
