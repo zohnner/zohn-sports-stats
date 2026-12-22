@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T01:50:57.616Z",
+  "ranAt": "2026-12-22T02:10:58.415Z",
   "dryRun": false,
-  "itemCount": 611,
+  "itemCount": 584,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "giannis-antetokounmpo|remarks|2026-12-21",
-      "firedAt": "2026-12-22T01:50:57.616Z",
+      "id": "patrick-mahomes|benched|2026-12-21",
+      "firedAt": "2026-12-22T02:10:58.415Z",
       "update": false,
       "entity": {
-        "name": "Giannis Antetokounmpo",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Bulls news: Chicago announcer says Giannis Antetokounmpo is the 'best player in the league' - ClutchPoints",
+      "event": "benched",
+      "headline": "Kenneth Walker III becomes Chiefs' first 1,000-yard rusher since Patrick Mahomes took over as starting quarterback",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T01:29:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-22T02:03:14.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Bulls news: Chicago announcer says Giannis Antetokounmpo is the 'best player in the league' - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNbWlNa2dSRUc4VzYxaVNvMXNvTGJYR0YxSkUwQ2VSOEk5U25qMVFPTWR3ZXVoa19jaGVVQWNDMUFsdFl2YkR3TXZxLXVNUWJab01UVm5LU2VXWWFISV9YZTNuRXpGaVNNLXpFMWUtdlRLQWpnbENfbXJmdFAwcFpNVUtXT2cwLXh1S1paQk0yaW16Y2FpbDlfSTN0ZWxXaGhXSVVfaFkwaW9iVC1wR1Z0U1NKWktuMWdXclE?oc=5",
-          "at": "2026-12-22T01:29:00.000Z"
+          "title": "Patrick Mahomes Takes Playful Jab At Wife Brittany With Custom Christmas Sweatshirt - The Blast",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE8zR3JsQ3JmSnNnQ0pqblFMUzNiRkVuQWQ5TmRBQ3JXT1NjTkp0c190ZVg3bUJNTDJpelJad1pCa0V0MFNQSHlTYXp4QzRSUU5vdTFyVFE3RFBBMGh2c0QwOXdtYkNkeS1jV0dvLTAtbFh4M1hQODJvRUZZRDdiSEk?oc=5",
+          "at": "2026-12-22T02:03:14.000Z"
         },
         {
-          "family": "trends",
-          "title": "giannis antetokounmpo",
-          "url": "https://www.si.com/nba/giannis-antetokounmpo-heat-dunking-over-skeptics",
-          "at": "2026-12-22T01:30:00.000Z"
+          "family": "yahoo",
+          "title": "Kenneth Walker III becomes Chiefs' first 1,000-yard rusher since Patrick Mahomes took over as starting quarterback",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/kenneth-walker-iii-becomes-chiefs-first-1000-yard-rusher-since-patrick-mahomes-took-over-as-starting-quarterback-020828505.html",
+          "at": "2026-12-22T02:08:28.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Kenneth Walker III becomes Chiefs' first 1,000-yard rusher since Patrick Mahomes took over as starting quarterback - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxOR19HeUMwcEZsUmRKVGNzelNFMjE4bUM1OGlWdm5EMjZxZ1U3VFFOUjNjUHpSQllsd3pVUENtTkZNS2NucGZXN2RraHUwVThfMk5vX3gtTE5Wczlha19laFc4bWhMZ0lXMF94SDd0RUhoVXFyUFdfU1dyLTM0MVBoc3hfdm51Q3pfUjNlb1lqLWN2RUR0SURXZW82VVMzUlhJZndUOU5DZERtb2R3M29xUmktenlDLXFpWHdJUlNtb2Z4TVdWTzNOUUc5Zy1tTWc4YnZhZHYzNHl3Tmx6alBodk5IandaeExlUF9tV3h4Z3BvTDNCNWdtcG42X3hCZWNZOFVoYkwyOHRHQQ?oc=5",
+          "at": "2026-12-22T02:09:00.000Z"
         }
       ],
       "searchHints": [
-        "Giannis Antetokounmpo press conference",
-        "Giannis Antetokounmpo remarks",
-        "Giannis Antetokounmpo locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes benched",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
