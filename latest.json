@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T18:40:59.363Z",
+  "ranAt": "2026-12-22T20:40:57.622Z",
   "dryRun": false,
-  "itemCount": 662,
+  "itemCount": 623,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,52 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "drake-maye|injury|2026-12-22",
-      "firedAt": "2026-12-22T18:40:59.363Z",
+      "id": "patrick-mahomes|remarks|2026-12-22",
+      "firedAt": "2026-12-22T20:40:57.622Z",
       "update": false,
       "entity": {
-        "name": "Drake Maye",
+        "name": "Patrick Mahomes",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Mike Vrabel shares injury updates on Drake Maye, TreVeyon Henderson ahead of Jets game - Pats Pulpit",
+      "event": "remarks",
+      "headline": "Chiefs Fans Split on Patrick Mahomes' Blame After Gehrig Dieter Says There's \"No Chemistry\" With Receivers - Pro Football Network",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T18:21:51.000Z",
-      "score": 23,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-22T20:18:53.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Nick Wright DEBATE: Chiefs COLLAPSE vs. Patriots, more Mahomes MISTAKES | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=L5yhaSt4_P0",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
           "family": "google_news",
-          "title": "Mike Vrabel shares injury updates on Drake Maye, TreVeyon Henderson ahead of Jets game - Pats Pulpit",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNcUdTZFkyR0RvdlNfVnkxdUIzZ3ptVkxlV19GeHdTZ21POEhELTJwYmtyMEgzMnJsbE1vOGREZWN5NjF2Z2psX1hYWTFxUlV0TEN1eUg3TWJISFhIa2s5MjlobkNEMC1WUXQwQVprUGhUcDFQaXh5MHZLLVdsR2ZhOFN6bE9FU0plMWg5Y0RpaGt4YVo1RUxRLVp4R1YwRlBRZFBVeEdmbHJjc1RxSmNoVWhtVXM0UEtuaVRMMGlJZ0xhVi1XdGs0amtQaVVQVUNZcDh0U2x3?oc=5",
-          "at": "2026-12-22T18:21:51.000Z"
+          "title": "Chiefs Fans Split on Patrick Mahomes' Blame After Gehrig Dieter Says There's \"No Chemistry\" With Receivers - Pro Football Network",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSlZFakdhdGQxWnI2RFh2Rmpnd0JDZ05nZXNZX2pDYWVSeWtnN09WbERiMGNldWU5YWZNU0h1azFvcS1UVWI3Zk5VcFM2enNOajVLSDVqV1BKTDhoVFRIaUtwRG83Y3BGbjZtaTBWdU5jN0hCUnJUaHE4N3ppNWpKQjNobk5hdkRtTFlfSEQyNHFVVXNJSFd5VGU0V044UQ?oc=5",
+          "at": "2026-12-22T20:18:53.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Mike Vrabel shares injury updates on Drake Maye, TreVeyon Henderson ahead of Jets game - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQLWthWThsb0IzdWF5TG1OM3U3eVpBejRNOWZQQXVGcTV2Sk9ZQnp3dlpTZVg1d2d0N0FKNjR2RnkxaFcxcHpzenE5M29WM2s2NjJ5M3V5ZU8tRTFrNDVTZWRtUDltQmNYMmtkYm43QTRsdEZQYnpkSkV4UzVaYjVPcWhQN3JFX0xiSFFCVjlnSQ?oc=5",
-          "at": "2026-12-22T18:21:51.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Mike Vrabel shares injury updates on Drake Maye, TreVeyon Henderson ahead of Jets game",
-          "url": "https://sports.yahoo.com/nfl/articles/mike-vrabel-shares-injury-updates-182151269.html",
-          "at": "2026-12-22T18:21:51.000Z"
+          "family": "shows",
+          "title": "Nick Wright DEBATE: Chiefs COLLAPSE vs. Patriots, more Mahomes MISTAKES | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=L5yhaSt4_P0",
+          "at": "2026-12-22T20:39:55.000Z"
         }
       ],
       "searchHints": [
-        "Drake Maye press conference",
-        "Drake Maye injury",
-        "Drake Maye locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes remarks",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
