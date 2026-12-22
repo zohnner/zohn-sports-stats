@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-22-david-bailey-13-sacks-through-14-games-tied-rookie-high-since-1999",
+      "title": "David Bailey's 13 sacks through 14 Jets games tie the rookie high since 1999",
+      "dek": "Aldon Smith in 2011 is the only other rookie with 13 through his team's first 14 games, and no rookie since 1999 has finished a season above 14.5.",
+      "date": "2026-12-22",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "NYJ"
+      ],
+      "players": [
+        "4685248"
+      ],
+      "hero_stat": "13 sacks, tied with Aldon Smith (2011) for the most by a rookie through 14 team games since 1999",
+      "url": "/nfl/stories/2026-12-22-david-bailey-13-sacks-through-14-games-tied-rookie-high-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-22-mahomes-109-passing-yards-fewest-since-2019",
       "title": "Patrick Mahomes threw for 109 yards, his fewest in a game since 2019",
       "dek": "Only 1 of his 161 career games came in lower, and New England beat Kansas City 23-20 on a touchdown with 8 seconds left.",
