@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T00:11:03.014Z",
+  "ranAt": "2026-12-22T00:50:59.183Z",
   "dryRun": false,
-  "itemCount": 654,
+  "itemCount": 617,
   "watching": 65,
   "health": [
     {
@@ -175,9 +175,9 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|injury|2026-12-21",
-      "firedAt": "2026-12-22T00:11:03.014Z",
-      "update": true,
+      "id": "kansas-city-chiefs|trade|2026-12-21",
+      "firedAt": "2026-12-22T00:50:59.183Z",
+      "update": false,
       "entity": {
         "name": "Kansas City Chiefs",
         "kind": "team",
@@ -185,56 +185,91 @@
         "team": "KC",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Patriots Week 15 Inactives vs. Chiefs: TreVeyon Henderson Doesn't Return from IR - Sports Illustrated",
+      "event": "trade",
+      "headline": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
       "sourceFamilies": [
         "cbs",
-        "google_news",
-        "trends",
-        "yahoo"
+        "google_news"
       ],
-      "sourceCount": 4,
-      "mentionCount": 5,
+      "sourceCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-21T23:45:10.000Z",
-      "score": 48,
+      "firstSeenAt": "2026-12-22T00:30:48.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Patriots vs. Chiefs Injury Report: Final Inactive Players List for Week 15 Game - NESN",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdGpFaXFoeXQzY0tzbENCYXFXZ2szSUNWd052dWY0TWlRUGFpSThqbERZbkpIcmlGVE9oeFluQjNERXNKUEx2a0cyUFNWMWdwcUVVU0hnSGNCbklnS3NKd1dhb3dmM1I0WEdOZHo2YmVlYko1WF90VmxwTkF0bThGdjN6dEx6T0luS21VUUl6dE1NQjBtUE5uTk9zeUlNdi1Qd01nc0s5cnpOVjctXzZBWWFkbDhMOHN3R2h6ejhEM2lpOTZtTWs3UjZjOEF0Nmp1?oc=5",
+          "at": "2026-12-22T00:30:48.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-patriots-vs-chiefs-monday-night-football-in-nfl-week-15/",
+          "at": "2026-12-22T00:36:11.000Z"
+        },
+        {
           "family": "cbs",
           "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Patriots vs. Chiefs NFL Week 15 Monday Night Football",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-patriots-vs-chiefs-nfl-week-15-monday-night-football/",
-          "at": "2026-12-21T23:45:10.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "jason kelce",
-          "url": "https://www.kmbc.com/article/jason-kelce-santa-claus-arrowhead-stadium-chiefs-patriots/74764455",
-          "at": "2026-12-21T23:50:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots Week 15 Inactives vs. Chiefs: TreVeyon Henderson Doesn't Return from IR - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQcUNVdTV0WVM3Tlh0YjNuWDJzc0lCVENkdVJjdjQ3NVFpdkEwcmdCSFhjU2V4RGJZUTVmd3k2Q1lUblNJMDZTN0NPUUl3SzVCbnh5VG5aUjZBVXdrTFdFZGQwcTI4UjdTX05NMGNOVGs4Z3NKa0xJUTNteXpDajlBaHlZbTd3Q0I2QkVlTG1CZGtUMzEwUVo5TDBJVWhRc1E4TzJyc0ZwRlY0WWVudzV4anBfYzZTQQ?oc=5",
-          "at": "2026-12-21T23:50:38.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Monday Night Football: Patriots QB Tommy DeVito, WR DeMario Douglas officially active vs. Chiefs",
-          "url": "https://sports.yahoo.com/nfl/articles/monday-night-football-patriots-qb-235857971.html",
-          "at": "2026-12-21T23:58:57.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Chiefs-Patriots Inactives: Tackle Jaylon Moore will not play",
-          "url": "https://sports.yahoo.com/nfl/articles/chiefs-patriots-inactives-tackle-jaylon-000000699.html",
-          "at": "2026-12-22T00:00:00.000Z"
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-for-patriots-vs-chiefs-nfl-week-15-monday-night-football/",
+          "at": "2026-12-22T00:43:59.000Z"
         }
       ],
       "searchHints": [
         "Kansas City Chiefs press conference",
-        "Kansas City Chiefs injury",
+        "Kansas City Chiefs trade",
         "Kansas City Chiefs locker room"
+      ]
+    },
+    {
+      "id": "new-england-patriots|trade|2026-12-21",
+      "firedAt": "2026-12-22T00:50:59.183Z",
+      "update": false,
+      "entity": {
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
+        "teamId": null
+      },
+      "event": "trade",
+      "headline": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
+      "sourceFamilies": [
+        "cbs",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-22T00:30:48.000Z",
+      "score": 18,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Patriots vs. Chiefs Injury Report: Final Inactive Players List for Week 15 Game - NESN",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQdGpFaXFoeXQzY0tzbENCYXFXZ2szSUNWd052dWY0TWlRUGFpSThqbERZbkpIcmlGVE9oeFluQjNERXNKUEx2a0cyUFNWMWdwcUVVU0hnSGNCbklnS3NKd1dhb3dmM1I0WEdOZHo2YmVlYko1WF90VmxwTkF0bThGdjN6dEx6T0luS21VUUl6dE1NQjBtUE5uTk9zeUlNdi1Qd01nc0s5cnpOVjctXzZBWWFkbDhMOHN3R2h6ejhEM2lpOTZtTWs3UjZjOEF0Nmp1?oc=5",
+          "at": "2026-12-22T00:30:48.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Patriots vs. Chiefs Monday Night Football NFL Week 15",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-patriots-vs-chiefs-monday-night-football-in-nfl-week-15/",
+          "at": "2026-12-22T00:36:11.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Patriots vs. Chiefs NFL Week 15 Monday Night Football",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-for-patriots-vs-chiefs-nfl-week-15-monday-night-football/",
+          "at": "2026-12-22T00:43:59.000Z"
+        }
+      ],
+      "searchHints": [
+        "New England Patriots press conference",
+        "New England Patriots trade",
+        "New England Patriots locker room"
       ]
     }
   ]
