@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T21:21:03.512Z",
+  "ranAt": "2026-12-22T21:50:59.031Z",
   "dryRun": false,
-  "itemCount": 631,
+  "itemCount": 616,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -175,61 +175,79 @@
   ],
   "candidates": [
     {
-      "id": "kansas-city-chiefs|fired|2026-12-22",
-      "firedAt": "2026-12-22T21:21:03.512Z",
+      "id": "detroit-lions|released|2026-12-22",
+      "firedAt": "2026-12-22T21:50:59.031Z",
       "update": false,
       "entity": {
-        "name": "Kansas City Chiefs",
+        "name": "Detroit Lions",
         "kind": "team",
         "sport": "nfl",
-        "team": "KC",
+        "team": "DET",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Andy Reid suffers worst days as Chiefs coach, with calls coming for his dismissal - MARCA",
+      "event": "released",
+      "headline": "Lions Suddenly Waive Wideout While Bringing Back Familiar Face - Heavy.com",
       "sourceFamilies": [
         "google_news",
         "shows",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 3,
-      "mentionCount": 3,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T21:00:00.000Z",
-      "score": 42,
+      "firstSeenAt": "2026-12-22T21:32:09.000Z",
+      "score": 37,
       "showUploads": [
         {
           "show": "The Pat McAfee Show",
-          "title": "Tommy DeVito Just Performed A Christmas Miracle, Stunned The World In Win vs Chiefs",
-          "url": "https://www.youtube.com/watch?v=qy77rx2tZjs",
+          "title": "Kelvin Sheppard Reveals How The Lions Turned Their Defense Around",
+          "url": "https://www.youtube.com/watch?v=NYRfYqKyAX8",
           "fullShow": false,
           "namesEntity": true
         }
       ],
       "sources": [
         {
-          "family": "trends",
-          "title": "joe buck",
-          "url": "https://www.foxnews.com/outkick-sports/troy-aikman-hall-of-fame-jab-steals-show-tommy-devito-stuns-chiefs-23-20",
-          "at": "2026-12-22T21:00:00.000Z"
-        },
-        {
-          "family": "shows",
-          "title": "Tommy DeVito Just Performed A Christmas Miracle, Stunned The World In Win vs Chiefs",
-          "url": "https://www.youtube.com/watch?v=qy77rx2tZjs",
-          "at": "2026-12-22T21:00:13.000Z"
+          "family": "google_news",
+          "title": "Lions Suddenly Waive Wideout While Bringing Back Familiar Face - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFBRMkpnaXo1Z0ZjREJnSUk2U3VzN2VVeWs2VndXYUFWUjhMMkJJdl9WWW1ROWlXV28xMDF1WmFfZ090OG92a1kwb0J6WWsxTUVKa0wxYkM3b1dSd2tNS0VYN2gweDJJdDdLaUpZNTVQTEJROThRVUQycHRkekh0dw?oc=5",
+          "at": "2026-12-22T21:32:09.000Z"
         },
         {
           "family": "google_news",
-          "title": "Andy Reid suffers worst days as Chiefs coach, with calls coming for his dismissal - MARCA",
-          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxNaVBsOXFhaUk1dnpMT1hVWENZZGtZOHpuNjBiM3VGYmh3V1N3WUlQeHlwUzlCSnIxbWVteDZSOUVocXU5RVByWXVwTWxjSGNhd21Cb3pfekRCT0NQMGZuckR3d1pFRy1OSDloQU5jRHVieGhySktObFhNdDIzYWNlWnNBa2tENXc5WFZfd3ppb3dJNTBULU16SnlQZ2w5cDJBam84QXAySHhGREhjLXZJdDJoZlJXYTAzYzNFVHBqejlZWVc2SmpfQTlzYkotVGZySDFiQkNBVVpXaENR0gHcAUFVX3lxTE1VM0w1N3p1THB6RlJkQnhxb193Tk90b012X3U3SnBrSEcybjhzZ1daSGh1em1YNWdvUEFaNmZMb3oxUTdnUWRpWXJLT0dyTTFocExqelBrY1hOOFU5N3Z6M1V0UllIaFpuWFczQXVNZllZNXhYX3hpeEcteGZORFU1Vkt0OXdOVlNXbnBkVFNqTTBydXdNR05pdUo1UHRLU09xZWlRS0JTbVFLclBfZGg0U1lyQWRYYnVKUVJxXzlFdGpVNDZyTHBzSjkwLUVrYUdEelg2SDZlYU52dmY?oc=5",
-          "at": "2026-12-22T21:13:25.000Z"
+          "title": "Chicago Bears Receive Encouraging Injury Update Ahead of Detroit Lions Rematch - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOQU9neU1EYVZuWG0zU2xGNWtlNGltTTJXbEZZV01ZQW1jUXg0amQwb3hrcjd6WkxxVU9HNU1HcGZmNE5UWnp0NEx5ZGkxRFZaXy00NFNWdTQ5S3RpVjhabFNBRnQ2ZmZRVndMU3Nxb3hDY1pPU1N3ZTR0MUZmWi1IZ3F1RUhvTEc0X044V1RrdEw0RmVWR1hSZQ?oc=5",
+          "at": "2026-12-22T21:35:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Lions waive veteran return specialist, re-sign backup center to practice squad - MLive.com",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQNGpqTGpwVXpRUWM2XzlsdWhSYU0zV2hzaldzYW9qYWpBSHNuQW9HNFA1RDVwaC1makY4dkV1c2hrVkgtZEtiLTFQWG9Ic3VGc0FWQVBYc1FTbFBqZEgtemNMa2RGSmhzb0FZZVRCMHcxOGlyaHBHd3Z1amR1Y2RUMUVrQ1dQMFU3NkUxMDc2cWV1UUlLclVxeU8zXzFoU1NQbjZqS1dOOEVucGtFenIydWM3eDRGOWpuMkE?oc=5",
+          "at": "2026-12-22T21:40:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Detroit Lions waive returner DeAndre Carter, re-sign Center to practice squad - Pride Of Detroit",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPWUJxaUVvcDZQZnZ0LWlid0dKYTFJbEtiTFlKMU9NS1NSelhEakhaTlVGRkpBdDdwaW1WdFZYMTl5OVdZSlg5NS11RWQ1U21GQXVTWlNxaGxWYTlHVHVraENpRDBXUV81U2hXbTVqa2o2ZmdEZkd5SUN4dF9YZFc5ZDM5WGdFRUVuM1Zpd1dhdmhXMHFxWWJfRk9uNHpMVVJFOXNpT2F5QkhGMlpuQWwyb2QzYjVxSnpoX0VGRWd5Z05FQTRBeXZKaEpUWWxUdw?oc=5",
+          "at": "2026-12-22T21:42:01.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Detroit Lions waive returner DeAndre Carter, re-sign Center to practice squad",
+          "url": "https://sports.yahoo.com/nfl/articles/detroit-lions-waive-returner-deandre-214201601.html",
+          "at": "2026-12-22T21:42:01.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Kelvin Sheppard Reveals How The Lions Turned Their Defense Around",
+          "url": "https://www.youtube.com/watch?v=NYRfYqKyAX8",
+          "at": "2026-12-22T21:45:03.000Z"
         }
       ],
       "searchHints": [
-        "Kansas City Chiefs press conference",
-        "Kansas City Chiefs fired",
-        "Kansas City Chiefs locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions released",
+        "Detroit Lions locker room"
       ]
     }
   ]
