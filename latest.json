@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T22:00:58.123Z",
+  "ranAt": "2026-12-22T22:20:58.918Z",
   "dryRun": false,
-  "itemCount": 630,
+  "itemCount": 626,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,54 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "san-francisco-49ers|remarks|2026-12-22",
-      "firedAt": "2026-12-22T22:00:58.123Z",
+      "id": "stephen-curry|injury|2026-12-22",
+      "firedAt": "2026-12-22T22:20:58.918Z",
       "update": false,
       "entity": {
-        "name": "San Francisco 49ers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "SF",
+        "name": "Stephen Curry",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "‘Just So Goofy and Idiotic’ — NFL Analyst Rips Critics of 49ers QB Brock Purdy for Their ‘Disrespect’ of the MVP Frontrunner - Yahoo Sports",
+      "event": "injury",
+      "headline": "Warriors rule out Stephen Curry for Tuesday's game vs. Cooper Flagg, Mavericks due to 'injury management'",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T21:36:59.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Week 16 Herd Hierarchy: 49ers, Bears, Bills, Seahawks, Broncos, Lions | Colin Cowherd: HERD NFL",
-          "url": "https://www.youtube.com/watch?v=748a3DmkioU",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2026-12-22T22:16:16.000Z",
+      "score": 22,
+      "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "‘Just So Goofy and Idiotic’ — NFL Analyst Rips Critics of 49ers QB Brock Purdy for Their ‘Disrespect’ of the MVP Frontrunner - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOdFNvRHpVVzNjeTNMQlJlQzlPSjE3SDJPVFRxZHNiSTRqak9jV19taU5DMC1rZGo3OXZWVjN0SE12MkpKZmZQYzVGV2pteGQxXzJUeWxGODVyQnlOWGl5WGVtSXRFRVdkTGFQLTgzS0Ftb2xyaWRpVHFtejZkN3dxRmlzblhYT3lZd2ow?oc=5",
-          "at": "2026-12-22T21:36:59.000Z"
+          "family": "yahoo",
+          "title": "Warriors rule out Stephen Curry for Tuesday's game vs. Cooper Flagg, Mavericks due to 'injury management'",
+          "url": "https://sports.yahoo.com/nba/breaking-news/article/warriors-rule-out-stephen-curry-for-tuesdays-game-vs-cooper-flagg-mavericks-due-to-injury-management-221713486.html",
+          "at": "2026-12-22T22:16:16.000Z"
         },
         {
-          "family": "shows",
-          "title": "Week 16 Herd Hierarchy: 49ers, Bears, Bills, Seahawks, Broncos, Lions | Colin Cowherd: HERD NFL",
-          "url": "https://www.youtube.com/watch?v=748a3DmkioU",
-          "at": "2026-12-22T21:45:24.000Z"
+          "family": "google_news",
+          "title": "Warriors rule out Stephen Curry for Tuesday's game vs. Cooper Flagg, Mavericks due to 'injury management' - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNV3pvbHZvZ2xySVZBZXMxS0VZNUJWa2dDaVR0a05sV0ttWW9SdWpkektYS1Y1S3RlLVdQazNlWDZseTU5aXpVOXJ5S0tyU2NRUUtQUW5VQUxMM2ZvalBocEFTNDhCbmhjWU1IalQ4YjdRRjF1R1BFY0ZzX1ZObGlBOU4xT203eHZmY3h0b00xX1dTbEhSdENvazZYT0U2NU4tZzNkMWs0OEJjOVVDMGswUHdNX0xQS3JDSkVVQm1ybFpmLVE3Q2lyaWJ2UGUyVklfSG5OYVIxMjhXN0NwUlZmMWd3?oc=5",
+          "at": "2026-12-22T22:17:13.000Z"
         }
       ],
       "searchHints": [
-        "San Francisco 49ers press conference",
-        "San Francisco 49ers remarks",
-        "San Francisco 49ers locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
+      ]
+    },
+    {
+      "id": "cooper-flagg|injury|2026-12-22",
+      "firedAt": "2026-12-22T22:20:58.918Z",
+      "update": false,
+      "entity": {
+        "name": "Cooper Flagg",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Warriors rule out Stephen Curry for Tuesday's game vs. Cooper Flagg, Mavericks due to 'injury management'",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-22T22:16:16.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Warriors rule out Stephen Curry for Tuesday's game vs. Cooper Flagg, Mavericks due to 'injury management'",
+          "url": "https://sports.yahoo.com/nba/breaking-news/article/warriors-rule-out-stephen-curry-for-tuesdays-game-vs-cooper-flagg-mavericks-due-to-injury-management-221713486.html",
+          "at": "2026-12-22T22:16:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Warriors rule out Stephen Curry for Tuesday's game vs. Cooper Flagg, Mavericks due to 'injury management' - Yahoo",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxNV3pvbHZvZ2xySVZBZXMxS0VZNUJWa2dDaVR0a05sV0ttWW9SdWpkektYS1Y1S3RlLVdQazNlWDZseTU5aXpVOXJ5S0tyU2NRUUtQUW5VQUxMM2ZvalBocEFTNDhCbmhjWU1IalQ4YjdRRjF1R1BFY0ZzX1ZObGlBOU4xT203eHZmY3h0b00xX1dTbEhSdENvazZYT0U2NU4tZzNkMWs0OEJjOVVDMGswUHdNX0xQS3JDSkVVQm1ybFpmLVE3Q2lyaWJ2UGUyVklfSG5OYVIxMjhXN0NwUlZmMWd3?oc=5",
+          "at": "2026-12-22T22:17:13.000Z"
+        }
+      ],
+      "searchHints": [
+        "Cooper Flagg press conference",
+        "Cooper Flagg injury",
+        "Cooper Flagg locker room"
       ]
     }
   ]
