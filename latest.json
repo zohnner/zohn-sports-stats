@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-22T20:40:57.622Z",
+  "ranAt": "2026-12-22T20:50:59.299Z",
   "dryRun": false,
-  "itemCount": 623,
+  "itemCount": 632,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|remarks|2026-12-22",
-      "firedAt": "2026-12-22T20:40:57.622Z",
+      "id": "mike-mccarthy|injury|2026-12-22",
+      "firedAt": "2026-12-22T20:50:59.299Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
-        "kind": "qb",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Chiefs Fans Split on Patrick Mahomes' Blame After Gehrig Dieter Says There's \"No Chemistry\" With Receivers - Pro Football Network",
+      "event": "injury",
+      "headline": "Steelers HC Mike McCarthy defends strange QB injury decision - Steelers Wire",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,7 +194,7 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-22T20:18:53.000Z",
+      "firstSeenAt": "2026-12-22T20:39:55.000Z",
       "score": 28,
       "showUploads": [
         {
@@ -202,27 +202,27 @@
           "title": "Nick Wright DEBATE: Chiefs COLLAPSE vs. Patriots, more Mahomes MISTAKES | Colin Cowherd: HERD NFL",
           "url": "https://www.youtube.com/watch?v=L5yhaSt4_P0",
           "fullShow": false,
-          "namesEntity": true
+          "namesEntity": false
         }
       ],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Chiefs Fans Split on Patrick Mahomes' Blame After Gehrig Dieter Says There's \"No Chemistry\" With Receivers - Pro Football Network",
-          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOSlZFakdhdGQxWnI2RFh2Rmpnd0JDZ05nZXNZX2pDYWVSeWtnN09WbERiMGNldWU5YWZNU0h1azFvcS1UVWI3Zk5VcFM2enNOajVLSDVqV1BKTDhoVFRIaUtwRG83Y3BGbjZtaTBWdU5jN0hCUnJUaHE4N3ppNWpKQjNobk5hdkRtTFlfSEQyNHFVVXNJSFd5VGU0V044UQ?oc=5",
-          "at": "2026-12-22T20:18:53.000Z"
-        },
         {
           "family": "shows",
           "title": "Nick Wright DEBATE: Chiefs COLLAPSE vs. Patriots, more Mahomes MISTAKES | Colin Cowherd: HERD NFL",
           "url": "https://www.youtube.com/watch?v=L5yhaSt4_P0",
           "at": "2026-12-22T20:39:55.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Steelers HC Mike McCarthy defends strange QB injury decision - Steelers Wire",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxPMDJGRTRQeGRpNlVSVzBRTEw1cWRuUlUyRkpqVXZCcVM3c2k2dkp6OWpFTUUyb3hBa082U1hiTTJ1UGpMaVdRYW1qZXcwNWhhcDUwU3BIMFVvRkphbWJYMkJFd3hyTnJ1eDVvWjI1N2xkMU5ZZjRYN0dEMGZ3WmdsUXMwWTQ4dG1hLTFLcDRPN045THlWV2dIZlRsSE5Kcm1kZm01Y3NCd2lkNzc5OTR4YUxJeDl5RTVKYlE4UnZQQ2JjajN2UVpsVk9tYk52QkVxMlBV?oc=5",
+          "at": "2026-12-22T20:45:00.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes remarks",
-        "Patrick Mahomes locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy injury",
+        "Mike McCarthy locker room"
       ]
     }
   ]
