@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T11:11:04.578Z",
+  "ranAt": "2026-12-23T12:20:57.831Z",
   "dryRun": false,
-  "itemCount": 583,
+  "itemCount": 602,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "new-york-giants|injury|2026-12-23",
-      "firedAt": "2026-12-23T11:11:04.578Z",
+      "id": "jacksonville-jaguars|injury|2026-12-23",
+      "firedAt": "2026-12-23T12:20:57.831Z",
       "update": false,
       "entity": {
-        "name": "New York Giants",
+        "name": "Jacksonville Jaguars",
         "kind": "team",
         "sport": "nfl",
-        "team": "NYG",
+        "team": "JAX",
         "teamId": null
       },
       "event": "injury",
-      "headline": "NY Giants news: Paulson Adebo injury concern, Colton Hood film review, more - Big Blue View",
+      "headline": "Jaguars officially place Cole Van Lanen on IR, shuffle OL depth chart - Big Cat Country",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T11:00:00.000Z",
+      "firstSeenAt": "2026-12-23T12:00:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "NY Giants news: Paulson Adebo injury concern, Colton Hood film review, more - Big Blue View",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOR203ZXkzWC1nZE9fdUZqeG9YWmhYZzgySVZSUW9TOGR6SUZueTNHN2hRTzBrMmpoMElZelotWXpPTmRrR0Q3WlFpazN5T2xxNlV6WDdsYWRNZlZ4YTNETVhUZ3MzM1VYZVZQNm44Wlkza0Q2b3B5TWx5TG0zRGdIbjF4SXkzbm4wQ1lybldmeVVHQTBZc2duODF6bUgxV1RhcUdJYnFRX3JBYUh4?oc=5",
-          "at": "2026-12-23T11:00:00.000Z"
+          "title": "Jaguars officially place Cole Van Lanen on IR, shuffle OL depth chart - Big Cat Country",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQV1BHRlhBc1lodzYtdTR2bzkzSkxodzVqMHZOcEhJRm52OTJpUHo4ZHQ0ZThEODBXeUFvd2RhcFhheFlwd21fSGI4NHJZbXBtajY4NzFPZzBpdl9ZbzFWWjlyY2hpc29ieGI4TUFUWndMQjBfaFJ3ZnU1eHZoQy1vOGNIN2JsaTNrZEdhVXVFUnBweWp5bXBrUXJvaUQxRFBGcjRFMVdiWWFwOFNGUHlxOGZB?oc=5",
+          "at": "2026-12-23T12:00:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Giants news: Paulson Adebo injury concern, Colton Hood film review, more",
-          "url": "https://sports.yahoo.com/nfl/articles/giants-news-paulson-adebo-injury-110000192.html",
-          "at": "2026-12-23T11:00:00.000Z"
+          "title": "Jaguars officially place Cole Van Lanen on IR, shuffle OL depth chart",
+          "url": "https://sports.yahoo.com/nfl/articles/jaguars-officially-place-cole-van-120000596.html",
+          "at": "2026-12-23T12:00:00.000Z"
         }
       ],
       "searchHints": [
-        "New York Giants press conference",
-        "New York Giants injury",
-        "New York Giants locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars injury",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
