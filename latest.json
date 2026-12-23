@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T12:20:57.831Z",
+  "ranAt": "2026-12-23T14:20:59.575Z",
   "dryRun": false,
-  "itemCount": 602,
+  "itemCount": 554,
   "watching": 65,
   "health": [
     {
@@ -37,20 +37,20 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-23",
-      "firedAt": "2026-12-23T12:20:57.831Z",
+      "id": "jacksonville-jaguars|remarks|2026-12-23",
+      "firedAt": "2026-12-23T14:20:59.575Z",
       "update": false,
       "entity": {
         "name": "Jacksonville Jaguars",
@@ -185,8 +185,8 @@
         "team": "JAX",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Jaguars officially place Cole Van Lanen on IR, shuffle OL depth chart - Big Cat Country",
+      "event": "remarks",
+      "headline": "Jaguars Reacts Survey: Is this 2026 defense as good as the 2017 squad? - Big Cat Country",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,70 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T12:00:00.000Z",
+      "firstSeenAt": "2026-12-23T14:04:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jaguars officially place Cole Van Lanen on IR, shuffle OL depth chart - Big Cat Country",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQV1BHRlhBc1lodzYtdTR2bzkzSkxodzVqMHZOcEhJRm52OTJpUHo4ZHQ0ZThEODBXeUFvd2RhcFhheFlwd21fSGI4NHJZbXBtajY4NzFPZzBpdl9ZbzFWWjlyY2hpc29ieGI4TUFUWndMQjBfaFJ3ZnU1eHZoQy1vOGNIN2JsaTNrZEdhVXVFUnBweWp5bXBrUXJvaUQxRFBGcjRFMVdiWWFwOFNGUHlxOGZB?oc=5",
-          "at": "2026-12-23T12:00:00.000Z"
+          "title": "Jaguars Reacts Survey: Is this 2026 defense as good as the 2017 squad? - Big Cat Country",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQeVktN3lQVWlwODQzTU9ETU9DdTBNQ2xXUUxURGt1RFRNYkc4OEVZUkxGQ1dKNk1FZU55cDRraDYxZVNBVnRRME1EMGtualN5REZRVHl2Wks5cFZGTi0zTVRjR2RFSmtDSy1NZGhPbFpNOUdCQmx2djJMM1lkX1VQVXJ6UGpiRTBLV2U1LXlUQjUtekdzSXIwc0FfNlRfYWtwSFZjcFk5Y1JBRHM?oc=5",
+          "at": "2026-12-23T14:04:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Jaguars officially place Cole Van Lanen on IR, shuffle OL depth chart",
-          "url": "https://sports.yahoo.com/nfl/articles/jaguars-officially-place-cole-van-120000596.html",
-          "at": "2026-12-23T12:00:00.000Z"
+          "title": "Jaguars Reacts Survey: Is this 2026 defense as good as the 2017 squad?",
+          "url": "https://sports.yahoo.com/nfl/articles/jaguars-reacts-survey-2026-defense-140400987.html",
+          "at": "2026-12-23T14:04:00.000Z"
         }
       ],
       "searchHints": [
         "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
+        "Jacksonville Jaguars remarks",
         "Jacksonville Jaguars locker room"
+      ]
+    },
+    {
+      "id": "detroit-lions|fired|2026-12-23",
+      "firedAt": "2026-12-23T14:20:59.575Z",
+      "update": false,
+      "entity": {
+        "name": "Detroit Lions",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DET",
+        "teamId": null
+      },
+      "event": "fired",
+      "headline": "Lions DC Kelvin Sheppard opens up about Jack Campbell, fears of getting fired - Pride Of Detroit",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-23T14:00:00.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Lions DC Kelvin Sheppard opens up about Jack Campbell, fears of getting fired - Pride Of Detroit",
+          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOWlJCZ0FmaVZrNHdva0lWWWEwdEw5alR2T3lhRXJNcUVQVkxhWERSRVNlamVjUTc3WnBybUx2RWFwcnZMR1FfOUZidjYyMnFRTDhJSW9tenpoZnp6eTlFSHJ5Smx0eW02czVGV0xHVkV0Rzdvb1gzTGZtczNjcFRSRXhadldnbUExZGc0dTJiZ0QtVE93cGN1T0JuNVR4dFRIWkVFelEtSGw0NkJ6NkxveG5yV1FuWkNWVzJtMFA0c0Y?oc=5",
+          "at": "2026-12-23T14:00:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Lions DC Kelvin Sheppard opens up about Jack Campbell, fears of getting fired",
+          "url": "https://sports.yahoo.com/nfl/articles/lions-dc-kelvin-sheppard-opens-140000001.html",
+          "at": "2026-12-23T14:00:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Detroit Lions press conference",
+        "Detroit Lions fired",
+        "Detroit Lions locker room"
       ]
     }
   ]
