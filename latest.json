@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T02:40:59.754Z",
+  "ranAt": "2026-12-23T04:51:14.885Z",
   "dryRun": false,
-  "itemCount": 572,
+  "itemCount": 528,
   "watching": 65,
   "health": [
     {
@@ -55,14 +55,14 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -151,8 +151,8 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
@@ -163,85 +163,30 @@
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-22",
-      "firedAt": "2026-12-23T02:40:59.754Z",
+      "id": "san-francisco-49ers|injury|2026-12-22",
+      "firedAt": "2026-12-23T04:51:14.885Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "anthony davis",
-      "sourceFamilies": [
-        "google_news",
-        "trends"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 4,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T02:20:00.000Z",
-      "score": 32,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "trends",
-          "title": "anthony davis",
-          "url": "https://sports.yahoo.com/nba/article/anthony-davis-trade-destinations-which-teams-are-likeliest-to-pull-off-a-deal-for-the-wizards-star-154851187.html",
-          "at": "2026-12-23T02:20:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Anthony Davis Trade Interest Grows Ahead of NBA Deadline - www.suaralandak.co.id",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE03TWVuNlNEWUR5QzF0YTc3Q3VOOGNybUtsRWlzOENxYWloVms2ajFuM2piNlVMQnJXN3pJc3FNUlRuNjhRekNmM0Zla3pJa25Ca1RINXVWcGl3N1A3bzMtTDFuald0eUFHRHdJWHF3?oc=5",
-          "at": "2026-12-23T02:34:50.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Cavaliers and Timberwolves Explore Anthony Davis Trade - bsinews.id",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9JTUdkclM0OGZhQUw1MjJDNVlEM04yVmxIOHBhdVpJTE5uR1VsZGJ1Mm05MzcwYTVIb3BPTHBrT0hpbGtac25MdzNidGpCd0x2ODhRWTRvRFZLUnVwOS1xMUlRNTd4dm94X0d1RTRaczQ1UQ?oc=5",
-          "at": "2026-12-23T02:36:51.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Anthony Davis Trade Talks Draw Cavaliers Wolves and 76ers - BeritaJejaring.co.id",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE45cGpvZjBkX3ZjUU51aEJiN0V3ZzdJV20zaWZNS19lNlJvRXZVTlJnZzJ1aEV6dGd1RFJmSld3LXBYY0JXVXlPNHRtbEV1TUExNFY3c3JOUlhDaXpFdFk4YUd1TXJ3cnFJRFo5Z2ZwZkVGZ2pxeWo0?oc=5",
-          "at": "2026-12-23T02:36:58.000Z"
-        }
-      ],
-      "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
-      ]
-    },
-    {
-      "id": "jalen-brunson|injury|2026-12-22",
-      "firedAt": "2026-12-23T02:40:59.754Z",
-      "update": false,
-      "entity": {
-        "name": "Jalen Brunson",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "San Francisco 49ers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "SF",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Jalen Brunson’s Knicks injury absence might not be a long one - New York Post",
+      "headline": "George Kittle’s battle back from injury vaults him into Comeback Player of Year conversation",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -249,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T02:16:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-23T04:30:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jalen Brunson’s Knicks injury absence might not be a long one - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQYnR3aHNYV2VKeUJ5Mm1DSG5YOFZmUkZXbHBuQlE4MTN4NlVnSF8tZzZ1NDJheXlJQWZxbWppeEM5TFRTT1FzT2FrZ3FXcGtfT3V1NnBsMGIxbEdIMHdONDZ2VU9WR25lUFVSNm13RERjUFprMWRFWDBBamVNNlB1RWI5c1RVVXFIal9yLVRUa3Q0UzNzb1NtSGRYcldGQUk?oc=5",
-          "at": "2026-12-23T02:16:00.000Z"
+          "title": "“Almost Brought Him to Tears”: 49ers Legend Says He Made Deion Sanders Emotional by Defending Shedeur Against Critics - AOL.com",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3ZXBlWUtSTllnWUl4OW5vWHVoNHRXZ3F5VXVZTGpEM2RiN2kxYVVJQV9BcWtRWHlxR0JzcmJuUnN0VmhNY2xGaU4tSW91ZkdqYkE4MFJzQ0NFdHMwUGliby1qd2FIOTR4WlNEN2w3aHpzVEQ1dDVVQVExc0NpYzg?oc=5",
+          "at": "2026-12-23T04:30:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Jalen Brunson’s Knicks injury absence might not be a long one",
-          "url": "https://sports.yahoo.com/nba/articles/jalen-brunson-knicks-injury-absence-021638019.html",
-          "at": "2026-12-23T02:16:38.000Z"
+          "title": "George Kittle’s battle back from injury vaults him into Comeback Player of Year conversation",
+          "url": "https://sports.yahoo.com/nfl/articles/george-kittle-battle-back-injury-043420775.html",
+          "at": "2026-12-23T04:34:20.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Brunson press conference",
-        "Jalen Brunson injury",
-        "Jalen Brunson locker room"
+        "San Francisco 49ers press conference",
+        "San Francisco 49ers injury",
+        "San Francisco 49ers locker room"
       ]
     }
   ]
