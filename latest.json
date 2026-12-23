@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T23:41:00.813Z",
+  "ranAt": "2026-12-23T23:51:00.663Z",
   "dryRun": false,
-  "itemCount": 598,
+  "itemCount": 614,
   "watching": 65,
   "health": [
     {
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|injury|2026-12-23",
-      "firedAt": "2026-12-23T23:41:00.813Z",
+      "id": "jalen-brunson|injury|2026-12-23",
+      "firedAt": "2026-12-23T23:51:00.663Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Jalen Brunson",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "is anthony davis playing tonight",
+      "headline": "jazz vs knicks",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T23:20:00.000Z",
+      "firstSeenAt": "2026-12-23T23:30:00.000Z",
       "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "is anthony davis playing tonight",
-          "url": "https://sports.yahoo.com/nba/articles/wizards-call-anthony-davis-injury-174015753.html",
-          "at": "2026-12-23T23:20:00.000Z"
+          "title": "jazz vs knicks",
+          "url": "https://sportsbook.fanduel.com/basketball/nba/utah-jazz-@-new-york-knicks-36460276",
+          "at": "2026-12-23T23:30:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Anthony Davis Faces Injury Concern Before Wizards Meet Cavaliers - Demokratis.co.id",
-          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vRFBVQkl0LXBQTTRPWW5DUTZuMFc3RnZja3NvNEk5TENldWFLb2ktTFRUZUxscHViMEJtUk5TbW9GMW55QjNWTG1pRFpHeVFhb1FOQjJoTmVWVlkxUkdNclVhcUpoWVd6bWhRc2ZBNnU2cC0w?oc=5",
-          "at": "2026-12-23T23:33:00.000Z"
+          "title": "Knicks Restore Jalen Brunson for Jazz Clash After Wrist Injury - bsinews.id",
+          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA5d0xGalNaYnZ6WXFTV2xtX0JxVU9oWVY4dUlzQjRGcWFsakpRaUx2MnFvSS1kbG1rV1Z0bGRGT3FyX2xxeWlWSVFwYWxlb1UwWEhVeUJFMUZ1bWZYY1BBbmYwT21CZw?oc=5",
+          "at": "2026-12-23T23:47:00.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis injury",
-        "Anthony Davis locker room"
+        "Jalen Brunson press conference",
+        "Jalen Brunson injury",
+        "Jalen Brunson locker room"
       ]
     }
   ]
