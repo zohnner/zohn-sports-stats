@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-23T15:20:59.122Z",
+  "ranAt": "2026-12-23T15:51:01.569Z",
   "dryRun": false,
-  "itemCount": 644,
+  "itemCount": 607,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,58 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "philadelphia-eagles|injury|2026-12-23",
-      "firedAt": "2026-12-23T15:20:59.122Z",
+      "id": "mike-mccarthy|fired|2026-12-23",
+      "firedAt": "2026-12-23T15:51:01.569Z",
       "update": false,
       "entity": {
-        "name": "Philadelphia Eagles",
-        "kind": "team",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": "PHI",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Saquon Barkley Injury Update: Eagles Fan Receive Unfortunate Update - Last Word On Sports",
+      "event": "fired",
+      "headline": "Young Penguins fan calls for Mike McCarthy firing in scoreboard message - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T15:07:30.000Z",
-      "score": 19,
+      "firstSeenAt": "2026-12-23T15:36:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Saquon Barkley Injury Update: Eagles Fan Receive Unfortunate Update - Last Word On Sports",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE04S0J3elZGcXBhNUVNNE1VN1FPUlJXM29UQzZiSjdyTExEN1MzZ1lvTmFxVUU2M1VmbkJuYkpmWUxtZ21BV21YWHFvbXFFNkFtRWFmRXJKLWJmSUw0ck54R0hSZXhPYjBqLXlRdmJBTFp0Q1RHM05NcUdJWDJrdw?oc=5",
-          "at": "2026-12-23T15:07:30.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles lose defensive tackle to season-ending injury - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPc1pRNlpkc3FQSzhJMG0xOTRvSGJSUVJrWXZrRHAtNHZaWjFQMy12djNwdS1KeGJwU3JVbVl0S2VjS0dsRk42QWpaWFNmRzRGYjNjaHFmcDhrQTZJa0xWb2c0bE8xUlZNYWpqVkhWdVZYdHg2bXgyY3dmU0ZWM1AyeUdvdFJvcmxtNEswR3hzUWNKdw?oc=5",
-          "at": "2026-12-23T15:10:51.000Z"
+          "title": "Young Penguins fan calls for Mike McCarthy firing in scoreboard message - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOY2g2QU9xSzNOQXdBMWgzSW5vUFI3UnFuYmpkYzM2R1BWT3dQME9RNlVpdmRUa1hwTTR4YUxubzRUcndLbW1kWjlCN3lPZmNGSG5wbFZEeUpETllRWExYM0t2TF9zbGlKYVduTURxTVBtcE55TzJkU19jZnJFQUpqVWRlaXJLdVZHVUlsN2RKV3NHa3RfYlkyZ19oY1pxeGRkYnNOYWZ4dE9Ob3cybVZB?oc=5",
+          "at": "2026-12-23T15:36:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Eagles lose defensive tackle to season-ending injury",
-          "url": "https://sports.yahoo.com/nfl/articles/eagles-lose-defensive-tackle-season-151051916.html",
-          "at": "2026-12-23T15:10:51.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles news: Byron Young's pectoral injury will cost him rest of season - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMFBudGJTQmFud19INmZtTFJDalQ0dDdmdmlCdEkta1JmSGVDckFSa2RZSGJWVVhtNnVyRVVpSzRKOXlfMXpIdlRUckdyeFVpbVZfUVhyZjdwbU16SndLQWIwemZNX3kwb3hzb0pXdjk2aW1wblpoOGdUWnJfcmI2UmtCcXFHS3YzSFVTNVI2NW5XRGM1RXYzZWNJOExfbW5zeUJIZmUwR2FKSmVhZnpNSkJNTXk?oc=5",
-          "at": "2026-12-23T15:11:17.000Z"
+          "title": "Young Penguins fan calls for Mike McCarthy firing in scoreboard message",
+          "url": "https://sports.yahoo.com/nfl/articles/young-penguins-fan-calls-mike-153608764.html",
+          "at": "2026-12-23T15:36:08.000Z"
         }
       ],
       "searchHints": [
-        "Philadelphia Eagles press conference",
-        "Philadelphia Eagles injury",
-        "Philadelphia Eagles locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy fired",
+        "Mike McCarthy locker room"
       ]
     }
   ]
