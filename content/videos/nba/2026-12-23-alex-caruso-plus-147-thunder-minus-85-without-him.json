@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-23-alex-caruso-plus-147-thunder-minus-85-without-him",
+  "team": "OKC",
+  "teamName": "Oklahoma City Thunder",
+  "name": "Alex Caruso",
+  "caption": "Alex Caruso is +147 for the Oklahoma City Thunder this season, the best on the team; next is +79. In every other OKC minute they're -85. The Thunder were 26-3 at this point last season and are 15-14.",
+  "hashtags": ["#AlexCaruso", "#OKCThunder", "#ShaiGilgeousAlexander", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "This season OKC wins *Alex Caruso's* minutes and loses the rest." },
+    { "type": "stat", "kicker": "OKC, Caruso on the floor", "value": "+147", "label": "in 429 minutes" },
+    { "type": "bars", "title": "Thunder plus-minus through 29 games", "rows": [
+      { "label": "Caruso on", "value": 147, "hi": true },
+      { "label": "Whole season", "value": 62 },
+      { "label": "Caruso off", "value": -85 }
+    ] },
+    { "type": "text", "text": "With him playing, OKC is *12-8*. Without him, 3-6." },
+    { "type": "text", "text": "Last season at this point: 26-3. Now: 15-14." }
+  ]
+}

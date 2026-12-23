@@ -1,0 +1,202 @@
+{
+ "facts": [
+  {
+   "key": "caruso_pm",
+   "value": 147,
+   "label": "derived: Alex Caruso's plus-minus summed over OKC's 29 games (20 played), from each game's boxscore.players plusMinus",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "off_pm",
+   "value": -85,
+   "label": "derived: OKC point margin in all minutes without Caruso on the floor (season margin 62 minus his +147)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "margin",
+   "value": 62,
+   "label": "derived: OKC total point margin through 29 games, sum of final scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "games",
+   "value": 29,
+   "label": "OKC games played in 2026-27, also its 29-game marks",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "okc_w",
+   "value": 15,
+   "label": "OKC wins through 29 games (15-14), also its wins in 2026-27 so far",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "okc_l",
+   "value": 14,
+   "label": "OKC losses through 29 games (15-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "prev_w",
+   "value": 26,
+   "label": "OKC wins through 29 games, 2025-26 (26-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "prev_l",
+   "value": 3,
+   "label": "OKC losses through 29 games, 2025-26 (26-3); also Holmgren, Jalen Williams and Wallace games played (the first 3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "car_g",
+   "value": 20,
+   "label": "games Caruso has played (minutes > 0 in the box score)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "with_w",
+   "value": 12,
+   "label": "derived: OKC record in Caruso's 20 games, wins (12-8)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "with_l",
+   "value": 8,
+   "label": "derived: OKC record in Caruso's 20 games, losses (12-8)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "with_m",
+   "value": 123,
+   "label": "derived: OKC point margin in the 20 games Caruso played",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "wo_g",
+   "value": 9,
+   "label": "games Caruso has not played",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "wo_w",
+   "value": 3,
+   "label": "derived: OKC record without Caruso, wins (3-6)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "wo_l",
+   "value": 6,
+   "label": "derived: OKC record without Caruso, losses (3-6)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "wo_m",
+   "value": -61,
+   "label": "derived: OKC point margin in the 9 games Caruso did not play",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "car_min",
+   "value": 429,
+   "label": "derived: Caruso minutes, sum of box-score minutes over his 20 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "team_min",
+   "value": 1392,
+   "label": "derived: OKC team minutes, 29 games x 48, no overtime games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "off_min",
+   "value": 963,
+   "label": "derived: OKC minutes without Caruso on the floor (1392 - 429)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "car_48",
+   "value": 16.4,
+   "label": "derived: Caruso plus-minus per 48 minutes (147 / 429 x 48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "off_48",
+   "value": -4.2,
+   "label": "derived: OKC margin per 48 minutes without Caruso on the floor (-85 / 963 x 48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "stirtz_pm",
+   "value": 79,
+   "label": "derived: Bennett Stirtz plus-minus over 29 games, next-best on OKC",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "sga_pm",
+   "value": 64,
+   "label": "derived: Shai Gilgeous-Alexander plus-minus over 28 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "sga_g",
+   "value": 28,
+   "label": "games Gilgeous-Alexander has played",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "sga_ppg",
+   "value": 30.9,
+   "label": "derived: Gilgeous-Alexander points per game over 28 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "det_score",
+   "value": 127,
+   "label": "DET final score vs OKC, 2026-12-22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910170"
+  },
+  {
+   "key": "okc_det",
+   "value": 117,
+   "label": "OKC final score at DET, 2026-12-22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910170"
+  },
+  {
+   "key": "per48",
+   "value": 48,
+   "label": "minutes in a regulation game, the basis for the per-48 rates",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "off_48_abs",
+   "value": 4.2,
+   "label": "derived: points OKC is outscored by per 48 minutes without Caruso on the floor",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "car_mpg",
+   "value": 21.5,
+   "label": "derived: Caruso minutes per game played (429 / 20 = 21.45)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "dal_m",
+   "value": 24,
+   "label": "OKC loss at DAL by 24 (120-96), 2026-10-28, a game Caruso did not play",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909891"
+  },
+  {
+   "key": "hou_m",
+   "value": 21,
+   "label": "OKC loss at HOU by 21 (119-98), 2026-10-31, a game Caruso did not play",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909902"
+  },
+  {
+   "key": "worst2",
+   "value": 2,
+   "label": "derived: OKC's 2 largest losses this season (-24 at DAL, -21 at HOU; next is -20 at POR, which Caruso played)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2027"
+  }
+ ]
+}

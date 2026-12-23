@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-23-alex-caruso-plus-147-thunder-minus-85-without-him",
+      "title": "OKC is +147 with Alex Caruso on the floor this season and -85 without him",
+      "dek": "The Thunder were 26-3 at this point last season and are 15-14 through 29 games; with Caruso playing they are 12-8, without him 3-6.",
+      "date": "2026-12-23",
+      "season": 2027,
+      "teams": [
+        "OKC",
+        "DET"
+      ],
+      "players": [
+        "2991350",
+        "4278073"
+      ],
+      "hero_stat": "+16.4 per 48 minutes with Caruso on the floor; -4.2 per 48 in every other OKC minute",
+      "url": "/nba/stories/2026-12-23-alex-caruso-plus-147-thunder-minus-85-without-him",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-21-clippers-5-22-worst-27-game-start-since-1998-99",
       "title": "The Clippers are 5-22, their worst 27-game start since the 1998-99 season",
       "dek": "They were 6-21 at this point last season, and 5 of this season's 22 losses came by 2 points or fewer.",
