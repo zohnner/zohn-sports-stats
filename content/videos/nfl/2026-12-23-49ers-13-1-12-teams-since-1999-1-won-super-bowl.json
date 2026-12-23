@@ -1,0 +1,18 @@
+{
+  "story": "nfl/2026-12-23-49ers-13-1-12-teams-since-1999-1-won-super-bowl",
+  "team": "SF",
+  "teamName": "San Francisco 49ers",
+  "caption": "The San Francisco 49ers are 13-1, the NFL's best record. Since 1999, 12 teams started 13-1 or better through 14 games: 8 reached the Super Bowl and only the 2009 Saints won it. Does a great start mean anything in February?",
+  "hashtags": ["#SanFrancisco49ers", "#49ers", "#SuperBowl", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Starts this good reach the Super Bowl. They rarely *win* it." },
+    { "type": "stat", "kicker": "49ers, after 14 games", "value": "13-1", "label": "best record in the NFL" },
+    { "type": "bars", "title": "13-1 or better since 1999: how they finished", "rows": [
+      { "label": "Lost Super Bowl", "value": 7 },
+      { "label": "Won Super Bowl", "value": 1, "hi": true },
+      { "label": "Lost conf. title game", "value": 2 },
+      { "label": "Lost 1st playoff game", "value": 2 }
+    ] },
+    { "type": "text", "text": "All 3 teams that started *14-0* lost the Super Bowl." }
+  ]
+}

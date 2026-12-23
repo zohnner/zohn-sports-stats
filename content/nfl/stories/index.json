@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "slug": "2026-12-23-49ers-13-1-12-teams-since-1999-1-won-super-bowl",
+      "title": "The 49ers are 13-1; of 12 teams since 1999 that good, 1 won the Super Bowl",
+      "dek": "Through 14 games, 8 of those 12 teams went on to reach the Super Bowl, and 7 of the 8 lost it.",
+      "date": "2026-12-23",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "SF"
+      ],
+      "players": [],
+      "hero_stat": "12 teams were 13-1 or better through 14 games from the 1999 season to the 2025 season; 1 won the Super Bowl",
+      "url": "/nfl/stories/2026-12-23-49ers-13-1-12-teams-since-1999-1-won-super-bowl",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-22-david-bailey-13-sacks-through-14-games-tied-rookie-high-since-1999",
       "title": "David Bailey's 13 sacks through 14 Jets games tie the rookie high since 1999",
       "dek": "Aldon Smith in 2011 is the only other rookie with 13 through his team's first 14 games, and no rookie since 1999 has finished a season above 14.5.",

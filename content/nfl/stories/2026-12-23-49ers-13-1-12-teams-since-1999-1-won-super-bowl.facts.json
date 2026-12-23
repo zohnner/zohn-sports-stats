@@ -1,0 +1,17 @@
+{"facts": [
+{"key":"sf_w","value":13,"label":"SF wins through 14 games, 2026 season (13-1); also the 13-1 threshold","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"sf_l","value":1,"label":"SF losses through 14 games (13-1); also the 1 team of the 12 that won the Super Bowl","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"games","value":14,"label":"games played by SF through Week 15; also the 14-game cutoff used for every team-season","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"sf_score","value":31,"label":"SF score at LAC, Week 15 (31-21), 2026-12-17","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"lac_score","value":21,"label":"LAC score vs SF, Week 15 (31-21), 2026-12-17","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"left","value":3,"label":"SF regular-season games left after 14 of 17; also the 3 teams that started 14-0 (NE 2007, IND 2009, CAR 2015)","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"first_season","value":1999,"label":"first season in the nflverse schedules file","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"seasons","value":27,"label":"completed seasons checked, 1999 through 2025","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"teams","value":12,"label":"derived: team-seasons 1999-2025 with at least 13 wins in their first 14 regular-season games (by game date)","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"reached_sb","value":8,"label":"derived: of the 12, teams that played in the Super Bowl (NE 2007, IND 2009, CAR 2015, PHI 2004, NO 2009, KC 2020, PHI 2022, KC 2024)","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"lost_sb","value":7,"label":"derived: of the 12, teams that lost the Super Bowl","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"lost_conf","value":2,"label":"derived: of the 12, teams that lost the conference championship game (JAX 1999, PIT 2004); also those that lost their first playoff game after a bye (IND 2005, GB 2011)","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"unbeaten_l","value":0,"label":"losses for the 3 teams that started 14-0","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"no_season","value":2009,"label":"season of the only Super Bowl winner among the 12 (New Orleans, beat 14-0-start Indianapolis 31-17)","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"},
+{"key":"no_sb_l","value":17,"label":"IND score in the 2009 season Super Bowl (NO 31, IND 17)","source":"https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"}
+]}
