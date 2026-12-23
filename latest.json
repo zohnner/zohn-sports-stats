@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T17:11:18.277Z",
+  "ranAt": "2026-12-23T17:30:57.792Z",
   "dryRun": false,
-  "itemCount": 640,
+  "itemCount": 585,
   "watching": 65,
   "health": [
     {
@@ -25,14 +25,14 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,14 +43,14 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "philadelphia-eagles|benched|2026-12-23",
-      "firedAt": "2026-12-23T17:11:18.277Z",
+      "id": "dallas-cowboys|signed|2026-12-23",
+      "firedAt": "2026-12-23T17:30:57.792Z",
       "update": false,
       "entity": {
-        "name": "Philadelphia Eagles",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "PHI",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Eagles QB Joe Milton reportedly out for the season due to high-ankle sprain, Tanner McKee to start",
+      "event": "signed",
+      "headline": "Brian Schottenheimer's Contract Could Save Job With the Dallas Cowboys - Yardbarker",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,39 +194,39 @@
       "sourceCount": 2,
       "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T16:47:34.000Z",
+      "firstSeenAt": "2026-12-23T17:06:17.000Z",
       "score": 19,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "‘I Applaud Schotty’: Darren Woodson Backs Dallas Cowboys Benching George Pickens For Opening Series - dallassportsjournal.com",
+          "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZWdVcE05TTZWNDBueDY5SVAtbE1OZE5RN1ZVcHVmVGp3bHhtREJLQ2RGYVB6c3AybVhUSjdMSGhvaUVpN1M0LUJCQmFzVzVLaTdpWEU4VkxqLWlvX0VCeWtfOEoyMjg1Y3g3TTl3V1dhM3NkOXRKbUJkNXQ3UGZSOGhvYVpyZw?oc=5",
+          "at": "2026-12-23T17:06:17.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Brian Schottenheimer's Contract Could Save Job With the Dallas Cowboys - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPd00zTUdKWkxYY3JuRjRLQk5XaE9wOFAtMkk0Zkozdkl2NDBrRkdNWVNjZ2FHM3lsbV9JOS1DbFF5cFV1UDRSZVJJaEI0cUg4SUktQzNId214MlVoV0JqS01yTzVoOHEyNm5lLVNYWk52Q0xYSTBrRkxUeUc4NzZnbjlYam1FMzlVdkM5akVYNm5hWGJXQk9kR2t1cXllNk1sdWh2N2JET19HWUM2Q214Z0ZLYTRLa3RMR1IxT3IzUnJLdjJRQ2c?oc=5",
+          "at": "2026-12-23T17:09:21.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Eagles QB Joe Milton reportedly out for the season due to high-ankle sprain, Tanner McKee to start",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/eagles-qb-joe-milton-reportedly-out-for-the-season-due-to-high-ankle-sprain-tanner-mckee-to-start-164734018.html",
-          "at": "2026-12-23T16:47:34.000Z"
+          "title": "Cowboys TE Jake Ferguson reportedly shut down for the season due to knee surgery",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/cowboys-te-jake-ferguson-reportedly-shut-down-for-the-season-due-to-knee-surgery-172330658.html",
+          "at": "2026-12-23T17:23:30.000Z"
         },
         {
           "family": "google_news",
-          "title": "Eagles QB Joe Milton reportedly out for the season due to high-ankle sprain, Tanner McKee to start - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPNzFGMEZDY2RGaVVrODV3cGRDWDZ3TFl4TWkwamFOaU04dDRxcGVTR0JyS1dkU3Y1ZmNSS0szOWJGRGJKWVdKRkVHVkFOR3FCRTlYYVJDaG5fSmwtYWJBNVNFRFFDZ3ZOOHh4RFhEc2FVUEQxT2x2NXI0aG5uSTZudDhFWENjeTRBMDE3Sm9EMzU3TFFFcFdjS29jOGs5ZnFUZEEyRjNlS256MlBsVUgxaGlpcjh3ZFJ2M0pnTEVzclNZZ3RMMGZrWGtiQm1pYnhDN1k2LXFXWnJxZlhPYmc?oc=5",
-          "at": "2026-12-23T16:48:10.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Report: Eagles DL Byron Young (pectoral) out for season - Big News Network.com",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNc0tXTFFEYk85ZHpLRjB4elBiWC1oU1ZEUDNZVkJOUmRpOFFSV1NYSFlzQ3JNNHJQVGhDcVc4NWZHaTBsendIc0hraDBxU2thNDgwT3g0TW82eEpvR3dJZmQ1aWs0cE1qN256VjJ4OVpVVndNbThhdVRpNHpuZDJiZHByVTZJOGxpZ3ZQQkJaQ2tnQmtiYlY5ajZlNGlpZzg?oc=5",
-          "at": "2026-12-23T16:55:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Report: Eagles DL Byron Young (pectoral) out for season - WJOX-FM",
-          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNa1ZpMjBSVnQxZnV2VlYxeVdSVjVTSTlqa2NmeTBTc0RQSV8xR0g5alJJSHhfT3hURWNaME1YZXMwMWF2NHNLd2pPNTdSUFQybnViSjI2NXFNOHI0d0NaME55cFFDOUQ5TWQwb2U3MnlQSWVXc1FqS0haZVo1b211UFdJSU1DNlVoV3FQN2ozSQ?oc=5",
-          "at": "2026-12-23T16:56:34.000Z"
+          "title": "Cowboys Key Details on Brian Schottenheimer Contract Reveals Amid Rumors - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQRzJhZ3NMdnl2R3d1ZE5VVVZRc1pXMlFZNjJJR01pR3drN2pVTVhLVTU1a2JWMjFya0RxRUFhMGY5U2NZWkhDcHBJWWVkRnNEMUtGcEhUMXBBOHRxSkE1RXpaVE9HWU5OTkVTaFFjY0FzM0pWeTN0a3ZNa2ZWMWVCSlRLUHJYQkhyNG5Ub1FnQ0VLZnUtQURGVGdWb242UDhYN3hwOXNMZ2Y?oc=5",
+          "at": "2026-12-23T17:29:00.000Z"
         }
       ],
       "searchHints": [
-        "Philadelphia Eagles press conference",
-        "Philadelphia Eagles benched",
-        "Philadelphia Eagles locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys signed",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
