@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T04:51:14.885Z",
+  "ranAt": "2026-12-23T05:01:14.461Z",
   "dryRun": false,
-  "itemCount": 528,
+  "itemCount": 500,
   "watching": 65,
   "health": [
     {
@@ -43,20 +43,20 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -157,8 +157,8 @@
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "san-francisco-49ers|injury|2026-12-22",
-      "firedAt": "2026-12-23T04:51:14.885Z",
+      "id": "stephen-curry|injury|2026-12-23",
+      "firedAt": "2026-12-23T05:01:14.461Z",
       "update": false,
       "entity": {
-        "name": "San Francisco 49ers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "SF",
+        "name": "Stephen Curry",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "George Kittle’s battle back from injury vaults him into Comeback Player of Year conversation",
+      "headline": "Steve Kerr’s message to Warriors fans about Stephen Curry sitting out games due to injury - ClutchPoints",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T04:30:00.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-23T04:40:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "“Almost Brought Him to Tears”: 49ers Legend Says He Made Deion Sanders Emotional by Defending Shedeur Against Critics - AOL.com",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFA3ZXBlWUtSTllnWUl4OW5vWHVoNHRXZ3F5VXVZTGpEM2RiN2kxYVVJQV9BcWtRWHlxR0JzcmJuUnN0VmhNY2xGaU4tSW91ZkdqYkE4MFJzQ0NFdHMwUGliby1qd2FIOTR4WlNEN2w3aHpzVEQ1dDVVQVExc0NpYzg?oc=5",
-          "at": "2026-12-23T04:30:00.000Z"
+          "family": "trends",
+          "title": "klay thompson",
+          "url": "https://www.espn.com/nba/story/_/id/50854132/heat-klay-thompson-reaches-3000-career-3-pointers",
+          "at": "2026-12-23T04:40:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "George Kittle’s battle back from injury vaults him into Comeback Player of Year conversation",
-          "url": "https://sports.yahoo.com/nfl/articles/george-kittle-battle-back-injury-043420775.html",
-          "at": "2026-12-23T04:34:20.000Z"
+          "family": "google_news",
+          "title": "Steve Kerr’s message to Warriors fans about Stephen Curry sitting out games due to injury - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNQmpCckwyWGtMUmE5dEpVMWdvaURseEh2bEZ1ZVVQNVBCajY5alo4V3pQd1VGWUh0aFJZWnZHbURNMzZ2cmRPYllBbnY3REZnMG9jNFBhMDY1NDZ5WEgxMzdlRF9wNFNQOXZPXzU1dkNzVldENTBBXzh6VGRYZkN2cWl6ZWRtZTlJalRfV20xZ1otbk15R2QwcUFXaDdPTHl5eFh1UkZnZEZEQzJKZnFQZzRhVnhNam90dEZiczc1NmVRSl96YjZkVWFsSDhHdnZKcG5F?oc=5",
+          "at": "2026-12-23T04:42:00.000Z"
         }
       ],
       "searchHints": [
-        "San Francisco 49ers press conference",
-        "San Francisco 49ers injury",
-        "San Francisco 49ers locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
