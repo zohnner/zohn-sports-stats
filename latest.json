@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T21:21:20.238Z",
+  "ranAt": "2026-12-23T21:31:13.719Z",
   "dryRun": false,
-  "itemCount": 650,
+  "itemCount": 595,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,43 +175,37 @@
   ],
   "candidates": [
     {
-      "id": "philadelphia-eagles|injury|2026-12-23",
-      "firedAt": "2026-12-23T21:21:20.238Z",
-      "update": true,
+      "id": "houston-texans|injury|2026-12-23",
+      "firedAt": "2026-12-23T21:31:13.719Z",
+      "update": false,
       "entity": {
-        "name": "Philadelphia Eagles",
+        "name": "Houston Texans",
         "kind": "team",
         "sport": "nfl",
-        "team": "PHI",
+        "team": "HOU",
         "teamId": null
       },
       "event": "injury",
-      "headline": "saquon barkley",
+      "headline": "Eagles Hit With Brutal Season-Ending Injury Day Before Texans Game - Heavy.com",
       "sourceFamilies": [
-        "espn",
         "google_news",
-        "trends",
-        "yahoo"
+        "shows"
       ],
-      "sourceCount": 4,
-      "mentionCount": 8,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T21:00:00.000Z",
-      "score": 51,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-23T21:07:17.000Z",
+      "score": 23,
+      "showUploads": [
+        {
+          "show": "The Pat McAfee Show",
+          "title": "The Pat McAfee Show's Picks For NFL's Christmas Week 16 Weekend",
+          "url": "https://www.youtube.com/watch?v=TCoxXzjNYGg",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
-        {
-          "family": "trends",
-          "title": "saquon barkley",
-          "url": "https://www.nbcsportsphiladelphia.com/nfl/philadelphia-eagles/eagles-injury-report-saquon-barkley-jalen-carter-listed-as-dnp/776198/",
-          "at": "2026-12-23T21:00:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles’ Saquon Barkley placed on IR, officially ending 2026 season - The Big Lead",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOMWVCU3ZCd0ZldnNHQW1GWHY5ZmNzZ1NGVWJDU0hfalFqbUFCSndkcmx2blkyX2xXajJWQlRnaWs0aXBsbWlzY3JCY1BiN1FoOFB6YVZWeFZETlhlTWNDS3FNMV8ybXdsTU5uX2FrU3ZEcDd3aXhzZHRBemhmTTd2dENxWGJaVk1aOE9VYzZTd3dYS09o?oc=5",
-          "at": "2026-12-23T21:06:16.000Z"
-        },
         {
           "family": "google_news",
           "title": "Eagles Hit With Brutal Season-Ending Injury Day Before Texans Game - Heavy.com",
@@ -219,40 +213,16 @@
           "at": "2026-12-23T21:07:17.000Z"
         },
         {
-          "family": "espn",
-          "title": "Sources: Eagles to put Saquon Barkley on IR, ending RB's injury-plagued season",
-          "url": "https://www.espn.com/nfl/story/_/id/50868781/sources-eagles-put-saquon-barkley-season-ending-ir",
-          "at": "2026-12-23T21:09:48.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "The Philadelphia Eagles Have an Unlikely Starting QB Option for 2027 - Athlon Sports",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPUXRvRFhOUEE0aWo0VDZxbFVWa25tX1VaUTN1SkZfWmJtX1FsQ1NCa1g3ODIydFlYTjNuS2pNa3lBSjdjbkQ3SWYyVl9JWV8zTzF0VEhGTGtWb25WS1dJN1VrLURidE9PbFB2VDcyVTB1ZUhOWnpGUXZTckg1OXAxVHh5V3NNbHNaRXBXUHNhdkZYeThBbEY0R0ZDQzlrZ19yWHo1Sk1GZ3VLZXFn?oc=5",
-          "at": "2026-12-23T21:15:36.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles place star RB Saquon Barkley on IR, ending his season - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOOWFhb0RZc2gxbTVCU2N2c0VKckxuSERiQVZ0WnRQY3ZyMTR3SHFWbWZVci1GXzZVVDVQVi1xck9HZVB6TnpiZlVfZGZMSTNjZGJpb3NlMm93SkwwT0Z3eGIza2RGNGJDbGliRktsaFBzWFpoWlpmbTBNQUQwWHgyU2U4OHUteHpmRWI3Q3hLWEU5bzhsRENrUDAwR1UwTl9MUUVROVU0VHhINncxMXNqS2VZVk5Ld3l1RmhwYWcyWXhqS2c?oc=5",
-          "at": "2026-12-23T21:16:02.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Eagles place star RB Saquon Barkley on IR, ending his season",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/eagles-place-star-rb-saquon-barkley-on-ir-ending-his-season-211602111.html",
-          "at": "2026-12-23T21:16:02.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Eagles QB Joe Milton out for the season due to high ankle sprain, Tanner McKee to start - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQYmttM2pIVkpMT1NaR1pVQkEtZXdQdjcwZkpaZ3ZkY1VmLTRJZ25HU1ExR29lZUgzZVFkNE9XT3FBV2dVTnBXNTRVT0xXV0NLbjJ0S01OY1RNYVdUdWdYbzVnTjRfU0wxVzhiWjdFRV9Yb0ZzWFcxOXlYTzNtbTN3TExRd1czV0xKNmdsTWgxRGtBbHZJclZFZ1pyaVpWcU0xX3hsN3R5eHBQWWZESld0NXNqMjNzWkgxR1lUZWltVXpKQVNfMkpIcGpzWFJhVXM?oc=5",
-          "at": "2026-12-23T21:17:48.000Z"
+          "family": "shows",
+          "title": "The Pat McAfee Show's Picks For NFL's Christmas Week 16 Weekend",
+          "url": "https://www.youtube.com/watch?v=TCoxXzjNYGg",
+          "at": "2026-12-23T21:15:18.000Z"
         }
       ],
       "searchHints": [
-        "Philadelphia Eagles press conference",
-        "Philadelphia Eagles injury",
-        "Philadelphia Eagles locker room"
+        "Houston Texans press conference",
+        "Houston Texans injury",
+        "Houston Texans locker room"
       ]
     }
   ]
