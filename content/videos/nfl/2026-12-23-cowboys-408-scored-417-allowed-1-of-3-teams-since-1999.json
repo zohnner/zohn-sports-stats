@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-23-cowboys-408-scored-417-allowed-1-of-3-teams-since-1999",
+  "team": "DAL",
+  "teamName": "Dallas Cowboys",
+  "caption": "The Dallas Cowboys have scored 408 points and allowed 417 through 14 games. Since 1999, only 3 teams passed 400 both ways, and 2 of them are the last 2 Cowboys teams. Is it the defense or the whole team?",
+  "hashtags": ["#DallasCowboys", "#LosAngelesRams", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Dallas scores like a contender and gives it *all back*." },
+    { "type": "stat", "kicker": "Cowboys, through 14 games", "value": "408-417", "label": "points scored and allowed" },
+    { "type": "bars", "title": "Points allowed through 14 games", "rows": [{ "label": "2000 Rams", "value": 412 }, { "label": "2025 Cowboys", "value": 420 }, { "label": "2026 Cowboys", "value": 417, "hi": true }] },
+    { "type": "text", "text": "Since 1999, only these 3 teams scored and allowed 400 through 14 games." },
+    { "type": "stat", "kicker": "When Dallas scores 30 or more", "value": "4-4", "label": "teams usually win 87%" }
+  ]
+}

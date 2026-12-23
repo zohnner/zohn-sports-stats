@@ -16,6 +16,24 @@
       "sport": "nfl"
     },
     {
+      "slug": "2026-12-23-cowboys-408-scored-417-allowed-1-of-3-teams-since-1999",
+      "title": "The Cowboys are 1 of 3 teams since 1999 to score and allow 400 through 14 games",
+      "dek": "Dallas has lost 4 games in which it scored 30 or more, tied for the most through 14 games since 1999; from 1999 through 2025, teams that scored 30 won 87% of the time.",
+      "date": "2026-12-23",
+      "season": 2026,
+      "hook": "What went wrong, again, for the Cowboys' defense this season",
+      "hook_url": "https://www.espn.com/nfl/story/_/id/50859047/dallas-cowboys-defense-schottenheimer-parker-pettine",
+      "week": 15,
+      "teams": [
+        "DAL",
+        "LAR"
+      ],
+      "players": [],
+      "hero_stat": "408 scored, 417 allowed through 14 games; the only other teams past 400 both ways were the 2000 Rams and the 2025 Cowboys",
+      "url": "/nfl/stories/2026-12-23-cowboys-408-scored-417-allowed-1-of-3-teams-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-22-david-bailey-13-sacks-through-14-games-tied-rookie-high-since-1999",
       "title": "David Bailey's 13 sacks through 14 Jets games tie the rookie high since 1999",
       "dek": "Aldon Smith in 2011 is the only other rookie with 13 through his team's first 14 games, and no rookie since 1999 has finished a season above 14.5.",

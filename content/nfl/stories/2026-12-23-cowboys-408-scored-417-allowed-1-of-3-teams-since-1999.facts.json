@@ -1,0 +1,268 @@
+{
+ "facts": [
+  {
+   "key": "dal_w",
+   "value": 5,
+   "label": "DAL wins (5-9)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "dal_l",
+   "value": 9,
+   "label": "DAL losses (5-9)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "dal_pf",
+   "value": 408,
+   "label": "DAL points scored through 14 games, 3rd most of 32",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "dal_pa",
+   "value": 417,
+   "label": "DAL points allowed through 14 games, 2nd most of 32",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "lar_score",
+   "value": 30,
+   "label": "LAR score in its 30-23 win over DAL, Week 15; also the 30-point threshold",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "dal_score_lar",
+   "value": 23,
+   "label": "DAL score in its 30-23 loss to LAR, Week 15",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rank_pf",
+   "value": 3,
+   "label": "DAL rank in points scored (3rd of 32); also the count of teams since 1999 past 400 both ways; also 3 losses (7 other teams); also 3-3 when allowing under 30; also games left",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "sf_pf",
+   "value": 427,
+   "label": "SF points scored, most in the NFL",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "buf_pf",
+   "value": 424,
+   "label": "BUF points scored, 2nd most",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "rank_pa",
+   "value": 2,
+   "label": "DAL rank in points allowed (2nd of 32); also 2 of the 3 teams are Dallas; also 2 wins when allowing 30+ (2-6)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "teams",
+   "value": 32,
+   "label": "NFL teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "ari_pa",
+   "value": 423,
+   "label": "ARI points allowed, most in the NFL",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "seasons_from",
+   "value": 1999,
+   "label": "first season in the nflverse game logs used",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "n_teams",
+   "value": 893,
+   "label": "derived: team-seasons since 1999 with at least 14 regular-season games (nflverse games.csv, game_type REG, sorted by week)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "games",
+   "value": 14,
+   "label": "games in the comparison window (first 14 regular-season games); also DAL games played",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "threshold",
+   "value": 400,
+   "label": "threshold: 400 points scored and 400 allowed through 14 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "stl_yr",
+   "value": 2000,
+   "label": "season of the St. Louis Rams team",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "stl_pf",
+   "value": 479,
+   "label": "derived: 2000 STL points scored through 14 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "stl_pa",
+   "value": 412,
+   "label": "derived: 2000 STL points allowed through 14 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "stl_w",
+   "value": 9,
+   "label": "derived: 2000 STL record through 14 games, wins (9-5); also DAL losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "stl_l",
+   "value": 5,
+   "label": "derived: 2000 STL record through 14 games, losses (9-5)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "dal25_yr",
+   "value": 2025,
+   "label": "season of last season's Cowboys; also last season in the 30-point win rate window",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "dal25_pf",
+   "value": 407,
+   "label": "derived: 2025 DAL points scored through 14 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "dal25_pa",
+   "value": 420,
+   "label": "derived: 2025 DAL points allowed through 14 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "dal25_w14",
+   "value": 6,
+   "label": "derived: 2025 DAL wins through 14 games (6-7-1); also 2026 DAL losses when allowing 30+ (2-6); also games with under 30 allowed",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "dal25_l14",
+   "value": 7,
+   "label": "derived: 2025 DAL losses through 14 games (6-7-1); also final wins (7-9-1); also 7 other teams with 3 such losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ties",
+   "value": 1,
+   "label": "derived: 2025 DAL ties (6-7-1, 7-9-1); also 1 of 3",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "dal26_yr",
+   "value": 2026,
+   "label": "this season",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "dal25_fl",
+   "value": 9,
+   "label": "derived: 2025 DAL final losses (7-9-1)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "games30",
+   "value": 8,
+   "label": "derived: DAL games scoring 30 or more in 2026 (4-4); also games allowing 30 or more (2-6)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "losses30",
+   "value": 4,
+   "label": "derived: DAL losses when scoring 30 or more (4-4); tied for most through 14 games since 1999 with 2024 CIN and 2002 KC",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "bal",
+   "value": 34,
+   "label": "BAL score in its 34-31 win over DAL, Week 3",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "bal_dal",
+   "value": 31,
+   "label": "DAL score in the 34-31 loss to BAL",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ari",
+   "value": 33,
+   "label": "ARI score in its 33-30 win over DAL, Week 8",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf",
+   "value": 46,
+   "label": "SF score in its 46-40 win over DAL, Week 10",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf_dal",
+   "value": 40,
+   "label": "DAL score in the 46-40 loss to SF",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "phi",
+   "value": 39,
+   "label": "PHI score in its 39-38 win over DAL, Week 12",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "phi_dal",
+   "value": 38,
+   "label": "DAL score in the 39-38 loss to PHI",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rate30",
+   "value": 87,
+   "label": "derived: win percentage of NFL teams scoring 30 or more, regular season 1999-2025 (2885-435-6, 2885/3326 = 86.7%)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "w30",
+   "value": 2885,
+   "label": "derived: wins by teams scoring 30 or more, 1999-2025 regular season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "l30",
+   "value": 435,
+   "label": "derived: losses by teams scoring 30 or more, 1999-2025 regular season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "t30",
+   "value": 6,
+   "label": "derived: ties by teams scoring 30 or more, 1999-2025 regular season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "cin_yr",
+   "value": 2024,
+   "label": "season of the Bengals team with 4 such losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_yr",
+   "value": 2002,
+   "label": "season of the Chiefs team with 4 such losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}
