@@ -1,20 +1,20 @@
 {
-  "ranAt": "2026-12-23T20:11:00.830Z",
+  "ranAt": "2026-12-23T21:00:58.393Z",
   "dryRun": false,
-  "itemCount": 661,
+  "itemCount": 566,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -175,46 +175,111 @@
   ],
   "candidates": [
     {
-      "id": "bill-belichick|remarks|2026-12-23",
-      "firedAt": "2026-12-23T20:11:00.830Z",
+      "id": "mike-mccarthy|remarks|2026-12-23",
+      "firedAt": "2026-12-23T21:00:58.393Z",
       "update": false,
       "entity": {
-        "name": "Bill Belichick",
+        "name": "Mike McCarthy",
         "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UNC",
-        "teamId": 153
+        "sport": "nfl",
+        "team": "PIT",
+        "teamId": null
       },
       "event": "remarks",
-      "headline": "4 Noteworthy Things Bill Belichick Said in His Pre-Duke's Mayo Bowl Presser - 247Sports",
+      "headline": "\"Get this kid on Pat McAfee,\" \"More sense than Art Rooney\": NFL fans react to young Penguins fan's Mike McCarthy verdict at NHL game - Sportskeeda",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "shows"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-23T20:37:00.000Z",
+      "score": 29,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Why Patrick Mahomes & Chiefs are FADING + College Football Playoffs | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=fB6aS82harM",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "\"Get this kid on Pat McAfee,\" \"More sense than Art Rooney\": NFL fans react to young Penguins fan's Mike McCarthy verdict at NHL game - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxQV2kyUW9ycFE1UmdTbm5sSlZweWNkRkVPRW50QWNZeFBWZko1QXN1VDNCS1oxcDhhTUlPTGktQXRkOUh2SXlVNm1ISGowN0R4a3hFOGFsOW9RVGhPVVMyMGxLbGM0UWpLZVFDWVZKTVYyNkk2R0xfSS1uYmlJaV9WamhaLWJ6NXZ2aDJWelg3azR5TTdISnAtQUpmSGpCeVhVMzBzMHRDaU1XNkpWdW11dTBpdmxlM3FNMU9aVWh6X2tkZDdpTGpPYVlvb3NLM0wycHAxRWM4d2F4Wnln?oc=5",
+          "at": "2026-12-23T20:37:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "\"How about f**king somebody make a godd*mn play?”: Jason Kelce slams Steelers locker room amid brutal Mike McCarthy pile-on - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNV0o1Mldia2lBT25NM2NYUVdfMTZwNUFWRkdhZlNMcEljejJZZmJBQ20tY3RqcmVwZkhsRXdFNTFVZUFlZXctZ0VEQzI2UVFadnk1Y1dqUGFfdHhYQmxUdDJkWHIwRXlhVkdySGNvUlI5Qk9lVXQxTEY1d0plRno0ejB2ZTB0UU5JZERPUTMwb3UzaDlvQVBpQVNVRlZEc2ZhQ01ESmhsX2xKUm41ZlBxMWdEc2tieVQ4U2FjWFpEZmJaTDBydFNSTUJ1R3hOcGFkOWQ1TE5JN1A0NFdVTFpyMw?oc=5",
+          "at": "2026-12-23T20:46:00.000Z"
+        },
+        {
+          "family": "shows",
+          "title": "Why Patrick Mahomes & Chiefs are FADING + College Football Playoffs | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=fB6aS82harM",
+          "at": "2026-12-23T20:55:07.000Z"
+        }
+      ],
+      "searchHints": [
+        "Mike McCarthy press conference",
+        "Mike McCarthy remarks",
+        "Mike McCarthy locker room"
+      ]
+    },
+    {
+      "id": "patrick-mahomes|injury|2026-12-23",
+      "firedAt": "2026-12-23T21:00:58.393Z",
+      "update": false,
+      "entity": {
+        "name": "Patrick Mahomes",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "NFL Week 15 QB roundup: Mahomes falters, Herbert shines, and Milton suffers season-ending injury - SSBCrack",
+      "sourceFamilies": [
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T20:03:32.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2026-12-23T20:55:07.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Herd with Colin Cowherd",
+          "title": "Why Patrick Mahomes & Chiefs are FADING + College Football Playoffs | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=fB6aS82harM",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "4 Noteworthy Things Bill Belichick Said in His Pre-Duke's Mayo Bowl Presser - 247Sports",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNWFDMTJMdktOWUwyVTJxMmxBTmM2dFdzc0lvYzdnNllYSXRGRm5MSXBDdGoxZ08xUVB2b3BIRzVTa3dlT2Eyc2c3dTB2NlRRVXhzdWJIZy1uT21hRFRGeVFGdktmSzlTS1RPaHVha0pxQ0h4ZmxxZGJzLWFLTHlwdWlVUlZVOHpDbXVJX1hiVG1yRFpBWlFIRnE5QlFwRjRSLURyallmUWptVFphVG5KODh3?oc=5",
-          "at": "2026-12-23T20:03:32.000Z"
+          "family": "shows",
+          "title": "Why Patrick Mahomes & Chiefs are FADING + College Football Playoffs | Colin Cowherd: THE HERD NFL",
+          "url": "https://www.youtube.com/watch?v=fB6aS82harM",
+          "at": "2026-12-23T20:55:07.000Z"
         },
         {
-          "family": "espn",
-          "title": "UNC star Jordan Shipp vows Bill Belichick won't outrun post-win mayonnaise bath",
-          "url": "https://www.espn.com/college-football/story/_/id/50868482/unc-star-vows-bill-belichick-outrun-post-win-mayo-bath",
-          "at": "2026-12-23T20:06:30.000Z"
+          "family": "google_news",
+          "title": "NFL Week 15 QB roundup: Mahomes falters, Herbert shines, and Milton suffers season-ending injury - SSBCrack",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQMGZZOGlYakdUS1hlcWR2a01OaEJlcXZWZDI5NlRsbjFZYUNBWWI3b3prZWhkQlNXUHRpS1ZvTE9fX1NFR1JzM1ktTTF0bTl3V0FKdW53WC1nQ3BRVFNvYlJFMTlnUzlFdFRsOGFjcGxnX2V5SHFlS2hkSmp0dHhhZDdZc0ljdzUyV2ozTjZwdDZvVFp2XzVCdHRUX2JQVDEteDFIVk1GemYzWDB1UmpNY2hSWEFwTUk0RjUwWA?oc=5",
+          "at": "2026-12-23T20:55:19.000Z"
         }
       ],
       "searchHints": [
-        "Bill Belichick press conference",
-        "Bill Belichick remarks",
-        "Bill Belichick locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes injury",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
