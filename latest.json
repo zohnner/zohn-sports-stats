@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T21:31:13.719Z",
+  "ranAt": "2026-12-23T23:41:00.813Z",
   "dryRun": false,
-  "itemCount": 595,
+  "itemCount": 598,
   "watching": 65,
   "health": [
     {
@@ -31,20 +31,20 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
-    },
-    {
-      "id": "google-news-6",
-      "family": "google_news",
       "ok": true,
       "status": 200
     },
     {
-      "id": "google-news-7",
+      "id": "google-news-6",
       "family": "google_news",
       "ok": false,
       "status": 429
+    },
+    {
+      "id": "google-news-7",
+      "family": "google_news",
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,14 +55,14 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "houston-texans|injury|2026-12-23",
-      "firedAt": "2026-12-23T21:31:13.719Z",
+      "id": "anthony-davis|injury|2026-12-23",
+      "firedAt": "2026-12-23T23:41:00.813Z",
       "update": false,
       "entity": {
-        "name": "Houston Texans",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "HOU",
+        "name": "Anthony Davis",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Eagles Hit With Brutal Season-Ending Injury Day Before Texans Game - Heavy.com",
+      "headline": "is anthony davis playing tonight",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T21:07:17.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Pat McAfee Show",
-          "title": "The Pat McAfee Show's Picks For NFL's Christmas Week 16 Weekend",
-          "url": "https://www.youtube.com/watch?v=TCoxXzjNYGg",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-23T23:20:00.000Z",
+      "score": 30,
+      "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Eagles Hit With Brutal Season-Ending Injury Day Before Texans Game - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdVJxX3FQTHBXQk1PR3ZnQnpWcHM4LTdjLXdIOFltNmhnSFVZdkI0ZDh0amotT1I3ak9VSEc1QWlkemlPZkxJbTBHcFFVZnZWbFhzMjNQQlAtMzBHVEdWX1FmUVlLNjl4ZEdkS3ZvcTB3aTV5ZDlpTW9qVDR3NGJBbkhiV3h3ZkRKSlg2ZHRxaDI5X00?oc=5",
-          "at": "2026-12-23T21:07:17.000Z"
+          "family": "trends",
+          "title": "is anthony davis playing tonight",
+          "url": "https://sports.yahoo.com/nba/articles/wizards-call-anthony-davis-injury-174015753.html",
+          "at": "2026-12-23T23:20:00.000Z"
         },
         {
-          "family": "shows",
-          "title": "The Pat McAfee Show's Picks For NFL's Christmas Week 16 Weekend",
-          "url": "https://www.youtube.com/watch?v=TCoxXzjNYGg",
-          "at": "2026-12-23T21:15:18.000Z"
+          "family": "google_news",
+          "title": "Anthony Davis Faces Injury Concern Before Wizards Meet Cavaliers - Demokratis.co.id",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1vRFBVQkl0LXBQTTRPWW5DUTZuMFc3RnZja3NvNEk5TENldWFLb2ktTFRUZUxscHViMEJtUk5TbW9GMW55QjNWTG1pRFpHeVFhb1FOQjJoTmVWVlkxUkdNclVhcUpoWVd6bWhRc2ZBNnU2cC0w?oc=5",
+          "at": "2026-12-23T23:33:00.000Z"
         }
       ],
       "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans injury",
-        "Houston Texans locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis injury",
+        "Anthony Davis locker room"
       ]
     }
   ]
