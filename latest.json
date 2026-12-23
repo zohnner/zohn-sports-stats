@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T19:40:57.540Z",
+  "ranAt": "2026-12-23T20:11:00.830Z",
   "dryRun": false,
-  "itemCount": 623,
+  "itemCount": 661,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "lamar-jackson|injury|2026-12-23",
-      "firedAt": "2026-12-23T19:40:57.540Z",
+      "id": "bill-belichick|remarks|2026-12-23",
+      "firedAt": "2026-12-23T20:11:00.830Z",
       "update": false,
       "entity": {
-        "name": "Lamar Jackson",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
+        "name": "Bill Belichick",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UNC",
+        "teamId": 153
       },
-      "event": "injury",
-      "headline": "Ravens Receive Important Lamar Jackson Injury News Before Week 16 - Yahoo Sports",
+      "event": "remarks",
+      "headline": "4 Noteworthy Things Bill Belichick Said in His Pre-Duke's Mayo Bowl Presser - 247Sports",
       "sourceFamilies": [
-        "cbs",
+        "espn",
         "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T19:14:03.000Z",
+      "firstSeenAt": "2026-12-23T20:03:32.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Agent's Take: The Machiavellian approach Lamar Jackson should take on his contract negotiations",
-          "url": "https://www.cbssports.com/nfl/news/agents-take-lamar-jackson-baltimore-ravens-contract-negotations-2027/",
-          "at": "2026-12-23T19:14:03.000Z"
+          "family": "google_news",
+          "title": "4 Noteworthy Things Bill Belichick Said in His Pre-Duke's Mayo Bowl Presser - 247Sports",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPNWFDMTJMdktOWUwyVTJxMmxBTmM2dFdzc0lvYzdnNllYSXRGRm5MSXBDdGoxZ08xUVB2b3BIRzVTa3dlT2Eyc2c3dTB2NlRRVXhzdWJIZy1uT21hRFRGeVFGdktmSzlTS1RPaHVha0pxQ0h4ZmxxZGJzLWFLTHlwdWlVUlZVOHpDbXVJX1hiVG1yRFpBWlFIRnE5QlFwRjRSLURyallmUWptVFphVG5KODh3?oc=5",
+          "at": "2026-12-23T20:03:32.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Ravens Receive Important Lamar Jackson Injury News Before Week 16 - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxNUEdoOWY1YXdzeWVhaG8wWFE4akhCMWhPMUp2R2wxYjRWczRIS01FWUd1QVZVQTRoNWl3emRET1AzZVJVV3RoTENkYS1wZ2IyWGc4M1BTWXNUY1V1N3dVSmd1MGJPYkRuR282MmtvTVJ2ZWQ2ZlAyUVM5WmJNU3hZQXVVMk01ZkEwYm9JaTlpUE1oa29WUFE?oc=5",
-          "at": "2026-12-23T19:15:45.000Z"
+          "family": "espn",
+          "title": "UNC star Jordan Shipp vows Bill Belichick won't outrun post-win mayonnaise bath",
+          "url": "https://www.espn.com/college-football/story/_/id/50868482/unc-star-vows-bill-belichick-outrun-post-win-mayo-bath",
+          "at": "2026-12-23T20:06:30.000Z"
         }
       ],
       "searchHints": [
-        "Lamar Jackson press conference",
-        "Lamar Jackson injury",
-        "Lamar Jackson locker room"
+        "Bill Belichick press conference",
+        "Bill Belichick remarks",
+        "Bill Belichick locker room"
       ]
     }
   ]
