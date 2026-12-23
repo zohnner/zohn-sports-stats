@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T08:00:59.223Z",
+  "ranAt": "2026-12-23T11:11:04.578Z",
   "dryRun": false,
-  "itemCount": 551,
+  "itemCount": 583,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|released|2026-12-23",
-      "firedAt": "2026-12-23T08:00:59.223Z",
+      "id": "new-york-giants|injury|2026-12-23",
+      "firedAt": "2026-12-23T11:11:04.578Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
+        "name": "New York Giants",
         "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "NYG",
         "teamId": null
       },
-      "event": "released",
-      "headline": "dallas cowboys waive super bowl wr",
+      "event": "injury",
+      "headline": "NY Giants news: Paulson Adebo injury concern, Colton Hood film review, more - Big Blue View",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T07:40:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-23T11:00:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "dallas cowboys waive super bowl wr",
-          "url": "https://www.si.com/nfl/cowboys/onsi/dallas-cowboys-sign-former-third-round-pick-waive-super-bowl-champion-wr",
-          "at": "2026-12-23T07:40:00.000Z"
+          "family": "google_news",
+          "title": "NY Giants news: Paulson Adebo injury concern, Colton Hood film review, more - Big Blue View",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOR203ZXkzWC1nZE9fdUZqeG9YWmhYZzgySVZSUW9TOGR6SUZueTNHN2hRTzBrMmpoMElZelotWXpPTmRrR0Q3WlFpazN5T2xxNlV6WDdsYWRNZlZ4YTNETVhUZ3MzM1VYZVZQNm44Wlkza0Q2b3B5TWx5TG0zRGdIbjF4SXkzbm4wQ1lybldmeVVHQTBZc2duODF6bUgxV1RhcUdJYnFRX3JBYUh4?oc=5",
+          "at": "2026-12-23T11:00:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Cowboys Waive Valdes Scantling as Wilson Joins Lions - Limapagi",
-          "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBraXN3bjAzUEdndDZpUE85dmFsRXo0T0xrSTJBTmRvT3RaMkxORjdiZlh1TTVaNzNlbXoxdllEUTMyWEZ5eEZ1ZVBxQ0x4eXhaVXNzOVVtaVkwbmlDekxSYVI0QnhLVm9GUjJEWlplODFtZw?oc=5",
-          "at": "2026-12-23T07:56:23.000Z"
+          "family": "yahoo",
+          "title": "Giants news: Paulson Adebo injury concern, Colton Hood film review, more",
+          "url": "https://sports.yahoo.com/nfl/articles/giants-news-paulson-adebo-injury-110000192.html",
+          "at": "2026-12-23T11:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys released",
-        "Dallas Cowboys locker room"
+        "New York Giants press conference",
+        "New York Giants injury",
+        "New York Giants locker room"
       ]
     }
   ]
