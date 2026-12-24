@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-23T23:51:00.663Z",
+  "ranAt": "2026-12-24T00:00:58.733Z",
   "dryRun": false,
-  "itemCount": 614,
+  "itemCount": 632,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jalen-brunson|injury|2026-12-23",
-      "firedAt": "2026-12-23T23:51:00.663Z",
+      "id": "jayson-tatum|trade|2026-12-23",
+      "firedAt": "2026-12-24T00:00:58.733Z",
       "update": false,
       "entity": {
-        "name": "Jalen Brunson",
+        "name": "Jayson Tatum",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "jazz vs knicks",
+      "event": "trade",
+      "headline": "Celtics’ Jaylen Brown trade may have been driven by concerns involving Jayson Tatum - Hoops Wire",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T23:30:00.000Z",
+      "firstSeenAt": "2026-12-23T23:37:48.000Z",
       "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "jazz vs knicks",
-          "url": "https://sportsbook.fanduel.com/basketball/nba/utah-jazz-@-new-york-knicks-36460276",
-          "at": "2026-12-23T23:30:00.000Z"
+          "family": "google_news",
+          "title": "Celtics’ Jaylen Brown trade may have been driven by concerns involving Jayson Tatum - Hoops Wire",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTkhFVkZya1Z4c3gzeXkwd2t4WVJScVBONEYzMEdWMnlDWHp1VHEyOVVadk9SdEQtSGJHVl9Jd3QxNE1aU0R1ODdUU0psRjlNRFh4Uk02bzZfel9zQjM2cFVlSm5LeWROZ24xeXp5RFhCTjVFX3lWaXNPSDNIOXR4S0tVMU1GLXM2dklzWEdOZEtOSGlOdTRONzJ4RUVSS3BPWTFZMjBVSGs?oc=5",
+          "at": "2026-12-23T23:37:48.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Knicks Restore Jalen Brunson for Jazz Clash After Wrist Injury - bsinews.id",
-          "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA5d0xGalNaYnZ6WXFTV2xtX0JxVU9oWVY4dUlzQjRGcWFsakpRaUx2MnFvSS1kbG1rV1Z0bGRGT3FyX2xxeWlWSVFwYWxlb1UwWEhVeUJFMUZ1bWZYY1BBbmYwT21CZw?oc=5",
-          "at": "2026-12-23T23:47:00.000Z"
+          "family": "trends",
+          "title": "trail blazers vs celtics",
+          "url": "https://www.bostonglobe.com/2026/12/23/sports/celtics-trail-blazers-preview-december-23/",
+          "at": "2026-12-23T23:40:00.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Brunson press conference",
-        "Jalen Brunson injury",
-        "Jalen Brunson locker room"
+        "Jayson Tatum press conference",
+        "Jayson Tatum trade",
+        "Jayson Tatum locker room"
       ]
     }
   ]
