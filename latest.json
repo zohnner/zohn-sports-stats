@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-24T23:00:57.312Z",
+  "ranAt": "2026-12-24T23:51:01.103Z",
   "dryRun": false,
-  "itemCount": 612,
+  "itemCount": 565,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,89 +175,77 @@
   ],
   "candidates": [
     {
-      "id": "jalen-hurts|remarks|2026-12-24",
-      "firedAt": "2026-12-24T23:00:57.312Z",
+      "id": "karl-anthony-towns|signed|2026-12-24",
+      "firedAt": "2026-12-24T23:51:01.103Z",
       "update": false,
       "entity": {
-        "name": "Jalen Hurts",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Karl-Anthony Towns",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
+      "event": "signed",
+      "headline": "Karl-Anthony Towns, Knicks reportedly agree to 4-year, $220 million contract extension - Yahoo Sports",
       "sourceFamilies": [
+        "espn",
         "google_news",
         "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 7,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T22:34:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-24T23:41:00.000Z",
+      "score": 37,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnVBZjBrVHV1Wno0ajdaN3RNdEM2WVNSMnRxYnBkRWVEc1FnXzRCZHdoem9BUVkyVFJTMFdBR09oUGtkZl8wRGtQRUI3eTFtTWp4Ri1aay1rN2dVSzk5c2dCRlJNZ0V6WDFxR3IxZE1UcWQ5Y0RZUEN1MUFMVlhIRXJweHRHakx0R3kzYV9CMDU5WE5iaURta2YxSW1mdGlKM21yZXFDWFpuQQ?oc=5",
-          "at": "2026-12-24T22:34:00.000Z"
+          "title": "Karl-Anthony Towns Agrees To Blockbuster Extension With Knicks - NBA Trade Rumors",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBfdU1RTjFLck13ZHNyOGhSQmwzV29VSXZNVDVZNWttc0t4aEg0SUtxOFIzMkJqZ2FrMHUwdjBaZ0FCWmR5a1paUWhoZ3NEQmx2RzZzRU14YS0wT0Y0M2M2cnJRS193c0RESllLRUMxNTZYV29oVnpadg?oc=5",
+          "at": "2026-12-24T23:41:00.000Z"
         },
-        {
-          "family": "yahoo",
-          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama",
-          "url": "https://sports.yahoo.com/nfl/articles/ryan-clark-blasts-one-big-223443126.html",
-          "at": "2026-12-24T22:34:43.000Z"
-        }
-      ],
-      "searchHints": [
-        "Jalen Hurts press conference",
-        "Jalen Hurts remarks",
-        "Jalen Hurts locker room"
-      ]
-    },
-    {
-      "id": "philadelphia-eagles|remarks|2026-12-24",
-      "firedAt": "2026-12-24T23:00:57.312Z",
-      "update": false,
-      "entity": {
-        "name": "Philadelphia Eagles",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "PHI",
-        "teamId": null
-      },
-      "event": "remarks",
-      "headline": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T22:34:00.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
         {
           "family": "google_news",
-          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnVBZjBrVHV1Wno0ajdaN3RNdEM2WVNSMnRxYnBkRWVEc1FnXzRCZHdoem9BUVkyVFJTMFdBR09oUGtkZl8wRGtQRUI3eTFtTWp4Ri1aay1rN2dVSzk5c2dCRlJNZ0V6WDFxR3IxZE1UcWQ5Y0RZUEN1MUFMVlhIRXJweHRHakx0R3kzYV9CMDU5WE5iaURta2YxSW1mdGlKM21yZXFDWFpuQQ?oc=5",
-          "at": "2026-12-24T22:34:00.000Z"
+          "title": "Karl-Anthony Towns, Knicks reportedly agree to 4-year, $220 million contract extension - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPMl91aXhaeWRpN1BXWmlmLTlrSkNlNEdmWjhBektNS3FQV2tURDdjTWo2c2JnbVNxUGIyeVBOMmc1Zy0tOG1vZHMwUU9odWRjSE5ySThXaTNmWmRUNEZtVGNhV0E4X1BPbDhFU28tUWl2cGRpMDNjMmlZejRHMFVpNUE4T0JRcFBhVWpEc2pibWxwTFRJQlIyVDc2X01rZDQxZDhOZ0VqS2xjTGg5d2p1N1VPSUZOaGdCSW9DUFp5cFNFRE9VQ3AwVDlCVnV6NE1yUkVSY0JCYXh1aGFPRXZzdmN6QQ?oc=5",
+          "at": "2026-12-24T23:41:53.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama",
-          "url": "https://sports.yahoo.com/nfl/articles/ryan-clark-blasts-one-big-223443126.html",
-          "at": "2026-12-24T22:34:43.000Z"
+          "title": "Karl-Anthony Towns, Knicks reportedly agree to 4-year, $220 million contract extension",
+          "url": "https://sports.yahoo.com/nba/breaking-news/article/karl-anthony-towns-knicks-reportedly-agree-to-4-year-220-million-contract-extension-234153982.html",
+          "at": "2026-12-24T23:41:53.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "BREAKING: Knicks sign Karl-Anthony Towns to extension - TalkBasket.net",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNX3FLSlVYR3NlTHlmdDlubDI3WnBsV29oNk0zblpQRmRnanBMd3F1VHdQZGV6MGRhQ3JUZ0xfWGVTTUoxSTUwU2QyN3psb01qMEtseEdwcVBYZXpjOERaN2JTU0xScHF3YS1FbXhRXzdHZHBhOVBlb1JCc3FpSzl6am9jT2RpSEJrVkZWZGJpVQ?oc=5",
+          "at": "2026-12-24T23:45:43.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Karl-Anthony Towns, Knicks Agree To Four-Year Extension - Hoops Rumors",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPNUtIZmdOUVVlcElGN19LWE1ZRk9lQkxlTVNrdEZKYk5DQWdoMEVPZUFFb1Y3eHJsMWlBRU1ucTJqM2lwMnRKdkw0dHAxbUs2MG41dEgxSWI5RXNUMEFXU3ZwTjJycXIwTndkdEJ5ZlJGbWcyMkpuZV8zVUwtMVM1bTBfWWNoVzEtWW1yVUdUeWVSZmdJaml1Y3FnRQ?oc=5",
+          "at": "2026-12-24T23:45:51.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Karl-Anthony Towns signing four-year, $220 million extension in massive Knicks move - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZWEzMHBCSm83NDlpal80ekFDeVZfNzdjQ3hMSVdpNEUyYkpfLU1pSFR6d1RtaEJwZXlzTklHaGFCdHJ6bGpEQmJWWDlxbFE0X0Vqem1vMHdlcDZCdVRPRXFkX1VvdnJRT0xPVXo1Z045WTFuOGFkVTJabU4wUUtLbXZqZDh5RkdSVDhHb2lMSWJkUVo5ZjczUzMtRzU?oc=5",
+          "at": "2026-12-24T23:47:00.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Knicks lock up Karl-Anthony Towns with four-year, $220 million extension",
+          "url": "https://www.espn.com/nba/story/_/id/50875713/knicks-lock-karl-anthony-towns-220-million-extension",
+          "at": "2026-12-24T23:48:54.000Z"
         }
       ],
       "searchHints": [
-        "Philadelphia Eagles press conference",
-        "Philadelphia Eagles remarks",
-        "Philadelphia Eagles locker room"
+        "Karl-Anthony Towns press conference",
+        "Karl-Anthony Towns signed",
+        "Karl-Anthony Towns locker room"
       ]
     }
   ]
