@@ -1,6 +1,26 @@
 {
   "stories": [
     {
+      "slug": "2026-12-24-stephen-curry-27000-points-48-percent-from-threes",
+      "title": "Stephen Curry reached 27,000 points with 48.1% of them from threes",
+      "dek": "Of the 9 other 27,000-point scorers whose careers ESPN's stats cover, the highest 3-point share is James Harden's 34.9%.",
+      "date": "2026-12-24",
+      "season": 2027,
+      "teams": [
+        "GS",
+        "LAC"
+      ],
+      "players": [
+        "3975",
+        "3992",
+        "3202",
+        "1966"
+      ],
+      "hero_stat": "12,990 of 27,022 career points from threes, 48.1%; next among 9 others: Harden, 34.9%",
+      "url": "/nba/stories/2026-12-24-stephen-curry-27000-points-48-percent-from-threes",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-23-alex-caruso-plus-147-thunder-minus-85-without-him",
       "title": "OKC is +147 with Alex Caruso on the floor this season and -85 without him",
       "dek": "The Thunder were 26-3 at this point last season and are 15-14 through 29 games; with Caruso playing they are 12-8, without him 3-6.",
