@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-24T00:00:58.733Z",
+  "ranAt": "2026-12-24T01:00:58.641Z",
   "dryRun": false,
-  "itemCount": 632,
+  "itemCount": 595,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jayson-tatum|trade|2026-12-23",
-      "firedAt": "2026-12-24T00:00:58.733Z",
+      "id": "dallas-cowboys|fired|2026-12-23",
+      "firedAt": "2026-12-24T01:00:58.641Z",
       "update": false,
       "entity": {
-        "name": "Jayson Tatum",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Dallas Cowboys",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Celtics’ Jaylen Brown trade may have been driven by concerns involving Jayson Tatum - Hoops Wire",
+      "event": "fired",
+      "headline": "Cowboys’ Brian Schottenheimer Makes Admission on ‘Real’ Firing Talk - Heavy.com",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-23T23:37:48.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-24T00:40:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Celtics’ Jaylen Brown trade may have been driven by concerns involving Jayson Tatum - Hoops Wire",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOTkhFVkZya1Z4c3gzeXkwd2t4WVJScVBONEYzMEdWMnlDWHp1VHEyOVVadk9SdEQtSGJHVl9Jd3QxNE1aU0R1ODdUU0psRjlNRFh4Uk02bzZfel9zQjM2cFVlSm5LeWROZ24xeXp5RFhCTjVFX3lWaXNPSDNIOXR4S0tVMU1GLXM2dklzWEdOZEtOSGlOdTRONzJ4RUVSS3BPWTFZMjBVSGs?oc=5",
-          "at": "2026-12-23T23:37:48.000Z"
+          "family": "trends",
+          "title": "belichick dallas cowboys job rumor",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-bill-belichick-would-consider-cowboys-job-if-dallas-reached-out",
+          "at": "2026-12-24T00:40:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "trail blazers vs celtics",
-          "url": "https://www.bostonglobe.com/2026/12/23/sports/celtics-trail-blazers-preview-december-23/",
-          "at": "2026-12-23T23:40:00.000Z"
+          "family": "google_news",
+          "title": "Cowboys’ Brian Schottenheimer Makes Admission on ‘Real’ Firing Talk - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQjZwdUtIZmg5SGxoZ2J0Q2JhVDZtZDhaWTN6T2dpOXdrMkdyN2dHT0xvTEdQUDNYczJKWFdCZmVLX2x4YS1YR1lTRmhfWVJrZU9aYUJGX0tGQnpwWDlfdTNIcFlsTFFFTWk4WThsb3I2YU1YOFpwY25TVWtQbWQxTE1GMEpRU1RYZDJhRVZGUzdneVp0SlhmLTREUWJjOG04MnZV?oc=5",
+          "at": "2026-12-24T00:45:00.000Z"
         }
       ],
       "searchHints": [
-        "Jayson Tatum press conference",
-        "Jayson Tatum trade",
-        "Jayson Tatum locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys fired",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
