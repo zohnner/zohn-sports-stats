@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-24T15:30:59.087Z",
+  "ranAt": "2026-12-24T15:50:59.564Z",
   "dryRun": false,
-  "itemCount": 580,
+  "itemCount": 612,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "houston-texans|injury|2026-12-24",
-      "firedAt": "2026-12-24T15:30:59.087Z",
+      "id": "patrick-mahomes|injury|2026-12-24",
+      "firedAt": "2026-12-24T15:50:59.564Z",
       "update": false,
       "entity": {
-        "name": "Houston Texans",
-        "kind": "team",
+        "name": "Patrick Mahomes",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "HOU",
+        "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Eagles Week 16 injury report vs. Texans: Jalen Carter among questionable players with Saquon Barkley, Joe Milton out - ClutchPoints",
+      "headline": "Patrick Mahomes: You can't use injuries as an excuse at this time of year - Yahoo Sports",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T15:11:15.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-24T15:26:01.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Eagles Week 16 injury report vs. Texans: Jalen Carter among questionable players with Saquon Barkley, Joe Milton out - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQQnlMZkdLMUowN2FRdjZUc0FZYzN5SEdvOHVIRHgxWEloa196dXZSZmNlSGhNdVlIOW1FRGRHV1M0cS1ZOUdiLUxLU2hQRXFvRkJEWERrWGtFd0V1VmJYQVdHZ1NVQk5Tb3lHaVlMVEhOc0NlNFJBVEhFLTRReFN0eXZfd3piYnNWMlhsS0FIY19fMzNXckl6UVF4YXZLSGpfdnBnNTlkQVhxd2pBWkh2UDAtb1pJZVpWM3hzNk5nYjViLU9LXzBhUVQtRndySWh6SkVCbE1ONFJ3VzdJTktiamNWZ0l1WnZ5MGc?oc=5",
-          "at": "2026-12-24T15:11:15.000Z"
+          "title": "The shocking refusal by Patrick Mahomes and Travis Kelce's restaurant to serve Pat McAfee in Kansas City - MARCA",
+          "url": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxQNk0tTzNtWjNTc0dFdkdUWTl2TndZUk83bTg2MGhjSXdJSmNaNnFSMTVaUHBfMjdxeGVPcW5JLVpaT2MxTFR6UVRETTZ4X1VxT2lFS2wtOHFQcVEwMW1sT2NENUJpRFZrVWh5YlJJZzFJckpxXy10ajR6Qi04dy11cWhSenk1NF9RM2F0WmNKY3F3QkVGaTY1YVBwV1hqUUNnb1N2QXRDODNHazNzNGRvclh4bXJwdGd1elJJMlN2VXJxWG5ZTEZvZkhIcHJfaW82YTVKVUNDUnV4YlUzNFlhNnpLVmJzeHFVN0kwdzlSOXRsVHBkUTFFN0Fxd3nSAfwBQVVfeXFMTm5tclBWOXRlTVA1NTByanpTRFU1N1p6bU80Q2xCOFNyOGxKMGZORXpWVmZyODA2eHpvTVoxT0ptLV9rOHBEbmprQjVQdEZRbldSM1VmM1Q2eV9hTnk3M0hPbTRLdzY3cm9TajllMVVEbmRfbFVRVXV5V2VRdDBfcTM0bEpXbHVkY0ItUGhGQVZYRGNZMnNqdFR0cGdfNFZZTU1uNlFLWDYwSUFibVBFNTlOY1N0dl80dHJYLXpHeGVSc19WY054cUlBZEExQUZwUHNDenVMRXJNQmRkMDhEb3BmWUZydlNaZXo1WVp6NWFBRUF6eHd2UmVVS0dF?oc=5",
+          "at": "2026-12-24T15:26:01.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Texans-Eagles, UNLV-San Diego State on Christmas Eve",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-texans-eagles-unlv-san-diego-state-christmas-eve/",
-          "at": "2026-12-24T15:13:20.000Z"
+          "family": "google_news",
+          "title": "Patrick Mahomes: You can't use injuries as an excuse at this time of year - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPdWNSczZPWHZrZ003cnY0OWhLeHY5UGpuSjRlQVVCYXBDZ2hwaUN4dWRUVVlMcVg5M2FlR09mUHcxcWtoZnptSE5SNjZXbXRXR2szcDZTWlpQZjZoZnNtYXpzemlhZzk4YmtQWFBnaHUyeTRkVDhUMEEyUGFpdHI1XzhacFFsdkxhQTEyNGc4V3pYSWc?oc=5",
+          "at": "2026-12-24T15:36:40.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patrick Mahomes: You can't use injuries as an excuse at this time of year",
+          "url": "https://sports.yahoo.com/nfl/articles/patrick-mahomes-cant-injuries-excuse-153640087.html",
+          "at": "2026-12-24T15:36:40.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patrick Mahomes: You can’t use injuries as an excuse at this time of year - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxNUDltLUNubUx3YTYwUDR4LTB5VWl4T3lIZnFZSW5FMkVDSHEwSGp3QUp5bWpzc0F5SFpnWDNYVmhMajctWnpFcm5tZ0dnYjlreXh3Um5tQ1JNRmJDTnJDQzJJdE5aRGRBWVhYWmw2Ty1ZcDlwRlNkeFV6cXJPdUVEU19BOXI5QVA2Zmt6YVlPZnB2R29QVVRoLWY0X2Jka1lubTNoWnFqQTFERlpweHBaZUhHOFdSYkwwN0RkV0QzVlk4U3RSRllpX2hRakJ0Zw?oc=5",
+          "at": "2026-12-24T15:37:35.000Z"
         }
       ],
       "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans injury",
-        "Houston Texans locker room"
+        "Patrick Mahomes press conference",
+        "Patrick Mahomes injury",
+        "Patrick Mahomes locker room"
       ]
     }
   ]
