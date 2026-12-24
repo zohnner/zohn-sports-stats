@@ -1,0 +1,20 @@
+{
+  "story": "nba/2026-12-24-stephen-curry-27000-points-48-percent-from-threes",
+  "team": "GS",
+  "teamName": "Golden State Warriors",
+  "name": "Stephen Curry",
+  "caption": "Stephen Curry is the 15th player to 27,000 career points, and 48.1% of his came from threes. Among the 9 others ESPN's career stats cover, James Harden is next at 34.9%. Will anyone ever get close?",
+  "hashtags": ["#StephenCurry", "#GoldenStateWarriors", "#JamesHarden", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "Nobody else got to 27,000 points *this way*." },
+    { "type": "stat", "kicker": "Stephen Curry, career", "value": "48.1%", "label": "of his points from threes" },
+    { "type": "bars", "title": "Career points from threes, 27,000 club", "rows": [
+      { "label": "Stephen Curry", "value": 48.1, "hi": true },
+      { "label": "James Harden", "value": 34.9 },
+      { "label": "Kevin Durant", "value": 21.9 },
+      { "label": "LeBron James", "value": 18.3 }
+    ] },
+    { "type": "text", "text": "*12,990* of his 27,022 points came from beyond the arc." },
+    { "type": "text", "text": "He is the *15th* player ever to reach 27,000." }
+  ]
+}
