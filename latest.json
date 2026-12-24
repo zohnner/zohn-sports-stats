@@ -1,74 +1,74 @@
 {
-  "ranAt": "2026-12-24T10:01:00.308Z",
+  "ranAt": "2026-12-24T15:21:19.778Z",
   "dryRun": false,
-  "itemCount": 562,
+  "itemCount": 478,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|remarks|2026-12-24",
-      "firedAt": "2026-12-24T10:01:00.308Z",
+      "id": "philadelphia-eagles|injury|2026-12-24",
+      "firedAt": "2026-12-24T15:21:19.778Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
+        "name": "Philadelphia Eagles",
         "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "PHI",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "The Cowboys need to hire Nick Saban as their next head coach, says RGIII - Yahoo Sports",
+      "event": "injury",
+      "headline": "What Saquon Barkley's season-ending injury means for Eagles in 2027 - Eagles Wire",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T09:38:00.000Z",
+      "firstSeenAt": "2026-12-24T14:56:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "The Cowboys need to hire Nick Saban as their next head coach, says RGIII - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPOXRNVU5jWGUxdU1CTGF3bEtReU5LOFJEbnEyQ3JMT3NacU44cmhtaERFOHlRNUkzeXpOZkVlYTRrUFRETkU4ZkZFS3pLRGJiUnlIZm9kNGJzdS03OTV0ZElGdkh1ZENmQ3VyMjVJUTJIWUVxbkFveEVaV2FUajlIblg5V2dTcnUz?oc=5",
-          "at": "2026-12-24T09:38:00.000Z"
+          "title": "What Saquon Barkley's season-ending injury means for Eagles in 2027 - Eagles Wire",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUm0xdWgzY0dtbWUwMjJiRC11NDZjZVlVdm00TllPLWFFRUxrSk8tbUlWci1rOW12VzdETXdUTTQwM19uV0RZVHM3QllPRHRXOThlTDVZaUs0UkxQY1FBdUNSaXFNX0pVbUlIX3RvMHA3N1NPLVVnemVYNEMtSjJoWkNyOHY1bmRjTTkzaHJ1NEpZNVhjeXl5bF9Ycm0zZHRxc0dIYXBWdDV2SHVaSGNmay1XTkpHS0FISWNWMko1anpHUHlZejFVMzlXWmFCRUQ5WGc?oc=5",
+          "at": "2026-12-24T14:56:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "The Cowboys need to hire Nick Saban as their next head coach, says RGIII",
-          "url": "https://sports.yahoo.com/nfl/articles/cowboys-hire-nick-saban-next-093800732.html",
-          "at": "2026-12-24T09:38:00.000Z"
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Texans-Eagles, UNLV-San Diego State on Christmas Eve",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-texans-eagles-unlv-san-diego-state-christmas-eve/",
+          "at": "2026-12-24T15:13:20.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys remarks",
-        "Dallas Cowboys locker room"
+        "Philadelphia Eagles press conference",
+        "Philadelphia Eagles injury",
+        "Philadelphia Eagles locker room"
       ]
     }
   ]
