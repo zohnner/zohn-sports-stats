@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-24-eagles-15-8-points-per-home-game-fewest-in-nfl",
+      "title": "The Eagles score 15.8 points a game at home, the NFL's fewest through Week 15",
+      "dek": "Philadelphia is 2-6 at home, matching the 2012 season for its most home losses since 1999, and hosts Houston on Thursday night.",
+      "date": "2026-12-24",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "PHI",
+        "HOU"
+      ],
+      "players": [
+        "4360698",
+        "4040715"
+      ],
+      "hero_stat": "15.8 points per home game, 32nd of 32; the franchise's lowest full season since 1999 was 20.1",
+      "url": "/nfl/stories/2026-12-24-eagles-15-8-points-per-home-game-fewest-in-nfl",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-23-49ers-13-1-12-teams-since-1999-1-won-super-bowl",
       "title": "The 49ers are 13-1; of 12 teams since 1999 that good, 1 won the Super Bowl",
       "dek": "Through 14 games, 8 of those 12 teams went on to reach the Super Bowl, and 7 of the 8 lost it.",
