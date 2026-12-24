@@ -1,0 +1,316 @@
+{
+ "facts": [
+  {
+   "key": "unm_pts",
+   "value": 34,
+   "label": "New Mexico points vs Liberty, Frisco Bowl, 2026-12-23",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "lib_pts",
+   "value": 20,
+   "label": "Liberty points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "unm_wins_2026",
+   "value": 12,
+   "label": "New Mexico wins in 2026 (12-2): 11 regular season and Mountain West title game + Frisco Bowl; AP: school-record 12 victories",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "unm_losses_2026",
+   "value": 2,
+   "label": "New Mexico losses in 2026 (12-2): Oklahoma 14-6, UNLV 21-17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "lib_record_w",
+   "value": 11,
+   "label": "Liberty record after the game, 11-3 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "lib_record_l",
+   "value": 3,
+   "label": "Liberty record after the game, 11-3 (losses)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "school_record",
+   "value": 12,
+   "label": "AP: No. 25 New Mexico reached a school-record 12 victories",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "ap_rank",
+   "value": 25,
+   "label": "New Mexico AP ranking entering the bowl (No. 25, AP recap)",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "conf_title_year",
+   "value": 1964,
+   "label": "AP: the Mountain West title was the program first conference title since 1964",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "w2022",
+   "value": 2,
+   "label": "New Mexico 2022 record 2-10 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2022&seasontype=2"
+  },
+  {
+   "key": "l2022",
+   "value": 10,
+   "label": "New Mexico 2022 record 2-10 (losses)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2022&seasontype=2"
+  },
+  {
+   "key": "w2023",
+   "value": 4,
+   "label": "New Mexico 2023 record 4-8 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2023&seasontype=2"
+  },
+  {
+   "key": "l2023",
+   "value": 8,
+   "label": "New Mexico 2023 record 4-8 (losses)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2023&seasontype=2"
+  },
+  {
+   "key": "w2024",
+   "value": 5,
+   "label": "New Mexico 2024 record 5-7 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "l2024",
+   "value": 7,
+   "label": "New Mexico 2024 record 5-7 (losses)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "w2021",
+   "value": 3,
+   "label": "New Mexico 2021 record 3-9 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2021&seasontype=2"
+  },
+  {
+   "key": "l2021",
+   "value": 9,
+   "label": "New Mexico 2021 record 3-9 (losses)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2021&seasontype=2"
+  },
+  {
+   "key": "w2025",
+   "value": 9,
+   "label": "New Mexico 2025 wins: 9-3 regular season, then lost the bowl to Minnesota 20-17, 9-4",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "l2025",
+   "value": 4,
+   "label": "New Mexico 2025 losses (9-4 including bowl)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "w_22_24",
+   "value": 11,
+   "label": "derived: New Mexico wins 2022-2024 = 2 + 4 + 5",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "seasons_22_24",
+   "value": 3,
+   "label": "count: the 2022, 2023 and 2024 seasons",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "prev_best",
+   "value": 9,
+   "label": "derived: most New Mexico wins in a season 2000-2025 in ESPN schedules = 9 (2007: 8-4 + bowl win; 2016: 8-4 + bowl win; 2025: 9-3 + bowl loss)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2016&seasontype=3"
+  },
+  {
+   "key": "prev_best_count",
+   "value": 3,
+   "label": "derived: seasons 2000-2025 with 9 wins (2007, 2016, 2025)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2007&seasontype=3"
+  },
+  {
+   "key": "espn_seasons",
+   "value": 27,
+   "label": "count: New Mexico seasons 2000 through 2026 in ESPN team schedules",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2000&seasontype=2"
+  },
+  {
+   "key": "one_win_seasons",
+   "value": 1,
+   "label": "New Mexico 2009, 2010 and 2011 each 1-11 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2010&seasontype=2"
+  },
+  {
+   "key": "eleven_losses",
+   "value": 11,
+   "label": "New Mexico 2009, 2010, 2011 losses (1-11 each)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2011&seasontype=2"
+  },
+  {
+   "key": "one_win_run",
+   "value": 3,
+   "label": "count: straight 1-11 seasons, 2009-2011",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2009&seasontype=2"
+  },
+  {
+   "key": "season_gap",
+   "value": 4,
+   "label": "derived: seasons from 2022 (2-10) to 2026 (12-2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=3"
+  },
+  {
+   "key": "win_gain",
+   "value": 10,
+   "label": "derived: 12 wins in 2026 minus 2 in 2022",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2022&seasontype=2"
+  },
+  {
+   "key": "sibley_yds",
+   "value": 162,
+   "label": "Kiefer Sibley rushing yards vs Liberty (career high per AP)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "sibley_car",
+   "value": 15,
+   "label": "Sibley carries",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "sibley_long",
+   "value": 43,
+   "label": "Sibley long run (touchdown)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874414"
+  },
+  {
+   "key": "moga_starts",
+   "value": 4,
+   "label": "AP: Luke Moga 4-0 as starting quarterback (wins)",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "moga_losses",
+   "value": 0,
+   "label": "AP: Luke Moga 4-0 as starting quarterback (losses)",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "lib_yds",
+   "value": 430,
+   "label": "AP: Liberty gave up season highs in points and yards (430)",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "w2019",
+   "value": 2,
+   "label": "New Mexico 2019 record 2-10 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2019&seasontype=2"
+  },
+  {
+   "key": "w2020",
+   "value": 2,
+   "label": "New Mexico 2020 record 2-5 (wins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2020&seasontype=2"
+  },
+  {
+   "key": "yr_2022",
+   "value": 2022,
+   "label": "season year (2-10 season)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2022&seasontype=2"
+  },
+  {
+   "key": "yr_2024",
+   "value": 2024,
+   "label": "season year (5-7 season)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2024&seasontype=2"
+  },
+  {
+   "key": "yr_2007",
+   "value": 2007,
+   "label": "season year with 9 wins (8-4 + bowl win)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2007&seasontype=3"
+  },
+  {
+   "key": "yr_2016",
+   "value": 2016,
+   "label": "season year with 9 wins (8-4 + bowl win)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2016&seasontype=3"
+  },
+  {
+   "key": "yr_2025",
+   "value": 2025,
+   "label": "season year with 9 wins (9-3 + bowl loss)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "ou_pts",
+   "value": 14,
+   "label": "Oklahoma 14, New Mexico 6, 2026-09-19 (Oklahoma points)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "unm_vs_ou",
+   "value": 6,
+   "label": "New Mexico points at Oklahoma",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "unlv_pts",
+   "value": 21,
+   "label": "UNLV 21, New Mexico 17, 2026-11-15 (UNLV points)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "unm_vs_unlv",
+   "value": 17,
+   "label": "New Mexico points vs UNLV; also Minnesota bowl points vs New Mexico 2025 (20-17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "unm_vs_ndsu",
+   "value": 30,
+   "label": "New Mexico 30, North Dakota State 27, 2026-12-05 (Mountain West title game)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "ndsu_pts",
+   "value": 27,
+   "label": "North Dakota State points; also New Mexico 27 when Liberty pulled within 27-17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "minn_pts",
+   "value": 20,
+   "label": "Minnesota 20, New Mexico 17 bowl, 2025-12-26",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/167/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "clock_min",
+   "value": 3,
+   "label": "AP: Liberty pulled to 27-17 with 3:44 left (minutes)",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "clock_sec",
+   "value": 44,
+   "label": "AP: 3:44 left (seconds)",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  },
+  {
+   "key": "lib_late",
+   "value": 17,
+   "label": "Liberty points when it pulled to 27-17 (AP)",
+   "source": "https://www.espn.com/ncf/recap?gameId=401874414"
+  }
+ ]
+}

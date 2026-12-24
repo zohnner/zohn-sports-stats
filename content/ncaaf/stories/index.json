@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-24-new-mexico-school-record-12-wins-4-seasons-after-2-10",
+      "title": "New Mexico won 12 games, a school record, 4 seasons after going 2-10",
+      "dek": "The Lobos won 11 games across the 3 seasons from 2022 through 2024, and no New Mexico team in the 27 seasons ESPN's schedules cover had won more than 9.",
+      "date": "2026-12-24",
+      "season": 2026,
+      "week": 17,
+      "teams": [
+        "UNM",
+        "LIB"
+      ],
+      "players": [],
+      "hero_stat": "12-2, a school record; 2-10 in the 2022 season",
+      "url": "/ncaaf/stories/2026-12-24-new-mexico-school-record-12-wins-4-seasons-after-2-10",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-12-20-iowa-first-11-or-12-seed-to-win-a-cfp-game",
       "title": "Iowa is the first 11 or 12 seed to win in 3 seasons of the 12-team CFP",
       "dek": "Seeds that low had lost all 5 of their first-round games by an average of 23.2 points; Iowa won 25-24 at No. 6 Tennessee.",

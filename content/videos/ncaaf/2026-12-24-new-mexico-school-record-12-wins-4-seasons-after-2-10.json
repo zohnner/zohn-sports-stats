@@ -1,0 +1,22 @@
+{
+  "story": "ncaaf/2026-12-24-new-mexico-school-record-12-wins-4-seasons-after-2-10",
+  "team": "UNM",
+  "teamName": "New Mexico Lobos",
+  "caption": "The New Mexico Lobos finished 12-2 after a 34-20 Frisco Bowl win over Liberty, a school record for wins. They went 2-10 in the 2022 season.",
+  "hashtags": ["#NewMexicoLobos", "#LibertyFlames", "#FriscoBowl", "#CollegeFootball"],
+  "beats": [
+    { "type": "hook", "text": "New Mexico just had the *best season* in school history." },
+    { "type": "stat", "kicker": "New Mexico, final record", "value": "12-2", "label": "a school record" },
+    { "type": "columns", "title": "New Mexico wins by season", "points": [
+      { "label": "2019", "value": 2 },
+      { "label": "2020", "value": 2 },
+      { "label": "2021", "value": 3 },
+      { "label": "2022", "value": 2 },
+      { "label": "2023", "value": 4 },
+      { "label": "2024", "value": 5 },
+      { "label": "2025", "value": 9 },
+      { "label": "2026", "value": 12 }
+    ], "hi": 7 },
+    { "type": "text", "text": "Before this year, *9 wins* was their best since the 2000 season." }
+  ]
+}
