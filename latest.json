@@ -1,74 +1,74 @@
 {
-  "ranAt": "2026-12-24T15:21:19.778Z",
+  "ranAt": "2026-12-24T15:30:59.087Z",
   "dryRun": false,
-  "itemCount": 478,
+  "itemCount": 580,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
       "ok": false,
-      "status": 503
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
       "ok": false,
-      "status": 503
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
       "ok": false,
-      "status": 503
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "philadelphia-eagles|injury|2026-12-24",
-      "firedAt": "2026-12-24T15:21:19.778Z",
+      "id": "houston-texans|injury|2026-12-24",
+      "firedAt": "2026-12-24T15:30:59.087Z",
       "update": false,
       "entity": {
-        "name": "Philadelphia Eagles",
+        "name": "Houston Texans",
         "kind": "team",
         "sport": "nfl",
-        "team": "PHI",
+        "team": "HOU",
         "teamId": null
       },
       "event": "injury",
-      "headline": "What Saquon Barkley's season-ending injury means for Eagles in 2027 - Eagles Wire",
+      "headline": "Eagles Week 16 injury report vs. Texans: Jalen Carter among questionable players with Saquon Barkley, Joe Milton out - ClutchPoints",
       "sourceFamilies": [
         "cbs",
         "google_news"
@@ -194,15 +194,15 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T14:56:00.000Z",
+      "firstSeenAt": "2026-12-24T15:11:15.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "What Saquon Barkley's season-ending injury means for Eagles in 2027 - Eagles Wire",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQUm0xdWgzY0dtbWUwMjJiRC11NDZjZVlVdm00TllPLWFFRUxrSk8tbUlWci1rOW12VzdETXdUTTQwM19uV0RZVHM3QllPRHRXOThlTDVZaUs0UkxQY1FBdUNSaXFNX0pVbUlIX3RvMHA3N1NPLVVnemVYNEMtSjJoWkNyOHY1bmRjTTkzaHJ1NEpZNVhjeXl5bF9Ycm0zZHRxc0dIYXBWdDV2SHVaSGNmay1XTkpHS0FISWNWMko1anpHUHlZejFVMzlXWmFCRUQ5WGc?oc=5",
-          "at": "2026-12-24T14:56:00.000Z"
+          "title": "Eagles Week 16 injury report vs. Texans: Jalen Carter among questionable players with Saquon Barkley, Joe Milton out - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxQQnlMZkdLMUowN2FRdjZUc0FZYzN5SEdvOHVIRHgxWEloa196dXZSZmNlSGhNdVlIOW1FRGRHV1M0cS1ZOUdiLUxLU2hQRXFvRkJEWERrWGtFd0V1VmJYQVdHZ1NVQk5Tb3lHaVlMVEhOc0NlNFJBVEhFLTRReFN0eXZfd3piYnNWMlhsS0FIY19fMzNXckl6UVF4YXZLSGpfdnBnNTlkQVhxd2pBWkh2UDAtb1pJZVpWM3hzNk5nYjViLU9LXzBhUVQtRndySWh6SkVCbE1ONFJ3VzdJTktiamNWZ0l1WnZ5MGc?oc=5",
+          "at": "2026-12-24T15:11:15.000Z"
         },
         {
           "family": "cbs",
@@ -212,9 +212,9 @@
         }
       ],
       "searchHints": [
-        "Philadelphia Eagles press conference",
-        "Philadelphia Eagles injury",
-        "Philadelphia Eagles locker room"
+        "Houston Texans press conference",
+        "Houston Texans injury",
+        "Houston Texans locker room"
       ]
     }
   ]
