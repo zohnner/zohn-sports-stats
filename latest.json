@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-24T19:40:59.669Z",
+  "ranAt": "2026-12-24T19:50:58.807Z",
   "dryRun": false,
-  "itemCount": 584,
+  "itemCount": 631,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|remarks|2026-12-24",
-      "firedAt": "2026-12-24T19:40:59.669Z",
+      "id": "jacksonville-jaguars|benched|2026-12-24",
+      "firedAt": "2026-12-24T19:50:58.807Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Jacksonville Jaguars",
+        "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "JAX",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Jerry Jones Responds To Criticism Cowboys Focus On Money - dallassportsjournal.com",
+      "event": "benched",
+      "headline": "Trevor Lawrence clears concussion protocol, will start for Jaguars in Week 16",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T19:20:45.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-24T19:40:39.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jerry Jones Responds To Criticism Cowboys Focus On Money - dallassportsjournal.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNb3R3M2laMnJoZWxsWDZzNmJQSnJydFZudWd6d25QVmt5X1AtNTJIRjRac2c0YlUxOFAycFdZTUF6S0toTDJyNUpHM0NZdTYteTN0Y1pxVVdCVVV2V0x5QWl4RW80blRNSnZ6OHNhWUkyaWVjVHJ6M2l5NDRRTkhBdVhWZy1ybGFub3pXRWE0ZGcyWXc5MDJXS3p3?oc=5",
-          "at": "2026-12-24T19:20:45.000Z"
+          "title": "Jaguars QB Trevor Lawrence ‘ready to roll’ after passing concussion protocol - St. Augustine Record",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNNXZmck01WXFmaldwSEFPSHl1dnBWVEtBa1hTc3g2VThWRWZ6cGVnaFhUd0x4WFFfUkp4V0JjT3c2MlJGaGtFZGVJcnZod2tMd3NXemFkbTZCM25GbGxFOFpxOGc2aGhmR3JBRzE2dlZ2a3l2VjNta0xWcXZuOWxwSHM5SmlpcEVQYmhWNW9heTVhX29VclRHd1VEdlZWd05OVTdTQUpjMzRpVUcwS1QzZVlHQ2ZpVEgxUm0xTXYyUXRQVnZnNkI5MkZEcjZhMFdZcXpELVROTjR5UQ?oc=5",
+          "at": "2026-12-24T19:40:39.000Z"
         },
         {
-          "family": "espn",
-          "title": "Cowboys' Jerry Jones laments 'bum rap' about spending on coaches",
-          "url": "https://www.espn.com/nfl/story/_/id/50874641/cowboys-jerry-jones-laments-bum-rap-coach-spending",
-          "at": "2026-12-24T19:31:28.000Z"
+          "family": "yahoo",
+          "title": "Trevor Lawrence clears concussion protocol, will start for Jaguars in Week 16",
+          "url": "https://sports.yahoo.com/nfl/article/trevor-lawrence-clears-concussion-protocol-will-start-for-jaguars-in-week-16-194551730.html",
+          "at": "2026-12-24T19:45:51.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones remarks",
-        "Jerry Jones locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars benched",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
