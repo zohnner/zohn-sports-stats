@@ -1,0 +1,244 @@
+{
+  "facts": [
+    {
+      "key": "hou_record_w",
+      "value": 5,
+      "label": "HOU record before the game, wins",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "hou_record_l",
+      "value": 9,
+      "label": "HOU record before the game, losses",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "hou_road_w",
+      "value": 3,
+      "label": "HOU road record before the game, wins",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "hou_road_l",
+      "value": 4,
+      "label": "HOU road record before the game, losses",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "hou_totalPointsPerGame",
+      "value": 23.1,
+      "label": "HOU points per game, season average before the game",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "hou_totalPointsPerGameAllowed",
+      "value": 21.1,
+      "label": "HOU points allowed, season average before the game",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "hou_espn_projection",
+      "value": 74.3,
+      "label": "HOU win chance, ESPN Matchup Predictor",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_record_w",
+      "value": 4,
+      "label": "PHI record before the game, wins",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_record_l",
+      "value": 10,
+      "label": "PHI record before the game, losses",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_home_w",
+      "value": 2,
+      "label": "PHI home record before the game, wins",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_home_l",
+      "value": 6,
+      "label": "PHI home record before the game, losses",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_totalPointsPerGame",
+      "value": 18.6,
+      "label": "PHI points per game, season average before the game",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_totalPointsPerGameAllowed",
+      "value": 26.1,
+      "label": "PHI points allowed, season average before the game",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_espn_projection",
+      "value": 25.5,
+      "label": "PHI win chance, ESPN Matchup Predictor",
+      "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+    },
+    {
+      "key": "phi_home_ppg",
+      "value": 15.8,
+      "label": "derived: PHI points per home game, 2026 regular season through Week 15 (126 points in 8 home games, rounded), per nflverse game logs",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "phi_home_points",
+      "value": 126,
+      "label": "PHI total points in its 8 home games through Week 15, 2026, per nflverse",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "phi_home_games",
+      "value": 8,
+      "label": "PHI home games played through Week 15, 2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "phi_road_ppg",
+      "value": 22.5,
+      "label": "derived: PHI points per road game through Week 15, 2026 (135 in 6)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "phi_road_games",
+      "value": 6,
+      "label": "PHI road games played through Week 15, 2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "phi_home_allowed_ppg",
+      "value": 24.5,
+      "label": "derived: points allowed per PHI home game through Week 15, 2026 (196 in 8)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "teams",
+      "value": 32,
+      "label": "NFL teams; PHI ranks 32nd of 32 in points per home game through Week 15, 2026 (derived from nflverse game logs, all 2026 regular-season games)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "mia_home_ppg",
+      "value": 16.2,
+      "label": "derived: MIA points per home game through Week 15, 2026 (97 in 6), next-fewest after PHI",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "atl_home_ppg",
+      "value": 17.1,
+      "label": "derived: ATL points per home game through Week 15, 2026 (120 in 7)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "ari_home_ppg",
+      "value": 17.1,
+      "label": "derived: ARI points per home game through Week 15, 2026 (120 in 7)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "lac_home_ppg",
+      "value": 17.4,
+      "label": "derived: LAC points per home game through Week 15, 2026 (122 in 7)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "phi_prev_low_home_ppg",
+      "value": 20.1,
+      "label": "derived: PHI lowest full-season points per home game, 1999-2025 seasons (2012: 161 in 8)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "since_season",
+      "value": 1999,
+      "label": "first season in nflverse game logs",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "season_2012",
+      "value": 2012,
+      "label": "PHI season with 6 home losses (2-6 at home), the most of any PHI season 1999-2025",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "milton_home_starts",
+      "value": 4,
+      "label": "PHI home games started by Joe Milton III through Week 15, 2026 (home_qb_name)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "milton_home_points",
+      "value": 47,
+      "label": "PHI points in Milton home starts (11, 19, 0, 17)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "milton_home_ppg",
+      "value": 11.8,
+      "label": "derived: PHI points per game in Milton home starts (47 in 4, rounded)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "milton_road_starts",
+      "value": 2,
+      "label": "PHI road games started by Joe Milton III through Week 15, 2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "milton_road_ppg",
+      "value": 38.5,
+      "label": "derived: PHI points per game in Milton road starts (39 at DAL, 38 at ARI)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "hurts_home_starts",
+      "value": 3,
+      "label": "PHI home games started by Jalen Hurts, 2026 (Weeks 1, 4, 7)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "hurts_home_ppg",
+      "value": 21.7,
+      "label": "derived: PHI points per game in Hurts home starts (65 in 3, rounded)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "hurts_road_ppg",
+      "value": 16,
+      "label": "derived: PHI points per game in Hurts road starts (48 in 3)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "ind_score",
+      "value": 27,
+      "label": "IND points at PHI, Week 14, 2026 (27-0)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "phi_ind_score",
+      "value": 0,
+      "label": "PHI points vs IND at home, Week 14, 2026",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "seasons_logged",
+      "value": 27,
+      "label": "PHI full seasons in nflverse game logs before 2026 (1999-2025)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    },
+    {
+      "key": "milton_starts",
+      "value": 6,
+      "label": "PHI games started by Joe Milton III, Weeks 9-15, 2026 (Week 10 bye)",
+      "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+    }
+  ]
+}

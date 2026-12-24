@@ -1,0 +1,85 @@
+{
+ "story": "nfl/2026-12-24-eagles-15-8-points-per-home-game-fewest-in-nfl",
+ "team": "PHI",
+ "teamName": "Philadelphia Eagles",
+ "caption": "The Philadelphia Eagles score 15.8 points a game at home, the fewest in the NFL, and 22.5 on the road. Houston visits Thursday night for Philadelphia's last home game.",
+ "hashtags": [
+  "#PhiladelphiaEagles",
+  "#HoustonTexans",
+  "#NFLStats"
+ ],
+ "beats": [
+  {
+   "type": "hook",
+   "text": "No NFL team scores less at *home* than Philadelphia."
+  },
+  {
+   "type": "stat",
+   "kicker": "Eagles at home",
+   "value": "15.8",
+   "label": "points per game"
+  },
+  {
+   "type": "bars",
+   "title": "Fewest points per home game",
+   "rows": [
+    {
+     "label": "Eagles",
+     "value": 15.8,
+     "hi": true
+    },
+    {
+     "label": "Dolphins",
+     "value": 16.2
+    },
+    {
+     "label": "Falcons",
+     "value": 17.1
+    },
+    {
+     "label": "Chargers",
+     "value": 17.4
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "text": "On the road they score *22.5*."
+  },
+  {
+   "type": "matchup",
+   "event": "401873140",
+   "away": "HOU",
+   "home": "PHI",
+   "kicker": "Thursday night in Philadelphia",
+   "records": {
+    "away": "5-9",
+    "home": "4-10"
+   },
+   "splits": {
+    "away": "3-4",
+    "home": "2-6"
+   },
+   "form": {
+    "away": "WWLLL",
+    "home": "WWLLL"
+   },
+   "rows": [
+    {
+     "stat": "totalPointsPerGame",
+     "away": "23.1",
+     "home": "18.6"
+    },
+    {
+     "stat": "totalPointsPerGameAllowed",
+     "away": "21.1",
+     "home": "26.1"
+    }
+   ],
+   "predictor": {
+    "away": "74.3",
+    "home": "25.5"
+   }
+  }
+ ]
+}
