@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-24T16:51:01.410Z",
+  "ranAt": "2026-12-24T19:10:57.744Z",
   "dryRun": false,
-  "itemCount": 605,
+  "itemCount": 557,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -31,20 +31,20 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|benched|2026-12-24",
-      "firedAt": "2026-12-24T16:51:01.410Z",
+      "id": "philadelphia-eagles|fired|2026-12-24",
+      "firedAt": "2026-12-24T19:10:57.744Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
+        "name": "Philadelphia Eagles",
         "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "PHI",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Wyoming vs. Tulane Prediction: Can Tyler Hughes Lead the Cowboys to a New Mexico Bowl Victory?",
+      "event": "fired",
+      "headline": "Whether Nick Sirianni deserves to be fired from Eagles is a different question than whether he will be",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T16:30:11.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-24T18:51:09.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Spadaro: Tanner McKee will start Thursday vs. Texans - Philadelphia Eagles",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVl9aV1RkaWd3c19HMkpNN0ZGSXVZYldTdEo2R3FCcnFjNldsSmFfcjVfSVpBYkJQa3hseV95QVZwM2pIV3VOelpxVG1tbmpPdV9yeG8wVUNHWnFFVFpiNGZ2anpQb3BxaVdlaVQwWHJPakZVaTBLUnY1aVpWVXRrYU9IR1lVZEk3XzdfZGNQR0ZXdFZUN19FemlKbEFHZzRfWmhFVEJ6b2E0TWgwYmZ0ak5qSzdERDNrTTV0aFdFeURVQzhxeVE?oc=5",
+          "at": "2026-12-24T18:51:09.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Wyoming vs. Tulane Prediction: Can Tyler Hughes Lead the Cowboys to a New Mexico Bowl Victory?",
-          "url": "https://sports.yahoo.com/college-football/articles/wyoming-vs-tulane-prediction-tyler-163011181.html",
-          "at": "2026-12-24T16:30:11.000Z"
+          "title": "Whether Nick Sirianni deserves to be fired from Eagles is a different question than whether he will be",
+          "url": "https://sports.yahoo.com/nfl/article/whether-nick-sirianni-deserves-to-be-fired-from-eagles-is-a-different-question-than-whether-he-will-be-190606143.html",
+          "at": "2026-12-24T19:06:06.000Z"
         },
         {
           "family": "google_news",
-          "title": "Cowboys Could Be a Spoiler Against Jaguars, Chris Simms Says, While Picking Jacksonville 34-30 - Pro Football Network",
-          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5tWHh0MXp1MXhROG5LU2hnZFlWSnVBUGk5M3Y3cEtqTXJDODNGUTVtWmJsNVlDTHhuYTlUZy1GeC1YZnJGOXI5TWdpNmxueHhnWnhqN2luR3BCa3RYNkNkVGxESk1UaTNJSWZRTWZyWWNTcTY4RFpEdjRQYl8?oc=5",
-          "at": "2026-12-24T16:30:45.000Z"
+          "title": "Kalshi Promo Code STREET55: Trade $25, Get $55 Bonus for Texans-Eagles - Russell Street Report",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQbGUtdmEzOGpsbXNwaWdPb0FKbUhnbG1sdmtZNkI5SHdOcHJGU0pjUFVaRFh4eHhKZzI4b3prU3BCWUNyZzJLUmc0V1hDRkR0YlFva1Azd0NWSDdOeFB6WlVUdWxyY2F2dDQ2R2o1Qk4ycUFqTUZ0QWFHM0o4d0FKYTdReHpDQTZsWmJ1WW1tb1RFRkpHTFU4emN5dVpqT1loTGtRUDF0V3dLaWZzSF9XWllManhGX0NRYlE?oc=5",
+          "at": "2026-12-24T19:09:22.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys benched",
-        "Dallas Cowboys locker room"
+        "Philadelphia Eagles press conference",
+        "Philadelphia Eagles fired",
+        "Philadelphia Eagles locker room"
       ]
     }
   ]
