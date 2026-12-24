@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-24T01:00:58.641Z",
+  "ranAt": "2026-12-24T04:20:57.425Z",
   "dryRun": false,
-  "itemCount": 595,
+  "itemCount": 543,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -25,14 +25,14 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -151,70 +151,76 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|fired|2026-12-23",
-      "firedAt": "2026-12-24T01:00:58.641Z",
+      "id": "jamal-murray|trade|2026-12-23",
+      "firedAt": "2026-12-24T04:20:57.425Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DAL",
+        "name": "Jamal Murray",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Cowboys’ Brian Schottenheimer Makes Admission on ‘Real’ Firing Talk - Heavy.com",
+      "event": "trade",
+      "headline": "jamal murray",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T00:40:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-24T04:00:00.000Z",
+      "score": 31,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "belichick dallas cowboys job rumor",
-          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/report-bill-belichick-would-consider-cowboys-job-if-dallas-reached-out",
-          "at": "2026-12-24T00:40:00.000Z"
+          "title": "jamal murray",
+          "url": "https://sports.yahoo.com/nba/articles/4-best-jamal-murray-trade-133226153.html",
+          "at": "2026-12-24T04:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Cowboys’ Brian Schottenheimer Makes Admission on ‘Real’ Firing Talk - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQQjZwdUtIZmg5SGxoZ2J0Q2JhVDZtZDhaWTN6T2dpOXdrMkdyN2dHT0xvTEdQUDNYczJKWFdCZmVLX2x4YS1YR1lTRmhfWVJrZU9aYUJGX0tGQnpwWDlfdTNIcFlsTFFFTWk4WThsb3I2YU1YOFpwY25TVWtQbWQxTE1GMEpRU1RYZDJhRVZGUzdneVp0SlhmLTREUWJjOG04MnZV?oc=5",
-          "at": "2026-12-24T00:45:00.000Z"
+          "title": "Nuggets Keep Jamal Murray as Trade Speculation Grows - Limapagi",
+          "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE4wMlhvWVpwWGJLc0xDME03OEMwdDBjNVVrN2FQdjlZM1E0N1FXcS1UZEFBanlxTW55RG4xU0ZQS1YzaE1wNlEtN1g4eXRfV2h6MWtzbHFkSzdUVk5tQjRSdnNR?oc=5",
+          "at": "2026-12-24T04:15:56.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Nuggets Weigh Jamal Murray Trade Amid Roster Changes - bsinews.id",
+          "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE96dGFSeDJiV3hhRG5ESmZfM1NCQ2lSVnZkUlo4THNiRTNRb0MxT3N3QVozOXN0NEx3eHYwalhIWUljLTFiUGNKTHFCcXRXMDEtUUJueDdEM3Yxcmo3?oc=5",
+          "at": "2026-12-24T04:19:09.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys fired",
-        "Dallas Cowboys locker room"
+        "Jamal Murray press conference",
+        "Jamal Murray trade",
+        "Jamal Murray locker room"
       ]
     }
   ]
