@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-24T22:20:58.288Z",
+  "ranAt": "2026-12-24T23:00:57.312Z",
   "dryRun": false,
-  "itemCount": 627,
+  "itemCount": 612,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,51 @@
   ],
   "candidates": [
     {
-      "id": "philadelphia-eagles|trade|2026-12-24",
-      "firedAt": "2026-12-24T22:20:58.288Z",
+      "id": "jalen-hurts|remarks|2026-12-24",
+      "firedAt": "2026-12-24T23:00:57.312Z",
+      "update": false,
+      "entity": {
+        "name": "Jalen Hurts",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-24T22:34:00.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnVBZjBrVHV1Wno0ajdaN3RNdEM2WVNSMnRxYnBkRWVEc1FnXzRCZHdoem9BUVkyVFJTMFdBR09oUGtkZl8wRGtQRUI3eTFtTWp4Ri1aay1rN2dVSzk5c2dCRlJNZ0V6WDFxR3IxZE1UcWQ5Y0RZUEN1MUFMVlhIRXJweHRHakx0R3kzYV9CMDU5WE5iaURta2YxSW1mdGlKM21yZXFDWFpuQQ?oc=5",
+          "at": "2026-12-24T22:34:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama",
+          "url": "https://sports.yahoo.com/nfl/articles/ryan-clark-blasts-one-big-223443126.html",
+          "at": "2026-12-24T22:34:43.000Z"
+        }
+      ],
+      "searchHints": [
+        "Jalen Hurts press conference",
+        "Jalen Hurts remarks",
+        "Jalen Hurts locker room"
+      ]
+    },
+    {
+      "id": "philadelphia-eagles|remarks|2026-12-24",
+      "firedAt": "2026-12-24T23:00:57.312Z",
       "update": false,
       "entity": {
         "name": "Philadelphia Eagles",
@@ -185,104 +228,36 @@
         "team": "PHI",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "ProphetX Promo Code WTOP: Claim $40 Bonus for Texans vs. Eagles Trades – WTOP News - WTOP News",
+      "event": "remarks",
+      "headline": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
       "sourceFamilies": [
-        "cbs",
         "google_news",
-        "trends"
+        "yahoo"
       ],
-      "sourceCount": 3,
-      "mentionCount": 5,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T21:51:57.000Z",
-      "score": 38,
+      "firstSeenAt": "2026-12-24T22:34:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Spadaro: Tanner McKee will start Thursday vs. Texans - Philadelphia Eagles",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVl9aV1RkaWd3c19HMkpNN0ZGSXVZYldTdEo2R3FCcnFjNldsSmFfcjVfSVpBYkJQa3hseV95QVZwM2pIV3VOelpxVG1tbmpPdV9yeG8wVUNHWnFFVFpiNGZ2anpQb3BxaVdlaVQwWHJPakZVaTBLUnY1aVpWVXRrYU9IR1lVZEk3XzdfZGNQR0ZXdFZUN19FemlKbEFHZzRfWmhFVEJ6b2E0TWgwYmZ0ak5qSzdERDNrTTV0aFdFeURVQzhxeVE?oc=5",
-          "at": "2026-12-24T21:51:57.000Z"
+          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNWnVBZjBrVHV1Wno0ajdaN3RNdEM2WVNSMnRxYnBkRWVEc1FnXzRCZHdoem9BUVkyVFJTMFdBR09oUGtkZl8wRGtQRUI3eTFtTWp4Ri1aay1rN2dVSzk5c2dCRlJNZ0V6WDFxR3IxZE1UcWQ5Y0RZUEN1MUFMVlhIRXJweHRHakx0R3kzYV9CMDU5WE5iaURta2YxSW1mdGlKM21yZXFDWFpuQQ?oc=5",
+          "at": "2026-12-24T22:34:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "eagles qb",
-          "url": "https://www.espn.com/nfl/story/_/id/50868781/sources-eagles-put-saquon-barkley-season-ending-ir",
-          "at": "2026-12-24T22:00:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "ProphetX Promo Code WTOP: Claim $40 Bonus for Texans vs. Eagles Trades – WTOP News - WTOP News",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSERNQ0xWOEdnNHZyaXRaaFM4ajVPR1pVbktReWR1ZTg1WHZJYmd3dnF3b0pxSHJ5Q3c0c2Z6eTVIaDI3b1BJeUtfMjh4ck9GQ0h3cl9NSERTTEtZX1B2WVYwcG1ud25uWmF3ckF0Y0UzZHd3MUZZdEE5YzlSZjB4MG1QYlZNZWJEUnVZZ21PZU5lWlZqYmozLTg4amJ3S1U?oc=5",
-          "at": "2026-12-24T22:03:01.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "'It's really sickening what has happened': Ryan Clark rips Eagles over Jalen Hurts situation, claims they haven't shown 'compassion, empathy, or sympathy' - thecomeback.com",
-          "url": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNVWpyRU5lOFI0NFNsWkdwZ1MtYVBaZ3VNT214UzdnejNFOWctYTJtQkowVFhlZGh6blNMRU5rQktXZVVxOXhXczZoTEVBd05BZ3V3RExYS0luQUtib00zSWwzLWV2VzNVckR0U2R1U0J5bjBrWC1uS0VJbkx1UjZkUFA5NDA4TmhwQnYyUDBiT0IxQlREYWw5cElPdE5vQk1wNFZ6TVlZS240aDlXeENLXzkxWTgxc1ZwV1M1M2o0dzFScDdXanNjX0VqQjJnZUg1ZGpOYjVvbWJraERsTTIySFZuaEcxakwzNFdPdHdRbUlFOTIxdEV0cWFQYUdiT0NXMUJBYnEtNzY?oc=5",
-          "at": "2026-12-24T22:05:51.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Texans-Eagles, UNLV-San Diego State on Christmas Eve",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-texans-eagles-unlv-san-diego-state-christmas-eve/",
-          "at": "2026-12-24T22:12:02.000Z"
+          "family": "yahoo",
+          "title": "Ryan Clark blasts one big element of Eagles’ Jalen Hurts blood clot drama",
+          "url": "https://sports.yahoo.com/nfl/articles/ryan-clark-blasts-one-big-223443126.html",
+          "at": "2026-12-24T22:34:43.000Z"
         }
       ],
       "searchHints": [
         "Philadelphia Eagles press conference",
-        "Philadelphia Eagles trade",
+        "Philadelphia Eagles remarks",
         "Philadelphia Eagles locker room"
-      ]
-    },
-    {
-      "id": "houston-texans|trade|2026-12-24",
-      "firedAt": "2026-12-24T22:20:58.288Z",
-      "update": false,
-      "entity": {
-        "name": "Houston Texans",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "HOU",
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "ProphetX Promo Code WTOP: Claim $40 Bonus for Texans vs. Eagles Trades – WTOP News - WTOP News",
-      "sourceFamilies": [
-        "cbs",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T21:51:57.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Spadaro: Tanner McKee will start Thursday vs. Texans - Philadelphia Eagles",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVl9aV1RkaWd3c19HMkpNN0ZGSXVZYldTdEo2R3FCcnFjNldsSmFfcjVfSVpBYkJQa3hseV95QVZwM2pIV3VOelpxVG1tbmpPdV9yeG8wVUNHWnFFVFpiNGZ2anpQb3BxaVdlaVQwWHJPakZVaTBLUnY1aVpWVXRrYU9IR1lVZEk3XzdfZGNQR0ZXdFZUN19FemlKbEFHZzRfWmhFVEJ6b2E0TWgwYmZ0ak5qSzdERDNrTTV0aFdFeURVQzhxeVE?oc=5",
-          "at": "2026-12-24T21:51:57.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "ProphetX Promo Code WTOP: Claim $40 Bonus for Texans vs. Eagles Trades – WTOP News - WTOP News",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOSERNQ0xWOEdnNHZyaXRaaFM4ajVPR1pVbktReWR1ZTg1WHZJYmd3dnF3b0pxSHJ5Q3c0c2Z6eTVIaDI3b1BJeUtfMjh4ck9GQ0h3cl9NSERTTEtZX1B2WVYwcG1ud25uWmF3ckF0Y0UzZHd3MUZZdEE5YzlSZjB4MG1QYlZNZWJEUnVZZ21PZU5lWlZqYmozLTg4amJ3S1U?oc=5",
-          "at": "2026-12-24T22:03:01.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Texans-Eagles, UNLV-San Diego State on Christmas Eve",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-texans-eagles-unlv-san-diego-state-christmas-eve/",
-          "at": "2026-12-24T22:12:02.000Z"
-        }
-      ],
-      "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans trade",
-        "Houston Texans locker room"
       ]
     }
   ]
