@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-25T00:11:00.417Z",
+  "ranAt": "2026-12-25T01:30:58.534Z",
   "dryRun": false,
-  "itemCount": 579,
+  "itemCount": 610,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "houston-texans|benched|2026-12-24",
-      "firedAt": "2026-12-25T00:11:00.417Z",
+      "id": "c-j-stroud|remarks|2026-12-24",
+      "firedAt": "2026-12-25T01:30:58.534Z",
       "update": false,
       "entity": {
-        "name": "Houston Texans",
-        "kind": "team",
+        "name": "C.J. Stroud",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "HOU",
+        "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "tanner mckee",
+      "event": "remarks",
+      "headline": "C.J. Stroud Says the Most Brutally Honest Thing Ever About Texans’ Season - Men's Journal",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,70 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-24T23:45:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-25T01:07:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Plus500 Promo Code: Trade $10, get $20 cash bonus for Texans vs. Eagles on Christmas Eve - AL.com",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOdVZTVEItVDNzUExETDhra3c4T0NSTXJvZUhwV1A0a2V4dWMyNVpBWGtqemdNTUxVaFNrSFphUHR2dHZfangtSjg1Y0UwbW5VOUZ5OHZxNmZNemxjc0I1djFWS2JxYmswZWU5akhuWDI4N0NFTktfSVBiZFVJeVJsOGlvdlp6VkMzQWhWVnhuRnRUenlDYmswOEsyN1pmSXFydzlvdjhrUjVMcFdGVThTSzI4YnpRM1Y1MzBoZVVJVFc?oc=5",
-          "at": "2026-12-24T23:45:00.000Z"
+          "title": "C.J. Stroud Says the Most Brutally Honest Thing Ever About Texans’ Season - Men's Journal",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMEpRTGZpTlMyU3hjMzRqeEdfaGxPSkYwVDZLZjZTV1Z1NXpjdlc5ZjZlSEM2V19uZ3ZjQ1JzX0hZemdmMEhpV2xKVjFzUzZLVzBWMFF0Wm1mQ2dkWlBpOE0tWUs1QUJBZXNjUXdBNG5OdFc4X2FGVnFkTVVxYk0zSW9WX3BYLWkteHlIclc3bjg3TEpnellucGJVTVU1ZXAzcHB0bnBRTQ?oc=5",
+          "at": "2026-12-25T01:07:00.000Z"
         },
         {
           "family": "trends",
-          "title": "tanner mckee",
-          "url": "https://www.espn.com/nfl/story/_/id/50868781/sources-eagles-put-saquon-barkley-season-ending-ir",
-          "at": "2026-12-24T23:50:00.000Z"
+          "title": "demeco ryans",
+          "url": "https://www.espn.com/nfl/story/_/id/50851069/texans-losing-season-demeco-ryans-cj-stroud",
+          "at": "2026-12-25T01:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans benched",
-        "Houston Texans locker room"
+        "C.J. Stroud press conference",
+        "C.J. Stroud remarks",
+        "C.J. Stroud locker room"
+      ]
+    },
+    {
+      "id": "jalen-hurts|injury|2026-12-24",
+      "firedAt": "2026-12-25T01:30:58.534Z",
+      "update": false,
+      "entity": {
+        "name": "Jalen Hurts",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Eagles Face Accountability Questions Over Jalen Hurts Injury - Peradaban.id",
+      "sourceFamilies": [
+        "google_news",
+        "trends"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-25T01:10:00.000Z",
+      "score": 30,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "trends",
+          "title": "jalen hurts",
+          "url": "https://www.aol.com/articles/man-hiding-stephen-smith-takes-054105000.html",
+          "at": "2026-12-25T01:10:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Eagles Face Accountability Questions Over Jalen Hurts Injury - Peradaban.id",
+          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5xSVdaMEk2VlJJbUZ6ZDdVcUFtTTJkcVM1c0d6OFpBT3hIeTVZUmtVTW51ZUxPSVlvNHlUblNIRnh4RXJCaDdONWl1TC04WExjanB0Y1RRSU91cXlPamJuUXJpQXU4SmtnUGUw?oc=5",
+          "at": "2026-12-25T01:26:57.000Z"
+        }
+      ],
+      "searchHints": [
+        "Jalen Hurts press conference",
+        "Jalen Hurts injury",
+        "Jalen Hurts locker room"
       ]
     }
   ]
