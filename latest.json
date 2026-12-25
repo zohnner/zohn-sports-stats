@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-25T05:10:57.067Z",
+  "ranAt": "2026-12-25T05:30:58.627Z",
   "dryRun": false,
-  "itemCount": 501,
+  "itemCount": 522,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -25,14 +25,14 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -175,70 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "karl-anthony-towns|signed|2026-12-25",
-      "firedAt": "2026-12-25T05:10:57.067Z",
+      "id": "luka-doncic|injury|2026-12-25",
+      "firedAt": "2026-12-25T05:30:58.627Z",
       "update": false,
       "entity": {
-        "name": "Karl-Anthony Towns",
+        "name": "Luka Doncic",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "signed",
-      "headline": "\"No One More Deserving\" - Jordyn Woods Celebrates Karl-Anthony Towns After He Bags $220M Knicks Extension On Their Engagement Anniversary - College Sports Network",
+      "event": "injury",
+      "headline": "\"All I Can Do Is Laugh When You Don't Protect Players\" - Lakers Fans Bash NBA and Officials For Luka Doncic's Injury Absence in Christmas Day Duel vs. LeBron James - College Sports Network",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 6,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T04:45:51.000Z",
-      "score": 26,
+      "firstSeenAt": "2026-12-25T05:25:07.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "\"No One More Deserving\" - Jordyn Woods Celebrates Karl-Anthony Towns After He Bags $220M Knicks Extension On Their Engagement Anniversary - College Sports Network",
-          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOVWp1bW94dURDRjFBemIwbkR6bmZaYWhkVUtvRUliTS1UcDNkalJNbHZxSFd3WnhONkNmSmVXc2NramJnMVpVRjhLVHNTaV9HNmZEbWllVGE2UWRpNk4xTURCc0NvTHJvZ1duSE5VdVVlcTAzRWFkWFFqZ1VMYkhoaDVHaFQwM2VXbnEyVl9KbDBRZVdQNjJGTTFMNEVMQ2RHSG51ZkdMcDQ3QkZTQWQtY2tkaTI4bUNCUFZUbGNxTnc1ak1XYkk1aXhfZ3ZWZG5mMS1WeWJsSVRTbWJ5NGlneENNZ19IRmYySWxYREpVUmQ4cEQwR0tnWHpfbmpGc2dLY0E?oc=5",
-          "at": "2026-12-25T04:45:51.000Z"
+          "title": "\"All I Can Do Is Laugh When You Don't Protect Players\" - Lakers Fans Bash NBA and Officials For Luka Doncic's Injury Absence in Christmas Day Duel vs. LeBron James - College Sports Network",
+          "url": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNNTZzcG5HVktfV2NQSTFldDhXakY2cWJHVFB2Z1J4dXNZTDBPTjlxUFhlTnM2UmhwSHN5RXBKX0oySmIwTEZ4NXlHVUYxYUdKT3c0Y3hRU2FrbGYzMTJmYXdUc2JDMi0wWm9oeVF6RmszUV9VY2tzNjNsUF9DMVZ4bnRxTVJNRm1RbVpmZDktTlJHc2hRdG1faWp6S0FGOHVudm44Y3ptY09LR2JvZlpQT0JfTWVwaEdjS2N3T3VaRDV0MG9JUEdoYnVjX2hxU1BXR01WYWp1UlBaX1EwRzhPVDhVTVFqR1U0QmRyMnd3d0RIYkpnaGR6Nm5JU0pNNmQ3eUVxZ19VUzFMMGo0cDdINm5kRkNGYTdhcUQ3R1FPWl9EUQ?oc=5",
+          "at": "2026-12-25T05:25:07.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Knicks, Karl-Anthony Towns reportedly agree to four-year, $220 million extension - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc0U0ZllmbDBaM2t3N0xDLVppLWZTcFBpY3ZjR001empkR0lVVk9iWUQxZnJnMERfSUQ3SUs3aDRYN1JaTkQ5TEpMVURzR3VMWjNvd3FwbW13SUliRHRLVEV1eTJKeDY3OHpncXhsc01HMnlEd28tR0dqT1Vnb3dWdFM2WDZ4RkxBTkpiaFh2eHNHbkE?oc=5",
-          "at": "2026-12-25T04:59:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Knicks, Karl-Anthony Towns reportedly agree to four-year, $220 million extension",
-          "url": "https://sports.yahoo.com/nba/articles/knicks-karl-anthony-towns-reportedly-045926015.html",
-          "at": "2026-12-25T04:59:26.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Knicks, Karl-Anthony Towns agree to 4-year, $220M extension, AP source says - Times West Virginian",
-          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSUR6ZXZCZVVkbUNVNTNUTjVubHQyclo5UnI5eHNvS2g5ZXcycDVwQlJuU3pwZ0xqeDJkblAxUEx2ZWdaNXN1RVNLRGYtVkF2Yk16djZXZkhEbGdlZEwteFhzdm5VQUNoMkpKbzlIZGw5dkNsTkFDZ1NpbEdwcE1fTnBneTE4bGJnTUdydmljZGtHdXNIVTJOclBuUmdCbHI1MkdXS2h2c3p5Y2MzdjA0Rm5LYm4wdFNLOVNZUTBIcnRSODBkSHd6THBMcldNeXhSVEFsVndxZWM5OWY4T25ZYlFhdFVMQ1E?oc=5",
-          "at": "2026-12-25T05:00:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Karl-Anthony Towns misses out on $56 million as Knicks sign him to a four-year extension after months of s - The Economic Times",
-          "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNejEwaFctUW4zWE01WVFqVXN0aGtvdjllakJoNTNmLWl1Rm10bnJEYTFGTFFSOVZsVDVuUm0zNkNWbHRfTGp4cXNOUGdSd1N6RDBGNGdfTTFZSUR3M2haOVdYNEZSVGtoaTR3WXJVbGN4eDdXVnA1SlpvLWUtUk45NDN2YW52dDBRdjlLZDVpazBxYXFSQ1BWR09SaEtOVXdIeWNPaDlaUjE5ZnJRQ0xaRlJZanpRLUdJdXRaa2RXemdOOTdTVVF2SFVBMWxvU1VSRkpxYzBXWGw1b2EyaExOUHVldVVBc280X1pvdlVpNXBlRTlXS21lWjl3Ym5xQ2c1Q1hUMk54ZDB6TTFQdEdFUGtNSWdlR01fUVJpbHNOUy1fLTNCWnN1MTBlRGxQXzdHMlFRQ09lUzYwbmc4TjlUUUVjQVRwRlJCZ1Vsc2dIa9IB1AJBVV95cUxOU1JjUmlWMVdGQ2J6Z0x2YkZtR3Ntdkx0ay1faFZaTGVmTkZMMzZpUFlkb3RmdWNhSDMwc3lEcTd1TE9UNVJPQ0FWLUZIQXN6LXYzeUNOTEQxV0VtY3ZkZld5czZrOEF0ZUllbFo4a0ZPMWRDM2ZhTjVXSFg5WTZrS2tvcllxWTl5MWhjYzRGWTVmdUZfSHBJLUdzS1M4dUpWSTBVNF8wZVkwajVJbUJENGFaMUh1U1NBdWRxZlpCbGowdWI1VjlQMlM0UHFiczU5MURRZVRQazdiVkdURjRkTFJJSWo3YVdpQnFodXE1SHYtMXZyaEJKSzVUSk5lcHpIekhtTkxJNGtDUVllMi1BWVZaREpDbWhtSHJZQVd1YUVwVFp1ZUVlMmVTeWxqQzg4V0tTVTFtazNqNm5qUDB5aWRSbFJueHVUV1AyYi10U0xqaV9S?oc=5",
-          "at": "2026-12-25T05:01:09.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jordyn Woods Shows Love to Karl-Anthony Towns in Photo After $220M Knicks Contract on Christmas Eve - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOakx2Q1FyWmZVN2NWNmpMXzNDWnV2UFdnUndfaGIta1FZUHk1Mk1zbWFGdlhiWmlaZWFlM1JHV3ZMVGdwSDVVcW9rTU5TbmN4cDR1aHFXSlZOaFBtaGx0REZyeG5xMS1RczhPdzFRYlNPS1ZwNmFlSWt5R3dPQmt6eGhTNkl2aU91UlpCT3ZRVTl3ME5jYlBJMDAzU3BKaWFYRE1qLV9qVS1aNjg0SEJZaXQtVFo3VUFjQlk4RU15cmVPZkpseV9CQlp2cEZKSEE?oc=5",
-          "at": "2026-12-25T05:06:52.000Z"
+          "family": "espn",
+          "title": "Lakers' Luka Doncic out with quad injury for Christmas Day clash with Sixers",
+          "url": "https://www.espn.com/nba/story/_/id/50876022/lakers-luka-doncic-miss-christmas-day-clash-sixers",
+          "at": "2026-12-25T05:29:51.000Z"
         }
       ],
       "searchHints": [
-        "Karl-Anthony Towns press conference",
-        "Karl-Anthony Towns signed",
-        "Karl-Anthony Towns locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
