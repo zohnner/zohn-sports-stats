@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-25T14:20:58.980Z",
+  "ranAt": "2026-12-25T15:31:02.792Z",
   "dryRun": false,
-  "itemCount": 535,
+  "itemCount": 543,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,89 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "victor-wembanyama|injury|2026-12-25",
-      "firedAt": "2026-12-25T14:20:58.980Z",
+      "id": "philadelphia-eagles|remarks|2026-12-25",
+      "firedAt": "2026-12-25T15:31:02.792Z",
       "update": false,
       "entity": {
-        "name": "Victor Wembanyama",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Philadelphia Eagles",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "PHI",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
+      "event": "remarks",
+      "headline": "Philadelphia Eagles Security Rips Sign Away and Ejects Supporter - TotalProSports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T14:16:26.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-25T15:09:00.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNdE5ZZmp6WFZRajg2S1FoWV9ScFUxOU9KYU5oeDVvc2FJakR1STE0VERZc1hFbFVQYWhfdFpkN05KdlZmWmNxOUkyaEx6dGNlWGRxMUVXSUVqNm1pU2E5b0tHc2pHTnhVdzJBT1pfU3NUSXhYU3BSd1ZvOTVIMTZrbk8wRHlQNkwxbGlkSWhPLTRxTjBWa0JXRlpHNG9BTkY2Nnl3WE9GMHpHazN5eF9URGt0UnFQcm42T0lvVlNMZi1yZ1hCWldERkZuQ19xRDNQaDVlNURGNlpKcEVtWGkzeDl1UzltcWFaTjk0blNOdi10bThoOWF0aHVyNVFUUXNhZUlPVGhnMWdiSXNkbDNMZGxNanVGOTBxaTlr?oc=5",
-          "at": "2026-12-25T14:16:26.000Z"
+          "title": "Philadelphia Eagles Security Rips Sign Away and Ejects Supporter - TotalProSports",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNWVwNlRNdWVXSVJ3QWtlV1lFbldkWjV1Smx2Ni1DaXA5MUVXLWhPZFpyblVBVXdoeFVkTkNuakpKYjVWVENtN0FLNWlBUVhpM0tnUkVKSk13VWhoRXZDMnJWWlktZFAyUjQ2OXRtakNUNGZWZjJpUzV1TjlpNDlvRUN4bWVDRkw4LXV6aU5lSkZZRTlyWkNyX0RwSkFSd0NYQWk4VWNBZ1RVaWFXMGc?oc=5",
+          "at": "2026-12-25T15:09:00.000Z"
         },
-        {
-          "family": "yahoo",
-          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch",
-          "url": "https://sports.yahoo.com/nba/live/spurs-vs-knicks-live-updates-injury-news-where-to-watch-victor-wembanyama-jalen-brunson-tip-off-christmas-day-game-slate-in-nba-finals-rematch-141626648.html",
-          "at": "2026-12-25T14:16:26.000Z"
-        }
-      ],
-      "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama injury",
-        "Victor Wembanyama locker room"
-      ]
-    },
-    {
-      "id": "jalen-brunson|injury|2026-12-25",
-      "firedAt": "2026-12-25T14:20:58.980Z",
-      "update": false,
-      "entity": {
-        "name": "Jalen Brunson",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T14:16:26.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
         {
           "family": "google_news",
-          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNdE5ZZmp6WFZRajg2S1FoWV9ScFUxOU9KYU5oeDVvc2FJakR1STE0VERZc1hFbFVQYWhfdFpkN05KdlZmWmNxOUkyaEx6dGNlWGRxMUVXSUVqNm1pU2E5b0tHc2pHTnhVdzJBT1pfU3NUSXhYU3BSd1ZvOTVIMTZrbk8wRHlQNkwxbGlkSWhPLTRxTjBWa0JXRlpHNG9BTkY2Nnl3WE9GMHpHazN5eF9URGt0UnFQcm42T0lvVlNMZi1yZ1hCWldERkZuQ19xRDNQaDVlNURGNlpKcEVtWGkzeDl1UzltcWFaTjk0blNOdi10bThoOWF0aHVyNVFUUXNhZUlPVGhnMWdiSXNkbDNMZGxNanVGOTBxaTlr?oc=5",
-          "at": "2026-12-25T14:16:26.000Z"
+          "title": "Furious Tony Gonzalez blasts Eagles over ‘disrespectful’ Zach Ertz snub: ‘Wife’s up in the stands’ - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaGZ5UGo1VU1seHNEZWJUVWp6UlQwTGNfanFKNjhPV3JzUEdPb3NGOFlnMW1Va2xiUHo5eVd0M3Z6QmV5VFNCb1RieDZhcmFBMnFoMjk5U01mb19iMHBhNnQwaUxaQXNkWU9OUlQwbUVMMWhIUEVJY2tYdFloamRDcThSRENmb09BSU1KRllWLUJjYWd4NlZPTjBOOTUyN2JrNnhvYnVSNlZsYm5W?oc=5",
+          "at": "2026-12-25T15:14:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch",
-          "url": "https://sports.yahoo.com/nba/live/spurs-vs-knicks-live-updates-injury-news-where-to-watch-victor-wembanyama-jalen-brunson-tip-off-christmas-day-game-slate-in-nba-finals-rematch-141626648.html",
-          "at": "2026-12-25T14:16:26.000Z"
+          "title": "Furious Tony Gonzalez blasts Eagles over ‘disrespectful’ Zach Ertz snub: ‘Wife’s up in the stands’",
+          "url": "https://sports.yahoo.com/nfl/articles/furious-tony-gonzalez-blasts-eagles-151447491.html",
+          "at": "2026-12-25T15:14:47.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Brunson press conference",
-        "Jalen Brunson injury",
-        "Jalen Brunson locker room"
+        "Philadelphia Eagles press conference",
+        "Philadelphia Eagles remarks",
+        "Philadelphia Eagles locker room"
       ]
     }
   ]
