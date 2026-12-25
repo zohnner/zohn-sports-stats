@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-25T01:30:58.534Z",
+  "ranAt": "2026-12-25T05:10:57.067Z",
   "dryRun": false,
-  "itemCount": 610,
+  "itemCount": 501,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -25,14 +25,14 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -151,113 +151,94 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "c-j-stroud|remarks|2026-12-24",
-      "firedAt": "2026-12-25T01:30:58.534Z",
+      "id": "karl-anthony-towns|signed|2026-12-25",
+      "firedAt": "2026-12-25T05:10:57.067Z",
       "update": false,
       "entity": {
-        "name": "C.J. Stroud",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Karl-Anthony Towns",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "C.J. Stroud Says the Most Brutally Honest Thing Ever About Texans’ Season - Men's Journal",
+      "event": "signed",
+      "headline": "\"No One More Deserving\" - Jordyn Woods Celebrates Karl-Anthony Towns After He Bags $220M Knicks Extension On Their Engagement Anniversary - College Sports Network",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T01:07:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-25T04:45:51.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "C.J. Stroud Says the Most Brutally Honest Thing Ever About Texans’ Season - Men's Journal",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNMEpRTGZpTlMyU3hjMzRqeEdfaGxPSkYwVDZLZjZTV1Z1NXpjdlc5ZjZlSEM2V19uZ3ZjQ1JzX0hZemdmMEhpV2xKVjFzUzZLVzBWMFF0Wm1mQ2dkWlBpOE0tWUs1QUJBZXNjUXdBNG5OdFc4X2FGVnFkTVVxYk0zSW9WX3BYLWkteHlIclc3bjg3TEpnellucGJVTVU1ZXAzcHB0bnBRTQ?oc=5",
-          "at": "2026-12-25T01:07:00.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "demeco ryans",
-          "url": "https://www.espn.com/nfl/story/_/id/50851069/texans-losing-season-demeco-ryans-cj-stroud",
-          "at": "2026-12-25T01:10:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "C.J. Stroud press conference",
-        "C.J. Stroud remarks",
-        "C.J. Stroud locker room"
-      ]
-    },
-    {
-      "id": "jalen-hurts|injury|2026-12-24",
-      "firedAt": "2026-12-25T01:30:58.534Z",
-      "update": false,
-      "entity": {
-        "name": "Jalen Hurts",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Eagles Face Accountability Questions Over Jalen Hurts Injury - Peradaban.id",
-      "sourceFamilies": [
-        "google_news",
-        "trends"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T01:10:00.000Z",
-      "score": 30,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "trends",
-          "title": "jalen hurts",
-          "url": "https://www.aol.com/articles/man-hiding-stephen-smith-takes-054105000.html",
-          "at": "2026-12-25T01:10:00.000Z"
+          "title": "\"No One More Deserving\" - Jordyn Woods Celebrates Karl-Anthony Towns After He Bags $220M Knicks Extension On Their Engagement Anniversary - College Sports Network",
+          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOVWp1bW94dURDRjFBemIwbkR6bmZaYWhkVUtvRUliTS1UcDNkalJNbHZxSFd3WnhONkNmSmVXc2NramJnMVpVRjhLVHNTaV9HNmZEbWllVGE2UWRpNk4xTURCc0NvTHJvZ1duSE5VdVVlcTAzRWFkWFFqZ1VMYkhoaDVHaFQwM2VXbnEyVl9KbDBRZVdQNjJGTTFMNEVMQ2RHSG51ZkdMcDQ3QkZTQWQtY2tkaTI4bUNCUFZUbGNxTnc1ak1XYkk1aXhfZ3ZWZG5mMS1WeWJsSVRTbWJ5NGlneENNZ19IRmYySWxYREpVUmQ4cEQwR0tnWHpfbmpGc2dLY0E?oc=5",
+          "at": "2026-12-25T04:45:51.000Z"
         },
         {
           "family": "google_news",
-          "title": "Eagles Face Accountability Questions Over Jalen Hurts Injury - Peradaban.id",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5xSVdaMEk2VlJJbUZ6ZDdVcUFtTTJkcVM1c0d6OFpBT3hIeTVZUmtVTW51ZUxPSVlvNHlUblNIRnh4RXJCaDdONWl1TC04WExjanB0Y1RRSU91cXlPamJuUXJpQXU4SmtnUGUw?oc=5",
-          "at": "2026-12-25T01:26:57.000Z"
+          "title": "Knicks, Karl-Anthony Towns reportedly agree to four-year, $220 million extension - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNc0U0ZllmbDBaM2t3N0xDLVppLWZTcFBpY3ZjR001empkR0lVVk9iWUQxZnJnMERfSUQ3SUs3aDRYN1JaTkQ5TEpMVURzR3VMWjNvd3FwbW13SUliRHRLVEV1eTJKeDY3OHpncXhsc01HMnlEd28tR0dqT1Vnb3dWdFM2WDZ4RkxBTkpiaFh2eHNHbkE?oc=5",
+          "at": "2026-12-25T04:59:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Knicks, Karl-Anthony Towns reportedly agree to four-year, $220 million extension",
+          "url": "https://sports.yahoo.com/nba/articles/knicks-karl-anthony-towns-reportedly-045926015.html",
+          "at": "2026-12-25T04:59:26.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Knicks, Karl-Anthony Towns agree to 4-year, $220M extension, AP source says - Times West Virginian",
+          "url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOSUR6ZXZCZVVkbUNVNTNUTjVubHQyclo5UnI5eHNvS2g5ZXcycDVwQlJuU3pwZ0xqeDJkblAxUEx2ZWdaNXN1RVNLRGYtVkF2Yk16djZXZkhEbGdlZEwteFhzdm5VQUNoMkpKbzlIZGw5dkNsTkFDZ1NpbEdwcE1fTnBneTE4bGJnTUdydmljZGtHdXNIVTJOclBuUmdCbHI1MkdXS2h2c3p5Y2MzdjA0Rm5LYm4wdFNLOVNZUTBIcnRSODBkSHd6THBMcldNeXhSVEFsVndxZWM5OWY4T25ZYlFhdFVMQ1E?oc=5",
+          "at": "2026-12-25T05:00:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Karl-Anthony Towns misses out on $56 million as Knicks sign him to a four-year extension after months of s - The Economic Times",
+          "url": "https://news.google.com/rss/articles/CBMizwJBVV95cUxNejEwaFctUW4zWE01WVFqVXN0aGtvdjllakJoNTNmLWl1Rm10bnJEYTFGTFFSOVZsVDVuUm0zNkNWbHRfTGp4cXNOUGdSd1N6RDBGNGdfTTFZSUR3M2haOVdYNEZSVGtoaTR3WXJVbGN4eDdXVnA1SlpvLWUtUk45NDN2YW52dDBRdjlLZDVpazBxYXFSQ1BWR09SaEtOVXdIeWNPaDlaUjE5ZnJRQ0xaRlJZanpRLUdJdXRaa2RXemdOOTdTVVF2SFVBMWxvU1VSRkpxYzBXWGw1b2EyaExOUHVldVVBc280X1pvdlVpNXBlRTlXS21lWjl3Ym5xQ2c1Q1hUMk54ZDB6TTFQdEdFUGtNSWdlR01fUVJpbHNOUy1fLTNCWnN1MTBlRGxQXzdHMlFRQ09lUzYwbmc4TjlUUUVjQVRwRlJCZ1Vsc2dIa9IB1AJBVV95cUxOU1JjUmlWMVdGQ2J6Z0x2YkZtR3Ntdkx0ay1faFZaTGVmTkZMMzZpUFlkb3RmdWNhSDMwc3lEcTd1TE9UNVJPQ0FWLUZIQXN6LXYzeUNOTEQxV0VtY3ZkZld5czZrOEF0ZUllbFo4a0ZPMWRDM2ZhTjVXSFg5WTZrS2tvcllxWTl5MWhjYzRGWTVmdUZfSHBJLUdzS1M4dUpWSTBVNF8wZVkwajVJbUJENGFaMUh1U1NBdWRxZlpCbGowdWI1VjlQMlM0UHFiczU5MURRZVRQazdiVkdURjRkTFJJSWo3YVdpQnFodXE1SHYtMXZyaEJKSzVUSk5lcHpIekhtTkxJNGtDUVllMi1BWVZaREpDbWhtSHJZQVd1YUVwVFp1ZUVlMmVTeWxqQzg4V0tTVTFtazNqNm5qUDB5aWRSbFJueHVUV1AyYi10U0xqaV9S?oc=5",
+          "at": "2026-12-25T05:01:09.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jordyn Woods Shows Love to Karl-Anthony Towns in Photo After $220M Knicks Contract on Christmas Eve - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOakx2Q1FyWmZVN2NWNmpMXzNDWnV2UFdnUndfaGIta1FZUHk1Mk1zbWFGdlhiWmlaZWFlM1JHV3ZMVGdwSDVVcW9rTU5TbmN4cDR1aHFXSlZOaFBtaGx0REZyeG5xMS1RczhPdzFRYlNPS1ZwNmFlSWt5R3dPQmt6eGhTNkl2aU91UlpCT3ZRVTl3ME5jYlBJMDAzU3BKaWFYRE1qLV9qVS1aNjg0SEJZaXQtVFo3VUFjQlk4RU15cmVPZkpseV9CQlp2cEZKSEE?oc=5",
+          "at": "2026-12-25T05:06:52.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Hurts press conference",
-        "Jalen Hurts injury",
-        "Jalen Hurts locker room"
+        "Karl-Anthony Towns press conference",
+        "Karl-Anthony Towns signed",
+        "Karl-Anthony Towns locker room"
       ]
     }
   ]
