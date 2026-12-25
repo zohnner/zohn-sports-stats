@@ -1,6 +1,22 @@
 {
   "stories": [
     {
+      "slug": "2026-12-25-seahawks-plus-107-2-of-109-since-1999-missed-playoffs",
+      "title": "Seattle is +107 after 14 games; since 1999, 2 of 109 such teams missed playoffs",
+      "dek": "The Seahawks have the NFC's 2nd-best point margin and hold its last playoff spot at 9-5, a game ahead of the Rams, who visit on Christmas night.",
+      "date": "2026-12-25",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "SEA",
+        "LAR"
+      ],
+      "players": [],
+      "hero_stat": "+107 through 14 games; 2 of 109 teams that good since 1999 missed the playoffs",
+      "url": "/nfl/stories/2026-12-25-seahawks-plus-107-2-of-109-since-1999-missed-playoffs",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-25-texans-72-yard-final-drive-170-on-other-13",
       "title": "Houston's final drive went 72 yards; its other 13 drives gained 170 combined",
       "dek": "C.J. Stroud's 29-yard touchdown to Marvin Harrison Jr. with 46 seconds left beat Philadelphia 17-13 and handed the Eagles their 7th home loss, a franchise high since 1999.",

@@ -1,0 +1,24 @@
+{
+  "story": "nfl/2026-12-25-seahawks-plus-107-2-of-109-since-1999-missed-playoffs",
+  "team": "SEA",
+  "teamName": "Seattle Seahawks",
+  "caption": "The Seattle Seahawks are +107 after 14 games and hold the NFC's last playoff spot. Since 1999, only 2 of 109 teams that good missed the playoffs. The Los Angeles Rams visit Christmas night.",
+  "hashtags": ["#SeattleSeahawks", "#LosAngelesRams", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Teams that outscore opponents like Seattle almost never *miss* January." },
+    { "type": "stat", "kicker": "Since 1999, after 14 games", "value": "2 of 109", "label": "teams this good missed the playoffs" },
+    {
+      "type": "matchup",
+      "event": "401873143",
+      "away": "LAR",
+      "home": "SEA",
+      "kicker": "Christmas night in Seattle",
+      "records": { "away": "8-6", "home": "9-5" },
+      "splits": { "away": "4-2", "home": "6-2" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "23.3", "home": "24.2" },
+        { "stat": "totalPointsPerGameAllowed", "away": "19.1", "home": "16.6" }
+      ]
+    }
+  ]
+}
