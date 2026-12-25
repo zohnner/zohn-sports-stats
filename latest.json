@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-25T14:00:56.699Z",
+  "ranAt": "2026-12-25T14:20:58.980Z",
   "dryRun": false,
-  "itemCount": 579,
+  "itemCount": 535,
   "watching": 65,
   "health": [
     {
@@ -19,14 +19,14 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,52 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "karl-anthony-towns|trade|2026-12-25",
-      "firedAt": "2026-12-25T14:00:56.699Z",
+      "id": "victor-wembanyama|injury|2026-12-25",
+      "firedAt": "2026-12-25T14:20:58.980Z",
       "update": false,
       "entity": {
-        "name": "Karl-Anthony Towns",
+        "name": "Victor Wembanyama",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "NBA star Karl-Anthony Towns agrees $220 million deal to stay with the Knicks - Billionaires.Africa",
+      "event": "injury",
+      "headline": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T13:34:50.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-25T14:16:26.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "NBA star Karl-Anthony Towns agrees $220 million deal to stay with the Knicks - Billionaires.Africa",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSlZRcndnTC1jeklVaGZFa0ptNHhma2J5eWxRMDRDR0JvdWRDX3hwQVdtUFNsMVR5MjQtNmVoMzNHMElyaDBDdGFQT3pybnQ3Rmc0eGxDc2h4QkJDU3k4amVGUzRkeFZFYXI4R3lWbXRUZzc3M0pQbHllN1dYaVNRU09lUGNxLWV5RVhIXzBzdEhLeWU0blZTNXpPdVRtZkZZX2xieDMxRVJlSTdWbFFIOGZYTWR4QUY0aUZr?oc=5",
-          "at": "2026-12-25T13:34:50.000Z"
+          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNdE5ZZmp6WFZRajg2S1FoWV9ScFUxOU9KYU5oeDVvc2FJakR1STE0VERZc1hFbFVQYWhfdFpkN05KdlZmWmNxOUkyaEx6dGNlWGRxMUVXSUVqNm1pU2E5b0tHc2pHTnhVdzJBT1pfU3NUSXhYU3BSd1ZvOTVIMTZrbk8wRHlQNkwxbGlkSWhPLTRxTjBWa0JXRlpHNG9BTkY2Nnl3WE9GMHpHazN5eF9URGt0UnFQcm42T0lvVlNMZi1yZ1hCWldERkZuQ19xRDNQaDVlNURGNlpKcEVtWGkzeDl1UzltcWFaTjk0blNOdi10bThoOWF0aHVyNVFUUXNhZUlPVGhnMWdiSXNkbDNMZGxNanVGOTBxaTlr?oc=5",
+          "at": "2026-12-25T14:16:26.000Z"
         },
         {
-          "family": "espn",
-          "title": "Knicks lock up Karl-Anthony Towns with four-year, $220 million extension",
-          "url": "https://www.espn.com/nba/story/_/id/50875713/knicks-lock-karl-anthony-towns-220-million-extension",
-          "at": "2026-12-25T13:56:34.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NBA Trade Rumors: Karl-Anthony Towns Deal Impact, Warriors Hit, Bad Clipper & More - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUF9QT0ZyTkNZUUFUNmlXVk1lRWNERl9Ua29RQ1I3YkdJd2FoM21JVjZOaFUtYWNmLVRuZlU3WlJTaURaZTU3Mnlpdkx3Zi0xVTJfRVJuNkRmaWJ3N3ZGakFYZDB3dVg4RGdKREZlX0FaMHlJUmlkMVAwbGpPemRmSkpYVkplckdlS0ZVeEhzMFhNaXNiZTdwRXdNalVvdXBnbGU3UjJFd1ZCQ3dWWXFySEwwUTVDN0c0Wk5CckJCMnFMLWZZWk9nNA?oc=5",
-          "at": "2026-12-25T13:57:00.000Z"
+          "family": "yahoo",
+          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch",
+          "url": "https://sports.yahoo.com/nba/live/spurs-vs-knicks-live-updates-injury-news-where-to-watch-victor-wembanyama-jalen-brunson-tip-off-christmas-day-game-slate-in-nba-finals-rematch-141626648.html",
+          "at": "2026-12-25T14:16:26.000Z"
         }
       ],
       "searchHints": [
-        "Karl-Anthony Towns press conference",
-        "Karl-Anthony Towns trade",
-        "Karl-Anthony Towns locker room"
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama injury",
+        "Victor Wembanyama locker room"
+      ]
+    },
+    {
+      "id": "jalen-brunson|injury|2026-12-25",
+      "firedAt": "2026-12-25T14:20:58.980Z",
+      "update": false,
+      "entity": {
+        "name": "Jalen Brunson",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-25T14:16:26.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxNdE5ZZmp6WFZRajg2S1FoWV9ScFUxOU9KYU5oeDVvc2FJakR1STE0VERZc1hFbFVQYWhfdFpkN05KdlZmWmNxOUkyaEx6dGNlWGRxMUVXSUVqNm1pU2E5b0tHc2pHTnhVdzJBT1pfU3NUSXhYU3BSd1ZvOTVIMTZrbk8wRHlQNkwxbGlkSWhPLTRxTjBWa0JXRlpHNG9BTkY2Nnl3WE9GMHpHazN5eF9URGt0UnFQcm42T0lvVlNMZi1yZ1hCWldERkZuQ19xRDNQaDVlNURGNlpKcEVtWGkzeDl1UzltcWFaTjk0blNOdi10bThoOWF0aHVyNVFUUXNhZUlPVGhnMWdiSXNkbDNMZGxNanVGOTBxaTlr?oc=5",
+          "at": "2026-12-25T14:16:26.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Spurs vs. Knicks live updates, injury news, where to watch: Victor Wembanyama, Jalen Brunson tip off Christmas Day game slate in NBA Finals rematch",
+          "url": "https://sports.yahoo.com/nba/live/spurs-vs-knicks-live-updates-injury-news-where-to-watch-victor-wembanyama-jalen-brunson-tip-off-christmas-day-game-slate-in-nba-finals-rematch-141626648.html",
+          "at": "2026-12-25T14:16:26.000Z"
+        }
+      ],
+      "searchHints": [
+        "Jalen Brunson press conference",
+        "Jalen Brunson injury",
+        "Jalen Brunson locker room"
       ]
     }
   ]
