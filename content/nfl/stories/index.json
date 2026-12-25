@@ -1,6 +1,27 @@
 {
   "stories": [
     {
+      "slug": "2026-12-25-texans-72-yard-final-drive-170-on-other-13",
+      "title": "Houston's final drive went 72 yards; its other 13 drives gained 170 combined",
+      "dek": "C.J. Stroud's 29-yard touchdown to Marvin Harrison Jr. with 46 seconds left beat Philadelphia 17-13 and handed the Eagles their 7th home loss, a franchise high since 1999.",
+      "date": "2026-12-25",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "HOU",
+        "PHI"
+      ],
+      "players": [
+        "4432577",
+        "4432708",
+        "4426434",
+        "4685201"
+      ],
+      "hero_stat": "72 yards on the last drive; 170 on the 13 before it, per ESPN's drive chart",
+      "url": "/nfl/stories/2026-12-25-texans-72-yard-final-drive-170-on-other-13",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-24-eagles-15-8-points-per-home-game-fewest-in-nfl",
       "title": "The Eagles score 15.8 points a game at home, the NFL's fewest through Week 15",
       "dek": "Philadelphia is 2-6 at home, matching the 2012 season for its most home losses since 1999, and hosts Houston on Thursday night.",
