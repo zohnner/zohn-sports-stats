@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-25T12:10:55.968Z",
+  "ranAt": "2026-12-25T14:00:56.699Z",
   "dryRun": false,
-  "itemCount": 574,
+  "itemCount": 579,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|benched|2026-12-25",
-      "firedAt": "2026-12-25T12:10:55.968Z",
+      "id": "karl-anthony-towns|trade|2026-12-25",
+      "firedAt": "2026-12-25T14:00:56.699Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "JAX",
+        "name": "Karl-Anthony Towns",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Jaguars QB Trevor Lawrence has cleared concussion protocol",
+      "event": "trade",
+      "headline": "NBA star Karl-Anthony Towns agrees $220 million deal to stay with the Knicks - Billionaires.Africa",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T12:00:00.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-25T13:34:50.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jacksonville Jaguars QB Trevor Lawrence has cleared concussion protocol - Big Cat Country",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbFByZzhoLXpQbkt5WE5uSUJ1SzFFOTdJd01KZWRVcFVnMDBGZGxLamdRNlB3MmYzb3VzNUNTZmU0UTEwT2dPTzdzRFNQV293aUNzSW1EWXh6cUVtVDN0VUh1ZjEyMmtfZnZVNzBxZFJtOVBBWUt2em1MT2s1R1NzMkRKU21NZm5FdldFTkRYWjFyYko2V0lWMGtYeHZEVnV1Ri1oMTJRRHhxV3hJUkV0S1Nnbw?oc=5",
-          "at": "2026-12-25T12:00:00.000Z"
+          "title": "NBA star Karl-Anthony Towns agrees $220 million deal to stay with the Knicks - Billionaires.Africa",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOSlZRcndnTC1jeklVaGZFa0ptNHhma2J5eWxRMDRDR0JvdWRDX3hwQVdtUFNsMVR5MjQtNmVoMzNHMElyaDBDdGFQT3pybnQ3Rmc0eGxDc2h4QkJDU3k4amVGUzRkeFZFYXI4R3lWbXRUZzc3M0pQbHllN1dYaVNRU09lUGNxLWV5RVhIXzBzdEhLeWU0blZTNXpPdVRtZkZZX2xieDMxRVJlSTdWbFFIOGZYTWR4QUY0aUZr?oc=5",
+          "at": "2026-12-25T13:34:50.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Jaguars QB Trevor Lawrence has cleared concussion protocol",
-          "url": "https://sports.yahoo.com/nfl/articles/jaguars-qb-trevor-lawrence-cleared-120000380.html",
-          "at": "2026-12-25T12:00:00.000Z"
+          "family": "espn",
+          "title": "Knicks lock up Karl-Anthony Towns with four-year, $220 million extension",
+          "url": "https://www.espn.com/nba/story/_/id/50875713/knicks-lock-karl-anthony-towns-220-million-extension",
+          "at": "2026-12-25T13:56:34.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "NBA Trade Rumors: Karl-Anthony Towns Deal Impact, Warriors Hit, Bad Clipper & More - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOUF9QT0ZyTkNZUUFUNmlXVk1lRWNERl9Ua29RQ1I3YkdJd2FoM21JVjZOaFUtYWNmLVRuZlU3WlJTaURaZTU3Mnlpdkx3Zi0xVTJfRVJuNkRmaWJ3N3ZGakFYZDB3dVg4RGdKREZlX0FaMHlJUmlkMVAwbGpPemRmSkpYVkplckdlS0ZVeEhzMFhNaXNiZTdwRXdNalVvdXBnbGU3UjJFd1ZCQ3dWWXFySEwwUTVDN0c0Wk5CckJCMnFMLWZZWk9nNA?oc=5",
+          "at": "2026-12-25T13:57:00.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars benched",
-        "Jacksonville Jaguars locker room"
+        "Karl-Anthony Towns press conference",
+        "Karl-Anthony Towns trade",
+        "Karl-Anthony Towns locker room"
       ]
     }
   ]
