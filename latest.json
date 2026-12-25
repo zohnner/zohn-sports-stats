@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-25T15:31:02.792Z",
+  "ranAt": "2026-12-25T18:40:57.232Z",
   "dryRun": false,
-  "itemCount": 543,
+  "itemCount": 583,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -19,20 +19,20 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,52 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "philadelphia-eagles|remarks|2026-12-25",
-      "firedAt": "2026-12-25T15:31:02.792Z",
+      "id": "detroit-lions|signed|2026-12-25",
+      "firedAt": "2026-12-25T18:40:57.232Z",
       "update": false,
       "entity": {
-        "name": "Philadelphia Eagles",
+        "name": "Detroit Lions",
         "kind": "team",
         "sport": "nfl",
-        "team": "PHI",
+        "team": "DET",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Philadelphia Eagles Security Rips Sign Away and Ejects Supporter - TotalProSports",
+      "event": "signed",
+      "headline": "Detroit Lions Beat Writer Predicts When Brian Branch Could Receive New Contract - Detroit Sports Nation",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T15:09:00.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-25T18:14:45.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Philadelphia Eagles Security Rips Sign Away and Ejects Supporter - TotalProSports",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQNWVwNlRNdWVXSVJ3QWtlV1lFbldkWjV1Smx2Ni1DaXA5MUVXLWhPZFpyblVBVXdoeFVkTkNuakpKYjVWVENtN0FLNWlBUVhpM0tnUkVKSk13VWhoRXZDMnJWWlktZFAyUjQ2OXRtakNUNGZWZjJpUzV1TjlpNDlvRUN4bWVDRkw4LXV6aU5lSkZZRTlyWkNyX0RwSkFSd0NYQWk4VWNBZ1RVaWFXMGc?oc=5",
-          "at": "2026-12-25T15:09:00.000Z"
+          "title": "Detroit Lions Beat Writer Predicts When Brian Branch Could Receive New Contract - Detroit Sports Nation",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNajBXMGpybVAwQU5PMmtpTU9hYUZ6dnMteFJzVUVERkptZWY1ZXo1Z1RnLXF1b1NSMEVqV3FMS3FqR1ZlX2RtaFd0NFdwMW03Nmc3WFRMN3h2SDJ0aEFUSHZBSlVrVlZRTDRybWV1R3VTb2lKN3BuamljMHRLTHlaV2psaHRiRUIzNFJ1VlhZSmtUQkUwR1BFaXVFbkR4Q1AzYVpYY1Z4Q2pGRGdzbVgyVVN5S25oTGNKTlFYZTQzdHd3MlVnQ0E?oc=5",
+          "at": "2026-12-25T18:14:45.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "nfl plus",
+          "url": "https://www.espn.com/nfl/story/_/id/50850166/nfl-power-rankings-week-16-offseason-signings-trades-draft",
+          "at": "2026-12-25T18:20:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Furious Tony Gonzalez blasts Eagles over ‘disrespectful’ Zach Ertz snub: ‘Wife’s up in the stands’ - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaGZ5UGo1VU1seHNEZWJUVWp6UlQwTGNfanFKNjhPV3JzUEdPb3NGOFlnMW1Va2xiUHo5eVd0M3Z6QmV5VFNCb1RieDZhcmFBMnFoMjk5U01mb19iMHBhNnQwaUxaQXNkWU9OUlQwbUVMMWhIUEVJY2tYdFloamRDcThSRENmb09BSU1KRllWLUJjYWd4NlZPTjBOOTUyN2JrNnhvYnVSNlZsYm5W?oc=5",
-          "at": "2026-12-25T15:14:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Furious Tony Gonzalez blasts Eagles over ‘disrespectful’ Zach Ertz snub: ‘Wife’s up in the stands’",
-          "url": "https://sports.yahoo.com/nfl/articles/furious-tony-gonzalez-blasts-eagles-151447491.html",
-          "at": "2026-12-25T15:14:47.000Z"
+          "title": "Detroit Lions Beat Writer Reveals Interesting Detail About Kelvin Sheppard Interview - detroitsportsnation.com",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQQWdEXzdOTHp4ZjhBT2pScjJwN1M0czgzd2dZM1hrTlozNnJoME85Y0NLanV4VkM1eDlieERCQXBSX0hCdjk0RU1GbklRLUl1TkNQSFg3RUE2VDcwbm9lX2pNYnU5dTZMYmlBdHZGSjZJMjVvRFI3QVRDQ05ubmd0Q1ZpamI2djVLY0VOcnNKMG5vVkJSWHplcUFTVTdzYzRIakZPM1EwU2xid1Z4NXY2Q3lLenc0VlctTUd4OWFfdEV2SmpSZDl3Z0Z0RmZRX3U0QzdNMkp3?oc=5",
+          "at": "2026-12-25T18:30:33.000Z"
         }
       ],
       "searchHints": [
-        "Philadelphia Eagles press conference",
-        "Philadelphia Eagles remarks",
-        "Philadelphia Eagles locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions signed",
+        "Detroit Lions locker room"
       ]
     }
   ]
