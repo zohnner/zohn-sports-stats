@@ -471,3 +471,17 @@ test('runContract: a 4xx is not retried', async () => {
     assert.equal(r.status, 'fail');
     assert.equal(calls, 1);
 });
+
+// #404: story coverage has its own audit row, so the audit's contracts row
+// must not fail a second time for the same uncovered story.
+test('story coverage runs on the nightly check, not with --only or --no-coverage', () => {
+    assert.equal(check.coverageWanted(['https://sportstrata.cc']), true);
+    assert.equal(check.coverageWanted(['https://sportstrata.cc', '--json', 'r.json']), true);
+    assert.equal(check.coverageWanted(['https://sportstrata.cc', '--only', 'nfl-leaders']), false);
+    assert.equal(check.coverageWanted(['https://sportstrata.cc', '--no-coverage']), false);
+});
+
+test('the integrity audit runs the contract check without story coverage', () => {
+    const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '..', 'tools', 'audit', 'integrity-audit.cjs'), 'utf8');
+    assert.match(src, /node\('tools\/contract-check\.cjs', base, '--no-coverage'\)/);
+});
