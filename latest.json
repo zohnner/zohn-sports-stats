@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-25T21:21:01.467Z",
+  "ranAt": "2026-12-25T22:20:59.637Z",
   "dryRun": false,
-  "itemCount": 576,
+  "itemCount": 634,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|injury|2026-12-25",
-      "firedAt": "2026-12-25T21:21:01.467Z",
+      "id": "dallas-cowboys|remarks|2026-12-25",
+      "firedAt": "2026-12-25T22:20:59.637Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Lions vs Giants Week 16 Friday Injury Report - The Detroit Lions Podcast",
+      "event": "remarks",
+      "headline": "Dak Prescott Says What Matters More Than Cowboys’ 29.1 PPG - Dallas Hoops Journal",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T21:00:00.000Z",
+      "firstSeenAt": "2026-12-25T22:00:00.000Z",
       "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "jonah coleman",
-          "url": "https://peradaban.id/en/fantasy-football-week-16-quarterbacks",
-          "at": "2026-12-25T21:00:00.000Z"
+          "title": "von miller",
+          "url": "https://www.cbssports.com/nfl/news/dallas-cowboys-coach-jerry-jones-brian-schottenheimers/",
+          "at": "2026-12-25T22:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lions vs Giants Week 16 Friday Injury Report - The Detroit Lions Podcast",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNZ01vV2pyQklVdmh3M1U2cnExUHhZRFlnaG1EUS1nRk1kZHROWm1ibGY5Q0JZelhFakhtNkppc1ZRN0E0Wm84Y1BDeFdBNUszekUwYjFYcEN4NGpjRG92b0FzX0ZCcURHMW5odndZQUpWMjBJV2xUeXo3X1F6aHQ5NlBQRlZualktT1ZIY2tTWEJUdXBtWDRXMnFFdw?oc=5",
-          "at": "2026-12-25T21:09:00.000Z"
+          "title": "Dak Prescott Says What Matters More Than Cowboys’ 29.1 PPG - Dallas Hoops Journal",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOZ2xfWjJoMU1VQ25KYXdWZUctZDhOZ1d1eDVvaWRrYjBsUGQ0VE1YeDdtdVRMa1c5YUx4OGhmR3Y0b0FNTkxsMHNybS1jMWdnR2JDN1R1WVNJdXRSZUN4eTY3SVA1anZZbGRzekkyZDBhdGRDNmVVZXp5X1M4NUh1Ynh2OWdCOUYtTmlRR3MwQXh5RzQ?oc=5",
+          "at": "2026-12-25T22:13:35.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions injury",
-        "Detroit Lions locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys remarks",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
