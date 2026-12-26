@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-26-smith-njigba-1734-yards-only-hill-had-back-to-back-1700-since-1999",
+      "title": "Smith-Njigba has 1,734 yards; since 1999, only Tyreek Hill had 2 straight 1,700s",
+      "dek": "The other 10 receivers who finished a 1,700-yard season followed it with between 438 and 1,492 yards.",
+      "date": "2026-12-26",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "SEA",
+        "LAR"
+      ],
+      "players": [
+        "4430878"
+      ],
+      "hero_stat": "1,734 receiving yards through 15 games, after 1,793 last season",
+      "url": "/nfl/stories/2026-12-26-smith-njigba-1734-yards-only-hill-had-back-to-back-1700-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-25-seahawks-plus-107-2-of-109-since-1999-missed-playoffs",
       "title": "Seattle is +107 after 14 games; since 1999, 2 of 109 such teams missed playoffs",
       "dek": "The Seahawks have the NFC's 2nd-best point margin and hold its last playoff spot at 9-5, a game ahead of the Rams, who visit on Christmas night.",
