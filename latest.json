@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-26T18:30:57.650Z",
+  "ranAt": "2026-12-26T19:10:59.236Z",
   "dryRun": false,
-  "itemCount": 593,
+  "itemCount": 567,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "karl-anthony-towns|trade|2026-12-26",
-      "firedAt": "2026-12-26T18:30:57.650Z",
+      "id": "karl-anthony-towns|signed|2026-12-26",
+      "firedAt": "2026-12-26T19:10:59.236Z",
       "update": false,
       "entity": {
         "name": "Karl-Anthony Towns",
@@ -185,35 +185,41 @@
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Knicks, Karl-Anthony Towns agree to four-year, $220 million contract extension: Grading the deal",
+      "event": "signed",
+      "headline": "Knicks make it official, sign Karl-Anthony Towns to a big extension - USA Today",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-26T18:11:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-26T18:58:00.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Stephen A. Smith Accuses James Dolan and the Knicks of Disrespecting Karl-Anthony Towns With $77m Extension Cutoff - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxOMU5PYzhBd043d0NrSDlxZ3hOMkFUU29MOUs0TDMyTWtSRVg4NEFRbTkxZmdFMUZrU2RTMFlwNEp5LUdDVElQQmRKV2FVRHEtVjlndEJjYjRWbEllcThFR05UOEFHVTZHVlk1dkdad3B2Q1hUbUpscXpoRmh6TnBzZUJoYVlFRkhfckVEazRMVS1uMFJqM1VGQ0RkR2RmTm9xeWJpT1hLaHBMRktpQmllOVlZakVvMlBVb2dxRDNDZG9fdEF1WnRqelh4TmNuUmtFdzZaWjAzZm1jTVhOZVE?oc=5",
-          "at": "2026-12-26T18:11:00.000Z"
+          "title": "Knicks make it official, sign Karl-Anthony Towns to a big extension - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNM3FZVzBBVHBvZHpVLUM5ZjAzSkhvSENnS1ZSOGFpR2ZYS3FlUXBaZURyXzJTSjhfV043dzc1T1l6eDVyYlI4QjhrZzQwd0pIcVQ5N3YyRnVsVThSc1FzQkxORHVkUHFDNEcweldGcW5vdkdyR0FfUWVuUEVjVjYyUGJnTUxjb1lfLWtuZjZWREpXUS1CWjBkZmpTeDFDbXRtRldoMTlFa0lWOGc?oc=5",
+          "at": "2026-12-26T18:58:00.000Z"
         },
         {
-          "family": "cbs",
-          "title": "Knicks, Karl-Anthony Towns agree to four-year, $220 million contract extension: Grading the deal",
-          "url": "https://www.cbssports.com/nba/news/knicks-karl-anthony-towns-contract-extension/",
-          "at": "2026-12-26T18:26:48.000Z"
+          "family": "yahoo",
+          "title": "Knicks make it official, sign Karl-Anthony Towns to a big extension",
+          "url": "https://sports.yahoo.com/nba/articles/knicks-official-sign-karl-anthony-185858719.html",
+          "at": "2026-12-26T18:58:58.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Knicks can’t use Karl-Anthony Towns contract guise to ignore their own disaster - Daily Knicks",
+          "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNenJiSU50T0V6WWNCVk1nbFFfMUkwTmVsRlVQcFpjc3FJdlZMcVZEYVdma1g1ano5a1d4YjZjWm9SbGRUTURfaWVMcVVLSGplTmd2RjQ4cFNOZjRjR21Kbm9oWGVYcDBna0d5Z1dVRldIdDdWSERMVnE0d0Fqa2VVbDZNaGxsYlVSNlJaeVItOWRGOEJWbzlJTzJkRUtUa21uc3R5Mw?oc=5",
+          "at": "2026-12-26T19:00:00.000Z"
         }
       ],
       "searchHints": [
         "Karl-Anthony Towns press conference",
-        "Karl-Anthony Towns trade",
+        "Karl-Anthony Towns signed",
         "Karl-Anthony Towns locker room"
       ]
     }
