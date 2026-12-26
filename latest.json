@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-26T02:40:57.757Z",
+  "ranAt": "2026-12-26T03:00:59.536Z",
   "dryRun": false,
-  "itemCount": 617,
+  "itemCount": 606,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "bo-nix|remarks|2026-12-25",
-      "firedAt": "2026-12-26T02:40:57.757Z",
+      "id": "josh-allen|injury|2026-12-25",
+      "firedAt": "2026-12-26T03:00:59.536Z",
       "update": false,
       "entity": {
-        "name": "Bo Nix",
+        "name": "Josh Allen",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "\"Bo Nix is the white Shedeur Sanders\": Ex-Steelers DT rips Broncos QB after 1 TD performance in 24-20 loss to the Bills - Sportskeeda",
+      "event": "injury",
+      "headline": "Bills WR DJ Moore returns from injury scare to catch game-winning TD",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-26T02:26:00.000Z",
+      "firstSeenAt": "2026-12-26T02:49:23.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "\"Bo Nix is the white Shedeur Sanders\": Ex-Steelers DT rips Broncos QB after 1 TD performance in 24-20 loss to the Bills - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQQmR2ekZsTURUTVMwZ19SM3NXSDhYNHFUa1ljOGZpM08tWVBiNFY4ZW9VeDdLSDlDRFU2UUFSa0VKRFZ1SWR0MDQ0NHdseHhDaUFhVGpKOHFuUlc4eWYtNXR4SHZUOXVFMWNHdzBhYnVWLWE2aDJzNmhwejBmdzVBSGxhXzJrdlBuODN4NXBoMHlNUzdMOHFMWmZoZVFvTDZ0OWZGUUdicC11V0VLY0pXaS1DeTBQb2VqUWhnZ1FINWRCaWpWbWRaMTNn?oc=5",
-          "at": "2026-12-26T02:26:00.000Z"
+          "family": "espn",
+          "title": "Bills WR DJ Moore returns from injury scare to catch game-winning TD",
+          "url": "https://www.espn.com/nfl/story/_/id/50881668/bills-wr-dj-moore-returns-injury-scare-catch-key-td",
+          "at": "2026-12-26T02:49:23.000Z"
         },
         {
-          "family": "espn",
-          "title": "Broncos' Pat Bryant owns late fumble, Bo Nix expresses faith in WR",
-          "url": "https://www.espn.com/nfl/story/_/id/50881598/broncos-bryant-owns-late-fumble-nix-expresses-faith-wr",
-          "at": "2026-12-26T02:28:18.000Z"
+          "family": "google_news",
+          "title": "WATCH: Josh Allen, Bills on-field interview post-Broncos win with steaks - Bills Wire",
+          "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOLUNOQi1HNTZJWHp6dmRwa0s0aVBlclFlMGhkMS1lVm5Bc21SSTlTcTEwQUJOcUtOcEhSQjJPZzFWQ3plbkRlWGIzb1RVWXh4emxvX1J0QlZIazFLcHZNNkZaNTRORHFyTl9CSXlHc1ljUWJ0dnpIaDE5UkJhTTZtdFkzYmVpb0pZS2V4NlRweTg3MHg0RVl3NDF3ZndQMUkzU2IyRWpqa3dYQ0JNTG9UVDRIWFVJQ0VyekJEcUlHOXpkZFpLcEVZS04zUG9Uek1DU3MyZ3VKMVJpZ2QyNFAtRUdR?oc=5",
+          "at": "2026-12-26T02:50:00.000Z"
         }
       ],
       "searchHints": [
-        "Bo Nix press conference",
-        "Bo Nix remarks",
-        "Bo Nix locker room"
+        "Josh Allen press conference",
+        "Josh Allen injury",
+        "Josh Allen locker room"
       ]
     }
   ]
