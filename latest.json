@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-26T21:11:00.187Z",
+  "ranAt": "2026-12-26T22:50:58.378Z",
   "dryRun": false,
-  "itemCount": 592,
+  "itemCount": 581,
   "watching": 65,
   "health": [
     {
@@ -175,70 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "new-york-giants|injury|2026-12-26",
-      "firedAt": "2026-12-26T21:11:00.187Z",
+      "id": "daniel-jones|benched|2026-12-26",
+      "firedAt": "2026-12-26T22:50:58.378Z",
       "update": false,
       "entity": {
-        "name": "New York Giants",
-        "kind": "team",
+        "name": "Daniel Jones",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "NYG",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Lions vs. Giants injury report: Dec. 26 - Detroit Lions",
+      "event": "benched",
+      "headline": "Falcons elevate Daniel Jones from the practice squad, and he will start Sunday",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 6,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-26T20:48:48.000Z",
-      "score": 21,
+      "firstSeenAt": "2026-12-26T22:30:48.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Lions vs. Giants injury report: Dec. 26 - Detroit Lions",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOSUxVWEl4R3NiNi1QSVJxdUVDYWpxQ1pLS1hQRXVXczNCRk90Tk04SjZRZ3hEUmhRR21FVUxMRlJSTFI4RGVZSHNXbG1udUluSG4xQThGeHhOcWZzcU92dDJETEpJdVZkZjFoNnNaS0lVNlhudE9tU1RWZnlRaDhjTmpzQ3lmUGhzTW05U1VpcHQtelNWMVZGdw?oc=5",
-          "at": "2026-12-26T20:48:48.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Lions, Giants Week 16 injury designations: Amon-Ra St. Brown Questionable - Pride Of Detroit",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPYW91TktzazNETkQwenRPOERqR09sYTQyM0l3NW9SeENOWjBWS3k4N0RUWEdoX1hJNk9xSmE0cXVZY1dTUzhJdWF2WkdQZmZXNnB6X0xFZlZqTi1SSG5HWFBiZVVDeUxLTG9FTGcyY3VTWGNVOUFUTGg4SlJhUmlUa0dkQ1Q0UUNXeFhLV3VQX2lPMVBmcXZ3VmRRbXZNNGNRaC0zYUNsV3B2Rm00dzczdFd4MnN5bkRGdUFPRzdoRUhfeHhqX3VIUGJFTQ?oc=5",
-          "at": "2026-12-26T20:51:54.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Lions, Giants Week 16 injury designations: Amon-Ra St. Brown Questionable",
-          "url": "https://sports.yahoo.com/nfl/articles/lions-giants-week-16-injury-205154111.html",
-          "at": "2026-12-26T20:51:54.000Z"
+          "title": "Falcons elevate Daniel Jones from the practice squad, and he will start Sunday",
+          "url": "https://sports.yahoo.com/nfl/articles/falcons-elevate-daniel-jones-practice-223048201.html",
+          "at": "2026-12-26T22:30:48.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lions Make Injury Announcement on Amon-Ra St. Brown Before Giants Game - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQSHl0b3FqZndTaDRGZ3RSQmtUZ0R1ZUN2MENFZGtIT2tkNk1pUC04amJzRHg2bnQxdlJoVWxvazVOdDd0ZExWM1pkNnU2bkw1eWpiVDJXdWwxeGZMcjJqdHU1NmNsc1NVdjVmS1R4dnJ4bmdHQWNMWVBlNVZYRmJoallRS2JFOGxC?oc=5",
-          "at": "2026-12-26T21:04:21.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Giants-Lions final injury report: Colton Hood’s time is now at cornerback - Big Blue View",
-          "url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNU3VZM2pMUlNZa0xhYjVUNW1wcExaUUdVcVNiR2F6U2ZJOHVmMmxVNXIzTWZjOG1rNFRjcUJkLTdvbVVwWUEyNUliRUJTSFowQkJfcmx4b0U5X2RrRmFmQ19Mb185a1FvRUFqN0xIeTF1eDlBcThNbzBqWm1vd1EwUFJnckhJeUoxeU9vaV82WlZIZDlQVlBmZmdELVZXalhDN21tUE9ZTS0tNmpSTDY4QjVtb0ljZ2JvLU1XT0NPX2M2M2ZPUEROYWNaVGlIRjFpQTJKYlp3RGtJX21JckE?oc=5",
-          "at": "2026-12-26T21:06:42.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Injury Report: Statuses for Giants vs. Lions - Giants.com",
-          "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE52NXFWci1SZkdaNTlvbmlmMmtwUjZiX0ZYY28tOFdXUDdyZk1HcXcza3RNWEpsQzI1V2NSLXlITlFoRGNwY2RvYmJoeExPdF9vOEdWSnJucnJUakdTb1lhOUNFOFZpRmQ1VU1rcnZaWkMxNloyUmJDVTZB?oc=5",
-          "at": "2026-12-26T21:07:59.000Z"
+          "title": "Falcons elevate Daniel Jones from the practice squad, and he will start Sunday - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxORXRmel9QTHJJYWh4WUhqMFJMM1dWS3ZMSm50dFZQeVZ4V3U1OTJUXzVCd2o4eDZqYUQwUFI3YzQ1UmkxWXZnbm9kcGJFOXVCOG9zZTliQ0lzVlUzdE82eDZOMFdKU2JtV1BaUGNFUjlOQUwyUWt3VU5XUV9uSElON2REdjJDUlhUR0xfM3FWMk1ualhPMW85SjcyVUstcWtuRTNhVEx3Uk8xcmU0Wnh2YjJjdDgxMjREUGZab3d5S1NNbE9DX2YxYmdTY252Tkp4MlprOXRn?oc=5",
+          "at": "2026-12-26T22:32:47.000Z"
         }
       ],
       "searchHints": [
-        "New York Giants press conference",
-        "New York Giants injury",
-        "New York Giants locker room"
+        "Daniel Jones press conference",
+        "Daniel Jones benched",
+        "Daniel Jones locker room"
       ]
     }
   ]
