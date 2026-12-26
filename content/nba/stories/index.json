@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-26-celtics-46-point-christmas-win-largest-of-95-since-2008",
+      "title": "Celtics' 46-point win over Miami is the largest of 95 Christmas games since 2008",
+      "dek": "Before Friday, only 2 of the 90 Christmas Day games since 2008 were decided by 30 or more, and the biggest was Milwaukee's 39 in 2020.",
+      "date": "2026-12-26",
+      "season": 2027,
+      "teams": [
+        "BOS",
+        "MIA"
+      ],
+      "players": [
+        "4065648",
+        "4251"
+      ],
+      "hero_stat": "131-85, a 46-point margin; the next-largest of 95 Christmas games since 2008 is 39",
+      "url": "/nba/stories/2026-12-26-celtics-46-point-christmas-win-largest-of-95-since-2008",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-24-stephen-curry-27000-points-48-percent-from-threes",
       "title": "Stephen Curry reached 27,000 points with 48.1% of them from threes",
       "dek": "Of the 9 other 27,000-point scorers whose careers ESPN's stats cover, the highest 3-point share is James Harden's 34.9%.",
