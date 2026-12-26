@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-26T17:41:00.061Z",
+  "ranAt": "2026-12-26T18:00:59.240Z",
   "dryRun": false,
-  "itemCount": 584,
+  "itemCount": 568,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -55,14 +55,14 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|injury|2026-12-26",
-      "firedAt": "2026-12-26T17:41:00.061Z",
+      "id": "detroit-lions|injury|2026-12-26",
+      "firedAt": "2026-12-26T18:00:59.240Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Detroit Lions",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DET",
         "teamId": null
       },
       "event": "injury",
-      "headline": "is anthony davis playing tonight",
+      "headline": "Dan Campbell provides latest update on Lions WR Amon-Ra St. Brown",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-26T17:15:57.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-26T17:40:00.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Blockbuster Trade Proposal: Celtics Land Anthony Davis In Major Roster Shakeup - Fadeaway World",
-          "url": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPaUNmWEFnRjBLaW5vOUpaSnUxZHBXZGRRZWxjbEpHUHczSGhfS2hGM0gxTERJNUJxQlJQeHhod2RvdThoMHY5dFd3SFZObHZFeHdyTGw3MnEzLXB5QVlQOUw3RHN0eWhma0pLdkFIeEt0MWVVV1hKVUctUURMWGtIUEZILUd3OUN4UWNoOGFaQ1FsZDVmS3pnb0UwWXpmdE1RWkF6d2sxYUtEdElVeVphRzZlVTBLcFZweFpfdUhlbWJpblpwTXVETDNpNDQ?oc=5",
-          "at": "2026-12-26T17:15:57.000Z"
+          "family": "yahoo",
+          "title": "Dan Campbell provides latest update on Lions WR Amon-Ra St. Brown",
+          "url": "https://sports.yahoo.com/nfl/articles/dan-campbell-provides-latest-lions-174000923.html",
+          "at": "2026-12-26T17:40:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "is anthony davis playing tonight",
-          "url": "https://www.espn.com/nba/story/_/id/50869599/anthony-davis-ruled-jaylon-tyson-least-7-10-days",
-          "at": "2026-12-26T17:20:00.000Z"
+          "family": "google_news",
+          "title": "Clean surgery led to surprise early return for Detroit Lions OT - MLive.com",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPN2N2OVhoeS05OVJKdFZzUlhYVWNUMnFuSVc0RlNJeG12Y0xtRFlEWGtCdU8yRktsOWg3ZnV6ZUJSSU1mWGxjeF81RDdBci1pekd5bkpoZXJpczl1N2dnd29aQmdzNUVWVWpWT21HcjlyMS05cjRjWlN1RmJYd0tFcFV6NWQ3N0loRXhWTHVBYS01d3dMLW1hWko4X2Y3VDZiUGYxVGtZMA?oc=5",
+          "at": "2026-12-26T17:48:00.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis injury",
-        "Anthony Davis locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions injury",
+        "Detroit Lions locker room"
       ]
     }
   ]
