@@ -1,0 +1,292 @@
+{
+ "facts": [
+  {
+   "key": "jsn_game_rec",
+   "value": 9,
+   "label": "Jaxon Smith-Njigba receptions vs LAR, 2026-12-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "jsn_game_yds",
+   "value": 121,
+   "label": "Smith-Njigba receiving yards vs LAR, 2026-12-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "jsn_game_td",
+   "value": 1,
+   "label": "Smith-Njigba receiving touchdowns vs LAR",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "jsn_td_yds",
+   "value": 29,
+   "label": "Smith-Njigba touchdown catch length, Q4 13:08",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "sea_pts",
+   "value": 20,
+   "label": "SEA points vs LAR",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "lar_pts",
+   "value": 13,
+   "label": "LAR points at SEA",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "sea_w",
+   "value": 10,
+   "label": "SEA record after the game, wins (10-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "sea_l",
+   "value": 5,
+   "label": "SEA record after the game, losses (10-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "games_left",
+   "value": 2,
+   "label": "SEA regular-season games left after Week 16 (at CAR, at LA)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "jsn_2026_yds",
+   "value": 1734,
+   "label": "Smith-Njigba 2026 regular-season receiving yards through Week 16, NFL leader",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "jsn_2026_games",
+   "value": 15,
+   "label": "SEA games played through Week 16; Smith-Njigba played all 15 (nflverse weeks 1-15 sum 1,613 + 121 on Christmas = 1,734)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "jsn_2026_rec",
+   "value": 109,
+   "label": "Smith-Njigba 2026 receptions through Week 16, NFL leader",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "jsn_2026_td",
+   "value": 16,
+   "label": "Smith-Njigba 2026 receiving touchdowns through Week 16, NFL leader",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "lamb_2026_yds",
+   "value": 1362,
+   "label": "CeeDee Lamb 2026 receiving yards, 2nd in the NFL (DAL has not played Week 16)",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "lead_yds",
+   "value": 372,
+   "label": "derived: 1,734 minus 1,362",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  },
+  {
+   "key": "threshold",
+   "value": 1700,
+   "label": "1,700 receiving yards, the season threshold used here",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2025.csv"
+  },
+  {
+   "key": "seasons_1700",
+   "value": 13,
+   "label": "derived: regular seasons of 1,700+ receiving yards, 1999-2025 (12 players; Hill twice)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2025.csv and the 1999-2024 stats_player_reg files"
+  },
+  {
+   "key": "others_after_count",
+   "value": 10,
+   "label": "derived: the other 10 completed follow-up seasons (excluding Hill 2022 into 2023 and Nacua, whose 2026 is in progress)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2025.csv"
+  },
+  {
+   "key": "jsn_2025",
+   "value": 1793,
+   "label": "Smith-Njigba 2025 regular-season receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2025.csv"
+  },
+  {
+   "key": "hill_2022",
+   "value": 1710,
+   "label": "Tyreek Hill 2022 receiving yards (MIA)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2022.csv"
+  },
+  {
+   "key": "hill_2023",
+   "value": 1799,
+   "label": "Tyreek Hill 2023 receiving yards (MIA)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2023.csv"
+  },
+  {
+   "key": "hill_2024",
+   "value": 959,
+   "label": "Tyreek Hill 2024 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2024.csv"
+  },
+  {
+   "key": "cj_2012",
+   "value": 1964,
+   "label": "Calvin Johnson 2012 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2012.csv"
+  },
+  {
+   "key": "cj_2013",
+   "value": 1492,
+   "label": "Calvin Johnson 2013 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2013.csv"
+  },
+  {
+   "key": "kupp_2021",
+   "value": 1947,
+   "label": "Cooper Kupp 2021 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2021.csv"
+  },
+  {
+   "key": "kupp_2022",
+   "value": 812,
+   "label": "Cooper Kupp 2022 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2022.csv"
+  },
+  {
+   "key": "julio_2015",
+   "value": 1871,
+   "label": "Julio Jones 2015 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2015.csv"
+  },
+  {
+   "key": "julio_2016",
+   "value": 1409,
+   "label": "Julio Jones 2016 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2016.csv"
+  },
+  {
+   "key": "ab_2015",
+   "value": 1834,
+   "label": "Antonio Brown 2015 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2015.csv"
+  },
+  {
+   "key": "ab_2016",
+   "value": 1284,
+   "label": "Antonio Brown 2016 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2016.csv"
+  },
+  {
+   "key": "jj_2022",
+   "value": 1809,
+   "label": "Justin Jefferson 2022 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2022.csv"
+  },
+  {
+   "key": "jj_2023",
+   "value": 1074,
+   "label": "Justin Jefferson 2023 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2023.csv"
+  },
+  {
+   "key": "lamb_2023",
+   "value": 1749,
+   "label": "CeeDee Lamb 2023 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2023.csv"
+  },
+  {
+   "key": "lamb_2024",
+   "value": 1194,
+   "label": "CeeDee Lamb 2024 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2024.csv"
+  },
+  {
+   "key": "mt_2019",
+   "value": 1725,
+   "label": "Michael Thomas 2019 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2019.csv"
+  },
+  {
+   "key": "mt_2020",
+   "value": 438,
+   "label": "Michael Thomas 2020 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2020.csv"
+  },
+  {
+   "key": "mh_2002",
+   "value": 1722,
+   "label": "Marvin Harrison 2002 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2002.csv"
+  },
+  {
+   "key": "mh_2003",
+   "value": 1272,
+   "label": "Marvin Harrison 2003 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2003.csv"
+  },
+  {
+   "key": "chase_2024",
+   "value": 1708,
+   "label": "Ja'Marr Chase 2024 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2024.csv"
+  },
+  {
+   "key": "chase_2025",
+   "value": 1412,
+   "label": "Ja'Marr Chase 2025 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2025.csv"
+  },
+  {
+   "key": "nacua_2025",
+   "value": 1715,
+   "label": "Puka Nacua 2025 receiving yards",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2025.csv"
+  },
+  {
+   "key": "nacua_2026",
+   "value": 715,
+   "label": "Puka Nacua 2026 receiving yards through Week 15 (nflverse weekly; LAR Week 16 box shows no Nacua line)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "since_year",
+   "value": 1999,
+   "label": "first season in nflverse player stats; span of the comparison",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_1999.csv"
+  },
+  {
+   "key": "year_hill_1",
+   "value": 2022,
+   "label": "season of Hill's first 1,700-yard year",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2022.csv"
+  },
+  {
+   "key": "year_hill_2",
+   "value": 2023,
+   "label": "season of Hill's second 1,700-yard year",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2023.csv"
+  },
+  {
+   "key": "sea_next_most",
+   "value": 12,
+   "label": "most receiving yards by any other Seahawk vs LAR (Cooper Kupp and AJ Barner, 12 each)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873143"
+  },
+  {
+   "key": "b2b_rank",
+   "value": 2,
+   "label": "derived: Smith-Njigba (1,793 in 2025, 1,734 in 2026) is the 2nd player since 1999 with consecutive 1,700-yard seasons, after Hill 2022-23",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_reg_2025.csv"
+  },
+  {
+   "key": "lamb_rank",
+   "value": 2,
+   "label": "Lamb rank in 2026 receiving yards",
+   "source": "https://site.web.api.espn.com/apis/site/v3/sports/football/nfl/leaders?season=2026&seasontype=2"
+  }
+ ]
+}

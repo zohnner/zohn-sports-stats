@@ -1,0 +1,21 @@
+{
+  "story": "nfl/2026-12-26-smith-njigba-1734-yards-only-hill-had-back-to-back-1700-since-1999",
+  "team": "SEA",
+  "teamName": "Seattle Seahawks",
+  "name": "Jaxon Smith-Njigba",
+  "caption": "Jaxon Smith-Njigba has 1,734 receiving yards through 15 games, after 1,793 last season. Since 1999, Tyreek Hill is the only other receiver with back-to-back 1,700-yard seasons.",
+  "hashtags": ["#JaxonSmithNjigba", "#SeattleSeahawks", "#TyreekHill", "#FantasyFootball"],
+  "beats": [
+    { "type": "hook", "text": "Receivers almost never do *this* in back-to-back years." },
+    { "type": "stat", "kicker": "Smith-Njigba, through 15 games", "value": "1,734", "label": "receiving yards" },
+    { "type": "text", "text": "Last season he had *1,793*." },
+    { "type": "bars", "title": "Yards the year after 1,700", "rows": [
+      { "label": "Smith-Njigba", "value": 1734, "hi": true },
+      { "label": "Tyreek Hill", "value": 1799 },
+      { "label": "Calvin Johnson", "value": 1492 },
+      { "label": "Cooper Kupp", "value": 812 },
+      { "label": "Michael Thomas", "value": 438 }
+    ] },
+    { "type": "text", "text": "Since 1999, only *Tyreek Hill* had 2 straight 1,700-yard seasons." }
+  ]
+}
