@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-26T12:21:03.879Z",
+  "ranAt": "2026-12-26T13:20:59.949Z",
   "dryRun": false,
-  "itemCount": 585,
+  "itemCount": 557,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-26",
-      "firedAt": "2026-12-26T12:21:03.879Z",
+      "id": "dallas-cowboys|remarks|2026-12-26",
+      "firedAt": "2026-12-26T13:20:59.949Z",
       "update": false,
       "entity": {
         "name": "Dallas Cowboys",
@@ -185,35 +185,35 @@
         "team": "DAL",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Week 16 Injury Report: Does it even matter for the Cowboys anymore? - Inside The Star",
+      "event": "remarks",
+      "headline": "Cowboys’ Brian Schottenheimer Admits Mistake in Playbook Controversy - Heavy.com",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-26T12:00:00.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-26T12:57:28.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "football scores",
-          "url": "https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan",
-          "at": "2026-12-26T12:00:00.000Z"
+          "family": "google_news",
+          "title": "Cowboys’ Brian Schottenheimer Admits Mistake in Playbook Controversy - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNYTdiemlQSldoc21jcjNYNThuVmxJbnFrQVRqRll1SXJGTDlSSk13eG1TdW56aTdLcG9VWEVNZVc3djFBOGRrOUhTa0tBNVc5VXpUY3VrZk94Mlo0Rk1MbWdBdWVPeGlHMmJPUV8xZFdMYzdDZzZMOGV4UXRSeE1GOXNWSkNsaVE0UGR1SkRCZ2hEM2xnaTFLV2ZLcFdQR1ViSGFrRXBBSQ?oc=5",
+          "at": "2026-12-26T12:57:28.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Week 16 Injury Report: Does it even matter for the Cowboys anymore? - Inside The Star",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxQRUd6Q3JCZjl1bjRSS3ZxZHVzVC1HVVFaMHJsbmZ3M19VQXRYczUyQ3Itc3NLcTJsREVkR0xlUGdHRjF2NHIwVjNfTlM0RGNrNlhMMkVzY3hudEFVQzJ0X1U5VVJCYWxNNW9mQXJmY29ZTGlVWVV4WHhVS1hUR0JnNGNObzE1bi1NZDdET1RPekpLMk1xbWc?oc=5",
-          "at": "2026-12-26T12:00:07.000Z"
+          "family": "yahoo",
+          "title": "What Clemson HC Dabo Swinney said about Oklahoma State’s new quarterback before Pop-Tarts Bowl",
+          "url": "https://sports.yahoo.com/college-football/articles/clemson-hc-dabo-swinney-said-130447324.html",
+          "at": "2026-12-26T13:04:47.000Z"
         }
       ],
       "searchHints": [
         "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
+        "Dallas Cowboys remarks",
         "Dallas Cowboys locker room"
       ]
     }
