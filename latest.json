@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-26T18:00:59.240Z",
+  "ranAt": "2026-12-26T18:20:59.191Z",
   "dryRun": false,
-  "itemCount": 568,
+  "itemCount": 588,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,14 +31,14 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|injury|2026-12-26",
-      "firedAt": "2026-12-26T18:00:59.240Z",
+      "id": "jacksonville-jaguars|injury|2026-12-26",
+      "firedAt": "2026-12-26T18:20:59.191Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "Jacksonville Jaguars",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "JAX",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Dan Campbell provides latest update on Lions WR Amon-Ra St. Brown",
+      "headline": "Cowboys injuries: Dallas looking pretty healthy vs. Jaguars - Blogging The Boys",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-26T17:40:00.000Z",
+      "firstSeenAt": "2026-12-26T18:00:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Dan Campbell provides latest update on Lions WR Amon-Ra St. Brown",
-          "url": "https://sports.yahoo.com/nfl/articles/dan-campbell-provides-latest-lions-174000923.html",
-          "at": "2026-12-26T17:40:00.000Z"
+          "family": "google_news",
+          "title": "Cowboys injuries: Dallas looking pretty healthy vs. Jaguars - Blogging The Boys",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRmdzQmhTU3EwVFBEUERJOF9tYklNNmMtMlNac3Q1TEl0bXJsUjJHdDhHdmxrRlR1S1NSN1ItVGtUZ3ZjVEdsdTVoMmhETkt6NXNUVDlRM3VJaXF6ZXVLcm9xN1F6V3FNN2YwSFBEVGlFa191RzZPS0lkVkFPdVRfTjFHdU5uWXBHUVlnZklQQ3FSSmNTRFBmRTBFWQ?oc=5",
+          "at": "2026-12-26T18:00:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Clean surgery led to surprise early return for Detroit Lions OT - MLive.com",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPN2N2OVhoeS05OVJKdFZzUlhYVWNUMnFuSVc0RlNJeG12Y0xtRFlEWGtCdU8yRktsOWg3ZnV6ZUJSSU1mWGxjeF81RDdBci1pekd5bkpoZXJpczl1N2dnd29aQmdzNUVWVWpWT21HcjlyMS05cjRjWlN1RmJYd0tFcFV6NWQ3N0loRXhWTHVBYS01d3dMLW1hWko4X2Y3VDZiUGYxVGtZMA?oc=5",
-          "at": "2026-12-26T17:48:00.000Z"
+          "family": "yahoo",
+          "title": "Cowboys injuries: Dallas looking pretty healthy vs. Jaguars",
+          "url": "https://sports.yahoo.com/nfl/articles/cowboys-injuries-dallas-looking-pretty-180000180.html",
+          "at": "2026-12-26T18:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions injury",
-        "Detroit Lions locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars injury",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
