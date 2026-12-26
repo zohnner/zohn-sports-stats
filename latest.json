@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-25T23:21:00.644Z",
+  "ranAt": "2026-12-26T02:40:57.757Z",
   "dryRun": false,
-  "itemCount": 592,
+  "itemCount": 617,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|fired|2026-12-25",
-      "firedAt": "2026-12-25T23:21:00.644Z",
+      "id": "bo-nix|remarks|2026-12-25",
+      "firedAt": "2026-12-26T02:40:57.757Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Bo Nix",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Cowboys ST coach dismisses notion Brandon Aubrey's struggles tied to 'dirty ball' kicks - Dallas News",
+      "event": "remarks",
+      "headline": "\"Bo Nix is the white Shedeur Sanders\": Ex-Steelers DT rips Broncos QB after 1 TD performance in 24-20 loss to the Bills - Sportskeeda",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-25T22:52:10.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-26T02:26:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cowboys ST coach dismisses notion Brandon Aubrey's struggles tied to 'dirty ball' kicks - Dallas News",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPQUFZQTRpLXFHTjItY2l0ZklsSFNKLWpvS1Q1bEl1VUxDZU1Gb0ZKaGludkJqU2xUNVZ4V2lGUTRpNmkxb3lPZFF1cVNRNmVCYUxmR2w1Y3VMandvOXg0UGhMX0dncFYzZ21rQ005R1pOSDk3RkJxbVdYazdSS1F1QzA0dWVvSVhVUlNDck9KM2oxeDI0REdTaVV3cXRnT1Ywblpub21GWTNLdw?oc=5",
-          "at": "2026-12-25T22:52:10.000Z"
+          "title": "\"Bo Nix is the white Shedeur Sanders\": Ex-Steelers DT rips Broncos QB after 1 TD performance in 24-20 loss to the Bills - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQQmR2ekZsTURUTVMwZ19SM3NXSDhYNHFUa1ljOGZpM08tWVBiNFY4ZW9VeDdLSDlDRFU2UUFSa0VKRFZ1SWR0MDQ0NHdseHhDaUFhVGpKOHFuUlc4eWYtNXR4SHZUOXVFMWNHdzBhYnVWLWE2aDJzNmhwejBmdzVBSGxhXzJrdlBuODN4NXBoMHlNUzdMOHFMWmZoZVFvTDZ0OWZGUUdicC11V0VLY0pXaS1DeTBQb2VqUWhnZ1FINWRCaWpWbWRaMTNn?oc=5",
+          "at": "2026-12-26T02:26:00.000Z"
         },
         {
           "family": "espn",
-          "title": "Schottenheimer: Cowboys' scout team cards found, not game plan",
-          "url": "https://www.espn.com/nfl/story/_/id/50880331/schottenheimer-cowboys-scout-team-cards-found-not-game-plan",
-          "at": "2026-12-25T23:19:34.000Z"
+          "title": "Broncos' Pat Bryant owns late fumble, Bo Nix expresses faith in WR",
+          "url": "https://www.espn.com/nfl/story/_/id/50881598/broncos-bryant-owns-late-fumble-nix-expresses-faith-wr",
+          "at": "2026-12-26T02:28:18.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys fired",
-        "Dallas Cowboys locker room"
+        "Bo Nix press conference",
+        "Bo Nix remarks",
+        "Bo Nix locker room"
       ]
     }
   ]
