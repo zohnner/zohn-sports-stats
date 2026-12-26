@@ -19,6 +19,25 @@
       "sport": "nfl"
     },
     {
+      "slug": "2026-12-26-vikings-10-4-with-278-points-2-of-182-ten-win-teams-scored-fewer",
+      "title": "The Vikings are 10-4 on 278 points; since 1999, 2 teams that good scored fewer",
+      "dek": "Minnesota has the 25th-ranked scoring offense of 32 and the 3rd-lowest point total of 182 teams with 10 or more wins through 14 games, and it hosts Washington on Saturday night.",
+      "date": "2026-12-26",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "MIN",
+        "WSH"
+      ],
+      "players": [
+        "3917315",
+        "14880"
+      ],
+      "hero_stat": "278 points through 14 games, 3rd-fewest of 182 teams with 10+ wins since 1999",
+      "url": "/nfl/stories/2026-12-26-vikings-10-4-with-278-points-2-of-182-ten-win-teams-scored-fewer",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-25-seahawks-plus-107-2-of-109-since-1999-missed-playoffs",
       "title": "Seattle is +107 after 14 games; since 1999, 2 of 109 such teams missed playoffs",
       "dek": "The Seahawks have the NFC's 2nd-best point margin and hold its last playoff spot at 9-5, a game ahead of the Rams, who visit on Christmas night.",
