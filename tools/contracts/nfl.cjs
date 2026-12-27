@@ -3,7 +3,39 @@ const L = require('../contract-lib.cjs');
 const fields = require('../fields/field-core.cjs');
 
 const ESPN = 'https://site.web.api.espn.com/apis';
-const GAMES_CSV = 'https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv';
+const CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/nfl';
+const NFLVERSE = 'https://github.com/nflverse/nflverse-data/releases/download';
+const GAMES_CSV = `${NFLVERSE}/schedules/games.csv`;
+// A finished season: its season-total file never changes.
+const FINISHED_SEASON = 2025;
+
+// Sums of nflverse weekly rows by key, for checking the files built from them.
+function sumBy(rows, key, cols, keep = () => true) {
+    const out = {};
+    for (const r of rows || []) {
+        if (!keep(r)) continue;
+        const k = key(r);
+        const acc = out[k] = out[k] || Object.fromEntries(cols.map(c => [c, 0]));
+        for (const c of cols) acc[c] += Number(r[c] || 0);
+    }
+    return out;
+}
+
+function totalsDisagree(rows, key, expected, cols, label) {
+    for (const r of rows) {
+        const want = expected[key(r)];
+        for (const c of cols) {
+            const have = Number(r[c] || 0);
+            if (!want || Math.abs(have - want[c]) > 1e-6) return `${label(r)} ${c}: file says ${have}, the weekly rows sum to ${want ? want[c] : 'nothing'}`;
+        }
+    }
+    return null;
+}
+
+async function csvRows(fetchJson, url) {
+    const res = await fetchJson(url);
+    return Array.isArray(res.json?.rows) ? res.json.rows : null;
+}
 
 // /api/nflstarts, recomputed from the raw file. Written apart from
 // functions/_nflStarts.js on purpose: two implementations that agree every
@@ -289,6 +321,42 @@ module.exports = {
             invariants: [L.hasNames('results.stats.categories', ['passing', 'rushing', 'receiving', 'scoring'])],
         },
         {
+            id: 'nfl-team',
+            mirrors: 'story source: ESPN single-team record (Jets 5-9 story)',
+            sources: [/sports\/football\/nfl\/teams\/\d+(\?|\s|$)/],
+            route: () => `${ESPN}/site/v2/sports/football/nfl/teams/20`,
+            paths: ['team.id', 'team.abbreviation', 'team.record.items[].summary', 'team.record.items[].stats[].name'],
+            invariants: [
+                L.predicate('total record: summary matches wins-losses(-ties)', data => {
+                    const items = data?.team?.record?.items || [];
+                    const total = items.find(i => i.type === 'total') || items[0];
+                    if (!total) return 'no record item';
+                    const stat = n => total.stats?.find(s => s.name === n)?.value;
+                    const w = stat('wins'), l = stat('losses'), t = stat('ties') ?? 0;
+                    if (![w, l, t].every(Number.isFinite)) return `missing numeric wins/losses (wins=${w}, losses=${l}, ties=${t})`;
+                    if (w + l + t > 17) return `${w + l + t} decisions, more than a regular season holds`;
+                    const want = t ? `${w}-${l}-${t}` : `${w}-${l}`;
+                    return total.summary === want ? null : `summary ${total.summary} != ${want}`;
+                }),
+            ],
+        },
+        {
+            id: 'nfl-core-team-statistics',
+            needs: 'probe',
+            mirrors: 'story source: ESPN core team season statistics (team sacks)',
+            sources: [/leagues\/nfl\/seasons\/\d+\/types\/\d+\/teams\/\d+\/statistics/],
+            route: c => `${CORE}/seasons/${c.season}/types/2/teams/20/statistics`,
+            paths: ['splits.categories[].name', 'splits.categories[].stats[].name', 'splits.categories[].stats[].value'],
+            invariants: [
+                L.hasNames('splits.categories', ['general', 'passing', 'rushing', 'receiving', 'defensive']),
+                L.predicate('defensive has a numeric sacks total', data => {
+                    const def = (data?.splits?.categories || []).find(c => c.name === 'defensive');
+                    const v = (def?.stats || []).find(x => x.name === 'sacks')?.value;
+                    return Number.isFinite(v) ? null : `defensive sacks is ${v}`;
+                }),
+            ],
+        },
+        {
             id: 'nflverse-games',
             mirrors: 'functions/_nflverse.js games.csv reader; story source',
             sources: [/nflverse-data\/releases\/download\/schedules\/games\.csv/],
@@ -322,6 +390,128 @@ module.exports = {
                 L.predicate('has quarterback rows for the season', data => {
                     const qbs = (data?.rows || []).filter(r => r.position === 'QB' && r.season_type === 'REG').length;
                     return qbs >= 32 ? null : `only ${qbs} regular-season QB rows`;
+                }),
+            ],
+        },
+        {
+            // Stories derive margins after 3 quarters and fourth-quarter points
+            // from the running score. A game's highest running total has to be
+            // its final score in games.csv, and every finished game has to be here.
+            id: 'nflverse-pbp',
+            needs: 'probe',
+            mirrors: 'story source: nflverse play-by-play',
+            sources: [/nflverse-data\/releases\/download\/pbp\/play_by_play_\d{4}\.csv(\.gz)?/],
+            resolve: async (c, fetchJson) => {
+                const games = await csvRows(fetchJson, GAMES_CSV);
+                return games ? { games: games.filter(g => g.season === String(c.season)) } : null;
+            },
+            route: c => `${NFLVERSE}/pbp/play_by_play_${c.season}.csv.gz`,
+            paths: [],
+            invariants: [
+                L.csvColumns(['game_id', 'season', 'season_type', 'week', 'home_team', 'away_team', 'posteam', 'qtr', 'time', 'yardline_100', 'total_home_score', 'total_away_score']),
+                L.predicate('every game\'s running score ends at its games.csv final, and no finished game is missing', (data, ctx) => {
+                    const top = {};
+                    for (const r of data?.rows || []) {
+                        const t = top[r.game_id] = top[r.game_id] || { home: 0, away: 0 };
+                        t.home = Math.max(t.home, Number(r.total_home_score) || 0);
+                        t.away = Math.max(t.away, Number(r.total_away_score) || 0);
+                    }
+                    const ids = Object.keys(top);
+                    if (!ids.length) return 'no plays';
+                    const sched = new Map((ctx.games || []).map(g => [g.game_id, g]));
+                    for (const id of ids) {
+                        const g = sched.get(id);
+                        if (!g) return `${id} is not in games.csv`;
+                        if (g.home_score === '' || g.away_score === '') continue;
+                        if (Number(g.home_score) !== top[id].home || Number(g.away_score) !== top[id].away) {
+                            return `${id}: play-by-play ends ${top[id].away}-${top[id].home}, games.csv says ${g.away_score}-${g.home_score}`;
+                        }
+                    }
+                    // The file is rebuilt nightly, so the last few days may not be in it yet.
+                    const cutoff = new Date(Date.now() - 3 * 86400e3).toISOString().slice(0, 10);
+                    const missing = (ctx.games || []).filter(g => g.home_score !== '' && g.gameday < cutoff && !top[g.game_id]);
+                    return missing.length ? `${missing.length} finished game(s) missing, e.g. ${missing[0].game_id}` : null;
+                }),
+            ],
+        },
+        {
+            id: 'nflverse-players',
+            mirrors: 'story source: nflverse players (draft pick, rookie season)',
+            sources: [/nflverse-data\/releases\/download\/players\/players\.csv/],
+            route: () => `${NFLVERSE}/players/players.csv`,
+            paths: [],
+            invariants: [
+                L.csvColumns(['gsis_id', 'display_name', 'position', 'birth_date', 'rookie_season', 'draft_year', 'draft_round', 'draft_pick', 'draft_team', 'latest_team']),
+                L.predicate('one row per player, and every first round since 2000 is whole', data => {
+                    const rows = data?.rows || [];
+                    if (rows.length < 20000) return `only ${rows.length} players`;
+                    const ids = new Set();
+                    for (const r of rows) {
+                        if (!r.gsis_id) return `${r.display_name} has no gsis_id`;
+                        if (ids.has(r.gsis_id)) return `${r.gsis_id} appears twice`;
+                        ids.add(r.gsis_id);
+                    }
+                    const picks = {};
+                    for (const r of rows) {
+                        if (r.draft_round !== '1' || Number(r.draft_year) < 2000) continue;
+                        const n = Number(r.draft_pick);
+                        if (!(n >= 1 && n <= 32)) return `${r.display_name} (${r.draft_year}) has first-round pick ${r.draft_pick}`;
+                        const year = picks[r.draft_year] = picks[r.draft_year] || new Set();
+                        if (year.has(n)) return `${r.draft_year} pick ${n} appears twice`;
+                        year.add(n);
+                    }
+                    const years = Object.keys(picks).map(Number);
+                    const latest = Math.max(...years);
+                    if (latest < new Date().getUTCFullYear() - 1) return `newest first round is ${latest}`;
+                    // A forfeited pick (2016, 2023) leaves 31.
+                    for (let y = 2000; y <= latest; y++) if ((picks[y]?.size || 0) < 31) return `${y} has ${picks[y]?.size || 0} first-round picks`;
+                    return null;
+                }),
+            ],
+        },
+        {
+            id: 'nflverse-team-week',
+            needs: 'probe',
+            mirrors: 'story source: nflverse weekly team stats',
+            sources: [/nflverse-data\/releases\/download\/stats_team\/stats_team_week_\d{4}\.csv/],
+            resolve: async (c, fetchJson) => {
+                const players = await csvRows(fetchJson, `${NFLVERSE}/stats_player/stats_player_week_${c.season}.csv`);
+                return players ? { players } : null;
+            },
+            route: c => `${NFLVERSE}/stats_team/stats_team_week_${c.season}.csv`,
+            paths: [],
+            invariants: [
+                L.csvColumns(['season', 'week', 'team', 'season_type', 'game_id', 'opponent_team', 'passing_yards', 'rushing_yards', 'def_sacks']),
+                L.predicate('32 teams, and each game\'s yards equal its players\' weekly rows', (data, ctx) => {
+                    const rows = data?.rows || [];
+                    const teams = new Set(rows.filter(r => r.season_type === 'REG').map(r => r.team));
+                    if (teams.size !== 32) return `${teams.size} teams with regular-season rows`;
+                    const key = r => `${r.team} ${r.season_type} ${r.week}`;
+                    const cols = ['passing_yards', 'rushing_yards'];
+                    return totalsDisagree(rows, key, sumBy(ctx.players, key, cols), cols, r => `${r.team} week ${r.week}`);
+                }),
+            ],
+        },
+        {
+            id: 'nflverse-player-reg',
+            mirrors: 'story source: nflverse regular-season player totals',
+            // Stories cite one season's file or a span of them.
+            sources: [/nflverse-data\/releases\/download\/stats_player\/stats_player_reg_(\d{4}|\{\d{4}\.\.\d{4}\})\.csv/],
+            resolve: async (c, fetchJson) => {
+                const weeks = await csvRows(fetchJson, `${NFLVERSE}/stats_player/stats_player_week_${FINISHED_SEASON}.csv`);
+                return weeks ? { weeks } : null;
+            },
+            route: () => `${NFLVERSE}/stats_player/stats_player_reg_${FINISHED_SEASON}.csv`,
+            paths: [],
+            invariants: [
+                L.csvColumns(['player_id', 'player_display_name', 'position', 'season', 'season_type', 'recent_team', 'games', 'passing_yards', 'rushing_yards', 'receptions', 'receiving_yards', 'def_sacks']),
+                L.predicate('every player\'s season totals equal the player\'s regular-season weekly rows', (data, ctx) => {
+                    const rows = data?.rows || [];
+                    if (rows.length < 1500) return `only ${rows.length} players`;
+                    if (rows.some(r => r.season_type !== 'REG')) return 'has rows that are not regular season';
+                    const cols = ['passing_yards', 'rushing_yards', 'receptions', 'receiving_yards', 'def_sacks'];
+                    const key = r => r.player_id;
+                    return totalsDisagree(rows, key, sumBy(ctx.weeks, key, cols, r => r.season_type === 'REG'), cols, r => r.player_display_name);
                 }),
             ],
         },

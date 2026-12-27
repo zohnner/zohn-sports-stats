@@ -24,8 +24,9 @@ const SPORT_FILES = ['nfl', 'ncaaf', 'mlb', 'nba', 'ncaab'];
 const FEED_HOST = /^((site|site\.web|sports\.core)\.api\.espn\.com|statsapi\.mlb\.com|github\.com)$/;
 
 // A fact computed from the story's other facts has no upstream of its own.
-// That includes a link to another story's own files in this repo.
-const DERIVED = /^\s*(derived\b|content\/[a-z]+\/stories\/\S+\.facts\.json|https?:\/\/\S*\/content\/[a-z]+\/stories\/)/i;
+// That includes a link to another story's own files in this repo, or to that
+// story's published page on sportstrata.cc: its facts are checked as its own.
+const DERIVED = /^\s*(derived\b|content\/[a-z]+\/stories\/\S+\.facts\.json|https?:\/\/\S*\/content\/[a-z]+\/stories\/|https?:\/\/(www\.)?sportstrata\.cc\/[a-z]+\/stories\/[\w-]+)/i;
 
 const REVIEWED = require('./contracts/third-party-sources.cjs');
 

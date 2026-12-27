@@ -124,6 +124,28 @@ module.exports = {
             paths: ['stats[0].splits[0].stat.era', 'stats[0].splits[0].stat.inningsPitched', 'stats[0].splits[0].stat.earnedRuns'],
         },
         {
+            id: 'mlb-teams',
+            mirrors: 'js/mlb.js team list (mlbFetch /teams, sportId 1); story source',
+            // The bare list only: /teams/{id}/stats is mlb-team-stats.
+            sources: [/statsapi\S*\s*\/api\/v1\/teams(\?|\s|$)/],
+            route: c => mlbUrl('/teams', { sportId: 1, season: seasonOf(c) }),
+            paths: ['teams[].id', 'teams[].abbreviation', 'teams[].name', 'teams[].league.id', 'teams[].division.id'],
+            invariants: [
+                L.exactCount('teams', 30),
+                L.predicate('30 distinct teams, 15 in each league', data => {
+                    const teams = data?.teams || [];
+                    for (const key of ['id', 'abbreviation']) {
+                        const n = new Set(teams.map(t => t[key])).size;
+                        if (n !== teams.length) return `${teams.length} teams but ${n} distinct ${key}s`;
+                    }
+                    const per = {};
+                    for (const t of teams) per[t.league?.id] = (per[t.league?.id] || 0) + 1;
+                    const counts = Object.values(per);
+                    return counts.length === 2 && counts.every(n => n === 15) ? null : `teams per league: ${JSON.stringify(per)}`;
+                }),
+            ],
+        },
+        {
             id: 'mlb-espn-scoreboard',
             mirrors: 'story source: ESPN MLB scoreboard (also the home edge snapshot)',
             sources: [/sports\/baseball\/mlb\/scoreboard/],
