@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-27T01:31:00.888Z",
+  "ranAt": "2026-12-27T02:10:56.739Z",
   "dryRun": false,
-  "itemCount": 540,
+  "itemCount": 597,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -43,14 +43,14 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "cade-cunningham|injury|2026-12-26",
-      "firedAt": "2026-12-27T01:31:00.888Z",
+      "id": "bill-belichick|remarks|2026-12-26",
+      "firedAt": "2026-12-27T02:10:56.739Z",
       "update": false,
       "entity": {
-        "name": "Cade Cunningham",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
+        "name": "Bill Belichick",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UNC",
+        "teamId": 153
       },
-      "event": "injury",
-      "headline": "Cade Cunningham injury update: Pistons share status of leading scorer - USA Today",
+      "event": "remarks",
+      "headline": "Bill Belichick’s coy response when pressed about possible NFL return - New York Post",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T01:16:00.000Z",
+      "firstSeenAt": "2026-12-27T01:49:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cade Cunningham injury update: Pistons share status of leading scorer - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOb1dVeXFJMEZZbV96Yzd2UDEwRS1RR3dvcEZISjViWmtMcXBJRDFxTUl5c0txa01HNUdlc2tLMnJoa21XTGxodWxKVWpmamkxVXhmT1ZlcHFmSkRmeU4yQzRDTWtBbWgxZWZnYWR2QXNOYlpUT1BtOHR2dzB0bm1STjZYS05fcHRQZ2ROUXVremxIeGN2U0t0ZGJVSFNNVUUzQlR5Z25VajN6MXZIblZ4VmxB?oc=5",
-          "at": "2026-12-27T01:16:00.000Z"
+          "title": "Bill Belichick’s coy response when pressed about possible NFL return - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOeGszakJOZ2Jsa3NMZ1VBOTBVUEVGOWM4bW5FSTlLaFRPSS1PaFBucVRVZFJuTnJjckJYSmd1WFpUajlFZmtpU1dhZzdPTDhEemZZS0FlVEdKbjJycDhLV3U2endweDN1amhDTHI5VGRnQzRBUnBLQnZPODJsTm9TU1BFZzFFa0VqQnd5V1p4OURtV3RkekRKVVNMbzdtM3JRZTdJR3dpWEc?oc=5",
+          "at": "2026-12-27T01:49:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Cade Cunningham injury update: Pistons share status of leading scorer",
-          "url": "https://sports.yahoo.com/nba/articles/cade-cunningham-injury-pistons-share-011644050.html",
-          "at": "2026-12-27T01:16:44.000Z"
+          "title": "Bill Belichick’s coy response when pressed about possible NFL return",
+          "url": "https://sports.yahoo.com/college-football/articles/bill-belichick-coy-response-pressed-014920002.html",
+          "at": "2026-12-27T01:49:20.000Z"
         }
       ],
       "searchHints": [
-        "Cade Cunningham press conference",
-        "Cade Cunningham injury",
-        "Cade Cunningham locker room"
+        "Bill Belichick press conference",
+        "Bill Belichick remarks",
+        "Bill Belichick locker room"
       ]
     }
   ]
