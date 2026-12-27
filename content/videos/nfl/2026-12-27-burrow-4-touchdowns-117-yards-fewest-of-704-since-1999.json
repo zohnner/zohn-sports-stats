@@ -1,0 +1,21 @@
+{
+  "story": "nfl/2026-12-27-burrow-4-touchdowns-117-yards-fewest-of-704-since-1999",
+  "team": "CIN",
+  "teamName": "Cincinnati Bengals",
+  "name": "Joe Burrow",
+  "caption": "Joe Burrow threw 4 touchdown passes for 117 yards in the Bengals' 41-23 win at Indianapolis, the fewest yards of 704 games with 4+ TD passes since 1999. The Colts turned it over 5 times.",
+  "hashtags": ["#JoeBurrow", "#CincinnatiBengals", "#IndianapolisColts", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Nobody since 1999 threw 4 touchdowns on *fewer yards*." },
+    { "type": "stat", "kicker": "Joe Burrow at Indianapolis", "value": "117", "label": "passing yards, 4 TDs" },
+    { "type": "bars", "title": "Fewest yards with 4+ TD passes", "rows": [
+      { "label": "Joe Burrow", "value": 117, "hi": true },
+      { "label": "Jameis Winston", "value": 148 },
+      { "label": "Andrew Luck", "value": 156 },
+      { "label": "Ben Roethlisberger", "value": 161 },
+      { "label": "Average of 704", "value": 319.4 }
+    ] },
+    { "type": "text", "text": "His 4 scoring throws covered *23 yards* combined." },
+    { "type": "text", "text": "The Colts turned it over 5 times. 3 of his 4 TD drives followed one." }
+  ]
+}

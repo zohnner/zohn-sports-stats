@@ -1,6 +1,25 @@
 {
   "stories": [
     {
+      "slug": "2026-12-27-burrow-4-touchdowns-117-yards-fewest-of-704-since-1999",
+      "title": "Joe Burrow threw 4 TDs for 117 yards, the fewest of 704 such games since 1999",
+      "dek": "His 4 scoring throws covered 23 yards combined, and 3 of them finished drives that began right after an Indianapolis turnover.",
+      "date": "2026-12-27",
+      "season": 2026,
+      "week": 16,
+      "series": "First Since",
+      "teams": [
+        "CIN",
+        "IND"
+      ],
+      "players": [
+        "3915511"
+      ],
+      "hero_stat": "117 passing yards with 4 TDs, the fewest of 704 such games since 1999",
+      "url": "/nfl/stories/2026-12-27-burrow-4-touchdowns-117-yards-fewest-of-704-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-26-smith-njigba-1734-yards-only-hill-had-back-to-back-1700-since-1999",
       "title": "Smith-Njigba has 1,734 yards; since 1999, only Tyreek Hill had 2 straight 1,700s",
       "dek": "The other 10 receivers who finished a 1,700-yard season followed it with between 438 and 1,492 yards.",
