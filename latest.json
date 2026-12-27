@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-27T17:30:59.088Z",
+  "ranAt": "2026-12-27T18:10:57.729Z",
   "dryRun": false,
-  "itemCount": 585,
+  "itemCount": 621,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|trade|2026-12-27",
-      "firedAt": "2026-12-27T17:30:59.088Z",
+      "id": "mike-mccarthy|fired|2026-12-27",
+      "firedAt": "2026-12-27T18:10:57.729Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for 49ers-Chiefs, Jaguars-Cowboys, NFL picks, predictions",
+      "event": "fired",
+      "headline": "Steelers Face Financial Hurdles in Firing Mike McCarthy - Peradaban.id",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T17:15:00.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-27T17:50:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Dak Prescott Responds When Asked About Leaving Cowboys - Athlon Sports",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQeVV6dmJzOUg5aGs2SGhhb0tNWWhKdDlDR2pkbzlZcXhvSkxlOTYzZjB0em1XVTNRWF84LWhFV2pLVHAxWHd6bHBtdk8zdk5kSURJdTRsVW14a0wxR2VVM3ZPMWZRd1UzYWU2OEtTRW96b3d1X29peUQ1Szh3TmRaMU1OSkY?oc=5",
-          "at": "2026-12-27T17:15:00.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for 49ers-Chiefs, Jaguars-Cowboys, NFL picks, predictions",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-for-49ers-chiefs-jaguars-cowboys-nfl-picks-predictions/",
-          "at": "2026-12-27T17:18:18.000Z"
+          "family": "trends",
+          "title": "steelers game today",
+          "url": "https://www.espn.com/nfl/story/_/id/50888493/sources-shed-light-mike-mccarthy-late-game-sequence",
+          "at": "2026-12-27T17:50:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Cowboys Trade Of 'Frustrated' Dak Prescott A Talking Point Of Rival NFL Teams - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPMy1SNEFtdGpoZUJ3ekdPSUxwTEh1d0hxaWpsR3kyVFRKTHA5VE5Md1NvOE5MVnZBOUFDM0g4akg5Ukx2NDVDb29fZmc5MWwxdWhiVFktMFJPLS03cEVLSzd6TjZ1QXc1VE9qeWlLbk4xSUhmakkwQ1BGRWMtOXczTjZ2MGNvaUFrMVZYRThJakduXzJsdmhKV2E2Rkhjd0JhTTlsUUFzVC16RVkxZnVGSGZ3UHVRTVhJMzktdXV3?oc=5",
-          "at": "2026-12-27T17:28:00.000Z"
+          "title": "Steelers Face Financial Hurdles in Firing Mike McCarthy - Peradaban.id",
+          "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9HOTUzOTVKTzg1UG1kdnkwUFo4V1ZySkRpNkZvVEhQQ1FCaGloNWZ6Z3BFQUVJYmV2d1huNHB5LWtRNUwtdnJEdk9aa0ExdXduVE1yTWRHbGVwdlRjNUFmTVI1Ykd0TGxuVkJLMTZLbDJCQUsx?oc=5",
+          "at": "2026-12-27T18:07:00.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys trade",
-        "Dallas Cowboys locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy fired",
+        "Mike McCarthy locker room"
       ]
     }
   ]
