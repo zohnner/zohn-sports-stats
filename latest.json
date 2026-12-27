@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-27T22:41:08.191Z",
+  "ranAt": "2026-12-27T23:10:57.864Z",
   "dryRun": false,
-  "itemCount": 595,
+  "itemCount": 665,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -175,53 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-27",
-      "firedAt": "2026-12-27T22:41:08.191Z",
+      "id": "daniel-jones|benched|2026-12-27",
+      "firedAt": "2026-12-27T23:10:57.864Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Daniel Jones",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Cowboys and Jaguars Release Final Week 16 Injury Reports - cwibc.co.id",
+      "event": "benched",
+      "headline": "Falcons QB Daniel Jones expected to start in Week 17 against Saints - ESPN",
       "sourceFamilies": [
-        "cbs",
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
-      "sourceCount": 3,
-      "mentionCount": 3,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T22:12:00.000Z",
-      "score": 36,
+      "firstSeenAt": "2026-12-27T22:58:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cowboys and Jaguars Release Final Week 16 Injury Reports - cwibc.co.id",
-          "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9NbWZFdTA4ekU0QWQxOTNrY2RSMXU5NlF5alBjeUlpREpPXy0zcHVnT3VmSUp4NXZWZWc4cTBWRlBMWHVXc01jaEp1WllXU0xVZlVFcVFTQVZTTzdKYVJMODQ2Y29ibmNvV1p3?oc=5",
-          "at": "2026-12-27T22:12:00.000Z"
+          "title": "Falcons QB Daniel Jones expected to start in Week 17 against Saints - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWXJpckZzalBwd0hWZVZYUW9Nbnh4Tl9IT25xaUd2S3MwcUpDQ2xIUzV3VjdZb0k5cjVMeFhnWHQ0aVBiWFhqWjZZeDlEQnBRVXpPS1dIWV85M1BqTzY0a05INzVSOEFCY1piQ1pqTk9XVnpZazk1T3o1Z1FxTTFFTFg4WS1CT1J2QkhhOFhXdEk0Y1BUTHdWcA?oc=5",
+          "at": "2026-12-27T22:58:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "tony romo",
-          "url": "https://www.dallascowboys.com/news/zero-to-100-dak-eyeing-another-milestone",
-          "at": "2026-12-27T22:20:00.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Jaguars-Cowboys, Sunday Night Football predictions",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-jaguars-cowboys-sunday-night-football-predictions/",
-          "at": "2026-12-27T22:26:06.000Z"
+          "family": "espn",
+          "title": "Falcons QB Daniel Jones expected to start in Week 17 against Saints",
+          "url": "https://www.espn.com/nfl/story/_/id/50895352/falcons-qb-daniel-jones-expected-start-week-17",
+          "at": "2026-12-27T23:00:28.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
+        "Daniel Jones press conference",
+        "Daniel Jones benched",
+        "Daniel Jones locker room"
       ]
     }
   ]
