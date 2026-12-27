@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-27T22:30:57.930Z",
+  "ranAt": "2026-12-27T22:41:08.191Z",
   "dryRun": false,
-  "itemCount": 652,
+  "itemCount": 595,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -175,27 +175,28 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-27",
-      "firedAt": "2026-12-27T22:30:57.930Z",
+      "id": "dallas-cowboys|injury|2026-12-27",
+      "firedAt": "2026-12-27T22:41:08.191Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "JAX",
+        "team": "DAL",
         "teamId": null
       },
       "event": "injury",
       "headline": "Cowboys and Jaguars Release Final Week 16 Injury Reports - cwibc.co.id",
       "sourceFamilies": [
         "cbs",
-        "google_news"
+        "google_news",
+        "trends"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 3,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-27T22:12:00.000Z",
-      "score": 17,
+      "score": 36,
       "showUploads": [],
       "sources": [
         {
@@ -205,6 +206,12 @@
           "at": "2026-12-27T22:12:00.000Z"
         },
         {
+          "family": "trends",
+          "title": "tony romo",
+          "url": "https://www.dallascowboys.com/news/zero-to-100-dak-eyeing-another-milestone",
+          "at": "2026-12-27T22:20:00.000Z"
+        },
+        {
           "family": "cbs",
           "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Jaguars-Cowboys, Sunday Night Football predictions",
           "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-jaguars-cowboys-sunday-night-football-predictions/",
@@ -212,9 +219,9 @@
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys injury",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
