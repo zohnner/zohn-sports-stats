@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-27T21:00:56.584Z",
+  "ranAt": "2026-12-27T22:01:00.299Z",
   "dryRun": false,
-  "itemCount": 597,
+  "itemCount": 658,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "shedeur-sanders|benched|2026-12-27",
-      "firedAt": "2026-12-27T21:00:56.584Z",
+      "id": "aaron-rodgers|retire|2026-12-27",
+      "firedAt": "2026-12-27T22:01:00.299Z",
       "update": false,
       "entity": {
-        "name": "Shedeur Sanders",
+        "name": "Aaron Rodgers",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Browns QB Shedeur Sanders Sparks Benching Debate During Ravens Game - Heavy.com",
+      "event": "retire",
+      "headline": "“Steelers Would Love for Mike McCarthy… to Retire”: Mike Florio Raises Doubts Over Pittsburgh HC’s Future After Aaron Rodgers Saga - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T20:40:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-27T21:37:51.000Z",
+      "score": 31,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "“Steelers Would Love for Mike McCarthy… to Retire”: Mike Florio Raises Doubts Over Pittsburgh HC’s Future After Aaron Rodgers Saga - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOdGFQbklyaXc5eW1PY2Z5R25iVWhxRWdwV1dKWnFoV2tOeThTb0dqR3NsQXdlUFQ1enVGcjZrQndGRzNvN19QRFFsME0yYWJ4T1lPN3I5UTNla0JWNjFuMjUxYTZsUUlWRDQ1S1RRUGJOeFFKTU83MDJ1T0ZxdXZvMkdQODBKeURoN1hMYUgyNjE?oc=5",
+          "at": "2026-12-27T21:37:51.000Z"
+        },
+        {
           "family": "trends",
-          "title": "nfl draft order 2027",
-          "url": "https://www.cbssports.com/nfl/draft/news/2027-nfl-mock-draft-jeremiah-smith-history-mahomes-playmaker-browns-shedeur-sanders/",
-          "at": "2026-12-27T20:40:00.000Z"
+          "title": "boomer esiason",
+          "url": "https://www.espn.com/nfl/story/_/id/50888493/sources-shed-light-mike-mccarthy-late-game-sequence",
+          "at": "2026-12-27T21:40:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Browns QB Shedeur Sanders Sparks Benching Debate During Ravens Game - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQTW5mVGJiSFpiZk5KYkVkMjJQOGh3eXhLUVdseVdYZnBnOUoxblFVc1cySERrWmxtVk04U1B2c05UOXZmOWx4Z1BPNDI5Tm9jZ3ZsV3o1bDZtQUx1Vk1NRXBldE5QenFzVDllaGEyd1hMZndkSllGQmNLTHBNbUQtbTA4cTlnUDZqeVlfR1Z5ZDBMLWE5U1dF?oc=5",
-          "at": "2026-12-27T20:47:41.000Z"
+          "title": "Steelers’ offensive stats since Aaron Rodgers release are stunningly pathetic - The Big Lead",
+          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeThmSml3enNhWlFKOXkwMC1qcVUzNnhTTVF3OVpVWTFCM1JmQ2dnSkpQd1V6VUpjdUdIaUlLSkxjLUw4dGFvQzhmTVhjSkRid2MzTzdrb3JiamprLVZYSzExQk4xWkdoeFFpb25iczhKZUlXNWw0TVFiQlZNNFlkU3UxeWx0UEotOXRoR05odTk5VWdjNHUxdWxB?oc=5",
+          "at": "2026-12-27T21:55:49.000Z"
         }
       ],
       "searchHints": [
-        "Shedeur Sanders press conference",
-        "Shedeur Sanders benched",
-        "Shedeur Sanders locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers retire",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
