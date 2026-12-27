@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-27T18:30:59.887Z",
+  "ranAt": "2026-12-27T20:20:59.939Z",
   "dryRun": false,
-  "itemCount": 612,
+  "itemCount": 599,
   "watching": 65,
   "health": [
     {
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,58 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|remarks|2026-12-27",
-      "firedAt": "2026-12-27T18:30:59.887Z",
+      "id": "victor-wembanyama|injury|2026-12-27",
+      "firedAt": "2026-12-27T20:20:59.939Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DAL",
+        "name": "Victor Wembanyama",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Will Oklahoma State WR Wyatt Young return to Cowboys or enter NFL Draft? What he said",
+      "event": "injury",
+      "headline": "Is Victor Wembanyama playing tonight? Latest on Spurs star's injury - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T18:02:52.000Z",
-      "score": 19,
+      "firstSeenAt": "2026-12-27T20:06:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Is Victor Wembanyama playing tonight? Latest on Spurs star's injury - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaEg4dnZqQS0xeGwwRy1FMzhNbGJUOV9Zei1MQW1VNTYwYjRjaWtGb3dCNnJzWFRXM2ZDUjZIRDdTRnQ4UnY5UVpySkc2aHlHMTEtUGVTaU1DT3N5Mlhodk5fZU0waUVwcjVmYXNCMUdnNmRzRkNmbHFieENQdUs3MER3dlFCUmpxSHQzM0c1OHN2Y2J0cjBjUktCb2w5UnlkQ3VPX2l0YlVEZS1Wa0xGMzl5QXpzZw?oc=5",
+          "at": "2026-12-27T20:06:00.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Will Oklahoma State WR Wyatt Young return to Cowboys or enter NFL Draft? What he said",
-          "url": "https://sports.yahoo.com/college-football/articles/oklahoma-state-wr-wyatt-young-180252516.html",
-          "at": "2026-12-27T18:02:52.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Cowboys rumors: Brian Schottenheimer firing is ‘inevitable’ - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOcjZ0Qmd4bDExUGEtOFp5c3VHaTdmV1NVR1VQUS15Z2JpdjFFQVZZaTNrMllObURvZmZZbE9uMG9rXzhyaE5LMTdrdlRrMW5zcHNDcWlCREhQOVU3TXktVGhYV1Jvc0V2V0FGRkxXM2FKcl9LV3JGX0N5X2lEZFJ0dFAwMnVCblhOd2FBTXBtNUx3cU9Ja2VYMkpvZw?oc=5",
-          "at": "2026-12-27T18:05:40.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Will Dak Prescott play against the Jacksonville Jaguars today? Latest injury update on the Dallas Cowboys - The Times of India",
-          "url": "https://news.google.com/rss/articles/CBMinwJBVV95cUxQcDY5d3lWSDNKOXdtQWVPTDRnaFNLVncxNm9PalVJWWxUYjktWTVod0VLTjZfNXFkN2pvUHZYTG45OTFGaFYyLV9HU0hkZVhZWUV0a1BpcXI3WGNrVkZHOXYyQ0Y1ZV85X3RvM1dlMEIyNkZYVl83NE9HdTAyaXRoY2tEVWFuTUwzeEJaZVk3SUxYTWg5WEg1azRLSTE1MHk5aHhZRnFXRmF6VFRJbVdXdDV2R1lYdWhPRXlZTU5mMS13aGdUNkU4eFZwcmhrUTZaUVpIMmpSYVVIeVRld2ozNG9vcHEyZjRmMlJ1dlFsTXVkWC1TcW0tZ192RTVKUktTOXJJTk9ScHY0N09MNGRGMkh4Vy1SWnBaT25QLTd1VdIBpAJBVV95cUxPM2NCb1FwRnlXNWIxRjBiNzY0blVVckROak90blBPZjZzbTc3UTRZN21feGJMYVdHVEtpVDJ4em11UmRDbEFFdnI1MnVFU1ZiZ2NKYTZORkxZUWJBOENPV0xZTHBLU04zUXlGX0FrRVdtZ3loc2h6a0dZVzI3TXVRaW1YQ250MWlOYTAyOEdQdVZLSk1GXzZhdW45X1dQazFZVlI0WkRTbXZUVW1qeXMxWmk3YWtUekk5aGpqamhjOEtHRVozRmFMdHY4Nmlaa0tvdlJySXNhSWZ6ank2MXNpRmRQRUJYTDdZOVFUTUpHc09kVXlUOFZOWEk1SDJEYW1vcjBVYkhjV2wzOGd1MTA3dTVxcHE4VGd2VEh2Mm9IT1BYd1Bi?oc=5",
-          "at": "2026-12-27T18:14:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Dak Prescott Says Leaving Cowboys Isn't on His Mind as Other NFL Teams Notice Frustration - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxPS3g1YzBQOXZzOG10Ul9oQUx3c1F5cXMySE9QRWdqa3dabm9rVExwTG5mYktsY1FpUmNmZ2g1Q0tqb3JZN2VVZ21FR1YybDdlZWl4YW1adHA3WHdMS3UzZFdoM3pQVWZuQjdTX0NJbzZpS0RmS1dpQlREeEVrd1pqd0ZHNE1iNl8waWdGVEFvYU1rZXF3N0l6RnUtX29IYUpDdGVWeGZLTTRWVTd5Q3ZvS1VVeFFuRHJyU0g0WGFlTHFzZXZva0lhQ1lyQmF3WE9XMU4wMExhcGNYeHoxSE5v?oc=5",
-          "at": "2026-12-27T18:18:22.000Z"
+          "title": "Is Victor Wembanyama playing tonight? Latest on Spurs star's injury",
+          "url": "https://sports.yahoo.com/nba/articles/victor-wembanyama-playing-tonight-latest-200604651.html",
+          "at": "2026-12-27T20:06:04.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys remarks",
-        "Dallas Cowboys locker room"
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama injury",
+        "Victor Wembanyama locker room"
       ]
     }
   ]
