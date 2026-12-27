@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-27T20:20:59.939Z",
+  "ranAt": "2026-12-27T20:30:58.592Z",
   "dryRun": false,
-  "itemCount": 599,
+  "itemCount": 616,
   "watching": 65,
   "health": [
     {
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "victor-wembanyama|injury|2026-12-27",
-      "firedAt": "2026-12-27T20:20:59.939Z",
+      "id": "cade-cunningham|injury|2026-12-27",
+      "firedAt": "2026-12-27T20:30:58.592Z",
       "update": false,
       "entity": {
-        "name": "Victor Wembanyama",
+        "name": "Cade Cunningham",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Is Victor Wembanyama playing tonight? Latest on Spurs star's injury - USA Today",
+      "headline": "Pistons' John Collins exits with ankle injury, adding to team's injury woes",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T20:06:00.000Z",
+      "firstSeenAt": "2026-12-27T20:07:57.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Is Victor Wembanyama playing tonight? Latest on Spurs star's injury - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOaEg4dnZqQS0xeGwwRy1FMzhNbGJUOV9Zei1MQW1VNTYwYjRjaWtGb3dCNnJzWFRXM2ZDUjZIRDdTRnQ4UnY5UVpySkc2aHlHMTEtUGVTaU1DT3N5Mlhodk5fZU0waUVwcjVmYXNCMUdnNmRzRkNmbHFieENQdUs3MER3dlFCUmpxSHQzM0c1OHN2Y2J0cjBjUktCb2w5UnlkQ3VPX2l0YlVEZS1Wa0xGMzl5QXpzZw?oc=5",
-          "at": "2026-12-27T20:06:00.000Z"
+          "family": "espn",
+          "title": "Pistons' John Collins exits with ankle injury, adding to team's injury woes",
+          "url": "https://www.espn.com/nba/story/_/id/50888189/pistons-john-collins-exits-adding-team-injury-woes",
+          "at": "2026-12-27T20:07:57.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Is Victor Wembanyama playing tonight? Latest on Spurs star's injury",
-          "url": "https://sports.yahoo.com/nba/articles/victor-wembanyama-playing-tonight-latest-200604651.html",
-          "at": "2026-12-27T20:06:04.000Z"
+          "family": "google_news",
+          "title": "Blazers vs. Pistons injury report: John Collins joins Cade Cunningham, Jalen Duren on sidelines - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQZzNydHp2T2RCVEhsUFNBaG1OWDNsZW12R3N1SER4SGdQYmxvb3QxWTloR1hCVDMzLXBIRkhkUndWOGpmUTZ0dW5JdlIzbzVYMVRUVVVDMjlTNmYtNWNMbEl3Mi03dTZuYlRCWnlCZzQ2Sk5xSkpVWTJZbWdOVmctbm1KTGF1SlAxZjRuOGJR?oc=5",
+          "at": "2026-12-27T20:15:47.000Z"
         }
       ],
       "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama injury",
-        "Victor Wembanyama locker room"
+        "Cade Cunningham press conference",
+        "Cade Cunningham injury",
+        "Cade Cunningham locker room"
       ]
     }
   ]
