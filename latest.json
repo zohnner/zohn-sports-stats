@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-26T22:50:58.378Z",
+  "ranAt": "2026-12-27T01:31:00.888Z",
   "dryRun": false,
-  "itemCount": 581,
+  "itemCount": 540,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -43,26 +43,26 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "daniel-jones|benched|2026-12-26",
-      "firedAt": "2026-12-26T22:50:58.378Z",
+      "id": "cade-cunningham|injury|2026-12-26",
+      "firedAt": "2026-12-27T01:31:00.888Z",
       "update": false,
       "entity": {
-        "name": "Daniel Jones",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Cade Cunningham",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Falcons elevate Daniel Jones from the practice squad, and he will start Sunday",
+      "event": "injury",
+      "headline": "Cade Cunningham injury update: Pistons share status of leading scorer - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-26T22:30:48.000Z",
+      "firstSeenAt": "2026-12-27T01:16:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Falcons elevate Daniel Jones from the practice squad, and he will start Sunday",
-          "url": "https://sports.yahoo.com/nfl/articles/falcons-elevate-daniel-jones-practice-223048201.html",
-          "at": "2026-12-26T22:30:48.000Z"
+          "family": "google_news",
+          "title": "Cade Cunningham injury update: Pistons share status of leading scorer - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOb1dVeXFJMEZZbV96Yzd2UDEwRS1RR3dvcEZISjViWmtMcXBJRDFxTUl5c0txa01HNUdlc2tLMnJoa21XTGxodWxKVWpmamkxVXhmT1ZlcHFmSkRmeU4yQzRDTWtBbWgxZWZnYWR2QXNOYlpUT1BtOHR2dzB0bm1STjZYS05fcHRQZ2ROUXVremxIeGN2U0t0ZGJVSFNNVUUzQlR5Z25VajN6MXZIblZ4VmxB?oc=5",
+          "at": "2026-12-27T01:16:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Falcons elevate Daniel Jones from the practice squad, and he will start Sunday - NBC Sports",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxORXRmel9QTHJJYWh4WUhqMFJMM1dWS3ZMSm50dFZQeVZ4V3U1OTJUXzVCd2o4eDZqYUQwUFI3YzQ1UmkxWXZnbm9kcGJFOXVCOG9zZTliQ0lzVlUzdE82eDZOMFdKU2JtV1BaUGNFUjlOQUwyUWt3VU5XUV9uSElON2REdjJDUlhUR0xfM3FWMk1ualhPMW85SjcyVUstcWtuRTNhVEx3Uk8xcmU0Wnh2YjJjdDgxMjREUGZab3d5S1NNbE9DX2YxYmdTY252Tkp4MlprOXRn?oc=5",
-          "at": "2026-12-26T22:32:47.000Z"
+          "family": "yahoo",
+          "title": "Cade Cunningham injury update: Pistons share status of leading scorer",
+          "url": "https://sports.yahoo.com/nba/articles/cade-cunningham-injury-pistons-share-011644050.html",
+          "at": "2026-12-27T01:16:44.000Z"
         }
       ],
       "searchHints": [
-        "Daniel Jones press conference",
-        "Daniel Jones benched",
-        "Daniel Jones locker room"
+        "Cade Cunningham press conference",
+        "Cade Cunningham injury",
+        "Cade Cunningham locker room"
       ]
     }
   ]
