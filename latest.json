@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-27T13:10:57.043Z",
+  "ranAt": "2026-12-27T15:31:15.144Z",
   "dryRun": false,
-  "itemCount": 556,
+  "itemCount": 584,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,20 +31,20 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|injury|2026-12-27",
-      "firedAt": "2026-12-27T13:10:57.043Z",
+      "id": "bill-belichick|remarks|2026-12-27",
+      "firedAt": "2026-12-27T15:31:15.144Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DET",
-        "teamId": null
+        "name": "Bill Belichick",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UNC",
+        "teamId": 153
       },
-      "event": "injury",
-      "headline": "Colton Hood Speaks Out About Lions Test, Giants’ CB Injuries - heavy.com",
+      "event": "remarks",
+      "headline": "UNC Athlete Does Damage Control for Bill Belichick After Mayo Bowl Loss to Illinois",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T12:46:35.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-27T15:02:28.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Colton Hood Speaks Out About Lions Test, Giants’ CB Injuries - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNM2tRLW5DUFRKaC1VZEtucUxTcC1obkdpRlkwN1ZYekUtRm55YlJXZlJFX3czR1I4emZfVjVZc1VzWkw3ajFzajRqVkFXQXR2dnRLTkYtMmxSc1JJQjhwNDlWVkJCU0dSN3hGbzVnRVU3Y0FaaUtIS29ydXBiWFVMakdpZk53ZzZQYjRj?oc=5",
-          "at": "2026-12-27T12:46:35.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Sources: Lions LT Penei Sewell needs knee surgery, wants to return this season",
-          "url": "https://www.espn.com/nfl/story/_/id/50888676/sources-lions-star-lt-penei-sewell-needs-knee-surgery",
-          "at": "2026-12-27T13:01:24.000Z"
+          "family": "yahoo",
+          "title": "UNC Athlete Does Damage Control for Bill Belichick After Mayo Bowl Loss to Illinois",
+          "url": "https://sports.yahoo.com/college-football/articles/unc-athlete-does-damage-control-150228609.html",
+          "at": "2026-12-27T15:02:28.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lions Coach Singles Out Young WR Amid St. Brown Injury - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNMUdCNGhpWWlmcUNfTDJyd1huYzUzbGdqVThGQUhpSk5xWWpxYVJrWXdjYnI4cWx1OElxXzlfaHlfNjlXX0RKWWZlcWtYU2k5NXp5VEZGMTF4ZUExUGtFa3hTaDlnX01VWHhYR1BSbHluNGhLYndLMjVvdFoxZ1MzVWEyaw?oc=5",
-          "at": "2026-12-27T13:03:25.000Z"
+          "title": "\"No NFL Team is Hiring Him,\" \"He's Gone\": Fans React as Bill Belichick Seemingly Avoids Questions on Coaching Future After Mayo Bowl Loss vs. Illinois - College Sports Network",
+          "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxQZkZWRTRXYk1PQ0VfeWFyZXNKRjVHQ190bUk1VHdDcEhDZUlMYzEzdG9EQWtLUTJ4cjU5czhfZUVLM3NhNWJNQkdUaGlxbF9JVGF2ajNYVEJ6M3ZabTdmckJ3NDhHNm9ENHg0YXBvQ0RXa0cwNks0U2FOQVlaNjBaQ0dVX20yZmdIbFlYQURQcGwxLTVfc3c2U1VHMHFmRzN4WTc2dG55eVFicFVFeUQtZXhCVEdpMl9IV194bDFnOEE1UWY4UjFjczFTRlYtZ29pbFpFcFM1WVBMQzR6TFFiLWd4VXBoZHVSdVZsbVVZVklRSjNrU2JBelk2LXBHa21GendUWXlTWTBadw?oc=5",
+          "at": "2026-12-27T15:14:18.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions injury",
-        "Detroit Lions locker room"
+        "Bill Belichick press conference",
+        "Bill Belichick remarks",
+        "Bill Belichick locker room"
       ]
     }
   ]
