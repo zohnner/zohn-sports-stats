@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-27T02:10:56.739Z",
+  "ranAt": "2026-12-27T12:20:59.738Z",
   "dryRun": false,
-  "itemCount": 597,
+  "itemCount": 574,
   "watching": 65,
   "health": [
     {
@@ -55,14 +55,14 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "bill-belichick|remarks|2026-12-26",
-      "firedAt": "2026-12-27T02:10:56.739Z",
+      "id": "new-york-giants|trade|2026-12-27",
+      "firedAt": "2026-12-27T12:20:59.738Z",
       "update": false,
       "entity": {
-        "name": "Bill Belichick",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UNC",
-        "teamId": 153
+        "name": "New York Giants",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NYG",
+        "teamId": null
       },
-      "event": "remarks",
-      "headline": "Bill Belichick’s coy response when pressed about possible NFL return - New York Post",
+      "event": "trade",
+      "headline": "Giants’ top 10 stories of 2026: No. 4 — J.J. McCarthy trade changed New York’s season - Big Blue View",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T01:49:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-27T11:55:39.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Bill Belichick’s coy response when pressed about possible NFL return - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOeGszakJOZ2Jsa3NMZ1VBOTBVUEVGOWM4bW5FSTlLaFRPSS1PaFBucVRVZFJuTnJjckJYSmd1WFpUajlFZmtpU1dhZzdPTDhEemZZS0FlVEdKbjJycDhLV3U2endweDN1amhDTHI5VGRnQzRBUnBLQnZPODJsTm9TU1BFZzFFa0VqQnd5V1p4OURtV3RkekRKVVNMbzdtM3JRZTdJR3dpWEc?oc=5",
-          "at": "2026-12-27T01:49:00.000Z"
+          "title": "Giants' John Harbaugh responds to Dan Campbell using his famous quote - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPSjFwTm9LbUMySU5HUTFHa2dmcFM4dmNHVDFMZ2tiQnF4U2NRY0RDNGFybmVHaEhmQU0zcy1ESy11Z0gxWVZCY1k4VVBXcVcta21kTkc0TS1XeXJoeGw5ak5LUjhGX0djcnY2aWNqaEo0VHRoYWQyb0pMYTZibHB1bWVwXzRYcFlRVVlQWFpoYw?oc=5",
+          "at": "2026-12-27T11:55:39.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Giants’ top 10 stories of 2026: No. 4 — J.J. McCarthy trade changed New York’s season - Big Blue View",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQN0ZleUlhX3RCdk5GZEhFU2tpeVEyTHhld1ItaW9ITmxjTVU4RkdNcVpxdDU2bEJWY0tkX3JabG1UUHNrcnAydFpRbUxsb1ViRVAwV0NPbW1TWGJTLXlsRTl4ajJFVGNWMkoyNFoxRkljSHFvUUp0U0VZbDVpdmpzUFAyUmF4OXh5SnJNQVZnYVFFNHBvemFDdEZHYUVwUEFqWVlMQUhUOV82WDAzODJIZTBtaDJmX3V4YUxmQTNXeXlTVFFHX2JIN1pHcmstUQ?oc=5",
+          "at": "2026-12-27T12:00:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Bill Belichick’s coy response when pressed about possible NFL return",
-          "url": "https://sports.yahoo.com/college-football/articles/bill-belichick-coy-response-pressed-014920002.html",
-          "at": "2026-12-27T01:49:20.000Z"
+          "title": "Giants’ top 10 stories of 2026: No. 4 — J.J. McCarthy trade changed New York’s season",
+          "url": "https://sports.yahoo.com/nfl/articles/giants-top-10-stories-2026-120000257.html",
+          "at": "2026-12-27T12:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Bill Belichick press conference",
-        "Bill Belichick remarks",
-        "Bill Belichick locker room"
+        "New York Giants press conference",
+        "New York Giants trade",
+        "New York Giants locker room"
       ]
     }
   ]
