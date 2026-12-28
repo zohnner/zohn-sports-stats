@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T07:10:57.768Z",
+  "ranAt": "2026-12-28T11:21:00.744Z",
   "dryRun": false,
-  "itemCount": 520,
+  "itemCount": 591,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -151,70 +151,76 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "jerry-jones|remarks|2026-12-28",
-      "firedAt": "2026-12-28T07:10:57.768Z",
+      "id": "joe-burrow|injury|2026-12-28",
+      "firedAt": "2026-12-28T11:21:00.744Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Joe Burrow",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DAL",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Cowboys' Jerry Jones says changes to come in 2027, but mum on names, details - ESPN",
+      "event": "injury",
+      "headline": "'I'm feeling better.' Joe Burrow updates rib injury as run game excels - NewsBreak: Local News & Alerts",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T06:59:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-28T10:54:07.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cowboys' Jerry Jones says changes to come in 2027, but mum on names, details - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPUDlJNENFQWIwbGJrN2JfTnRtZnhhdVc3LVFVU1hELWh6SE5pZHZJdkNXX1MyZk5ZSXRuS2R6NER0X3hBSEd6bVZteDFpZWFSSDd1ZWNqVEVtREhSVF9LVTl5dHRudnR0ajh0dTREYUNMNm5lME10bWtETElCV2UxQVZKQlJpVnlYUklKR0x3UlAwSmR6eHVDT1VNbTRuVXh3dlVwUWNOWXc?oc=5",
-          "at": "2026-12-28T06:59:00.000Z"
+          "title": "'I'm feeling better.' Joe Burrow updates rib injury as run game excels - NewsBreak: Local News & Alerts",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZWFNMV9iV1I2NlVRcjM2S0VXYVZKbDhtUHFaMS0zTlB0WEJvQ2REcmd3dDhkQWRMT3VBRnFpWV9xSlQtRXJ5SXViQnVTbG1jYUN3M3hwYldhWlUwbGpDTnZDUWxyWGRRb3JXYzJDaHE5dVlvaVdodDVTdnJhZXJzcXRyYjUzMUJncjBvWW9TMHp0b3JYNVhMQ296dHRVenBlSGZUTFVRODd3NktOOFBnbkpn?oc=5",
+          "at": "2026-12-28T10:54:07.000Z"
         },
         {
-          "family": "espn",
-          "title": "Cowboys' Jerry Jones says changes to come in 2027, but mum on names, details",
-          "url": "https://www.espn.com/nfl/story/_/id/50898509/cowboys-jerry-jones-says-changes-come-2027-mum-names-details",
-          "at": "2026-12-28T07:08:54.000Z"
+          "family": "google_news",
+          "title": "NFL Insider sheds light on Joe Burrow’s rib injury, and it explains a lot - Cincy Jungle",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMzB4WDVuS3d1WDAyUDN2VnlId0FCNlRrT3o2UnNYN3NkZXlPQVBaSzBkSmFFaEJKYWhySHBOTnkxX2piZ0RXbVp4ZzdFdURfTXVRdG5YM1BWT3BPMF9TWVF5b1RCQVdtdlJlbnp0Y1F6Q2FNZzlHSVZjTF9CY1JrcnhIbFZUWDZPZWE3b3E3UzZvOG1sU0ZmWlp1RHh3RHoxM1h3UG41V1RIUWdkbXAxaHlWMlZnUQ?oc=5",
+          "at": "2026-12-28T11:05:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "NFL Insider sheds light on Joe Burrow’s rib injury, and it explains a lot",
+          "url": "https://sports.yahoo.com/nfl/articles/nfl-insider-sheds-light-joe-110500174.html",
+          "at": "2026-12-28T11:05:00.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones remarks",
-        "Jerry Jones locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow injury",
+        "Joe Burrow locker room"
       ]
     }
   ]
