@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T00:51:00.477Z",
+  "ranAt": "2026-12-28T01:11:02.205Z",
   "dryRun": false,
-  "itemCount": 631,
+  "itemCount": 638,
   "watching": 65,
   "health": [
     {
@@ -175,71 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|benched|2026-12-27",
-      "firedAt": "2026-12-28T00:51:00.477Z",
+      "id": "jacksonville-jaguars|trade|2026-12-27",
+      "firedAt": "2026-12-28T01:11:02.205Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Jacksonville Jaguars",
+        "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "JAX",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Mike McCarthy's Bold Steelers Prediction: Benched Will Howard Will Be An 'Excellent QB' - Steeler Nation",
+      "event": "trade",
+      "headline": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Jaguars vs. Cowboys, Sunday Night Football, NFL Week 16",
       "sourceFamilies": [
-        "espn",
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
-      "sourceCount": 3,
-      "mentionCount": 6,
+      "sourceCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T00:22:30.000Z",
-      "score": 36,
+      "firstSeenAt": "2026-12-28T00:51:09.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Mike McCarthy's Bold Steelers Prediction: Benched Will Howard Will Be An 'Excellent QB' - Steeler Nation",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNVU10VVNfRGptX2xsekhhZW9UT0dJemthQWlacTZxR21UVW5JdXM4Ymoxb0hiN3ZWRDZVMmlMR202Rk9OYVIyQlhWbnJQSTg5d1psbmRzUGRjTFZXdEFYbzFieUJHakJQTmpaT0c4cFdYZ1dKV0RtVnV6TG5WSHlpTmdfVQ?oc=5",
-          "at": "2026-12-28T00:22:30.000Z"
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Jaguars vs. Cowboys, Sunday Night Football, NFL Week 16",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-cowboys-jaguars-sunday-night-football-nfl-week-16/",
+          "at": "2026-12-28T00:51:09.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Jaguars-Cowboys, Sunday Night Football predictions",
+          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-cowboys-jaguars-sunday-night-football-predictions/",
+          "at": "2026-12-28T00:52:08.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steelers players continue to call out Mike McCarthy - Behind the Steel Curtain",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPY1VyTVhta2VsM1lidHF1YlVpckpLODVjdzJZa2JtMTJYSjFZTHl0M09sQjIzaDFCN0p1R3VfVjJEUVlzUkZWUVBtWEowNzUyUHBJNTNpTEYtTlZjTXZOa1V3enRwRWVXQVJVVC1Pd0RTdTdIQmtsTnVlTFpSemJ1RkFYb0xiY3pHNnhrVzNzUDFUbXZFR0MzN1dhWmtTRUduQ2JoR1djaTI3TE50WmFtYUZyRTY5TzlwRHpNWGx3?oc=5",
-          "at": "2026-12-28T00:32:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Steelers players continue to call out Mike McCarthy",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-players-continue-call-mike-003224018.html",
-          "at": "2026-12-28T00:32:24.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "'Beg him to come back' - Mike McCarthy must say sorry to Aaron Rodgers, says Emmanuel Acho - HITC",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaFF6OFpJVVRyLVRpRUIxQzNtTEMwTGJEYllWeUk1OUpTWlJicjJYU2ZhR21uUzVQYTVnQWdsMnlUb1NlODVrMzBfU2tyeGhZM3F4U2NEa0tYZzJtRzl0NzVtME5hN2hrbUUxd3lET0dfMmZyZWk2TC1peE1tdWZCY3dCYXVMUE4zNTZraTVrampST1lHWDA0Q29NLWZzU3VqcTFYaUtoV09zbFE?oc=5",
-          "at": "2026-12-28T00:35:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Mike McCarthy: Steelers will start rookie QB Drew Allar vs. Titans - SRN News",
-          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOOFpROC11X3VvYzFLelNpUEowQkwwZURSZ3R4MTdjRFhvd1Q4a3dpVjVXaWJFN2pBVi1lSjV5WU82UV9ZMDYteV9pZ3FEeFE3N3pmRkg0VWFMcnc1NmpCOUpqSXZEajBpSTdpT09DLTdCRC1RTU8wN0ZEWndLTTZadEp0NkdtRkFOMjBVM2JR?oc=5",
-          "at": "2026-12-28T00:35:32.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Steelers to start QB Drew Allar in Week 17 after rookie replaces Will Howard",
-          "url": "https://www.espn.com/nfl/story/_/id/50896428/steelers-stick-drew-allar-qb1-week-17",
-          "at": "2026-12-28T00:48:18.000Z"
+          "title": "Travis Hunter injury update: Why is Jaguars CB not playing vs Cowboys - The Big Lead",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPc0Q2eEJ6U05mNzdOTGw1WXd1UEs5UkQyUHBZZTY0bU5CNWRIZ2sxRjBCd1haNWJIR25ZVE9CamtuV1VQcDZ6NEJCMGN3TVRXcXVDUjdWSVYwRmc1anJxZ1Y2elBoLUUxX3R5ZFFSUjdnRndnbC1yeXcwWEExNjBmMDFUcEMzSUpuRXVwT08tRWtQN1k?oc=5",
+          "at": "2026-12-28T01:02:43.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy benched",
-        "Mike McCarthy locker room"
+        "Jacksonville Jaguars press conference",
+        "Jacksonville Jaguars trade",
+        "Jacksonville Jaguars locker room"
       ]
     }
   ]
