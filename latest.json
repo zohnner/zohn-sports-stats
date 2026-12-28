@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-28T04:21:04.592Z",
+  "ranAt": "2026-12-28T04:31:01.692Z",
   "dryRun": false,
-  "itemCount": 597,
+  "itemCount": 536,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -49,26 +49,26 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "jamal-murray|trade|2026-12-27",
-      "firedAt": "2026-12-28T04:21:04.592Z",
+      "id": "stephen-curry|injury|2026-12-27",
+      "firedAt": "2026-12-28T04:31:01.692Z",
       "update": false,
       "entity": {
-        "name": "Jamal Murray",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Nuggets and Knicks Agreed to a Trade After Jamal Murray Pick - Athlon Sports",
+      "event": "injury",
+      "headline": "stephen curry",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T04:00:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-28T04:10:00.000Z",
+      "score": 31,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "warriors game today",
-          "url": "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights",
-          "at": "2026-12-28T04:00:00.000Z"
+          "title": "stephen curry",
+          "url": "https://www.mercurynews.com/2026/12/27/warriors-timberwolves-steph-curry-injury-scare-kuminga/",
+          "at": "2026-12-28T04:10:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Nuggets and Knicks Agreed to a Trade After Jamal Murray Pick - Athlon Sports",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQN2c1ODBOTElNdDB5WC1EcS12RjZ6bGlOVjNXcTVsREJXYWhkOWk3UVdSN2hQRGl1cmxseG1QMjg4SGx6RHNWZmp3ZVlyVU83XzE4RGZ6SEd4YWdOb1pza3BtWVhDT2RiWlRqdlBSRkFDX1N3NXptOWQyeUtVWnlFemtucjdkSVNoWWRuMzNTR2ZlTzZ4SndJZTFmeF9mQkU?oc=5",
-          "at": "2026-12-28T04:15:00.000Z"
+          "title": "Stephen Curry Plays Through Elbow Injury After Warriors Lose - bsinews.id",
+          "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9nWm5DdGNSd1pSRWN5bUg4UWhyeHg3cGQwTUxMZ1RNaUczQUdvV0JqQmxRUEhEN2thYzZZbE1KaUpwR0ppdC04ajB3cUNuMU9iZkw5TFNkS2stVHE1Z2U4TERzUGo?oc=5",
+          "at": "2026-12-28T04:24:23.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Warriors Get Bad Stephen Curry Injury News After Dramatic Win - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNd3pWRV9KRkEzZjNkNWtIeDg3dl80aDRCRnJIeUJBcVlMa2dGY0xYaEFFekp0ZnhxUW5odjMtbndxMVI2NS1RcGVRREt1OUh0ZzZnR2psRVhIOXpPdzF2Z1k1dnZuY1VZbzNjUndId2tXN254Ry00eVd0WVJqZy1VSzFjTDJ4ZXV1WGc5WTBJTTFaUkRX?oc=5",
+          "at": "2026-12-28T04:27:00.000Z"
         }
       ],
       "searchHints": [
-        "Jamal Murray press conference",
-        "Jamal Murray trade",
-        "Jamal Murray locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
