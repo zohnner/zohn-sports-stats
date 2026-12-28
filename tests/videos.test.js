@@ -91,6 +91,20 @@ test('expired: posted videos older than 60 days, nothing else', () => {
     assert.deepEqual(core.expired(vids, '2026-12-01').map(v => v.id), ['old-posted']);
 });
 
+test('expired: a clip goes 14 days after it was posted, never by its packet date (D-272)', () => {
+    const clip = (id, x) => ({ id, kind: 'clip', status: 'posted', date: '2026-10-01', ...x });
+    const vids = [
+        clip('posted-15-days-ago', { postedAt: '2026-11-16T12:00:00Z' }),
+        clip('posted-14-days-ago', { postedAt: '2026-11-17T12:00:00Z' }),
+        clip('old-packet-posted-today', { postedAt: '2026-12-01T01:00:00Z', updatedAt: '2026-12-01T01:00:00Z' }),
+        clip('before-postedAt-existed', { updatedAt: '2026-11-01T00:00:00Z' }),
+        clip('no-time-at-all', {}),
+        clip('never-posted', { status: 'ready', updatedAt: '2026-10-01T00:00:00Z' }),
+        { id: 'data-20-days', kind: 'data', status: 'posted', date: '2026-11-11', updatedAt: '2026-11-11T00:00:00Z' },
+    ];
+    assert.deepEqual(core.expired(vids, '2026-12-01').map(v => v.id), ['posted-15-days-ago', 'before-postedAt-existed']);
+});
+
 // ---- story -> video plan ---------------------------------------------------
 const videoPlan = require('../tools/videos/video-plan.cjs');
 const { checkFile, allScripts } = require('../tools/videos/check-scripts.cjs');
@@ -278,6 +292,35 @@ test('admin API: a TikTok link marks the video posted', async () => {
     await admin(env, `/${DATA.id}`, putJson(DATA));
     const r = await admin(env, `/${DATA.id}`, patchJson({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7441234567890123456' }));
     assert.equal((await r.json()).video.status, 'posted');
+});
+
+test('admin API: postedAt is stamped once, survives later edits and clears when unposted (D-272)', async () => {
+    const env = envWith();
+    const get = async () => (await (await admin(env, `/${DATA.id}`)).json()).video;
+    await admin(env, `/${DATA.id}`, putJson({ ...DATA, postedAt: '2020-01-01T00:00:00Z' }));
+    assert.equal((await get()).postedAt, undefined, 'a client cannot set it');
+    await admin(env, `/${DATA.id}`, patchJson({ status: 'posted' }));
+    const at = (await get()).postedAt;
+    assert.match(at, /^20\d\d-/);
+    await new Promise(r => setTimeout(r, 5));
+    await admin(env, `/${DATA.id}`, patchJson({ tiktokUrl: 'https://www.tiktok.com/@sportstrata/video/7441234567890123456' }));
+    assert.equal((await get()).postedAt, at, 'adding the link later keeps the day it was posted');
+    await admin(env, `/${DATA.id}`, patchJson({ status: 'ready' }));
+    assert.equal((await get()).postedAt, undefined);
+});
+
+test('planted fault: an unreadable index is a 503, never an empty list written back (D-272)', async () => {
+    const env = envWith();
+    await admin(env, `/${DATA.id}`, putJson(DATA));
+    const good = env.VIDEOS.getWithMetadata;
+    env.VIDEOS.getWithMetadata = async () => { throw new Error('KV down'); };
+    assert.equal((await admin(env, '/other-video-id', putJson({ ...DATA, id: 'other-video-id' }))).status, 503);
+    env.VIDEOS.getWithMetadata = good;
+    assert.deepEqual((await (await admin(env, '')).json()).videos.map(v => v.id), [DATA.id], 'the index is untouched');
+    await env.VIDEOS.put('index', '{"broken"');
+    assert.equal((await admin(env, '')).status, 503);
+    const { publicVideos } = await fnImport('_videos.js');
+    assert.deepEqual(await publicVideos(env), [], 'public pages still fall back to nothing');
 });
 
 // ---- public media route and pages -----------------------------------------
@@ -546,14 +589,16 @@ function packetDir(md) {
     fs.writeFileSync(path.join(dir, 'final.mp4'), new Uint8Array(32));
     return dir;
 }
-function fakeApi(videos = []) {
+// lose: how many poster writes drop the file's record, as a stale KV read does.
+function fakeApi(videos = [], { lose = 0, loseFile = 0 } = {}) {
     const calls = [];
+    const db = new Map(videos.map(v => [v.id, { ...v }]));
     return {
         calls,
-        list: async () => videos,
-        putMeta: async m => { calls.push(['meta', m]); },
-        putFile: async (id, buf) => { calls.push(['file', id, buf.length]); },
-        putPoster: async id => { calls.push(['poster', id]); },
+        list: async () => [...db.values()].map(v => ({ ...v })),
+        putMeta: async m => { calls.push(['meta', m]); db.set(m.id, { ...db.get(m.id), ...m }); },
+        putFile: async (id, buf) => { calls.push(['file', id, buf.length]); if (loseFile-- > 0) return; db.get(id).bytes = buf.length; },
+        putPoster: async (id, buf) => { calls.push(['poster', id]); db.get(id).posterBytes = buf.length; if (lose-- > 0) delete db.get(id).bytes; },
     };
 }
 
@@ -581,4 +626,44 @@ test('upload-clip leaves a posted clip alone', async () => {
     const r = await uploadClipMod.uploadClip(dir, api, { mark: true, log: () => {} });
     assert.equal(r.skipped, true);
     assert.deepEqual(api.calls, []);
+});
+
+function packetWithPoster() {
+    const dir = packetDir(`${PACKET_MD}QA: PASS\n`);
+    fs.writeFileSync(path.join(dir, 'poster.jpg'), new Uint8Array(8));
+    return dir;
+}
+const receipt = dir => /^STUDIO: uploaded/m.test(fs.readFileSync(path.join(dir, 'packet.md'), 'utf8'));
+
+test('planted fault: the poster write drops the file record (Burrow, 2026-12-27); the file is sent again before the receipt', async () => {
+    const dir = packetWithPoster();
+    const api = fakeApi([], { lose: 1 });
+    const waits = [];
+    await uploadClipMod.uploadClip(dir, api, { mark: true, log: () => {}, wait: async ms => { waits.push(ms); } });
+    assert.deepEqual(api.calls.map(c => c[0]), ['meta', 'file', 'poster', 'file']);
+    assert.ok(waits.length && waits.every(ms => ms > 60000), 'waits out the KV cache before judging');
+    assert.equal(receipt(dir), true);
+    assert.equal((await api.list())[0].bytes, 32);
+});
+
+test('upload-clip: a good upload is not sent twice and does not wait', async () => {
+    const dir = packetWithPoster();
+    const api = fakeApi();
+    await uploadClipMod.uploadClip(dir, api, { mark: true, log: () => {}, wait: async () => assert.fail('no wait needed') });
+    assert.deepEqual(api.calls.map(c => c[0]), ['meta', 'file', 'poster']);
+});
+
+test('upload-clip: a file the index never lists fails with no receipt', async () => {
+    const dir = packetWithPoster();
+    const api = fakeApi([], { loseFile: 99 });
+    await assert.rejects(uploadClipMod.uploadClip(dir, api, { mark: true, log: () => {}, wait: async () => {} }), /still has no video/);
+    assert.equal(receipt(dir), false);
+});
+
+test('the dashboard page is valid script and states both retention windows (D-272)', async () => {
+    const { onRequestGet } = await fnImport('admin/videos.js');
+    const html = await (await onRequestGet()).text();
+    assert.doesNotThrow(() => new Function(html.match(/<script>([\s\S]*)<\/script>/)[1]));
+    assert.match(html, /clips are removed automatically after 14 days, data videos after 60/);
+    assert.match(html, /visibilitychange/);
 });

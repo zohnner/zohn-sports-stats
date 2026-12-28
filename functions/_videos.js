@@ -64,13 +64,19 @@ async function forget(key) {
     if (cache) { try { await cache.delete(cacheReq(key)); } catch (_) {} }
 }
 
-export async function readIndex(env, opts = {}) {
+// strict: throw when the index can't be read. A caller that writes the index
+// back must use it: an empty list from a failed read would erase every entry.
+export async function readIndex(env, { strict = false, ...opts } = {}) {
     try {
         const got = await cachedBytes(env, core.INDEX_KEY, INDEX_TTL, opts);
         if (!got) return [];
         const parsed = JSON.parse(new TextDecoder().decode(got.bytes));
-        return Array.isArray(parsed.videos) ? parsed.videos : [];
-    } catch (_) { return []; }
+        if (Array.isArray(parsed.videos)) return parsed.videos;
+        throw new Error('index has no videos list');
+    } catch (e) {
+        if (strict) throw e;
+        return [];
+    }
 }
 
 export async function writeIndex(env, videos) {
