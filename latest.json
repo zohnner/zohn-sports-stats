@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-27T23:10:57.864Z",
+  "ranAt": "2026-12-28T00:00:58.389Z",
   "dryRun": false,
-  "itemCount": 665,
+  "itemCount": 601,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -175,46 +175,95 @@
   ],
   "candidates": [
     {
-      "id": "daniel-jones|benched|2026-12-27",
-      "firedAt": "2026-12-27T23:10:57.864Z",
+      "id": "mike-mccarthy|remarks|2026-12-27",
+      "firedAt": "2026-12-28T00:00:58.389Z",
       "update": false,
       "entity": {
-        "name": "Daniel Jones",
+        "name": "Mike McCarthy",
+        "kind": "coach",
+        "sport": "nfl",
+        "team": "PIT",
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Anonymous Steelers Player Slams Mike McCarthy After Week 16 Loss - roundtable.io",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-27T23:31:04.000Z",
+      "score": 23,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Anonymous Steelers Player Slams Mike McCarthy After Week 16 Loss - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQM0VxalI2VnJkWVRkdEpqN2tac2lFaDdKazFsU0JWZzBHZXV3WHN1eDFfNlFKeXNyeUlvOVJBck80UHdLRmZZdjJ2eTIweUhIdFdzZnAwQjdwN1VpNTB3TmNTWjRoVUNWRzZ3WlJ1VGM2RTlCLWFpY2tRYlk3V0FDZzhZSXp6MEtsc29PWTh0V2JCZkdZd1VWdG53eEx1czJsSzktZ2Utclk0ZE5Ed1YwNQ?oc=5",
+          "at": "2026-12-27T23:31:04.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Greg Olsen was left flabbergasted by Mike McCarthy’s Steelers’ play-calling",
+          "url": "https://sports.yahoo.com/nfl/articles/greg-olsen-left-flabbergasted-mike-233649869.html",
+          "at": "2026-12-27T23:36:49.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Whole Stadium Chants for Mike McCarthy's Firing, Patriots Fail to Score A Single Point & More From NFL Sunday - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQeHV1YVZZa0Jmai05aWpWdm8wTmRINXAxSlhzbTA1Z2ZJV1VPam1MLWIzYk02Y1pJYVdYcE40cWVaTXJ2NFhpNF80N3BPNTNQRk5uNExzdVoyVHhZWVl3a052M21qdjVKQzZ6M3daR3RPR0hoN1dpa1ZZOXRXa0ZycFJHQTIwbVZwTDh1MGV3M0FEaGVuRUV2QW5IMjJpeFB3TXc0R2RoZDZHbzJvYlZVdmJiYzBxQkhwNWJ0cmJvbkZiQTM5OGQ5anNtbEZaeUlHbDhmVHhGZXc3OFZ2blZ2Z0F4MzdCZlVSajRhOQ?oc=5",
+          "at": "2026-12-27T23:41:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Mike McCarthy press conference",
+        "Mike McCarthy remarks",
+        "Mike McCarthy locker room"
+      ]
+    },
+    {
+      "id": "dak-prescott|injury|2026-12-27",
+      "firedAt": "2026-12-28T00:00:58.389Z",
+      "update": false,
+      "entity": {
+        "name": "Dak Prescott",
         "kind": "qb",
         "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Falcons QB Daniel Jones expected to start in Week 17 against Saints - ESPN",
+      "event": "injury",
+      "headline": "Jaguars vs. Cowboys live updates, inactives, where to watch: Trevor Lawrence returns from concussion for showdown with Dak Prescott & Co.",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-27T22:58:00.000Z",
+      "firstSeenAt": "2026-12-27T23:37:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Falcons QB Daniel Jones expected to start in Week 17 against Saints - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWXJpckZzalBwd0hWZVZYUW9Nbnh4Tl9IT25xaUd2S3MwcUpDQ2xIUzV3VjdZb0k5cjVMeFhnWHQ0aVBiWFhqWjZZeDlEQnBRVXpPS1dIWV85M1BqTzY0a05INzVSOEFCY1piQ1pqTk9XVnpZazk1T3o1Z1FxTTFFTFg4WS1CT1J2QkhhOFhXdEk0Y1BUTHdWcA?oc=5",
-          "at": "2026-12-27T22:58:00.000Z"
+          "title": "Cowboys Could Have ‘Perfect Partner’ for Dak Prescott Trade - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPcGh2RGdzd0tGY0FROEYwNFZSanZCaG9tWllRV1dJbW9mNmxuUF8tZEJEa1JvTTFfLUo4bzgzeDI5bUIzUnA4aGFqUDhMVHZKOVBYWFhfdlNGcmtqOE9KX0diVXp0VjFkMlZkZ0Ntd1dGWE1haDBCUVNPNGsyWjZJNmZEUFZsaTdlR3Aw?oc=5",
+          "at": "2026-12-27T23:37:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Falcons QB Daniel Jones expected to start in Week 17 against Saints",
-          "url": "https://www.espn.com/nfl/story/_/id/50895352/falcons-qb-daniel-jones-expected-start-week-17",
-          "at": "2026-12-27T23:00:28.000Z"
+          "family": "yahoo",
+          "title": "Jaguars vs. Cowboys live updates, inactives, where to watch: Trevor Lawrence returns from concussion for showdown with Dak Prescott & Co.",
+          "url": "https://sports.yahoo.com/nfl/live/jaguars-cowboys-score-live-updates-highlights-stats-week-16-sunday-night-football-235623148.html",
+          "at": "2026-12-27T23:56:23.000Z"
         }
       ],
       "searchHints": [
-        "Daniel Jones press conference",
-        "Daniel Jones benched",
-        "Daniel Jones locker room"
+        "Dak Prescott press conference",
+        "Dak Prescott injury",
+        "Dak Prescott locker room"
       ]
     }
   ]
