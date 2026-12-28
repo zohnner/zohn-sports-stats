@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T01:40:57.396Z",
+  "ranAt": "2026-12-28T01:50:58.369Z",
   "dryRun": false,
-  "itemCount": 648,
+  "itemCount": 639,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|remarks|2026-12-27",
-      "firedAt": "2026-12-28T01:40:57.396Z",
+      "id": "luka-doncic|injury|2026-12-27",
+      "firedAt": "2026-12-28T01:50:58.369Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
-        "sport": "nfl",
-        "team": "DAL",
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Jerry Jones Fires Back at Critics Over How He Runs the Cowboys - Men's Journal",
+      "event": "injury",
+      "headline": "grizzlies - lakers",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T01:17:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-28T01:30:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Jerry Jones Fires Back at Critics Over How He Runs the Cowboys - Men's Journal",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTU5qdkF2U19GQ3NfTzdRZmNOQUNCMjgtUnZadHlIUjcyLWtFcXoxT1E2WmRFSWppOUlnemE4RGZMa1hUeGpEZUF6VHJ1OHpxbE01emtMQzNiUE9PSXNZY0lNcm1pcnBJeXdqRy14RzZlcEd2dEFmQXdxeEh3RmFfQzRxLUxHN0xvalJtNVUzMFB4WTZ6ZFNnbi1rRQ?oc=5",
-          "at": "2026-12-28T01:17:00.000Z"
+          "family": "trends",
+          "title": "grizzlies - lakers",
+          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-playing-tonight-lakers-163836358.html",
+          "at": "2026-12-28T01:30:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Jason Garrett implores Jerry Jones to hire Mike Tomlin as next Cowboys head coach",
-          "url": "https://sports.yahoo.com/nfl/articles/jason-garrett-implores-jerry-jones-012333435.html",
-          "at": "2026-12-28T01:23:33.000Z"
+          "family": "google_news",
+          "title": "Lakers news: JJ Redick gives promising Luka Doncic update amid quad injury - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORnNaVDlCaVlwM1V1MTZLTUN4eWtVenpNcEhpS1dIb3BQQWVfR0g5VHBDREladE9wU3c2V2ZQQ29USXNES0FvSHpFUkJZS0dkOFBqVkNSTlBaZHJ4eEl0NHMyU1hGSVI2TFF1RDBVMW1kbWdoTHVTc2ZWR0VTWkhGZFpaQ0xncmhwZzRsNHJkbzZSQ0NvYUpJSEp6dUhrZFBTdF9EUGl3ZlhuSFVWbXJN?oc=5",
+          "at": "2026-12-28T01:44:00.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones remarks",
-        "Jerry Jones locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
