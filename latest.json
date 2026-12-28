@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T15:11:00.708Z",
+  "ranAt": "2026-12-28T16:11:14.961Z",
   "dryRun": false,
-  "itemCount": 651,
+  "itemCount": 671,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|injury|2026-12-28",
-      "firedAt": "2026-12-28T15:11:00.708Z",
+      "id": "jamal-murray|remarks|2026-12-28",
+      "firedAt": "2026-12-28T16:11:14.961Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DET",
+        "name": "Jamal Murray",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Final injury report for Lions puts all eyes on Amon-Ra St. Brown - SideLion Report",
+      "event": "remarks",
+      "headline": "Jamal Murray was asked if his body or soul is stronger, and it prompted a hilarious response - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T14:45:00.000Z",
-      "score": 26,
+      "firstSeenAt": "2026-12-28T15:59:04.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "6 Lions with contract incentives on the line, starting with one player having a shot at $500,000 Monday night - A to Z Sports",
-          "url": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQRjNhVWNQLTJHTWp3ajF1c29IbTUyVnVPTzltYzNzWE85YVJ3UThWN241T0QwVjJrdC1oOHFWUWVLUDk3QmFuUnhIUGI4VWFRTTN2c1V2SUVLd0w2NlBfRHMwY0VVWV9HMzZjUzJGTTltRHhxblNRNmdHMk9jWmhiem5HbXRhUWxMaldhZ0p2MHBtN2NuWUp5R3lhQTFjR01CWGQ3SW1kOUptdHktdmVSS2s1QU5NbEhsbUdiLUo5dlh0VUducFlBWERyTWdRQk5VTEROVTFfMzNueUk4aC1lMDdWTUctUUJX?oc=5",
-          "at": "2026-12-28T14:45:00.000Z"
+          "title": "Jamal Murray was asked if his body or soul is stronger, and it prompted a hilarious response - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNMk5rTVhkUGV1c2xVWnEwUUg5ajBIVWhSV3NXaG12bDB2VFU5YjhDSkpaVnI0a01BbE12cEFvTHp3QmNuYk1BbFJrMjdaMms5Y3NVLTlwQ3YwbV9pc2FiVUw3Wmk0VUs3bGtTY3hhbjQwRWxVbnhuVU9WNDctY3RCc2xVNHhKTThU?oc=5",
+          "at": "2026-12-28T15:59:04.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Final injury report for Lions puts all eyes on Amon-Ra St. Brown - SideLion Report",
-          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQR0hFVVZoWG9mTkJUeVE0M3VYc0w0ZHd0UGdpNDRvLTJ0b0ExQnMtbVJBQndRbmZIMjRPdDQ2ajV0MlJQOUtQSkRsR2x4aDRwTFp5QWRNV21qZTR3RUYwMGlsaTN1aDdPWEVVbi1IWFVHTEhJTnF2dW16YUlDaXpQYUtjVDhhbHNXRG93di1QNHRZc0xNalZDZ3NpbXUxYnA2Y3drY0ZB?oc=5",
-          "at": "2026-12-28T14:46:39.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "bears lions rest days comparison",
-          "url": "https://www.freep.com/story/sports/nfl/lions/2026/12/28/detroit-lions-schedule-game-vs-chicago-bears/93388440007/",
-          "at": "2026-12-28T14:50:00.000Z"
+          "family": "yahoo",
+          "title": "Jamal Murray was asked if his body or soul is stronger, and it prompted a hilarious response",
+          "url": "https://sports.yahoo.com/nba/articles/jamal-murray-asked-body-soul-155904121.html",
+          "at": "2026-12-28T15:59:04.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions injury",
-        "Detroit Lions locker room"
+        "Jamal Murray press conference",
+        "Jamal Murray remarks",
+        "Jamal Murray locker room"
       ]
     }
   ]
