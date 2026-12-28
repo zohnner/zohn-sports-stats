@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T05:00:59.236Z",
+  "ranAt": "2026-12-28T05:31:20.939Z",
   "dryRun": false,
-  "itemCount": 602,
+  "itemCount": 669,
   "watching": 65,
   "health": [
     {
@@ -151,14 +151,14 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
@@ -175,76 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|injury|2026-12-28",
-      "firedAt": "2026-12-28T05:00:59.236Z",
+      "id": "new-york-giants|injury|2026-12-28",
+      "firedAt": "2026-12-28T05:31:20.939Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "New York Giants",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NYG",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Stephen Curry Injury: Suffers knee hyperextension - RotoWire",
+      "headline": "Cowboys reveal CeeDee Lamb injury update after Jaguars loss that clouds his status for Week 17 game vs. Giants - A to Z Sports",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 7,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T04:31:56.000Z",
-      "score": 27,
+      "firstSeenAt": "2026-12-28T05:10:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Stephen Curry Injury: Suffers knee hyperextension - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOVVd2ZTBQWHd1UGNJYkVQY29DMFFLbVVSamZZRVpTV2RXdHhLOGt5eHhEM3lQaGsyVWpySFFQWXpIM3VzaFNsUUUxR0p2QWJXUjFITjhqSnVxQ05jTEQzYjJqRVRIamYwN2hHQ0lvWHdoQ1FBTEJxanZHbG5uY1AyTldpdG9mQ21FUWFWbWhiOW44UEd0WlpXTFZKY2E4ZDRrOWtF?oc=5",
-          "at": "2026-12-28T04:31:56.000Z"
+          "family": "trends",
+          "title": "isaiah likely",
+          "url": "https://sports.yahoo.com/betting/articles/giants-vs-lions-player-props-030002166.html",
+          "at": "2026-12-28T05:10:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Stephen Curry Injured, Latest News on Warriors Star's Return Timeline and Status for Suns Game - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPZGxZOFJ4MU9JVEJQTFNrUmZCQjJSaExLLWtZTGZ0MHJ2Y0R2cVJEWmNtLUZZclJFd19KUkNCX0pqS293bnBXRklvTDhaa3JTb21RZEZWaV8xejBUS1ZSNTZFcXRsWVJwZTNmbTdjTkpLRDZBT0JDLUdyeF92RXFJNzNFaXRzX0ZVakkyQ0lYV2JWUUdLVXdsQVp5cFp6NmNzTW91eE9oQWtacGlGU2VZdjlaM2UxR09fcXZqT3ZzaDZ2VWtzR0JkVHh3?oc=5",
-          "at": "2026-12-28T04:32:03.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors rally past Wolves after Stephen Curry injury scare - The Lufkin Daily News",
-          "url": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxPaWZSaWg3cTlIZ3VRUEpFbXRGalNiaVFRYXlCVTI3dE8temI4a2lOSjlIRjZrb2JjaEpsZG9mZl9pWm5kQ2JLQWJSalF2TDVMSk5wb2gwVGJlS19XMFJLXzJKQlBGaTFyNFljNEI4M0pjaWU4R2NvZDA5UDZkRHlKQnVQZEZqNWMwaUpjb1dVbEpWRmlScENJMUxXdVh6LTNxSVNKenpZMXlTbTgwSE0xbTMxNkJsakliRnY5UVBUTHI2UVJEX2VoXzhfd3VvUnJOek1SdWQ2ZG91Zjc2dUtBelZmcHdxWHNDaTJzMHBB?oc=5",
-          "at": "2026-12-28T04:35:03.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Yaxel Lendeborg leads wild Warriors rally past Timberwolves after Steph Curry injury scare",
-          "url": "https://sports.yahoo.com/nba/breaking-news/article/yaxel-lendeborg-leads-wild-warriors-rally-past-timberwolves-after-steph-curry-injury-scare-043520619.html",
-          "at": "2026-12-28T04:35:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors news: Steph Curry suffers injury scare during Timberwolves clash - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNX3dVdzJtdTZyck9KajBBRWRrOTZHOTBaNHFoaXFPdVM2Y2VHcFVVZWN5ZldoTFRsMkgyaVhuTmppaTdLWFE4X1ZFVWVDWWt3VGdMS2J3dkcxQVlGRWRBWUwyWWY2YWVrektDb3cyWVZESjM3UnFnUXNHLWJCaXlKdEttMFRhSV9vQzdUcHRyM1BkVDBUY2pJYUFHREEtc2UzTjVlcTZvWDFtZWltSXVUT2FGWjN2VmxDVWc?oc=5",
-          "at": "2026-12-28T04:38:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "What Happened To Stephen Curry? Latest On Golden State Warriors Star’s Ankle Injury - NDTV Sports",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPUTRBekhnVE5BVFptV3RYZUVROFkyd1JacVF1WXVGVEszdmZ0MDBWYzlITW45Vmg5WUJYNkgwcHl4NTgwcjhjRC1zR0Rpa0FGaVVONHpEc0RSVjNpdG1fY3JIU2RxbXpKcXJHNWhuaTVhOHh4bjduUkdYMnpQQ19BenY0aG9oX2RaWjk4cmUzMHYzeFU5dzVKNm1ydlNXX0RCeVMybjhYU3lVN3NQQnVKdmluaW5oTVBiMlhSdW9Xcw?oc=5",
-          "at": "2026-12-28T04:38:55.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors rally past Wolves after Stephen Curry injury scare - Field Level Media",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPWkoyZmZlYkcyVmxGdXlMMkoxVVVNdm95ZTlNbmtjeFAzZy1rMDZpTGtXZVY5cDd1Y0Z5bHp0cEZWVmZiTVNRb1RtX0F5ZlRxUE5jb1YxMFR0b3lYLVhfbUdEbHI5UVQ1ZU9FZnBwTG10TjdTWk40WVc2cnJYTGowQU85WXJxRTlxWi10OXRfeHBWSTBMaGFB?oc=5",
-          "at": "2026-12-28T04:57:09.000Z"
+          "title": "Cowboys reveal CeeDee Lamb injury update after Jaguars loss that clouds his status for Week 17 game vs. Giants - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQZ2dlWFZ2RlRjb0ZJNUU1QzhFSUZueHNtZmQ5SG5XLWV1WXlPXzZJWG1SZmVsMjJpQ0tRb2tvUFZVMHJMVGpMbjNGM01KRWJZOTR1MUdOeW02SnZteUloWFlOT3FmRnpZM210Z05XRm1CLVllbm5FcGEzUjB5b3RHOVEwc01wR3I5N0dfN2dWOFdOUlZEX2Rj?oc=5",
+          "at": "2026-12-28T05:26:58.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry injury",
-        "Stephen Curry locker room"
+        "New York Giants press conference",
+        "New York Giants injury",
+        "New York Giants locker room"
       ]
     }
   ]
