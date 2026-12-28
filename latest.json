@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T01:11:02.205Z",
+  "ranAt": "2026-12-28T01:40:57.396Z",
   "dryRun": false,
-  "itemCount": 638,
+  "itemCount": 648,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|trade|2026-12-27",
-      "firedAt": "2026-12-28T01:11:02.205Z",
+      "id": "jerry-jones|remarks|2026-12-27",
+      "firedAt": "2026-12-28T01:40:57.396Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
+        "name": "Jerry Jones",
+        "kind": "owner",
         "sport": "nfl",
-        "team": "JAX",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Jaguars vs. Cowboys, Sunday Night Football, NFL Week 16",
+      "event": "remarks",
+      "headline": "Jerry Jones Fires Back at Critics Over How He Runs the Cowboys - Men's Journal",
       "sourceFamilies": [
-        "cbs",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T00:51:09.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-28T01:17:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Earn $55 bonus for Jaguars vs. Cowboys, Sunday Night Football, NFL Week 16",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-earn-55-bonus-cowboys-jaguars-sunday-night-football-nfl-week-16/",
-          "at": "2026-12-28T00:51:09.000Z"
-        },
-        {
-          "family": "cbs",
-          "title": "Best Kalshi promo code CBSSPORTS55: Claim $55 bonus for Jaguars-Cowboys, Sunday Night Football predictions",
-          "url": "https://www.cbssports.com/prediction/news/best-kalshi-promo-code-cbssports55-claim-55-bonus-cowboys-jaguars-sunday-night-football-predictions/",
-          "at": "2026-12-28T00:52:08.000Z"
-        },
-        {
           "family": "google_news",
-          "title": "Travis Hunter injury update: Why is Jaguars CB not playing vs Cowboys - The Big Lead",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPc0Q2eEJ6U05mNzdOTGw1WXd1UEs5UkQyUHBZZTY0bU5CNWRIZ2sxRjBCd1haNWJIR25ZVE9CamtuV1VQcDZ6NEJCMGN3TVRXcXVDUjdWSVYwRmc1anJxZ1Y2elBoLUUxX3R5ZFFSUjdnRndnbC1yeXcwWEExNjBmMDFUcEMzSUpuRXVwT08tRWtQN1k?oc=5",
-          "at": "2026-12-28T01:02:43.000Z"
+          "title": "Jerry Jones Fires Back at Critics Over How He Runs the Cowboys - Men's Journal",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNTU5qdkF2U19GQ3NfTzdRZmNOQUNCMjgtUnZadHlIUjcyLWtFcXoxT1E2WmRFSWppOUlnemE4RGZMa1hUeGpEZUF6VHJ1OHpxbE01emtMQzNiUE9PSXNZY0lNcm1pcnBJeXdqRy14RzZlcEd2dEFmQXdxeEh3RmFfQzRxLUxHN0xvalJtNVUzMFB4WTZ6ZFNnbi1rRQ?oc=5",
+          "at": "2026-12-28T01:17:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Jason Garrett implores Jerry Jones to hire Mike Tomlin as next Cowboys head coach",
+          "url": "https://sports.yahoo.com/nfl/articles/jason-garrett-implores-jerry-jones-012333435.html",
+          "at": "2026-12-28T01:23:33.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars trade",
-        "Jacksonville Jaguars locker room"
+        "Jerry Jones press conference",
+        "Jerry Jones remarks",
+        "Jerry Jones locker room"
       ]
     }
   ]
