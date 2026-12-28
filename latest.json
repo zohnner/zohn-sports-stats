@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T11:21:00.744Z",
+  "ranAt": "2026-12-28T12:51:02.595Z",
   "dryRun": false,
-  "itemCount": 591,
+  "itemCount": 568,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|injury|2026-12-28",
-      "firedAt": "2026-12-28T11:21:00.744Z",
+      "id": "anthony-davis|trade|2026-12-28",
+      "firedAt": "2026-12-28T12:51:02.595Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Anthony Davis",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "'I'm feeling better.' Joe Burrow updates rib injury as run game excels - NewsBreak: Local News & Alerts",
+      "event": "trade",
+      "headline": "Anthony Davis trade guide: 76ers, Warriors, Hawks, Blazers, Raptors proposals - ESPN",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T10:54:07.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-28T12:30:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "'I'm feeling better.' Joe Burrow updates rib injury as run game excels - NewsBreak: Local News & Alerts",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQZWFNMV9iV1I2NlVRcjM2S0VXYVZKbDhtUHFaMS0zTlB0WEJvQ2REcmd3dDhkQWRMT3VBRnFpWV9xSlQtRXJ5SXViQnVTbG1jYUN3M3hwYldhWlUwbGpDTnZDUWxyWGRRb3JXYzJDaHE5dVlvaVdodDVTdnJhZXJzcXRyYjUzMUJncjBvWW9TMHp0b3JYNVhMQ296dHRVenBlSGZUTFVRODd3NktOOFBnbkpn?oc=5",
-          "at": "2026-12-28T10:54:07.000Z"
+          "title": "Anthony Davis trade guide: 76ers, Warriors, Hawks, Blazers, Raptors proposals - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNMTdUNE9hczZYQm5PeTdfNUg4dDQ0cklEcTZpOV8wYlB5RkJuY24zNGNkUlZUNGdYRUdkMy1PTEtMSWg5TVo5bXdBQ1BmZDB5eU1Rbmc1OHdERjF5bjZUSkF6blRzTVBMbkNQVFBIdWZVTlM3aXliRmFEbjZiNVViLUo3bDhVWWtieVNmaTB6aw?oc=5",
+          "at": "2026-12-28T12:30:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "NFL Insider sheds light on Joe Burrow’s rib injury, and it explains a lot - Cincy Jungle",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOMzB4WDVuS3d1WDAyUDN2VnlId0FCNlRrT3o2UnNYN3NkZXlPQVBaSzBkSmFFaEJKYWhySHBOTnkxX2piZ0RXbVp4ZzdFdURfTXVRdG5YM1BWT3BPMF9TWVF5b1RCQVdtdlJlbnp0Y1F6Q2FNZzlHSVZjTF9CY1JrcnhIbFZUWDZPZWE3b3E3UzZvOG1sU0ZmWlp1RHh3RHoxM1h3UG41V1RIUWdkbXAxaHlWMlZnUQ?oc=5",
-          "at": "2026-12-28T11:05:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "NFL Insider sheds light on Joe Burrow’s rib injury, and it explains a lot",
-          "url": "https://sports.yahoo.com/nfl/articles/nfl-insider-sheds-light-joe-110500174.html",
-          "at": "2026-12-28T11:05:00.000Z"
+          "family": "espn",
+          "title": "Anthony Davis trade guide: 76ers, Warriors, Hawks, Blazers, Raptors proposals",
+          "url": "https://www.espn.com/nba/story/_/id/50860930/anthony-davis-trades-76ers-warriors-hawks",
+          "at": "2026-12-28T12:33:31.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow injury",
-        "Joe Burrow locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis trade",
+        "Anthony Davis locker room"
       ]
     }
   ]
