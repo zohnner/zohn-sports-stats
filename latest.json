@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T01:50:58.369Z",
+  "ranAt": "2026-12-28T04:21:04.592Z",
   "dryRun": false,
-  "itemCount": 639,
+  "itemCount": 597,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|injury|2026-12-27",
-      "firedAt": "2026-12-28T01:50:58.369Z",
+      "id": "jamal-murray|trade|2026-12-27",
+      "firedAt": "2026-12-28T04:21:04.592Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
+        "name": "Jamal Murray",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "grizzlies - lakers",
+      "event": "trade",
+      "headline": "Nuggets and Knicks Agreed to a Trade After Jamal Murray Pick - Athlon Sports",
       "sourceFamilies": [
         "google_news",
         "trends"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T01:30:00.000Z",
+      "firstSeenAt": "2026-12-28T04:00:00.000Z",
       "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "trends",
-          "title": "grizzlies - lakers",
-          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-playing-tonight-lakers-163836358.html",
-          "at": "2026-12-28T01:30:00.000Z"
+          "title": "warriors game today",
+          "url": "https://www.nba.com/news/nba-christmas-day-2026-live-updates-scores-highlights",
+          "at": "2026-12-28T04:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Lakers news: JJ Redick gives promising Luka Doncic update amid quad injury - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxORnNaVDlCaVlwM1V1MTZLTUN4eWtVenpNcEhpS1dIb3BQQWVfR0g5VHBDREladE9wU3c2V2ZQQ29USXNES0FvSHpFUkJZS0dkOFBqVkNSTlBaZHJ4eEl0NHMyU1hGSVI2TFF1RDBVMW1kbWdoTHVTc2ZWR0VTWkhGZFpaQ0xncmhwZzRsNHJkbzZSQ0NvYUpJSEp6dUhrZFBTdF9EUGl3ZlhuSFVWbXJN?oc=5",
-          "at": "2026-12-28T01:44:00.000Z"
+          "title": "Nuggets and Knicks Agreed to a Trade After Jamal Murray Pick - Athlon Sports",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQN2c1ODBOTElNdDB5WC1EcS12RjZ6bGlOVjNXcTVsREJXYWhkOWk3UVdSN2hQRGl1cmxseG1QMjg4SGx6RHNWZmp3ZVlyVU83XzE4RGZ6SEd4YWdOb1pza3BtWVhDT2RiWlRqdlBSRkFDX1N3NXptOWQyeUtVWnlFemtucjdkSVNoWWRuMzNTR2ZlTzZ4SndJZTFmeF9mQkU?oc=5",
+          "at": "2026-12-28T04:15:00.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Jamal Murray press conference",
+        "Jamal Murray trade",
+        "Jamal Murray locker room"
       ]
     }
   ]
