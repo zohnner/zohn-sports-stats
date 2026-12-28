@@ -4828,3 +4828,15 @@ Tests: `tests/gameKit.test.js`.
 **When the file may be shown.** Only while no unfinished game has kicked off, because until then no result can have changed. A TBD game counts as possibly started 36 hours before its placeholder date (Week 18 plays some on Saturday), and a file more than eight days old is not trusted while games remain. The page then checks ESPN behind the drawn answer and redraws only if something moved.
 
 **Otherwise.** The page waits for live results as before, but asks ESPN only for weeks with an open game. If ESPN can't be reached the file shows under the existing "live results aren't loading" notice, where a first visit used to get an error page.
+
+## D-273 — ESPN proxies get a 200 ms head start, not a veto (2026-12-27)
+
+**Why.** ESPN still refuses Cloudflare (D-176), and the refusal is slow: 0.3 to 1.1 s measured on 2026-12-27 across `/api/{nfl,ncaaf,ncaab,wnba,nba,news}`. `_espnFetch` waited for it before asking ESPN from the browser, so every first visit to an ESPN-backed page paid that before any score could arrive. The breaker only helps from the second request on.
+
+**What.** If the proxy hasn't answered in 200 ms, the browser asks ESPN too and the first good answer wins. If ESPN fails from the browser, the proxy's answer still counts. A losing ESPN request is aborted; a losing proxy request runs on, so its refusal still trips the 10-minute breaker.
+
+**Only for** endpoints whose fallback is one ESPN request returning the same JSON (scoreboard, summary, standings, news). Leaders, athletes, player search and `/teams` are rebuilt from bigger or multiple requests, so they still wait for the proxy.
+
+**Cost.** If ESPN lifts the block, a proxy answer slower than 200 ms sends a second request. The contract monitor has no sessionStorage, so it keeps the old one-after-the-other order and still reports `proxyBlocked`.
+
+**Measured** (local, Playoff Path with a game kicked off, median of 7): with a 1.1 s refusal, scoreboards arrived 0.67 s after the first request, down from 1.66 s; with 0.45 s (median of 6), 0.55 s, down from 0.91 s.

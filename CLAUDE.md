@@ -39,7 +39,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 |---|---|
 | `DESIGN.md` | House style constitution (D-040). Visual review checks against it |
 | `index.html` | Static shell: script load order, 3-row header, nav fallback markup, CSP `<meta>` |
-| `js/config.js` | Shared utilities. `_escHtml`; `freshnessHtml(ts)` + `fetchedAt`/`noteFetched` (D-189/D-192: every new fetch wrapper must call `noteFetched`); `_matchupTeamColors` for any two-team chart; **`_espnFetch` (D-176) for every ESPN proxy call** (browser fallback while ESPN blocks Cloudflare, proxy breaker). Tests: `tests/teamColors`, `nflPlayerFallback`, `espnProxyBreaker` |
+| `js/config.js` | Shared utilities. `_escHtml`; `freshnessHtml(ts)` + `fetchedAt`/`noteFetched` (D-189/D-192: every new fetch wrapper must call `noteFetched`); `_matchupTeamColors` for any two-team chart; **`_espnFetch` (D-176) for every ESPN proxy call** (browser fallback while ESPN blocks Cloudflare, proxy breaker, 200 ms proxy head start D-273). Tests: `tests/teamColors`, `nflPlayerFallback`, `espnProxyBreaker` |
 | `js/api.js` | `AppState`; legacy BDL/NBA.com layer kept only for Arcade's "Who Am I?" |
 | `js/navigation.js` | `navigateTo`, `navigateWithTransition`, `renderCurrentView`, `switchSport`, `_goSport`, `_applySportUI`, `_loadFromHash`, `_viewPath`; nav tables `SPORTS_META`/`SPORTS`/`SUB_NAV_TABS`/`MENU_TABS`/`BOTTOM_NAV_TABS` |
 | `js/app.js` | Bootstrap, ticker, `loadHome()` (home hero, Today tabs, My Teams, Stories zone), sport landings `_renderSportLanding` |
