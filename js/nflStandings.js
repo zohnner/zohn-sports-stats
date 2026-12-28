@@ -72,6 +72,7 @@ async function fetchNFLStandings(season) {
                     confRec: dv(_nstdStat(s, 'vsConf', 'conferenceRecord')),
                     streak: dv(_nstdStat(s, 'streak')),
                     espnSeed: Math.round(num(_nstdStat(s, 'playoffSeed', 'rank'))),
+                    clincher: dv(_nstdStat(s, 'clincher')),
                 });
             }
         }
@@ -224,6 +225,7 @@ function displayNFLStandings(rows, season) {
         </div>
         <div class="nstd-controls">
           <div class="nstd-seg-group">${seg('div', 'Division')}${seg('conf', 'Playoff Seeding')}</div>
+          ${season === _nstdSeasonDefault() ? `<button class="sl-section-link" type="button" onclick="navigateTo('nfl-playoff-path')">What does your team need? →</button>` : ''}
         </div>
         ${_nstdBracket(confs, confOrder, season, _nstd.postBySeason[season])}
         ${body}

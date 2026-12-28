@@ -24,7 +24,7 @@ const SPORTS = new Set(['mlb', 'nfl', 'ncaaf', 'ncaab', 'wnba', 'nba']);
 // Each value is the __SS_ROUTE that page's own template sets on success.
 const SINGLE_VIEW = {
     'mlb/leaders': 'mlb-leaders', 'mlb/standings': 'mlb-standings',
-    'nfl/leaders': 'nfl-leaders', 'nfl/standings': 'nfl-standings', 'nfl/pickem': 'nfl-pickem',
+    'nfl/leaders': 'nfl-leaders', 'nfl/standings': 'nfl-standings', 'nfl/pickem': 'nfl-pickem', 'nfl/playoff-path': 'nfl-playoff-path',
     'ncaaf/standings': 'ncaaf-standings', 'ncaaf/rankings': 'ncaaf-rankings', 'ncaaf/playoff': 'ncaaf-playoff', 'ncaaf/leaders': 'ncaaf-leaders',
     'ncaab/standings': 'ncaab-standings', 'ncaab/leaders': 'ncaab-leaders',
     'wnba/standings': 'wnba-standings', 'wnba/leaders': 'wnba-leaders',
@@ -32,6 +32,7 @@ const SINGLE_VIEW = {
 };
 const ENTITY = [
     [/^nfl\/team\/([a-z]{2,4})$/i,          m => 'nfl-team-' + m[1].toUpperCase()],
+    [/^nfl\/playoff-path\/([a-z]{2,3})$/i,  m => 'nfl-playoff-path-' + m[1].toUpperCase()],
     [/^nfl\/game\/(\d+)$/,                  m => 'nfl-game-' + m[1]],
     [/^nfl\/player\/([a-z0-9]+)$/i,         m => 'nfl-player-' + m[1]],
     [/^ncaaf\/(team|player|game)\/(\d+)$/,  m => `ncaaf-${m[1]}-${m[2]}`],

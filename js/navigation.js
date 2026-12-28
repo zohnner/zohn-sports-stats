@@ -619,6 +619,7 @@ const _NAV_META = {
     'nfl-teams':     { label: 'NFL Teams' },
     'nfl-games':     { label: 'NFL Scores' },
     'nfl-standings': { label: 'NFL Standings' },
+    'nfl-playoff-path': { label: 'NFL Playoff Path' },
     'nfl-highlight-card': { label: 'Highlight Card' },
     'nfl-sos':       { label: 'Draft HQ · Schedule' },
     'nfl-pickem':    { label: "Pick'em Confidence Helper" },
@@ -938,6 +939,11 @@ function _renderNFLView(view) {
         showNFLTeamDetail(view.slice('nfl-team-'.length));
         return;
     }
+    if (view.startsWith('nfl-playoff-path')) {
+        if (viewCount) viewCount.textContent = 'NFL Playoff Path';
+        if (typeof loadNFLPlayoffPath === 'function') loadNFLPlayoffPath(view);
+        return;
+    }
     if (view.startsWith('nfl-game-')) {
         if (viewCount) viewCount.textContent = 'NFL Game';
         const m = _NFL_GAME_VIEW_RE.exec(view);
@@ -1209,6 +1215,11 @@ function _loadFromHash() {
             // The edge route names the game; a tab in the hash (#nfl-game-X-box) wins.
             const _h = _NFL_GAME_VIEW_RE.exec(location.hash.slice(1));
             navigateTo(_h && _h[1] === _m[1] ? _h[0] : _r); return;
+        } else if (/^nfl-playoff-path(-[A-Za-z]{2,3})?$/.test(_r)) {
+            // No push: the page writes its own path URL (_ppSyncUrl).
+            AppState.currentSport = 'nfl';
+            if (typeof _applySportUI === 'function') _applySportUI('nfl');
+            navigateTo(_r, false); return;
         } else if (/^nfl-player-([A-Za-z0-9]+)$/.test(_r)) {
             AppState.currentSport = 'nfl';
             if (typeof _applySportUI === 'function') _applySportUI('nfl');
@@ -1354,7 +1365,7 @@ function _loadFromHash() {
         }
 
         const mlbViews = ['mlb-home', 'mlb-players', 'mlb-leaders', 'mlb-teams', 'mlb-games', 'mlb-standings', 'mlb-builder', 'mlb-prep', 'mlb-compare', 'mlb-highlight-card'];
-        const nflViews = ['nfl-home', 'nfl-players', 'nfl-rankings', 'nfl-draftkit', 'nfl-sos', 'nfl-leaders', 'nfl-powerrankings', 'nfl-trending', 'nfl-injuries', 'nfl-waivers', 'nfl-pickem', 'nfl-leagues', 'nfl-teams', 'nfl-games', 'nfl-standings', 'nfl-mock', 'nfl-mydrafts', 'nfl-myleague', 'nfl-compare', 'nfl-highlight-card'];
+        const nflViews = ['nfl-home', 'nfl-players', 'nfl-rankings', 'nfl-draftkit', 'nfl-sos', 'nfl-leaders', 'nfl-powerrankings', 'nfl-trending', 'nfl-injuries', 'nfl-waivers', 'nfl-pickem', 'nfl-leagues', 'nfl-teams', 'nfl-games', 'nfl-standings', 'nfl-playoff-path', 'nfl-mock', 'nfl-mydrafts', 'nfl-myleague', 'nfl-compare', 'nfl-highlight-card'];
         const nhlViews = ['nhl-players', 'nhl-leaders', 'nhl-teams', 'nhl-games', 'nhl-standings'];
         const ncaafViews = ['ncaaf-home', 'ncaaf-scores', 'ncaaf-standings', 'ncaaf-teams', 'ncaaf-rankings', 'ncaaf-playoff', 'ncaaf-leaders', 'ncaaf-powerrankings'];
         const ncaabViews = ['ncaab-home', 'ncaab-scores', 'ncaab-standings', 'ncaab-teams', 'ncaab-rankings', 'ncaab-leaders', 'ncaab-powerrankings'];
@@ -1375,7 +1386,7 @@ function _loadFromHash() {
             AppState.currentSport = 'mlb';
             _applySportUI('mlb');
             navigateTo(hash, false);
-        } else if (nflViews.includes(hash)) {
+        } else if (nflViews.includes(hash) || /^nfl-playoff-path-[a-z]{2,3}$/i.test(hash)) {
             AppState.currentSport = 'nfl';
             _applySportUI('nfl');
             navigateTo(hash, false);
@@ -1453,7 +1464,7 @@ const SUB_NAV_TABS = {
         { v: 'nfl-teams', l: 'Teams' },
         { v: 'nfl-standings', l: 'Standings' },
         { l: 'Analytics', cols: [
-            { items: [{ v: 'nfl-powerrankings', l: 'Power Rankings' }, { v: 'nfl-compare', l: 'Compare' }, { v: 'nfl-highlight-card', l: 'Highlight Card' }] },
+            { items: [{ v: 'nfl-playoff-path', l: 'Playoff Path' }, { v: 'nfl-powerrankings', l: 'Power Rankings' }, { v: 'nfl-compare', l: 'Compare' }, { v: 'nfl-highlight-card', l: 'Highlight Card' }] },
         ] },
         // Grouped into Draft Prep / In-Season (D-103) — mirrors what MENU_TABS.nfl's
         // mobile grouping already did; the desktop dropdown was the one place this
@@ -1624,6 +1635,7 @@ const MENU_TABS = {
         { group:'Stats & Leaders' },
         { v:'nfl-leaders', l:'Stats', i:'leaders' },
         { v:'nfl-teams', l:'Teams', i:'teams' }, { v:'nfl-standings', l:'Standings', i:'standings' },
+        { v:'nfl-playoff-path', l:'Playoff Path', i:'standings' },
         { v:'nfl-games', l:'Scores', i:'scores' }, { v:'nfl-compare', l:'Compare', i:'compare' },
         { v:'nfl-powerrankings', l:'Power Rankings', i:'leaders' }, { href:'/nfl/stories', l:'Stories', i:'extra' }, { v:'news', l:'News', i:'extra' },
         { group:'Draft Prep' },
@@ -2078,6 +2090,7 @@ const _PAGE_META = {
     'arcade':        { title: 'SportStrata — Arcade',         desc: 'Baseball trivia and mini-games powered by real MLB data.' },
     'news':          { title: 'SportStrata — News',           desc: 'Latest NFL, MLB, and NCAAF headlines, injuries, and storylines.' },
     'nfl-sos':       { title: 'SportStrata — NFL Strength of Schedule', desc: 'Fantasy strength of schedule by position, weighted for the fantasy playoffs.' },
+    'nfl-playoff-path': { title: 'What Does Your Team Need to Make the Playoffs? NFL Playoff Scenarios | SportStrata', desc: 'NFL playoff scenarios for all 32 teams: what your team must do, the help it needs, and who to root for this week.' },
     'nfl-pickem':    { title: "SportStrata — NFL Pick'em Confidence Helper", desc: "Rank each week's NFL games by confidence, blending DraftKings' line with ESPN's own model." },
     'nfl-leagues':   { title: "SportStrata — NFL Pick'em Leagues", desc: "Private NFL pick'em leagues with frozen spreads, kickoff locks, confidence points and graded standings." },
     'nfl-highlight-card': { title: 'SportStrata — NFL Highlight Card Studio', desc: 'Build an animated, shareable highlight card for any player from a recent NFL game.' },
@@ -2132,6 +2145,7 @@ function _viewPath(view) {
     let m = /^(mlb|nfl|ncaaf|ncaab|wnba|nba)-home$/.exec(v);
     if (m) return `/${m[1]}`;
     if (_PATH_SINGLE_VIEWS.has(v)) return '/' + v.replace('-', '/');
+    if ((m = /^nfl-playoff-path(?:-([A-Z]{2,3}))?$/i.exec(v))) return `/nfl/playoff-path${m[1] ? `/${m[1].toLowerCase()}` : ''}`;
     if ((m = /^nfl-team-([A-Z0-9]{2,4})$/i.exec(v))) return `/nfl/team/${m[1].toLowerCase()}`;
     if ((m = _NFL_GAME_VIEW_RE.exec(v))) return `/nfl/game/${m[1]}`;
     if ((m = /^nfl-player-([a-z0-9]+)$/i.exec(v))) return `/nfl/player/${m[1]}`;

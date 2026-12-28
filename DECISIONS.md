@@ -4802,3 +4802,17 @@ Tests: `tests/gameKit.test.js`.
 **Not in this change.** The break card, situation flash, big-play toasts and Catch Me Up are still NFL-only, and no college field is researched. Neutral sites usually paint each team in one end zone, but not every bowl does.
 
 **Tests.** `tests/fieldViewer.test.js` (college vs NFL hash positions, two-team neutral end zones, NFL neutral unchanged), `tests/ncaafField.test.js` (college hashes, one mount per game, neutral profile and venue label, hex-only end zone fills, old field removed, `venueIndoor`).
+
+---
+
+## D-268 — NFL Playoff Path: what each team needs to make the playoffs (2026-12-27)
+
+**Why.** Every December fans search "what do the Chiefs need to make the playoffs". Standings show seeds, not the answer.
+
+**What.** `/nfl/playoff-path/{abbr}` for all 32 teams: a verdict, a checklist, who to root for, and the field if the season ended today. Path URLs, not `?team=`, because the site's canonicals drop the query string (D-180), so a parameter could never be indexed; `?team=kc` redirects. The edge page is static (names, headings, links) and prints no record or scenario, since ESPN refuses Cloudflare (D-176) and a cached scenario would be wrong within hours. The browser does the math.
+
+**How a path is found.** Contenders are the conference teams whose range of final records overlaps this team's. Every win/loss combination of their games and the team's own (up to 2^17) is seeded with the full NFL procedure. Other games can matter only through strength of victory or schedule, so they stay open as a range; a tie that range, or a points step, could swing counts as unsettled, never as a way in. Clinched, eliminated and "win and in" are then searched again with drawn games. Above 17 open games the page gives a verdict only and says why.
+
+**Tiebreakers.** All steps through net points, from the league's published procedure. Net touchdowns and the coin toss have no data source here and are treated as unsettled. Checked against the wild card games actually played in 2002-2025: 48 of 48 conference brackets match, hosts included.
+
+**Not in this change.** The tap-a-winner simulator, a share image and the full "every way in" list. It does not use the Playoff Odds model (D-267, PR #447), whose tiebreakers stop at conference record on purpose for speed.
