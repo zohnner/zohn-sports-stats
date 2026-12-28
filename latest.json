@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T06:01:02.298Z",
+  "ranAt": "2026-12-28T06:21:09.049Z",
   "dryRun": false,
-  "itemCount": 600,
+  "itemCount": 562,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -151,8 +151,8 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
@@ -163,8 +163,8 @@
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
@@ -175,89 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-28",
-      "firedAt": "2026-12-28T06:01:02.298Z",
+      "id": "jerry-jones|injury|2026-12-28",
+      "firedAt": "2026-12-28T06:21:09.049Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
+        "name": "Jerry Jones",
+        "kind": "owner",
         "sport": "nfl",
         "team": "DAL",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Cowboys' Shavon Revel Jr. (ankle) carted off, ruled out of SNF vs. Jaguars",
+      "headline": "Cowboys WR CeeDee Lamb in concussion protocol after leaving loss to Jaguars early",
       "sourceFamilies": [
-        "espn",
+        "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T05:31:08.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-28T05:53:38.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
-        {
-          "family": "espn",
-          "title": "Cowboys' Shavon Revel Jr. (ankle) carted off, ruled out of SNF vs. Jaguars",
-          "url": "https://www.espn.com/nfl/story/_/id/50897235/cowboys-shavon-revel-jr-injures-ankle-ruled-vs-jaguars",
-          "at": "2026-12-28T05:31:08.000Z"
-        },
         {
           "family": "yahoo",
           "title": "Cowboys WR CeeDee Lamb in concussion protocol after leaving loss to Jaguars early",
           "url": "https://sports.yahoo.com/nfl/breaking-news/article/cowboys-wr-ceedee-lamb-in-concussion-protocol-after-leaving-loss-to-jaguars-early-055338167.html",
           "at": "2026-12-28T05:53:38.000Z"
-        }
-      ],
-      "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
-      ]
-    },
-    {
-      "id": "jacksonville-jaguars|injury|2026-12-28",
-      "firedAt": "2026-12-28T06:01:02.298Z",
-      "update": false,
-      "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "JAX",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Cowboys' Shavon Revel Jr. (ankle) carted off, ruled out of SNF vs. Jaguars",
-      "sourceFamilies": [
-        "espn",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T05:31:08.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "espn",
-          "title": "Cowboys' Shavon Revel Jr. (ankle) carted off, ruled out of SNF vs. Jaguars",
-          "url": "https://www.espn.com/nfl/story/_/id/50897235/cowboys-shavon-revel-jr-injures-ankle-ruled-vs-jaguars",
-          "at": "2026-12-28T05:31:08.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Cowboys WR CeeDee Lamb in concussion protocol after leaving loss to Jaguars early",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/cowboys-wr-ceedee-lamb-in-concussion-protocol-after-leaving-loss-to-jaguars-early-055338167.html",
+          "title": "Cowboys WR CeeDee Lamb in concussion protocol after leaving loss to Jaguars",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/cowboys-wr-ceedee-lamb-in-concussion-protocol-after-leaving-loss-to-jaguars-060924623.html",
           "at": "2026-12-28T05:53:38.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Cowboys’ Jerry Jones Shares CeeDee Lamb Injury Update After Leaving Jaguars Game - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNSlpPQUw3WklLLUE5YkNvWDBKa3JZVEs3QWpId0dJT2tkcEJxaUttTnloX1lTc2w1UDY3MzBOM2pWSkpwQXVCNFJieGVpYzFaUkk4RFpxb0hwNlpSTk1GcE9vamR2LWtlSEFxbEFNbEdsTXVBVGZhN1U4dFl2T05SREZnckVqd1c2Q1Z5T0xjbEJzcHliWnhrUG9BQkctVk5oTHd6WVpjMUtGci1SUlRxbFlnUXdkLWNmVnFobnlxdC1KazJUbUFmdV9tcjFRZHlhTjlJ?oc=5",
+          "at": "2026-12-28T06:09:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Cowboys’ Jerry Jones Makes Definitive Statement on Dak Prescott Trade - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPREpiTWNqdGk1c2pDSkZpRFRBemtIN3ZGVFRLWmtURnJ1NTdYNE5SOUZlTm9Qa1BMS3VGTFk3VUVwNkNXdEl4RzRfN2xhZlloMFd3M1BnaE9VOFVvQmxvVFMzVlJtRmlfRWdRMUNIQmk1SW5NUkFHbWdDdEE1TjVqSzVrc3NocHVpUHdhUHYwWUUxTXRveVhGbWpEN0xzNXdGdjNpTjl5SUJEclNTT1RfUmFSUQ?oc=5",
+          "at": "2026-12-28T06:11:22.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
+        "Jerry Jones press conference",
+        "Jerry Jones injury",
+        "Jerry Jones locker room"
       ]
     }
   ]
