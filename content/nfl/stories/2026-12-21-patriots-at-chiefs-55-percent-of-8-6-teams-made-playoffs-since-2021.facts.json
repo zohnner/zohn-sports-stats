@@ -1,0 +1,232 @@
+{
+ "facts": [
+  {
+   "key": "ne_record_w",
+   "value": 7,
+   "label": "NE record before the game, wins (7-6); also NE wins vs AFC (7-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_record_l",
+   "value": 6,
+   "label": "NE record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_road_w",
+   "value": 3,
+   "label": "NE road record before the game, wins (3-4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_road_l",
+   "value": 4,
+   "label": "NE road record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_vsconf_l",
+   "value": 1,
+   "label": "NE record vs AFC before the game, losses (7-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_vs_nfc_w",
+   "value": 0,
+   "label": "derived: NE wins vs NFC (overall 7-6 minus AFC 7-1 = 0-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_vs_nfc_l",
+   "value": 5,
+   "label": "derived: NE losses vs NFC (overall 7-6 minus AFC 7-1 = 0-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_seed",
+   "value": 8,
+   "label": "NE AFC playoff seed before the game (8th)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "cle_seed",
+   "value": 7,
+   "label": "CLE AFC playoff seed, the last playoff spot (7th of 7 per conference)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "cle_record_w",
+   "value": 8,
+   "label": "CLE record, wins (8-6); also the 8 in an 8-6 record and 8-6 teams",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "cle_record_l",
+   "value": 6,
+   "label": "CLE record, losses (8-6)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026"
+  },
+  {
+   "key": "kc_record_w",
+   "value": 9,
+   "label": "KC record before the game, wins (9-4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "kc_record_l",
+   "value": 4,
+   "label": "KC record before the game, losses (9-4)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "kc_home_w",
+   "value": 5,
+   "label": "KC home record before the game, wins (5-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "kc_home_l",
+   "value": 0,
+   "label": "KC home record before the game, losses (5-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_totalPointsPerGame",
+   "value": 22.4,
+   "label": "NE points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_totalPointsPerGameAllowed",
+   "value": 22.0,
+   "label": "NE points allowed per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "kc_totalPointsPerGame",
+   "value": 24.5,
+   "label": "KC points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "kc_totalPointsPerGameAllowed",
+   "value": 16.6,
+   "label": "KC points allowed per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "ne_espn_projection",
+   "value": 14.4,
+   "label": "NE win chance, ESPN Matchup Predictor (percent)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "kc_espn_projection",
+   "value": 85.5,
+   "label": "KC win chance, ESPN Matchup Predictor (percent)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "since_season",
+   "value": 2021,
+   "label": "first season of the 17-game schedule; the base-rate span is the 2021 to 2025 seasons",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "last_season",
+   "value": 2025,
+   "label": "last completed season in the base-rate span",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "span_seasons",
+   "value": 5,
+   "label": "derived: seasons in the span, 2021 to 2025",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_8_6",
+   "value": 20,
+   "label": "derived: team-seasons 8-6 after their first 14 regular-season games, 2021-2025 (nflverse games.csv, game_type REG, in schedule order)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_8_6_playoffs",
+   "value": 11,
+   "label": "derived: of the 8-6 team-seasons, those that played a postseason game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pct_8_6_playoffs",
+   "value": 55,
+   "label": "derived: 11 of 20 = 55%",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_7_7",
+   "value": 24,
+   "label": "derived: team-seasons 7-7 after their first 14 regular-season games, 2021-2025",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_7_7_playoffs",
+   "value": 7,
+   "label": "derived: of the 7-7 team-seasons, those that played a postseason game; also the 7 playoff teams per conference",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pct_7_7_playoffs",
+   "value": 29,
+   "label": "derived: 7 of 24 = 29.2%, rounded",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_7_6",
+   "value": 23,
+   "label": "derived: team-seasons 7-6 after their first 13 regular-season games, 2021-2025",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_7_6_playoffs",
+   "value": 12,
+   "label": "derived: of the 7-6 team-seasons, those that played a postseason game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_9_4",
+   "value": 16,
+   "label": "derived: team-seasons 9-4 after their first 13 regular-season games, 2021-2025; all 16 played a postseason game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "games_left_after",
+   "value": 3,
+   "label": "derived: regular-season games NE has left after tonight (17 minus 14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "season_games",
+   "value": 17,
+   "label": "regular-season games per team since the 2021 season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "games_14",
+   "value": 14,
+   "label": "games NE will have played after tonight",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "games_13",
+   "value": 13,
+   "label": "games NE and KC have played before tonight",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873139"
+  },
+  {
+   "key": "teams_8_6_plus_7_7",
+   "value": 44,
+   "label": "derived: 20 team-seasons at 8-6 plus 24 at 7-7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}

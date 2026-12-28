@@ -1,0 +1,280 @@
+{
+ "facts": [
+  {
+   "key": "w",
+   "value": 12,
+   "label": "Texas wins (12-0) through 2026-12-16; also games/box scores counted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "l",
+   "value": 0,
+   "label": "Texas losses (12-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "rank",
+   "value": 2,
+   "label": "Texas AP rank (No. 2) on the 2026-12-16 scoreboard",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&groups=50"
+  },
+  {
+   "key": "tex",
+   "value": 88,
+   "label": "Texas points vs Memphis, 2026-12-16",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "mem",
+   "value": 76,
+   "label": "Memphis points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "mem_w",
+   "value": 7,
+   "label": "Memphis wins (7-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&groups=50"
+  },
+  {
+   "key": "mem_l",
+   "value": 5,
+   "label": "Memphis losses (7-5); also 5-point margin vs Miami (85-80) and the 5-or-fewer threshold",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261216&groups=50"
+  },
+  {
+   "key": "prior",
+   "value": 24,
+   "label": "derived: seasons of ESPN Texas schedules checked before this one (season=2003..2026)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2003"
+  },
+  {
+   "key": "best",
+   "value": 17,
+   "label": "derived: Texas opening win streak, 2009-10 season (season=2010), longest 2002-03 through 2025-26",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2010"
+  },
+  {
+   "key": "next",
+   "value": 11,
+   "label": "derived: Texas opening win streak, 2007-08 season (season=2008), second longest",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2008"
+  },
+  {
+   "key": "s06",
+   "value": 8,
+   "label": "derived: Texas opening win streak, 2005-06 season (season=2006); also 8 double-digit wins this season; also Vokietaitis 8 field goals",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2006"
+  },
+  {
+   "key": "s15",
+   "value": 7,
+   "label": "derived: Texas opening win streak, 2014-15 season (season=2015); also 7 wins by 2009-10 team after 17-0",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2015"
+  },
+  {
+   "key": "last_w",
+   "value": 18,
+   "label": "Texas 2025-26 regular-season schedule record wins (18-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "last_l",
+   "value": 14,
+   "label": "Texas 2025-26 losses (18-14); also Vokietaitis FG attempts (8-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "v_pts",
+   "value": 27,
+   "label": "Matas Vokietaitis points vs Memphis",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_reb",
+   "value": 13,
+   "label": "Vokietaitis rebounds vs Memphis",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_fgm",
+   "value": 8,
+   "label": "Vokietaitis field goals made (8-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_fga",
+   "value": 14,
+   "label": "Vokietaitis field goal attempts (8-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_ftm",
+   "value": 11,
+   "label": "Vokietaitis free throws made (11-15)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_fta",
+   "value": 15,
+   "label": "Vokietaitis free throw attempts (11-15)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_ppg",
+   "value": 19.3,
+   "label": "derived: Vokietaitis points per game, 232 in 12 games, from the 12 ESPN box scores (events 401906863-401906873, 401921718)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_rpg",
+   "value": 9.5,
+   "label": "derived: Vokietaitis rebounds per game, 12 box scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_tot",
+   "value": 232,
+   "label": "derived: Vokietaitis points, 12 box scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "v_share",
+   "value": 21.8,
+   "label": "derived: Vokietaitis share of Texas points, 232 of 1,065",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "team_pts",
+   "value": 1065,
+   "label": "derived: Texas points in 12 games, sum of box scores",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "four",
+   "value": 4,
+   "label": "Texas players other than Vokietaitis averaging 10+ (Johnson 14.0, Punch 11.4, Spears 10.8, Freeman 10.6)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "lo",
+   "value": 10.6,
+   "label": "derived: Elyjah Freeman points per game (127 in 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "hi",
+   "value": 14,
+   "label": "derived: Isaiah Johnson points per game (168 in 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906873"
+  },
+  {
+   "key": "dd",
+   "value": 10,
+   "label": "double-digit margin threshold (10 points)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "close",
+   "value": 3,
+   "label": "wins by 5 or fewer: Baylor 75-72, Saint Mary s 76-73, Miami 85-80 (all neutral site)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "bay_t",
+   "value": 75,
+   "label": "Texas points vs Baylor (neutral), 2026-11-15",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906866"
+  },
+  {
+   "key": "bay",
+   "value": 72,
+   "label": "Baylor points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906866"
+  },
+  {
+   "key": "smc_t",
+   "value": 76,
+   "label": "Texas points vs Saint Mary s (neutral), 2026-11-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921718"
+  },
+  {
+   "key": "smc",
+   "value": 73,
+   "label": "Saint Mary s points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921718"
+  },
+  {
+   "key": "mia_t",
+   "value": 85,
+   "label": "Texas points vs No. 16 Miami (neutral), 2026-12-12",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906872"
+  },
+  {
+   "key": "mia",
+   "value": 80,
+   "label": "Miami points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906872"
+  },
+  {
+   "key": "mia_rk",
+   "value": 16,
+   "label": "Miami rank at game time (No. 16)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "lou_t",
+   "value": 77,
+   "label": "Texas points at Louisville, 2026-12-01",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "lou",
+   "value": 64,
+   "label": "Louisville points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906870"
+  },
+  {
+   "key": "rest_l",
+   "value": 9,
+   "label": "derived: 2009-10 Texas losses after its 17-0 start, regular-season schedule (24-9 final, before NCAA tournament)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2010"
+  },
+  {
+   "key": "yr0910",
+   "value": 2009,
+   "label": "2009-10 season (season=2010)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2010"
+  },
+  {
+   "key": "yr0203",
+   "value": 2002,
+   "label": "2002-03 season (season=2003)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2003"
+  },
+  {
+   "key": "gtwn_t",
+   "value": 92,
+   "label": "Texas points vs Georgetown (neutral), 2026-11-26",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906869"
+  },
+  {
+   "key": "gtwn",
+   "value": 83,
+   "label": "Georgetown points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401906869"
+  },
+  {
+   "key": "home_dd",
+   "value": 7,
+   "label": "derived: double-digit wins at home (CHST, GWEB, GRAM, SUU, USI, JKST, MEM)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "away",
+   "value": 5,
+   "label": "derived: games away from Austin (BAY, GTWN, SMC, MIA neutral; at LOU), 5-0",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/251/schedule?seasontype=2&season=2027"
+  }
+ ]
+}

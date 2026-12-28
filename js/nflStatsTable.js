@@ -123,10 +123,13 @@ const NFLStatsTable = (() => {
     // Ranked only among qualified players with MIN_GP+ games, so a 1-for-1
     // backup never paints as the league's best completion rate. Before Week 5
     // nobody has MIN_GP, so the floor drops to the most games anyone qualified has played.
-    function percentiles(rows, cols, poolIds) {
+    function shadePool(rows, poolIds) {
         const qual = rows.filter(r => poolIds.has(r.id));
         const floor = Math.min(MIN_GP, Math.max(0, ...qual.map(r => r.v[GP_KEY] || 0)));
-        const pool = qual.filter(r => (r.v[GP_KEY] || 0) >= floor);
+        return qual.filter(r => (r.v[GP_KEY] || 0) >= floor);
+    }
+    function percentiles(rows, cols, poolIds) {
+        const pool = shadePool(rows, poolIds);
         const out = {};
         for (const col of cols) {
             if (col.noShade) continue;
@@ -145,9 +148,10 @@ const NFLStatsTable = (() => {
     }
     const tier = p => (p == null ? '' : p >= 0.9 ? 'hi2' : p >= 0.75 ? 'hi1' : p <= 0.1 ? 'lo2' : p <= 0.25 ? 'lo1' : '');
 
+    // Same pool as the shading, so a four-game backup can't top the rating card.
     function leaders(rows, catId, poolIds) {
         const cat = category(catId);
-        const pool = rows.filter(r => poolIds.has(r.id));
+        const pool = shadePool(rows, poolIds);
         return cat.lead.map(k => {
             const col = cat.cols.find(x => x.k === k);
             const top = col ? sortRows(pool.filter(r => r.v[k] != null), k, defaultDir(col)).slice(0, 3) : [];

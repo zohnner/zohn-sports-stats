@@ -1,0 +1,25 @@
+{
+  "story": "nfl/2026-12-21-vikings-10-4-three-starting-qbs-1-of-7-since-1999",
+  "team": "MIN",
+  "teamName": "Minnesota Vikings",
+  "caption": "The Minnesota Vikings are 10-4 with 3 starting quarterbacks, after a 27-24 loss to the Detroit Lions. Since 1999, only 7 of 182 teams that won 10 of their first 14 games used that many.",
+  "hashtags": ["#MinnesotaVikings", "#DetroitLions", "#KirkCousins", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Minnesota keeps winning with a *quarterback carousel*." },
+    { "type": "stat", "kicker": "Vikings, 3 starting QBs", "value": "10-4", "label": "1 of 7 teams since 1999" },
+    {
+      "type": "winprob",
+      "event": "401873138",
+      "away": "DET",
+      "home": "MIN",
+      "final": "27-24",
+      "title": "How Sunday night swung",
+      "moments": [
+        { "play": "4018731382349", "when": "Q3 10:54", "team": "DET", "from": 54, "to": 71, "label": "Gibbs 57-yd TD run" },
+        { "play": "4018731382858", "when": "Q3 2:16", "team": "MIN", "from": 40, "to": 49, "label": "Jefferson TD ties it" },
+        { "play": "4018731383087", "when": "Q4 14:08", "team": "DET", "from": 55, "to": 78, "label": "Reed 32-yd interception TD" },
+        { "play": "4018731384095", "when": "Q4 0:39", "team": "DET", "from": 92, "to": 100, "label": "Cisco interception ends it" }
+      ]
+    }
+  ]
+}

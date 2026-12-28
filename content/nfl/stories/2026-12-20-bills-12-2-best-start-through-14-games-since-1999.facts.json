@@ -1,0 +1,226 @@
+{
+ "facts": [
+  {
+   "key": "buf_score",
+   "value": 34,
+   "label": "BUF final score vs CHI",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_score",
+   "value": 28,
+   "label": "CHI final score at BUF",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_w",
+   "value": 12,
+   "label": "BUF record after the game, wins (12-2)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_l",
+   "value": 2,
+   "label": "BUF record after the game, losses (12-2); also the 2nd quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "games_played",
+   "value": 14,
+   "label": "BUF games played after this one (12-2); also CHI first-quarter lead 14-0",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "prior_best_w",
+   "value": 11,
+   "label": "derived: most BUF wins through 14 regular-season games in any season 1999-2025 (11-3 in the 2020, 2022 and 2024 seasons)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "prior_best_l",
+   "value": 3,
+   "label": "derived: losses in that best prior 14-game record (11-3); also the number of seasons it happened (2020, 2022, 2024); also the 3rd quarter; also BUF games left on the 17-game schedule after 14",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "data_start",
+   "value": 1999,
+   "label": "first season in the nflverse schedule file",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_12_wins",
+   "value": 44,
+   "label": "derived: team-seasons since 1999 with at least 12 wins in their first 14 regular-season games (includes BUF and SF in 2026)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf_w",
+   "value": 13,
+   "label": "SF record through 14 games, wins (13-1)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf_l",
+   "value": 1,
+   "label": "SF record through 14 games, losses (13-1); also the 1st quarter; also the clock minute of Moore TD (Q3 1:13)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "buf_run",
+   "value": 24,
+   "label": "derived: BUF points scored between CHI going up 14-0 (Q1 4:42) and CHI next score (Q4 7:58), from scoringPlays: 6+3+8+7",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "moore_td_yds",
+   "value": 4,
+   "label": "DJ Moore touchdown catch, yards (Q3 1:13); also Allen touchdown passes in the game; also the 4th quarter; also the clock minutes at the Coleman TD (Q4 4:48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "lead_after_2pt",
+   "value": 17,
+   "label": "BUF score after the Moore TD and Allen 2-point run (17-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731262849_from",
+   "value": 44,
+   "label": "BUF win probability before the play (Q3 1:13)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731262849_to",
+   "value": 62,
+   "label": "BUF win probability after: J.Allen pass short left to D.Moore for 4 yards, TOUCHDOWN, plus Allen 2-point run",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731262849_clock_sec",
+   "value": 13,
+   "label": "game clock seconds at the play (Q3 1:13)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "shakir_td_yds",
+   "value": 36,
+   "label": "Khalil Shakir touchdown catch, yards (Q4 11:22)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263258_from",
+   "value": 79,
+   "label": "BUF win probability before the play (Q4 11:22)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263258_to",
+   "value": 91,
+   "label": "BUF win probability after: J.Allen pass to K.Shakir for 36 yards, TOUCHDOWN",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "swift_td_yds",
+   "value": 2,
+   "label": "DAndre Swift touchdown run, yards (Q4 7:58); also the 2-point conversion",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "chi_after_swift",
+   "value": 21,
+   "label": "CHI score after the Swift TD (24-21); also 31-21 after the Coleman TD",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "cook_run_yds",
+   "value": 48,
+   "label": "James Cook run, yards (Q4 7:42); also the clock seconds at the Coleman TD (Q4 4:48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263686_from",
+   "value": 72,
+   "label": "BUF win probability before the play (Q4 7:42)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263686_to",
+   "value": 85,
+   "label": "BUF win probability after: J.Cook run for 48 yards",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "coleman_td_yds",
+   "value": 10,
+   "label": "Keon Coleman touchdown catch, yards (Q4 4:48)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "buf_after_coleman",
+   "value": 31,
+   "label": "BUF score after the Coleman TD (31-21)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263779_from",
+   "value": 86,
+   "label": "BUF win probability before the play (Q4 4:48)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263779_to",
+   "value": 97,
+   "label": "BUF win probability after: J.Allen pass to K.Coleman for 10 yards, TOUCHDOWN",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "bass_fg_yds",
+   "value": 45,
+   "label": "Tyler Bass field goal, yards (Q4 0:23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "bass_fg_sec",
+   "value": 23,
+   "label": "seconds left at the Bass field goal (Q4 0:23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "williams_pass_yds",
+   "value": 391,
+   "label": "Caleb Williams passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "williams_int",
+   "value": 0,
+   "label": "Caleb Williams interceptions; also CHI points in the 2nd and 3rd quarters",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263258_clock_min",
+   "value": 11,
+   "label": "game clock minutes at the play (Q4 11:22)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263258_clock_sec",
+   "value": 22,
+   "label": "game clock seconds at the play (Q4 11:22)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263686_clock_min",
+   "value": 7,
+   "label": "game clock minutes at the play (Q4 7:42)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  },
+  {
+   "key": "wp_4018731263686_clock_sec",
+   "value": 42,
+   "label": "game clock seconds at the play (Q4 7:42)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873126"
+  }
+ ]
+}

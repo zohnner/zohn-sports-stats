@@ -1,0 +1,166 @@
+{
+ "facts": [
+  {
+   "key": "byu_pts",
+   "value": 31,
+   "label": "BYU final score vs Indiana, CFP first round, 2026-12-18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "iu_pts",
+   "value": 21,
+   "label": "Indiana final score at BYU; also Miami points in the 2025-season title game vs Indiana (27-21)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "byu_rank",
+   "value": 8,
+   "label": "BYU rank shown for the game (No. 8)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "iu_rank",
+   "value": 9,
+   "label": "Indiana rank shown for the game (No. 9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "format",
+   "value": 12,
+   "label": "Teams in the College Football Playoff field since the 2024 season (the first 12-team playoff: Ohio State's 2024 postseason opens with a 'College Football Playoff First Round' game)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/194/schedule?season=2024&seasontype=3"
+  },
+  {
+   "key": "champ_wins",
+   "value": 0,
+   "label": "derived: playoff wins by the defending national champion in the 12-team era (Michigan 2024: not in the field; Ohio State 2025: lost; Indiana 2026: lost)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/194/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "champ_losses",
+   "value": 2,
+   "label": "derived: playoff losses by the defending national champion in the 12-team era (Ohio State 2025 quarterfinal, Indiana 2026 first round)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2026&seasontype=3"
+  },
+  {
+   "key": "osu_qf_miami",
+   "value": 24,
+   "label": "Miami points vs Ohio State, CFP quarterfinal at the Cotton Bowl, 2025 season (24-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/194/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "osu_qf_osu",
+   "value": 14,
+   "label": "Ohio State points vs Miami, CFP quarterfinal, 2025 season (24-14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/194/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "osu_title",
+   "value": 34,
+   "label": "Ohio State points in the 2024-season national championship vs Notre Dame (34-23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/194/schedule?season=2024&seasontype=3"
+  },
+  {
+   "key": "nd_title",
+   "value": 23,
+   "label": "Notre Dame points in the 2024-season national championship (34-23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/194/schedule?season=2024&seasontype=3"
+  },
+  {
+   "key": "iu_title",
+   "value": 27,
+   "label": "Indiana points in the 2025-season national championship vs Miami (27-21)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2025&seasontype=3"
+  },
+  {
+   "key": "iu_2025_wins",
+   "value": 16,
+   "label": "derived: Indiana 2025 record 16-0, 13 regular-season and Big Ten title wins plus 3 playoff wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2025&seasontype=2"
+  },
+  {
+   "key": "iu_2026_wins",
+   "value": 11,
+   "label": "Indiana 2026 record after the game: 11 wins (11-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2026&seasontype=2"
+  },
+  {
+   "key": "iu_2026_losses",
+   "value": 3,
+   "label": "Indiana 2026 losses after the game (11-3): Ohio State, Washington, BYU; also Bachmeier touchdown passes (3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2026&seasontype=3"
+  },
+  {
+   "key": "bach_cmp",
+   "value": 15,
+   "label": "Bear Bachmeier completions (15 of 20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "bach_att",
+   "value": 20,
+   "label": "Bachmeier pass attempts (15 of 20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "bach_yds",
+   "value": 169,
+   "label": "Bachmeier passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "bach_int",
+   "value": 1,
+   "label": "Bachmeier interceptions; also BYU turnovers (1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "bach_car",
+   "value": 21,
+   "label": "Bachmeier carries",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "bach_rush",
+   "value": 73,
+   "label": "Bachmeier rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "iu_to",
+   "value": 2,
+   "label": "Indiana turnovers, both Josh Hoover interceptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "byu_rush_att",
+   "value": 45,
+   "label": "BYU rushing attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "byu_3d",
+   "value": 9,
+   "label": "BYU third-down conversions (9 of 14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "byu_3da",
+   "value": 14,
+   "label": "BYU third-down attempts (9 of 14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874295"
+  },
+  {
+   "key": "format_old",
+   "value": 4,
+   "label": "Teams in the playoff field through the 2023 season (Michigan's 2023 postseason: CFP Semifinal, then CFP National Championship vs Washington, 34-13)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/130/schedule?season=2023&seasontype=3"
+  },
+  {
+   "key": "seasons_12",
+   "value": 3,
+   "label": "derived: 12-team playoff seasons so far, 2024, 2025 and 2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/teams/84/schedule?season=2026&seasontype=3"
+  }
+ ]
+}

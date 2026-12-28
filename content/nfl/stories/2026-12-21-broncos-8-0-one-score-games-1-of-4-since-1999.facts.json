@@ -1,0 +1,202 @@
+{
+ "facts": [
+  {
+   "key": "den_score",
+   "value": 31,
+   "label": "DEN final score at LV (31-30)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873137"
+  },
+  {
+   "key": "lv_score",
+   "value": 30,
+   "label": "LV final score vs DEN (31-30)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873137"
+  },
+  {
+   "key": "den_w",
+   "value": 11,
+   "label": "DEN wins after the game (11-3); also the minimum wins in the 11-win comparison",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873137"
+  },
+  {
+   "key": "den_l",
+   "value": 3,
+   "label": "DEN losses (11-3); also 3 quarters; also DEN record outside one-score games (3-3); also LV 4th-quarter points; also the earlier unbeaten teams",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873137"
+  },
+  {
+   "key": "games",
+   "value": 14,
+   "label": "games played, the window for every historical comparison",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "one_score_w",
+   "value": 8,
+   "label": "derived: DEN wins by 8 points or fewer in 2026 (Weeks 2, 3, 5, 6, 8, 9, 14, 15); also the one-score cutoff in points; also the 2009 IND record (8-0)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "one_score_l",
+   "value": 0,
+   "label": "derived: DEN losses by 8 points or fewer in 2026; also the Rams game margin after 3 quarters (16-16)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_8_onescore",
+   "value": 16,
+   "label": "derived: team-seasons 1999-2026 with at least 8 wins by 8 or fewer points in the first 14 regular-season games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_unbeaten_onescore",
+   "value": 4,
+   "label": "derived: of those 16, teams with 0 one-score losses (2009 IND 8-0, 2022 MIN 10-0, 2024 KC 10-0, 2026 DEN 8-0); also the other 11-win teams with a margin of 38 or less (1999 TEN, 2004 ATL, 2019 SEA, 2022 MIN)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_kc_10",
+   "value": 10,
+   "label": "one-score wins for the 2022 MIN and 2024 KC teams (10-0); also 2025 DEN one-score wins (10-2)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2009",
+   "value": 2009,
+   "label": "season of the Indianapolis Colts team in the count",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2022",
+   "value": 2022,
+   "label": "season of the Minnesota Vikings team in the count",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2024",
+   "value": 2024,
+   "label": "season of the Kansas City Chiefs team in the count",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2025",
+   "value": 2025,
+   "label": "previous DEN season (10-2 in one-score games through 14)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "den25_l",
+   "value": 2,
+   "label": "derived: 2025 DEN one-score losses through 14 games (10-2)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "data_start",
+   "value": 1999,
+   "label": "first season in the nflverse schedule file",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "m_jax",
+   "value": -7,
+   "label": "derived: DEN margin after 3 quarters vs JAX, Week 2 (6-13); also vs LAC, Week 5 (10-17)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "m_sea",
+   "value": 11,
+   "label": "derived: DEN margin after 3 quarters vs SEA, Week 6 (14-3)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "m_kc",
+   "value": -11,
+   "label": "derived: DEN margin after 3 quarters vs KC, Week 8 (13-24)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "m_car",
+   "value": -1,
+   "label": "derived: DEN margin after 3 quarters at CAR, Week 9 (13-14)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "m_nyj",
+   "value": -5,
+   "label": "derived: DEN margin after 3 quarters at NYJ, Week 14 (10-15)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "m_lv",
+   "value": -3,
+   "label": "derived: DEN margin after 3 quarters at LV, Week 15 (24-27)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "behind_after3",
+   "value": 6,
+   "label": "derived: DEN one-score wins in which it trailed after 3 quarters (JAX, LAC, KC, CAR, NYJ, LV)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "tied_or_behind",
+   "value": 7,
+   "label": "derived: DEN one-score wins in which it trailed or was tied after 3 quarters (adds LA, 16-16); also DEN 4th-quarter points at LV",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "led_once",
+   "value": 1,
+   "label": "derived: DEN one-score wins in which it led after 3 quarters (SEA)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "q4_for",
+   "value": 93,
+   "label": "derived: DEN 4th-quarter points in its 8 one-score wins (final minus score after 3 quarters)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "q4_against",
+   "value": 38,
+   "label": "derived: opponents 4th-quarter points in DEN's 8 one-score wins; also DEN season point margin (337-299)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "kc_after3_opp",
+   "value": 24,
+   "label": "KC score after 3 quarters at DEN, Week 8 (24-13); also KC final (28-24)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "kc_after3_den",
+   "value": 13,
+   "label": "DEN score after 3 quarters vs KC, Week 8 (24-13)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "kc_q4",
+   "value": 15,
+   "label": "derived: DEN 4th-quarter points vs KC, Week 8",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "den_kc_final",
+   "value": 28,
+   "label": "DEN final vs KC, Week 8 (28-24)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lv_after3",
+   "value": 27,
+   "label": "LV score after 3 quarters vs DEN, Week 15 (27-24)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/pbp/play_by_play_2026.csv.gz"
+  },
+  {
+   "key": "teams_11w",
+   "value": 106,
+   "label": "derived: team-seasons 1999-2026 with at least 11 wins in their first 14 regular-season games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}

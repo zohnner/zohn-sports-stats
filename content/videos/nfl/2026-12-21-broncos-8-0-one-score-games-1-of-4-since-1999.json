@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-21-broncos-8-0-one-score-games-1-of-4-since-1999",
+  "team": "DEN",
+  "teamName": "Denver Broncos",
+  "caption": "The Denver Broncos beat the Las Vegas Raiders 31-30 and are 8-0 in one-score games through 14. Since 1999, only 4 teams got that far without a one-score loss. They trailed or were tied after 3 quarters in 7 of the 8.",
+  "hashtags": ["#DenverBroncos", "#LasVegasRaiders", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Denver has not lost a *close game* all season." },
+    { "type": "stat", "kicker": "Broncos, one-score games", "value": "8-0", "label": "1 of 4 teams since 1999" },
+    { "type": "text", "text": "They trailed or were tied after 3 quarters in 7 of the 8." },
+    { "type": "bars", "title": "4th-quarter points in those 8 wins", "rows": [{ "label": "Broncos", "value": 93, "hi": true }, { "label": "Opponents", "value": 38 }] },
+    { "type": "text", "text": "In every other game, Denver is *3-3*." }
+  ]
+}

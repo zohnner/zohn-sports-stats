@@ -1,0 +1,244 @@
+{
+ "facts": [
+  {
+   "key": "curry_game_pts",
+   "value": 32,
+   "label": "Stephen Curry points vs LA Clippers, 2026-12-23",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "curry_game_fgm",
+   "value": 8,
+   "label": "Curry field goals made (8-22)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "curry_game_fga",
+   "value": 22,
+   "label": "Curry field goal attempts (8-22)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "curry_game_3pm",
+   "value": 5,
+   "label": "Curry threes made (5-17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "curry_game_3pa",
+   "value": 17,
+   "label": "Curry three attempts (5-17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "curry_game_reb",
+   "value": 10,
+   "label": "Curry rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "lac_pts",
+   "value": 114,
+   "label": "LA Clippers final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "gs_pts",
+   "value": 109,
+   "label": "Golden State Warriors final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "gs_wins_losses",
+   "value": 15,
+   "label": "Warriors record after the game, 15-15 (wins and losses both 15)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "milestone",
+   "value": 27000,
+   "label": "Career points milestone Curry reached (AP: 15th player in NBA history with 27,000 career points)",
+   "source": "https://www.espn.com/nba/recap?gameId=401910186"
+  },
+  {
+   "key": "milestone_rank",
+   "value": 15,
+   "label": "Curry is the 15th player in NBA history with 27,000 career points (AP game story)",
+   "source": "https://www.espn.com/nba/recap?gameId=401910186"
+  },
+  {
+   "key": "curry_needed",
+   "value": 10,
+   "label": "Points Curry needed entering the game (AP); also 27,000 minus his ESPN career total of 26,990",
+   "source": "https://www.espn.com/nba/recap?gameId=401910186"
+  },
+  {
+   "key": "curry_pts_before",
+   "value": 26990,
+   "label": "Curry ESPN career regular-season points before 2026-12-23 (totals fetched 2026-12-24 07:30 UTC, not yet including Wednesday)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "curry_3pm_before",
+   "value": 4325,
+   "label": "Curry ESPN career threes made before 2026-12-23",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "curry_pts_after",
+   "value": 27022,
+   "label": "derived: Curry career points after 2026-12-23 = 26,990 + 32",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "curry_3pm_after",
+   "value": 4330,
+   "label": "derived: Curry career threes after 2026-12-23 = 4,325 + 5",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "curry_pts_from_3",
+   "value": 12990,
+   "label": "derived: Curry career points from threes = 4,330 x 3",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "curry_share",
+   "value": 48.1,
+   "label": "derived: share of Curry career points from threes = 12,990 / 27,022 = 48.07%",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "harden_pts",
+   "value": 29897,
+   "label": "derived: James Harden career points through 2026-12-23 = ESPN total 29,871 + 26 on 2026-12-23",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3992/stats?seasontype=2"
+  },
+  {
+   "key": "harden_3pm",
+   "value": 3475,
+   "label": "derived: Harden career threes through 2026-12-23 = ESPN total 3,470 + 5 on 2026-12-23 (box: https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910174)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3992/stats?seasontype=2"
+  },
+  {
+   "key": "harden_share",
+   "value": 34.9,
+   "label": "derived: Harden share of career points from threes = 3,475 x 3 / 29,897 = 34.87%",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3992/stats?seasontype=2"
+  },
+  {
+   "key": "three_gap",
+   "value": 855,
+   "label": "derived: Curry career threes minus Harden career threes = 4,330 - 3,475",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3992/stats?seasontype=2"
+  },
+  {
+   "key": "durant_share",
+   "value": 21.9,
+   "label": "derived: Kevin Durant share from threes = (2,423 + 3) x 3 / (33,219 + 26) = 21.89% (2026-12-23 box: https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910179)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3202/stats?seasontype=2"
+  },
+  {
+   "key": "nowitzki_share",
+   "value": 18.8,
+   "label": "derived: Dirk Nowitzki share from threes = 1,982 x 3 / 31,560 = 18.84%",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/609/stats?seasontype=2"
+  },
+  {
+   "key": "anthony_share",
+   "value": 18.4,
+   "label": "derived: Carmelo Anthony share from threes = 1,731 x 3 / 28,289 = 18.36%",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1975/stats?seasontype=2"
+  },
+  {
+   "key": "james_share",
+   "value": 18.3,
+   "label": "derived: LeBron James share from threes = 2,678 x 3 / 43,850 = 18.32% (no game 2026-12-23)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/stats?seasontype=2"
+  },
+  {
+   "key": "westbrook_share",
+   "value": 16.5,
+   "label": "derived: Russell Westbrook share from threes = 1,495 x 3 / 27,176 = 16.50%",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3468/stats?seasontype=2"
+  },
+  {
+   "key": "bryant_share",
+   "value": 16.3,
+   "label": "derived: Kobe Bryant share from threes = 1,827 x 3 / 33,643 = 16.29%",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/110/stats?seasontype=2"
+  },
+  {
+   "key": "jordan_share",
+   "value": 5.4,
+   "label": "derived: Michael Jordan share from threes = 581 x 3 / 32,292 = 5.40%",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1035/stats?seasontype=2"
+  },
+  {
+   "key": "oneal_share",
+   "value": 0,
+   "label": "derived: Shaquille ONeal share from threes = 1 x 3 / 28,596 = 0.01%, shown as 0",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/614/stats?seasontype=2"
+  },
+  {
+   "key": "oneal_3pm",
+   "value": 1,
+   "label": "Shaquille ONeal career threes made",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/614/stats?seasontype=2"
+  },
+  {
+   "key": "covered_others",
+   "value": 9,
+   "label": "count: other 27,000-point scorers with ESPN career totals (James, Durant, Harden, Westbrook, Bryant, Nowitzki, ONeal, Anthony, Jordan)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/{1966,3202,3992,3468,110,609,614,1975,1035}/stats?seasontype=2"
+  },
+  {
+   "key": "others",
+   "value": 14,
+   "label": "derived: other players in the 27,000-point club = 15 - 1",
+   "source": "https://www.espn.com/nba/recap?gameId=401910186"
+  },
+  {
+   "key": "uncovered",
+   "value": 5,
+   "label": "derived: 14 others minus the 9 ESPN career totals cover",
+   "source": "https://www.espn.com/nba/recap?gameId=401910186"
+  },
+  {
+   "key": "harden_pts_from_3",
+   "value": 10425,
+   "label": "derived: Harden points from threes = 3,475 x 3",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3992/stats?seasontype=2"
+  },
+  {
+   "key": "curry_pts_not_3",
+   "value": 14032,
+   "label": "derived: Curry career points not from threes = 27,022 - 12,990",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "curry_games",
+   "value": 1086,
+   "label": "derived: Curry career regular-season games = ESPN 1,085 + 2026-12-23",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2"
+  },
+  {
+   "key": "harden_games",
+   "value": 1250,
+   "label": "derived: Harden career regular-season games = ESPN 1,249 + 2026-12-23",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3992/stats?seasontype=2"
+  },
+  {
+   "key": "curry_game_pts_from_3",
+   "value": 15,
+   "label": "derived: Curry points from threes vs LA Clippers = 5 x 3",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910186"
+  },
+  {
+   "key": "share_gap",
+   "value": 13.2,
+   "label": "derived: Curry share 48.1 minus Harden share 34.9",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3992/stats?seasontype=2"
+  }
+ ]
+}

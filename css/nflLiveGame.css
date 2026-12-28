@@ -220,73 +220,6 @@
 .fv-poss-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; animation: fvPossPulse 1.6s ease-in-out infinite; }
 .fv-poss-logo { width: 17px; height: 17px; object-fit: contain; flex-shrink: 0; }
 @keyframes fvPossPulse { 50% { opacity: 0.4; } }
-/* .fv-field is the OLD flat/div-based field (endzone+track+endzone flex
-   row) -- NFL moved off it to .fv-field3d below (D-148), but
-   js/ncaafLiveGame.js's _nclgFieldViewerHtml still emits this exact markup
-   and has NOT been ported yet, so this rule (and .fv-endzone/.fv-track/
-   .fv-centerlogo/.fv-scrimmage/.fv-redzone/.fv-firstdown/.fv-ball/
-   .fv-yardnums below) must stay working as-is -- do not repurpose or delete
-   them for NFL's sake. A rotateX/perspective tilt was tried and measured
-   here first: it DOES produce a genuine, measurable trapezoid on the box's
-   own edges (getBoundingClientRect confirmed the top ~7.7% narrower than the
-   bottom at 22deg, matching the math exactly, and again at an exaggerated
-   55deg), but the painted content inside -- the .fv-track mow-stripe
-   background-image, text, ball -- never gets the same perspective-correct
-   warp, only vector box/border edges do; the mismatch only got worse at the
-   bigger angle, never resolved. That's WHY NFL's rebuild draws everything as
-   real projected SVG geometry instead of trusting a CSS transform to warp
-   painted content -- see .fv-field3d's own comment. This rule stays flat
-   until NCAAF's copy gets the same treatment. */
-.fv-field { position: relative; height: 100px; border-radius: var(--radius); overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border-default); display: flex; box-shadow: var(--shadow-md); }
-/* Stadium light: soft overhead glow + top/bottom vignette, layered above every
-   child (endzones, turf, ball, arrow -- z-index:3 beats the ball's 2) so the
-   whole field reads as lit from above rather than flat-printed. Pure CSS,
-   pointer-events:none so it never intercepts anything underneath. */
-.fv-field::after { content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 3; background: none; }
-/* Logo + abbreviation, upright (not rotated) -- a recognizable team mark
-   reads faster than a single vertical letter string, and this is what lets
-   a viewer tell the two ends (and therefore which is the home team's end)
-   apart at a glance. */
-.fv-endzone { width: 34px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-0-5); font-family: var(--font-sans); font-weight: 800; letter-spacing: 0.5px; color: rgba(255,255,255,0.9); background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.1) 0 6px, transparent 6px 12px); }
-.fv-endzone-logo { width: 20px; height: 20px; object-fit: contain; filter: drop-shadow(0 1px 2px rgba(0,0,0,0.5)); }
-.fv-endzone-abbr { font-size: var(--text-2xs); text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
-/* Home team's mark painted at midfield, like real stadium turf -- a white
-   silhouette (not the logo's own colors) so it reads against any team's
-   color scheme, low-opacity so it never competes with the ball/lines above it. */
-/* Sized off the field's HEIGHT (fixed at 100px / 76px mobile via .fv-field),
-   not width -- .fv-track is flex:1 and can run 1000px+ wide on a real desktop
-   viewport, so a width-relative size scaled with it far past the field's own
-   height and got clipped into an oversized, blurry blob by .fv-field's
-   overflow:hidden. height:62% of a 100px field is ~62px, comfortably inside
-   the track regardless of how wide the viewport is; width:auto + aspect-ratio
-   keeps it square without depending on track width at all. */
-.fv-centerlogo { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); height: 62%; width: auto; aspect-ratio: 1; opacity: 0.16; pointer-events: none; z-index: 0; }
-.fv-centerlogo img { width: 100%; height: 100%; object-fit: contain; filter: brightness(0) invert(1); }
-/* Line of scrimmage -- broadcast blue, paired with the first-down yellow
-   below. Sits at the same spot as the ball marker; z-index keeps it under
-   the ball so the ball still reads as sitting on the line, not floating. */
-.fv-scrimmage { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--color-scrimmage); box-shadow: 0 0 6px var(--color-scrimmage-glow); z-index: 1; }
-/* Mow stripes every 5 yards (twice the 10-yard yard-line spacing below) --
-   the alternating-band convention every broadcast field graphic uses so the
-   turf reads as textured grass, not a flat green rectangle. */
-.fv-track { position: relative; flex: 1; background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.35) 0, rgba(255,255,255,0.35) 1.5px, transparent 1.5px, transparent 10%), repeating-linear-gradient(90deg, #1f6f37 0%, #1f6f37 5%, #184f26 5%, #184f26 10%); }
-.fv-track::before, .fv-track::after { content: ''; position: absolute; left: 0; right: 0; height: 1px; background: repeating-linear-gradient(90deg, transparent 0, transparent 4.5%, rgba(255,255,255,0.5) 4.5%, rgba(255,255,255,0.5) 5%); }
-.fv-track::before { top: 28%; }
-.fv-track::after { top: 72%; }
-/* Diagonal hazard stripe reuses the exact pattern .fv-endzone already
-   established (45deg, 0.1-ish opacity) so "red zone" and "end zone" read as
-   the same visual language -- danger/scoring territory -- instead of a new
-   texture invented just for this one band. */
-/* D-1xx (2026-09-09): live-verified against a synthetic-but-real red zone
-   situation that the shared --color-loss-subtle token (8% opacity, tuned for
-   a badge background sitting on a flat surface) read as essentially blank
-   turf once laid over the field's own busy mow-stripe texture -- a real
-   glanceability failure for a marker whose whole job is "notice this at a
-   glance." Uses its own stronger, locally-scoped opacities rather than
-   bumping the shared token, which other loss-tinted UI (badges, etc.) still
-   needs at its original subtlety. */
-.fv-redzone { position: absolute; top: 0; bottom: 0; background-color: rgba(229,72,77,0.16); background-image: repeating-linear-gradient(45deg, rgba(229,72,77,0.24) 0 6px, transparent 6px 12px); border-left: 1px dashed rgba(229,72,77,0.55); border-right: 1px dashed rgba(229,72,77,0.55); }
-.fv-firstdown { position: absolute; top: 0; bottom: 0; width: 3px; background: var(--color-first-down); box-shadow: 0 0 6px var(--color-first-down-glow); z-index: 1; }
 .fv-arrow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .fv-arrow-path { fill: none; stroke-width: 2.4; vector-effect: non-scaling-stroke; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,0.45)); }
 .fv-arrow--run .fv-arrow-path, .fv-arrow--run .fv-arrow-head { stroke: var(--text-primary); fill: var(--text-primary); }
@@ -318,13 +251,6 @@
 .fv-fd-earned line { animation: fvFdEarned 900ms ease-out; }
 @keyframes fvFdEarned { 0% { stroke-width: 3.5; filter: drop-shadow(0 0 0 var(--color-first-down-glow)); } 30% { stroke-width: 7; filter: drop-shadow(0 0 10px var(--color-first-down-glow)); } 100% { stroke-width: 3.5; filter: drop-shadow(0 0 0 transparent); } }
 @media (prefers-reduced-motion: reduce) { .fv-arrow--entering, .fv-poss-dot, .fv-to-dot--used, .fv-down4-line, .fv-fd-earned line { animation: none; } }
-/* Ball is an inline SVG (not a flat div) so it can carry a real sheen
-   gradient + seam/lace detail instead of a solid tinted ellipse -- the same
-   "reads as a real object, not a colored blob" bar the field/endzones/arrows
-   already clear. Fixed pixel size (not stretched with the track's own
-   preserveAspectRatio:none), positioned the same way the old div was. */
-.fv-ball { position: absolute; top: 50%; width: 22px; height: 13.75px; transform: translate(-50%,-50%); z-index: 2; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5)); }
-.fv-yardnums { display: flex; justify-content: space-between; padding: 0 var(--space-8); margin-top: var(--space-2); font-family: var(--font-mono); font-size: var(--text-2xs); color: var(--text-subtle); font-weight: 600; }
 .fv-legend { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-2); gap: var(--space-2); flex-wrap: wrap; }
 .fv-timeouts { display: flex; align-items: center; gap: var(--space-1); }
 .fv-to-label { font-size: var(--text-2xs); font-weight: 700; color: var(--text-subtle); text-transform: uppercase; letter-spacing: var(--tracking-label); }
@@ -336,20 +262,19 @@
 .fv-key { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-2xs); color: var(--text-muted); font-weight: 700; }
 .fv-key span { display: inline-flex; align-items: center; gap: var(--space-1); }
 .fv-key i { width: 8px; height: 8px; border-radius: var(--radius); display: inline-block; }
-@media (max-width: 640px) { .fv-field { height: 76px; } .fv-endzone { width: 26px; } .fv-endzone-logo { width: 15px; height: 15px; } .fv-endzone-abbr { font-size: var(--text-2xs); } .fv-yardnums { padding: 0 var(--space-6); } }
 /* NFL's real perspective field (D-148) -- everything drawn inside
    .fv-field3d-svg is genuine projected geometry computed in JS
    (_nlgFieldViewerHtml, js/nflLiveGame.js), not a texture the browser is
    asked to warp, so the convergence toward the far edge is a fact about the
-   coordinates rather than a hope about 3D-transform rendering (see the long
-   comment on .fv-field above for why that approach didn't work). Taller than
-   the old flat field on purpose -- a single tilted plane needs real vertical
+   coordinates rather than a hope about 3D-transform rendering (a CSS
+   rotateX tilt warps box edges but never the painted turf inside them, so it
+   was dropped). Taller than the old flat field on purpose -- a single tilted plane needs real vertical
    room to read as depth at all; a slim ~90px bar never had that. Uses
    --shadow-md (theme-aware) rather than a hardcoded dark-only shadow. */
 .fv-field3d { position: relative; height: 240px; border-radius: var(--radius); overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border-default); box-shadow: var(--shadow-md); }
 .fv-field3d-svg { display: block; width: 100%; height: 100%; }
-/* Stadium light: same overhead-glow/vignette treatment the old flat .fv-field
-   had (see its own ::after above) -- never ported when the field was rebuilt
+/* Stadium light: same overhead-glow/vignette treatment the old flat field
+   had -- never ported when the field was rebuilt
    as an SVG (D-148), so the new field read as flat-printed
    despite everything else about it looking more real. Painted as this
    element's OWN ::after so it sits above the svg AND the endzone/midfield

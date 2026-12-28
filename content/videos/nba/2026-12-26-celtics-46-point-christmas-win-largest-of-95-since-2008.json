@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-26-celtics-46-point-christmas-win-largest-of-95-since-2008",
+  "team": "BOS",
+  "teamName": "Boston Celtics",
+  "caption": "The Boston Celtics beat the Miami Heat 131-85 on Christmas, a 46-point margin. No Christmas Day game since 2008 was decided by more.",
+  "hashtags": ["#BostonCeltics", "#MiamiHeat", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "No Christmas game in the modern slate was *this* lopsided." },
+    { "type": "stat", "kicker": "Celtics 131, Heat 85", "value": "46", "label": "point margin" },
+    { "type": "bars", "title": "Largest Christmas Day margins since 2008", "rows": [
+      { "label": "Celtics over Heat", "value": 46, "hi": true },
+      { "label": "Bucks over Warriors", "value": 39 },
+      { "label": "Suns over Clippers", "value": 31 },
+      { "label": "Thunder over Knicks", "value": 29 }
+    ] },
+    { "type": "text", "text": "The 90 Christmas games before it were decided by *10.9* points on average." },
+    { "type": "text", "text": "Boston won *all 4* quarters and led by as many as 50." }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-21-texans-5-9-plus-28-second-best-margin-since-1999",
+  "team": "HOU",
+  "teamName": "Houston Texans",
+  "caption": "The Houston Texans are 5-9 but have outscored opponents by 28. Since 1999, only the 2008 Packers had a bigger margin with 5 or fewer wins through 14 games. Houston is 2-8 in one-score games.",
+  "hashtags": ["#HoustonTexans", "#JacksonvilleJaguars", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Houston has outscored its opponents and still has a *losing record*." },
+    { "type": "stat", "kicker": "Texans, through 14 games", "value": "+28", "label": "with a 5-9 record" },
+    { "type": "stat", "kicker": "Games decided by one score", "value": "2-8", "label": "most such losses in the NFL" },
+    { "type": "bars", "title": "Houston's 8 one-score losses, by margin", "rows": [{ "label": "Bills", "value": -5 }, { "label": "Colts", "value": -2 }, { "label": "Cowboys", "value": -4 }, { "label": "Giants", "value": -6 }, { "label": "Browns", "value": -3 }, { "label": "Steelers", "value": -3 }, { "label": "Commanders", "value": -3 }, { "label": "Jaguars", "value": -6, "hi": true }] },
+    { "type": "text", "text": "Since 1999, only the 2008 Packers had a bigger margin with 5 or fewer wins." }
+  ]
+}

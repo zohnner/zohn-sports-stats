@@ -1,6 +1,345 @@
 {
   "stories": [
     {
+      "slug": "2026-12-27-burrow-4-touchdowns-117-yards-fewest-of-704-since-1999",
+      "title": "Joe Burrow threw 4 TDs for 117 yards, the fewest of 704 such games since 1999",
+      "dek": "His 4 scoring throws covered 23 yards combined, and 3 of them finished drives that began right after an Indianapolis turnover.",
+      "date": "2026-12-27",
+      "season": 2026,
+      "week": 16,
+      "series": "First Since",
+      "teams": [
+        "CIN",
+        "IND"
+      ],
+      "players": [
+        "3915511"
+      ],
+      "hero_stat": "117 passing yards with 4 TDs, the fewest of 704 such games since 1999",
+      "url": "/nfl/stories/2026-12-27-burrow-4-touchdowns-117-yards-fewest-of-704-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-26-smith-njigba-1734-yards-only-hill-had-back-to-back-1700-since-1999",
+      "title": "Smith-Njigba has 1,734 yards; since 1999, only Tyreek Hill had 2 straight 1,700s",
+      "dek": "The other 10 receivers who finished a 1,700-yard season followed it with between 438 and 1,492 yards.",
+      "date": "2026-12-26",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "SEA",
+        "LAR"
+      ],
+      "players": [
+        "4430878"
+      ],
+      "hero_stat": "1,734 receiving yards through 15 games, after 1,793 last season",
+      "url": "/nfl/stories/2026-12-26-smith-njigba-1734-yards-only-hill-had-back-to-back-1700-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-26-vikings-10-4-with-278-points-2-of-182-ten-win-teams-scored-fewer",
+      "title": "The Vikings are 10-4 on 278 points; since 1999, 2 teams that good scored fewer",
+      "dek": "Minnesota has the 25th-ranked scoring offense of 32 and the 3rd-lowest point total of 182 teams with 10 or more wins through 14 games, and it hosts Washington on Saturday night.",
+      "date": "2026-12-26",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "MIN",
+        "WSH"
+      ],
+      "players": [
+        "3917315",
+        "14880"
+      ],
+      "hero_stat": "278 points through 14 games, 3rd-fewest of 182 teams with 10+ wins since 1999",
+      "url": "/nfl/stories/2026-12-26-vikings-10-4-with-278-points-2-of-182-ten-win-teams-scored-fewer",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-25-seahawks-plus-107-2-of-109-since-1999-missed-playoffs",
+      "title": "Seattle is +107 after 14 games; since 1999, 2 of 109 such teams missed playoffs",
+      "dek": "The Seahawks have the NFC's 2nd-best point margin and hold its last playoff spot at 9-5, a game ahead of the Rams, who visit on Christmas night.",
+      "date": "2026-12-25",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "SEA",
+        "LAR"
+      ],
+      "players": [],
+      "hero_stat": "+107 through 14 games; 2 of 109 teams that good since 1999 missed the playoffs",
+      "url": "/nfl/stories/2026-12-25-seahawks-plus-107-2-of-109-since-1999-missed-playoffs",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-25-texans-72-yard-final-drive-170-on-other-13",
+      "title": "Houston's final drive went 72 yards; its other 13 drives gained 170 combined",
+      "dek": "C.J. Stroud's 29-yard touchdown to Marvin Harrison Jr. with 46 seconds left beat Philadelphia 17-13 and handed the Eagles their 7th home loss, a franchise high since 1999.",
+      "date": "2026-12-25",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "HOU",
+        "PHI"
+      ],
+      "players": [
+        "4432577",
+        "4432708",
+        "4426434",
+        "4685201"
+      ],
+      "hero_stat": "72 yards on the last drive; 170 on the 13 before it, per ESPN's drive chart",
+      "url": "/nfl/stories/2026-12-25-texans-72-yard-final-drive-170-on-other-13",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-24-eagles-15-8-points-per-home-game-fewest-in-nfl",
+      "title": "The Eagles score 15.8 points a game at home, the NFL's fewest through Week 15",
+      "dek": "Philadelphia is 2-6 at home, matching the 2012 season for its most home losses since 1999, and hosts Houston on Thursday night.",
+      "date": "2026-12-24",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "PHI",
+        "HOU"
+      ],
+      "players": [
+        "4360698",
+        "4040715"
+      ],
+      "hero_stat": "15.8 points per home game, 32nd of 32; the franchise's lowest full season since 1999 was 20.1",
+      "url": "/nfl/stories/2026-12-24-eagles-15-8-points-per-home-game-fewest-in-nfl",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-23-49ers-13-1-12-teams-since-1999-1-won-super-bowl",
+      "title": "The 49ers are 13-1; of 12 teams since 1999 that good, 1 won the Super Bowl",
+      "dek": "Through 14 games, 8 of those 12 teams went on to reach the Super Bowl, and 7 of the 8 lost it.",
+      "date": "2026-12-23",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "SF"
+      ],
+      "players": [],
+      "hero_stat": "12 teams were 13-1 or better through 14 games from the 1999 season to the 2025 season; 1 won the Super Bowl",
+      "url": "/nfl/stories/2026-12-23-49ers-13-1-12-teams-since-1999-1-won-super-bowl",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-23-cowboys-408-scored-417-allowed-1-of-3-teams-since-1999",
+      "title": "The Cowboys are 1 of 3 teams since 1999 to score and allow 400 through 14 games",
+      "dek": "Dallas has lost 4 games in which it scored 30 or more, tied for the most through 14 games since 1999; from 1999 through 2025, teams that scored 30 won 87% of the time.",
+      "date": "2026-12-23",
+      "season": 2026,
+      "hook": "What went wrong, again, for the Cowboys' defense this season",
+      "hook_url": "https://www.espn.com/nfl/story/_/id/50859047/dallas-cowboys-defense-schottenheimer-parker-pettine",
+      "week": 15,
+      "teams": [
+        "DAL",
+        "LAR"
+      ],
+      "players": [],
+      "hero_stat": "408 scored, 417 allowed through 14 games; the only other teams past 400 both ways were the 2000 Rams and the 2025 Cowboys",
+      "url": "/nfl/stories/2026-12-23-cowboys-408-scored-417-allowed-1-of-3-teams-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-22-david-bailey-13-sacks-through-14-games-tied-rookie-high-since-1999",
+      "title": "David Bailey's 13 sacks through 14 Jets games tie the rookie high since 1999",
+      "dek": "Aldon Smith in 2011 is the only other rookie with 13 through his team's first 14 games, and no rookie since 1999 has finished a season above 14.5.",
+      "date": "2026-12-22",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "NYJ"
+      ],
+      "players": [
+        "4685248"
+      ],
+      "hero_stat": "13 sacks, tied with Aldon Smith (2011) for the most by a rookie through 14 team games since 1999",
+      "url": "/nfl/stories/2026-12-22-david-bailey-13-sacks-through-14-games-tied-rookie-high-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-22-mahomes-109-passing-yards-fewest-since-2019",
+      "title": "Patrick Mahomes threw for 109 yards, his fewest in a game since 2019",
+      "dek": "Only 1 of his 161 career games came in lower, and New England beat Kansas City 23-20 on a touchdown with 8 seconds left.",
+      "date": "2026-12-22",
+      "season": 2026,
+      "week": 15,
+      "series": "First Since",
+      "teams": [
+        "KC",
+        "NE"
+      ],
+      "players": [
+        "3139477",
+        "4240391",
+        "3046439",
+        "4427095",
+        "2991662",
+        "4569173"
+      ],
+      "hero_stat": "109 passing yards, Mahomes's 2nd-fewest in 161 career games",
+      "url": "/nfl/stories/2026-12-22-mahomes-109-passing-yards-fewest-since-2019",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-21-broncos-8-0-one-score-games-1-of-4-since-1999",
+      "title": "Denver is 8-0 in one-score games through 14, 1 of 4 teams since 1999 to do it",
+      "dek": "The Broncos trailed or were tied after 3 quarters in 7 of those 8 wins, and outscored those opponents 93-38 in the 4th quarter.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "DEN",
+        "LV"
+      ],
+      "players": [],
+      "hero_stat": "8-0 in games decided by 8 points or fewer; 3-3 in the rest",
+      "url": "/nfl/stories/2026-12-21-broncos-8-0-one-score-games-1-of-4-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-21-patriots-at-chiefs-55-percent-of-8-6-teams-made-playoffs-since-2021",
+      "title": "Patriots at KC: since 2021, 55% of 8-6 teams made the playoffs, 29% of 7-7 teams",
+      "dek": "The 7-6 Patriots are 8th in the AFC, one spot outside the field, and tonight's game decides whether they join the 8-6 group or the 7-7 one.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "NE",
+        "KC"
+      ],
+      "players": [],
+      "hero_stat": "11 of 20 teams at 8-6 made the playoffs since 2021; 7 of 24 at 7-7",
+      "url": "/nfl/stories/2026-12-21-patriots-at-chiefs-55-percent-of-8-6-teams-made-playoffs-since-2021",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-21-texans-5-9-plus-28-second-best-margin-since-1999",
+      "title": "The Texans are 5-9 but +28; only one 5-win team since 1999 had a bigger margin",
+      "dek": "Houston has lost 8 games by 8 points or fewer, the most in the NFL through Week 15, and won 3 others by 22 or more.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "HOU",
+        "JAX"
+      ],
+      "players": [],
+      "hero_stat": "+28 through 14 games; of 291 teams since 1999 with 5 or fewer wins, only the 2008 Packers (+32) were better",
+      "url": "/nfl/stories/2026-12-21-texans-5-9-plus-28-second-best-margin-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-21-vikings-10-4-three-starting-qbs-1-of-7-since-1999",
+      "title": "The Vikings are 10-4 with 3 starting QBs, 1 of 7 teams to do it since 1999",
+      "dek": "Kirk Cousins, their 3rd starter, is 4-2, and his 2 interceptions in the 4th quarter decided a 27-24 loss to Detroit.",
+      "date": "2026-12-21",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "MIN",
+        "DET"
+      ],
+      "players": [
+        "14880",
+        "4429795",
+        "4262921",
+        "3139387",
+        "4361939"
+      ],
+      "hero_stat": "7 of 182 teams since 1999 that won at least 10 of their first 14 games used 3 starting QBs",
+      "url": "/nfl/stories/2026-12-21-vikings-10-4-three-starting-qbs-1-of-7-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-20-bills-12-2-best-start-through-14-games-since-1999",
+      "title": "The Bills are 12-2 through 14 games, their best start in any season since 1999",
+      "dek": "Buffalo had peaked at 11-3 in 3 seasons with Josh Allen, and got to 12-2 by scoring 24 straight points after Chicago led 14-0.",
+      "date": "2026-12-20",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "BUF",
+        "CHI"
+      ],
+      "players": [
+        "3918298"
+      ],
+      "hero_stat": "12-2 through 14 games; no Buffalo team since 1999 had done better than 11-3",
+      "url": "/nfl/stories/2026-12-20-bills-12-2-best-start-through-14-games-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-19-bears-bills-11-2-earliest-meeting-of-11-win-teams-since-1999",
+      "title": "The 11-2 Bears visit the 11-2 Bills, the earliest 11-win meeting since 1999",
+      "dek": "Teams with at least 11 wins had met 16 times since 1999, all in Week 16 or later, and the home team won 13.",
+      "date": "2026-12-19",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "CHI",
+        "BUF"
+      ],
+      "players": [],
+      "hero_stat": "11-2 at 11-2: the 17th meeting of 11-win teams since 1999, and the first before Week 16",
+      "url": "/nfl/stories/2026-12-19-bears-bills-11-2-earliest-meeting-of-11-win-teams-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-18-chargers-lose-first-7-home-games-12th-team-since-1999",
+      "title": "The Chargers lost their first 7 home games, the 12th team since 1999 to do it",
+      "dek": "None of the 11 teams before them won more than 1 home game that season, and 6 of them won none.",
+      "date": "2026-12-18",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "LAC",
+        "SF"
+      ],
+      "players": [],
+      "hero_stat": "0-7 at home: the 12th team since 1999 to lose its first 7 true home games",
+      "url": "/nfl/stories/2026-12-18-chargers-lose-first-7-home-games-12th-team-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-18-jahmyr-gibbs-19-touchdowns-in-12-games-tied-4th-most-since-1999",
+      "title": "Jahmyr Gibbs has 19 touchdowns in 12 games, tied for 4th-most since 1999",
+      "dek": "Only LaDainian Tomlinson in 2006, Priest Holmes in 2002 and Shaun Alexander in 2005 scored more in their first 12 games.",
+      "date": "2026-12-18",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "DET"
+      ],
+      "players": [
+        "4429795"
+      ],
+      "hero_stat": "19 rushing and receiving touchdowns in 12 games, tied for 4th-most through 12 since 1999",
+      "url": "/nfl/stories/2026-12-18-jahmyr-gibbs-19-touchdowns-in-12-games-tied-4th-most-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-17-49ers-12-1-at-chargers-2-11-first-since-2004",
+      "title": "The 12-1 49ers visit the 2-11 Chargers, a pairing last seen in 2004",
+      "dek": "Since 1999, teams at least 10 games apart in the standings have met 20 times, and the better team won 15.",
+      "date": "2026-12-17",
+      "season": 2026,
+      "week": 15,
+      "teams": [
+        "SF",
+        "LAC"
+      ],
+      "players": [],
+      "hero_stat": "12-1 at 2-11: the 2nd such game since 1999, and the 21st between teams 10 or more games apart",
+      "url": "/nfl/stories/2026-12-17-49ers-12-1-at-chargers-2-11-first-since-2004",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-16-nfc-north-3-teams-10-wins-through-13-games-first-since-2002",
       "title": "The NFC North has 3 teams with 10 wins through 13 games, a first since 2002",
       "dek": "Chicago, Detroit and Minnesota have each beaten one of the others, and the 3 rematches that settle it are all still to play.",

@@ -1,0 +1,334 @@
+{
+ "facts": [
+  {
+   "key": "iowa_pts",
+   "value": 25,
+   "label": "Iowa final score at Tennessee, CFP first round, 2026-12-19 (25-24)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "tenn_pts",
+   "value": 24,
+   "label": "Tennessee final score vs Iowa (25-24); also Tennessee's lead after its 4th-quarter touchdown (24-19)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "iowa_seed",
+   "value": 11,
+   "label": "Iowa CFP seed 2026 (curatedRank shown for the CFP first-round game; ESPN shows the seed there)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261219&groups=80"
+  },
+  {
+   "key": "tenn_seed",
+   "value": 6,
+   "label": "Tennessee CFP seed 2026 (curatedRank for the CFP first-round game)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261219&groups=80"
+  },
+  {
+   "key": "seed12",
+   "value": 12,
+   "label": "Lowest seed in the 12-team CFP field (No. 12); also the number of first-round games in the 3 seasons of the format (4 a season)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261219&groups=80"
+  },
+  {
+   "key": "seasons",
+   "value": 3,
+   "label": "Seasons of the 12-team College Football Playoff: 2024, 2025, 2026 (first-round games on 2024-12-20/21, 2025-12-19/20, 2026-12-18/19)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20241221&groups=80"
+  },
+  {
+   "key": "low_games",
+   "value": 5,
+   "label": "derived: first-round games played by No. 11 and No. 12 seeds before Iowa (2024 Clemson 12, SMU 11; 2025 James Madison 12, Tulane 11; 2026 Boise State 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "low_wins",
+   "value": 0,
+   "label": "derived: wins by No. 11 or No. 12 seeds in those 5 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "avg_margin",
+   "value": 23.2,
+   "label": "derived: average losing margin of No. 11 and 12 seeds in those 5 games (14 + 28 + 17 + 31 + 26 = 116, / 5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "tex24",
+   "value": 38,
+   "label": "Texas points vs No. 12 Clemson, 2024 first round (38-24); also Penn State points vs No. 11 SMU (38-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20241221&groups=80"
+  },
+  {
+   "key": "clem24",
+   "value": 24,
+   "label": "Clemson points at Texas, 2024 first round",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20241221&groups=80"
+  },
+  {
+   "key": "smu24",
+   "value": 10,
+   "label": "SMU points at Penn State, 2024 first round; also Tulane points at Ole Miss, 2025 first round (41-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20241221&groups=80"
+  },
+  {
+   "key": "ore25",
+   "value": 51,
+   "label": "Oregon points vs No. 12 James Madison, 2025 first round (51-34)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "jmu25",
+   "value": 34,
+   "label": "James Madison points at Oregon, 2025 first round",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "miss25",
+   "value": 41,
+   "label": "Ole Miss points vs No. 11 Tulane, 2025 first round (41-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "tex26",
+   "value": 44,
+   "label": "Texas points vs No. 12 Boise State, 2026-12-19 (44-18)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261219&groups=80"
+  },
+  {
+   "key": "bois26",
+   "value": 18,
+   "label": "Boise State points at Texas, 2026-12-19",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261219&groups=80"
+  },
+  {
+   "key": "seed10",
+   "value": 10,
+   "label": "Lowest seed to win a CFP game before Iowa: No. 10 Miami, 10-3 at No. 7 Texas A&M in the 2025 first round",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "road_w",
+   "value": 3,
+   "label": "derived: road-team wins in CFP first-round games (2025 Alabama at Oklahoma, Miami at Texas A&M; 2026 Iowa at Tennessee)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251219&groups=80"
+  },
+  {
+   "key": "road_l",
+   "value": 9,
+   "label": "derived: road-team losses in CFP first-round games (2024: 4; 2025: 2; 2026: Indiana at BYU, Boise State at Texas, Texas Tech at Miami)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261219&groups=80"
+  },
+  {
+   "key": "lead16",
+   "value": 16,
+   "label": "Iowa lead after Tony Diaz's touchdown catch, 14:17 of the 2nd quarter (16-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "tenn17",
+   "value": 17,
+   "label": "Tennessee points when it took a 17-16 lead, 2:52 of the 3rd quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "iowa19",
+   "value": 19,
+   "label": "Iowa points after its 45-yard field goal, 11:05 of the 4th quarter (19-17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "drive_plays",
+   "value": 11,
+   "label": "Iowa winning touchdown drive, plays",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "drive_yds",
+   "value": 77,
+   "label": "Iowa winning touchdown drive, yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "bj_yds",
+   "value": 34,
+   "label": "Braeden Jackson catch from Hank Brown on the final drive, yards (Iowa 45 to the Tennessee 20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "hb_run",
+   "value": 17,
+   "label": "Hank Brown touchdown run, yards (fumbled at the Tennessee 3, recovered by Brown in the end zone)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "hb_fum",
+   "value": 3,
+   "label": "yard line where Hank Brown fumbled on the touchdown run (TENN03); also plays from the Jackson catch to the touchdown run (Phillips 3-yard run, incompletion, Brown run)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "hb_cmp",
+   "value": 12,
+   "label": "Hank Brown completions (12 of 24)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "hb_att",
+   "value": 24,
+   "label": "Hank Brown pass attempts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "hb_yds",
+   "value": 177,
+   "label": "Hank Brown passing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "hb_ru",
+   "value": 6,
+   "label": "Hank Brown rushes",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "hb_ruy",
+   "value": 32,
+   "label": "Hank Brown rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "ranvier_fgm",
+   "value": 1,
+   "label": "Tennessee kicker Cooper Ranvier field goals made (1 of 3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "ranvier_fga",
+   "value": 3,
+   "label": "Tennessee kicker Cooper Ranvier field goal attempts; also Tennessee turnovers (2 fumbles lost, 1 interception)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "iowa_to",
+   "value": 2,
+   "label": "Iowa turnovers (1 fumble lost, 1 interception)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296772_from",
+   "value": 37,
+   "label": "IOWA win probability before the play (Q4 2:35)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296772_to",
+   "value": 56,
+   "label": "IOWA win probability after: (02:42) Shotgun #9 H.Brown rush middle for 17 yards gain to the TENN00 fumbled b",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296772_clock_min",
+   "value": 2,
+   "label": "game clock minutes at the play (Q4 2:35)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296772_clock_sec",
+   "value": 35,
+   "label": "game clock seconds at the play (Q4 2:35)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296760_from",
+   "value": 20,
+   "label": "IOWA win probability before the play (Q4 3:56)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296760_to",
+   "value": 38,
+   "label": "IOWA win probability after: (04:06) Shotgun #9 H.Brown pass complete short right to #22 B.Jackson caught at ",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296760_clock_min",
+   "value": 3,
+   "label": "game clock minutes at the play (Q4 3:56)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296760_clock_sec",
+   "value": 56,
+   "label": "game clock seconds at the play (Q4 3:56)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296112_from",
+   "value": 44,
+   "label": "IOWA win probability before the play (Q1 5:58)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296112_to",
+   "value": 59,
+   "label": "IOWA win probability after: (06:03) #49 B.Everitt punt 56 yards to the TENN20 muffed by #6 Q.Moss at TENN20 ",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296112_clock_min",
+   "value": 5,
+   "label": "game clock minutes at the play (Q1 5:58)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "wp_401874296112_clock_sec",
+   "value": 58,
+   "label": "game clock seconds at the play (Q1 5:58)",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "muff_spot",
+   "value": 15,
+   "label": "yard line where Iowa (#13 B.Doll in the play text) recovered Tennessee's muffed punt (TENN15); also L.J. Phillips Jr.'s touchdown run on the next drive, yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  },
+  {
+   "key": "m_tuln",
+   "value": 31,
+   "label": "derived: Tulane's losing margin at Ole Miss, 2025 first round (41-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "m_smu",
+   "value": 28,
+   "label": "derived: SMU's losing margin at Penn State, 2024 first round (38-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20241221&groups=80"
+  },
+  {
+   "key": "m_bois",
+   "value": 26,
+   "label": "derived: Boise State's losing margin at Texas, 2026-12-19 (44-18)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20261219&groups=80"
+  },
+  {
+   "key": "m_jmu",
+   "value": 17,
+   "label": "derived: James Madison's losing margin at Oregon, 2025 first round (51-34)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20251220&groups=80"
+  },
+  {
+   "key": "m_clem",
+   "value": 14,
+   "label": "derived: Clemson's losing margin at Texas, 2024 first round (38-24); the closest of the 5",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=20241221&groups=80"
+  },
+  {
+   "key": "after16",
+   "value": 27,
+   "label": "derived: points scored by both teams from Iowa's 16-0 lead to Tennessee's 24-19 lead (Tennessee 24, Iowa 3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874296"
+  }
+ ]
+}

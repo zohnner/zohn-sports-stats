@@ -400,6 +400,7 @@ async function fetchNCAAFLiveSituation(eventId) {
         situation:  comp.situation || null,
         homeTeamId: home?.team?.id || null,
         awayTeamId: away?.team?.id || null,
+        venueIndoor: comp.venue?.indoor === true,
     };
 }
 

@@ -1,0 +1,298 @@
+{
+ "facts": [
+  {
+   "key": "last_drive_yds",
+   "value": 72,
+   "label": "HOU final drive yards (9 plays, from its own 28), per ESPN drive chart",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "other_drives_yds",
+   "value": 170,
+   "label": "derived: sum of ESPN drive-chart yards on HOU first 13 drives (drive yards include penalty yards)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "hou_drives",
+   "value": 14,
+   "label": "HOU total drives; also PHI third-down attempts (2 of 14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "other_drives_n",
+   "value": 13,
+   "label": "HOU drives before the last one; also PHI score before the HOU touchdown (13-10) and PHI final score (17-13)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "hou_pts_before",
+   "value": 10,
+   "label": "HOU points before its final drive (13-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "hou_score",
+   "value": 17,
+   "label": "HOU final score at PHI (17-13)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "drive_start_yd",
+   "value": 28,
+   "label": "HOU own yard line at the start of the final drive; also Stroud pass attempts (16 of 28)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "drive_start_min",
+   "value": 4,
+   "label": "minutes on the clock at the start of the final drive (4:12); also the 4th-and-10 down",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "drive_start_sec",
+   "value": 12,
+   "label": "seconds on the clock at the start of the final drive (4:12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "drive_plays",
+   "value": 9,
+   "label": "plays in HOU final drive; also PHI home games this season (2-7); also HOU losses this season (6-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "hou_yds",
+   "value": 256,
+   "label": "HOU total yards vs PHI",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "hou_yds_rank",
+   "value": 3,
+   "label": "derived: 256 is HOU 3rd-fewest total yards (passing_yards + rushing_yards) in its 15 games of 2026, after 237 twice; also 3rd down and 3 last plays Stingley defended",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv"
+  },
+  {
+   "key": "hou_games",
+   "value": 15,
+   "label": "HOU games played in 2026; also Week 15 cutoff",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_team/stats_team_week_2026.csv"
+  },
+  {
+   "key": "stroud_cmp",
+   "value": 16,
+   "label": "Stroud completions (16 of 28); also the Houston 16 where the game ended",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "stroud_yds",
+   "value": 114,
+   "label": "Stroud passing yards vs PHI",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731403925_from",
+   "value": 54,
+   "label": "PHI win probability before the play (Q4 1:27)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731403925_to",
+   "value": 68,
+   "label": "PHI win probability after: C.Stroud pass short left to X.Hutchinson to PHI 41 for -2 yards",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731403925_clock_min",
+   "value": 1,
+   "label": "game clock minutes at the play (Q4 1:27)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731403925_clock_sec",
+   "value": 27,
+   "label": "game clock seconds at the play (Q4 1:27)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "hutchinson_loss",
+   "value": 2,
+   "label": "yards lost on the Hutchinson catch (-2); also PHI third downs converted (2 of 14); also PHI home wins (2-7, 2-6 in 2012)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "harrison_short",
+   "value": 7,
+   "label": "yards on the Harrison catch to the PHI 34 at 1:01; also PHI home losses (2-7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "phi_34",
+   "value": 34,
+   "label": "PHI yard line after the Harrison 7-yard catch",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "third_and",
+   "value": 5,
+   "label": "yards to go on 3rd down before the encroachment penalty (3rd and 5); also seconds left on the final PHI pass",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404006_from",
+   "value": 44,
+   "label": "HOU win probability before the play (Q4 0:46)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404006_to",
+   "value": 96,
+   "label": "HOU win probability after: C.Stroud pass deep right to M.Harrison for 29 yards, TOUCHDOWN",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404006_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:46)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404006_clock_sec",
+   "value": 46,
+   "label": "game clock seconds at the play (Q4 0:46); also seconds PHI final drive took",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "td_yds",
+   "value": 29,
+   "label": "yards on the Stroud-to-Harrison touchdown",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "harrison_rec",
+   "value": 6,
+   "label": "Harrison receptions vs PHI; his 2026 high (previous high 5); also PHI home losses in 2012 (2-6) and the most by an Eagles team before 2026",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "harrison_yds",
+   "value": 66,
+   "label": "Harrison receiving yards vs PHI; his 2026 high (previous high 63)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "phi_drive_yds",
+   "value": 54,
+   "label": "PHI final drive yards (7 plays, 0:46)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404204_from",
+   "value": 7,
+   "label": "PHI win probability before the play (Q4 0:16)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404204_to",
+   "value": 26,
+   "label": "PHI win probability after: T.McKee pass deep right to M.Lemon to HST 20 for 19 yards",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404204_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:16)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404204_clock_sec",
+   "value": 16,
+   "label": "game clock seconds at the play (Q4 0:16)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "lemon_yds",
+   "value": 19,
+   "label": "yards on the McKee-to-Lemon 4th-down completion",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "fourth_and",
+   "value": 10,
+   "label": "yards to go on the Lemon 4th-down play (4th and 10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404273_from",
+   "value": 73,
+   "label": "HOU win probability before the play (Q4 0:05)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404273_to",
+   "value": 87,
+   "label": "HOU win probability after: T.McKee pass incomplete deep right to D.Smith",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404273_clock_min",
+   "value": 0,
+   "label": "game clock minutes at the play (Q4 0:05)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "wp_4018731404273_clock_sec",
+   "value": 5,
+   "label": "game clock seconds at the play (Q4 0:05)",
+   "source": "site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "hou_one_score_l",
+   "value": 8,
+   "label": "derived: HOU losses by 8 or fewer points in 2026 through Week 15 (most in the NFL; DAL next with 7); also the one-score cutoff",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_one_score_w",
+   "value": 3,
+   "label": "derived: HOU wins by 8 or fewer in 2026 after Week 16 (BAL 26-23, at JAX 34-31, at PHI 17-13)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "phi_l",
+   "value": 11,
+   "label": "PHI losses (4-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "phi_w",
+   "value": 4,
+   "label": "PHI wins (4-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "phi_yds",
+   "value": 217,
+   "label": "PHI total yards vs HOU",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  },
+  {
+   "key": "since",
+   "value": 1999,
+   "label": "first season in the nflverse game logs used for the Eagles home-loss comparison",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "year_2012",
+   "value": 2012,
+   "label": "season of the previous most home losses by an Eagles team since 1999 (2-6)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "week",
+   "value": 16,
+   "label": "NFL week of HOU at PHI",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873140"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-17-kings-3-22-worst-25-game-start-in-29-seasons",
+  "team": "SAC",
+  "teamName": "Sacramento Kings",
+  "caption": "The Sacramento Kings are 3-22, their worst record through 25 games in 29 seasons of data. They have lost 17 games by 10 or more and been outscored by 306.",
+  "hashtags": ["#SacramentoKings", "#OklahomaCityThunder", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "No Kings team in 29 seasons has started *this badly*." },
+    { "type": "stat", "kicker": "Sacramento, 25 games in", "value": "3-22", "label": "the worst record in the NBA" },
+    { "type": "bars", "title": "Kings wins through 25 games", "rows": [
+      { "label": "This season", "value": 3, "hi": true },
+      { "label": "2010-11 season", "value": 5 },
+      { "label": "2025-26 season", "value": 6 },
+      { "label": "2008-09 season", "value": 7 }
+    ] },
+    { "type": "text", "text": "They have lost *17* of 22 by 10 points or more." },
+    { "type": "stat", "kicker": "Outscored by", "value": "306", "label": "points in 25 games" }
+  ]
+}

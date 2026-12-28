@@ -1,0 +1,25 @@
+{
+  "story": "nfl/2026-12-25-texans-72-yard-final-drive-170-on-other-13",
+  "team": "HOU",
+  "teamName": "Houston Texans",
+  "caption": "The Houston Texans' first 13 drives gained 170 yards against the Philadelphia Eagles. The last one went 72 and won it 17-13, on C.J. Stroud's touchdown to Marvin Harrison Jr. with 46 seconds left.",
+  "hashtags": ["#HoustonTexans", "#PhiladelphiaEagles", "#CJStroud", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Houston's offense showed up for *one* drive. It was enough." },
+    { "type": "stat", "kicker": "Houston's last drive", "value": "72", "label": "yards; 170 on the other 13" },
+    {
+      "type": "winprob",
+      "event": "401873140",
+      "away": "HOU",
+      "home": "PHI",
+      "final": "17-13",
+      "title": "How Thursday night swung in Philadelphia",
+      "moments": [
+        { "play": "4018731403925", "when": "Q4 1:27", "team": "PHI", "from": 54, "to": 68, "label": "Hutchinson loses yardage" },
+        { "play": "4018731404006", "when": "Q4 0:46", "team": "HOU", "from": 44, "to": 96, "label": "Harrison 29-yd TD" },
+        { "play": "4018731404204", "when": "Q4 0:16", "team": "PHI", "from": 7, "to": 26, "label": "Lemon 19-yd catch" },
+        { "play": "4018731404273", "when": "Q4 0:05", "team": "HOU", "from": 73, "to": 87, "label": "Last pass falls incomplete" }
+      ]
+    }
+  ]
+}

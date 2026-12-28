@@ -1,0 +1,250 @@
+{
+ "facts": [
+  {
+   "key": "sf_score",
+   "value": 31,
+   "label": "49ers points, SF at LAC final (Week 15, 2026-12-17)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_score",
+   "value": 21,
+   "label": "Chargers points, SF at LAC final",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "lac_home_w",
+   "value": 0,
+   "label": "Chargers home wins (ESPN standings Home 0-7)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "lac_home_l",
+   "value": 7,
+   "label": "Chargers home losses (ESPN standings Home 0-7)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "lac_road_w",
+   "value": 2,
+   "label": "Chargers road wins (ESPN standings Road 2-5)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "lac_road_l",
+   "value": 5,
+   "label": "Chargers road losses (ESPN standings Road 2-5)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "lac_l",
+   "value": 12,
+   "label": "Chargers losses (ESPN standings 2-12)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "games",
+   "value": 14,
+   "label": "games played by the Chargers through Week 15",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "year_start",
+   "value": 1999,
+   "label": "first season in nflverse games.csv",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "rank_12th",
+   "value": 12,
+   "label": "derived: the Chargers are the 12th team-season since 1999 to lose its first 7 regular-season games with location Home (true home games): 1999 CLE, 2001 CAR, 2002 CIN, 2008 DET, 2009 STL, 2014 TB, 2016 CLE, 2017 CLE, 2020 NYJ, 2024 NYG, 2025 TEN, 2026 LAC",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "prior_teams",
+   "value": 11,
+   "label": "derived: team-seasons 1999-2025 that lost their first 7 true home games (list in rank_12th, excluding 2026 LAC)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "team_seasons",
+   "value": 860,
+   "label": "derived: team-seasons 1999-2025 with at least 7 true home games (location Home) in the regular season",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "last_season",
+   "value": 2025,
+   "label": "last completed season in the comparison (1999 through 2025)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "max_home_wins",
+   "value": 1,
+   "label": "derived: most true home wins in a full regular season by any of the 11 earlier teams (2002 CIN, 2016 CLE, 2020 NYJ, 2024 NYG, 2025 TEN each 1); also the Chargers' remaining home games (Week 17 vs KC)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "winless_home",
+   "value": 6,
+   "label": "derived: earlier teams with 0 true home wins all season: 1999 CLE 0-8, 2001 CAR 0-8, 2008 DET 0-8, 2009 STL 0-8, 2014 TB 0-8, 2017 CLE 0-7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "one_win",
+   "value": 5,
+   "label": "derived: earlier teams with exactly 1 true home win: 2002 CIN, 2016 CLE, 2020 NYJ, 2024 NYG, 2025 TEN",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2001",
+   "value": 2001,
+   "label": "season of the 2001 Panthers (0-8 at home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2008",
+   "value": 2008,
+   "label": "season of the 2008 Lions (0-8 at home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2009",
+   "value": 2009,
+   "label": "season of the 2009 Rams (0-8 at home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2014",
+   "value": 2014,
+   "label": "season of the 2014 Buccaneers (0-8 at home)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2017",
+   "value": 2017,
+   "label": "season of the 2017 Browns (0-7 in true home games)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2024",
+   "value": 2024,
+   "label": "season of the 2024 Giants (1-8 at home, first win in their 9th home game)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "home_pf_pg",
+   "value": 17.4,
+   "label": "derived: Chargers points scored per true home game, 122 in 7 (14+14+17+22+24+10+21); sums with road to ESPN pointsFor 252",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "road_pf_pg",
+   "value": 18.6,
+   "label": "derived: Chargers points scored per road game, 130 in 7 (16+23+6+9+23+12+41)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "home_pa_pg",
+   "value": 30.3,
+   "label": "derived: Chargers points allowed per true home game, 212 in 7 (26+26+23+44+27+35+31); sums with road to ESPN pointsAgainst 370",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "road_pa_pg",
+   "value": 22.6,
+   "label": "derived: Chargers points allowed per road game, 158 in 7 (24+30+22+24+20+20+18)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "home_30plus",
+   "value": 3,
+   "label": "derived: Chargers home games allowing 30+ points (HOU 44, NE 35, SF 31)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "hou_44",
+   "value": 44,
+   "label": "Texans points at LAC, Week 9 (HOU 44, LAC 22)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "close_losses",
+   "value": 2,
+   "label": "derived: Chargers home losses by 6 or fewer points (DEN 23-17, NYJ 27-24)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "margin_6",
+   "value": 6,
+   "label": "Chargers home margin vs Broncos, Week 5 (DEN 23, LAC 17): -6; also the threshold for close losses",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "m_ari",
+   "value": -12,
+   "label": "Chargers home margin vs Cardinals, Week 1 (ARI 26, LAC 14); also vs Raiders, Week 2 (LV 26, LAC 14)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "m_den",
+   "value": -6,
+   "label": "Chargers home margin vs Broncos, Week 5 (DEN 23, LAC 17)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "m_hou",
+   "value": -22,
+   "label": "Chargers home margin vs Texans, Week 9 (HOU 44, LAC 22)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "m_nyj",
+   "value": -3,
+   "label": "Chargers home margin vs Jets, Week 11 (NYJ 27, LAC 24)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "m_ne",
+   "value": -25,
+   "label": "Chargers home margin vs Patriots, Week 12 (NE 35, LAC 10)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "m_sf",
+   "value": -10,
+   "label": "Chargers home margin vs 49ers, Week 15 (SF 31, LAC 21)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "sf_lead_lac",
+   "value": 7,
+   "label": "Chargers points when SF led 31-7 after Eddy Pineiro's 25-yard field goal, 4th quarter 4:53",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "late_pts",
+   "value": 14,
+   "label": "Chargers points after trailing 31-7: Derius Davis 14-yd TD pass + 2-pt conversion (8) at 1:48 and Donte Jackson 54-yd blocked field goal return (6) at 1:18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "bfg_pts",
+   "value": 6,
+   "label": "points on Donte Jackson's blocked field goal return touchdown (two-point try failed)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "bfg_yds",
+   "value": 54,
+   "label": "yards on Donte Jackson's return of a blocked field goal for a touchdown, 4th quarter 1:18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  },
+  {
+   "key": "quarter4",
+   "value": 4,
+   "label": "quarter in which SF led 31-7",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873124"
+  }
+ ]
+}

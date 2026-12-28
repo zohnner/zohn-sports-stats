@@ -467,7 +467,12 @@
         ticker.innerHTML = itemsHtml;
         const reduce = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const oneW = ticker.scrollWidth;
-        if (!reduce && oneW > 0) {
+        // A slate that fits on screen sits still: repeating one final to fill
+        // the loop showed the same game six times across the bar.
+        const room = (ticker.parentElement && ticker.parentElement.clientWidth) || global.innerWidth || 0;
+        const fits = oneW > 0 && room > 0 && oneW <= room;
+        ticker.classList.toggle('ticker--static', fits);
+        if (!reduce && oneW > 0 && !fits) {
             const half = itemsHtml.repeat(Math.max(1, Math.ceil((global.innerWidth || 0) / oneW)));
             ticker.innerHTML = half + half;
             ticker.style.animationDuration = Math.max(15, Math.round(ticker.scrollWidth / 2 / 60)) + 's';

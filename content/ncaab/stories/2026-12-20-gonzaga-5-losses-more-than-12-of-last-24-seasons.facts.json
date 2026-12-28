@@ -1,0 +1,220 @@
+{
+ "facts": [
+  {
+   "key": "w",
+   "value": 7,
+   "label": "Gonzaga wins, 2026-27, through 12 games (7-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "l",
+   "value": 5,
+   "label": "Gonzaga losses, 2026-27, through 12 games; also its regular-season losses in 2008-09 and 2022-23 (ESPN schedule, conference tournament included)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "games",
+   "value": 12,
+   "label": "Gonzaga games played, 2026-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "fewer",
+   "value": 12,
+   "label": "derived: Gonzaga regular seasons (conference tournament included) from 2002-03 to 2025-26 with fewer than 5 losses: 2003-04 (2), 2004-05 (4), 2005-06 (3), 2012-13 (2), 2014-15 (2), 2016-17 (1), 2017-18 (4), 2018-19 (3), 2019-20 (2), 2020-21 (0), 2021-22 (3), 2025-26 (3); one ESPN schedule per season, season=2003..2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2026"
+  },
+  {
+   "key": "prev",
+   "value": 24,
+   "label": "derived: previous Gonzaga seasons checked, 2002-03 through 2025-26 (ESPN team schedules season=2003..2026)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2003"
+  },
+  {
+   "key": "span",
+   "value": 25,
+   "label": "derived: seasons of ESPN schedule data checked including 2026-27 (season=2003..2027)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "one",
+   "value": 1,
+   "label": "Gonzaga regular-season losses in 2016-17 (32-1 before the NCAA Tournament); also LSU's margin, 81-80",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2017"
+  },
+  {
+   "key": "zero",
+   "value": 0,
+   "label": "Gonzaga regular-season losses in 2020-21 (26-0 before the NCAA Tournament)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2021"
+  },
+  {
+   "key": "w26",
+   "value": 26,
+   "label": "Gonzaga regular-season wins in 2020-21",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2021"
+  },
+  {
+   "key": "w17",
+   "value": 32,
+   "label": "Gonzaga regular-season wins in 2016-17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2017"
+  },
+  {
+   "key": "worst_w",
+   "value": 7,
+   "label": "Gonzaga's fewest wins through 12 games, 2002-03 to 2025-26: 7-5 in the 2010-11 season (season=2011)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2011"
+  },
+  {
+   "key": "lsu",
+   "value": 81,
+   "label": "LSU points at Gonzaga, 2026-11-14 (81-80); also Gonzaga points vs UCLA, 2026-12-06 (89-81)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "gonz_lsu",
+   "value": 80,
+   "label": "Gonzaga points vs LSU",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "crei1",
+   "value": 97,
+   "label": "Creighton points vs Gonzaga, 2026-11-28, neutral site (97-89)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "gonz_crei1",
+   "value": 89,
+   "label": "Gonzaga points vs Creighton, 2026-11-28; also UCLA points vs Gonzaga, 2026-12-06 (89-81)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "crei2",
+   "value": 73,
+   "label": "Creighton points vs Gonzaga in Omaha, 2026-12-13 (73-69)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "gonz_crei2",
+   "value": 69,
+   "label": "Gonzaga points at Creighton, 2026-12-13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "msu",
+   "value": 76,
+   "label": "Michigan State points vs Gonzaga, 2026-12-19, Acrisure Arena (76-74)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921675"
+  },
+  {
+   "key": "gonz_msu",
+   "value": 74,
+   "label": "Gonzaga points vs Michigan State",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/summary?event=401921675"
+  },
+  {
+   "key": "msu_rank",
+   "value": 4,
+   "label": "Michigan State AP rank for the game (No. 4); also Gonzaga's margin in the 2nd Creighton loss (73-69); also Gonzaga losses away from Spokane this season (Creighton and UCLA at neutral sites, at Creighton, Michigan State at a neutral site)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/scoreboard?dates=20261219&groups=50&limit=400"
+  },
+  {
+   "key": "m8",
+   "value": 8,
+   "label": "derived: Gonzaga's largest losing margin this season (8, twice: Creighton 97-89, UCLA 89-81); also its 8-point win over Baylor (72-64)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "m2",
+   "value": 2,
+   "label": "derived: Gonzaga's losing margin vs Michigan State (76-74); also its wins in games decided by 8 or fewer (Purdue by 6, Baylor by 8)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "big",
+   "value": 5,
+   "label": "derived: Gonzaga wins by 12 or more this season (New Mexico State 41, Kansas State 40, Eastern Oregon 43, Incarnate Word 33, Montana State 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "thr12",
+   "value": 12,
+   "label": "derived: Gonzaga's smallest win margin outside games decided by 8 or fewer (Montana State, 74-62)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "diff",
+   "value": 160,
+   "label": "derived: Gonzaga point differential, 2026-27, 12 games (1,028 scored, 868 allowed)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "pg",
+   "value": 13.3,
+   "label": "derived: Gonzaga point differential per game, 2026-27 (160 / 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "ksu",
+   "value": 40,
+   "label": "derived: Gonzaga's win margin over Kansas State, 101-61 on 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "ksu_pts",
+   "value": 101,
+   "label": "Gonzaga points vs Kansas State, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "ksu_opp",
+   "value": 61,
+   "label": "Kansas State points vs Gonzaga, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "eou",
+   "value": 43,
+   "label": "derived: Gonzaga's win margin over Eastern Oregon (113-70), an NAIA opponent on ESPN's schedule",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "diff_x",
+   "value": 117,
+   "label": "derived: Gonzaga point differential excluding Eastern Oregon (160 - 43), 11 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "pg_x",
+   "value": 10.6,
+   "label": "derived: Gonzaga point differential per game excluding Eastern Oregon (117 / 11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "g11",
+   "value": 11,
+   "label": "derived: Gonzaga games excluding Eastern Oregon",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "purdue",
+   "value": 6,
+   "label": "derived: Gonzaga's win margin over Purdue, 78-72 on 2026-11-03 (neutral site)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "eou_pts",
+   "value": 113,
+   "label": "Gonzaga points vs Eastern Oregon, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  },
+  {
+   "key": "eou_opp",
+   "value": 70,
+   "label": "Eastern Oregon points at Gonzaga, 2026-12-03",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/2250/schedule?season=2027"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+  "story": "ncaaf/2026-12-20-iowa-first-11-or-12-seed-to-win-a-cfp-game",
+  "team": "IOWA",
+  "teamName": "Iowa Hawkeyes",
+  "caption": "The Iowa Hawkeyes are the first No. 11 or 12 seed to win a game in the 12-team College Football Playoff, 25-24 at Tennessee. Those seeds had lost all 5 earlier games by 23.2 points on average.",
+  "hashtags": ["#IowaHawkeyes", "#TennesseeVolunteers", "#HankBrown", "#CFBPlayoff"],
+  "beats": [
+    { "type": "hook", "text": "The bottom of the playoff bracket had never *won a game*." },
+    { "type": "stat", "kicker": "No. 11 and 12 seeds", "value": "0-5", "label": "before Saturday" },
+    {
+      "type": "winprob",
+      "event": "401874296",
+      "away": "IOWA",
+      "home": "TENN",
+      "final": "25-24",
+      "title": "How Iowa won at Tennessee",
+      "moments": [
+        { "play": "401874296112", "when": "Q1 5:58", "team": "IOWA", "from": 44, "to": 59, "label": "Muffed punt at the 15" },
+        { "play": "401874296760", "when": "Q4 3:56", "team": "IOWA", "from": 20, "to": 38, "label": "Jackson 34-yard catch" },
+        { "play": "401874296772", "when": "Q4 2:35", "team": "IOWA", "from": 37, "to": 56, "label": "Brown TD on his own fumble" }
+      ]
+    },
+    { "type": "text", "text": "The 5 earlier losses came by *23.2* points a game." }
+  ]
+}

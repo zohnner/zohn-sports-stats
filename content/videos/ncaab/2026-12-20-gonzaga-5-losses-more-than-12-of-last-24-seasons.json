@@ -1,0 +1,20 @@
+{
+  "story": "ncaab/2026-12-20-gonzaga-5-losses-more-than-12-of-last-24-seasons",
+  "team": "GONZ",
+  "teamName": "Gonzaga Bulldogs",
+  "caption": "The Gonzaga Bulldogs are 7-5 after a 76-74 loss to Michigan State, more losses than in 12 of their last 24 regular seasons. Every loss was by 8 or fewer, and they still outscore teams by 13.3 a game.",
+  "hashtags": ["#GonzagaBulldogs", "#MichiganStateSpartans", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "Gonzaga keeps losing the *close ones*." },
+    { "type": "stat", "kicker": "Gonzaga after 12 games", "value": "7-5", "label": "tied for its worst start in 25 seasons" },
+    { "type": "bars", "title": "Gonzaga's losing margins this season", "rows": [
+      { "label": "LSU", "value": 1 },
+      { "label": "Creighton (Nov.)", "value": 8 },
+      { "label": "UCLA", "value": 8 },
+      { "label": "Creighton (Dec.)", "value": 4 },
+      { "label": "Michigan State", "value": 2, "hi": true }
+    ] },
+    { "type": "text", "text": "Every other game, Gonzaga won by *12 or more*." },
+    { "type": "stat", "kicker": "Point margin per game", "value": "+13.3", "label": "with a 7-5 record" }
+  ]
+}

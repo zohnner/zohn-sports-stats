@@ -1,0 +1,25 @@
+{
+  "story": "nfl/2026-12-20-bills-12-2-best-start-through-14-games-since-1999",
+  "team": "BUF",
+  "teamName": "Buffalo Bills",
+  "caption": "The Buffalo Bills came back from 14-0 down to beat the Chicago Bears 34-28 and are 12-2, their best record through 14 games of any season since 1999. With Josh Allen they had topped out at 11-3.",
+  "hashtags": ["#BuffaloBills", "#ChicagoBears", "#JoshAllen", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "No Bills team since 1999 had started *this well*." },
+    { "type": "stat", "kicker": "Buffalo, after 14 games", "value": "12-2", "label": "best since 1999; old best 11-3" },
+    {
+      "type": "winprob",
+      "event": "401873126",
+      "away": "CHI",
+      "home": "BUF",
+      "final": "28-34",
+      "title": "How Saturday night swung",
+      "moments": [
+        { "play": "4018731262849", "when": "Q3 1:13", "team": "BUF", "from": 44, "to": 62, "label": "Allen TD to Moore, 2-pt run" },
+        { "play": "4018731263258", "when": "Q4 11:22", "team": "BUF", "from": 79, "to": 91, "label": "Shakir 36-yd TD" },
+        { "play": "4018731263686", "when": "Q4 7:42", "team": "BUF", "from": 72, "to": 85, "label": "Cook 48-yd run" },
+        { "play": "4018731263779", "when": "Q4 4:48", "team": "BUF", "from": 86, "to": 97, "label": "Coleman 10-yd TD" }
+      ]
+    }
+  ]
+}

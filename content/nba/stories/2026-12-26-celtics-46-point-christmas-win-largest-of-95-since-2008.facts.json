@@ -1,0 +1,298 @@
+{
+ "facts": [
+  {
+   "key": "bos_pts",
+   "value": 131,
+   "label": "BOS points vs MIA, 2026-12-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_pts",
+   "value": 85,
+   "label": "MIA points at BOS, 2026-12-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "margin",
+   "value": 46,
+   "label": "derived: 131 minus 85",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "largest_lead",
+   "value": 50,
+   "label": "BOS largest lead",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_fgm",
+   "value": 49,
+   "label": "BOS field goals made (49-94)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_fga",
+   "value": 94,
+   "label": "BOS field goal attempts (49-94)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_3pm",
+   "value": 21,
+   "label": "BOS threes made (21-47)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_3pa",
+   "value": 47,
+   "label": "BOS three attempts (21-47)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_fgm",
+   "value": 28,
+   "label": "MIA field goals made (28-82)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_fga",
+   "value": 82,
+   "label": "MIA field goal attempts (28-82)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_3pm",
+   "value": 13,
+   "label": "MIA threes made (13-44)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_3pa",
+   "value": 44,
+   "label": "MIA three attempts (13-44)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_reb",
+   "value": 54,
+   "label": "BOS rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_reb",
+   "value": 34,
+   "label": "MIA rebounds",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "quarters",
+   "value": 4,
+   "label": "quarters; BOS won all 4 (33-24, 27-17, 33-18, 38-26)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_q1",
+   "value": 33,
+   "label": "BOS 1st-quarter points (also 3rd quarter)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_q1",
+   "value": 24,
+   "label": "MIA 1st-quarter points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_half",
+   "value": 60,
+   "label": "derived: BOS 1st-half points 33+27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_half",
+   "value": 41,
+   "label": "derived: MIA 1st-half points 24+17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "tatum_pts",
+   "value": 30,
+   "label": "Jayson Tatum points (also minutes: 30)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "tatum_fgm",
+   "value": 12,
+   "label": "Tatum field goals made (12-22)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "tatum_fga",
+   "value": 22,
+   "label": "Tatum field goal attempts (12-22)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "tatum_ast",
+   "value": 9,
+   "label": "Tatum assists",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "tatum_pm",
+   "value": 33,
+   "label": "Tatum plus-minus (+33)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "george_pts",
+   "value": 6,
+   "label": "Paul George points (2-10 FG)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "george_pm",
+   "value": 43,
+   "label": "Paul George plus-minus (+43), best in the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "white_pts",
+   "value": 20,
+   "label": "Derrick White points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_w",
+   "value": 23,
+   "label": "BOS record after the game, wins (23-8)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "bos_l",
+   "value": 8,
+   "label": "BOS record after the game, losses (23-8)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_w",
+   "value": 20,
+   "label": "MIA record after the game, wins (20-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "mia_l",
+   "value": 11,
+   "label": "MIA record after the game, losses (20-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909098"
+  },
+  {
+   "key": "since_year",
+   "value": 2008,
+   "label": "first Christmas with 5 NBA games in ESPN scoreboard (2007: 3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20081225"
+  },
+  {
+   "key": "slates",
+   "value": 19,
+   "label": "derived: Christmas slates 2008-2026, 5 games each",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20081225 through https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20251225"
+  },
+  {
+   "key": "games",
+   "value": 95,
+   "label": "derived: Christmas Day NBA games 2008-2026 (90 through 2025, 5 in 2026), ESPN scoreboard dates=YYYY1225",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20081225 through https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20251225"
+  },
+  {
+   "key": "prev_games",
+   "value": 90,
+   "label": "derived: Christmas Day games 2008-2025",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20081225 through https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20251225"
+  },
+  {
+   "key": "avg_margin",
+   "value": 10.9,
+   "label": "derived: average winning margin, 90 Christmas games 2008-2025",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20081225 through https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20251225"
+  },
+  {
+   "key": "prev_30plus",
+   "value": 2,
+   "label": "derived: Christmas games 2008-2025 won by 30 or more (2020 MIL by 39, 2009 PHX by 31)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20081225 through https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20251225"
+  },
+  {
+   "key": "thirty",
+   "value": 30,
+   "label": "30-point threshold",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20251225"
+  },
+  {
+   "key": "mil_margin",
+   "value": 39,
+   "label": "2020-12-25 Bucks 138, Warriors 99: margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20201225"
+  },
+  {
+   "key": "mil_pts",
+   "value": 138,
+   "label": "2020-12-25 Bucks points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20201225"
+  },
+  {
+   "key": "gs_pts",
+   "value": 99,
+   "label": "2020-12-25 Warriors points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20201225"
+  },
+  {
+   "key": "year_mil",
+   "value": 2020,
+   "label": "year of Bucks-Warriors Christmas game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20201225"
+  },
+  {
+   "key": "phx_margin",
+   "value": 31,
+   "label": "2009-12-25 Suns 124, Clippers 93: margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20091225"
+  },
+  {
+   "key": "okc_margin",
+   "value": 29,
+   "label": "2013-12-25 Thunder 123, Knicks 94: margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20131225"
+  },
+  {
+   "key": "bkn_margin",
+   "value": 28,
+   "label": "2020-12-25 Nets 123, Celtics 95: margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20201225"
+  },
+  {
+   "key": "lal_margin",
+   "value": 26,
+   "label": "2018-12-25 Lakers 127, Warriors 101: margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20181225"
+  },
+  {
+   "key": "hou_margin",
+   "value": 23,
+   "label": "2012-12-25 Rockets 120, Bulls 97: margin",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20121225"
+  },
+  {
+   "key": "diff_next",
+   "value": 7,
+   "label": "derived: 46 minus 39",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20201225"
+  },
+  {
+   "key": "per_slate",
+   "value": 5,
+   "label": "NBA games each Christmas Day, 2008-2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates=20081225"
+  }
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "story": "ncaab/2026-12-17-texas-12-0-longest-opening-streak-since-2009-10",
+  "team": "TEX",
+  "teamName": "Texas Longhorns",
+  "caption": "The No. 2 Texas Longhorns are 12-0 after beating Memphis 88-76, their longest opening win streak since the 2009-10 team won its first 17. That team went 7-9 after it, before the NCAA tournament.",
+  "hashtags": ["#TexasLonghorns", "#MemphisTigers", "#MatasVokietaitis", "#CollegeHoops"],
+  "beats": [
+    { "type": "hook", "text": "Texas hasn't opened a season like this since *2009-10*." },
+    { "type": "stat", "kicker": "No. 2 Texas", "value": "12-0", "label": "after beating Memphis 88-76" },
+    { "type": "bars", "title": "Texas's longest opening win streaks", "rows": [
+      { "label": "2009-10 season", "value": 17 },
+      { "label": "This season", "value": 12, "hi": true },
+      { "label": "2007-08 season", "value": 11 },
+      { "label": "2005-06 season", "value": 8 }
+    ] },
+    { "type": "stat", "kicker": "Matas Vokietaitis", "value": "19.3", "label": "points a game, the team high" },
+    { "type": "text", "text": "The 17-0 team from 2009-10 went *7-9* after its streak." }
+  ]
+}

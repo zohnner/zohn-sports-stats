@@ -1,0 +1,220 @@
+{
+ "facts": [
+  {
+   "key": "burrow_cmp",
+   "value": 17,
+   "label": "Joe Burrow completions at IND, 2026-12-26",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "burrow_att",
+   "value": 23,
+   "label": "Joe Burrow pass attempts at IND",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "burrow_yds",
+   "value": 117,
+   "label": "Joe Burrow passing yards at IND",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "burrow_td",
+   "value": 4,
+   "label": "Joe Burrow touchdown passes at IND",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "cin_pts",
+   "value": 41,
+   "label": "CIN points at IND",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "ind_pts",
+   "value": 23,
+   "label": "IND points vs CIN",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "margin",
+   "value": 18,
+   "label": "derived: CIN winning margin, 41 minus 23",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "cin_w",
+   "value": 10,
+   "label": "CIN record after the game, wins (10-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "cin_l",
+   "value": 5,
+   "label": "CIN record after the game, losses (10-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "games_4td",
+   "value": 704,
+   "label": "derived: player games with 4+ passing TDs, 1999 through 2026 Week 16, regular season and playoffs (674 regular, 30 playoff)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv and the 1999-2025 stats_player_week files"
+  },
+  {
+   "key": "since_year",
+   "value": 1999,
+   "label": "first season in nflverse weekly player stats; span of the comparison",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_1999.csv"
+  },
+  {
+   "key": "avg_yds_4td",
+   "value": 319.4,
+   "label": "derived: mean passing yards across the 704 games with 4+ passing TDs since 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv and the 1999-2025 stats_player_week files"
+  },
+  {
+   "key": "under_threshold",
+   "value": 150,
+   "label": "threshold used: passing yards under 150",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv and the 1999-2025 stats_player_week files"
+  },
+  {
+   "key": "under_150_count",
+   "value": 2,
+   "label": "derived: games with 4+ passing TDs and under 150 passing yards since 1999 (Burrow 117, Winston 148)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv and the 1999-2025 stats_player_week files"
+  },
+  {
+   "key": "winston_yds",
+   "value": 148,
+   "label": "Jameis Winston passing yards, NO vs GB, 2021 Week 1 (5 TD)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv"
+  },
+  {
+   "key": "winston_td",
+   "value": 5,
+   "label": "Jameis Winston passing TDs, NO vs GB, 2021 Week 1",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2021.csv"
+  },
+  {
+   "key": "luck_yds",
+   "value": 156,
+   "label": "Andrew Luck passing yards, IND vs BUF, 2018 Week 7 (4 TD)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2018.csv"
+  },
+  {
+   "key": "roethlisberger_yds",
+   "value": 161,
+   "label": "Ben Roethlisberger passing yards, PIT vs CLE, 2007 Week 1 (4 TD)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2007.csv"
+  },
+  {
+   "key": "brunell_yds",
+   "value": 163,
+   "label": "Mark Brunell passing yards, WAS vs DAL, 2005 Week 15 (4 TD); Tarvaris Jackson also 163, MIN vs ARI, 2008 Week 15",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2005.csv"
+  },
+  {
+   "key": "burrow_4td_games",
+   "value": 14,
+   "label": "derived: Joe Burrow career games with 4+ passing TDs in nflverse weekly stats, through 2026 Week 16",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv and the 1999-2025 stats_player_week files"
+  },
+  {
+   "key": "burrow_prev_low",
+   "value": 190,
+   "label": "Joe Burrow passing yards in his previous lowest 4+ TD game, 2026 Week 5",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_2026.csv"
+  },
+  {
+   "key": "td_gesicki",
+   "value": 11,
+   "label": "Burrow TD pass to Mike Gesicki, yards (Q1 11:40)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "td_chase",
+   "value": 6,
+   "label": "Burrow TD pass to Ja'Marr Chase, yards (Q3 10:58)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "td_higgins",
+   "value": 3,
+   "label": "Burrow TD pass to Tee Higgins, yards (Q3 1:35); TD pass to Samaje Perine also 3 yards (Q4 7:51)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "td_total_yds",
+   "value": 23,
+   "label": "derived: combined length of Burrow's 4 TD passes, 11+6+3+3",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "ind_turnovers",
+   "value": 5,
+   "label": "IND turnovers (4 interceptions, 1 lost fumble)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "richardson_int",
+   "value": 4,
+   "label": "Anthony Richardson Sr. interceptions",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "td_drives_after_to",
+   "value": 3,
+   "label": "derived: Burrow TD-pass drives that began on the possession right after an IND turnover (starts IND 23, IND 10, CIN 36), from the drives list",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "start_ind_23",
+   "value": 23,
+   "label": "CIN drive start, Q3 13:59: IND 23 (after an interception), ended in Chase TD",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "start_ind_10",
+   "value": 10,
+   "label": "CIN drive start, Q3 2:20: IND 10 (after a lost fumble), ended in Higgins TD",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "cin_rush",
+   "value": 189,
+   "label": "CIN rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "perine_rush",
+   "value": 137,
+   "label": "Samaje Perine rushing yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "perine_car",
+   "value": 20,
+   "label": "Samaje Perine carries",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "cin_yds",
+   "value": 299,
+   "label": "CIN total yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "ind_yds",
+   "value": 383,
+   "label": "IND total yards",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  },
+  {
+   "key": "pts_off_to",
+   "value": 24,
+   "label": "derived: CIN points on drives that began right after an IND turnover (FG 3 + TD 7 + TD 7 + TD 7; one such drive punted), from the drives list",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873145"
+  }
+ ]
+}

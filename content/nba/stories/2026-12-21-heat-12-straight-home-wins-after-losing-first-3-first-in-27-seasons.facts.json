@@ -1,0 +1,190 @@
+{
+ "facts": [
+  {
+   "key": "mia_home_losses_open",
+   "value": 3,
+   "label": "Heat home losses to open the season (MIN, DET, DAL), the first 3 home games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_home_streak",
+   "value": 12,
+   "label": "Heat home wins in a row since, every home game after the first 3 (through 2026-12-20 vs SAC)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_home_games",
+   "value": 15,
+   "label": "Heat home games played through 2026-12-20",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_record_w",
+   "value": 19,
+   "label": "Heat record after 28 games, wins (19-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_record_l",
+   "value": 9,
+   "label": "Heat record after 28 games, losses (19-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_open_l",
+   "value": 4,
+   "label": "Heat losses to open the season, 0-4 (MIN, DET, CHA, DAL)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_open_w",
+   "value": 0,
+   "label": "Heat wins in the first 4 games (0-4); also the 0 in 12-0 style records",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_since_l",
+   "value": 5,
+   "label": "derived: Heat losses since the 0-4 start (19-9 minus 0-4 = 19-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_games",
+   "value": 28,
+   "label": "Heat games played through 2026-12-20",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "sac_score",
+   "value": 107,
+   "label": "Sacramento points, Heat 119-107 win on 2026-12-20",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "mia_score_sac",
+   "value": 119,
+   "label": "Heat points vs Sacramento on 2026-12-20",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "seasons",
+   "value": 27,
+   "label": "derived: NBA regular seasons checked, season=2001 (2000-01) through season=2027 (2026-27), every team's ESPN schedule; earlier seasons skipped because ESPN's 1998-99 and 1999-2000 schedules carry duplicate games; method: the same route for all 30 teams, /teams/<id>/schedule?season=<year>&seasontype=2",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "teams_lost_first3",
+   "value": 75,
+   "label": "derived: team-seasons in that span that lost at least their first 3 home games (games de-duplicated by event id, sorted by date); method: the same route for all 30 teams, /teams/<id>/schedule?season=<year>&seasontype=2",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "next_best_streak",
+   "value": 9,
+   "label": "derived: next-longest home win streak right after losing at least the first 3 home games: 2024-25 Clippers, 9 after losing their first 4",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/12/schedule?season=2025&seasontype=2"
+  },
+  {
+   "key": "lac_open_home_l",
+   "value": 4,
+   "label": "2024-25 Clippers home losses to open the season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/12/schedule?season=2025&seasontype=2"
+  },
+  {
+   "key": "third_best_streak",
+   "value": 6,
+   "label": "derived: third-longest such streak: 2022-23 Kings, 6 after losing their first 3 home games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/23/schedule?season=2023&seasontype=2"
+  },
+  {
+   "key": "teams_0_4",
+   "value": 69,
+   "label": "derived: team-seasons in the span that started 0-4 and reached 28 games; method: the same route for all 30 teams, /teams/<id>/schedule?season=<year>&seasontype=2",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "dal_w28",
+   "value": 21,
+   "label": "2006-07 Mavericks record after 28 games, wins (21-7), the best of the 0-4 starts in the span",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule?season=2007&seasontype=2"
+  },
+  {
+   "key": "dal_l28",
+   "value": 7,
+   "label": "2006-07 Mavericks record after 28 games, losses (21-7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/6/schedule?season=2007&seasontype=2"
+  },
+  {
+   "key": "home_pa_first3",
+   "value": 124.0,
+   "label": "derived: points allowed per game in the Heat's first 3 home games (372 / 3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "home_pa_streak",
+   "value": 111.4,
+   "label": "derived: points allowed per game in the 12-game home streak (1337 / 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "home_ps_first3",
+   "value": 108.7,
+   "label": "derived: Heat points per game in the first 3 home games (326 / 3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "home_ps_streak",
+   "value": 126.0,
+   "label": "derived: Heat points per game in the 12-game home streak (1512 / 12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  },
+  {
+   "key": "giannis_mia_min",
+   "value": 35,
+   "label": "Giannis Antetokounmpo points vs MIN, home loss 2026-10-21",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3032977/gamelog?season=2027"
+  },
+  {
+   "key": "giannis_mia_det",
+   "value": 36,
+   "label": "Giannis Antetokounmpo points vs DET, home loss 2026-10-24",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3032977/gamelog?season=2027"
+  },
+  {
+   "key": "giannis_mia_dal",
+   "value": 29,
+   "label": "Giannis Antetokounmpo points vs DAL, home loss 2026-10-26",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3032977/gamelog?season=2027"
+  },
+  {
+   "key": "giannis_avg_first3",
+   "value": 33.3,
+   "label": "derived: Giannis Antetokounmpo points per game in the first 3 home games (100 / 3)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3032977/gamelog?season=2027"
+  },
+  {
+   "key": "giannis_streak_games",
+   "value": 11,
+   "label": "Giannis Antetokounmpo games played in the 12-game home streak (he did not play the OKC game on 2026-11-22)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3032977/gamelog?season=2027"
+  },
+  {
+   "key": "giannis_avg_streak",
+   "value": 28.4,
+   "label": "derived: Giannis Antetokounmpo points per game in his 11 games of the home streak (312 / 11)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/3032977/gamelog?season=2027"
+  },
+  {
+   "key": "nba_teams",
+   "value": 30,
+   "label": "NBA teams, all schedules checked",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams"
+  },
+  {
+   "key": "season_games",
+   "value": 82,
+   "label": "games in an NBA regular season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/14/schedule?season=2027&seasontype=2"
+  }
+ ]
+}

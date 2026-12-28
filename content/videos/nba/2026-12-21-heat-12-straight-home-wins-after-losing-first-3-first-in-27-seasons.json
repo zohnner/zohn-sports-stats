@@ -1,0 +1,18 @@
+{
+  "story": "nba/2026-12-21-heat-12-straight-home-wins-after-losing-first-3-first-in-27-seasons",
+  "team": "MIA",
+  "teamName": "Miami Heat",
+  "caption": "The Miami Heat lost their first 3 home games, then won 12 straight at home. Of 75 teams in 27 seasons to open that way, no other won more than 9 in a row after.",
+  "hashtags": ["#MiamiHeat", "#GiannisAntetokounmpo", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "The Heat lost their first 3 home games. They *haven't lost* there since." },
+    { "type": "stat", "kicker": "Heat home wins in a row", "value": "12", "label": "after an 0-3 home start" },
+    { "type": "bars", "title": "Home win streaks after losing the first 3", "rows": [
+      { "label": "Heat", "value": 12, "hi": true },
+      { "label": "Clippers", "value": 9 },
+      { "label": "Kings", "value": 6 }
+    ] },
+    { "type": "text", "text": "No team in 27 seasons had won more than 9." },
+    { "type": "stat", "kicker": "Points allowed at home", "value": "111.4", "label": "per game, down from 124.0" }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "story": "nfl/2026-12-26-vikings-10-4-with-278-points-2-of-182-ten-win-teams-scored-fewer",
+  "team": "MIN",
+  "teamName": "Minnesota Vikings",
+  "caption": "The Minnesota Vikings are 10-4 with 278 points scored. Since 1999, only 2 of 182 teams with 10 wins through 14 games scored fewer. Washington visits Saturday night.",
+  "hashtags": ["#MinnesotaVikings", "#WashingtonCommanders", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Minnesota keeps winning without *scoring*." },
+    { "type": "stat", "kicker": "Vikings, 14 games", "value": "278", "label": "points, 25th of 32" },
+    { "type": "bars", "title": "Fewest points, 10-win teams, 14 games", "rows": [
+      { "label": "2005 Bears", "value": 226 },
+      { "label": "2016 Giants", "value": 272 },
+      { "label": "2026 Vikings", "value": 278, "hi": true },
+      { "label": "Average of 182", "value": 376.7 }
+    ] },
+    {
+      "type": "matchup",
+      "event": "401873147",
+      "away": "WSH",
+      "home": "MIN",
+      "kicker": "Saturday night in Minneapolis",
+      "records": { "away": "6-7-1", "home": "10-4" },
+      "splits": { "away": "2-4", "home": "5-2" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "22.0", "home": "19.9" },
+        { "stat": "totalPointsPerGameAllowed", "away": "23.4", "home": "16.3" }
+      ]
+    }
+  ]
+}
