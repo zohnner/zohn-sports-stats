@@ -17,7 +17,7 @@ The limits that matter, and what the code does about each:
 
 | Free-plan limit | How the studio stays inside it |
 |---|---|
-| 1 GB stored | Uploads stop at 900 MB (`507 storage is full`). Posted videos older than 60 days are deleted by the render job. A data video is ~3-8 MB, so that's 100+ videos at once |
+| 1 GB stored | Uploads stop at 900 MB (`507 storage is full`). The render job deletes posted data videos 60 days after their date and posted interview clips 14 days after posting (D-272). A data video is ~3-8 MB, so that's 100+ videos at once |
 | 25 MiB per file | Videos are encoded with a 6 Mbit/s ceiling (~17 MB at most for 22s). Uploads over 24 MiB are refused |
 | 100,000 reads a day | Public reads go through Cloudflare's edge cache, so a video is read from KV about once per data center per day, however many times it's played or seeked |
 | 1,000 writes a day | Each new video takes ~5 writes, so about 200 uploads a day would be needed to reach it |
@@ -84,9 +84,9 @@ Muse scouts a moment and puts a packet (`segment.mp4`, word-level transcript, `p
 ADMIN_KEY=... node tools/videos/upload-clip.cjs <path to packets/<packet-id>> --mark
 ```
 
-uploads it as `clip-<packet-id>` (private) and appends a `STUDIO: uploaded ...` line, which tells Muse the packet can be pruned. The hourly clips check runs this for every QA-passed packet. Without `QA: PASS` nothing uploads, and a clip you already posted or archived is never replaced.
+uploads it as `clip-<packet-id>` (private) and appends a `STUDIO: uploaded ...` line, which tells Muse the packet can be pruned. The line is written only after the studio index lists the file and poster at their right sizes (D-272); if a record was lost, the tool sends it again, which can take a few minutes. The hourly clips check runs this for every QA-passed packet. Without `QA: PASS` nothing uploads, and a clip you already posted or archived is never replaced.
 
-To post: `/admin/videos` → **Not posted yet** → the clip → **Download** and **Copy caption** (line 1 is the search phrase, then the question, `via @Source`, 3 hashtags). Use the packet's `keywords.md` in TikTok's Manage keywords. Then **Mark posted** with the TikTok link. Clips follow the same 60-day retention as data videos once posted.
+To post: `/admin/videos` → **Not posted yet** → the clip → **Download** and **Copy caption** (line 1 is the search phrase, then the question, `via @Source`, 3 hashtags). Use the packet's `keywords.md` in TikTok's Manage keywords. Then **Mark posted** with the TikTok link. A posted clip is deleted from the studio 14 days after you mark it posted (D-272); one you haven't posted is never deleted.
 
 Clips never reach the public site: no `/videos` page, no rail, no `/media` file, no video sitemap entry, no post-queue issue (that issue is public). `tests/videos.test.js` plants a clip marked public straight into the index and checks every one of those surfaces still refuses it.
 
@@ -116,7 +116,7 @@ Rendering needs ffmpeg and Playwright's Chromium:
 
 ## How the render job runs
 
-`.github/workflows/video-render.yml` is started by the stories auto-merge right after a story or script PR merges (2026-12-02: its old trigger, Share Links finishing, never fired for auto-merged stories, because a workflow another workflow dispatched fires no follow-on run), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past 60 days, then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer or a script, a smoke job checks every script and renders what the PR changed: its new or edited scripts, or, when the renderer itself changed, the Titans and Corum scripts plus one unscripted chart story. It checks format and size and attaches them as the `sample-videos` artifact.
+`.github/workflows/video-render.yml` is started by the stories auto-merge right after a story or script PR merges (2026-12-02: its old trigger, Share Links finishing, never fired for auto-merged stories, because a workflow another workflow dispatched fires no follow-on run), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past their retention (data 60 days, clips 14), then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer or a script, a smoke job checks every script and renders what the PR changed: its new or edited scripts, or, when the renderer itself changed, the Titans and Corum scripts plus one unscripted chart story. It checks format and size and attaches them as the `sample-videos` artifact.
 
 ## Admin API
 

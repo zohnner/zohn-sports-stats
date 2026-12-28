@@ -30,6 +30,7 @@ const MAX_BYTES = 24 * 1024 * 1024;          // KV caps one value at 25 MiB
 const MAX_POSTER_BYTES = 2 * 1024 * 1024;
 const STORAGE_LIMIT = 900 * 1024 * 1024;     // headroom under the free 1 GB
 const RETAIN_POSTED_DAYS = 60;
+const RETAIN_POSTED_CLIP_DAYS = 14;          // from the day it was posted (D-272)
 
 const INDEX_KEY = 'index';
 const fileKey = id => `video:${id}`;
@@ -95,11 +96,20 @@ function storageUsed(videos) {
     return (videos || []).reduce((n, v) => n + (Number(v.bytes) || 0) + (Number(v.posterBytes) || 0), 0);
 }
 
-// Posted videos older than the retention window: the render job deletes them
-// so storage stays under the free 1 GB without anyone watching it.
-function expired(videos, today, days = RETAIN_POSTED_DAYS) {
-    const cutoff = new Date(Date.parse(today) - days * 86400000).toISOString().slice(0, 10);
-    return (videos || []).filter(v => v.status === 'posted' && String(v.date || '') < cutoff);
+// Posted videos past the retention window: the render job deletes them so
+// storage stays under the free 1 GB without anyone watching it. A data video
+// counts from its date, a clip from when it was posted. Clips posted before
+// postedAt existed (D-272) count from their last change; one with no time at
+// all is kept.
+function expired(videos, today) {
+    const cutoff = days => new Date(Date.parse(today) - days * 86400000).toISOString().slice(0, 10);
+    const dataCut = cutoff(RETAIN_POSTED_DAYS), clipCut = cutoff(RETAIN_POSTED_CLIP_DAYS);
+    return (videos || []).filter(v => {
+        if (v.status !== 'posted') return false;
+        if (v.kind !== 'clip') return String(v.date || '') < dataCut;
+        const at = String(v.postedAt || v.updatedAt || '').slice(0, 10);
+        return !!at && at < clipCut;
+    });
 }
 
 function esc(s) {
@@ -107,7 +117,7 @@ function esc(s) {
 }
 
 module.exports = {
-    ID_RE, CLIP_ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS,
+    ID_RE, CLIP_ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS, RETAIN_POSTED_CLIP_DAYS,
     INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed, expired,
     esc, LINK_CODE_RE, linkCode,
 };

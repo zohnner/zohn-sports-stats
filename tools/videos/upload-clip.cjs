@@ -13,7 +13,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const core = require('./video-core.cjs');
-const { client, siteArg } = require('./upload.cjs');
+const { client, siteArg, storeVerified } = require('./upload.cjs');
 
 const PACKET_ID_RE = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
 const QA_PASS_RE = /^QA:\s*PASS\b/m;
@@ -55,7 +55,7 @@ function existingBlocks(existing) {
 
 const receiptLine = (id, at) => `STUDIO: uploaded ${id} ${at} (dashboard only)`;
 
-async function uploadClip(dir, api, { mark = false, dry = false, log = console.log, now = () => new Date().toISOString() } = {}) {
+async function uploadClip(dir, api, { mark = false, dry = false, log = console.log, now = () => new Date().toISOString(), wait } = {}) {
     const packetId = path.basename(path.resolve(dir));
     const mdFile = path.join(dir, 'packet.md');
     const read = f => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), 'utf8') : '');
@@ -74,9 +74,8 @@ async function uploadClip(dir, api, { mark = false, dry = false, log = console.l
     if (dry) { log(`would upload ${meta.id} (clip, private, ${(video.length / 1048576).toFixed(1)} MB)`); return { meta, dry: true }; }
 
     await api.putMeta(meta);
-    await api.putFile(meta.id, video);
     const poster = path.join(dir, 'poster.jpg');
-    if (fs.existsSync(poster)) await api.putPoster(meta.id, fs.readFileSync(poster));
+    await storeVerified(api, meta.id, { video, poster: fs.existsSync(poster) ? fs.readFileSync(poster) : null }, { log, ...(wait && { wait }) });
     log(`uploaded ${meta.id} (clip, private, ${(video.length / 1048576).toFixed(1)} MB)`);
     if (mark) fs.appendFileSync(mdFile, `${packetMd.endsWith('\n') ? '' : '\n'}\n${receiptLine(meta.id, now())}\n`);
     return { meta };
