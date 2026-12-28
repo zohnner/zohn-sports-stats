@@ -1,0 +1,19 @@
+{
+  "story": "nfl/2026-12-28-jets-34-0-patriots-4th-losing-team-shutout-of-winner-since-1999",
+  "team": "NYJ",
+  "teamName": "New York Jets",
+  "caption": "The 5-9 New York Jets shut out the 8-6 New England Patriots 34-0. Since 1999, a losing team had blanked a winning one by 34 or more only 3 times, and never this late in a season.",
+  "hashtags": ["#NewYorkJets", "#NewEnglandPatriots", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "A losing team just *erased* a winning one." },
+    { "type": "stat", "kicker": "Jets over Patriots", "value": "34-0", "label": "in Week 16" },
+    { "type": "bars", "title": "Losing teams blanking winners by 34+", "rows": [
+      { "label": "1999 Raiders", "value": 45 },
+      { "label": "2017 Ravens", "value": 40 },
+      { "label": "2021 Bills", "value": 35 },
+      { "label": "2026 Jets", "value": 34, "hi": true }
+    ] },
+    { "type": "text", "text": "None of the other 3 came this late in a season." },
+    { "type": "stat", "kicker": "New England's offense", "value": "97", "label": "total yards" }
+  ]
+}
