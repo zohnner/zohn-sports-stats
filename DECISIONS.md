@@ -4793,7 +4793,7 @@ Tests: `tests/gameKit.test.js`.
 **Limits.** From March, `defaultSeason()` moves to the next season. Until that season's schedule is released, the live path fails and the page says "not available yet". That is true, and it matches what it said before.
 
 
-## D-NEXT — NCAAF live field moves onto the shared field viewer (2026-12-19)
+## D-269 — NCAAF live field moves onto the shared field viewer (2026-12-19)
 
 **Why.** The NCAAF game page still drew the flat, div-based field that NFL left behind in D-148, so college games had no perspective field, no glide between polls, no 4th-down cue, no painted end zones and no neutral-site field. D-148 logged the port as a scoped follow-up. Every college game after the Dec 19 campus playoff games is at a neutral site, through the Jan 25 title game.
 
@@ -4802,3 +4802,11 @@ Tests: `tests/gameKit.test.js`.
 **Not in this change.** The break card, situation flash, big-play toasts and Catch Me Up are still NFL-only, and no college field is researched. Neutral sites usually paint each team in one end zone, but not every bowl does.
 
 **Tests.** `tests/fieldViewer.test.js` (college vs NFL hash positions, two-team neutral end zones, NFL neutral unchanged), `tests/ncaafField.test.js` (college hashes, one mount per game, neutral profile and venue label, hex-only end zone fills, old field removed, `venueIndoor`).
+
+## D-270 — Story coverage: close the gap, count it once, check it before publishing (2026-12-27)
+
+**Why.** Contract Check failed every night from 2026-12-16, and the 2026-12-21 Integrity Audit failed with it (#474). No contract was broken: eight published stories cited routes that no contract covered. The audit also reported that one cause as two failures (#404), and nothing told the story desk to check coverage before publishing, so new gaps kept arriving.
+
+**What.** Three PRs, combined because two of them conflict in `tools/contract-check.cjs`. #491 adds contracts for the nine uncovered routes, reads `.csv.gz` bodies, and reviews the two unreviewed hosts. #441 adds `contract-check.cjs --no-coverage`, which the audit passes because coverage has a row of its own; the nightly run doesn't pass it, so an uncovered story still fails there. #494 adds a coverage check of the day's own stories to step 7 of `tools/stories/PLAYBOOK.md`.
+
+**Limits.** The playbook step is an instruction, not a CI gate: a story that skips it still publishes, and the nightly run catches it afterwards.

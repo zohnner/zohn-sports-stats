@@ -36,11 +36,12 @@ function claims(base, opts) {
     const cov = node('tools/contract-coverage.cjs');
     add('1 Story coverage', 'Every published story is under contract (Uncovered: 0)', 'node tools/contract-coverage.cjs',
         cov.code === 0, grab(cov.out, /Published: \d+\s+Under contract: \d+\s+Uncovered: \d+/), lines(cov.out, /FAIL|no contract for|Third-party/));
-    const con = node('tools/contract-check.cjs', base);
+    // Coverage is the row above; counting it here too made one gap two FAILs (#404).
+    const con = node('tools/contract-check.cjs', base, '--no-coverage');
     // A contract line is two spaces, a mark, then the contract id.
     const failed = lines(con.out, /^ {2}❌ [a-z]|^ {6}FAIL /);
     const count = re => (con.out.match(re) || []).length;
-    add('1 Story coverage', 'Every contract passes or only warns', `node tools/contract-check.cjs ${base}`,
+    add('1 Story coverage', 'Every contract passes or only warns', `node tools/contract-check.cjs ${base} --no-coverage`,
         con.code === 0 || con.code === 1, `${count(/^ {2}(✅|⚠️) {1,2}[a-z]/gm)} contracts pass or warn, ${count(/^ {2}❌ [a-z]/gm)} fail (exit ${con.code})`, failed);
 
     // 2. Routing.
