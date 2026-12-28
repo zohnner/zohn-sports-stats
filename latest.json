@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T17:30:58.634Z",
+  "ranAt": "2026-12-28T17:40:59.643Z",
   "dryRun": false,
-  "itemCount": 686,
+  "itemCount": 663,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "drake-maye|injury|2026-12-28",
-      "firedAt": "2026-12-28T17:30:58.634Z",
+      "id": "drake-maye|remarks|2026-12-28",
+      "firedAt": "2026-12-28T17:40:59.643Z",
       "update": false,
       "entity": {
         "name": "Drake Maye",
@@ -185,37 +185,19 @@
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "“Seriously turned into a clickbaiting hack”: NFL fans rip “ultimate fraud” Ian Rapoport over false Drake Maye injury report - Sportskeeda",
+      "event": "remarks",
+      "headline": "Mike Vrabel says Drake Maye won’t practice this week. When could the Patriots QB return? - The New York Times",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 7,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T17:01:00.000Z",
-      "score": 27,
+      "firstSeenAt": "2026-12-28T17:17:00.000Z",
+      "score": 26,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "“Seriously turned into a clickbaiting hack”: NFL fans rip “ultimate fraud” Ian Rapoport over false Drake Maye injury report - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQdF9YTmlNN2VhTDBvUF8wV3lTbVRXa2JOZXRkTHRWUDM1aWZpRXg2WV9QeHM0RUlhVFlKUnV4ZndkN3ZsRzF0TGdRdnhsdC13MElHUko4MXVpbTM1QzU0VjNvLVRuWUVYc1pYTWxfbU1GZlNkRVJWaGZ3dmhDVkRPeEh1cVpOLXB2eXlIVmdvNGNhWGNyRFMxNmtyZUt6TUxReDF6bklnU3plQmFjRHY4dlZqWEsyRmpLQW4wRU9sQ3hzOWs0eFlFTUUtT3ZXeVVvVjhLQTVDTEtVRnM?oc=5",
-          "at": "2026-12-28T17:01:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots Announce Disappointing Drake Maye Injury News Before Broncos Showdown - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOMmhURjRzYjJGV29PSXphdTA1S1hNLTlnMzNESnp4MjFIc2xERHltbjBoVk9lYVhkQ0ZSRzBOVmt1eXhEWkNrSWFVMlFXdVkxZjRlTEIzcWhNUEh4UXE1YUw4V0xQZ3F4RjFNNGlTRU52cnQtVTlNU1lOUnJ5bXF1MVIxNERoby16eHViQms2ZEJfOVZXR0hr?oc=5",
-          "at": "2026-12-28T17:02:12.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Mike Vrabel provides update on Drake Maye as Patriots QB continues to recover from fibula injury - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPSTh1LTE5cDRPTTBpRTI1MWNnWmhfN1kxMVM1R3N3Zy1Xd2d0WHJGOWJFeWUtblhNTnJzOVZoRWpfamg0c0t0M2JuUV9ZTTNjcGZFNExNZDFRQXBZdzVwNmprdV94Tl9ENDdZS21pVnJvbEdaUXVDc3hvZC0tU2RwaGtIVkhGUWxTMmlON3pNdDNiUlducnc?oc=5",
-          "at": "2026-12-28T17:07:09.000Z"
-        },
         {
           "family": "google_news",
           "title": "Drake Maye’s next injury update can’t come fast enough after DeVito implosion - lindyssports.com",
@@ -239,11 +221,23 @@
           "title": "Vrabel sets record straight on Drake Maye injury situation - 98.5 The Sports Hub",
           "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQc0RvVGxtLW0tVnVGdXlsWmFvckhSSHcwTUZpd2dTMGVhaVhsVGZhb08ySDZSR2cxTVpYYUJ1Nm9temdXVEpjWkJUZXBEeEQyaW1jdWdYQmo3WjRiWGViTUNsTHljRmJiZ2N0MXpnTzdIenpabVc3eGZOZENoc3Y1M2QyVXJ3UQ?oc=5",
           "at": "2026-12-28T17:19:54.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Mike Vrabel says Drake Maye won't practice this week. Will Patriots QB return in regular season? - NFL.com",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQaDNXTmF2UWM5Zk1aMWluRnN5T0JtQzhBUU9CdlpFMDZ3b29CV0JXa2xMdUFOaW1FdmdYU3Q1Rm5pRDlFTFJVREhZVXNzLVBpZUtKTWZpdGJoM2trZHBNZEx0NzljSUpqN2Jwbk9lWmhUdFNsdDBmNFotSElVbmZsOS04R1RNVVUweGV6MENXN1V0eHlBd2cw?oc=5",
+          "at": "2026-12-28T17:27:14.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Drake Maye will not practice this week, Patriots head coach Mike Vrabel says - CBS News",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPdGlETFBUVllEOXhxSEZGTHg2YUZkTkFkcmJvaXJoRl9kb0xqWHdQbTlPaHVZR0d6Wno4MEdLU2lNT0RoNnFoYUxxVWpMZXVENGlTa0hUN0wzVWJoaUJFNUtSSDBCckJhVEpmVHZFTGhWV1J4Z1g3RW50ODh0UkYwZHg1R0NOSVU?oc=5",
+          "at": "2026-12-28T17:30:23.000Z"
         }
       ],
       "searchHints": [
         "Drake Maye press conference",
-        "Drake Maye injury",
+        "Drake Maye remarks",
         "Drake Maye locker room"
       ]
     }
