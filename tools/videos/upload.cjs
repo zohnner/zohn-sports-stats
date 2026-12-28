@@ -39,16 +39,45 @@ function client(site, key, fetchImpl = fetch, { gapMs = 1200, retries = 3 } = {}
     };
 }
 
-async function uploadDir(dir, api, { log = console.log, adjust = m => m } = {}) {
+// Upload the file and poster, then prove the studio index lists both (D-272).
+// Every write rewrites the whole index from a KV read that can be up to a
+// minute old, so the poster's write can drop the file's record: the video is
+// stored, but the dashboard says "no file". A read that shows both sizes is
+// proof. A read that doesn't may itself be old, so it is repeated after KV has
+// settled, and only then is the missing piece sent again.
+const SETTLE_MS = 65000;
+async function storeVerified(api, id, { video, poster = null }, { settleMs = SETTLE_MS, wait = sleep, log = () => {} } = {}) {
+    const lost = async () => {
+        const v = (await api.list()).find(x => x.id === id) || {};
+        return { video: v.bytes !== video.length, poster: !!poster && v.posterBytes !== poster.length };
+    };
+    const lostAfterSettling = async () => {
+        let l = await lost();
+        if (l.video || l.poster) { await wait(settleMs); l = await lost(); }
+        return l;
+    };
+    await api.putFile(id, video);
+    if (poster) await api.putPoster(id, poster);
+    let l = await lostAfterSettling();
+    for (let again = 0; again < 2 && (l.video || l.poster); again++) {
+        log(`${id}: the studio index lost the ${l.video ? 'video' : 'poster'}; sending it again`);
+        // One write per pass, so the next pass reads a settled index.
+        if (l.video) await api.putFile(id, video); else await api.putPoster(id, poster);
+        await wait(settleMs);
+        l = await lost();
+    }
+    if (l.video || l.poster) throw new Error(`${id}: uploaded, but the studio index still has no ${l.video ? 'video' : 'poster'} for it`);
+}
+
+async function uploadDir(dir, api, { log = console.log, adjust = m => m, wait = sleep } = {}) {
     const meta = adjust(JSON.parse(fs.readFileSync(path.join(dir, 'meta.json'), 'utf8')));
     const errs = core.validateMeta(meta);
     if (errs.length) throw new Error(`${dir}/meta.json: ${errs.join('; ')}`);
     const video = fs.readFileSync(path.join(dir, 'video.mp4'));
     if (video.length > core.MAX_BYTES) throw new Error(`${meta.id}: video is ${(video.length / 1048576).toFixed(1)} MB, over the limit`);
     await api.putMeta(meta);
-    await api.putFile(meta.id, video);
     const poster = path.join(dir, 'poster.jpg');
-    if (fs.existsSync(poster)) await api.putPoster(meta.id, fs.readFileSync(poster));
+    await storeVerified(api, meta.id, { video, poster: fs.existsSync(poster) ? fs.readFileSync(poster) : null }, { wait, log });
     log(`uploaded ${meta.id} (${meta.kind}, ${meta.visibility}, ${(video.length / 1048576).toFixed(1)} MB)`);
     return meta;
 }
@@ -66,4 +95,4 @@ if (require.main === module) {
     else uploadDir(dir, client(siteArg(args), key)).catch(e => { console.error(e.message); process.exitCode = 1; });
 }
 
-module.exports = { client, uploadDir, siteArg, DEFAULT_SITE };
+module.exports = { client, storeVerified, uploadDir, siteArg, DEFAULT_SITE };

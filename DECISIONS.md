@@ -4829,6 +4829,20 @@ Tests: `tests/gameKit.test.js`.
 
 **Otherwise.** The page waits for live results as before, but asks ESPN only for weeks with an open game. If ESPN can't be reached the file shows under the existing "live results aren't loading" notice, where a first visit used to get an error page.
 
+---
+
+## D-272 — Video studio: an upload is proven before its receipt, and posted clips go after 14 days (2026-12-27)
+
+**Why.** The Burrow clip uploaded on 2026-12-27 got a `STUDIO: uploaded` receipt, but the dashboard said "no file" and wouldn't download it. The bytes were in KV; the index entry had the poster's size and not the video's. Every write reads the whole index and writes it back, and a KV read can be up to a minute old, so the poster's write most likely started from an index older than the file's write, 6 seconds earlier. One of 163 videos had this.
+
+**What.** `storeVerified` (`tools/videos/upload.cjs`) reads the index back after an upload and accepts only matching sizes. If one is missing it waits 65 seconds, checks again, sends the lost piece again, and fails without a receipt if that doesn't hold. Data videos and clips both use it. The admin API now returns 503 when it can't read the index; before, a failed read counted as an empty list and the next write would have erased every entry.
+
+**Dashboard.** It reloads when its tab comes back into view, shows each video's upload time, and says a video without a file needs uploading again.
+
+**Retention.** Posted interview clips are deleted 14 days after posting (was 60 days after their date). At about 29 MB a day the 900 MB limit would have been reached around January 11. The API stamps `postedAt`; clips posted earlier count from their last change. Data videos keep 60 days, and nothing unposted is deleted.
+
+**Not fixed.** Two writers at the same moment can still drop each other's change. A per-video key would end that, and would cost a list call or a read per video.
+
 ## D-273 — ESPN proxies get a 200 ms head start, not a veto (2026-12-27)
 
 **Why.** ESPN still refuses Cloudflare (D-176), and the refusal is slow: 0.3 to 1.1 s measured on 2026-12-27 across `/api/{nfl,ncaaf,ncaab,wnba,nba,news}`. `_espnFetch` waited for it before asking ESPN from the browser, so every first visit to an ESPN-backed page paid that before any score could arrive. The breaker only helps from the second request on.
