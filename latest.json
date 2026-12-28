@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T00:40:57.784Z",
+  "ranAt": "2026-12-28T00:51:00.477Z",
   "dryRun": false,
-  "itemCount": 626,
+  "itemCount": 631,
   "watching": 65,
   "health": [
     {
@@ -175,71 +175,71 @@
   ],
   "candidates": [
     {
-      "id": "jalen-brunson|injury|2026-12-27",
-      "firedAt": "2026-12-28T00:40:57.784Z",
+      "id": "mike-mccarthy|benched|2026-12-27",
+      "firedAt": "2026-12-28T00:51:00.477Z",
       "update": false,
       "entity": {
-        "name": "Jalen Brunson",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Mike McCarthy",
+        "kind": "coach",
+        "sport": "nfl",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Jalen Brunson Injury: Heads to locker room Sunday - RotoWire",
+      "event": "benched",
+      "headline": "Mike McCarthy's Bold Steelers Prediction: Benched Will Howard Will Be An 'Excellent QB' - Steeler Nation",
       "sourceFamilies": [
+        "espn",
         "google_news",
-        "trends",
         "yahoo"
       ],
       "sourceCount": 3,
       "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T00:15:39.000Z",
-      "score": 44,
+      "firstSeenAt": "2026-12-28T00:22:30.000Z",
+      "score": 36,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jalen Brunson Injury: Heads to locker room Sunday - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOOF9Va0R6VmFhOVVjczcwN1VPS2hlVWFHT0tERjVzQXVZY2d3Sm1xWUtFZUVHOU1HWnRVWWlzTDBUVURwOEp2SS1XTjF2ZlRYOG5sZXlDNEZDZDF1S2tIMUdtSGFVdUczOTEtelNwRXd3Qmc5OHdZTk52YmJEeUdsU19QVFB2dXNROTJpR1NLYTFmV3JSVU1yWUpvM20tNmgtNG5r?oc=5",
-          "at": "2026-12-28T00:15:39.000Z"
+          "title": "Mike McCarthy's Bold Steelers Prediction: Benched Will Howard Will Be An 'Excellent QB' - Steeler Nation",
+          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNVU10VVNfRGptX2xsekhhZW9UT0dJemthQWlacTZxR21UVW5JdXM4Ymoxb0hiN3ZWRDZVMmlMR202Rk9OYVIyQlhWbnJQSTg5d1psbmRzUGRjTFZXdEFYbzFieUJHakJQTmpaT0c4cFdYZ1dKV0RtVnV6TG5WSHlpTmdfVQ?oc=5",
+          "at": "2026-12-28T00:22:30.000Z"
         },
         {
-          "family": "trends",
-          "title": "jalen brunson",
-          "url": "https://www.postingandtoasting.com/knicks-analysis/92793/five-takeaways-from-the-knicks-christmas-day-loss-to-the-spurs",
-          "at": "2026-12-28T00:20:00.000Z"
+          "family": "google_news",
+          "title": "Steelers players continue to call out Mike McCarthy - Behind the Steel Curtain",
+          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPY1VyTVhta2VsM1lidHF1YlVpckpLODVjdzJZa2JtMTJYSjFZTHl0M09sQjIzaDFCN0p1R3VfVjJEUVlzUkZWUVBtWEowNzUyUHBJNTNpTEYtTlZjTXZOa1V3enRwRWVXQVJVVC1Pd0RTdTdIQmtsTnVlTFpSemJ1RkFYb0xiY3pHNnhrVzNzUDFUbXZFR0MzN1dhWmtTRUduQ2JoR1djaTI3TE50WmFtYUZyRTY5TzlwRHpNWGx3?oc=5",
+          "at": "2026-12-28T00:32:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Knicks star Jalen Brunson returns vs. Nets after injury scare in the first half",
-          "url": "https://sports.yahoo.com/nba/breaking-news/article/knicks-star-jalen-brunson-returns-vs-nets-after-injury-scare-in-the-first-half-003828015.html",
-          "at": "2026-12-28T00:22:55.000Z"
+          "title": "Steelers players continue to call out Mike McCarthy",
+          "url": "https://sports.yahoo.com/nfl/articles/steelers-players-continue-call-mike-003224018.html",
+          "at": "2026-12-28T00:32:24.000Z"
         },
         {
           "family": "google_news",
-          "title": "Knicks star Jalen Brunson leaves for locker room with apparent shoulder injury after collision with Nets' Noah Clowney - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikAJBVV95cUxOX0ZfbWV1czhnTkF6VVhielhvcVNsZVlCbWVneTdYaWNjRnFsdFhJZkQ3cTB5ZHVfbkJhaGhCOHZwdGJ1a3lWSVBqZXE5RnhnUFpDdGpFNld6N2hMcldKNjBQVkxzNkpSSVhaY2U4UXMtd0dJZy1yMm5YTmpqaDB4RDhVSWZoRWctcGdTWDA4VmQwUzNsSVZlQmgxRDVlcE5rQ2FBWEJpMFpOaXpNN3o4dUxQLTl3aWUzemNfMUZKZ2tRb29WQkpuRUw0eUx2YW9GQnBsbVZzUDNUTDVYQU5PY3hJb0RGWVM1NGpIWFFMVm10S1FCX2FzeURsWnFHSHV2MmFzU2Y5SW1JVHB1M1Q5WQ?oc=5",
-          "at": "2026-12-28T00:25:46.000Z"
+          "title": "'Beg him to come back' - Mike McCarthy must say sorry to Aaron Rodgers, says Emmanuel Acho - HITC",
+          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaFF6OFpJVVRyLVRpRUIxQzNtTEMwTGJEYllWeUk1OUpTWlJicjJYU2ZhR21uUzVQYTVnQWdsMnlUb1NlODVrMzBfU2tyeGhZM3F4U2NEa0tYZzJtRzl0NzVtME5hN2hrbUUxd3lET0dfMmZyZWk2TC1peE1tdWZCY3dCYXVMUE4zNTZraTVrampST1lHWDA0Q29NLWZzU3VqcTFYaUtoV09zbFE?oc=5",
+          "at": "2026-12-28T00:35:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "What happened to Jalen Brunson? Live injury updates for Knicks vs. Nets on Sunday 12/27/26 - DraftKings Network",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQWmVSa1dmOWpZOXVwYXVVcW1CdGxGRi1LX0VWNTZXVWZzUDF1cS05UTc3SElsYmIzMnE3RFlfWTFlNVhGZ245UGN3ei1xUXprUThJaFNrbXVQWGVlMVU2dzNSNkIycXRHZnFNb19oalFJSFZmWS1QMU42cjlMS3kyREJYMHV5b3A4TlFKbnpEZktGQlV2Mk9iZWdvNFdVLTZwN1JPNFA0Q0tab3Rsa0djX2JoanNRRURCSDh3UHIzMVpBb0czSVZ0OE9UQ3R0MVZE?oc=5",
-          "at": "2026-12-28T00:31:03.000Z"
+          "title": "Mike McCarthy: Steelers will start rookie QB Drew Allar vs. Titans - SRN News",
+          "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOOFpROC11X3VvYzFLelNpUEowQkwwZURSZ3R4MTdjRFhvd1Q4a3dpVjVXaWJFN2pBVi1lSjV5WU82UV9ZMDYteV9pZ3FEeFE3N3pmRkg0VWFMcnc1NmpCOUpqSXZEajBpSTdpT09DLTdCRC1RTU8wN0ZEWndLTTZadEp0NkdtRkFOMjBVM2JR?oc=5",
+          "at": "2026-12-28T00:35:32.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Knicks star Jalen Brunson returns vs. Nets after injury scare in the first half - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPQmhlQS1Fd01LQ21PZndmbmotRldjcXdHTUFTdDI3Wm1TWXNHWGU5ZnlmOWJLVEZQSV80Yy1hbEVNLXZrQmFFYzI0bkQ2TXlJdGI1MHVTOUp5OEt0ZWoyc1A2aV9PT3JZdG1PSHg2TVdUTHVLTW11dmxBNmhIcW14SmFzOERHQlNxVVA4YjRrS05vQUNKUE91N0N0ZjZUX3Q0ZlQwOEFnei1tU2p5Ykt5ZXBUTnBkUGpMMXBEaHhOR3ZKTmRi?oc=5",
-          "at": "2026-12-28T00:38:00.000Z"
+          "family": "espn",
+          "title": "Steelers to start QB Drew Allar in Week 17 after rookie replaces Will Howard",
+          "url": "https://www.espn.com/nfl/story/_/id/50896428/steelers-stick-drew-allar-qb1-week-17",
+          "at": "2026-12-28T00:48:18.000Z"
         }
       ],
       "searchHints": [
-        "Jalen Brunson press conference",
-        "Jalen Brunson injury",
-        "Jalen Brunson locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy benched",
+        "Mike McCarthy locker room"
       ]
     }
   ]
