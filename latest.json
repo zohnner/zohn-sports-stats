@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-28T20:50:57.822Z",
+  "ranAt": "2026-12-28T21:00:59.770Z",
   "dryRun": false,
-  "itemCount": 579,
+  "itemCount": 681,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,144 @@
   ],
   "candidates": [
     {
-      "id": "karl-anthony-towns|signed|2026-12-28",
-      "firedAt": "2026-12-28T20:50:57.822Z",
+      "id": "jerry-jones|signed|2026-12-28",
+      "firedAt": "2026-12-28T21:00:59.770Z",
       "update": false,
       "entity": {
-        "name": "Karl-Anthony Towns",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Jerry Jones",
+        "kind": "owner",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "signed",
+      "headline": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR - CBS Sports",
+      "sourceFamilies": [
+        "cbs",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-28T20:33:46.000Z",
+      "score": 23,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNY1pSa3EtQXJsaTNQbUdlYjh3SElzV1Q5U2pGQW1yZ2NwTXVvRE9ZM2hLQWdya0xxY0tJbENTVngzbHlrWjdsMU84Z3BQSVhFNEZtNjhNczJYWW5DSFhuNDJVNHZoSzFvX3hreXV2NGprT2FSS0FmR1RiRTBBY1lhNUc0eGdTSklkNng3UWlGNks4dHc3LXdF?oc=5",
+          "at": "2026-12-28T20:33:46.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR",
+          "url": "https://www.cbssports.com/nfl/news/how-cowboys-can-afford-george-pickens-contract-extension/",
+          "at": "2026-12-28T20:33:46.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "\"This is not true\"- Cowboys insider Clarence Hill Jr calls out Shannon Shape over claim about Jerry Jones' control over Dallas media - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVFJ5YnczTjBLMmdqTTBPRkVpa2h0aURzaTFvTDVPa0ppOU45ekxFYm0yM0UtUVlVN2pVbzFvQXZoajJIWkFCRmdzVFJLY2E1eVR3NnBNQXIzeWV6SWtCQTlxTjFoMlZLR1hrcWtxdTNBbHYxTUJUa01GQTMzZXFJM1ZfNXN3RDh6MExZMlFsUC1XZUI5WVBQUmdUUlJRNnBzbVNJcnJIWmM5R1BmWnBCX0FMQmVQYTZfRFNPbFJnU1IxeHpGem9HQkFzUXZfbFJ2N3VRbHhR?oc=5",
+          "at": "2026-12-28T20:40:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Jerry Jones press conference",
+        "Jerry Jones signed",
+        "Jerry Jones locker room"
+      ]
+    },
+    {
+      "id": "dak-prescott|signed|2026-12-28",
+      "firedAt": "2026-12-28T21:00:59.770Z",
+      "update": false,
+      "entity": {
+        "name": "Dak Prescott",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "signed",
-      "headline": "Josh Hart extension? What the Knicks do next after Karl-Anthony Towns' deal - Yahoo Sports",
+      "headline": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR - CBS Sports",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T20:36:26.000Z",
+      "firstSeenAt": "2026-12-28T20:33:46.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Josh Hart extension? What the Knicks do next after Karl-Anthony Towns' deal - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZXQwY0RwVHoxc3pUc2l4LVBYbWNiTW51SVcyc1NpQ1haZi1Qby1hLWhLbzExbGVjMlY5c3RBZnMtM2QzLVRkTUU1Sk5mVTNwYWI2S01XUV9iRXZxTlF2aUdyb0VUSGpVejJHUXFkNDdvZHVUT2ZSRmh4SFctbTZZV1hock03WWRwcVQzMlB0d0ZLZjUwT19CQmwzdEg4bzFyaDMtSDN5Vlh4SHBGVDJaeGxTNzB3OGw3LUx5RjhQak1FTjA?oc=5",
-          "at": "2026-12-28T20:36:26.000Z"
+          "title": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNY1pSa3EtQXJsaTNQbUdlYjh3SElzV1Q5U2pGQW1yZ2NwTXVvRE9ZM2hLQWdya0xxY0tJbENTVngzbHlrWjdsMU84Z3BQSVhFNEZtNjhNczJYWW5DSFhuNDJVNHZoSzFvX3hreXV2NGprT2FSS0FmR1RiRTBBY1lhNUc0eGdTSklkNng3UWlGNks4dHc3LXdF?oc=5",
+          "at": "2026-12-28T20:33:46.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Josh Hart extension? What the Knicks do next after Karl-Anthony Towns' deal",
-          "url": "https://sports.yahoo.com/nba/article/josh-hart-extension-what-the-knicks-do-next-after-karl-anthony-towns-deal-203626632.html",
-          "at": "2026-12-28T20:36:26.000Z"
+          "family": "cbs",
+          "title": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR",
+          "url": "https://www.cbssports.com/nfl/news/how-cowboys-can-afford-george-pickens-contract-extension/",
+          "at": "2026-12-28T20:33:46.000Z"
         }
       ],
       "searchHints": [
-        "Karl-Anthony Towns press conference",
-        "Karl-Anthony Towns signed",
-        "Karl-Anthony Towns locker room"
+        "Dak Prescott press conference",
+        "Dak Prescott signed",
+        "Dak Prescott locker room"
+      ]
+    },
+    {
+      "id": "dallas-cowboys|signed|2026-12-28",
+      "firedAt": "2026-12-28T21:00:59.770Z",
+      "update": false,
+      "entity": {
+        "name": "Dallas Cowboys",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DAL",
+        "teamId": null
+      },
+      "event": "signed",
+      "headline": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR - CBS Sports",
+      "sourceFamilies": [
+        "cbs",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-28T20:33:46.000Z",
+      "score": 18,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNY1pSa3EtQXJsaTNQbUdlYjh3SElzV1Q5U2pGQW1yZ2NwTXVvRE9ZM2hLQWdya0xxY0tJbENTVngzbHlrWjdsMU84Z3BQSVhFNEZtNjhNczJYWW5DSFhuNDJVNHZoSzFvX3hreXV2NGprT2FSS0FmR1RiRTBBY1lhNUc0eGdTSklkNng3UWlGNks4dHc3LXdF?oc=5",
+          "at": "2026-12-28T20:33:46.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "How Cowboys can afford a George Pickens contract extension as Jerry Jones, Dak Prescott want to retain star WR",
+          "url": "https://www.cbssports.com/nfl/news/how-cowboys-can-afford-george-pickens-contract-extension/",
+          "at": "2026-12-28T20:33:46.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "\"This is not true\"- Cowboys insider Clarence Hill Jr calls out Shannon Shape over claim about Jerry Jones' control over Dallas media - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPVFJ5YnczTjBLMmdqTTBPRkVpa2h0aURzaTFvTDVPa0ppOU45ekxFYm0yM0UtUVlVN2pVbzFvQXZoajJIWkFCRmdzVFJLY2E1eVR3NnBNQXIzeWV6SWtCQTlxTjFoMlZLR1hrcWtxdTNBbHYxTUJUa01GQTMzZXFJM1ZfNXN3RDh6MExZMlFsUC1XZUI5WVBQUmdUUlJRNnBzbVNJcnJIWmM5R1BmWnBCX0FMQmVQYTZfRFNPbFJnU1IxeHpGem9HQkFzUXZfbFJ2N3VRbHhR?oc=5",
+          "at": "2026-12-28T20:40:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys signed",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
