@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T13:41:00.313Z",
+  "ranAt": "2026-12-28T14:11:03.189Z",
   "dryRun": false,
-  "itemCount": 593,
+  "itemCount": 653,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|trade|2026-12-28",
-      "firedAt": "2026-12-28T13:41:00.313Z",
+      "id": "mike-mccarthy|fired|2026-12-28",
+      "firedAt": "2026-12-28T14:11:03.189Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Dak Prescott Trade Rumors Addressed by Jerry Jones Following Cowboys' Loss to Jaguars - Bleacher Report",
+      "event": "fired",
+      "headline": "Mike McCarthy has a blunt message for Steelers fans who want him fired after the crowd chants for his dismissal in Pittsburgh - A to Z Sports",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T13:23:06.000Z",
+      "firstSeenAt": "2026-12-28T14:00:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Cowboys' Jerry Jones says changes to come in 2027, but mum on names, details",
-          "url": "https://www.espn.com/nfl/story/_/id/50898509/cowboys-jerry-jones-says-changes-come-2027-mum-names-details",
-          "at": "2026-12-28T13:23:06.000Z"
+          "family": "google_news",
+          "title": "Mike McCarthy has a blunt message for Steelers fans who want him fired after the crowd chants for his dismissal in Pittsburgh - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQN1FqaWg4Uk5mZGltV1NlcmszeHAyd0JoZ09EakxuYy1kZnFHZnIySXVINkhneGhPUlhrTFRYa2pDV0ZtbExwNlFLMGdObkQya3lpSGNiMi1HQ0tqSnJvSkdkemUwemZWOU96a3hmQmlKWW0tTTgzM0NJTndXTnBDUHpGYzNydFowbmhPeTBad3pac1ctQkJMRmNOYTNiWlBPbUtWT0EtckZua2dnR1ppQXRBeGthODEwTG1GbFlGaUpjTjBHTl9XaFZEU21wT1k?oc=5",
+          "at": "2026-12-28T14:00:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Dak Prescott Trade Rumors Addressed by Jerry Jones Following Cowboys' Loss to Jaguars - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSGhzbERjOThES2dsZEZDU0FLbUw3Y096UXh2eHR0cUxZUmRkSkdra2RkN2FrS3d3SHRBYkFrODBSQjNJSHdDdkVOdl93SFFyc2FUZDFIZ3JJWnhQZ1pRRmdXWm54bVhZZ3JDWHJ1MERaQXpPSklRaXRjd0tEUUt3bEhGTW16ZGs4SU1DS0hXSHdPUG9OVlZpb3liX21icFAwZmxIeWNjcGhoZkhkMFRXT3hjYUYtNGJ5eXlXd0xuSzI?oc=5",
-          "at": "2026-12-28T13:23:29.000Z"
+          "family": "espn",
+          "title": "Rex rips Mike McCarthy: 'This has been a disaster. Coaching malpractice!'",
+          "url": "https://www.espn.com/video/clip/_/id/50900310/a-disaster-coaching-malpractice",
+          "at": "2026-12-28T14:08:40.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones trade",
-        "Jerry Jones locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy fired",
+        "Mike McCarthy locker room"
       ]
     }
   ]
