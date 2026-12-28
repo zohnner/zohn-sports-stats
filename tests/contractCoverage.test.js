@@ -484,3 +484,15 @@ test('planted faults: team weekly yards that disagree with the players\' rows, a
     const wrong = reg.map((r, i) => (i === 7 ? { ...r, receiving_yards: 1734 } : r));
     assert.match((await run('nflverse-player-reg', csv(REG_COLS, wrong), { weeks })).failures.join('\n'), /Player 7 receiving_yards: file says 1734, the weekly rows sum to 100/);
 });
+
+test('an NFL core athlete route maps to its own contract, and a wrong age fails it', async () => {
+    const all = sports.flatMap(s => s.contracts);
+    const CORE = 'https://sports.core.api.espn.com/v2/sports/football/leagues/nfl';
+    assert.equal(cov.classify(`${CORE}/athletes/11284`, all).contract, 'nfl-core-athlete');
+    assert.equal(cov.classify(`${CORE}/seasons/2026/types/2/athletes/11284/statistics`, all).contract, 'nfl-player-stats');
+    const born = '1986-09-01T07:00Z';
+    const now = new Date();
+    const age = now.getUTCFullYear() - 1986 - (now.getUTCMonth() < 8 ? 1 : 0);
+    assert.equal((await run('nfl-core-athlete', { id: '11284', fullName: 'Calais Campbell', age, dateOfBirth: born, experience: { years: 19 } })).status, 'pass');
+    assert.match((await run('nfl-core-athlete', { id: '11284', fullName: 'Calais Campbell', age: age - 5, dateOfBirth: born, experience: { years: 19 } })).failures.join('\n'), /gives/);
+});

@@ -32,6 +32,15 @@ function totalsDisagree(rows, key, expected, cols, label) {
     return null;
 }
 
+// Stories quote a player's age; ESPN sends both age and dateOfBirth.
+function ageMatchesDob(a) {
+    if (!a || !a.dateOfBirth || !Number.isFinite(a.age)) return `${a && a.fullName} has no age or dateOfBirth`;
+    const dob = new Date(a.dateOfBirth), now = new Date();
+    let age = now.getUTCFullYear() - dob.getUTCFullYear();
+    if (now.getUTCMonth() < dob.getUTCMonth() || (now.getUTCMonth() === dob.getUTCMonth() && now.getUTCDate() < dob.getUTCDate())) age--;
+    return Math.abs(age - a.age) <= 1 ? null : `${a.fullName}: age ${a.age}, dateOfBirth ${a.dateOfBirth} gives ${age}`;
+}
+
 async function csvRows(fetchJson, url) {
     const res = await fetchJson(url);
     return Array.isArray(res.json?.rows) ? res.json.rows : null;
@@ -339,6 +348,14 @@ module.exports = {
                     return total.summary === want ? null : `summary ${total.summary} != ${want}`;
                 }),
             ],
+        },
+        {
+            id: 'nfl-core-athlete',
+            mirrors: 'story source: ESPN core athlete (age, date of birth, experience; Calais Campbell story)',
+            sources: [/leagues\/nfl\/athletes\/\d+(\?|\s|$)/],
+            route: () => `${CORE}/athletes/11284`,
+            paths: ['id', 'fullName', 'age', 'dateOfBirth', 'experience.years'],
+            invariants: [L.predicate('age matches dateOfBirth', ageMatchesDob)],
         },
         {
             id: 'nfl-core-team-statistics',
