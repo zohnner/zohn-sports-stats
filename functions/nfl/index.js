@@ -28,7 +28,7 @@ const DESC  = "Free NFL fantasy tools: live Monte Carlo mock draft, value-based 
 const H1    = "NFL Stats & Fantasy Tools";
 const CANON = 'https://sportstrata.cc/nfl';
 const ROUTE = "nfl-home";
-const CARDS = [["Stat Leaders", "/nfl/leaders"], ["Mock Draft", "#nfl-mock"], ["Draft Kit", "#nfl-draftkit"], ["Standings", "#nfl-standings"], ["Scores", "#nfl-games"]];
+const CARDS = [["Stat Leaders", "/nfl/leaders"], ["Playoff Path", "/nfl/playoff-path"], ["Mock Draft", "#nfl-mock"], ["Draft Kit", "#nfl-draftkit"], ["Standings", "#nfl-standings"], ["Scores", "#nfl-games"]];
 
 async function teamDirectory() {
     try {

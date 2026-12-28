@@ -30,7 +30,7 @@ const { buildStandingsSections, buildLeaderCategories, computeRecords, parseCSV,
 test('fail-safe route matches each template\'s own success route', () => {
     const cases = {
         '/nfl': 'nfl-home', '/nba/': 'nba-home',
-        '/nfl/leaders': 'nfl-leaders', '/nfl/standings': 'nfl-standings', '/nba/leaders': 'nba-leaders',
+        '/nfl/leaders': 'nfl-leaders', '/nfl/standings': 'nfl-standings', '/nfl/playoff-path': 'nfl-playoff-path', '/nfl/playoff-path/kc': 'nfl-playoff-path-KC', '/nba/leaders': 'nba-leaders',
         '/ncaaf/rankings': 'ncaaf-rankings', '/ncaaf/leaders': 'ncaaf-leaders', '/wnba/standings': 'wnba-standings',
         '/nfl/team/jax': 'nfl-team-JAX', '/nfl/team/lar/los-angeles-rams': 'nfl-team-LAR',
         '/nfl/game/401873182': 'nfl-game-401873182', '/ncaaf/team/2/auburn': 'ncaaf-team-2',

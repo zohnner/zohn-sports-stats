@@ -128,6 +128,7 @@ function _nflLandingCards() {
             : [['nfl-mock', 'board', 'Mock Draft', 'Live Monte Carlo + value board'],
                ['nfl-draftkit', 'clipboard', 'Draft HQ', 'VORP rankings, tiers, sleepers']]),
         ['nfl-standings', 'table', 'Standings', 'Divisions, seeds, playoff picture'],
+        ...(inSeason ? [['nfl-playoff-path', 'clipboard', 'Playoff Path', 'What your team needs to get in']] : []),
         ['nfl-games', 'scores', 'Scores', 'Live scoreboard + game viewer'],
     ];
 }
@@ -3771,7 +3772,7 @@ async function _loadNFLLandingSignature() {
         }
         if (!confHtml && !powerHtml) { host.remove(); return; }
         host.innerHTML = (confHtml ? `<section class="sl-section">
-            <div class="sl-section-hdr"><span class="eyebrow">Playoff Picture</span><button class="sl-section-link" onclick="navigateTo('nfl-standings')">Full standings →</button></div>
+            <div class="sl-section-hdr"><span class="eyebrow">Playoff Picture</span><button class="sl-section-link" onclick="navigateTo('nfl-playoff-path')">What does your team need? →</button></div>
             <div class="sl-playoff-confs">${confHtml}</div></section>` : '') + powerHtml;
     } catch (err) {
         Logger.warn('NFL landing signature module failed', err && err.message, 'APP');
