@@ -1,6 +1,44 @@
 {
   "stories": [
     {
+      "slug": "2026-12-28-jaguars-back-to-back-11-win-seasons-first-since-1999",
+      "title": "Jaguars win 11 in back-to-back seasons for the first time since at least 1999",
+      "dek": "Jacksonville beat Dallas 30-24 by holding the Cowboys scoreless on their last 5 drives, 2 of which ended on downs inside the Jaguars' 20.",
+      "date": "2026-12-28",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "JAX",
+        "DAL"
+      ],
+      "players": [
+        "3915239",
+        "2576336"
+      ],
+      "hero_stat": "11-4 after 13-4; no back-to-back 11-win seasons in the 27 before, per nflverse",
+      "url": "/nfl/stories/2026-12-28-jaguars-back-to-back-11-win-seasons-first-since-1999",
+      "sport": "nfl"
+    },
+    {
+      "slug": "2026-12-28-jets-34-0-patriots-4th-losing-team-shutout-of-winner-since-1999",
+      "title": "Losing Jets blank winning Patriots 34-0, only the 4th shutout like it since 1999",
+      "dek": "New York entered 5-9 and New England 8-6; the only other team to do it this late in a season was Oakland, 45-0 over Tampa Bay in Week 15 of 1999.",
+      "date": "2026-12-28",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "NYJ",
+        "NE"
+      ],
+      "players": [
+        "4685413",
+        "4569618"
+      ],
+      "hero_stat": "4 shutouts by 34+ of a winning team by a losing one in 185 regular-season shutouts since 1999",
+      "url": "/nfl/stories/2026-12-28-jets-34-0-patriots-4th-losing-team-shutout-of-winner-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-27-burrow-4-touchdowns-117-yards-fewest-of-704-since-1999",
       "title": "Joe Burrow threw 4 TDs for 117 yards, the fewest of 704 such games since 1999",
       "dek": "His 4 scoring throws covered 23 yards combined, and 3 of them finished drives that began right after an Indianapolis turnover.",
