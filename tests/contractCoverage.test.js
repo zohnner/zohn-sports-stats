@@ -359,3 +359,128 @@ test('planted fault: a source nobody has reviewed is reported as unreviewed', ()
 test('a link to another story in this repo is a derived fact, not a third-party source', () => {
     assert.equal(cov.classify('https://raw.githubusercontent.com/zohnner/zohn-sports-stats/main/content/ncaab/stories/2026-11-14-x.facts.json', nba).state, 'derived');
 });
+
+// ── #474: routes stories cited with no contract until 2026-12-27 ──
+
+test('the routes from #474 each map to their own contract, and the bare lists do not swallow single-team routes', () => {
+    const all = sports.flatMap(s => s.contracts);
+    const c = src => cov.classify(src, all).contract;
+    const ESPN = 'https://site.web.api.espn.com/apis';
+    const NV = 'https://github.com/nflverse/nflverse-data/releases/download';
+    assert.equal(c('https://statsapi.mlb.com/api/v1/teams?sportId=1&season=2026'), 'mlb-teams');
+    assert.equal(c('https://statsapi.mlb.com/api/v1/teams/145/stats?stats=season&group=pitching'), 'mlb-team-stats');
+    assert.equal(c(`${ESPN}/site/v2/sports/basketball/nba/teams`), 'nba-teams-list');
+    assert.equal(c(`${ESPN}/site/v2/sports/basketball/nba/teams/22`), 'nba-team');
+    assert.equal(c(`${ESPN}/site/v2/sports/basketball/nba/teams/22/schedule?season=2027`), 'nba-team-schedule');
+    assert.equal(c(`${ESPN}/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2`), 'nba-athlete-career');
+    assert.equal(c(`${ESPN}/common/v3/sports/basketball/nba/athletes/{1966,3202,3992}/stats?seasontype=2`), 'nba-athlete-career');
+    assert.equal(c(`${ESPN}/common/v3/sports/basketball/nba/athletes/3975/gamelog?season=2027`), 'nba-athlete-gamelog');
+    assert.equal(c(`${ESPN}/site/v2/sports/football/nfl/teams/20`), 'nfl-team');
+    assert.equal(c(`${ESPN}/site/v2/sports/football/nfl/teams/kc/statistics`), 'nfl-team-statistics');
+    assert.equal(c('https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/teams/20/statistics'), 'nfl-core-team-statistics');
+    assert.equal(c(`${NV}/pbp/play_by_play_2026.csv.gz`), 'nflverse-pbp');
+    assert.equal(c(`${NV}/players/players.csv`), 'nflverse-players');
+    assert.equal(c(`${NV}/stats_team/stats_team_week_2026.csv`), 'nflverse-team-week');
+    assert.equal(c(`${NV}/stats_player/stats_player_reg_2012.csv`), 'nflverse-player-reg');
+    assert.equal(c(`${NV}/stats_player/stats_player_week_2026.csv`), 'nflverse-player-week');
+});
+
+test('a sportstrata.cc story page is a derived fact; any other sportstrata.cc page still needs review', () => {
+    assert.equal(cov.classify('https://sportstrata.cc/nba/stories/2026-11-11-knicks-102-points-allowed-fewest-nba', nba).state, 'derived');
+    assert.deepEqual(cov.classify('https://sportstrata.cc/nba/standings', nba), { state: 'external', host: 'sportstrata.cc' });
+    assert.equal(cov.sourceStatus('sportstrata.cc', '2026-12-27'), 'unreviewed');
+});
+
+test('a gzipped CSV route is unpacked into rows; a JSON route is read as before', () => {
+    const zlib = require('node:zlib');
+    const gz = zlib.gzipSync(Buffer.from('game_id,qtr\n2026_01_A_B,1\n'));
+    assert.deepEqual(check.readBody('https://x.test/pbp/play_by_play_2026.csv.gz', gz).json.rows, [{ game_id: '2026_01_A_B', qtr: '1' }]);
+    assert.deepEqual(check.readBody('https://x.test/a.json', Buffer.from('{"a":1}')).json, { a: 1 });
+    assert.equal(check.readBody('https://x.test/play_by_play_2026.csv.gz', Buffer.from('<html>'), false).json, null);
+});
+
+const teamList = n => Array.from({ length: n }, (_, i) => ({ id: i + 1, abbreviation: `T${i + 1}`, name: `Team ${i + 1}`, league: { id: i < n / 2 ? 103 : 104 }, division: { id: 200 } }));
+
+test('planted faults: an MLB team list with 29 teams, or two teams sharing an abbreviation', async () => {
+    assert.equal((await run('mlb-teams', { teams: teamList(30) })).status, 'pass');
+    assert.match((await run('mlb-teams', { teams: teamList(29) })).failures.join('\n'), /has 29, expected exactly 30/);
+    const dup = teamList(30); dup[1].abbreviation = 'T1';
+    assert.match((await run('mlb-teams', { teams: dup })).failures.join('\n'), /29 distinct abbreviations/);
+});
+
+test('planted faults: an NBA team list with 29 teams, or a repeated id', async () => {
+    const list = n => ({ sports: [{ leagues: [{ teams: teamList(n).map(t => ({ team: { ...t, displayName: t.name } })) }] }] });
+    assert.equal((await run('nba-teams-list', list(30))).status, 'pass');
+    assert.match((await run('nba-teams-list', list(29))).failures.join('\n'), /expected exactly 30/);
+    const dup = list(30); dup.sports[0].leagues[0].teams[5].team.id = 1;
+    assert.match((await run('nba-teams-list', dup)).failures.join('\n'), /29 distinct ids/);
+});
+
+test('planted faults: NBA career stats with no points column, or a season row one stat short', async () => {
+    const career = () => ({ categories: [{ name: 'totals', names: ['gamesPlayed', 'points'], totals: ['1085', '26990'],
+        statistics: [{ season: { year: 2010 }, stats: ['80', '1399'] }, { season: { year: 2027 }, stats: ['28', '780'] }] }] });
+    assert.equal((await run('nba-athlete-career', career())).status, 'pass');
+    const renamed = career(); renamed.categories[0].names[1] = 'pts';
+    assert.match((await run('nba-athlete-career', renamed)).failures.join('\n'), /no category names points/);
+    const short = career(); short.categories[0].statistics[1].stats.pop();
+    assert.match((await run('nba-athlete-career', short)).failures.join('\n'), /totals 2027: 1 stats for 2 names/);
+});
+
+test('planted faults: an NFL team record whose summary disagrees, and core team stats without sacks', async () => {
+    const team = (w, l, t, summary) => ({ team: { id: '20', abbreviation: 'NYJ', record: { items: [{ type: 'total', summary,
+        stats: [{ name: 'wins', value: w }, { name: 'losses', value: l }, { name: 'ties', value: t }] }] } } });
+    assert.equal((await run('nfl-team', team(5, 9, 0, '5-9'))).status, 'pass');
+    assert.equal((await run('nfl-team', team(5, 8, 1, '5-8-1'))).status, 'pass');
+    assert.match((await run('nfl-team', team(5, 9, 0, '5-8'))).failures.join('\n'), /summary 5-8 != 5-9/);
+    const cats = sacks => ({ splits: { categories: ['general', 'passing', 'rushing', 'receiving', 'defensive'].map(name => ({ name,
+        stats: [{ name: name === 'defensive' ? 'sacks' : 'x', value: sacks }] })) } });
+    assert.equal((await run('nfl-core-team-statistics', cats(40))).status, 'pass');
+    assert.match((await run('nfl-core-team-statistics', cats(null))).failures.join('\n'), /defensive sacks is null/);
+});
+
+const csv = (columns, rows) => lib.parseCsv(`${columns.join(',')}\n${rows.map(r => columns.map(c => r[c] ?? '').join(',')).join('\n')}\n`);
+const PBP_COLS = ['game_id', 'season', 'season_type', 'week', 'home_team', 'away_team', 'posteam', 'qtr', 'time', 'yardline_100', 'total_home_score', 'total_away_score'];
+
+test('planted faults: play-by-play whose running score misses the final, or that is missing a finished game', async () => {
+    const play = (h, a) => ({ game_id: '2026_02_DEN_JAX', season: '2026', season_type: 'REG', week: '2', home_team: 'JAX', away_team: 'DEN', qtr: '4', total_home_score: h, total_away_score: a });
+    const games = [{ game_id: '2026_02_DEN_JAX', season: '2026', gameday: '2026-09-14', home_score: '13', away_score: '20' }];
+    const pbp = csv(PBP_COLS, [play(0, 0), play(13, 6), play(13, 20)]);
+    assert.equal((await run('nflverse-pbp', pbp, { season: 2026, games })).status, 'pass');
+    assert.match((await run('nflverse-pbp', csv(PBP_COLS, [play(0, 0), play(13, 17)]), { season: 2026, games })).failures.join('\n'), /ends 17-13, games\.csv says 20-13/);
+    const more = [...games, { game_id: '2026_02_KC_LV', season: '2026', gameday: '2026-09-14', home_score: '10', away_score: '24' }];
+    assert.match((await run('nflverse-pbp', pbp, { season: 2026, games: more })).failures.join('\n'), /1 finished game\(s\) missing, e\.g\. 2026_02_KC_LV/);
+    const csvRenamed = lib.parseCsv('game_id,qtr,home_score_running\n');
+    assert.match((await run('nflverse-pbp', csvRenamed, { season: 2026, games })).failures.join('\n'), /missing column\(s\)/);
+});
+
+const PLAYER_COLS = ['gsis_id', 'display_name', 'position', 'birth_date', 'rookie_season', 'draft_year', 'draft_round', 'draft_pick', 'draft_team', 'latest_team'];
+const draftClasses = () => {
+    const rows = [];
+    for (let y = 2000; y <= new Date().getUTCFullYear(); y++) for (let p = 1; p <= 32; p++) rows.push({ gsis_id: `00-${y}${p}`, display_name: `P ${y} ${p}`, draft_year: y, draft_round: 1, draft_pick: p });
+    for (let i = rows.length; i < 20000; i++) rows.push({ gsis_id: `00-x${i}`, display_name: `U ${i}` });
+    return rows;
+};
+
+test('planted faults: a player listed twice, or a first-round pick given to two players', async () => {
+    assert.equal((await run('nflverse-players', csv(PLAYER_COLS, draftClasses()))).status, 'pass');
+    const twice = draftClasses(); twice[20].gsis_id = twice[19].gsis_id;
+    assert.match((await run('nflverse-players', csv(PLAYER_COLS, twice))).failures.join('\n'), /appears twice/);
+    const pick = draftClasses(); pick[1].draft_pick = 1;
+    assert.match((await run('nflverse-players', csv(PLAYER_COLS, pick))).failures.join('\n'), /2000 pick 1 appears twice/);
+});
+
+test('planted faults: team weekly yards that disagree with the players\' rows, and season totals that do', async () => {
+    const TEAM_COLS = ['season', 'week', 'team', 'season_type', 'game_id', 'opponent_team', 'passing_yards', 'rushing_yards', 'def_sacks'];
+    const teams = Array.from({ length: 32 }, (_, i) => ({ season: 2026, week: 1, team: `T${i}`, season_type: 'REG', game_id: `g${i}`, passing_yards: 200, rushing_yards: 100 }));
+    const players = teams.flatMap(t => [{ team: t.team, week: 1, season_type: 'REG', passing_yards: 200, rushing_yards: 60 }, { team: t.team, week: 1, season_type: 'REG', rushing_yards: 40 }]);
+    assert.equal((await run('nflverse-team-week', csv(TEAM_COLS, teams), { season: 2026, players })).status, 'pass');
+    const off = teams.map((t, i) => (i === 3 ? { ...t, rushing_yards: 99 } : t));
+    assert.match((await run('nflverse-team-week', csv(TEAM_COLS, off), { season: 2026, players })).failures.join('\n'), /T3 week 1 rushing_yards: file says 99, the weekly rows sum to 100/);
+
+    const REG_COLS = ['player_id', 'player_display_name', 'position', 'season', 'season_type', 'recent_team', 'games', 'passing_yards', 'rushing_yards', 'receptions', 'receiving_yards', 'def_sacks'];
+    const reg = Array.from({ length: 1500 }, (_, i) => ({ player_id: `p${i}`, player_display_name: `Player ${i}`, season: 2025, season_type: 'REG', receiving_yards: 100 }));
+    const weeks = reg.flatMap(r => [{ player_id: r.player_id, season_type: 'REG', receiving_yards: 60 }, { player_id: r.player_id, season_type: 'REG', receiving_yards: 40 }, { player_id: r.player_id, season_type: 'POST', receiving_yards: 90 }]);
+    assert.equal((await run('nflverse-player-reg', csv(REG_COLS, reg), { weeks })).status, 'pass');
+    const wrong = reg.map((r, i) => (i === 7 ? { ...r, receiving_yards: 1734 } : r));
+    assert.match((await run('nflverse-player-reg', csv(REG_COLS, wrong), { weeks })).failures.join('\n'), /Player 7 receiving_yards: file says 1734, the weekly rows sum to 100/);
+});
