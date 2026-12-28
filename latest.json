@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-28T18:11:01.687Z",
+  "ranAt": "2026-12-28T20:50:57.822Z",
   "dryRun": false,
-  "itemCount": 628,
+  "itemCount": 579,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "deion-sanders|fired|2026-12-28",
-      "firedAt": "2026-12-28T18:11:01.687Z",
+      "id": "karl-anthony-towns|signed|2026-12-28",
+      "firedAt": "2026-12-28T20:50:57.822Z",
       "update": false,
       "entity": {
-        "name": "Deion Sanders",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "COLO",
-        "teamId": 38
+        "name": "Karl-Anthony Towns",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
       },
-      "event": "fired",
-      "headline": "Insider sends Deion Sanders hot seat warning entering 2027 season",
+      "event": "signed",
+      "headline": "Josh Hart extension? What the Knicks do next after Karl-Anthony Towns' deal - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T17:47:23.000Z",
+      "firstSeenAt": "2026-12-28T20:36:26.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Insider sends Deion Sanders hot seat warning entering 2027 season",
-          "url": "https://sports.yahoo.com/college-football/articles/insider-sends-deion-sanders-hot-174723729.html",
-          "at": "2026-12-28T17:47:23.000Z"
+          "family": "google_news",
+          "title": "Josh Hart extension? What the Knicks do next after Karl-Anthony Towns' deal - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZXQwY0RwVHoxc3pUc2l4LVBYbWNiTW51SVcyc1NpQ1haZi1Qby1hLWhLbzExbGVjMlY5c3RBZnMtM2QzLVRkTUU1Sk5mVTNwYWI2S01XUV9iRXZxTlF2aUdyb0VUSGpVejJHUXFkNDdvZHVUT2ZSRmh4SFctbTZZV1hock03WWRwcVQzMlB0d0ZLZjUwT19CQmwzdEg4bzFyaDMtSDN5Vlh4SHBGVDJaeGxTNzB3OGw3LUx5RjhQak1FTjA?oc=5",
+          "at": "2026-12-28T20:36:26.000Z"
         },
         {
-          "family": "google_news",
-          "title": "\"Read the Room\" \"Bad Timing\": Fans React as Deion Sanders Sends Message to Zaire Franklin Amid Kyle Monangai Controversy - College Sports Network",
-          "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPWGhJb3VfaUloRmo0cFFqOXVJeWFBa2EwTEZWSDRQaWdrME1DNGZYckw5T3JzMHdLNHk1NHpYRlFGT1NxRUp1MVZwZWFfWTBWY3ZQRlViaXg3TnNBTUstbENDUjZYU3d0QzdCTFZfRVExYTNEY1hIZmRudXlLTlVneS1UdDJDeG1uUUttQ2tjZHVuTDVJbHZFZG9qT1ZGb25hUTZaUjZ6dGUtS2U3XzBIRGNtZ0FzbmtSWFRGNFNPcTNDQW1hdUdpLTJOM08wdWIyOVRXTlFwWXJhTzNRT2JVWUUxWkFXc1hBQWNz?oc=5",
-          "at": "2026-12-28T17:53:51.000Z"
+          "family": "yahoo",
+          "title": "Josh Hart extension? What the Knicks do next after Karl-Anthony Towns' deal",
+          "url": "https://sports.yahoo.com/nba/article/josh-hart-extension-what-the-knicks-do-next-after-karl-anthony-towns-deal-203626632.html",
+          "at": "2026-12-28T20:36:26.000Z"
         }
       ],
       "searchHints": [
-        "Deion Sanders press conference",
-        "Deion Sanders fired",
-        "Deion Sanders locker room"
+        "Karl-Anthony Towns press conference",
+        "Karl-Anthony Towns signed",
+        "Karl-Anthony Towns locker room"
       ]
     }
   ]
