@@ -4816,3 +4816,15 @@ Tests: `tests/gameKit.test.js`.
 **Tiebreakers.** All steps through net points, from the league's published procedure. Net touchdowns and the coin toss have no data source here and are treated as unsettled. Checked against the wild card games actually played in 2002-2025: 48 of 48 conference brackets match, hosts included.
 
 **Not in this change.** The tap-a-winner simulator, a share image and the full "every way in" list. It does not use the Playoff Odds model (D-267, PR #447), whose tiebreakers stop at conference record on purpose for speed.
+
+---
+
+## D-271 — Playoff Path: first visit draws from a daily file (2026-12-27)
+
+**Why.** Loaded cold on production, `/nfl/playoff-path/kc` took 5.2 s to show an answer. 1.1 s went on the `/api/nfl` proxy failing (ESPN refuses Cloudflare, D-176), then the browser fetched 18 weekly scoreboards, 2.9 MB of JSON, for about 25 KB of facts.
+
+**What.** `tools/espn-snapshots.cjs` gains `nfl-playoff-path`: every game's teams, date and result plus the divisions and clinch marks, 22 KB. The edge page preloads it.
+
+**When the file may be shown.** Only while no unfinished game has kicked off, because until then no result can have changed. A TBD game counts as possibly started 36 hours before its placeholder date (Week 18 plays some on Saturday), and a file more than eight days old is not trusted while games remain. The page then checks ESPN behind the drawn answer and redraws only if something moved.
+
+**Otherwise.** The page waits for live results as before, but asks ESPN only for weeks with an open game. If ESPN can't be reached the file shows under the existing "live results aren't loading" notice, where a first visit used to get an error page.

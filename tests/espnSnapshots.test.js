@@ -83,6 +83,10 @@ test('every snapshot names a real proxy and a template that reads it', () => {
             assert.ok(proxy.includes(`/content/espn/${name}.json`), `${name} is read by /api/${spec.proxy}`);
             continue;
         }
+        if (spec.servedBy) {
+            assert.ok(fs.readFileSync(path.join(ROOT, spec.servedBy), 'utf8').includes(`/content/espn/${name}.json`), `${name} is read by ${spec.servedBy}`);
+            continue;
+        }
         const [kind, sport] = name.split('-');
         const tpl = fs.readFileSync(path.join(ROOT, 'functions', sport, `${kind}.js`), 'utf8');
         assert.match(tpl, new RegExp(`assetSnapshot\\(env, request\\.url, '${name}'\\)`), name);

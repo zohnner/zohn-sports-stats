@@ -275,11 +275,54 @@ function _ppGame(g, week) {
     };
 }
 
-async function _ppLoad({ fresh = false } = {}) {
+// The daily file (tools/espn-snapshots.cjs, D-271), or null. Saves a first visit
+// 18 scoreboards, and is the fallback when ESPN can't be reached at all.
+async function _ppSnapshot(season) {
+    try {
+        const res = await fetch('/content/espn/nfl-playoff-path.json', { signal: AbortSignal.timeout(3000) });
+        const file = res.ok ? await res.json() : null;
+        return file && file.data.season === season ? _ppFromSnapshot(file) : null;
+    } catch (_) { return null; }
+}
+
+function _ppFromSnapshot({ fetchedAt: ts, data }) {
+    return {
+        season: data.season, ts, stale: false,
+        teams: data.teams.map(({ clincher, ...t }) => ({ ...t, mark: PlayoffPath.officialMark(clincher) })),
+        games: data.games.map(([id, week, date, away, home, awayScore, homeScore, state, status]) => ({
+            id, week, date, home, away, homeScore, awayScore,
+            res: state === 'f' ? (homeScore > awayScore ? 1 : homeScore < awayScore ? 0 : 0.5) : null, live: false, status,
+        })),
+    };
+}
+
+// True when nothing can have changed since `d` was saved: no unfinished game has
+// kicked off. A TBD game carries a placeholder date, and Week 18 plays some of
+// those a day early. Past eight days a schedule change could have been missed.
+const _PP_DAY = 24 * 60 * 60 * 1000;
+function _ppStillTrue(d, now = Date.now()) {
+    const open = d.games.filter(g => g.res === null);
+    return !open.length || (now - d.ts < 8 * _PP_DAY && open.every(g => now < Date.parse(g.date) - (/TBD/i.test(g.status) ? 1.5 * _PP_DAY : 0)));
+}
+
+// This browser's own last copy if it still holds, else the newer of it and the daily file.
+async function _ppSaved(season) {
+    const last = ApiCache.get(`nflpp:last:${season}`);
+    if (last && _ppStillTrue(last)) return last;
+    const file = await _ppSnapshot(season);
+    return file && last ? (last.ts > file.ts ? last : file) : file || last || null;
+}
+
+async function _ppLoad({ fresh = false, saved = null } = {}) {
     const season = _nstdSeasonDefault();
     const doneKey = `nflpp:weeks:${season}`, lastKey = `nflpp:last:${season}`;
     try {
         const done = ApiCache.get(doneKey) || {};
+        // Finished weeks come from the saved copy, so only open ones go to ESPN.
+        if (saved) for (let w = 1; w <= _PP_WEEKS; w++) {
+            const list = saved.games.filter(g => g.week === w);
+            if (!done[w] && list.length >= 12 && list.every(g => g.res !== null)) done[w] = list;
+        }
         let ts = Date.now();
         const rowsP = fetchNFLStandings(season);
         rowsP.catch(() => {}); // awaited below; the weeks may fail first
@@ -308,7 +351,7 @@ async function _ppLoad({ fresh = false } = {}) {
         return data;
     } catch (err) {
         Logger.warn('playoff path: live data failed', err && err.message, 'NFL');
-        const last = _pp.data || ApiCache.get(lastKey);
+        const last = _pp.data || saved || ApiCache.get(lastKey);
         if (last) return { ...last, stale: true };
         throw err;
     }
@@ -372,8 +415,11 @@ async function loadNFLPlayoffPath(view) {
     if (window.setBreadcrumb) setBreadcrumb('nfl-playoff-path', null);
     grid.innerHTML = _ppSkeleton();
     const asked = _ppAbbr(String(view || '').replace(/^nfl-playoff-path-?/, '')) || _ppRemembered();
+    const saved = await _ppSaved(_nstdSeasonDefault());
+    if (token !== _pp.token || !_ppOnPage()) return;
+    const ready = !!saved && _ppStillTrue(saved);
     let d;
-    try { d = _pp.data = await _ppLoad(); } catch (err) {
+    try { d = _pp.data = ready ? { ...saved, stale: false } : await _ppLoad({ saved }); } catch (err) {
         if (token !== _pp.token || !_ppOnPage()) return;
         grid.innerHTML = `<div class="pp-wrap"><div class="pp-card pp-error">
             <h1 class="pp-h1">NFL playoff paths</h1>
@@ -388,7 +434,21 @@ async function loadNFLPlayoffPath(view) {
     _pp.abbr = team ? team.abbr : null;
     _ppSyncUrl(_pp.abbr);
     await _ppRender(token);
+    if (ready) await _ppConfirm(token, saved);
     _ppSchedule(token);
+}
+
+// Drawn from a saved copy that is still true: check it against ESPN, and redraw
+// only if something moved (a kickoff time, a clinch mark, a corrected result).
+async function _ppConfirm(token, saved) {
+    const seen = d => JSON.stringify([d.teams.map(t => [t.abbr, t.mark]), d.games.map(g => [g.id, g.date, g.res, g.status])]);
+    const d = await _ppLoad({ saved }).catch(() => null);
+    if (!d || d.stale || token !== _pp.token || !_ppOnPage()) return;
+    const moved = seen(d) !== seen(_pp.data);
+    _pp.data = d;
+    if (moved) { _pp.solved.clear(); await _ppRender(token); return; }
+    const foot = document.querySelector('.pp-foot');
+    if (foot) foot.outerHTML = _ppFoot(d);
 }
 
 // The address bar always holds the team's own shareable, crawlable URL.
