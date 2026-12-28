@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T13:30:58.322Z",
+  "ranAt": "2026-12-28T13:41:00.313Z",
   "dryRun": false,
-  "itemCount": 611,
+  "itemCount": 593,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|fired|2026-12-28",
-      "firedAt": "2026-12-28T13:30:58.322Z",
+      "id": "jerry-jones|trade|2026-12-28",
+      "firedAt": "2026-12-28T13:41:00.313Z",
       "update": false,
       "entity": {
         "name": "Jerry Jones",
@@ -185,25 +185,19 @@
         "team": "DAL",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Cowboys Firing Schottenheimer, Hiring ‘Big-Name Coach’ Idea Addressed by Jerry Jones - FishSportsCowboys",
+      "event": "trade",
+      "headline": "Dak Prescott Trade Rumors Addressed by Jerry Jones Following Cowboys' Loss to Jaguars - Bleacher Report",
       "sourceFamilies": [
         "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T13:05:28.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-28T13:23:06.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Cowboys Firing Schottenheimer, Hiring ‘Big-Name Coach’ Idea Addressed by Jerry Jones - FishSportsCowboys",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaU5lVUQ1Y3Ixa0pzZm1OcEtnOXhFZmVLUUV4ZmhINmVhNDFnUWJnMU9zTWlITDY0dUF6ODUzVWk4R2NGLU1DUkVLMmN4aFFFcGJLV2Nxa19fYzhzdVNPT2NxR2RVM2FVSWFwajZaaVJ4TVZFbWEtNFE4M05WeFA1UDFOQQ?oc=5",
-          "at": "2026-12-28T13:05:28.000Z"
-        },
         {
           "family": "espn",
           "title": "Cowboys' Jerry Jones says changes to come in 2027, but mum on names, details",
@@ -219,100 +213,8 @@
       ],
       "searchHints": [
         "Jerry Jones press conference",
-        "Jerry Jones fired",
+        "Jerry Jones trade",
         "Jerry Jones locker room"
-      ]
-    },
-    {
-      "id": "dallas-cowboys|fired|2026-12-28",
-      "firedAt": "2026-12-28T13:30:58.322Z",
-      "update": false,
-      "entity": {
-        "name": "Dallas Cowboys",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DAL",
-        "teamId": null
-      },
-      "event": "fired",
-      "headline": "Cowboys Firing Schottenheimer, Hiring ‘Big-Name Coach’ Idea Addressed by Jerry Jones - FishSportsCowboys",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T13:05:28.000Z",
-      "score": 18,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Cowboys Firing Schottenheimer, Hiring ‘Big-Name Coach’ Idea Addressed by Jerry Jones - FishSportsCowboys",
-          "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaU5lVUQ1Y3Ixa0pzZm1OcEtnOXhFZmVLUUV4ZmhINmVhNDFnUWJnMU9zTWlITDY0dUF6ODUzVWk4R2NGLU1DUkVLMmN4aFFFcGJLV2Nxa19fYzhzdVNPT2NxR2RVM2FVSWFwajZaaVJ4TVZFbWEtNFE4M05WeFA1UDFOQQ?oc=5",
-          "at": "2026-12-28T13:05:28.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Cowboys' Jerry Jones says changes to come in 2027, but mum on names, details",
-          "url": "https://www.espn.com/nfl/story/_/id/50898509/cowboys-jerry-jones-says-changes-come-2027-mum-names-details",
-          "at": "2026-12-28T13:23:06.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Dak Prescott Trade Rumors Addressed by Jerry Jones Following Cowboys' Loss to Jaguars - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSGhzbERjOThES2dsZEZDU0FLbUw3Y096UXh2eHR0cUxZUmRkSkdra2RkN2FrS3d3SHRBYkFrODBSQjNJSHdDdkVOdl93SFFyc2FUZDFIZ3JJWnhQZ1pRRmdXWm54bVhZZ3JDWHJ1MERaQXpPSklRaXRjd0tEUUt3bEhGTW16ZGs4SU1DS0hXSHdPUG9OVlZpb3liX21icFAwZmxIeWNjcGhoZkhkMFRXT3hjYUYtNGJ5eXlXd0xuSzI?oc=5",
-          "at": "2026-12-28T13:23:29.000Z"
-        }
-      ],
-      "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys fired",
-        "Dallas Cowboys locker room"
-      ]
-    },
-    {
-      "id": "jacksonville-jaguars|trade|2026-12-28",
-      "firedAt": "2026-12-28T13:30:58.322Z",
-      "update": false,
-      "entity": {
-        "name": "Jacksonville Jaguars",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "JAX",
-        "teamId": null
-      },
-      "event": "trade",
-      "headline": "Dak Prescott Trade Rumors Addressed by Jerry Jones Following Cowboys' Loss to Jaguars - Bleacher Report",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T13:23:06.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "espn",
-          "title": "Cowboys' Jerry Jones says changes to come in 2027, but mum on names, details",
-          "url": "https://www.espn.com/nfl/story/_/id/50898509/cowboys-jerry-jones-says-changes-come-2027-mum-names-details",
-          "at": "2026-12-28T13:23:06.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Dak Prescott Trade Rumors Addressed by Jerry Jones Following Cowboys' Loss to Jaguars - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNSGhzbERjOThES2dsZEZDU0FLbUw3Y096UXh2eHR0cUxZUmRkSkdra2RkN2FrS3d3SHRBYkFrODBSQjNJSHdDdkVOdl93SFFyc2FUZDFIZ3JJWnhQZ1pRRmdXWm54bVhZZ3JDWHJ1MERaQXpPSklRaXRjd0tEUUt3bEhGTW16ZGs4SU1DS0hXSHdPUG9OVlZpb3liX21icFAwZmxIeWNjcGhoZkhkMFRXT3hjYUYtNGJ5eXlXd0xuSzI?oc=5",
-          "at": "2026-12-28T13:23:29.000Z"
-        }
-      ],
-      "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars trade",
-        "Jacksonville Jaguars locker room"
       ]
     }
   ]
