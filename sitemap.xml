@@ -17,6 +17,39 @@
     <url><loc>https://sportstrata.cc/nfl/leaders</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/nfl/pickem</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/nfl/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/ari</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/atl</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/bal</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/buf</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/car</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/chi</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/cin</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/cle</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/dal</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/den</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/det</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/gb</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/hou</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/ind</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/jax</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/kc</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/lac</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/lar</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/lv</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/mia</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/min</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/ne</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/no</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/nyg</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/nyj</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/phi</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/pit</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/sea</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/sf</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/tb</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/ten</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/playoff-path/wsh</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/standings</loc><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/rankings</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/ncaaf/playoff</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
@@ -30,7 +63,10 @@
     <url><loc>https://sportstrata.cc/glossary</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/about</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/nfl/glossary</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-    <url><loc>https://sportstrata.cc/nfl/stories</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/stories</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/stories/2026-12-28-calais-campbell-3-sacks-at-40-oldest-since-1999</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/stories/2026-12-28-jaguars-back-to-back-11-win-seasons-first-since-1999</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+    <url><loc>https://sportstrata.cc/nfl/stories/2026-12-28-jets-34-0-patriots-4th-losing-team-shutout-of-winner-since-1999</loc><lastmod>2026-12-28</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nfl/stories/2026-12-27-burrow-4-touchdowns-117-yards-fewest-of-704-since-1999</loc><lastmod>2026-12-27</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nfl/stories/2026-12-26-smith-njigba-1734-yards-only-hill-had-back-to-back-1700-since-1999</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/nfl/stories/2026-12-26-vikings-10-4-with-278-points-2-of-182-ten-win-teams-scored-fewer</loc><lastmod>2026-12-26</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
@@ -225,7 +261,7 @@
     <url><loc>https://sportstrata.cc/ncaab/stories/2026-11-14-jeremy-fears-24-points-9-assists-no-turnovers</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/stories/2026-11-14-kentucky-northern-arizona-78-77</loc><lastmod>2026-11-14</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/ncaab/stories/2026-11-11-michigan-state-duke-33-percent-shooting</loc><lastmod>2026-11-11</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
-    <url><loc>https://sportstrata.cc/stories</loc><lastmod>2026-12-27</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+    <url><loc>https://sportstrata.cc/stories</loc><lastmod>2026-12-28</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
     <url><loc>https://sportstrata.cc/videos</loc><changefreq>daily</changefreq><priority>0.5</priority></url>
     <url><loc>https://sportstrata.cc/mlb/team/ath</loc><changefreq>daily</changefreq><priority>0.6</priority></url>
     <url><loc>https://sportstrata.cc/mlb/team/pit</loc><changefreq>daily</changefreq><priority>0.6</priority></url>

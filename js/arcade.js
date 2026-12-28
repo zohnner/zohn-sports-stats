@@ -694,7 +694,7 @@ let _tradeSessionIdx = 0;  // increments on "Play Another"
 
 async function _loadTrades() {
     if (_tradesData) return _tradesData;
-    const res = await fetch('data/trades.json');
+    const res = await fetch('/data/trades.json');
     if (!res.ok) throw new Error('Could not load trades data');
     _tradesData = await res.json();
     return _tradesData;
@@ -877,7 +877,7 @@ let _blueprintState = null;
 
 async function _loadStadiums() {
     if (_stadiumsData) return _stadiumsData;
-    const res = await fetch('data/stadiums.json');
+    const res = await fetch('/data/stadiums.json');
     if (!res.ok) throw new Error('Could not load stadiums data');
     _stadiumsData = await res.json();
     return _stadiumsData;

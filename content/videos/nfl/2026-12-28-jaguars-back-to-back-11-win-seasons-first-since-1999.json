@@ -1,0 +1,25 @@
+{
+  "story": "nfl/2026-12-28-jaguars-back-to-back-11-win-seasons-first-since-1999",
+  "team": "JAX",
+  "teamName": "Jacksonville Jaguars",
+  "caption": "The Jacksonville Jaguars are 11-4 after going 13-4 last season, their first back-to-back 11-win seasons since at least 1999. Dallas went scoreless on its last 5 drives in a 30-24 loss.",
+  "hashtags": ["#JacksonvilleJaguars", "#DallasCowboys", "#JoshHinesAllen", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Jacksonville finally won big in *back-to-back* years." },
+    { "type": "stat", "kicker": "Jaguars, after 13-4", "value": "11-4", "label": "first repeat since 1999" },
+    {
+      "type": "winprob",
+      "event": "401873154",
+      "away": "JAX",
+      "home": "DAL",
+      "final": "30-24",
+      "title": "How Sunday night swung in Dallas",
+      "moments": [
+        { "play": "4018731543605", "when": "Q4 11:58", "team": "JAX", "from": 56, "to": 67, "label": "Abdullah 7-yd TD" },
+        { "play": "4018731544321", "when": "Q4 2:07", "team": "DAL", "from": 24, "to": 39, "label": "Pickens 21-yd catch" },
+        { "play": "4018731544346", "when": "Q4 2:00", "team": "JAX", "from": 61, "to": 81, "label": "Hines-Allen sack" },
+        { "play": "4018731544423", "when": "Q4 1:03", "team": "JAX", "from": 78, "to": 100, "label": "4th-down pass incomplete" }
+      ]
+    }
+  ]
+}

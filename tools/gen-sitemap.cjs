@@ -11,7 +11,7 @@
  * Only lists paths that have a real edge-render template today:
  *   landings /mlb /nfl /ncaaf /ncaab /wnba /nba · the 5 static stubs (mock-draft/
  *   draft-kit/playoff-odds/ask/pickem) · /mlb/standings
- *   /mlb/leaders · /nfl/leaders · /nfl/pickem · /nfl/standings · /ncaaf/standings · /ncaaf/rankings · /ncaaf/playoff · /ncaaf/leaders
+ *   /mlb/leaders · /nfl/leaders · /nfl/pickem · /nfl/standings · /nfl/playoff-path(/{abbr}) · /ncaaf/standings · /ncaaf/rankings · /ncaaf/playoff · /ncaaf/leaders
  *   /ncaab/standings · /ncaab/leaders · /wnba/standings · /wnba/leaders · /nba/standings · /nba/leaders ·
  *   /glossary · /nfl/glossary · /about · /<sport>/stories · /<sport>/stories/{slug} (from content/<sport>/stories/index.json;
  *   a sport's index page is listed only once it has a story)
@@ -77,6 +77,9 @@ async function jget(url) {
 }
 function idFromRef(ref) { const m = /\/athletes\/(\d+)/.exec(ref || ''); return m ? m[1] : null; }
 
+// Same 32 codes as functions/_nflTeams.js (tests/playoffPathPage).
+const NFL_ABBRS = ('ari atl bal buf car chi cin cle dal den det gb hou ind jax kc lac lar lv mia min ne no nyg nyj phi pit sea sf tb ten wsh').split(' ');
+
 async function main() {
     MLB_SEASON = await resolveMlbSeason();
     const urls = [];
@@ -92,6 +95,8 @@ async function main() {
     add(urlTag('/nfl/leaders', 'daily', '0.7'));
     add(urlTag('/nfl/pickem', 'daily', '0.7'));
     add(urlTag('/nfl/standings', 'daily', '0.7'));
+    add(urlTag('/nfl/playoff-path', 'daily', '0.8'));
+    for (const abbr of NFL_ABBRS) add(urlTag(`/nfl/playoff-path/${abbr}`, 'daily', '0.7'));
     add(urlTag('/ncaaf/standings', 'daily', '0.7'));
     add(urlTag('/ncaaf/rankings', 'weekly', '0.7'));
     add(urlTag('/ncaaf/playoff', 'daily', '0.8'));

@@ -58,7 +58,7 @@ export async function onRequest(context) {
         const snapshot =
             `<section class="ss-prerender"><h1>${esc(name)}</h1>` +
             `<p>${esc(name)} NFL roster, depth chart, schedule, standings and fantasy assets on SportStrata — free, no login, no ads.</p>` +
-            `<p><a href="/nfl">NFL Home</a> · <a href="/nfl/leaders">NFL Stat Leaders</a></p>` +
+            `<p><a href="/nfl">NFL Home</a> · <a href="/nfl/leaders">NFL Stat Leaders</a> · <a href="/nfl/playoff-path/${esc(A.toLowerCase())}">What the ${esc(name)} need to make the playoffs</a></p>` +
             stories +
             `<h2>Other NFL Teams</h2><ul>${teamLinks}</ul>` + (fromNflverse ? NFLVERSE_CREDIT : '') + staleNote(src, 'Team details') + `</section>`;
 

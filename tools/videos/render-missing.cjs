@@ -127,11 +127,11 @@ async function main() {
     const api = client(siteArg(args), key);
     const today = new Date().toISOString().slice(0, 10);
     const all = await api.list();
-    // Keep the free 1 GB from filling: posted videos go after RETAIN_POSTED_DAYS.
+    // Keep the free 1 GB from filling: see core.expired.
     for (const v of core.expired(all, today)) {
-        if (dry) { console.log(`would delete ${v.id} (posted, ${v.date})`); continue; }
+        if (dry) { console.log(`would delete ${v.id} (${v.kind}, posted ${v.postedAt || v.date})`); continue; }
         await api.remove(v.id);
-        console.log(`deleted ${v.id} (posted, ${v.date}, past ${core.RETAIN_POSTED_DAYS} days)`);
+        console.log(`deleted ${v.id} (${v.kind}, posted ${v.postedAt || v.date}, past ${v.kind === 'clip' ? core.RETAIN_POSTED_CLIP_DAYS : core.RETAIN_POSTED_DAYS} days)`);
     }
     const existing = all.map(v => v.id);
     const max = num(args, '--max', 6);

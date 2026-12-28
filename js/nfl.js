@@ -2385,7 +2385,7 @@ function _renderNFLTeamDetail(abbr, d) {
         seasonLabel: `Enters the ${NFL_FANTASY_SEASON} season`,
     });
     grid.innerHTML = TeamPage.html(model, {
-        afterState: '<div id="nflStartHistory" style="grid-column:1/-1"></div>',
+        afterState: `<div class="pp-teamlink"><button class="md-btn" type="button" onclick="navigateTo('nfl-playoff-path-${_escHtml(abbr)}')">Playoff path →</button></div><div id="nflStartHistory" style="grid-column:1/-1"></div>`,
         end: '<div class="nfl-team-stories" id="nflTeamStories" style="grid-column:1/-1"></div>',
     });
     _loadTeamStories('nfl', abbr);

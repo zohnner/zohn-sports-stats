@@ -1,0 +1,220 @@
+{
+ "facts": [
+  {
+   "key": "campbell_sacks",
+   "value": 3,
+   "label": "Calais Campbell sacks vs CLE, 2026-12-27 (Week 16)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "campbell_age_years",
+   "value": 40,
+   "label": "derived: Calais Campbell age in whole years on 2026-12-27 (born 1986-09-01 per ESPN dateOfBirth)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/11284"
+  },
+  {
+   "key": "campbell_age_days",
+   "value": 117,
+   "label": "derived: days past his 40th birthday on 2026-12-27 (2026-09-01 to 2026-12-27)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/11284"
+  },
+  {
+   "key": "bal_pts",
+   "value": 23,
+   "label": "BAL points vs CLE (overtime)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "cle_pts",
+   "value": 20,
+   "label": "CLE points at BAL",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "since",
+   "value": 1999,
+   "label": "first season in nflverse's weekly player stats",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "three_sack_games",
+   "value": 554,
+   "label": "derived: player games with def_sacks >= 3, 1999-2026 regular season and playoffs",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_gap",
+   "value": 2.7,
+   "label": "derived: Campbell age 40.32 minus next-oldest 3-sack game (James Harrison, 37.59 on 2015-12-06), years",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_campbell_dec",
+   "value": 40.3,
+   "label": "derived: Campbell age in years at the game, (gameday - birth_date)/365.2425",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_harrison",
+   "value": 37.6,
+   "label": "derived: James Harrison age at his 3-sack game, 2015-12-06 PIT vs IND",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_harrison_whole",
+   "value": 37,
+   "label": "derived: James Harrison age in whole years (37 years 216 days), the oldest 3-sack game before Campbell's",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_bsmith",
+   "value": 37.4,
+   "label": "derived: Bruce Smith age at his 3-sack game, 2000-11-20 WAS vs LA",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_armstrong",
+   "value": 37.2,
+   "label": "derived: Trace Armstrong age at his 3-sack game, 2002-12-22 LV vs DEN",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_strahan",
+   "value": 36.0,
+   "label": "derived: Michael Strahan age at his 3-sack game, 2007-11-18 NYG vs DET",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "age_38",
+   "value": 38,
+   "label": "age threshold: player games at age 38 or older",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "two_sacks",
+   "value": 2,
+   "label": "sacks in a game: the most by any player aged 38+ before 2026-12-27",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "two_sack_games_38",
+   "value": 12,
+   "label": "derived: player games with exactly 2 sacks at age 38+, 1999 through 2026-12-26 (Doleman x2, White, B. Smith x3, Seau, Dawkins, Harrison x2, Campbell x2); none with 3+",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "campbell_age_2025",
+   "value": 39,
+   "label": "derived: Campbell age at his 2-sack games of 2025-09-14 and 2025-11-03",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "bsmith_40_sacks",
+   "value": 5,
+   "label": "derived: Bruce Smith sacks at age 40+, all in the 2003 season for WAS (6 games with a sack); the only player besides Campbell with a sack at 40+ since 1999",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "bsmith_40_games",
+   "value": 6,
+   "label": "derived: Bruce Smith games with a sack at age 40+ (2003)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "campbell_season_sacks",
+   "value": 5,
+   "label": "Calais Campbell 2026 regular-season sacks (matches nflverse weekly sum: Week 6 1, Week 14 1, Week 16 3)",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/athletes/11284/statistics"
+  },
+  {
+   "key": "campbell_games",
+   "value": 15,
+   "label": "Calais Campbell 2026 games played",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/2026/types/2/athletes/11284/statistics"
+  },
+  {
+   "key": "sack1_yds",
+   "value": 1,
+   "label": "Campbell sack 1: 3rd down, 2nd quarter 6:18, loss of 1 at CLE 22",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "sack2_yds",
+   "value": 12,
+   "label": "Campbell sack 2: 3rd down, 3rd quarter 11:39, loss of 12 at CLE 11",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "sack2_spot",
+   "value": 11,
+   "label": "Campbell sack 2 spot: CLE 11",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "sack3_yds",
+   "value": 7,
+   "label": "Campbell sack 3: 4th quarter 5:43, loss of 7, forced fumble recovered by CLE",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "sack_yds_total",
+   "value": 20,
+   "label": "derived: 1 + 12 + 7 yards lost on Campbell's 3 sacks",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "campbell_3sack_games",
+   "value": 5,
+   "label": "derived: Campbell games with 3+ sacks in nflverse (2014-11-23, 2017-09-10, 2019-09-19, 2020-10-18, 2026-12-27)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "campbell_age_2020",
+   "value": 34,
+   "label": "derived: Campbell age at his previous 3-sack game, 2020-10-18 vs PHI",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/stats_player/stats_player_week_<season>.csv (1999-2026) joined to https://github.com/nflverse/nflverse-data/releases/download/players/players.csv birth_date and https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv gameday"
+  },
+  {
+   "key": "campbell_seasons",
+   "value": 19,
+   "label": "Calais Campbell NFL experience in years, per ESPN",
+   "source": "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/athletes/11284"
+  },
+  {
+   "key": "bal_w",
+   "value": 5,
+   "label": "BAL record after the game, wins (5-9-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "bal_l",
+   "value": 9,
+   "label": "BAL record after the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "bal_t",
+   "value": 1,
+   "label": "BAL record after the game, ties",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "cle_w",
+   "value": 8,
+   "label": "CLE record after the game, wins (8-7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "cle_l",
+   "value": 7,
+   "label": "CLE record after the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  },
+  {
+   "key": "week",
+   "value": 16,
+   "label": "NFL week of the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873149"
+  }
+ ]
+}

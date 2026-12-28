@@ -33,7 +33,60 @@ const SNAPSHOTS = {
     // Served by the /api route itself, not an edge template (D-266): js/sos.js
     // reads /api/nflsos, which returns this file when its season matches.
     'nfl-sos':         { proxy: 'nflsos',         kind: 'sos',       minTeams: 32, servedBy: 'api' },
+    // Read by the page itself (D-271): js/nflPlayoffPath.js, which otherwise
+    // needs all 18 weekly scoreboards on a first visit.
+    'nfl-playoff-path': { proxy: 'nfl',         kind: 'playoff-path', servedBy: 'js/nflPlayoffPath.js', build: buildPlayoffPath },
 };
+
+const NFL_WEEKS = 18, NFL_GAMES = 272;
+
+// Pure: 18 weekly scoreboards + the standings tree -> the few fields the page
+// reads. Game rows are [id, week, date, away, home, awayScore, homeScore, state,
+// status], state f = final, p = not; the scores of an unfinished game are dropped.
+// tests/playoffPathSnapshot.test.js holds this to the page's own ESPN parser.
+function shapePlayoffPath(season, weeks, standings) {
+    const games = [];
+    weeks.forEach((body, i) => (body.events || []).forEach(ev => {
+        const comp = (ev.competitions || [])[0];
+        const side = w => ((comp && comp.competitors) || []).find(c => c.homeAway === w) || {};
+        const type = (comp && comp.status && comp.status.type) || {};
+        const status = type.shortDetail || type.description || '';
+        if (!comp || /cancel/i.test(status)) return;
+        const home = side('home'), away = side('away');
+        const final = String(type.name || '').startsWith('STATUS_FINAL');
+        const row = [String(ev.id), i + 1, ev.date, away.team && away.team.abbreviation, home.team && home.team.abbreviation];
+        games.push(final ? [...row, parseInt(away.score, 10), parseInt(home.score, 10), 'f', ''] : [...row, 0, 0, 'p', status]);
+    }));
+    const teams = [];
+    ((standings && standings.children) || []).forEach(conf => (conf.children || []).forEach(div => ((div.standings && div.standings.entries) || []).forEach(e => {
+        const t = e.team || {}, c = (e.stats || []).find(x => x.name === 'clincher');
+        teams.push({
+            abbr: t.abbreviation, conf: conf.abbreviation || conf.name, div: div.name || div.abbreviation, name: t.displayName,
+            short: t.shortDisplayName || t.name, logo: (t.logos && t.logos[0] && t.logos[0].href) || '', clincher: (c && c.displayValue) || '',
+        });
+    })));
+    const known = new Set(teams.map(t => t.abbr));
+    if (teams.length !== 32 || known.size !== 32) return { error: `${known.size} teams (need 32)` };
+    // A cancelled game is the one way a full season has fewer.
+    if (games.length < NFL_GAMES - 1 || games.length > NFL_GAMES) return { error: `${games.length} games (need ${NFL_GAMES})` };
+    const bad = games.find(g => !known.has(g[3]) || !known.has(g[4]) || Number.isNaN(Date.parse(g[2])) || !(g[5] >= 0) || !(g[6] >= 0));
+    if (bad) return { error: `bad game row ${bad.join(' ')}` };
+    return { data: { season, teams, games } };
+}
+
+async function buildPlayoffPath(now = new Date()) {
+    // NFL_STATS_SEASON's rule (js/nfl.js).
+    const season = now.getUTCMonth() + 1 >= 9 ? now.getUTCFullYear() : now.getUTCFullYear() - 1;
+    const weeks = Array.from({ length: NFL_WEEKS }, (_, i) => i + 1);
+    const got = await Promise.all([
+        runProxy({ proxy: 'nflstandings' }, `?season=${season}`),
+        ...weeks.map(w => runProxy({ proxy: 'nfl' }, `?path=/scoreboard&seasontype=2&week=${w}&dates=${season}`)),
+    ]);
+    const failed = got.find(g => g.error);
+    if (failed) return failed;
+    const [st, ...boards] = got.map(g => g.body);
+    return shapePlayoffPath(season, boards, st);
+}
 
 // 'total' is the overall summary: NCAAF entries carry no 'losses' stat.
 const KEEP_STATS = new Set(['wins', 'losses', 'total']);
@@ -103,10 +156,10 @@ function nextFile(name, spec, data, prev, now) {
     return { name, source: `/api/${spec.proxy}`, fetchedAt: now, data };
 }
 
-async function runProxy(spec) {
+async function runProxy(spec, query = '') {
     const mod = await import(pathToFileURL(path.join(ROOT, 'functions', 'api', `${spec.proxy}.js`)).href);
     const ctx = {
-        request: new Request(`https://sportstrata.cc/api/${spec.proxy}`),
+        request: new Request(`https://sportstrata.cc/api/${spec.proxy}${query}`),
         env: {}, params: {}, waitUntil: () => {}, next: () => null,
     };
     const res = await mod.onRequest(ctx);
@@ -125,8 +178,8 @@ async function main() {
     for (const name of only) {
         const spec = SNAPSHOTS[name];
         if (!spec) { console.error(`${name}: unknown snapshot`); failed++; continue; }
-        const got = await runProxy(spec).catch(e => ({ error: `threw: ${e.message}` }));
-        const shaped = got.error ? got : shape(spec, got.body);
+        const got = await (spec.build ? spec.build() : runProxy(spec)).catch(e => ({ error: `threw: ${e.message}` }));
+        const shaped = got.error || spec.build ? got : shape(spec, got.body);
         if (shaped.error) {
             console.error(`::warning title=ESPN snapshot ${name}::${shaped.error}; kept the last file`);
             failed++;
@@ -145,7 +198,7 @@ async function main() {
     if (failed === only.length) process.exitCode = 1;
 }
 
-module.exports = { SNAPSHOTS, trimStandings, countTeams, shape, nextFile };
+module.exports = { SNAPSHOTS, trimStandings, countTeams, shape, nextFile, shapePlayoffPath };
 
 if (require.main === module) {
     main().catch(e => { console.error(e.message); process.exitCode = 1; });

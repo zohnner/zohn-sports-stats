@@ -3,6 +3,8 @@
 // this tab's sessionStorage and goes out only as the X-Admin-Key header to
 // /api/admin/videos. Downloads are the original uploaded bytes, no watermark,
 // named sportstrata-<id>.mp4.
+import { core } from '../_videos.js';
+
 const PAGE = `<!DOCTYPE html>
 <html lang="en" data-theme="dark">
 <head>
@@ -111,12 +113,14 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
 
   function show(on) { $('login').classList.toggle('hidden', on); $('app').classList.toggle('hidden', !on); }
 
+  var loadedAt = 0;
   function load() {
+    loadedAt = Date.now();
     status('Loading…');
     return api('').then(jsonOrThrow).then(function (b) {
       videos = b.videos || []; render(); status(videos.length + ' video' + (videos.length === 1 ? '' : 's'));
       var st = b.storage || {}; var mb = function (n) { return Math.round((n || 0) / 1048576); };
-      $('usage').textContent = 'Storage: ' + mb(st.used) + ' MB of ' + mb(st.limit) + ' MB free-plan budget. Posted videos are removed automatically after ' + 60 + ' days.';
+      $('usage').textContent = 'Storage: ' + mb(st.used) + ' MB of ' + mb(st.limit) + ' MB free-plan budget. Posted clips are removed automatically after ${core.RETAIN_POSTED_CLIP_DAYS} days, data videos after ${core.RETAIN_POSTED_DAYS}.';
     })
       .catch(function (e) { status(e.message, true); });
   }
@@ -150,6 +154,11 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
       .then(function (b) { if (b) { thumbs[v.id] = URL.createObjectURL(b); put(thumbs[v.id]); } }).catch(function () {});
   }
 
+  function uploadedText(v) {
+    var d = v.uploadedAt ? new Date(v.uploadedAt) : null;
+    return d && !isNaN(d) ? 'uploaded ' + d.toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+  }
+
   function render() {
     var grid = $('grid'); grid.textContent = '';
     var list = visible();
@@ -172,7 +181,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
       tags.appendChild(el('span', 'tag' + (v.status === 'posted' ? ' tag--posted' : ''), v.status));
       if (v.sport) tags.appendChild(el('span', 'tag', v.sport));
       body.appendChild(tags);
-      var bits = [v.date, v.durationSec ? Math.round(v.durationSec) + 's' : '', v.bytes ? (v.bytes / 1048576).toFixed(1) + ' MB' : 'no file'].filter(Boolean);
+      var bits = [v.date, v.durationSec ? Math.round(v.durationSec) + 's' : '', v.bytes ? (v.bytes / 1048576).toFixed(1) + ' MB' : 'no file: needs uploading again', uploadedText(v)].filter(Boolean);
       body.appendChild(el('div', 'meta', bits.join(' · ')));
       var acts = el('div', 'acts');
       function act(label, fn, cls) { var b = el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.addEventListener('click', fn); acts.appendChild(b); return b; }
@@ -242,6 +251,11 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
   $('dlSel').addEventListener('click', function () { download(videos.filter(function (v) { return selected.has(v.id); })); });
   $('capSel').addEventListener('click', function () { copy(videos.filter(function (v) { return selected.has(v.id); }).map(function (v) { return v.title + '\\n' + (v.caption || ''); }).join('\\n\\n———\\n\\n')); });
   $('pclose').addEventListener('click', function () { var pv = $('pv'); pv.pause(); $('player').close(); });
+
+  // Coming back to a tab left open shows what was uploaded meanwhile.
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible' && key() && !$('player').open && Date.now() - loadedAt > 30000) load();
+  });
 
   if (key()) { show(true); load(); }
 })();
