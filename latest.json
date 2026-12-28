@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-28T06:21:09.049Z",
+  "ranAt": "2026-12-28T06:40:59.571Z",
   "dryRun": false,
-  "itemCount": 562,
+  "itemCount": 492,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,58 +175,70 @@
   ],
   "candidates": [
     {
-      "id": "jerry-jones|injury|2026-12-28",
-      "firedAt": "2026-12-28T06:21:09.049Z",
+      "id": "dallas-cowboys|trade|2026-12-28",
+      "firedAt": "2026-12-28T06:40:59.571Z",
       "update": false,
       "entity": {
-        "name": "Jerry Jones",
-        "kind": "owner",
+        "name": "Dallas Cowboys",
+        "kind": "team",
         "sport": "nfl",
         "team": "DAL",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Cowboys WR CeeDee Lamb in concussion protocol after leaving loss to Jaguars early",
+      "event": "trade",
+      "headline": "Cowboys’ Jerry Jones Makes Definitive Statement on Dak Prescott Trade - Heavy.com",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T05:53:38.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-28T06:11:22.000Z",
+      "score": 21,
       "showUploads": [],
       "sources": [
-        {
-          "family": "yahoo",
-          "title": "Cowboys WR CeeDee Lamb in concussion protocol after leaving loss to Jaguars early",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/cowboys-wr-ceedee-lamb-in-concussion-protocol-after-leaving-loss-to-jaguars-early-055338167.html",
-          "at": "2026-12-28T05:53:38.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Cowboys WR CeeDee Lamb in concussion protocol after leaving loss to Jaguars",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/cowboys-wr-ceedee-lamb-in-concussion-protocol-after-leaving-loss-to-jaguars-060924623.html",
-          "at": "2026-12-28T05:53:38.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Cowboys’ Jerry Jones Shares CeeDee Lamb Injury Update After Leaving Jaguars Game - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxNSlpPQUw3WklLLUE5YkNvWDBKa3JZVEs3QWpId0dJT2tkcEJxaUttTnloX1lTc2w1UDY3MzBOM2pWSkpwQXVCNFJieGVpYzFaUkk4RFpxb0hwNlpSTk1GcE9vamR2LWtlSEFxbEFNbEdsTXVBVGZhN1U4dFl2T05SREZnckVqd1c2Q1Z5T0xjbEJzcHliWnhrUG9BQkctVk5oTHd6WVpjMUtGci1SUlRxbFlnUXdkLWNmVnFobnlxdC1KazJUbUFmdV9tcjFRZHlhTjlJ?oc=5",
-          "at": "2026-12-28T06:09:00.000Z"
-        },
         {
           "family": "google_news",
           "title": "Cowboys’ Jerry Jones Makes Definitive Statement on Dak Prescott Trade - Heavy.com",
           "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPREpiTWNqdGk1c2pDSkZpRFRBemtIN3ZGVFRLWmtURnJ1NTdYNE5SOUZlTm9Qa1BMS3VGTFk3VUVwNkNXdEl4RzRfN2xhZlloMFd3M1BnaE9VOFVvQmxvVFMzVlJtRmlfRWdRMUNIQmk1SW5NUkFHbWdDdEE1TjVqSzVrc3NocHVpUHdhUHYwWUUxTXRveVhGbWpEN0xzNXdGdjNpTjl5SUJEclNTT1RfUmFSUQ?oc=5",
           "at": "2026-12-28T06:11:22.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "CeeDee Lamb put in concussion protocol after hard fall on Cowboys' final drive vs. Jaguars - Dallas News",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxNa1N5VzhJa3RRZFQyVVdybUFoS3gtMWJVakJJcl9MZHctRE1wVlNpLTdKTE1fazBXaFEtYm8xb0hqaUdmSTBDV0wwZW41NVExRzFvemgwR0NMY1lyU1FjLXlENEtpa3dpTzc2Nm5ZenJMWVAxS29LdzVqMjhvZkJfNFAxMmZRRGFrMHhmSlk5N0xFZ05UVTk3dnRTaHVqQQ?oc=5",
+          "at": "2026-12-28T06:20:03.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Trevor Lawrence throws for 2 TDs in return as Jaguars hang on to beat Cowboys 30-24",
+          "url": "http://www.espn.com/nfl/recap?gameId=401873154",
+          "at": "2026-12-28T06:21:32.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Cowboys’ Jerry Jones Drops Response to Dak Prescott Trade Buzz - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQX2JLbTM2Tm9feDRENVl1RkJLZHZDV2VzQUdpbnFXYlY2OGI4d01mdWlKWDN1ME52QUo5ZldfNkpTMEVwUXd3MEtjbURDWk55QmZycU82elZpQTJUUzhEWXF4SkIyeF9KLU9EclUyckpza1lVWkV2VS1nV2NmX29nc0owcFhmSllPVnJfNjJXTm9VakhsOHhuT1pzb2pTbVVIU3JzM3BPaVZCRk9KLUR3T3E0a3dRNXhld0R3?oc=5",
+          "at": "2026-12-28T06:27:12.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Can the Cowboys trade or cut Dak Prescott? What his contract allows, and when - Nacionale",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNaUZwaGJxNTJLZXpQVjVlUWFHUnl3SlpnYmZnaGJNM25yMnpGZ3MxZ1pLdk1tT0toc0VzQ3J3Z1U3RVA4cVN3NEMwaVJWOWhQcmE3ZFdkZGVQQlJhOWtpV1ZCZTRsa3U0QWlac1ktcC1GLWRlMGloYzduSTVoWnk0OEg5Z3pra2t5aENBOEtRWkk3MnFtdmltMUFKdEVTcU9XU0Nhdi1KakdkOG1iNnlrV0JXWnBkQXc?oc=5",
+          "at": "2026-12-28T06:29:16.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "‘I’ve Never Heard That’: Dallas Cowboys’ Jerry Jones Dismisses Rival Speculation About Dak Prescott Seeking A Move - Dallas Hoops Journal",
+          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPZnlDYnI4S2EyWlp0N3VtSjlGeUtUV2xZR2JYckxLNWtVUjJkbi1OdlBHYnpqbjg3eWZWMEFPVXlyOFZhU2NfM0lPOUU3cEJubjZueFJiUERNSEl6dmZQYVFyOVRSUUNob2hocV84VDBnS3BGNlprUUxPeElXcUdRbHpGU3RXTk5wbkE?oc=5",
+          "at": "2026-12-28T06:29:19.000Z"
         }
       ],
       "searchHints": [
-        "Jerry Jones press conference",
-        "Jerry Jones injury",
-        "Jerry Jones locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys trade",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
