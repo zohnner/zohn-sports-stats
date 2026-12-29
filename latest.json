@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T20:21:00.367Z",
+  "ranAt": "2026-12-29T20:31:02.111Z",
   "dryRun": false,
-  "itemCount": 733,
+  "itemCount": 719,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,32 +175,32 @@
   ],
   "candidates": [
     {
-      "id": "dallas-cowboys|injury|2026-12-29",
-      "firedAt": "2026-12-29T20:21:00.367Z",
+      "id": "detroit-lions|released|2026-12-29",
+      "firedAt": "2026-12-29T20:31:02.111Z",
       "update": false,
       "entity": {
-        "name": "Dallas Cowboys",
+        "name": "Detroit Lions",
         "kind": "team",
         "sport": "nfl",
-        "team": "DAL",
+        "team": "DET",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Giants Reveal Full Extent of QB J.J. McCarthy’s Injury Before Cowboys Game - Yahoo Sports",
+      "event": "released",
+      "headline": "Lions’ Dan Campbell Releases Major Update On Brian Branch, Blake Miller - heavy.com",
       "sourceFamilies": [
         "google_news",
         "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T19:56:40.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-29T20:18:38.000Z",
+      "score": 23,
       "showUploads": [
         {
-          "show": "The Rich Eisen Show",
-          "title": "NFL Network’s Jane Slater: Cowboys Players Have Quit on Brian Schottenheimer | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=LQigabMVEWQ",
+          "show": "The Herd with Colin Cowherd",
+          "title": "Herd Hierarchy: Bills, Bears, Seahawks, Lions, 49ers, Chiefs | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=DGdh0qHFnco",
           "fullShow": false,
           "namesEntity": true
         }
@@ -208,27 +208,21 @@
       "sources": [
         {
           "family": "google_news",
-          "title": "Giants Reveal Full Extent of QB J.J. McCarthy’s Injury Before Cowboys Game - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQZ2tReFIxbTZ1QUlZbnBKU1dUdk41VXhVX0FqU3ktZF9xZjl1NEN3Zk52LXNqa3h0VHc2S1V6R0tUZkFQcUJXVnFLNnpqWFFpMl95N3V5aHp0TXhDUTdnbG5BcTFjT2lqbnkyNWpfMDRPdEp0Sk1GOFppWFV5eDgwcHNqTXZZOXRK?oc=5",
-          "at": "2026-12-29T19:56:40.000Z"
+          "title": "Lions’ Dan Campbell Releases Major Update On Brian Branch, Blake Miller - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcnk3UGxPVzBHdzNpenQ0cmNHdzhyamJFdXBwU1VsS0QwZlp6YjJLUDY1cEl0MzJua0FsUUF3OG9OUl9DUzlCNzhkcW94bVhrSVB0XzFsd1daVm5iSmdmN0ZYSV9lRy1kZGo5VHp0MFo5V2Y4MzRlRGd3M3Z2QjUtYUIyeW1ObmNRVWpR?oc=5",
+          "at": "2026-12-29T20:18:38.000Z"
         },
         {
           "family": "shows",
-          "title": "NFL Network’s Jane Slater: Cowboys Players Have Quit on Brian Schottenheimer | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=LQigabMVEWQ",
-          "at": "2026-12-29T20:00:34.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Jerry Jones says changes are coming for Cowboys, but still isn't getting more specific - Indiana Gazette Online",
-          "url": "https://news.google.com/rss/articles/CBMiggJBVV95cUxOdWFTTnU1a0FjeTdGMzNiak9pY0VjczQxVjBKNWdaa2gxczJ5TEpSZVBocWk4Ty13MDhaQk5DX0lpY3BlOEVjRTNVZThycUZTZVZIYkFyYnhGNXhubGZidnBBUmczV3g5SVBxTVN3dXdSQ1Zod3p1QWpXQ2tPS2dSLWJVU00xYndWbmVOX2ttbk5WdDFlN1Y0am9nV0sxaGZfa3Rlc2taaFNoN3JCMlUzLTFVZGdRdU9YOVRnRHh4dmpDc3EzTmJXWEtHejNJb0xnVjl4VjdVRjRWMmd0dlZfNk50NDJfVmJ1dlZpUnV5WUR2SHJlUHpRaGt6bTl2NXhxUlE?oc=5",
-          "at": "2026-12-29T20:04:00.000Z"
+          "title": "Herd Hierarchy: Bills, Bears, Seahawks, Lions, 49ers, Chiefs | Colin Cowherd: HERD NFL",
+          "url": "https://www.youtube.com/watch?v=DGdh0qHFnco",
+          "at": "2026-12-29T20:19:56.000Z"
         }
       ],
       "searchHints": [
-        "Dallas Cowboys press conference",
-        "Dallas Cowboys injury",
-        "Dallas Cowboys locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions released",
+        "Detroit Lions locker room"
       ]
     }
   ]
