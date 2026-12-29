@@ -1,26 +1,26 @@
 {
-  "ranAt": "2026-12-28T23:40:59.174Z",
+  "ranAt": "2026-12-29T00:10:57.186Z",
   "dryRun": false,
-  "itemCount": 561,
+  "itemCount": 619,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -43,20 +43,20 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,96 @@
   ],
   "candidates": [
     {
-      "id": "philadelphia-eagles|remarks|2026-12-28",
-      "firedAt": "2026-12-28T23:40:59.174Z",
+      "id": "detroit-lions|released|2026-12-28",
+      "firedAt": "2026-12-29T00:10:57.186Z",
       "update": false,
       "entity": {
-        "name": "Philadelphia Eagles",
+        "name": "Detroit Lions",
         "kind": "team",
         "sport": "nfl",
-        "team": "PHI",
+        "team": "DET",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Nick Sirianni 'felt bad' about not getting Zach Ertz the ball for milestone catch, says he's spoken with Eagles tight end",
+      "event": "released",
+      "headline": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
       "sourceFamilies": [
+        "google_news",
         "trends",
+        "yahoo"
+      ],
+      "sourceCount": 3,
+      "mentionCount": 3,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-28T23:49:09.000Z",
+      "score": 36,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
+          "url": "https://sports.yahoo.com/nfl/articles/lions-inactives-amon-ra-st-234909857.html",
+          "at": "2026-12-28T23:49:09.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "lions inactives today",
+          "url": "https://www.nfl.com/videos/nick-sirianni-reflects-on-prioritizing-players-personal-goals-with-team-goals",
+          "at": "2026-12-28T23:50:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "DJ Wonnum Could Hit Major Detroit Lions Contract Incentive vs. Giants - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNUhsLVVfZk9OdFBIWFFFYmpoNmYxenlOMEtuNDBtU2Z5SW10RXE1LWVoZ2JmbzVPX3U1dmg5UGxCUV9SZVpJalNRRGE3X2NvZF9jRWg0UklEOXBReWZXNHdPOUlPNjM4T0J3d1FsZnZZMWZPS1dldGFva00wMkJjbW4xUzhpOHZUVHNWeThXVmFhcGwweDdqZXJ3YVdmYmhTWnV4S2JEbEJsa1JKZG00X3gxSVFTcG0zV3hXN3ZzV3JicmFl?oc=5",
+          "at": "2026-12-28T23:54:35.000Z"
+        }
+      ],
+      "searchHints": [
+        "Detroit Lions press conference",
+        "Detroit Lions released",
+        "Detroit Lions locker room"
+      ]
+    },
+    {
+      "id": "new-york-giants|released|2026-12-28",
+      "firedAt": "2026-12-29T00:10:57.186Z",
+      "update": false,
+      "entity": {
+        "name": "New York Giants",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NYG",
+        "teamId": null
+      },
+      "event": "released",
+      "headline": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
+      "sourceFamilies": [
+        "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T23:17:01.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-28T23:49:09.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "yahoo",
-          "title": "Nick Sirianni 'felt bad' about not getting Zach Ertz the ball for milestone catch, says he's spoken with Eagles tight end",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/nick-sirianni-felt-bad-about-not-getting-zach-ertz-the-ball-for-milestone-catch-says-hes-spoken-with-eagles-tight-end-231701183.html",
-          "at": "2026-12-28T23:17:01.000Z"
+          "title": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
+          "url": "https://sports.yahoo.com/nfl/articles/lions-inactives-amon-ra-st-234909857.html",
+          "at": "2026-12-28T23:49:09.000Z"
         },
         {
-          "family": "trends",
-          "title": "eagles coach leaves late season",
-          "url": "https://www.bleedinggreennation.com/news/195494/another-eagles-assistant-coach-reportedly-leaving-philly",
-          "at": "2026-12-28T23:20:00.000Z"
+          "family": "google_news",
+          "title": "DJ Wonnum Could Hit Major Detroit Lions Contract Incentive vs. Giants - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNUhsLVVfZk9OdFBIWFFFYmpoNmYxenlOMEtuNDBtU2Z5SW10RXE1LWVoZ2JmbzVPX3U1dmg5UGxCUV9SZVpJalNRRGE3X2NvZF9jRWg0UklEOXBReWZXNHdPOUlPNjM4T0J3d1FsZnZZMWZPS1dldGFva00wMkJjbW4xUzhpOHZUVHNWeThXVmFhcGwweDdqZXJ3YVdmYmhTWnV4S2JEbEJsa1JKZG00X3gxSVFTcG0zV3hXN3ZzV3JicmFl?oc=5",
+          "at": "2026-12-28T23:54:35.000Z"
         }
       ],
       "searchHints": [
-        "Philadelphia Eagles press conference",
-        "Philadelphia Eagles remarks",
-        "Philadelphia Eagles locker room"
+        "New York Giants press conference",
+        "New York Giants released",
+        "New York Giants locker room"
       ]
     }
   ]
