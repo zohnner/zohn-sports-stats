@@ -1,74 +1,74 @@
 {
-  "ranAt": "2026-12-29T18:41:21.021Z",
+  "ranAt": "2026-12-29T19:00:59.646Z",
   "dryRun": false,
-  "itemCount": 478,
+  "itemCount": 786,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,108 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-29",
-      "firedAt": "2026-12-29T18:41:21.021Z",
-      "update": true,
+      "id": "stephen-curry|trade|2026-12-29",
+      "firedAt": "2026-12-29T19:00:59.646Z",
+      "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "trade",
-      "headline": "Hawks Anthony Davis Trade Idea Costs Onyeka Okongwu - roundtable.io",
+      "headline": "Warriors give Stephen Curry a shot at contending again with Anthony Davis trade - Blue Man Hoop",
       "sourceFamilies": [
-        "espn",
         "google_news",
-        "trends",
-        "yahoo"
+        "trends"
       ],
-      "sourceCount": 4,
-      "mentionCount": 12,
+      "sourceCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T18:17:26.000Z",
-      "score": 58,
+      "firstSeenAt": "2026-12-29T18:40:00.000Z",
+      "score": 31,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Hawks Anthony Davis Trade Idea Costs Onyeka Okongwu - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQOXkzZFlnQ0V6eFdXSWpYWnEzUnNmUk8wT0lrNFZzdzNlQmtqTlVVWk1wVkdhQjFxY3FuS3U0Z2M5RDlodHlxYXh1enRVNFc4VnZFcGFMb2dMRHcwNEI2bW5XUWZvQUplc1pEUW9Jb3VCLU92YVBwVS16cjVBTzk0YjlNVTM1T1VVUHVDeVJWZXdNeVpJRkU4?oc=5",
-          "at": "2026-12-29T18:17:26.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "NBA trade proposals send Wizards’ Anthony Davis to Cavs, Warriors or four other teams - Hoops Wire",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQV2NJczROZHZlRUtzb0Fxb2s4SThVOTloNmV0dDUyVkdXWkN5Z3NiVFRsb2lncXYxZGowU0JyRkoxUVQ5TVd4aWRiWXMxV3B2TnFuQmZQcnNFanRPNFE4MlQ2emYwcjM2VXhWUTNLR0I3RWtxZTdJcTJ4MFo3UFdnOHNiS2MtYmVtcGpOVE12dFNpcWo2OVI0MTZXOE9kZnpLMkJLUC1XY21vUQ?oc=5",
-          "at": "2026-12-29T18:17:54.000Z"
-        },
-        {
           "family": "trends",
-          "title": "anthony davis",
-          "url": "https://www.espn.com/nba/story/_/id/50860930/anthony-davis-trades-76ers-warriors-hawks",
-          "at": "2026-12-29T18:20:00.000Z"
+          "title": "warriors schedule",
+          "url": "https://www.espn.com/nba/story/_/id/50905088/warriors-stephen-curry-day-day-right-knee-bone-bruise",
+          "at": "2026-12-29T18:40:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Wizards To Trade Anthony Davis To Warriors - Hoops Rumors",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNMEdJUWxXVVpMOFl2bnMwQTgyR3VIVmhiOHljRHpOODRqNS1YdDZzT3RXREZrZi12LVFJRjA2cDdCZFBIQXFQbmUtZkdweTB1MGljcW45d3F1SzlLVjdpbGdobmF0RmtjY3FRWUJsVldoUW5BbDYxSHZHYmZ4WEpidWx5WXRwOU03aV9N?oc=5",
-          "at": "2026-12-29T18:25:55.000Z"
+          "title": "Warriors give Stephen Curry a shot at contending again with Anthony Davis trade - Blue Man Hoop",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPa3J5bTE1dTNySjlsMC1ncXhPSXpnSU1FVkZNNE4zYXN0R3QwUFJKX3k5NjVnYjhMMnZ3blB5M1labUVJWjB5bFp1SHhtbWNtTlJhQXRfT2FPMkE0Y25UVWRadHFMVmY5dXhNQW5GNlNZTE9fRE9Ud3FlZm9CVXNQSFhNRHo1aUhjS0ZqVE1OT0JMdw?oc=5",
+          "at": "2026-12-29T18:42:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Anthony Davis traded to Warriors - FantasyPros",
-          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPSEQ2ZGEtQ0VyOERYTkQ1d0hRdDhfblZrOGhJOXo5aE1FY1NmX00tcUxUS09wbUc3S2lDTThfRmZ3YWRaS2hUT2o3Q1p6SEdfZlRzaE9FZHpEc29qX1hNM2QzSHhKU1RxdmQ3WnYwcmlUTmRYYVJjOWdNa1hSMFF5YUU4N3RlQ3PSAYwBQVVfeXFMTnRwN2V0OHdMRUVqY3RUUGEwdGZlVTRwVVNIb3NOdEg3bGU3YWR0VFhBdEl6RlV5aE1zVW8taTBkaDhUNlZ5WXZUMXYybHJPMVRmLTgtS0RGdl9hNWk0XzJzMlE2ZU45VGdpZndpRFRFalRvZ2J2VkxRSHZoTEZfNmh3d0dYbW90VmMzSEQ?oc=5",
-          "at": "2026-12-29T18:26:02.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Anthony Davis reportedly traded to Warriors after months of rumors, strong start with Wizards",
-          "url": "https://sports.yahoo.com/nba/breaking-news/article/anthony-davis-reportedly-traded-to-warriors-after-months-of-rumors-strong-start-with-wizards-182647333.html",
-          "at": "2026-12-29T18:26:47.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Warriors reportedly trade for Anthony Davis, send Draymond Green, Kristaps Porziņģis to Wizards in blockbuster swap",
-          "url": "https://sports.yahoo.com/nba/breaking-news/article/warriors-reportedly-trade-for-anthony-davis-send-draymond-green-kristaps-porzingis-to-wizards-in-blockbuster-swap-182956161.html",
-          "at": "2026-12-29T18:26:47.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors acquiring Anthony Davis from Wizards in blockbuster trade - Hoops Wire",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOY3QyaDNPQy1VSUtOaUluaEE4VklzNjEydnkxQUNSNjNqSGJnYlZ4QnRzUjVhVEFmQzlCeGxFeDVTQ0syZDd5REdsYktIdGVZdzFfekdsNFhWTFo3TFhSNVBQbHNuUENGc3VQcXJpWFJZWFBaQ1JESDcyX0lWZGRjQWhQbnE2dWpTWGdIdzdnWWlJRDA?oc=5",
-          "at": "2026-12-29T18:27:35.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Wizards Trade Anthony Davis to Warriors for Draymond Green, Kristaps Porzingis - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNbGNFVjI2cXgxdUxFdV9Ea2VtaEdFVkF2MVZoUGo3bC1mWTFscHdLSXlXeEJHbG05d0xhRTgwV2ZTUDg5OE1NS2U5amZKejFRRFQwdUJjVThmNk5Hc2dJU05NQXRaQ0N1RDRzQnBMM0ZRclhQTUFrZFpGU0l4V0JLLWRJUHVjVkZqZ3Z3Y2l3b3BPMDlackdHVEE4cG5kVkdxUG9VZ2xPNGpmVFY2dlltSlFZMXhXUHJRM3Zn?oc=5",
-          "at": "2026-12-29T18:27:45.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Anthony Davis reportedly traded to Warriors after months of rumors, strong start with Wizards - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOeWg2RjczY1NqUHl6cm9uVXMxM0E1ZWhod0F1MU01Tkg1YUN1NlF6NXJvV2FUSTVVNFhzb1h6UXZkQl9sTE9lTlZnUTkwd2NRcWc5NGtyaDBmUXYzQ3hBTmJZalRpck01Vk8zTkROazhYOGg3LVVzOUpOZ3lpN3JUeFFDUlF6VzRNXzFPcUxqc1lEdk1VT1p1ZTlmaDloZmh2THNGNmZHX0NUNXM0dk5vdVItNU55QktvaGlhdEpUYmRKMGs3TmJiQl9iOElIcTlxbnNUN010ZjV4andWb0FLMDJ1OFk0ZHBZRmY3Q0xTSQ?oc=5",
-          "at": "2026-12-29T18:27:47.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors Trade Draymond Green to Wizards in Blockbuster Deal for Anthony Davis - slamonline.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR244djZ0Mko2U2tfcGhBN3Q3Y1BFdTNJb25oNmZPM2NRZkI3Uk9OTWtLeFVrX0xDRTRMYjNwS21VRExsZjA5eF9uTk4wTlB0b3VjMm9sUDZXV3RIbDlRY3dmLUt0YlhoYjkzNnBQdEtraTdKY2U2alBxTUhQbWprTkZTaTBJQzgyZ1lqdkdLYURuUkU3azFuZ0RUaVdBajBzalpnQTdmXzlZQQ?oc=5",
-          "at": "2026-12-29T18:29:55.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards",
-          "url": "https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green",
-          "at": "2026-12-29T18:39:20.000Z"
+          "title": "Warriors acquire Anthony Davis to pair with Stephen Curry in blockbuster trade - Basketball Network",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMmNWN2V5WlJfT1VzcjdnbVBKSHUzQXZXTkVpSlJCOFNyampIV3BWUmpObW1MV0xSanA4X2daYzZJRlgwUlBQblowanBUMzltclRtTzlFWk9MbWtfSGJncHlIRmVGSmRlUWNoVXgyZmN4Wm9BdXNiY2FtdXNJc094d2RpWTIzZnhzUUlUT1doblJmd19ka2NmRXRqRmhFS0JLRXNtLWVFUFBVM3k0OWg0elRRMVFUTmZoNXk0VUd4eTRwZw?oc=5",
+          "at": "2026-12-29T18:48:27.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry trade",
+        "Stephen Curry locker room"
       ]
     }
   ]
