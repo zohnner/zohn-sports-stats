@@ -1,0 +1,226 @@
+{
+ "facts": [
+  {
+   "key": "pts",
+   "value": 34,
+   "label": "Brandon Williams points vs PHX (career high)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "min",
+   "value": 22,
+   "label": "Brandon Williams minutes vs PHX",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "pm",
+   "value": 24,
+   "label": "Brandon Williams plus-minus vs PHX (+24)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "off",
+   "value": -27,
+   "label": "derived: GS margin with Williams off the floor = team margin (-3) minus his plus-minus (+24)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "off_abs",
+   "value": 27,
+   "label": "derived: Phoenix's margin over GS in the minutes Williams sat (see -27)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "margin",
+   "value": -3,
+   "label": "GS final margin, PHX 110 at GS 107",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "margin_abs",
+   "value": 3,
+   "label": "GS loss margin (110-107); also how much the 34 tops his previous career high of 31",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "phx",
+   "value": 110,
+   "label": "PHX final points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "gs",
+   "value": 107,
+   "label": "GS final points",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "sat",
+   "value": 26,
+   "label": "derived: minutes Williams sat = 48 regulation minutes (4 periods, no overtime) minus 22; also GS score at end of 1st quarter (26-21)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "prev_hi",
+   "value": 31,
+   "label": "Brandon Williams previous career-high points, 2024-25 season with DAL (max PTS in 2024-25 game log); other seasons' maxima 27, 14, 22, 26",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4397040/gamelog?season=2025"
+  },
+  {
+   "key": "fgm",
+   "value": 9,
+   "label": "Williams field goals made (9-15); also PHX lead when he entered in the 1st quarter (19-10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "fga",
+   "value": 15,
+   "label": "Williams field goals attempted (9-15); also free throws attempted (13-15)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "ftm",
+   "value": 13,
+   "label": "Williams free throws made (13-15)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q1_phx",
+   "value": 19,
+   "label": "PHX score when Williams entered, 1st quarter 4:48 (GS 10, PHX 19)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q1_gs",
+   "value": 10,
+   "label": "GS score when Williams entered, 1st quarter 4:48; also Williams 3rd-quarter points after entering at 6:12, and GS points from 2:02 left to the end",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q1end_phx",
+   "value": 21,
+   "label": "PHX score at end of 1st quarter (GS 26, PHX 21); also PHX lead when Williams re-entered in the 3rd (80-59)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q3_clock_min",
+   "value": 6,
+   "label": "3rd-quarter clock minutes when Williams entered (6:12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q3_clock_sec",
+   "value": 12,
+   "label": "3rd-quarter clock seconds when Williams entered (6:12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q3_phx",
+   "value": 80,
+   "label": "PHX score when Williams entered at 6:12 of the 3rd (80-59)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q3_gs",
+   "value": 59,
+   "label": "GS score when Williams entered at 6:12 of the 3rd (80-59)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q3end",
+   "value": 11,
+   "label": "PHX lead at end of 3rd quarter (91-80); also Golden State starters' cutoff (4 starters at -11 or worse: -18, -11, -11, -24)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q4_min",
+   "value": 2,
+   "label": "4th-quarter clock minutes when Williams re-entered (2:02); also threes made in that stretch, and free throws made at 0:18",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q4_sec",
+   "value": 2,
+   "label": "4th-quarter clock seconds when Williams re-entered (2:02)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q4_phx",
+   "value": 107,
+   "label": "PHX score when Williams re-entered with 2:02 left (107-97)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q4_gs",
+   "value": 97,
+   "label": "GS score when Williams re-entered with 2:02 left (107-97)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q4_gap",
+   "value": 7,
+   "label": "seconds between Williams' threes at 1:41 and 1:34 of the 4th",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "ft_sec",
+   "value": 18,
+   "label": "seconds left when Williams' 2 free throws made it 108-107",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "phx108",
+   "value": 108,
+   "label": "PHX score after Williams' free throws (108-107)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "starters4",
+   "value": 4,
+   "label": "GS starters at -11 or worse (Lendeborg -18, Bassey -11, Podziemski -11, Richard -24); also 4th quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "starters5",
+   "value": 5,
+   "label": "GS starters",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "niang",
+   "value": 15,
+   "label": "Georges Niang plus-minus (+15), off the bench",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "season",
+   "value": 2025,
+   "label": "2024-25 season (ESPN season 2025)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4397040/gamelog?season=2025"
+  },
+  {
+   "key": "season2",
+   "value": 2024,
+   "label": "2024-25 season label",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/4397040/gamelog?season=2025"
+  },
+  {
+   "key": "q1",
+   "value": 1,
+   "label": "1st quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "q3",
+   "value": 3,
+   "label": "3rd quarter",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  },
+  {
+   "key": "minus11",
+   "value": -11,
+   "label": "plus-minus of GS starters Bassey and Podziemski (-11 each), the cutoff for '-11 or worse'",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910209"
+  }
+ ]
+}
