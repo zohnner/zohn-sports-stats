@@ -1,74 +1,74 @@
 {
-  "ranAt": "2026-12-29T18:31:18.148Z",
+  "ranAt": "2026-12-29T18:41:21.021Z",
   "dryRun": false,
-  "itemCount": 661,
+  "itemCount": 478,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
       "ok": false,
-      "status": 429
+      "status": 503
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "espn-nfl",
@@ -176,8 +176,8 @@
   "candidates": [
     {
       "id": "anthony-davis|trade|2026-12-29",
-      "firedAt": "2026-12-29T18:31:18.148Z",
-      "update": false,
+      "firedAt": "2026-12-29T18:41:21.021Z",
+      "update": true,
       "entity": {
         "name": "Anthony Davis",
         "kind": "player",
@@ -188,14 +188,16 @@
       "event": "trade",
       "headline": "Hawks Anthony Davis Trade Idea Costs Onyeka Okongwu - roundtable.io",
       "sourceFamilies": [
+        "espn",
         "google_news",
+        "trends",
         "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 9,
+      "sourceCount": 4,
+      "mentionCount": 12,
       "windowMinutes": 30,
       "firstSeenAt": "2026-12-29T18:17:26.000Z",
-      "score": 29,
+      "score": 58,
       "showUploads": [],
       "sources": [
         {
@@ -209,6 +211,12 @@
           "title": "NBA trade proposals send Wizards’ Anthony Davis to Cavs, Warriors or four other teams - Hoops Wire",
           "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQV2NJczROZHZlRUtzb0Fxb2s4SThVOTloNmV0dDUyVkdXWkN5Z3NiVFRsb2lncXYxZGowU0JyRkoxUVQ5TVd4aWRiWXMxV3B2TnFuQmZQcnNFanRPNFE4MlQ2emYwcjM2VXhWUTNLR0I3RWtxZTdJcTJ4MFo3UFdnOHNiS2MtYmVtcGpOVE12dFNpcWo2OVI0MTZXOE9kZnpLMkJLUC1XY21vUQ?oc=5",
           "at": "2026-12-29T18:17:54.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "anthony davis",
+          "url": "https://www.espn.com/nba/story/_/id/50860930/anthony-davis-trades-76ers-warriors-hawks",
+          "at": "2026-12-29T18:20:00.000Z"
         },
         {
           "family": "google_news",
@@ -226,6 +234,12 @@
           "family": "yahoo",
           "title": "Anthony Davis reportedly traded to Warriors after months of rumors, strong start with Wizards",
           "url": "https://sports.yahoo.com/nba/breaking-news/article/anthony-davis-reportedly-traded-to-warriors-after-months-of-rumors-strong-start-with-wizards-182647333.html",
+          "at": "2026-12-29T18:26:47.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Warriors reportedly trade for Anthony Davis, send Draymond Green, Kristaps Porziņģis to Wizards in blockbuster swap",
+          "url": "https://sports.yahoo.com/nba/breaking-news/article/warriors-reportedly-trade-for-anthony-davis-send-draymond-green-kristaps-porzingis-to-wizards-in-blockbuster-swap-182956161.html",
           "at": "2026-12-29T18:26:47.000Z"
         },
         {
@@ -251,6 +265,12 @@
           "title": "Warriors Trade Draymond Green to Wizards in Blockbuster Deal for Anthony Davis - slamonline.com",
           "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPR244djZ0Mko2U2tfcGhBN3Q3Y1BFdTNJb25oNmZPM2NRZkI3Uk9OTWtLeFVrX0xDRTRMYjNwS21VRExsZjA5eF9uTk4wTlB0b3VjMm9sUDZXV3RIbDlRY3dmLUt0YlhoYjkzNnBQdEtraTdKY2U2alBxTUhQbWprTkZTaTBJQzgyZ1lqdkdLYURuUkU3azFuZ0RUaVdBajBzalpnQTdmXzlZQQ?oc=5",
           "at": "2026-12-29T18:29:55.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards",
+          "url": "https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green",
+          "at": "2026-12-29T18:39:20.000Z"
         }
       ],
       "searchHints": [
