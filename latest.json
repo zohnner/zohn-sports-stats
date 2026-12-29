@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-29T19:00:59.646Z",
+  "ranAt": "2026-12-29T19:11:06.263Z",
   "dryRun": false,
-  "itemCount": 786,
+  "itemCount": 724,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|trade|2026-12-29",
-      "firedAt": "2026-12-29T19:00:59.646Z",
+      "id": "giannis-antetokounmpo|signed|2026-12-29",
+      "firedAt": "2026-12-29T19:11:06.263Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
+        "name": "Giannis Antetokounmpo",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Warriors give Stephen Curry a shot at contending again with Anthony Davis trade - Blue Man Hoop",
+      "event": "signed",
+      "headline": "Heat rumors: Why Giannis Antetokounmpo could wait to sign long-term extension in Miami - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T18:40:00.000Z",
-      "score": 31,
+      "firstSeenAt": "2026-12-29T18:43:14.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Heat rumors: Why Giannis Antetokounmpo could wait to sign long-term extension in Miami - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNV2FtOUNxYTJ0R1dhQkd5OURKbS0wdFVmaGZzTm5rMjBfS29LQVVoY0VIZktOdVU0ZG9kZDlHSkVPR1F6ZFB2cEpHUngtS0Zpcl9DZ3pZY1RPSXBjTGlBZDAtampabWs5NHROdUg1MHdsRFV0Ym9fcDU3M1lJOFB6cEVQZXR6S1NLQ09kOFk1UHhnWU5a?oc=5",
+          "at": "2026-12-29T18:43:14.000Z"
+        },
+        {
           "family": "trends",
-          "title": "warriors schedule",
-          "url": "https://www.espn.com/nba/story/_/id/50905088/warriors-stephen-curry-day-day-right-knee-bone-bruise",
-          "at": "2026-12-29T18:40:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors give Stephen Curry a shot at contending again with Anthony Davis trade - Blue Man Hoop",
-          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPa3J5bTE1dTNySjlsMC1ncXhPSXpnSU1FVkZNNE4zYXN0R3QwUFJKX3k5NjVnYjhMMnZ3blB5M1labUVJWjB5bFp1SHhtbWNtTlJhQXRfT2FPMkE0Y25UVWRadHFMVmY5dXhNQW5GNlNZTE9fRE9Ud3FlZm9CVXNQSFhNRHo1aUhjS0ZqVE1OT0JMdw?oc=5",
-          "at": "2026-12-29T18:42:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors acquire Anthony Davis to pair with Stephen Curry in blockbuster trade - Basketball Network",
-          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPMmNWN2V5WlJfT1VzcjdnbVBKSHUzQXZXTkVpSlJCOFNyampIV3BWUmpObW1MV0xSanA4X2daYzZJRlgwUlBQblowanBUMzltclRtTzlFWk9MbWtfSGJncHlIRmVGSmRlUWNoVXgyZmN4Wm9BdXNiY2FtdXNJc094d2RpWTIzZnhzUUlUT1doblJmd19ka2NmRXRqRmhFS0JLRXNtLWVFUFBVM3k0OWg0elRRMVFUTmZoNXk0VUd4eTRwZw?oc=5",
-          "at": "2026-12-29T18:48:27.000Z"
+          "title": "nba standings",
+          "url": "https://www.nba.com/news/victor-wembanyama-giannis-antetokounmpo-first-fan-returns-nba-all-star-voting-2027",
+          "at": "2026-12-29T18:50:00.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry trade",
-        "Stephen Curry locker room"
+        "Giannis Antetokounmpo press conference",
+        "Giannis Antetokounmpo signed",
+        "Giannis Antetokounmpo locker room"
       ]
     }
   ]
