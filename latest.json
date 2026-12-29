@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T06:40:58.737Z",
+  "ranAt": "2026-12-29T11:30:59.201Z",
   "dryRun": false,
-  "itemCount": 525,
+  "itemCount": 599,
   "watching": 65,
   "health": [
     {
@@ -151,88 +151,70 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "new-york-giants|remarks|2026-12-29",
-      "firedAt": "2026-12-29T06:40:58.737Z",
+      "id": "luka-doncic|injury|2026-12-29",
+      "firedAt": "2026-12-29T11:30:59.201Z",
       "update": false,
       "entity": {
-        "name": "New York Giants",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NYG",
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Fans react to Jim Harbaugh-Cam Skattebo incident during Giants game - HITC",
+      "event": "injury",
+      "headline": "Is Luka Dončić playing vs. Rockets? Latest Lakers injury update",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T06:25:00.000Z",
-      "score": 20,
+      "firstSeenAt": "2026-12-29T11:15:58.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Fans react to Jim Harbaugh-Cam Skattebo incident during Giants game - HITC",
-          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUklsRTVlRXAzWnh5bUhMZTJEVEw3bjgySVFrTXhsTF9EZXhOYWQ3YTlYWmlFVmpGMF9YLXJpckFNSmtWUkxjY0VjdzFNQkdReDNxSzhvbk5tbk0xUHRLbXl0THd3d0hyeEk2QkxTY21XQW5IWmRncVktcmgtRjVGRGtsQmphaTFjUWJ4cE9xdU1aRUhhSnY4aFhRVWRieWwwYzNKdE9ycU9WaV9YOGw3RXJZREQxNUJodUE?oc=5",
-          "at": "2026-12-29T06:25:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "What’s being said nationally after Lions top Giants on ‘Monday Night Football’ - MLive.com",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOEJEYnQ2ekpQQmZST3hLQ3NSX2U2VDRzOW5yRVJOaFY0QTNoTzFDdGJacnhVVGkzUDN2LUtUTEt0cDdPZ2l1dURmbkEzamNic285Ti1yZ21sSnl6cmZSdU5qdHNuTC1mbFhOOVcyM1F1Vl9Dc3BKSktJeHRaeDZqeUJwRFFwWTZrM0c4VXZ2Ul8zYnh5MF9COGhtZnRJdzVSVklSa1o1Q0RqcW5icUpZYjEyTEdwNEE?oc=5",
-          "at": "2026-12-29T06:29:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "J.J. McCarthy tight-lipped about his Giants injury status: ‘Too early to tell’ - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTUFTY3ZOdWdXbmRNLWhkaDA3Q3IydUJ1dzdQTWJfR19mYU1PUEtRNjBLS3cxMmM3VjgxQ0ZRUkRJcVVPdkpVLVlHbmtNMGM5elM5ZUlmVHZoSmYybGNJVXhSdjE1RGNVcTdLdXFvYjVvUDVEU2duUHVFc0pfZTJyOWs5VjNVd2x2MHg1REk5Z01EUzU2LWdvaA?oc=5",
-          "at": "2026-12-29T06:31:00.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "J.J. McCarthy tight-lipped about his Giants injury status: ‘Too early to tell’",
-          "url": "https://sports.yahoo.com/nfl/articles/j-j-mccarthy-tight-lipped-063121005.html",
-          "at": "2026-12-29T06:31:21.000Z"
+          "title": "Is Luka Dončić playing vs. Rockets? Latest Lakers injury update",
+          "url": "https://sports.yahoo.com/nba/articles/luka-don-playing-vs-rockets-111558893.html",
+          "at": "2026-12-29T11:15:58.000Z"
         },
         {
           "family": "google_news",
-          "title": "Detroit Lions vs New York Giants Post Game Show – Detroit Lions Podcast Reacts - The Detroit Lions Podcast",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVDJ6RVdSZnUtaDBZam9la1pkbFJkV3ZGbjJfYmIteHBQRnNhNFFRbGZJd0hhSEpVZU5ySWhJWk9jSEN4UlR1SERUei1mQ0NITDVNZzNpM1dLUEsyNkJKT1hPOFhEYmtrWjBJQ1ZLbnpmcDcwRzBSaGpiVVlNMVZyZWREYUFvRU1ZNDFBWUY3UWMtdW9kNW91b0JYcW1WSWg2NTNfdEhmTm11cmxseUhNd0JUOFpVNzdEVHFoVnViWHRXV2IzZ2R3bGRndnFEcnJrSXc?oc=5",
-          "at": "2026-12-29T06:33:42.000Z"
+          "title": "Is Luka Dončić playing vs. Rockets? Latest Lakers injury update - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbmgtUzYyNjZXOEJBQ2FqTzh1UUNZTHBRWmxSM3JNaElqczRPdTZrNG9fQWVhMks0T0hKTHhrZnVnakpXQ2Q1UjRndUR2bFJPZ0hUVGN0ZGUwOXIwVTJyY3lLT2VZR2FIcnVIVTNibGE4MzNSYmducU82OU92Z25RVTdrMVZwVE1DVGE2SFRib1BmSGxiQmxraFVucE5EQlROQWZGdWFpZTBFSUNPNkREanFMQQ?oc=5",
+          "at": "2026-12-29T11:19:42.000Z"
         }
       ],
       "searchHints": [
-        "New York Giants press conference",
-        "New York Giants remarks",
-        "New York Giants locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
