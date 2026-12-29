@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-29T21:20:59.532Z",
+  "ranAt": "2026-12-29T21:31:15.338Z",
   "dryRun": false,
-  "itemCount": 731,
+  "itemCount": 672,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,52 +175,70 @@
   ],
   "candidates": [
     {
-      "id": "jacksonville-jaguars|injury|2026-12-29",
-      "firedAt": "2026-12-29T21:20:59.532Z",
+      "id": "dallas-cowboys|benched|2026-12-29",
+      "firedAt": "2026-12-29T21:31:15.338Z",
       "update": false,
       "entity": {
-        "name": "Jacksonville Jaguars",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "JAX",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Dennis Gardeck to IR: What It Means for the Jaguars Defense - Big Cat Country",
+      "event": "benched",
+      "headline": "Giants' JJ McCarthy suffers fractured thumb, will be out a few weeks, Jameis Winston to start vs. Cowboys",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 6,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T21:04:36.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-29T21:01:33.000Z",
+      "score": 21,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Dennis Gardeck to IR: What It Means for the Jaguars Defense - Big Cat Country",
-          "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPUmlwYk5rN19IamMzZmdUbHhwaTFaY1lDaktIQXVwU3ZXa294Rkp6N3VCZFotUDBscm0tVi1MU1Z0enMxOVZqX0FhY1BZX1Fsakh4aXFPUjNILUIxQVhIYUNKNDExOEdnbmtjUTR1NktfVEs2dHc3WG1KQVE1QlBBT3g2Mmh3NHl4M2RmNG15dVFlSm84dnVjVkMwell6WU9lbkIxM0UzdnA0ZlctczF0VGd6djNmVGFpNTdWdzdn?oc=5",
-          "at": "2026-12-29T21:04:36.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "What Dennis Gardeck to IR Means for the Jaguars Defense",
-          "url": "https://sports.yahoo.com/nfl/articles/dennis-gardeck-ir-means-jaguars-210436531.html",
-          "at": "2026-12-29T21:04:36.000Z"
+          "family": "cbs",
+          "title": "Giants' JJ McCarthy suffers fractured thumb, will be out a few weeks, Jameis Winston to start vs. Cowboys",
+          "url": "https://www.cbssports.com/nfl/news/giants-j-j-mccarthy-injury-week-17-cowboys/",
+          "at": "2026-12-29T21:01:33.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jaguars sign OL Michael Jordan, place LB Dennis Gardeck on IR - The Florida Times-Union",
-          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPc3hlT1l2UTRBd3dwVVVuZ1A4YUF3ZmRvOU5CN2plSEJ6eTJVbDB0X21Ed2RMOGtOdWlpajBUTllTVzE4RGlRR09aRUxhS18wZjNZZm1selU3Ml9oUi1JWEU0WjZzOEZlZTNxOXA4UkdNQ2ZiVlNqclo1dUxlc2hMX2pmZjVrZEdGaG1YSU1QbXhVMEZOVERZWTVlZkxqN25COGRQTmhhRXNoTmVBQnlpbFNGRUdfckc4RUdTM0RkaXkzOEJxYThmWmdKWENfRFlMT3c?oc=5",
-          "at": "2026-12-29T21:18:28.000Z"
+          "title": "‘Absolutely Not’: Cris Carter Says Jerry Jones Won’t Trade Dak Prescott Because Dallas Cowboys Aren’t Rebuilding - dallassportsjournal.com",
+          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQOFI2dlh5Z1JQMmpSa3ltSk4wZE1PdXBDU1d0bjlTa0tyNmxJdFhLeHVQa0tlZmxWM0pIQldFS2hCOW9nVzJuU0gzRXBWWUYwMU12QU1GbUpORWlnUmREaEFDamJ3QkZQYmp0cjBrNkQwdWh2eWtyRDlFNHRicF95ZUxrS0o0MFBwQVdz?oc=5",
+          "at": "2026-12-29T21:07:04.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Troy Aikman calls out Jerry Jones after Dallas Cowboys are eliminated from playoffs and urges major changes for team - The Sun",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNVG9WSUJsX21oSXBUcVQ3dEhiYzVWdmlVdnp2ZjRsV1daR3A5MVZTQUVoTDNYYnp6OVJmbV8xaVVLOGxfRE9idU1NRG03b0dILUVuSGFKQzF2N0hzQ3p1YkU5c3N6dmdZUlozSmxNeGh4d2hDU05KdDJ0d2QtUU1tVzNub19PX1pUelBiUG1GWXRDbEVLem1aU3h5dEtMMmc?oc=5",
+          "at": "2026-12-29T21:07:51.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Cowboys Insider Says Players Quitting On Brian Schottenheimer - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQQU1PazFGTW5nY2VkeW56bjctRk16X184aVh2N05fUFE1VGNLeVY5aHU1MFY2ekhuX0FnbjhzMG5QNngtYllZd3I2X1VLa3NKTWFDclhHMTFDZkxUTGFWWGx0NVM5azlIRDJCY2hidFNaTElORG9EbnR1NWdscWhmTG5sQmpPV0d2M3FqSUhsZks1ZVZoVXVjNDZQR3I3QQ?oc=5",
+          "at": "2026-12-29T21:08:31.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "We finally know more about why Cowboys benched George Pickens twice, and it adds to Brian Schottenheimer's growing problem - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOMWNhTTluUmpnT2ZrUE9qVDEzRXRoU2ZVNUFCSlZuZFV6Vll5XzdoeXZjTUhFeXZfLUh0WmFwazRHY1R6X1NKQTBxcmdhWlFSUUJOWk5LemxyS25Icnc0Sm5ydFowT1EwYkNuZTFzRE9aeERGX08xRy1wV0tlTENMa1NrMGlaUU5Ja29SYU93RnptRnBuOU8yaUNlTUwyRS11a1hLUWgwUEQ?oc=5",
+          "at": "2026-12-29T21:19:38.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Jaguars’ Dennis Gardeck Placed On IR After Cowboys Game - Dallas Hoops Journal",
+          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxQVnBHVW9TV2lOYjhSREUyalRyWjBxa251aVhESERra3R0WWZZbFozV18yb29JNERLSTdta3h1V3dWZC1ZbWFacVJMN0tSQkNvNlBSMXktN2lfVjVzNG1tMXVJdFFWNElZYWttM05EYjZLMm9LcVZnS3B5WEhHZ3o4UGZrNGFEc2ZnT0NHVGRZSVdrX3Y5N1d1QlFGWGVtaFV6WHgwM3R2a3Zuak9LWFBudjRxNGVGbktDMFl0VWoydHg2VW51TEtocXp0TTRQU092SXlyTFdR?oc=5",
+          "at": "2026-12-29T21:20:11.000Z"
         }
       ],
       "searchHints": [
-        "Jacksonville Jaguars press conference",
-        "Jacksonville Jaguars injury",
-        "Jacksonville Jaguars locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys benched",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
