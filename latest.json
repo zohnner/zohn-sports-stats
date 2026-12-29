@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-29T05:01:16.516Z",
+  "ranAt": "2026-12-29T05:40:58.699Z",
   "dryRun": false,
-  "itemCount": 609,
+  "itemCount": 554,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -151,70 +151,82 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "joe-burrow|remarks|2026-12-29",
-      "firedAt": "2026-12-29T05:01:16.516Z",
+      "id": "new-york-giants|injury|2026-12-29",
+      "firedAt": "2026-12-29T05:40:58.699Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
+        "name": "New York Giants",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "NYG",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Bengals QB Joe Burrow says he got trapped under giant American flag before Saturday's win over Colts: 'I just took a squat and accepted my fate' - Yahoo Sports",
+      "event": "injury",
+      "headline": "Lions S Brian Branch ruled out against Giants after being evaluated for concussion, neck injury - Corsicana Daily Sun",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T04:53:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-29T05:17:10.000Z",
+      "score": 19,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Bengals QB Joe Burrow says he got trapped under giant American flag before Saturday's win over Colts: 'I just took a squat and accepted my fate' - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMinAJBVV95cUxPTlJaY01YeWhoazJGU2pGZ2V2SExDOUFJbWVucXVGVWljQzQ2YTdGdWFCWVpWQlVrQzZZamFQTDFtYkU1UEpoQkE0d3RhRUNzUUgwbHFhR3VnS2swZmVEODZaWHZDSXF0NTNKUG9weTVXbmJ0anJ6OUJpZ2ZyWkpZQTNHcllMZE90RjRuRlhkbFFWMDl4N2pnazZjZTBoTVhmSnhGLVhSNm5LaWhKeW56WGNaMUtMZDFEWlVBRzgtVE9hSXBQTmZQblp3dGNwd1hYTU9EQlJySkRlZ0E5cXZIZ1ZNOWZfWVFieWNORXBnN2tJRzVuQUNSS3Z5MDRlNnBRblBibGJidDZRZElrNFV5ZUlHMXQ2eW9NeGV6bQ?oc=5",
-          "at": "2026-12-29T04:53:00.000Z"
+          "title": "Lions S Brian Branch ruled out against Giants after being evaluated for concussion, neck injury - Corsicana Daily Sun",
+          "url": "https://news.google.com/rss/articles/CBMiqAJBVV95cUxPOWtFNEktbVZjNmN4WUQyZEN1UC16U1liQ0R2TnJkcU45TFV1bGUtTm5LakgyYkkyUmJXMHItdzkzUjExdVdCVlJZTy1rbVZJc2RRRnpKeGZUX3hoc3hyNUR5LTBUZlVQVzgySDdGMXRBUGZQYXdKeXlPZVZvVk5nbF9IeER4NlFtSTNGelBvYnBsMV91Y2gtZEk1V09ZS1VacTZPRHI4Vl9ZOGxjQ1BJdUFFWFpVQUdoVzlEWEVLaTZ1bGg5and1X2oxLUxKNDhFWGlKb2EyOHJxcEJRUnNYaEJSNF9rM3lMT1c2eG9sSUhaZEpyVGZOQmpNTVcyWGJtVnAyQmZleG10TDU2NlE0clNvTVRkUktmbVZnODZ3d0diZjIxOFJmcA?oc=5",
+          "at": "2026-12-29T05:17:10.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Lions S Brian Branch ruled out against Giants after being evaluated for concussion, neck injury - Midland Daily News",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTDE1U1NHUDV2Qm56M25SM200cmVnWllmY01fUlY5VmlyN3U5c1d1MkMwVkhwSUthX3ZoakxMckdMSzcwUkVZcm84ZjNLYlBFTTJnSEZMZWdxOTg2ODNKQVBOZlhPWko3U2xRV0F0SGxsLTFlUmRoTkdvcElqdlhWZmVLN3RLWW9wel9tMGZDQU1sUG1PZEdqbEo1anc2WWFIT0E?oc=5",
+          "at": "2026-12-29T05:31:11.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Giants ‘don’t know’ severity of J.J. McCarthy’s hand injury yet - Big Blue View",
+          "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPVXVXRjkybm1xUUJ0WlIzRmNfcFhiYm1XblFiSmc3WUZqQzRCcllQMjIybGgxRlFQRUkxeFByZGgwcWc4QmdvYlBjZmNMeEl5d1hkdnphNXIzby00bG8tZmJ5S3BVU1d4S3o0TVk1UkpQMmxtVkRET2JBM3dSNTgwbU5BdUh5amVrTURlckhCWnhHcWNIcFZOVEZCcFNCNjVEX3NUSlBfRjAwOXU1cUIyeUxoMkpZWmpyRzhtMFNiamNmQQ?oc=5",
+          "at": "2026-12-29T05:32:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Bengals QB Joe Burrow says he got trapped under giant American flag before Saturday's win over Colts: 'I just took a squat and accepted my fate'",
-          "url": "https://sports.yahoo.com/nfl/article/bengals-qb-joe-burrow-says-he-got-trapped-under-giant-american-flag-before-saturdays-win-over-colts-i-just-took-a-squat-and-accepted-my-fate-045312445.html",
-          "at": "2026-12-29T04:53:12.000Z"
+          "title": "Giants ‘don’t know’ severity of J.J. McCarthy’s hand injury yet",
+          "url": "https://sports.yahoo.com/nfl/articles/giants-don-t-know-severity-053211025.html",
+          "at": "2026-12-29T05:32:11.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow remarks",
-        "Joe Burrow locker room"
+        "New York Giants press conference",
+        "New York Giants injury",
+        "New York Giants locker room"
       ]
     }
   ]
