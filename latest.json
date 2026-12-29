@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T21:40:57.602Z",
+  "ranAt": "2026-12-29T23:01:22.876Z",
   "dryRun": false,
-  "itemCount": 695,
+  "itemCount": 573,
   "watching": 65,
   "health": [
     {
@@ -25,32 +25,32 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "victor-wembanyama|injury|2026-12-29",
-      "firedAt": "2026-12-29T21:40:57.602Z",
+      "id": "philadelphia-eagles|injury|2026-12-29",
+      "firedAt": "2026-12-29T23:01:22.876Z",
       "update": false,
       "entity": {
-        "name": "Victor Wembanyama",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Philadelphia Eagles",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "PHI",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Is Victor Wembanyama playing tonight? Latest on Spurs star's ankle injury - USA Today",
+      "headline": "Eagles sign ex-Chargers LB who hasn’t played since 2024 after Jeremiah Trotter Jr. IR move - ClutchPoints",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T21:26:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-29T22:35:15.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Is Victor Wembanyama playing tonight? Latest on Spurs star's ankle injury - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPOHJRMWcxYV9ka2pTOXpYdHI3eG9qY1QyRFZOa2MwZmZQbGR1ZXNHVjVOWHNkcWllNDgxTDFtanUwTXd6ZHU3Z2xLRDlIMXYzT19ETWl0cEJndW5feE5EWlprWTItYlB6UGJ5amt1azFrZmlsODB3My1vWmh5ZXczV2VRcEpjNkdhbzZGZGQ4ZVFXNHA0ckl1RWlQc1h3aGNteFFyT2NXenNLWTM4VUlqZVQ5VllWdjlCV180dmR5OFB4VjA5REpyZlU2UQ?oc=5",
-          "at": "2026-12-29T21:26:00.000Z"
+          "title": "Ex-49ers Quarterback Suddenly Signs With Eagles Days Before Matchup - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPLWJpRUpIcDB1ZUNuOVJTbXBqTHhINjgzSmRTZ0dDb1BLRW1TZUNrbFJuc2dBSWVMSXZpMC1VMnlvaEtTRGdwUVBnMmF1WjR4eHZrdW05eTkzSWU4aVVIQlNMWG9yRnBRVjhtekJ2N082RFRTVzJSZ2pMaHo0VHhNYlp1LWhSYXFleDNVby0xYnA2ak13dE5JWW1FT0lDaTNqLUN2ZVNjU2pNZnRkUS1BR1dlcXc4eXU2?oc=5",
+          "at": "2026-12-29T22:35:15.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Eagles sign ex-Chargers LB who hasn’t played since 2024 after Jeremiah Trotter Jr. IR move - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPLXRMNHpuYmlyeHNzdUtkenpPMmp3NU1KMXJzSFVIVXRHN250S2xXQVp6RElnQW5VV2s3MU5BTnN1a0lLUWxnLW43SF9xZDVGUVJuT1pmNmZMYXpWalIyQjAyYkh6OFktaS1ycm82SEIxczREY3BucGZWcnllaExxSlZOakxRVjNyM19fWEE0MnhHeFNCaGo1VUVIRXI1em9ZS2NaNUxaeFBIS2ZsQzAyNXZyMjhPZGlWRVE?oc=5",
+          "at": "2026-12-29T22:39:29.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Is Victor Wembanyama playing tonight? Latest on Spurs star's ankle injury",
-          "url": "https://sports.yahoo.com/nba/articles/victor-wembanyama-playing-tonight-latest-212651236.html",
-          "at": "2026-12-29T21:26:51.000Z"
+          "title": "Eagles roster news: 3 new faces in Philly",
+          "url": "https://sports.yahoo.com/nfl/articles/eagles-roster-news-3-faces-224338682.html",
+          "at": "2026-12-29T22:43:38.000Z"
         }
       ],
       "searchHints": [
-        "Victor Wembanyama press conference",
-        "Victor Wembanyama injury",
-        "Victor Wembanyama locker room"
+        "Philadelphia Eagles press conference",
+        "Philadelphia Eagles injury",
+        "Philadelphia Eagles locker room"
       ]
     }
   ]
