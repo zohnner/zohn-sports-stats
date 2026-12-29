@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T11:30:59.201Z",
+  "ranAt": "2026-12-29T11:51:00.845Z",
   "dryRun": false,
-  "itemCount": 599,
+  "itemCount": 586,
   "watching": 65,
   "health": [
     {
@@ -37,14 +37,14 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|injury|2026-12-29",
-      "firedAt": "2026-12-29T11:30:59.201Z",
+      "id": "detroit-lions|benched|2026-12-29",
+      "firedAt": "2026-12-29T11:51:00.845Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Detroit Lions",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "DET",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Is Luka Dončić playing vs. Rockets? Latest Lakers injury update",
+      "event": "benched",
+      "headline": "J.J. McCarthy says he doesn't know yet how serious his hand injury is",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,70 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T11:15:58.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-29T11:33:33.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "yahoo",
-          "title": "Is Luka Dončić playing vs. Rockets? Latest Lakers injury update",
-          "url": "https://sports.yahoo.com/nba/articles/luka-don-playing-vs-rockets-111558893.html",
-          "at": "2026-12-29T11:15:58.000Z"
+          "title": "J.J. McCarthy says he doesn't know yet how serious his hand injury is",
+          "url": "https://sports.yahoo.com/nfl/articles/j-j-mccarthy-says-doesnt-113333240.html",
+          "at": "2026-12-29T11:33:33.000Z"
         },
         {
           "family": "google_news",
-          "title": "Is Luka Dončić playing vs. Rockets? Latest Lakers injury update - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNbmgtUzYyNjZXOEJBQ2FqTzh1UUNZTHBRWmxSM3JNaElqczRPdTZrNG9fQWVhMks0T0hKTHhrZnVnakpXQ2Q1UjRndUR2bFJPZ0hUVGN0ZGUwOXIwVTJyY3lLT2VZR2FIcnVIVTNibGE4MzNSYmducU82OU92Z25RVTdrMVZwVE1DVGE2SFRib1BmSGxiQmxraFVucE5EQlROQWZGdWFpZTBFSUNPNkREanFMQQ?oc=5",
-          "at": "2026-12-29T11:19:42.000Z"
+          "title": "John Harbaugh Benches Cam Skattebo Mid-Game After Sideline Confrontation, Lions Star Hospitalized After Collision & More From Lions’ MNF Victory - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxQU2dTZ3lZZjh6ZDFBVU1YT3VWSVJBMWFaZFlIbURGUVFKWGc1QjQyVGFtSlkyQXhMVC1fWTk0dXU1UExJU1NGRFBQWHhPNkdvQkRXemVIR3FVLWZjVnFJeXNJcFMteXlZUzRHZTg4amlwT3F1cXNFZlVBLUs0MVZJbFktM0lkVEdKeXVRX1lIUE9Qd2pTZVhFTlBFTjBhMHVsc1ZPdktwOGM1RFpnd19HTTdEeEkzQ3lNM3ctdVE3Mk1vQ2FlZ3VER2lJWlAyMHJKQ2JEMVBLcWRvWm5WTUJNbEw2WkxZUXhDQUk1alRpbFQ2N1FiWUlnOUR0VnhiMU9kdE84bzM0SkcyNzNYa2NNT203R3JKd0ktbkZV?oc=5",
+          "at": "2026-12-29T11:39:00.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic injury",
-        "Luka Doncic locker room"
+        "Detroit Lions press conference",
+        "Detroit Lions benched",
+        "Detroit Lions locker room"
+      ]
+    },
+    {
+      "id": "new-york-giants|benched|2026-12-29",
+      "firedAt": "2026-12-29T11:51:00.845Z",
+      "update": false,
+      "entity": {
+        "name": "New York Giants",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NYG",
+        "teamId": null
+      },
+      "event": "benched",
+      "headline": "J.J. McCarthy says he doesn't know yet how serious his hand injury is",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-29T11:33:33.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "yahoo",
+          "title": "J.J. McCarthy says he doesn't know yet how serious his hand injury is",
+          "url": "https://sports.yahoo.com/nfl/articles/j-j-mccarthy-says-doesnt-113333240.html",
+          "at": "2026-12-29T11:33:33.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Dan Campbell explains why Isaac TeSlaa sat against the Giants and says he’ll be back for the Bears - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPc09hYS1MZUp4NEh4UGZnMGhrSHhTQ21wZUxOZTJEdFBMU3c2bWVfM01wX1NhTlFQeGFidWNxYXVLUzZ1ZFl5am94bFg2WlV1M2M0elk5dHBmeWlTZzJnRWxHSUNvYjJFVm1zcU5XS2ZaNHFSeUNqa05xaUY4R0R3NzdjdXZabm14dTNDbmZJVFNpdVBSaEJEVl9lQXZPSU5EZHBaZUVucmdOTW9RS3RodURJNzdySi1uWGtYeWZVV2lJZFRZcHJPdk85cTdZc21KaEhJVXhVYkdXbG81?oc=5",
+          "at": "2026-12-29T11:45:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "New York Giants press conference",
+        "New York Giants benched",
+        "New York Giants locker room"
       ]
     }
   ]
