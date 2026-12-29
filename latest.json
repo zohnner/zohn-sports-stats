@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T20:31:02.111Z",
+  "ranAt": "2026-12-29T20:40:58.091Z",
   "dryRun": false,
-  "itemCount": 719,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-5",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|released|2026-12-29",
-      "firedAt": "2026-12-29T20:31:02.111Z",
+      "id": "dallas-cowboys|trade|2026-12-29",
+      "firedAt": "2026-12-29T20:40:58.091Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "Dallas Cowboys",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "DAL",
         "teamId": null
       },
-      "event": "released",
-      "headline": "Lions’ Dan Campbell Releases Major Update On Brian Branch, Blake Miller - heavy.com",
+      "event": "trade",
+      "headline": "Cowboys’ Dak Prescott Trade Rumor? NFL ‘Silly Season’ Begins - WBAP",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,35 +194,35 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T20:18:38.000Z",
+      "firstSeenAt": "2026-12-29T20:30:25.000Z",
       "score": 23,
       "showUploads": [
         {
-          "show": "The Herd with Colin Cowherd",
-          "title": "Herd Hierarchy: Bills, Bears, Seahawks, Lions, 49ers, Chiefs | Colin Cowherd: HERD NFL",
-          "url": "https://www.youtube.com/watch?v=DGdh0qHFnco",
+          "show": "The Rich Eisen Show",
+          "title": "Steelers DT Cam Heyward: There Is ZERO Chance Mike Tomlin Coaches the Cowboys | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=Z8_wo_ZJahU",
           "fullShow": false,
           "namesEntity": true
         }
       ],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Lions’ Dan Campbell Releases Major Update On Brian Branch, Blake Miller - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxQcnk3UGxPVzBHdzNpenQ0cmNHdzhyamJFdXBwU1VsS0QwZlp6YjJLUDY1cEl0MzJua0FsUUF3OG9OUl9DUzlCNzhkcW94bVhrSVB0XzFsd1daVm5iSmdmN0ZYSV9lRy1kZGo5VHp0MFo5V2Y4MzRlRGd3M3Z2QjUtYUIyeW1ObmNRVWpR?oc=5",
-          "at": "2026-12-29T20:18:38.000Z"
+          "family": "shows",
+          "title": "Steelers DT Cam Heyward: There Is ZERO Chance Mike Tomlin Coaches the Cowboys | The Rich Eisen Show",
+          "url": "https://www.youtube.com/watch?v=Z8_wo_ZJahU",
+          "at": "2026-12-29T20:30:25.000Z"
         },
         {
-          "family": "shows",
-          "title": "Herd Hierarchy: Bills, Bears, Seahawks, Lions, 49ers, Chiefs | Colin Cowherd: HERD NFL",
-          "url": "https://www.youtube.com/watch?v=DGdh0qHFnco",
-          "at": "2026-12-29T20:19:56.000Z"
+          "family": "google_news",
+          "title": "Cowboys’ Dak Prescott Trade Rumor? NFL ‘Silly Season’ Begins - WBAP",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOMHBLTmRDRDB4eG01OUlTNlEzcWRZMnRDOXBldi1Zc1BkYlNaSzNJbGFSU0JCS1pOdE1sdm1SamhXNEZqZ1NnTmRhSDU5Z08yU3E1cVczSExnSDhpOWVMYURzMnJfY3F6R0xRdUtVc1BSWEtfdzh5QzlCdUdLZzJUMzBzVEd0eHFGMzNpajFTTGUxSk0?oc=5",
+          "at": "2026-12-29T20:33:51.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions released",
-        "Detroit Lions locker room"
+        "Dallas Cowboys press conference",
+        "Dallas Cowboys trade",
+        "Dallas Cowboys locker room"
       ]
     }
   ]
