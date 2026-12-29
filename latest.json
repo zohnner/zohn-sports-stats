@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T14:01:01.722Z",
+  "ranAt": "2026-12-29T14:40:58.587Z",
   "dryRun": false,
-  "itemCount": 603,
+  "itemCount": 587,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "new-york-giants|fired|2026-12-29",
-      "firedAt": "2026-12-29T14:01:01.722Z",
+      "id": "mike-mccarthy|remarks|2026-12-29",
+      "firedAt": "2026-12-29T14:40:58.587Z",
       "update": false,
       "entity": {
-        "name": "New York Giants",
-        "kind": "team",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": "NYG",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Giants' Cam Skattebo downplays MNF sideline exchange with John Harbaugh",
+      "event": "remarks",
+      "headline": "Mike McCarthy responds to Steelers players calling play-calling - Behind the Steel Curtain",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T13:35:42.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-29T14:22:27.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Giants’ Jameis Winston ready to step in as New York awaits J.J. McCarthy injury update - The Big Lead",
-          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOMDB5cjNURnV2ZjFkVVV1Q3ByRzRpbElmZy1kMW53RnM1MTFEZ3NyYVpmVHJkb2o1YmVPeXEzazNCOEYta3lmZGNqTm81SmdCdU9ieXhpa25tM0lpQ0s5ZWtHMi1laXE0Y0g5ZGNrV2NJeEs3SHRINmdiRjNrcmRLbk5FdHpkUEYxYy1haE10aFZyem5FM2c?oc=5",
-          "at": "2026-12-29T13:35:42.000Z"
+          "title": "Mike McCarthy responds to Steelers players calling play-calling - Behind the Steel Curtain",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQM1hnaGlqRnZZQTRHQ1h0d2s3MldKMUszc3htcUtXd0RzQTI2dXZSNnhTY0Rza3RnYUgxY2w5UDR0bVo0dHlZdHhJY1pIWDVKTGxDR3FZMTkybUNNNDVIU0ktajNoXzhNZ2F1NW1veFpyVVdQMjRUTEdQQURXSEhiaGMtMmpPWVhaMzBtNi1hOHlWUUQwM25ZRF9BNzRHRElxSFVubVp1WWxHRXF4RkkzMm9nQzhtZDNWUWNXNUoxWFhhaHNDNnIwN2lqdUlBdw?oc=5",
+          "at": "2026-12-29T14:22:27.000Z"
         },
         {
-          "family": "espn",
-          "title": "Giants' Cam Skattebo downplays MNF sideline exchange with John Harbaugh",
-          "url": "https://www.espn.com/nfl/story/_/id/50909579/cam-skattebo-downplays-john-harbaugh-sideline-exchange",
-          "at": "2026-12-29T13:58:33.000Z"
+          "family": "yahoo",
+          "title": "Mike McCarthy responds to Steelers players calling play-calling",
+          "url": "https://sports.yahoo.com/nfl/articles/mike-mccarthy-responds-steelers-players-142227941.html",
+          "at": "2026-12-29T14:22:27.000Z"
         }
       ],
       "searchHints": [
-        "New York Giants press conference",
-        "New York Giants fired",
-        "New York Giants locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy remarks",
+        "Mike McCarthy locker room"
       ]
     }
   ]
