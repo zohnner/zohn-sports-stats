@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-29T19:11:06.263Z",
+  "ranAt": "2026-12-29T19:51:02.855Z",
   "dryRun": false,
-  "itemCount": 724,
+  "itemCount": 734,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "giannis-antetokounmpo|signed|2026-12-29",
-      "firedAt": "2026-12-29T19:11:06.263Z",
+      "id": "aaron-rodgers|injury|2026-12-29",
+      "firedAt": "2026-12-29T19:51:02.855Z",
       "update": false,
       "entity": {
-        "name": "Giannis Antetokounmpo",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "signed",
-      "headline": "Heat rumors: Why Giannis Antetokounmpo could wait to sign long-term extension in Miami - Yahoo Sports",
+      "event": "injury",
+      "headline": "New York Giants urged to sign Aaron Rodgers for playoff push after JJ McCarthy's possible season-ending injury - The Sun",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T18:43:14.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-29T19:22:50.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Heat rumors: Why Giannis Antetokounmpo could wait to sign long-term extension in Miami - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNV2FtOUNxYTJ0R1dhQkd5OURKbS0wdFVmaGZzTm5rMjBfS29LQVVoY0VIZktOdVU0ZG9kZDlHSkVPR1F6ZFB2cEpHUngtS0Zpcl9DZ3pZY1RPSXBjTGlBZDAtampabWs5NHROdUg1MHdsRFV0Ym9fcDU3M1lJOFB6cEVQZXR6S1NLQ09kOFk1UHhnWU5a?oc=5",
-          "at": "2026-12-29T18:43:14.000Z"
+          "title": "New York Giants urged to sign Aaron Rodgers for playoff push after JJ McCarthy's possible season-ending injury - The Sun",
+          "url": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPVjVCdWhwZUpvZ0NHZWxvLUtwY2ZDdXlwWkRVOHd1ZEs1RnlobGt4ajRta1NVYTQ5VjNja05CUk5YLUltR3gtUDNuT2dTZEtpWVo3Y0wyNWhuelNUNHNaT2tUVnVxa3BudVVuekx6YXIybk1jM0I4RWdMaGc3NzI5VVJJMk1jeHo2S1FaOHg0b1lmdw?oc=5",
+          "at": "2026-12-29T19:22:50.000Z"
         },
         {
-          "family": "trends",
-          "title": "nba standings",
-          "url": "https://www.nba.com/news/victor-wembanyama-giannis-antetokounmpo-first-fan-returns-nba-all-star-voting-2027",
-          "at": "2026-12-29T18:50:00.000Z"
+          "family": "google_news",
+          "title": "Should Giants explore QB market? Aaron Rodgers, Tua Tagovailoa among possibilities after J.J. McCarthy injury - thepress.net",
+          "url": "https://news.google.com/rss/articles/CBMimgJBVV95cUxPU0RmQXRxZmVFTjRGdUdydmdaT2VCSjBxU1NaUlFzeF9MYjJRUW56bjJncVoyUjZzbkEwbEF6a0xNbVF1VnAzZDFIZmdEMWVmeGJGems0NlJBQ3BwOExvSy05ZUtoSkJvX0tkdVk4ZjFiUkxGWmlnUGh6b0FTTjJ5bGdtUWg0SEJKV3doc0hVVzNFOVlGeUFyOWZfN1NfTG1vVHhYU2wzSHJDYzRQUENxLXdTUVBqcFdwaU81b1hvTFVWTzJWLUhtcmJTUzdiak1jRE5nWDhKNTFRZzFtM0FxYWJ6SU82TFN4Ujk3OVVfNjVYaHNScVBCd0V0Szh5ZVozWjBfVFRnUDd0NjlPb216NjNPYmlRV3ZpU1E?oc=5",
+          "at": "2026-12-29T19:30:44.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Should Giants explore QB market? Aaron Rodgers, Tua Tagovailoa among possibilities after J.J. McCarthy injury",
+          "url": "https://www.cbssports.com/nfl/news/giants-explore-qb-market-aaron-rodgers-tua-tagovailoa-j-j-mccarthy-injury/",
+          "at": "2026-12-29T19:30:44.000Z"
         }
       ],
       "searchHints": [
-        "Giannis Antetokounmpo press conference",
-        "Giannis Antetokounmpo signed",
-        "Giannis Antetokounmpo locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers injury",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
