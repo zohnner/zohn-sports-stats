@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T17:40:57.459Z",
+  "ranAt": "2026-12-29T18:20:59.708Z",
   "dryRun": false,
-  "itemCount": 677,
+  "itemCount": 658,
   "watching": 65,
   "health": [
     {
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "damian-lillard|injury|2026-12-29",
-      "firedAt": "2026-12-29T17:40:57.459Z",
+      "id": "victor-wembanyama|remarks|2026-12-29",
+      "firedAt": "2026-12-29T18:20:59.708Z",
       "update": false,
       "entity": {
-        "name": "Damian Lillard",
+        "name": "Victor Wembanyama",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Damian Lillard reportedly cleared to return to action after missing 14 games, could play Tuesday vs. Nets",
+      "event": "remarks",
+      "headline": "Former All-Star Calls Out Knicks' Star for 'Intentionally' Injuring Victor Wembanyama - roundtable.io",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T17:34:43.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-29T18:00:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Damian Lillard reportedly cleared to return to action after missing 14 games, could play Tuesday vs. Nets",
-          "url": "https://sports.yahoo.com/nba/breaking-news/article/damian-lillard-reportedly-cleared-to-return-to-action-after-missing-14-games-could-play-tuesday-vs-nets-173443766.html",
-          "at": "2026-12-29T17:34:43.000Z"
+          "family": "trends",
+          "title": "nba all star voting",
+          "url": "https://www.eurohoops.net/en/nba-news/2050613/giannis-antetokounmpo-nikola-jokic-luka-doncic-all-star-game-votes-nba/",
+          "at": "2026-12-29T18:00:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Blazers Get Best Damian Lillard Injury News Yet After Blood Clot Scare - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxORk41VnFYdE5MZ21ybk9mR2NzaFRxWDVLNjJoVW9faXVmWTF5RGw5TUs1eXVGM2tFUEM4MXRNRkRyUzZvRmdfTmRMLUJEckFJSzI1MXFhbEFuOF9aV3c0aVZuaUlZd0FtQW1PR05iSUxyVjIxVjlPTUhEOVlSanY4R25wek5Fekgzc2laT1BiQW9sZndCUDBWaGxWMXJaX0VIRW5r?oc=5",
-          "at": "2026-12-29T17:36:39.000Z"
+          "title": "Former All-Star Calls Out Knicks' Star for 'Intentionally' Injuring Victor Wembanyama - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQMkNxeDEzaTBjaURCZDMzNU0zVG9HMmI2amc1aFpRY1JIU2JuTEdMcFI5ZEtYVEh4aEdzWkp6WDZkZUtVRFNZdnhfR2pVdGVnckFJeFk2dFJHTmlFc0Q5bEJqMkI4enZsVGx3VmRTN2dFVWVmRUVGUlJvdnV1cXFTdEx2enJhYVV4QTlOOXJFR0ZzbVlHS2xnZ2VJaURsSUpjTVVKOWVLclhJQXhRVXc5emhNV1NfNmFQZzl4bDhGaUxlVGxK?oc=5",
+          "at": "2026-12-29T18:07:15.000Z"
         }
       ],
       "searchHints": [
-        "Damian Lillard press conference",
-        "Damian Lillard injury",
-        "Damian Lillard locker room"
+        "Victor Wembanyama press conference",
+        "Victor Wembanyama remarks",
+        "Victor Wembanyama locker room"
       ]
     }
   ]
