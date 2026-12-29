@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-29T00:10:57.186Z",
+  "ranAt": "2026-12-29T00:20:59.504Z",
   "dryRun": false,
-  "itemCount": 619,
+  "itemCount": 637,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,96 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "detroit-lions|released|2026-12-28",
-      "firedAt": "2026-12-29T00:10:57.186Z",
+      "id": "lamar-jackson|injury|2026-12-28",
+      "firedAt": "2026-12-29T00:20:59.504Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
+        "name": "Lamar Jackson",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DET",
+        "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
+      "event": "injury",
+      "headline": "Lamar Jackson Injury Update: Ravens Coach Delivers Devastating News - Last Word On Sports",
       "sourceFamilies": [
-        "google_news",
-        "trends",
-        "yahoo"
-      ],
-      "sourceCount": 3,
-      "mentionCount": 3,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T23:49:09.000Z",
-      "score": 36,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "yahoo",
-          "title": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
-          "url": "https://sports.yahoo.com/nfl/articles/lions-inactives-amon-ra-st-234909857.html",
-          "at": "2026-12-28T23:49:09.000Z"
-        },
-        {
-          "family": "trends",
-          "title": "lions inactives today",
-          "url": "https://www.nfl.com/videos/nick-sirianni-reflects-on-prioritizing-players-personal-goals-with-team-goals",
-          "at": "2026-12-28T23:50:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "DJ Wonnum Could Hit Major Detroit Lions Contract Incentive vs. Giants - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNUhsLVVfZk9OdFBIWFFFYmpoNmYxenlOMEtuNDBtU2Z5SW10RXE1LWVoZ2JmbzVPX3U1dmg5UGxCUV9SZVpJalNRRGE3X2NvZF9jRWg0UklEOXBReWZXNHdPOUlPNjM4T0J3d1FsZnZZMWZPS1dldGFva00wMkJjbW4xUzhpOHZUVHNWeThXVmFhcGwweDdqZXJ3YVdmYmhTWnV4S2JEbEJsa1JKZG00X3gxSVFTcG0zV3hXN3ZzV3JicmFl?oc=5",
-          "at": "2026-12-28T23:54:35.000Z"
-        }
-      ],
-      "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions released",
-        "Detroit Lions locker room"
-      ]
-    },
-    {
-      "id": "new-york-giants|released|2026-12-28",
-      "firedAt": "2026-12-29T00:10:57.186Z",
-      "update": false,
-      "entity": {
-        "name": "New York Giants",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NYG",
-        "teamId": null
-      },
-      "event": "released",
-      "headline": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-28T23:49:09.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-28T23:51:59.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Lions inactives: Amon-Ra St. Brown IN, Isaac TeSlaa OUT vs. Giants",
-          "url": "https://sports.yahoo.com/nfl/articles/lions-inactives-amon-ra-st-234909857.html",
-          "at": "2026-12-28T23:49:09.000Z"
+          "family": "google_news",
+          "title": "Ravens’ Lamar Jackson shut down for rest of season as major contract decisions loom - The New York Times",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNOGJzOEJxckcyV003bzcta0JUajZiWkFtQ0RlWGFBdmoxTFZDcG1jUllqbnEzUExJSmp2R3MzOTlxRFBuMlBVOTNsR19WeXVOemJvcVAtMUgtbllERnVBcF95NExhdENmZFNIbV9TMVVnc3RudkV2VmUza3FyMVZFXzU4d2NkMUp4c0UxUzFRQVhhbXFPZlVHdUIxdldvbV9NeFhTTFdR?oc=5",
+          "at": "2026-12-28T23:51:59.000Z"
         },
         {
           "family": "google_news",
-          "title": "DJ Wonnum Could Hit Major Detroit Lions Contract Incentive vs. Giants - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQNUhsLVVfZk9OdFBIWFFFYmpoNmYxenlOMEtuNDBtU2Z5SW10RXE1LWVoZ2JmbzVPX3U1dmg5UGxCUV9SZVpJalNRRGE3X2NvZF9jRWg0UklEOXBReWZXNHdPOUlPNjM4T0J3d1FsZnZZMWZPS1dldGFva00wMkJjbW4xUzhpOHZUVHNWeThXVmFhcGwweDdqZXJ3YVdmYmhTWnV4S2JEbEJsa1JKZG00X3gxSVFTcG0zV3hXN3ZzV3JicmFl?oc=5",
-          "at": "2026-12-28T23:54:35.000Z"
+          "title": "Lamar Jackson Injury Update: Ravens Coach Delivers Devastating News - Last Word On Sports",
+          "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1MTXV0b0F0c0lVU3J0NjRtN29CME5aYzY3RUZCczMzWmRxT2ZwQlNoM04tUnNVY3M2UjZRQXp5aDlGLTVUUHdIR3VYa3BWQzZxWkQtTFQ2dDBJcWEybnZ2djRMNjh5cHJiRXRHeXFXMkcySlVyU1RDQVQyT0Y?oc=5",
+          "at": "2026-12-29T00:04:05.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Lamar Jackson won't return this season, Ravens coach says - Sportsnet.ca",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSmRZMTdsQ21KYW9PWmFIVzlZOUtpQzFPeXZOOWp1UlhpXzJOVHRkRml2NWNXMTRmM0g3Y2d4eGMyamNGMXpRQVVFRXJoZGRPUVZFOU1FbHdIYzQ2YVNEYjlqcVQtdTNScFNHZ1RsTGZaZnVrQ0hJOVBRd3psZWxDVmxVY3R4UmF3bkFMQ0xIVU5jOWNkamtfLQ?oc=5",
+          "at": "2026-12-29T00:15:00.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Ravens shut down Lamar Jackson for season as QB faces uncertain future in Baltimore",
+          "url": "https://www.cbssports.com/nfl/news/ravens-shut-down-lamar-jackson-for-season-qb-2026/",
+          "at": "2026-12-29T00:16:07.000Z"
         }
       ],
       "searchHints": [
-        "New York Giants press conference",
-        "New York Giants released",
-        "New York Giants locker room"
+        "Lamar Jackson press conference",
+        "Lamar Jackson injury",
+        "Lamar Jackson locker room"
       ]
     }
   ]
