@@ -1,0 +1,184 @@
+{
+ "facts": [
+  {
+   "key": "det_w",
+   "value": 12,
+   "label": "DET wins after Week 16 (12-3); also CHI wins (12-3), and the wins threshold counted",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "det_l",
+   "value": 3,
+   "label": "DET losses after Week 16 (12-3); also CHI losses (12-3), MIN 2024 final losses (14-3), and quarters NYG went scoreless",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "games",
+   "value": 15,
+   "label": "games played by DET and CHI through Week 16; the 15-game cut; also DET 2024 final wins (15-2)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pairs",
+   "value": 2,
+   "label": "derived: division-seasons 2002-2026 with two teams at 12+ wins after each team's first 15 regular-season games (2024 NFC North MIN/DET, 2026 NFC North CHI/DET); also DET and NYG fumbles lost (2-0), and DET 2024 losses (15-2) and the 2024 pair's losses after 15 games (13-2)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "seasons",
+   "value": 24,
+   "label": "derived: regular seasons 2002 through 2025 inclusive",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2002",
+   "value": 2002,
+   "label": "first season of the eight-division alignment, the start of the count",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2025",
+   "value": 2025,
+   "label": "last completed season counted",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2024",
+   "value": 2024,
+   "label": "season of the only earlier pair: NFC North, MIN and DET each 13-2 after 15 games",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "pair24_w",
+   "value": 13,
+   "label": "MIN and DET wins after 15 games in 2024 (13-2 each)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "wk18",
+   "value": 18,
+   "label": "week of the 2024 MIN at DET game (2024_18_MIN_DET)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "det24_pts",
+   "value": 31,
+   "label": "DET points, 2024 Week 18, MIN 9 at DET 31",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_pts",
+   "value": 9,
+   "label": "MIN points, 2024 Week 18, MIN 9 at DET 31",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min24_w",
+   "value": 14,
+   "label": "MIN 2024 final regular-season wins (14-3); also derived: division-seasons 2002-2025 that finished with two teams at 12+ wins (2003 AFC S, 2005 AFC S, 2008 AFC S, 2010 AFC N, 2011 AFC N, 2013 NFC W, 2016 AFC W, 2018 AFC W, 2022 NFC E, 2024 NFC N, 2024 NFC E, 2025 AFC E, 2025 AFC S, 2025 NFC W)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "y2021",
+   "value": 2021,
+   "label": "first 17-game regular season; 16 games before it",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "g16",
+   "value": 16,
+   "label": "regular-season games per team before 2021",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "chi_tg",
+   "value": 39,
+   "label": "CHI points, Week 12 (Thanksgiving), CHI 39 at DET 35",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "det_tg",
+   "value": 35,
+   "label": "DET points, Week 12 (Thanksgiving), CHI 39 at DET 35",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "chi_seed",
+   "value": 2,
+   "label": "CHI playoffSeed in ESPN NFC standings after Week 16 (clincher x)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "det_seed",
+   "value": 5,
+   "label": "DET playoffSeed in ESPN NFC standings after Week 16 (clincher x)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "nyg_w",
+   "value": 8,
+   "label": "NYG wins (8-6-1), NFC East leader, playoffSeed 4; also GB wins (8-7)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "nyg_l",
+   "value": 6,
+   "label": "NYG losses (8-6-1)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "nyg_t",
+   "value": 1,
+   "label": "NYG ties (8-6-1); also NYG third downs converted (1-12) and DET rushing TDs (Gibbs)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "det_pts",
+   "value": 17,
+   "label": "DET points, final, NYG 10 at DET 17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "nyg_pts",
+   "value": 10,
+   "label": "NYG points, final, NYG 10 at DET 17 (all in the 4th quarter: linescore 0,0,0,10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "nyg_3d_att",
+   "value": 12,
+   "label": "NYG third-down attempts (thirdDownEff 1-12)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "gibbs_car",
+   "value": 25,
+   "label": "Jahmyr Gibbs rushing attempts vs NYG",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "gibbs_yds",
+   "value": 94,
+   "label": "Jahmyr Gibbs rushing yards vs NYG (1 TD)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "q4",
+   "value": 4,
+   "label": "quarter NYG first scored (4th)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873155"
+  },
+  {
+   "key": "wk17",
+   "value": 17,
+   "label": "week of the DET at CHI game (2026_17_DET_CHI)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "min_w",
+   "value": 10,
+   "label": "MIN wins after Week 16 (10-5)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  }
+ ]
+}

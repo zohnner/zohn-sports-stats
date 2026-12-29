@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-29-lions-bears-both-12-3-second-division-pair-since-2002",
+      "title": "Lions, Bears both 12-3: 2nd division pair at 12 wins after 15 games since 2002",
+      "dek": "The only other pair was the 2024 NFC North, when Detroit and Minnesota were both 13-2 and met in Week 18 with the division on the line.",
+      "date": "2026-12-29",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "DET",
+        "CHI"
+      ],
+      "players": [
+        "4429795"
+      ],
+      "hero_stat": "2 of 24 seasons since 2002 realignment had a division with 2 teams at 12 wins after 15 games, counting this one",
+      "url": "/nfl/stories/2026-12-29-lions-bears-both-12-3-second-division-pair-since-2002",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-28-calais-campbell-3-sacks-at-40-oldest-since-1999",
       "title": "Calais Campbell had 3 sacks at 40; no one older than 37 did it since 1999",
       "dek": "Before Sunday, players 38 or older had 2 sacks in a game 12 times since 1999, and never 3.",
