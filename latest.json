@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-29T06:01:01.066Z",
+  "ranAt": "2026-12-29T06:40:58.737Z",
   "dryRun": false,
-  "itemCount": 567,
+  "itemCount": 525,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -43,14 +43,14 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -151,14 +151,14 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
@@ -169,94 +169,70 @@
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "detroit-lions|injury|2026-12-29",
-      "firedAt": "2026-12-29T06:01:01.066Z",
+      "id": "new-york-giants|remarks|2026-12-29",
+      "firedAt": "2026-12-29T06:40:58.737Z",
       "update": false,
       "entity": {
-        "name": "Detroit Lions",
+        "name": "New York Giants",
         "kind": "team",
         "sport": "nfl",
-        "team": "DET",
+        "team": "NYG",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Lions S Brian Branch ruled out against Giants after being evaluated for concussion, neck injury - Midland Daily News",
+      "event": "remarks",
+      "headline": "Fans react to Jim Harbaugh-Cam Skattebo incident during Giants game - HITC",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 9,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-29T05:31:11.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-29T06:25:00.000Z",
+      "score": 20,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Lions S Brian Branch ruled out against Giants after being evaluated for concussion, neck injury - Midland Daily News",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNTDE1U1NHUDV2Qm56M25SM200cmVnWllmY01fUlY5VmlyN3U5c1d1MkMwVkhwSUthX3ZoakxMckdMSzcwUkVZcm84ZjNLYlBFTTJnSEZMZWdxOTg2ODNKQVBOZlhPWko3U2xRV0F0SGxsLTFlUmRoTkdvcElqdlhWZmVLN3RLWW9wel9tMGZDQU1sUG1PZEdqbEo1anc2WWFIT0E?oc=5",
-          "at": "2026-12-29T05:31:11.000Z"
+          "title": "Fans react to Jim Harbaugh-Cam Skattebo incident during Giants game - HITC",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUklsRTVlRXAzWnh5bUhMZTJEVEw3bjgySVFrTXhsTF9EZXhOYWQ3YTlYWmlFVmpGMF9YLXJpckFNSmtWUkxjY0VjdzFNQkdReDNxSzhvbk5tbk0xUHRLbXl0THd3d0hyeEk2QkxTY21XQW5IWmRncVktcmgtRjVGRGtsQmphaTFjUWJ4cE9xdU1aRUhhSnY4aFhRVWRieWwwYzNKdE9ycU9WaV9YOGw3RXJZREQxNUJodUE?oc=5",
+          "at": "2026-12-29T06:25:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "\"Horribly coached game,\" \"Criminally bad\": NFL fans rip John Harbaugh's questionable clock management during 17-10 loss vs. Lions - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNVzhrQkhnb05BdVQxTGQzNnhNY2xTRExEMW1Ia3NSWVZVelI4WkcwTUxuZXhmM0h6ZTNLSElGRjFiMXFZazlOakpXQlp5RWlITXZzbkY0SkRzbHdJYXlvcVBiTERFQVJjR2Z1SjZzZkxSMFJneG1OcDVFU3JyYjdYU3lHMWpsRWNtMmJlU0JkcE02T0hHaUFuMG44WjRtVnpJaEwwck9QZHRiVThfRUwycFlPYTlrZw?oc=5",
-          "at": "2026-12-29T05:32:00.000Z"
+          "title": "What’s being said nationally after Lions top Giants on ‘Monday Night Football’ - MLive.com",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxQOEJEYnQ2ekpQQmZST3hLQ3NSX2U2VDRzOW5yRVJOaFY0QTNoTzFDdGJacnhVVGkzUDN2LUtUTEt0cDdPZ2l1dURmbkEzamNic285Ti1yZ21sSnl6cmZSdU5qdHNuTC1mbFhOOVcyM1F1Vl9Dc3BKSktJeHRaeDZqeUJwRFFwWTZrM0c4VXZ2Ul8zYnh5MF9COGhtZnRJdzVSVklSa1o1Q0RqcW5icUpZYjEyTEdwNEE?oc=5",
+          "at": "2026-12-29T06:29:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "\"Referees need to be fined,\" \"Gambling has totally corrupted sports\": NFL fans rip officials over no PI call on Lions' D.J. Reed - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNdUhOX2ZQNW9SUkxnNi00Xy1aWEVmUkJVN2U4TmVaajViMXZWRDNydXBOMWxqSkdGOWZQSHFGRVJMNUMtd25ZcEdjMGx4M2h4bGFIRG9GX2dCZDVOVktjQXdjRjlTb1RLWDhtNkZJM3JSUUZVNktDNVJuTmVxR013YmlMWEIxNHNrbEE?oc=5",
-          "at": "2026-12-29T05:33:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Brian Branch injury update as Lions safety taken to hospital after delivering scary hit - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOQ0hQWGYtc19GSUhBaTYxYTZ2dk1KT3BCYnY3WldqWlRFZ2tCcGMzQ3RRQXpYM2l1Q1lWczJqdlpsMkg4azJZdVk4d3BoX2VTVmJJcE1HV2dxbFRRODZjNjVDT3JSZmhhaU1yMkxFOElrWmtKLWhqbV9ENkJFLUJjNFhyYXRwSWlibWlpQ1Vvby05VWdiLWZPZkY4em10bVVvUzBFd1dxa1I0MmZ5a3FRNGJDMEZDbWk3Y2ZGN2RocVhMcDJTMTdXVHJBWUhrUQ?oc=5",
-          "at": "2026-12-29T05:33:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Giants WR says uncalled penalty vs. Lions was ‘clear as day’ - MLive.com",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOaGNfTldYN2NYYUNLT1B4LW1yZnJKczgwSmFkQU55NXVsNHcyeUdybGdReV83VlhMdFRrR3J1ZUw5a0JPSkFtcHF0NXNtNWZVc2hPeGRCaWJFSU92SVFzM2RPWFE5ZWRubjFuTmRhVklBbTh3TGpaa01UR25vdnJfOXlrMC1VSV9NYk1RT0hBUjRCYVJCaVFPZk9uNlplS2s?oc=5",
-          "at": "2026-12-29T05:40:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Lions Dan Campbell Revealed Why He Benched WR Against Giants - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNR2FBWjZWQ2RCNmZXUVNyS3haNzBqX09WWVJ4SFJCR2l2eDVtcTJWV1pHOGk3Si0yZ2paY2w1dHlKaDd2TGgxVWllOGZaSGxoQ1J3U2VIckNaMWxGSXg3VTNjbEwwRFRUWThlWjFCZjA1RzhHZ19aaHJMWGtQVmpZeU1DeVdwN21Rbi1xdUNOQktnSjJpaHpJcWVNYTRsTlQzV3pCRF9OUQ?oc=5",
-          "at": "2026-12-29T05:40:54.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Giants news: John Harbaugh gives quick JJ McCarthy injury update after loss to Lions - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNcDhxSDNNUWpqTUJzN3cyeTFlSVYwVHVrUjV1TjY4c3J5Z2NINFdHWE0ybW5Dc1E1UUV4THdlc0pLTW5MV0ZpU2ozWVBXTF9pakQtbEFuOE1GNzhYWEdhUUdKT2EtQ1RBMzhCZkNNcFFuT3d6ZXZLOExCQ3NZeTg4UjlJUGUyMGhrb0tqaDNUX0RmZERQRzNHcjFjQnNMZmZCX1M3bk1zZ0xxam9NV1ZveDdDQQ?oc=5",
-          "at": "2026-12-29T05:42:29.000Z"
+          "title": "J.J. McCarthy tight-lipped about his Giants injury status: ‘Too early to tell’ - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNTUFTY3ZOdWdXbmRNLWhkaDA3Q3IydUJ1dzdQTWJfR19mYU1PUEtRNjBLS3cxMmM3VjgxQ0ZRUkRJcVVPdkpVLVlHbmtNMGM5elM5ZUlmVHZoSmYybGNJVXhSdjE1RGNVcTdLdXFvYjVvUDVEU2duUHVFc0pfZTJyOWs5VjNVd2x2MHg1REk5Z01EUzU2LWdvaA?oc=5",
+          "at": "2026-12-29T06:31:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Jahmyr Gibbs dealing with bone contusion following the Lions' 17-10 win over the Giants on MNF",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/jahmyr-gibbs-dealing-with-bone-contusion-following-the-lions-17-10-win-over-the-giants-on-mnf-054737988.html",
-          "at": "2026-12-29T05:47:37.000Z"
+          "title": "J.J. McCarthy tight-lipped about his Giants injury status: ‘Too early to tell’",
+          "url": "https://sports.yahoo.com/nfl/articles/j-j-mccarthy-tight-lipped-063121005.html",
+          "at": "2026-12-29T06:31:21.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Dan Campbell provides injury updates on Jahmyr Gibbs, Brian Branch",
-          "url": "https://sports.yahoo.com/nfl/articles/dan-campbell-provides-injury-updates-054820899.html",
-          "at": "2026-12-29T05:48:20.000Z"
+          "family": "google_news",
+          "title": "Detroit Lions vs New York Giants Post Game Show – Detroit Lions Podcast Reacts - The Detroit Lions Podcast",
+          "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQVDJ6RVdSZnUtaDBZam9la1pkbFJkV3ZGbjJfYmIteHBQRnNhNFFRbGZJd0hhSEpVZU5ySWhJWk9jSEN4UlR1SERUei1mQ0NITDVNZzNpM1dLUEsyNkJKT1hPOFhEYmtrWjBJQ1ZLbnpmcDcwRzBSaGpiVVlNMVZyZWREYUFvRU1ZNDFBWUY3UWMtdW9kNW91b0JYcW1WSWg2NTNfdEhmTm11cmxseUhNd0JUOFpVNzdEVHFoVnViWHRXV2IzZ2R3bGRndnFEcnJrSXc?oc=5",
+          "at": "2026-12-29T06:33:42.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions injury",
-        "Detroit Lions locker room"
+        "New York Giants press conference",
+        "New York Giants remarks",
+        "New York Giants locker room"
       ]
     }
   ]
