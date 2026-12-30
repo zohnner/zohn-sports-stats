@@ -165,6 +165,15 @@ test("stakes: the week's games, biggest swing first, each with its home and away
     assert.ok(home && home.ifHome > home.ifAway, 'the home team does better when it wins');
 });
 
+test('gamesLeft: open until all 32 teams have played the full schedule', () => {
+    const rows = (gp) => Array.from({ length: 32 }, (_, i) => ({ wins: i < 2 ? gp - 1 : 17, losses: 1, ties: 0 }));
+    assert.equal(O.gamesLeft(rows(16), 2026), true, 'Week 18 still to play (January)');
+    assert.equal(O.gamesLeft(rows(17), 2026), false, 'every team at 17 games');
+    assert.equal(O.gamesLeft(rows(16), 2020), false, '16-game seasons before 2021');
+    assert.equal(O.gamesLeft(rows(16).slice(1), 2026), false, 'partial standings: no odds');
+    assert.equal(O.gamesLeft(null, 2026), false);
+});
+
 test("clinchState reads ESPN's letters", () => {
     assert.equal(O.clinchState(''), null);
     assert.deepEqual(JSON.parse(JSON.stringify(O.clinchState('e'))), { playoff: 'out' });

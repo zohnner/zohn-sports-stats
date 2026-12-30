@@ -4796,12 +4796,12 @@ Tests: `tests/gameKit.test.js`.
 
 **Why.** From Week 14 to Week 18 the question NFL fans ask most is who gets in, and the site had seeds but no odds. MLB has had a playoff-odds sim since D-039. The pick'em playoff pool and the NFL story focus (D-259) both point at January.
 
-**What.** `js/nflOdds.js` simulates the rest of the regular season 10,000 times. A game's home-win chance is a normal model of the Power Rankings rating (`computeSRS`, same NFL settings, no prior) shrunk by 0.8, plus home field, with a 13.5-point spread, clamped to 5–95%. Each simulated season is seeded by the NFL's rules: division winners first, then wild cards, comparing only each division's top remaining club. Ties go to head-to-head (a mini-league inside a division; for wild cards, two clubs that met, or three or more only on a sweep), then division record (division ties only), then conference record, then a coin flip. When a step narrows the group, the rest start over at step one. The sim runs in 500-season slices so the page stays responsive, and it is seeded from the season and the number of finished games, so a reload shows the same numbers. A new "Playoff Odds" tab on NFL Standings, shown only for the current season in the regular phase, has one table for each conference (Playoffs, Division, No. 1 seed) and "What's at stake in Week N": the four games of the next week that move the most playoff probability, each with the teams it moves. In/Out marks come from ESPN's standings `clincher` letter (`e` out, `z` division, `*` division plus bye, any other letter in), never from the sim, and a clinch elsewhere in a division or conference turns that column to a dash. The same PR fixes the conference tables on phones: a grid item would not shrink below its table, so Playoff Seeding was 546 px wide on a 390 px screen.
+**What.** `js/nflOdds.js` simulates the rest of the regular season 10,000 times. A game's home-win chance is a normal model of the Power Rankings rating (`computeSRS`, same NFL settings, no prior) shrunk by 0.8, plus home field, with a 13.5-point spread, clamped to 5–95%. Each simulated season is seeded by the NFL's rules: division winners first, then wild cards, comparing only each division's top remaining club. Ties go to head-to-head (a mini-league inside a division; for wild cards, two clubs that met, or three or more only on a sweep), then division record (division ties only), then conference record, then a coin flip. When a step narrows the group, the rest start over at step one. The sim runs in 500-season slices so the page stays responsive, and it is seeded from the season and the number of finished games, so a reload shows the same numbers. A new "Playoff Odds" tab on NFL Standings, shown for the current season from Week 1 until every team has played its 17th game (counted from the standings rows: `_nflSeasonPhase()` calls all of January postseason, and Week 18 is played in January), has one table for each conference (Playoffs, Division, No. 1 seed) and "What's at stake in Week N": the four games of the next week that move the most playoff probability, each with the teams it moves. In/Out marks come from ESPN's standings `clincher` letter (`e` out, `z` division, `*` division plus bye, any other letter in), never from the sim, and a clinch elsewhere in a division or conference turns that column to a dash. The same PR fixes the conference tables on phones: a grid item would not shrink below its table, so Playoff Seeding was 546 px wide on a 390 px screen.
 
 **Limits.** Common games, strength of victory, strength of schedule and points tiebreakers are not modeled, so a race that comes down to them can be a few points off; the page says so. Ties between teams in a game aren't simulated. Neutral-site games get home field. Drawing the tab needs the season's 18 weekly scoreboards, the same cached requests Power Rankings makes.
 
 
-## D-NEXT — NCAAF live field moves onto the shared field viewer (2026-12-19)
+## D-269 — NCAAF live field moves onto the shared field viewer (2026-12-19)
 
 **Why.** The NCAAF game page still drew the flat, div-based field that NFL left behind in D-148, so college games had no perspective field, no glide between polls, no 4th-down cue, no painted end zones and no neutral-site field. D-148 logged the port as a scoped follow-up. Every college game after the Dec 19 campus playoff games is at a neutral site, through the Jan 25 title game.
 
@@ -4810,3 +4810,53 @@ Tests: `tests/gameKit.test.js`.
 **Not in this change.** The break card, situation flash, big-play toasts and Catch Me Up are still NFL-only, and no college field is researched. Neutral sites usually paint each team in one end zone, but not every bowl does.
 
 **Tests.** `tests/fieldViewer.test.js` (college vs NFL hash positions, two-team neutral end zones, NFL neutral unchanged), `tests/ncaafField.test.js` (college hashes, one mount per game, neutral profile and venue label, hex-only end zone fills, old field removed, `venueIndoor`).
+
+---
+
+## D-268 — NFL Playoff Path: what each team needs to make the playoffs (2026-12-27)
+
+**Why.** Every December fans search "what do the Chiefs need to make the playoffs". Standings show seeds, not the answer.
+
+**What.** `/nfl/playoff-path/{abbr}` for all 32 teams: a verdict, a checklist, who to root for, and the field if the season ended today. Path URLs, not `?team=`, because the site's canonicals drop the query string (D-180), so a parameter could never be indexed; `?team=kc` redirects. The edge page is static (names, headings, links) and prints no record or scenario, since ESPN refuses Cloudflare (D-176) and a cached scenario would be wrong within hours. The browser does the math.
+
+**How a path is found.** Contenders are the conference teams whose range of final records overlaps this team's. Every win/loss combination of their games and the team's own (up to 2^17) is seeded with the full NFL procedure. Other games can matter only through strength of victory or schedule, so they stay open as a range; a tie that range, or a points step, could swing counts as unsettled, never as a way in. Clinched, eliminated and "win and in" are then searched again with drawn games. Above 17 open games the page gives a verdict only and says why.
+
+**Tiebreakers.** All steps through net points, from the league's published procedure. Net touchdowns and the coin toss have no data source here and are treated as unsettled. Checked against the wild card games actually played in 2002-2025: 48 of 48 conference brackets match, hosts included.
+
+**Not in this change.** The tap-a-winner simulator, a share image and the full "every way in" list. It does not use the Playoff Odds model (D-267, PR #447), whose tiebreakers stop at conference record on purpose for speed.
+
+---
+
+## D-271 — Playoff Path: first visit draws from a daily file (2026-12-27)
+
+**Why.** Loaded cold on production, `/nfl/playoff-path/kc` took 5.2 s to show an answer. 1.1 s went on the `/api/nfl` proxy failing (ESPN refuses Cloudflare, D-176), then the browser fetched 18 weekly scoreboards, 2.9 MB of JSON, for about 25 KB of facts.
+
+**What.** `tools/espn-snapshots.cjs` gains `nfl-playoff-path`: every game's teams, date and result plus the divisions and clinch marks, 22 KB. The edge page preloads it.
+
+**When the file may be shown.** Only while no unfinished game has kicked off, because until then no result can have changed. A TBD game counts as possibly started 36 hours before its placeholder date (Week 18 plays some on Saturday), and a file more than eight days old is not trusted while games remain. The page then checks ESPN behind the drawn answer and redraws only if something moved.
+
+**Otherwise.** The page waits for live results as before, but asks ESPN only for weeks with an open game. If ESPN can't be reached the file shows under the existing "live results aren't loading" notice, where a first visit used to get an error page.
+
+---
+
+## D-272 — Video studio: an upload is proven before its receipt, and posted clips go after 14 days (2026-12-27)
+
+**Why.** The Burrow clip uploaded on 2026-12-27 got a `STUDIO: uploaded` receipt, but the dashboard said "no file" and wouldn't download it. The bytes were in KV; the index entry had the poster's size and not the video's. Every write reads the whole index and writes it back, and a KV read can be up to a minute old, so the poster's write most likely started from an index older than the file's write, 6 seconds earlier. One of 163 videos had this.
+
+**What.** `storeVerified` (`tools/videos/upload.cjs`) reads the index back after an upload and accepts only matching sizes. If one is missing it waits 65 seconds, checks again, sends the lost piece again, and fails without a receipt if that doesn't hold. Data videos and clips both use it. The admin API now returns 503 when it can't read the index; before, a failed read counted as an empty list and the next write would have erased every entry.
+
+**Dashboard.** It reloads when its tab comes back into view, shows each video's upload time, and says a video without a file needs uploading again.
+
+**Retention.** Posted interview clips are deleted 14 days after posting (was 60 days after their date). At about 29 MB a day the 900 MB limit would have been reached around January 11. The API stamps `postedAt`; clips posted earlier count from their last change. Data videos keep 60 days, and nothing unposted is deleted.
+
+**Not fixed.** Two writers at the same moment can still drop each other's change. A per-video key would end that, and would cost a list call or a read per video.
+
+---
+
+## D-270 — Story coverage: close the gap, count it once, check it before publishing (2026-12-27)
+
+**Why.** Contract Check failed every night from 2026-12-16, and the 2026-12-21 Integrity Audit failed with it (#474). No contract was broken: eight published stories cited routes that no contract covered. The audit also reported that one cause as two failures (#404), and nothing told the story desk to check coverage before publishing, so new gaps kept arriving.
+
+**What.** Three PRs, combined because two of them conflict in `tools/contract-check.cjs`. #491 adds contracts for the nine uncovered routes, reads `.csv.gz` bodies, and reviews the two unreviewed hosts. #441 adds `contract-check.cjs --no-coverage`, which the audit passes because coverage has a row of its own; the nightly run doesn't pass it, so an uncovered story still fails there. #494 adds a coverage check of the day's own stories to step 7 of `tools/stories/PLAYBOOK.md`.
+
+**Limits.** The playbook step is an instruction, not a CI gate: a story that skips it still publishes, and the nightly run catches it afterwards.

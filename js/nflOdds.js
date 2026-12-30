@@ -290,7 +290,16 @@ const NflOdds = (() => {
         return { playoff: 'in' };
     }
 
-    return { simulate, createSim, seedConference, gameProb, clinchState, mulberry32, makeRecords, addGame, SIMS };
+    // True while any team has a regular-season game left, counted from the
+    // standings rows. Not from the calendar: Week 18 is played in January,
+    // which _nflSeasonPhase() already calls postseason.
+    function gamesLeft(rows, season) {
+        const per = season >= 2021 ? 17 : 16;
+        return Array.isArray(rows) && rows.length === 32
+            && rows.some(t => (t.wins || 0) + (t.losses || 0) + (t.ties || 0) < per);
+    }
+
+    return { simulate, createSim, seedConference, gameProb, clinchState, gamesLeft, mulberry32, makeRecords, addGame, SIMS };
 })();
 
 // ── Data layer ───────────────────────────────────────────────
@@ -308,11 +317,18 @@ async function _noddsFetchWeeks(season) {
     return weeks.flat();
 }
 
+// The Playoff Odds tab exists for the current season once games count
+// (not offseason or preseason) and until every team has played them all.
+function nflOddsOpen(rows, season) {
+    if (season !== _nstdSeasonDefault()) return false;
+    if (typeof _nflHasNoOfficialRecord === 'function' && _nflHasNoOfficialRecord()) return false;
+    return NflOdds.gamesLeft(rows, season);
+}
+
 // rows: the standings rows from fetchNFLStandings. Resolves to the cached
-// result or null when the season is not in its regular phase.
+// result, or null when nflOddsOpen says there is nothing to simulate.
 async function nflOddsEnsure(rows, season) {
-    if (typeof _nflSeasonPhase === 'function' && _nflSeasonPhase() !== 'regular') return null;
-    if (season !== _nstdSeasonDefault()) return null;
+    if (!nflOddsOpen(rows, season)) return null;
     if (_noddsState.season === season && _noddsState.result && Date.now() - _noddsState.ts < 15 * 60 * 1000) return _noddsState.result;
     if (_noddsPromise) return _noddsPromise;
     _noddsPromise = (async () => {
@@ -471,6 +487,7 @@ async function nflOddsFill(el, rows, season) {
 
 if (typeof window !== 'undefined') {
     window.NflOdds = NflOdds;
+    window.nflOddsOpen = nflOddsOpen;
     window.nflOddsEnsure = nflOddsEnsure;
     window.nflOddsFill = nflOddsFill;
 }

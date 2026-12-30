@@ -20,6 +20,7 @@ module.exports = {
     'thescore.com': { status: 'ok', why: 'established sports outlet' },
     'gotigersgo.com': { status: 'ok', why: 'Memphis athletics official site: primary source for its own games' },
     'uclabruins.com': { status: 'ok', why: 'UCLA athletics official site: primary source for program history' },
+    'msuspartans.com': { status: 'ok', why: 'Michigan State athletics official site: primary source for its own program history (Izzo seasons)' },
     'gophersports.com': { status: 'ok', why: 'Minnesota athletics official site: hosts the opponent game notes it is cited for' },
     'sportbursts.com': {
         status: 'blocked', since: '2026-11-16',

@@ -27,7 +27,9 @@ export async function onRequest(context) {
     const parts = Array.isArray(params.route) ? params.route : (params.route ? [params.route] : []);
     const [id, sub] = parts;
     const method = request.method;
-    const videos = await readIndex(env, FRESH);
+    let videos;
+    try { videos = await readIndex(env, { ...FRESH, strict: true }); }
+    catch (_) { return json({ error: 'the video index could not be read; nothing was changed, try again' }, 503); }
 
     if (!id) {
         if (method !== 'GET') return json({ error: 'Method not allowed' }, 405);
@@ -79,13 +81,15 @@ export async function onRequest(context) {
     const fields = core.pickEditable(input);
     const now = new Date().toISOString();
     const server = existing
-        ? { bytes: existing.bytes, posterBytes: existing.posterBytes, uploadedAt: existing.uploadedAt, createdAt: existing.createdAt }
+        ? { bytes: existing.bytes, posterBytes: existing.posterBytes, uploadedAt: existing.uploadedAt, createdAt: existing.createdAt, postedAt: existing.postedAt }
         : { createdAt: now };
     const base = method === 'PATCH' ? existing : {};
     const next = { ...base, ...fields, ...server, id, updatedAt: now };
     for (const k of Object.keys(next)) if (next[k] === undefined) delete next[k];
     if (fields.tiktokUrl && !fields.status) next.status = 'posted';
     if (!next.status) next.status = 'ready';
+    if (next.status !== 'posted') delete next.postedAt;
+    else if (!existing || existing.status !== 'posted') next.postedAt = now;
     const errs = core.validateMeta(next);
     if (errs.length) return json({ error: 'invalid', problems: errs }, 422);
     await writeIndex(env, existing ? videos.map(v => (v.id === id ? next : v)) : [...videos, next]);

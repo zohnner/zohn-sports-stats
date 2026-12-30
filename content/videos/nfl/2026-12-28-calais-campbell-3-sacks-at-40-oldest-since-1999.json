@@ -1,0 +1,21 @@
+{
+  "story": "nfl/2026-12-28-calais-campbell-3-sacks-at-40-oldest-since-1999",
+  "team": "BAL",
+  "teamName": "Baltimore Ravens",
+  "name": "Calais Campbell",
+  "caption": "Calais Campbell of the Baltimore Ravens had 3 sacks against Cleveland at 40 years old. In 554 games with 3+ sacks since 1999, nobody else was older than 37.",
+  "hashtags": ["#CalaisCampbell", "#BaltimoreRavens", "#ClevelandBrowns", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Nobody this *old* has had a game like this since 1999." },
+    { "type": "stat", "kicker": "Calais Campbell, age 40", "value": "3", "label": "sacks vs Cleveland" },
+    { "type": "bars", "title": "Oldest with a 3-sack game", "rows": [
+      { "label": "Calais Campbell", "value": 40.3, "hi": true },
+      { "label": "James Harrison", "value": 37.6 },
+      { "label": "Bruce Smith", "value": 37.4 },
+      { "label": "Trace Armstrong", "value": 37.2 },
+      { "label": "Michael Strahan", "value": 36.0 }
+    ] },
+    { "type": "text", "text": "Players 38 or older had 2 sacks in a game *12 times*. Never 3." },
+    { "type": "text", "text": "Only Bruce Smith had any sack at 40. He had 5 all season." }
+  ]
+}

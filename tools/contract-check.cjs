@@ -14,6 +14,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
+const zlib = require('node:zlib');
 const { ContractError, parsePath, checkPath, parseCsv } = require('./contract-lib.cjs');
 const coverage = require('./contract-coverage.cjs');
 
@@ -33,16 +34,27 @@ function dateBack(today, n) {
     return { iso, yyyymmdd: iso.replace(/-/g, ''), dow: d.getUTCDay() };
 }
 
+// A body as JSON, or as rows when the route is a CSV file. nflverse ships its
+// play-by-play only as .csv.gz (an 80 MB file uncompressed), which stories cite
+// as such, so a gzipped CSV is unpacked here rather than swapped for another file.
+function readBody(url, buf, ok = true) {
+    let text = buf.toString('utf8');
+    if (ok && /\.csv\.gz(\?|$)/.test(url)) {
+        try { text = zlib.gunzipSync(buf).toString('utf8'); } catch { /* not gzip: read as sent */ }
+    }
+    let json = null;
+    try { json = JSON.parse(text); } catch { json = null; }
+    if (!json && ok && /\.csv(\.gz)?(\?|$)/.test(url)) json = parseCsv(text);
+    return { json, text };
+}
+
 async function getJson(url) {
     try {
         const r = await fetch(url, {
             headers: { 'User-Agent': 'SportStrata-ContractCheck/1.0' },
             signal: AbortSignal.timeout(20000),
         });
-        const text = await r.text();
-        let json = null;
-        try { json = JSON.parse(text); } catch { json = null; }
-        if (!json && r.ok && /\.csv(\?|$)/.test(url)) json = parseCsv(text);
+        const { json, text } = readBody(url, Buffer.from(await r.arrayBuffer()), r.ok);
         return { ok: r.ok, status: r.status, contentType: r.headers.get('content-type') || '', json, bodySnippet: text.slice(0, 200) };
     } catch (e) {
         return { ok: false, status: 0, contentType: '', json: null, bodySnippet: String(e && e.message) };
@@ -293,12 +305,20 @@ function printReport(sportReports) {
     }
 }
 
+// Story coverage is read from the repo, not the network: an uncovered story
+// fails the run even when every contract passed. --only is the merge steward's
+// check of the contracts one PR touched, and the integrity audit passes
+// --no-coverage because it judges coverage on a row of its own (#404).
+function coverageWanted(argv) {
+    return !argv.includes('--only') && !argv.includes('--no-coverage');
+}
+
 async function main(argv) {
     const base = argv[0];
     const jsonIdx = argv.indexOf('--json');
     const jsonOut = jsonIdx >= 0 ? argv[jsonIdx + 1] : null;
     if (!base || base.startsWith('--')) {
-        console.error('usage: node tools/contract-check.cjs <site-base-url> [--json <file>] [--only id,id]');
+        console.error('usage: node tools/contract-check.cjs <site-base-url> [--json <file>] [--only id,id] [--no-coverage]');
         return 2;
     }
     let sports;
@@ -329,11 +349,7 @@ async function main(argv) {
         }
     }
     printReport(reports);
-    // Story coverage is read from the repo, not the network: an uncovered
-    // story fails the run even when every contract passed.
-    // --only is the merge steward's check of the contracts one PR touched;
-    // story coverage is a whole-repo question and stays with the nightly run.
-    const cov = argv.includes('--only') ? null : coverage.storyCoverage(path.join(__dirname, '..'), sports);
+    const cov = coverageWanted(argv) ? coverage.storyCoverage(path.join(__dirname, '..'), sports) : null;
     if (cov) console.log('\n' + coverage.format(cov));
     const exitCode = cov && (cov.uncovered > 0 || cov.blocked > 0) ? 2 : exitCodeFor(reports);
     if (jsonOut) {
@@ -350,4 +366,4 @@ if (require.main === module) {
     });
 }
 
-module.exports = { dateBack, browserFallbackFrom, fetchJsonFrom, resolveProbe, runContract, runSport, validateSports, exitCodeFor, main };
+module.exports = { readBody, coverageWanted, dateBack, browserFallbackFrom, fetchJsonFrom, resolveProbe, runContract, runSport, validateSports, exitCodeFor, main };

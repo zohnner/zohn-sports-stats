@@ -208,9 +208,7 @@ function displayNFLStandings(rows, season) {
     })();
     const seg = (k, l) => `<button class="nstd-seg ${_nstd.view === k ? 'nstd-seg--on' : ''}" data-nstdview="${k}">${l}</button>`;
 
-    // Playoff Odds only while the season shown still has games to simulate.
-    const oddsOn = typeof nflOddsFill === 'function' && season === _nstdSeasonDefault()
-        && typeof _nflSeasonPhase === 'function' && _nflSeasonPhase() === 'regular';
+    const oddsOn = typeof nflOddsOpen === 'function' && nflOddsOpen(rows, season);
     if (_nstd.view === 'odds' && !oddsOn) _nstd.view = 'conf';
     const odds = _nstd.view === 'odds';
 
@@ -232,6 +230,7 @@ function displayNFLStandings(rows, season) {
         </div>
         <div class="nstd-controls">
           <div class="nstd-seg-group">${seg('div', 'Division')}${seg('conf', 'Playoff Seeding')}${oddsOn ? seg('odds', 'Playoff Odds') : ''}</div>
+          ${season === _nstdSeasonDefault() ? `<button class="sl-section-link" type="button" onclick="navigateTo('nfl-playoff-path')">What does your team need? →</button>` : ''}
         </div>
         ${odds ? '' : _nstdBracket(confs, confOrder, season, _nstd.postBySeason[season])}
         ${body}

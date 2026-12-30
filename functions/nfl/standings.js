@@ -77,7 +77,7 @@ export async function onRequest(context) {
             `<section class="ss-prerender"><h1>NFL Standings</h1>` +
             `<p>Division-by-division standings with win-loss records for every NFL team, updated throughout the season on SportStrata — free, no login, no ads.</p>` +
             `<p>Divisions: <ul>${confItems}</ul></p>` +
-            `<p><a href="/nfl">NFL Home</a> · <a href="/nfl/leaders">NFL Stat Leaders</a></p>` +
+            `<p><a href="/nfl">NFL Home</a> · <a href="/nfl/leaders">NFL Stat Leaders</a> · <a href="/nfl/playoff-path">What does your team need to make the playoffs?</a></p>` +
             sectionHtml + (fromNflverse ? NFLVERSE_CREDIT : '') + staleNote(src, 'Standings') + `</section>`;
 
         let html = await (await rawShell(env, request.url)).text();
