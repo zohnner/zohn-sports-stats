@@ -582,6 +582,38 @@ async function _espnProxyAttempt(proxyUrl, init, url, nm) {
     return { res, up: false };
 }
 
+// D-273: a refusal can take over a second, so an endpoint whose fallback is one
+// identical ESPN request gives the proxy a head start, not a veto. Past it, ESPN
+// is asked too and the first good answer wins. `attempt` is the proxy request, or
+// for a call waiting on another's probe, that probe's { res: null, up: false }.
+const _ESPN_PROXY_HEAD_START_MS = 200;
+function _espnHedge(attempt, direct, init, waited, onDirect) {
+    return new Promise((resolve, reject) => {
+        const ctl = new AbortController();
+        const signal = init?.signal;
+        const forward = () => ctl.abort(signal.reason);
+        if (signal?.aborted) forward();
+        else signal?.addEventListener('abort', forward, { once: true });
+        let won = false;
+        let going = null;
+        const win = res => { won = true; clearTimeout(timer); resolve(res); };
+        const goDirect = () => {
+            if (going) return going;
+            onDirect();
+            going = fetch(direct, { ...init, signal: ctl.signal });
+            going.then(res => { if (!won && res.ok) win(res); }, () => {});
+            return going;
+        };
+        const timer = setTimeout(goDirect, Math.max(0, _ESPN_PROXY_HEAD_START_MS - waited));
+        attempt.then(a => {
+            if (won) { if (a.up) a.res?.body?.cancel().catch(() => {}); return; }
+            if (a.up && a.res) { win(a.res); ctl.abort(); return; }
+            clearTimeout(timer);
+            goDirect().then(res => { if (!won) win(res); }, reject);
+        }, err => { if (!won) { clearTimeout(timer); reject(err); } });
+    });
+}
+
 async function _espnFetch(proxyUrl, init) {
     const url = String(proxyUrl);
     // NFL player proxies answer 200 {found:false} both for a real miss ("not on
@@ -595,7 +627,25 @@ async function _espnFetch(proxyUrl, init) {
     const direct = _espnDirectUrl(url);
     const key = _espnProxyKey(url);
     const breaker = !!(key && (nm || am || lm || tm || sm || direct) && typeof sessionStorage !== 'undefined');
+    const logDirect = status => Logger.warn('ESPN proxy failed or slow, fetching direct', { proxy: url, status }, 'API');
+    // Only a plain passthrough is hedged: the rebuilt answers below cost many requests.
+    const hedge = !!(breaker && direct && !nm && !am && !lm && !tm && !sm);
     let skip = breaker && _espnProxySkipped(key);
+    if (hedge && !skip) {
+        const probe = _espnProxyProbes.get(key);
+        const attempt = probe
+            ? probe.then(up => (up ? _espnProxyAttempt(proxyUrl, init, url, nm) : { res: null, up: false }))
+            : _espnProxyAttempt(proxyUrl, init, url, nm);
+        if (!probe) {
+            const own = attempt.then(a => a.up, () => true);
+            own.startedAt = Date.now();
+            _espnProxyProbes.set(key, own);
+            own.then(() => _espnProxyProbes.delete(key));
+        }
+        attempt.then(a => { if (!a.up) _espnMarkProxyDown(key); }, () => {});
+        const waited = probe?.startedAt ? Date.now() - probe.startedAt : 0;
+        return _espnHedge(attempt, direct, init, waited, () => logDirect());
+    }
     if (breaker && !skip && _espnProxyProbes.has(key)) skip = !(await _espnProxyProbes.get(key));
     let res = null;
     if (!skip) {
@@ -636,7 +686,7 @@ async function _espnFetch(proxyUrl, init) {
         if (res) return res;
         throw new Error(`ESPN proxy unreachable: ${proxyUrl}`);
     }
-    Logger.warn('ESPN proxy failed, fetching direct', { proxy: String(proxyUrl), status: res?.status }, 'API');
+    logDirect(res?.status);
     return fetch(direct, init);
 }
 
