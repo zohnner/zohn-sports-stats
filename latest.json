@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T05:00:58.637Z",
+  "ranAt": "2026-12-30T06:40:58.523Z",
   "dryRun": false,
-  "itemCount": 566,
+  "itemCount": 552,
   "watching": 65,
   "health": [
     {
@@ -151,14 +151,14 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
@@ -169,24 +169,67 @@
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "cooper-flagg|injury|2026-12-30",
-      "firedAt": "2026-12-30T05:00:58.637Z",
+      "id": "alperen-sengun|remarks|2026-12-30",
+      "firedAt": "2026-12-30T06:40:58.523Z",
       "update": false,
       "entity": {
-        "name": "Cooper Flagg",
+        "name": "Alperen Sengun",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Alperen Sengun slams it home, 12/29/2026 - Yahoo Sports",
+      "sourceFamilies": [
+        "google_news",
+        "trends"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-30T06:19:37.000Z",
+      "score": 30,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Alperen Sengun slams it home, 12/29/2026 - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPaXlsNXh1c0FJVHVUNl9TY1N0MXE3MHNyOHd0YWdUSDhsSFE0R3pveEpuS3BROTRVZzFmNjNDajJlSjdRWG1XdXVnOG85bTZlNEVET29PODRrbEdjcEpzbFVlYjRlU0t2cjliREdxdFJkUF9YTEhfQzVQRVl5VHR2aEROSGRBZDA?oc=5",
+          "at": "2026-12-30T06:19:37.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "alperen şengün",
+          "url": "https://www.nba.com/news/victor-wembanyama-giannis-antetokounmpo-first-fan-returns-nba-all-star-voting-2027",
+          "at": "2026-12-30T06:20:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Alperen Sengun press conference",
+        "Alperen Sengun remarks",
+        "Alperen Sengun locker room"
+      ]
+    },
+    {
+      "id": "luka-doncic|injury|2026-12-30",
+      "firedAt": "2026-12-30T06:40:58.523Z",
+      "update": false,
+      "entity": {
+        "name": "Luka Doncic",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "injury",
-      "headline": "Cooper Flagg Exits Mavericks-Heat Game With Late Elbow Injury - Fadeaway World",
+      "headline": "Luka Doncic drops 40 in his return from injury, leading Lakers past Rockets 131-113 - The Star Democrat",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,82 +237,39 @@
       "sourceCount": 2,
       "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T04:33:58.000Z",
+      "firstSeenAt": "2026-12-30T06:18:48.000Z",
       "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Cooper Flagg Exits Mavericks-Heat Game With Late Elbow Injury - Fadeaway World",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcE92QTJ4aGdPZEZDZjRTenFFbkVUZmhvMTh0cDRKMU9QT2xEWkV0RFVtbkszNmNTX19IZEROSjB1bldEcXZkYlAzQzhXYVhqWGJTc19OYjJxR1dSTUlrSkVRdWstTWYtaWVKQy1YRGxSQ013Yl91a1VpTGlsbnBYVDdEVTV2anhCWUVRTmxTT21ILTBueDdEeFRJU1ZQbkZaTGtZbFc2ZmVibkR1?oc=5",
-          "at": "2026-12-30T04:33:58.000Z"
+          "title": "Luka Doncic drops 40 in his return from injury, leading Lakers past Rockets 131-113 - The Star Democrat",
+          "url": "https://news.google.com/rss/articles/CBMi8AFBVV95cUxNLUNtemF4dEtvZnFrU0hHUkxRcGt6N1hnNWFaOWJsZGJhYzFzSENfSGpQa2pmdnlZSVFfVEYzUW9manRxeG1kWDBYR0s0eUVhV0lYMTdOVG9Ob1A5S2F1cmxoaXBDNmlxWTZKYkc0MlZRUmVlQnQwZVV1Q1pPdWhMam84WV9JRmtVR0RLNlpSNkNNNjJlQncySWNua3JpRnFLLTR5MDZFbkVKTlotMUVrMWJ1MkJPeFYyUTJWdWl3T0FZV1dFMHZOVFRoeUUtdDcxV3B4WDVXNVdZWmdwRjFBODZYWVMyM3EwbVlQNmdlWjg?oc=5",
+          "at": "2026-12-30T06:18:48.000Z"
         },
         {
           "family": "google_news",
-          "title": "Cooper Flagg provides update on arm injury - TalkBasket.net",
-          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPVTQyc3h3dS0zUzdPYkZWSWR2Uk9JTUtEbGdzOUZWUmpnR2VkUTZpaGlBWjRYYnBkSDlDQmdUZGVBLUdtS004R3lRQTR6R2wxYzFjWXMzWVpub3U2c3lGRVNicmJNOE9fWlBUZ3A4cERCSlMyR2tPZWtWbEoyenNHSEpR?oc=5",
-          "at": "2026-12-30T04:36:22.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Mavericks Coach Shares Cooper Flagg Injury Update - Athlon Sports",
-          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNRXBkNFhtSkppQjFyY0dfdFdzQ3Vxb2gwcnNxU2ZJeUZ5Z21mWkZXRE1QaFFlYjByZjFzMElFTnI4akVQeU9uTnYyai1RODNfOEZNSldIY3FYRVhVeHBGNjFpN1RLWHBPc2l2YzE2NEFYcHNoZl9sbmYzc1l2N2ZoZEw2bjRFQU93cXpjNUd0VXgxWGJHQkQxWk5nOA?oc=5",
-          "at": "2026-12-30T04:40:00.000Z"
+          "title": "Luka Doncic drops 40 in his return from injury, leading Lakers past Rockets 131-113 - KRQE",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNUHQzV25UclRBOTI1RXNONEZIY0h3elRNRFhtZ0did2pqb1dPQjhJcF9GSEdwR0ZfMGJRMWY1WGw0amxfMG0wVVE2MG1lVUFjMDdENFRRZ3ZqYm1ZNXVySG90Njdray1PSGRUT1lyYTVfamJxLXdRTzM4NUh0UEl6TDg1YjI3b0FGS3dZYjlWbXNhUU9rSWF6NWx0TXNBcjhVWHh1aHJ0VzJwanczYW1qMUlpckzSAboBQVVfeXFMT0lyVW1wazM3RUdSb3NBSlRnYk9OZnl6VWQzQTgwSmdtZUlzeTZ6S1FUc3I2a0JjT2RON09nUXZzNTNneDJ5cG55QlVmakxER3N3YmVMUXNGYzZkWHFTc2pxZTctdV9naUVIZ0s0V2o3X2Vpd0lpZmlEVEF0SmdZXzZXTjVvZzBuUlJNZzFSVjQycThXQWNFVUZ2X3FKUTNiTGlESFRVdjNBeDl5WTlPcHlKbXZ3bTdhNW93?oc=5",
+          "at": "2026-12-30T06:18:48.000Z"
         },
         {
           "family": "espn",
-          "title": "Cooper Flagg hurts arm, then caps 39-point triple-double in Mavs' win over Heat",
-          "url": "https://www.espn.com/nba/story/_/id/50916901/cooper-flagg-hurts-arm-caps-39-point-triple-double-mavs-win",
-          "at": "2026-12-30T04:50:26.000Z"
-        }
-      ],
-      "searchHints": [
-        "Cooper Flagg press conference",
-        "Cooper Flagg injury",
-        "Cooper Flagg locker room"
-      ]
-    },
-    {
-      "id": "detroit-lions|benched|2026-12-30",
-      "firedAt": "2026-12-30T05:00:58.637Z",
-      "update": false,
-      "entity": {
-        "name": "Detroit Lions",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DET",
-        "teamId": null
-      },
-      "event": "benched",
-      "headline": "Lions coach Dan Campbell reveals Isaac TeSlaa was benched for team rules violation ahead of win over Giants - Fox News",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T04:40:04.000Z",
-      "score": 17,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Lions coach Dan Campbell reveals Isaac TeSlaa was benched for team rules violation ahead of win over Giants - Fox News",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOcDdEM1J4RE5sdmlOUzNLQjBjQzlGX2o5bkx2ZnJieEVZVDZVcTEzdFRNblNyREJ4ZWRfVzVmX1RXRUVuQ0NxS1hFX3ZYdWJ6bktFSnB0endWTXdUWDU1UF9NWWEzNklqbVQtbXpWeHVMT2RuZnJid0l6bTBkNlN5RVo4eDktRVpFMVVzNFpKRXhWSWdCWk1uVEcxaS1PcGlxVzM3T0J4R3FBNVdMeEQ4MWFuYkROemFFeWsxbWtvY19aTDZiWWs0MlpR?oc=5",
-          "at": "2026-12-30T04:40:04.000Z"
+          "title": "Luka Doncic drops 40 in his return from injury, leading Lakers past Rockets 131-113",
+          "url": "http://www.espn.com/nba/recap?gameId=401910219",
+          "at": "2026-12-30T06:19:33.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Penn State notes: Chase Sowell might miss Music City Bowl with injury",
-          "url": "https://sports.yahoo.com/college-football/articles/penn-state-notes-chase-sowell-044600375.html",
-          "at": "2026-12-30T04:46:00.000Z"
+          "family": "google_news",
+          "title": "Luka Doncic drops 40 in his return from injury, leading Lakers past Rockets 131-113 - ABC13 Houston",
+          "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNanJYUW1WcnNXWWF2LUVmeXJWRmlLZ2ZqaUhOOVlpVHdHUnc5eVdHQUgtNjBKUURERTB1NUhUeHdPMmV5UmF3bGpyaGtmRWtNVjlOY1JKWkhCckNVRXpveFJid0FFaDkzaW5OU0sxYnR2UHAyTmFPWHdvTDZlYzFIUTcwcFRMLXZTVnladDVkN1JnTEswNHhTeHphS0JsUHJBR1R3ek13?oc=5",
+          "at": "2026-12-30T06:23:20.000Z"
         }
       ],
       "searchHints": [
-        "Detroit Lions press conference",
-        "Detroit Lions benched",
-        "Detroit Lions locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic injury",
+        "Luka Doncic locker room"
       ]
     }
   ]
