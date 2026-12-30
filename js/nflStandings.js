@@ -208,8 +208,13 @@ function displayNFLStandings(rows, season) {
     })();
     const seg = (k, l) => `<button class="nstd-seg ${_nstd.view === k ? 'nstd-seg--on' : ''}" data-nstdview="${k}">${l}</button>`;
 
+    const oddsOn = typeof nflOddsOpen === 'function' && nflOddsOpen(rows, season);
+    if (_nstd.view === 'odds' && !oddsOn) _nstd.view = 'conf';
+    const odds = _nstd.view === 'odds';
+
     const confOrder = ['AFC', 'NFC'];
-    const body = _nstd.view === 'div' ? _nstdDivisionView(confs, confOrder, season, maxAbs)
+    const body = odds ? `<div id="nstdOdds" class="nodds-wrap"><div class="nstd-loading"><div class="skeleton-line" style="height:40px;width:55%;margin:3rem auto"></div><p>Simulating the rest of the season…</p></div></div>`
+        : _nstd.view === 'div' ? _nstdDivisionView(confs, confOrder, season, maxAbs)
         : _nstdConferenceView(confs, confOrder, season, maxAbs);
 
     grid.innerHTML = `
@@ -224,13 +229,14 @@ function displayNFLStandings(rows, season) {
           </label>
         </div>
         <div class="nstd-controls">
-          <div class="nstd-seg-group">${seg('div', 'Division')}${seg('conf', 'Playoff Seeding')}</div>
+          <div class="nstd-seg-group">${seg('div', 'Division')}${seg('conf', 'Playoff Seeding')}${oddsOn ? seg('odds', 'Playoff Odds') : ''}</div>
           ${season === _nstdSeasonDefault() ? `<button class="sl-section-link" type="button" onclick="navigateTo('nfl-playoff-path')">What does your team need? →</button>` : ''}
         </div>
-        ${_nstdBracket(confs, confOrder, season, _nstd.postBySeason[season])}
+        ${odds ? '' : _nstdBracket(confs, confOrder, season, _nstd.postBySeason[season])}
         ${body}
-        <p class="pct-caption">Records, points and tiebreak seeds via ESPN. Seeds 1–4 are division winners; the line marks the ${_nstdCut(season)}-team playoff cut${season >= 2020 ? '' : ' (6 teams pre-2020)'}. Click a team for its page.${freshnessHtml(_nstd.fetchedAt[season])}</p>
+        ${odds ? '' : `<p class="pct-caption">Records, points and tiebreak seeds via ESPN. Seeds 1–4 are division winners; the line marks the ${_nstdCut(season)}-team playoff cut${season >= 2020 ? '' : ' (6 teams pre-2020)'}. Click a team for its page.${freshnessHtml(_nstd.fetchedAt[season])}</p>`}
       </div>`;
+    if (odds) nflOddsFill(grid.querySelector('#nstdOdds'), rows, season);
 
     grid.querySelector('#nstdSeason').addEventListener('change', e => {
         _nstd.season = parseInt(e.target.value, 10);
