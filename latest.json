@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T20:10:58.311Z",
+  "ranAt": "2026-12-30T20:20:57.206Z",
   "dryRun": false,
-  "itemCount": 684,
+  "itemCount": 660,
   "watching": 65,
   "health": [
     {
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,89 +175,95 @@
   ],
   "candidates": [
     {
-      "id": "lane-kiffin|retire|2026-12-30",
-      "firedAt": "2026-12-30T20:10:58.311Z",
+      "id": "cincinnati-bengals|injury|2026-12-30",
+      "firedAt": "2026-12-30T20:20:57.206Z",
       "update": false,
       "entity": {
-        "name": "Lane Kiffin",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "LSU",
-        "teamId": 99
+        "name": "Cincinnati Bengals",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "CIN",
+        "teamId": null
       },
-      "event": "retire",
-      "headline": "Ohio State’s Ryan Day just lost a key coach to retirement",
+      "event": "injury",
+      "headline": "Bengals Injury Report: Dalton Risner's Game Status Revealed For New Year's Eve Battle - Sports Illustrated",
       "sourceFamilies": [
-        "trends",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T19:50:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-30T19:59:34.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "sam leavitt",
-          "url": "https://www.nola.com/sports/lsu/lsu-football-sam-leavitt-stay-or-transfer/article_f6961a62-821b-42c8-b647-d103aba2fdd7.html",
-          "at": "2026-12-30T19:50:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Ohio State’s Ryan Day just lost a key coach to retirement",
-          "url": "https://sports.yahoo.com/college-football/articles/ohio-state-ryan-day-just-195011268.html",
-          "at": "2026-12-30T19:50:11.000Z"
-        }
-      ],
-      "searchHints": [
-        "Lane Kiffin press conference",
-        "Lane Kiffin retire",
-        "Lane Kiffin locker room"
-      ]
-    },
-    {
-      "id": "ryan-day|retire|2026-12-30",
-      "firedAt": "2026-12-30T20:10:58.311Z",
-      "update": false,
-      "entity": {
-        "name": "Ryan Day",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "OSU",
-        "teamId": 194
-      },
-      "event": "retire",
-      "headline": "Ohio State’s Ryan Day just lost a key coach to retirement",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T19:50:11.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "yahoo",
-          "title": "Ohio State’s Ryan Day just lost a key coach to retirement",
-          "url": "https://sports.yahoo.com/college-football/articles/ohio-state-ryan-day-just-195011268.html",
-          "at": "2026-12-30T19:50:11.000Z"
+          "family": "google_news",
+          "title": "Bengals Injury Report: Dalton Risner's Game Status Revealed For New Year's Eve Battle - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOdnl6aFVyUk1qblVBLTFmeFB3X0FqU0xIUFpzR3k5RWFXOFdfVFZJTmszamQwdE8wSkMyRWRpa2VPQkpIbnVQU3JSRWNEWWZ0d0x3Q29nZlRMTWRvZVlvS0g3OU9pZEFPcWRQM1F4cnQtdFBiQmNDcU1kUURkdUZtMmFVSTdqNExnNXJtWTBadEktRVBnSVRSM1pvdmhWMGMtVTdLM1ZRcW9iLWhTUnQwWUl6UTRJN0xQb1hubGlNQU1qS0ExSDhmckRncG5adw?oc=5",
+          "at": "2026-12-30T19:59:34.000Z"
         },
         {
           "family": "google_news",
-          "title": "Ohio State’s Ryan Day just lost a key coach to retirement - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNnlTQkozTGJiYy1IdkYwTUVJRGN6bnVYR2ptTjd0c01KWHZVeDhhLUt0MEhSaTFpUlJ3elJ4b3NTbHhKYnd3YWF2eHZCLWJZbkZPVDdScUZBbUFOQWtUbWFJMGFkNEtzWE1rd2wwVFowZDBHZDlCLTRjMTJabUhMeDZYdThsZmhxYjFNeUtSRjRONXJP?oc=5",
-          "at": "2026-12-30T19:50:11.000Z"
+          "title": "Bengals' Brown to return vs. Ravens after missing 1 game with ankle injury - theScore",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoNnNDTzRsSjFGSS1rME1EamZMaFJuSDNFa2tFbHhJTDJGRExQMFc5VElEc3RtYnlidF9Xa0JpWHZpMHd6OWM3TkxZR29Pdw?oc=5",
+          "at": "2026-12-30T20:04:51.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Bengals RB Chase Brown set to return for potential AFC North-clincher vs. Ravens",
+          "url": "https://www.espn.com/nfl/story/_/id/50922126/bengals-rb-chase-brown-set-return-vs-ravens",
+          "at": "2026-12-30T20:14:53.000Z"
         }
       ],
       "searchHints": [
-        "Ryan Day press conference",
-        "Ryan Day retire",
-        "Ryan Day locker room"
+        "Cincinnati Bengals press conference",
+        "Cincinnati Bengals injury",
+        "Cincinnati Bengals locker room"
+      ]
+    },
+    {
+      "id": "baltimore-ravens|injury|2026-12-30",
+      "firedAt": "2026-12-30T20:20:57.206Z",
+      "update": false,
+      "entity": {
+        "name": "Baltimore Ravens",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "BAL",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Bengals' Brown to return vs. Ravens after missing 1 game with ankle injury - theScore",
+      "sourceFamilies": [
+        "espn",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-30T20:04:51.000Z",
+      "score": 17,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Bengals' Brown to return vs. Ravens after missing 1 game with ankle injury - theScore",
+          "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBoNnNDTzRsSjFGSS1rME1EamZMaFJuSDNFa2tFbHhJTDJGRExQMFc5VElEc3RtYnlidF9Xa0JpWHZpMHd6OWM3TkxZR29Pdw?oc=5",
+          "at": "2026-12-30T20:04:51.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Bengals RB Chase Brown set to return for potential AFC North-clincher vs. Ravens",
+          "url": "https://www.espn.com/nfl/story/_/id/50922126/bengals-rb-chase-brown-set-return-vs-ravens",
+          "at": "2026-12-30T20:14:53.000Z"
+        }
+      ],
+      "searchHints": [
+        "Baltimore Ravens press conference",
+        "Baltimore Ravens injury",
+        "Baltimore Ravens locker room"
       ]
     }
   ]
