@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T17:21:21.262Z",
+  "ranAt": "2026-12-30T17:50:58.552Z",
   "dryRun": false,
-  "itemCount": 697,
+  "itemCount": 675,
   "watching": 65,
   "health": [
     {
@@ -175,58 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "daniel-jones|benched|2026-12-30",
-      "firedAt": "2026-12-30T17:21:21.262Z",
+      "id": "mike-mccarthy|injury|2026-12-30",
+      "firedAt": "2026-12-30T17:50:58.552Z",
       "update": false,
       "entity": {
-        "name": "Daniel Jones",
-        "kind": "qb",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Falcons move starting QB Daniel Jones from practice squad to active roster - The Falcoholic",
+      "event": "injury",
+      "headline": "Aaron Rodgers' chances of getting back at Steelers HC Mike McCarthy just received a shot in the arm after latest QB injury - A to Z Sports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T16:54:20.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-30T17:28:33.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Falcons Signed QB Daniel Jones To Active Roster - NFLTradeRumors.co",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KaTZTWHlNZ0EyWFJ0ZDBPdUFiN0RlUUV6OWRFangyRGFLMjRzaExyOEVDVFI0M2ZqaFNRWEg5TGRCUmRyNWRFdDF3OUpNUjNPOW9pbHVsN0l0ZERDUTlsYVNYdFA0UldkX0dRU19Tc3RWSkJya01RQ3FrSFFxMVE?oc=5",
-          "at": "2026-12-30T16:54:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Falcons move starting QB Daniel Jones from practice squad to active roster - The Falcoholic",
-          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbklqUmxSYkV0d0NLM1pVQTNiREtnX1p1dHNMQkl6WGhwTUNRUFUyMkV5aEFxNFpUZXRENVRpbDZ2ZVlQX1hfY3hkNnUxTG9NYXVPTkFfcnBaLUp5MDl3eUx3TXNoYkZDVXNaVmpmVjlwbHNpOG44N1Q2SmtNSkMwOUtWUGdOMVVlNmlDUjBVdllqbVJlOGJHV0RHN1M5OXJJWmYxODdjc1JQY0g0OWcxcjZpSk00N3A2RUlzR1R3Yzg2UXlXOUhyMURYM0ktRUdmMU1MQg?oc=5",
-          "at": "2026-12-30T17:10:14.000Z"
+          "title": "Aaron Rodgers' chances of getting back at Steelers HC Mike McCarthy just received a shot in the arm after latest QB injury - A to Z Sports",
+          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd2xmZVJ4Z2tsdE1HSmo2Y1c0MGFydTRYcG9VMjN1enUxaEl0M2ZMQjRfX2RRampuZXVWRThYd3BWaG9rSmFoamJOc1FNX2FHZ21QdmpBaVVlZEJidzdXQzJCYXFkWlh1ejBQUGVELXItSzFwNkFqY09RSy1rVDBTWGd0Rlp1dVVWX1V6SWJGWFVzMXpQaW5nRFRvRW9jV092ZXFSNXZVVGFIc2xYVVRGQ0t4Wm9BQQ?oc=5",
+          "at": "2026-12-30T17:28:33.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Falcons move starting QB Daniel Jones from practice squad to active roster",
-          "url": "https://sports.yahoo.com/nfl/articles/falcons-move-starting-qb-daniel-171014709.html",
-          "at": "2026-12-30T17:10:14.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Daniel Jones expected to start again for Falcons vs. Saints - Field Level Media",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONGVRRjJDX2VIQXlSRi1EOWpkblN4aWw3VHQxTjRqNHlLN3JjTUU4QjkzclRPbkpYSmhFTm14RnVSRDRTZFhMYjQzME1kSGcwQVNXTFVrU3BHeU9aUHc0UGxScFQyaV82RjQ1YVpkeWNDLXl0NGNiU19oa0tGS19VZ1IwMGdWZU56c3B2Ulo5VHhaTEFtZnNN?oc=5",
-          "at": "2026-12-30T17:16:01.000Z"
+          "title": "Insider says Patrick Graham could be Steelers next head coach",
+          "url": "https://sports.yahoo.com/nfl/articles/insider-says-patrick-graham-could-173000310.html",
+          "at": "2026-12-30T17:30:00.000Z"
         }
       ],
       "searchHints": [
-        "Daniel Jones press conference",
-        "Daniel Jones benched",
-        "Daniel Jones locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy injury",
+        "Mike McCarthy locker room"
       ]
     }
   ]
