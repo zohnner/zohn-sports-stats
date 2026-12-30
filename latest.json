@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T21:20:58.389Z",
+  "ranAt": "2026-12-30T23:10:58.527Z",
   "dryRun": false,
-  "itemCount": 665,
+  "itemCount": 617,
   "watching": 65,
   "health": [
     {
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "caleb-williams|remarks|2026-12-30",
-      "firedAt": "2026-12-30T21:20:58.389Z",
+      "id": "denver-broncos|injury|2026-12-30",
+      "firedAt": "2026-12-30T23:10:58.527Z",
       "update": false,
       "entity": {
-        "name": "Caleb Williams",
-        "kind": "qb",
+        "name": "Denver Broncos",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DEN",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Caleb Williams responds to Detroit Lions fans’ $14 million Pro Bowl scheme - Pride Of Detroit",
+      "event": "injury",
+      "headline": "Patriots Week 17 Injury Report: Minimal Drake Maye Updates Ahead of Broncos Matchup - Sports Illustrated",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T21:02:54.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-30T22:52:05.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Caleb Williams responds to Detroit Lions fans’ $14 million Pro Bowl scheme - Pride Of Detroit",
-          "url": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOZWZXZTdWRW93TkRxaHJDOERXbnJTeFdHMjA1bzNVZXVfZWlOZktCMWVDSGEzRlhoTGZPWFUyaS1OVE5VLXo4dVlFNExIcWZxSXdLV19lemV1UFJaVmd3SG4zaXZEa21ublVzT2dhNDV5NzJhdDJTMXVOSkY1Nm5yb0dJTXZ3UnpPTkxuWmYtRmRlbnl2d0YxSFY2R3daSjRhREl6YkFwTTlWbXE4aDJ0Zkp0bXB5WkdYUUc1N19aREV0Yzkyc0xvVw?oc=5",
-          "at": "2026-12-30T21:02:54.000Z"
+          "title": "Patriots Week 17 Injury Report: Minimal Drake Maye Updates Ahead of Broncos Matchup - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQelZGZEw1V3FZd3VIZi10YUZNeS1ZU3BfZ3FWbEMxRXBRN19xY3U3enYwdi1sZWdlUWt4NGYzT1dIbXNNVU9vSGtrYWI1V0MzSFVsMFhBWElmakFUOHd0bWdSU002cWN0V2VBa2J3d3Z0TXBwdFVSOFhiZ19yZkY1T3c5SmNIamR4M18tWUc5UWVsS2NlN3JtaHFOOWhnMThmanRnNG1nbmEycnFTUjhpYXRsYTVoVl82a2lz?oc=5",
+          "at": "2026-12-30T22:52:05.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Caleb Williams responds to Detroit Lions fans’ $14 million Pro Bowl scheme",
-          "url": "https://sports.yahoo.com/nfl/articles/caleb-williams-responds-detroit-lions-210254609.html",
-          "at": "2026-12-30T21:02:54.000Z"
+          "title": "Broncos vs. Patriots practice participation report: Wednesday",
+          "url": "https://sports.yahoo.com/nfl/articles/broncos-vs-patriots-practice-participation-230500690.html",
+          "at": "2026-12-30T23:05:00.000Z"
         }
       ],
       "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams remarks",
-        "Caleb Williams locker room"
+        "Denver Broncos press conference",
+        "Denver Broncos injury",
+        "Denver Broncos locker room"
       ]
     }
   ]
