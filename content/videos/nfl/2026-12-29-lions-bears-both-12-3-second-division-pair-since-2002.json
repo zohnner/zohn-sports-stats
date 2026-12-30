@@ -1,0 +1,14 @@
+{
+  "story": "nfl/2026-12-29-lions-bears-both-12-3-second-division-pair-since-2002",
+  "team": "DET",
+  "teamName": "Detroit Lions",
+  "caption": "The Detroit Lions and Chicago Bears are both 12-3. Since 2002, the only other division with a pair of 12-win teams after 15 games was the 2024 NFC North. They meet in Week 17.",
+  "hashtags": ["#DetroitLions", "#ChicagoBears", "#NFCNorth", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Detroit and Chicago are *tied* atop the NFC North." },
+    { "type": "stat", "kicker": "Lions and Bears", "value": "12-3", "label": "after 15 games" },
+    { "type": "bars", "title": "NFC North wins after Week 16", "rows": [{ "label": "Lions", "value": 12, "hi": true }, { "label": "Bears", "value": 12 }, { "label": "Vikings", "value": 10 }, { "label": "Packers", "value": 8 }] },
+    { "type": "text", "text": "Since 2002, only the 2024 NFC North had a pair this early." },
+    { "type": "text", "text": "Detroit visits Chicago in *Week 17*. The Bears won 39-35 on Thanksgiving." }
+  ]
+}

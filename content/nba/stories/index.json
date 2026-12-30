@@ -1,6 +1,41 @@
 {
   "stories": [
     {
+      "slug": "2026-12-30-lebron-james-triple-double-at-41-years-364-days-nba-age-record",
+      "title": "LeBron James had a triple-double at 41 years, 364 days, an NBA age record",
+      "dek": "He needed 23 minutes, his fewest in any of his 25 games this season, for 16 points, 10 rebounds and 11 assists in a 128-85 win at Sacramento.",
+      "date": "2026-12-30",
+      "season": 2027,
+      "teams": [
+        "PHI",
+        "SAC"
+      ],
+      "players": [
+        "1966"
+      ],
+      "hero_stat": "41 years, 364 days: the oldest triple-double in NBA history",
+      "url": "/nba/stories/2026-12-30-lebron-james-triple-double-at-41-years-364-days-nba-age-record",
+      "sport": "nba"
+    },
+    {
+      "slug": "2026-12-29-brandon-williams-34-points-in-22-minutes-warriors-minus-27-without-him",
+      "title": "Brandon Williams: career-high 34 in 22 minutes, Warriors -27 when he sat",
+      "dek": "Golden State lost 110-107 to Phoenix while outscoring the Suns by 24 with Williams on the floor; his previous career high was 31.",
+      "date": "2026-12-29",
+      "season": 2027,
+      "series": "Box Score Missed",
+      "teams": [
+        "GS",
+        "PHX"
+      ],
+      "players": [
+        "4397040"
+      ],
+      "hero_stat": "+24 in his 22 minutes, -27 in the other 26, in a 3-point loss",
+      "url": "/nba/stories/2026-12-29-brandon-williams-34-points-in-22-minutes-warriors-minus-27-without-him",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-26-celtics-46-point-christmas-win-largest-of-95-since-2008",
       "title": "Celtics' 46-point win over Miami is the largest of 95 Christmas games since 2008",
       "dek": "Before Friday, only 2 of the 90 Christmas Day games since 2008 were decided by 30 or more, and the biggest was Milwaukee's 39 in 2020.",

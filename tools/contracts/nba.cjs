@@ -219,6 +219,26 @@ module.exports = {
             ],
         },
         {
+            id: 'nba-teams-list',
+            mirrors: 'tools/gen-sitemap.cjs NBA team URLs; story source (the league has 30 teams)',
+            // The bare list only: /teams/{id}, /roster and /schedule have their own
+            // contracts. Read from here, never from the client (no CORS).
+            sources: [/sports\/basketball\/nba\/teams(\?|\s|$)/],
+            route: () => `${ESPN}/site/v2/sports/basketball/nba/teams`,
+            paths: ['sports[0].leagues[0].teams[].team.id', 'sports[0].leagues[0].teams[].team.abbreviation', 'sports[0].leagues[0].teams[].team.displayName'],
+            invariants: [
+                L.exactCount('sports[0].leagues[0].teams', 30),
+                L.predicate('30 distinct team ids and abbreviations', data => {
+                    const teams = (data?.sports?.[0]?.leagues?.[0]?.teams || []).map(w => w.team || {});
+                    for (const key of ['id', 'abbreviation']) {
+                        const n = new Set(teams.map(t => t[key])).size;
+                        if (n !== teams.length) return `${teams.length} teams but ${n} distinct ${key}s`;
+                    }
+                    return null;
+                }),
+            ],
+        },
+        {
             id: 'nba-team',
             mirrors: 'story source: ESPN single-team record and points per game (Blazers 15-8 story)',
             sources: [/sports\/basketball\/nba\/teams\/\d+(\?|$)/],
@@ -270,6 +290,32 @@ module.exports = {
                     const g = names('general'), o = names('offensive');
                     const missing = [...['gamesPlayed', 'doubleDouble', 'minutes'].filter(n => !g.has(n)), ...['points', 'avgPoints'].filter(n => !o.has(n))];
                     return missing.length ? `missing ${missing.join(', ')}` : null;
+                }),
+            ],
+        },
+        {
+            // Career regular-season totals, one row per season. Stories add a
+            // player's career line up from it (Curry's 27,000 points).
+            id: 'nba-athlete-career',
+            mirrors: 'story source: ESPN common/v3 athlete career stats',
+            // A story may cite several players at once as athletes/{id,id,...}/stats.
+            sources: [/common\/v3\/sports\/basketball\/nba\/athletes\/[^/\s]+\/stats(\?|\s|$)/],
+            route: () => `${ESPN}/common/v3/sports/basketball/nba/athletes/3975/stats?seasontype=2`,
+            paths: ['categories[].name', 'categories[].names', 'categories[].totals', 'categories[].statistics[].season.year', 'categories[].statistics[].stats'],
+            invariants: [
+                L.minCount('categories', 1),
+                L.predicate('a category carries points, and every season row and total has one value per name', data => {
+                    const cats = data?.categories || [];
+                    if (!cats.some(c => (c.names || []).includes('points'))) return `no category names points (categories: ${cats.map(c => c.name).join(', ')})`;
+                    for (const c of cats) {
+                        const width = (c.names || []).length;
+                        if ((c.totals || []).length !== width) return `${c.name}: ${c.totals?.length} totals for ${width} names`;
+                        const rows = c.statistics || [];
+                        if (!rows.length) return `${c.name} has no season rows`;
+                        const bad = rows.find(r => (r.stats || []).length !== width);
+                        if (bad) return `${c.name} ${bad.season?.year}: ${bad.stats?.length} stats for ${width} names`;
+                    }
+                    return null;
                 }),
             ],
         },
