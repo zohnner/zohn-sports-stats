@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T08:30:58.525Z",
+  "ranAt": "2026-12-30T12:11:09.857Z",
   "dryRun": false,
-  "itemCount": 550,
+  "itemCount": 601,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-30",
-      "firedAt": "2026-12-30T08:30:58.525Z",
+      "id": "aaron-rodgers|trade|2026-12-30",
+      "firedAt": "2026-12-30T12:11:09.857Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
       "event": "trade",
-      "headline": "Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards",
+      "headline": "Top 10 NFL storylines of 2026: Aaron Rodgers-Steelers fallout, A.J. Brown trade, plus surprising MVP race - CBS Sports",
       "sourceFamilies": [
-        "espn",
+        "cbs",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T08:17:15.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-30T11:50:00.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
-          "family": "espn",
-          "title": "Sources: Warriors land Anthony Davis, ship Draymond Green to Wizards",
-          "url": "https://www.espn.com/nba/story/_/id/50911368/sources-anthony-davis-warriors-wiz-get-draymond-green",
-          "at": "2026-12-30T08:17:15.000Z"
+          "family": "google_news",
+          "title": "What Aaron Rodgers has previously said about the New York Giants after JJ McCarthy injury - HITC",
+          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOS2YxX2x2NG9XOUxLcWdUXzExcGptVnhyTFR3Tk9kOXBwRURJSGl1dlBPRGs4UmcydU5OQ2VyckdNdDQ1LXIzN2RCRktoSmstWkN1S2x2eGZ2V3lHMlIzXzlHdG95Z1BVQXNIV0JTS21rRlNUS2lCSzB5RDNjb0lhc0tKRFUzUjJiQUpmNTFtckJUbjZWU1lhY085UlF1V2tWbDZTbVIySUpsY1gtNG9XcA?oc=5",
+          "at": "2026-12-30T11:50:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Golden State Warriors to acquire Anthony Davis in blockbuster NBA trade - Türkiye Today",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPSmpGeGxWOEhhRWhmUnR0MlZUSlcxSkFHVjVralVScmZhY2c0Qm1vb2M4UlNvSkF6ZC15YjZfcTJfcXRieU5zUGVuTE5hNWp6WWlER1A1ZEh2d2pnaU9mWUZ5RUdmb2JqTDlIRTBTTGJLdU8zZFdxdmZpNkRSeFB1YnNQcjR0TUJtWDhpcjRVZHA5T0RYaFdIajU0QXFfS01zeVkxS1JoYng5YlNhUTZoOG1Qalpzdw?oc=5",
-          "at": "2026-12-30T08:25:12.000Z"
+          "title": "Top 10 NFL storylines of 2026: Aaron Rodgers-Steelers fallout, A.J. Brown trade, plus surprising MVP race - CBS Sports",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObHlFeGZwalR6T3VZVmg4Ym96NWpOeVJvUzlQeFdJbzlnR1JWWEhPNnpYa3ZDSmZtSVQ0bUxudkR4bjk0UEI1VTVhRzNxOUZPNDBFajJuTE80eXEwaU1NODNhTmk4RlhnWWR5RlNuQ19CakdTNWZ5RGhNUzJMUEdGSWFoRkV3Tl91LXdvTTMxVjQ4XzM1SVBIemc5c3daZmdVbHdXTkZIeFhHT01OQXc?oc=5",
+          "at": "2026-12-30T12:00:10.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Top 10 NFL storylines of 2026: Aaron Rodgers-Steelers fallout, A.J. Brown trade, plus surprising MVP race",
+          "url": "https://www.cbssports.com/nfl/news/top-10-nfl-storylines-2026-aaron-rodgers-steelers-fallout-a-j-brown-trade/",
+          "at": "2026-12-30T12:00:11.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers trade",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
