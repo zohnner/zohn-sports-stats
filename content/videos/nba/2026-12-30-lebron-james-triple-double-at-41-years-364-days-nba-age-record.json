@@ -1,0 +1,15 @@
+{
+  "story": "nba/2026-12-30-lebron-james-triple-double-at-41-years-364-days-nba-age-record",
+  "team": "PHI",
+  "teamName": "Philadelphia 76ers",
+  "name": "LeBron James",
+  "caption": "LeBron James had 16 points, 10 rebounds and 11 assists for the Philadelphia 76ers at 41 years, 364 days old, the oldest triple-double in NBA history per the AP. He broke his own record, and needed just 23 minutes.",
+  "hashtags": ["#LeBronJames", "#Philadelphia76ers", "#SacramentoKings", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "The oldest triple-double in NBA history just got *older*." },
+    { "type": "stat", "kicker": "LeBron James, age", "value": "41", "label": "years, 364 days" },
+    { "type": "text", "text": "16 points, 10 rebounds, 11 assists. The record he broke was his own." },
+    { "type": "bars", "title": "LeBron James minutes played", "rows": [{ "label": "Season avg, others", "value": 32.8 }, { "label": "Next-fewest game", "value": 27 }, { "label": "Triple-double night", "value": 23, "hi": true }] },
+    { "type": "text", "text": "His fewest minutes all season, one day before turning 42." }
+  ]
+}
