@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T17:50:58.552Z",
+  "ranAt": "2026-12-30T19:21:00.356Z",
   "dryRun": false,
-  "itemCount": 675,
+  "itemCount": 635,
   "watching": 65,
   "health": [
     {
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|injury|2026-12-30",
-      "firedAt": "2026-12-30T17:50:58.552Z",
+      "id": "new-england-patriots|injury|2026-12-30",
+      "firedAt": "2026-12-30T19:21:00.356Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "New England Patriots",
+        "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "NE",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Aaron Rodgers' chances of getting back at Steelers HC Mike McCarthy just received a shot in the arm after latest QB injury - A to Z Sports",
+      "headline": "Geno Smith says Patriots hit that injured him has 'no place in the game'",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T17:28:33.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-30T18:59:12.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Aaron Rodgers' chances of getting back at Steelers HC Mike McCarthy just received a shot in the arm after latest QB injury - A to Z Sports",
-          "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQd2xmZVJ4Z2tsdE1HSmo2Y1c0MGFydTRYcG9VMjN1enUxaEl0M2ZMQjRfX2RRampuZXVWRThYd3BWaG9rSmFoamJOc1FNX2FHZ21QdmpBaVVlZEJidzdXQzJCYXFkWlh1ejBQUGVELXItSzFwNkFqY09RSy1rVDBTWGd0Rlp1dVVWX1V6SWJGWFVzMXpQaW5nRFRvRW9jV092ZXFSNXZVVGFIc2xYVVRGQ0t4Wm9BQQ?oc=5",
-          "at": "2026-12-30T17:28:33.000Z"
+          "family": "yahoo",
+          "title": "Geno Smith says Patriots hit that injured him has 'no place in the game'",
+          "url": "https://sports.yahoo.com/nfl/articles/geno-smith-says-patriots-hit-185912872.html",
+          "at": "2026-12-30T18:59:12.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Insider says Patrick Graham could be Steelers next head coach",
-          "url": "https://sports.yahoo.com/nfl/articles/insider-says-patrick-graham-could-173000310.html",
-          "at": "2026-12-30T17:30:00.000Z"
+          "family": "google_news",
+          "title": "Patriots HC Mike Vrabel Issues Murky Drake Maye Injury Update Before Week 17 - heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16cjdrMkRRRVdtekg2U0xhbzJqc3dyTlhUNDBvZ3h3dGk3LUZZOXJ6eUFJTE5GbV9vM1VZcXluVXhsNVJ1cmNfeVNTTWRxSHI5LWZPeFJJbThqR0ZlRHpmRWh6MWczZEN1X0I2a2tDMkR5TS1oS3RB?oc=5",
+          "at": "2026-12-30T19:09:22.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots HC Mike Vrabel Issues Murky Drake Maye Injury Update Before Week 17 - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY0VjTHBNcnhWSUp4bUw1Q3dFNzB3RlFXdWVIblB3eDUwNDVWSzhmR0NpaGQxaDhmY3RQaXlTaTIyVjJUbURxNnp4a1hKRzJvbjlQOTBZb1VHbzZNQU1FYnVZd0c2RnNoZGdRSmpxdk5LalJPa191SXVwaXVWQXMyWXZEdWNMT3FVTjBSekl0MFpRTE9Rd3lCXw?oc=5",
+          "at": "2026-12-30T19:09:22.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy injury",
-        "Mike McCarthy locker room"
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
