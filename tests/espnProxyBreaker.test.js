@@ -21,7 +21,7 @@ function memStorage() {
     return { m, getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: k => m.delete(k) };
 }
 
-function loadConfig({ session = memStorage(), proxyStatus = 403 } = {}) {
+function loadConfig({ session = memStorage(), proxyStatus = 403, proxyMs = 0, directMs = 0, directStatus = 200 } = {}) {
     const noop = () => {};
     const calls = [];
     const ctx = {
@@ -30,11 +30,20 @@ function loadConfig({ session = memStorage(), proxyStatus = 403 } = {}) {
         Logger: { warn: noop, info: noop, debug: noop, error: noop },
         document: { addEventListener: noop, querySelectorAll: () => [] }, navigator: {},
         localStorage: memStorage(),
-        fetch: async u => {
+        fetch: async (u, init) => {
             const own = String(u).startsWith(ORIGIN);
-            calls.push({ own, url: String(u) });
-            const status = own ? ctx.__proxyStatus : 200;
-            return new Response(JSON.stringify({ events: [] }), { status, headers: { 'content-type': 'application/json' } });
+            const call = { own, url: String(u), signal: init?.signal };
+            calls.push(call);
+            const ms = own ? proxyMs : directMs;
+            if (ms) {
+                await new Promise((resolve, reject) => {
+                    const t = setTimeout(resolve, ms);
+                    init?.signal?.addEventListener('abort', () => { clearTimeout(t); reject(init.signal.reason); }, { once: true });
+                });
+            }
+            const status = own ? ctx.__proxyStatus : directStatus;
+            if (!status) throw new TypeError('Failed to fetch');
+            return new Response(JSON.stringify({ events: [], own }), { status, headers: { 'content-type': 'application/json' } });
         },
         __proxyStatus: proxyStatus,
     };
@@ -112,6 +121,76 @@ test('an endpoint with no browser fallback is never skipped', async () => {
     session.setItem('ss_proxy_down:nflsos', String(Date.now()));
     await ctx.__espnFetch(`${ORIGIN}/api/nflsos`).catch(() => {});
     assert.equal(calls[0]?.own, true, '/api/nflsos has no fallback, so it must still be tried');
+});
+
+// ------------------------------------------------------------ head start (D-273)
+
+test('a proxy slow to refuse does not hold the page: ESPN answers first', async () => {
+    const { ctx, calls, session } = loadConfig({ proxyMs: 900 });
+    const t0 = Date.now();
+    const body = await (await ctx.__espnFetch(SCOREBOARD)).json();
+    assert.equal(body.own, false);
+    assert.ok(Date.now() - t0 < 700, `waited ${Date.now() - t0} ms`);
+    assert.deepEqual(calls.map(c => c.own), [true, false]);
+    await new Promise(r => setTimeout(r, 900));
+    assert.ok(session.getItem('ss_proxy_down:nfl'), 'the late refusal still marks the proxy down');
+});
+
+test('a proxy that answers inside its head start is the only request', async () => {
+    const { ctx, calls } = loadConfig({ proxyStatus: 200, proxyMs: 40 });
+    const body = await (await ctx.__espnFetch(SCOREBOARD)).json();
+    await new Promise(r => setTimeout(r, 300));
+    assert.equal(body.own, true);
+    assert.deepEqual(calls.map(c => c.own), [true]);
+});
+
+test('a healthy proxy that beats a slower ESPN wins, and the ESPN request is dropped', async () => {
+    const { ctx, calls, session } = loadConfig({ proxyStatus: 200, proxyMs: 350, directMs: 2000 });
+    const body = await (await ctx.__espnFetch(SCOREBOARD)).json();
+    assert.equal(body.own, true);
+    assert.equal(calls[1].signal.aborted, true);
+    assert.equal(session.m.size, 0);
+});
+
+for (const [name, directStatus] of [['refuses', 500], ['is unreachable', 0]]) {
+    test(`when ESPN ${name} from the browser, a slow healthy proxy still answers`, async () => {
+        const { ctx } = loadConfig({ proxyStatus: 200, proxyMs: 400, directStatus });
+        const res = await ctx.__espnFetch(SCOREBOARD);
+        assert.equal(res.status, 200);
+        assert.equal((await res.json()).own, true);
+    });
+}
+
+test('both down: the caller gets ESPN\'s status, or the network error', async () => {
+    const a = loadConfig({ proxyMs: 300, directStatus: 503 });
+    assert.equal((await a.ctx.__espnFetch(SCOREBOARD)).status, 503);
+    const b = loadConfig({ proxyMs: 300, directStatus: 0 });
+    await assert.rejects(b.ctx.__espnFetch(SCOREBOARD), /Failed to fetch/);
+});
+
+test('a caller\'s abort stops both requests and marks nothing down', async () => {
+    const { ctx, calls, session } = loadConfig({ proxyMs: 2000, directMs: 2000 });
+    const ctl = new AbortController();
+    const p = ctx.__espnFetch(SCOREBOARD, { signal: ctl.signal });
+    setTimeout(() => ctl.abort(), 300);
+    await assert.rejects(p);
+    assert.ok(calls.length === 2 && calls.every(c => c.signal.aborted));
+    assert.equal(session.m.size, 0);
+});
+
+test('a call that joins a probe already past its head start goes straight to ESPN', async () => {
+    const { ctx, calls } = loadConfig({ proxyMs: 1500 });
+    await ctx.__espnFetch(SCOREBOARD);
+    const t0 = Date.now();
+    await ctx.__espnFetch(`${SCOREBOARD}&week=2`);
+    assert.ok(Date.now() - t0 < 120, `waited ${Date.now() - t0} ms`);
+    assert.equal(calls.filter(c => c.own).length, 1);
+});
+
+test('a rebuilt answer (leaders) is not raced: the proxy is heard out first', async () => {
+    const { ctx, calls } = loadConfig({ proxyStatus: 200, proxyMs: 400 });
+    await ctx.__espnFetch(`${ORIGIN}/api/nflstats?season=2026`);
+    assert.deepEqual(calls.map(c => c.own), [true]);
 });
 
 // ---------------------------------------------------------------- NFL persist
