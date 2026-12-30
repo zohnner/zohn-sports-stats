@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T12:11:09.857Z",
+  "ranAt": "2026-12-30T13:20:57.066Z",
   "dryRun": false,
-  "itemCount": 601,
+  "itemCount": 611,
   "watching": 65,
   "health": [
     {
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|trade|2026-12-30",
-      "firedAt": "2026-12-30T12:11:09.857Z",
+      "id": "aaron-rodgers|benched|2026-12-30",
+      "firedAt": "2026-12-30T13:20:57.066Z",
       "update": false,
       "entity": {
         "name": "Aaron Rodgers",
@@ -185,41 +185,35 @@
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Top 10 NFL storylines of 2026: Aaron Rodgers-Steelers fallout, A.J. Brown trade, plus surprising MVP race - CBS Sports",
+      "event": "benched",
+      "headline": "Should Giants explore QB market? Aaron Rodgers, Tua Tagovailoa among possibilities after J.J. McCarthy injury",
       "sourceFamilies": [
         "cbs",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T11:50:00.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-30T12:52:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "What Aaron Rodgers has previously said about the New York Giants after JJ McCarthy injury - HITC",
-          "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOS2YxX2x2NG9XOUxLcWdUXzExcGptVnhyTFR3Tk9kOXBwRURJSGl1dlBPRGs4UmcydU5OQ2VyckdNdDQ1LXIzN2RCRktoSmstWkN1S2x2eGZ2V3lHMlIzXzlHdG95Z1BVQXNIV0JTS21rRlNUS2lCSzB5RDNjb0lhc0tKRFUzUjJiQUpmNTFtckJUbjZWU1lhY085UlF1V2tWbDZTbVIySUpsY1gtNG9XcA?oc=5",
-          "at": "2026-12-30T11:50:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Top 10 NFL storylines of 2026: Aaron Rodgers-Steelers fallout, A.J. Brown trade, plus surprising MVP race - CBS Sports",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxObHlFeGZwalR6T3VZVmg4Ym96NWpOeVJvUzlQeFdJbzlnR1JWWEhPNnpYa3ZDSmZtSVQ0bUxudkR4bjk0UEI1VTVhRzNxOUZPNDBFajJuTE80eXEwaU1NODNhTmk4RlhnWWR5RlNuQ19CakdTNWZ5RGhNUzJMUEdGSWFoRkV3Tl91LXdvTTMxVjQ4XzM1SVBIemc5c3daZmdVbHdXTkZIeFhHT01OQXc?oc=5",
-          "at": "2026-12-30T12:00:10.000Z"
+          "title": "“Aaron Rodgers to the Giants,” “Anything to not start Jameis Winston”: NFL fans react to John Harbaugh hinting at new QB addition - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQUDJ6clptM29DTzZDWVFpZzdaRjBLZUhlNkM1T2kxTDVxaXJHZG9IUFZiajA3QWF5ZmN3d29kbHZsZkVIQWYyeEdwYXZWWGZ3WWh4bU9ZMzhzcS1xQ192U3hHcXZ6Q1ZjTzFxRDhwUUlEZUhHdHRJYzdmYkZ4cEhQT1FIT3AzT3Zjd3VkRGdpeFZ3N3FQR1AyNk1KeXF5LWsybGE1aHBxVDVFV0NGT1g1eTZRT1RkVUFhN0E?oc=5",
+          "at": "2026-12-30T12:52:00.000Z"
         },
         {
           "family": "cbs",
-          "title": "Top 10 NFL storylines of 2026: Aaron Rodgers-Steelers fallout, A.J. Brown trade, plus surprising MVP race",
-          "url": "https://www.cbssports.com/nfl/news/top-10-nfl-storylines-2026-aaron-rodgers-steelers-fallout-a-j-brown-trade/",
-          "at": "2026-12-30T12:00:11.000Z"
+          "title": "Should Giants explore QB market? Aaron Rodgers, Tua Tagovailoa among possibilities after J.J. McCarthy injury",
+          "url": "https://www.cbssports.com/nfl/news/giants-explore-qb-market-aaron-rodgers-tua-tagovailoa-j-j-mccarthy-injury/",
+          "at": "2026-12-30T13:16:59.000Z"
         }
       ],
       "searchHints": [
         "Aaron Rodgers press conference",
-        "Aaron Rodgers trade",
+        "Aaron Rodgers benched",
         "Aaron Rodgers locker room"
       ]
     }
