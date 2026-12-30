@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T16:50:58.405Z",
+  "ranAt": "2026-12-30T17:00:59.422Z",
   "dryRun": false,
-  "itemCount": 662,
+  "itemCount": 691,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|trade|2026-12-30",
-      "firedAt": "2026-12-30T16:50:58.405Z",
+      "id": "stephen-curry|injury|2026-12-30",
+      "firedAt": "2026-12-30T17:00:59.422Z",
       "update": false,
       "entity": {
         "name": "Stephen Curry",
@@ -185,31 +185,19 @@
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Stephen Curry’s Reaction to Warriors’ Blockbuster Trade Revealed - Heavy.com",
+      "event": "injury",
+      "headline": "Will Steph Curry play vs Rockets tonight? Latest injury news",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 4,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T16:21:20.000Z",
-      "score": 24,
+      "firstSeenAt": "2026-12-30T16:36:59.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Stephen Curry’s Reaction to Warriors’ Blockbuster Trade Revealed - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY0hpZWZ1cnlFcU0yNGpjR3VLRUFlZl9NRUpWbzdLa09tSzBvMjRlcV8tdF9jLW1yV2Rzdm9aUVFQakc4Nl9EWmtRcWFRTWpURzBZS1FFYjRpSFAzMWZ2T1RHc1UwV2JFWC0tSWNmVlcwajVZTGo4ZWFibkdzU1lBc2E1eFlsZW5seGc1RWFCamV5NURKWjZESm5VczlzLUZTOUhj?oc=5",
-          "at": "2026-12-30T16:21:20.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Insider Reveals Stephen Curry’s ‘Shocked’ Reaction When Warriors Approached Him About Draymond Green Trade - EssentiallySports",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQR2FRdnVuOW5HUmJTaGlOdDZUNTFiY3V1aG5fRmswQlVZb1hGeDNQd0QtU2NUMGJpeHlYaGtzdlFYZFZlSXpCaDlKZGQ4c2NIMFQ1cjNXR0ZsbWhXTnhDdWMwRkI5WDJ0Y2ZTLXpSQ0t0WENfUEpkd0dWTWxpd3lReVpuc0RETk1UVDRtaDJrcXFyZW5XaFFpYmxHSjA0QjltZWZNWVlZSEg3LUNJNUZlMlhEQVJ5VU1ZRmZsbFRFMi10c2UtbUpGaEg3S1JEb3l4R2o5VjRNR1ZHWE14N1F4SDBaSVU0SjRCRFlJYS1LMl9CR0lWcHpyQw?oc=5",
-          "at": "2026-12-30T16:24:00.000Z"
-        },
         {
           "family": "yahoo",
           "title": "Will Steph Curry play vs Rockets tonight? Latest injury news",
@@ -225,7 +213,7 @@
       ],
       "searchHints": [
         "Stephen Curry press conference",
-        "Stephen Curry trade",
+        "Stephen Curry injury",
         "Stephen Curry locker room"
       ]
     }
