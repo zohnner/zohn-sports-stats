@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T19:21:00.356Z",
+  "ranAt": "2026-12-30T19:40:57.032Z",
   "dryRun": false,
-  "itemCount": 635,
+  "itemCount": 627,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "new-england-patriots|injury|2026-12-30",
-      "firedAt": "2026-12-30T19:21:00.356Z",
+      "id": "todd-monken|fired|2026-12-30",
+      "firedAt": "2026-12-30T19:40:57.032Z",
       "update": false,
       "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
+        "name": "Todd Monken",
+        "kind": "coach",
         "sport": "nfl",
-        "team": "NE",
+        "team": "CLE",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Geno Smith says Patriots hit that injured him has 'no place in the game'",
+      "event": "fired",
+      "headline": "Cleveland Browns HC Todd Monken: ‘We’re not playing down to anybody’",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T18:59:12.000Z",
-      "score": 18,
+      "firstSeenAt": "2026-12-30T19:26:49.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Todd Monken Fires Back at Reporter's Criticism with Shedeur Sanders, Browns in NFL Playoff Race - Bleacher Report",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZzN6QW1yNW1JbEpIWFFuS2VNN1lxUGxrZ3p6RHZqZXp2Rm12UTBjTUZJcmNqNGhhUXJlX2J0Tkx2aEZuM3hYcGg3S0RyWFByQlQ1M2hkTjBHclEzMlVKZ2w4YUhOalhBSjBZenN5WEgwalpMR1FjT3FURXYzWjhXbFdOMTBub3BIN1BrQjl1LWtjS0pOcTZGZXp0NWh0M2RzZC1WZDBrbWMxclFzY3RDYXlENmVLekJJWTVIWDZMNE1BYUZ5N1E?oc=5",
+          "at": "2026-12-30T19:26:49.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Geno Smith says Patriots hit that injured him has 'no place in the game'",
-          "url": "https://sports.yahoo.com/nfl/articles/geno-smith-says-patriots-hit-185912872.html",
-          "at": "2026-12-30T18:59:12.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots HC Mike Vrabel Issues Murky Drake Maye Injury Update Before Week 17 - heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE16cjdrMkRRRVdtekg2U0xhbzJqc3dyTlhUNDBvZ3h3dGk3LUZZOXJ6eUFJTE5GbV9vM1VZcXluVXhsNVJ1cmNfeVNTTWRxSHI5LWZPeFJJbThqR0ZlRHpmRWh6MWczZEN1X0I2a2tDMkR5TS1oS3RB?oc=5",
-          "at": "2026-12-30T19:09:22.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots HC Mike Vrabel Issues Murky Drake Maye Injury Update Before Week 17 - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY0VjTHBNcnhWSUp4bUw1Q3dFNzB3RlFXdWVIblB3eDUwNDVWSzhmR0NpaGQxaDhmY3RQaXlTaTIyVjJUbURxNnp4a1hKRzJvbjlQOTBZb1VHbzZNQU1FYnVZd0c2RnNoZGdRSmpxdk5LalJPa191SXVwaXVWQXMyWXZEdWNMT3FVTjBSekl0MFpRTE9Rd3lCXw?oc=5",
-          "at": "2026-12-30T19:09:22.000Z"
+          "title": "Cleveland Browns HC Todd Monken: ‘We’re not playing down to anybody’",
+          "url": "https://sports.yahoo.com/nfl/articles/cleveland-browns-hc-todd-monken-193317860.html",
+          "at": "2026-12-30T19:33:17.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Todd Monken press conference",
+        "Todd Monken fired",
+        "Todd Monken locker room"
       ]
     }
   ]
