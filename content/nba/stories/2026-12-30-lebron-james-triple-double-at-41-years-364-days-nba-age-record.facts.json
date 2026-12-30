@@ -1,0 +1,178 @@
+{
+ "facts": [
+  {
+   "key": "pts",
+   "value": 16,
+   "label": "LeBron James points at SAC, 2026-12-29",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "reb",
+   "value": 10,
+   "label": "LeBron James rebounds at SAC, 2026-12-29",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "ast",
+   "value": 11,
+   "label": "LeBron James assists at SAC, 2026-12-29",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "min",
+   "value": 23,
+   "label": "LeBron James minutes at SAC, 2026-12-29 (his fewest in a 2026-27 regular-season game)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  },
+  {
+   "key": "pm",
+   "value": 34,
+   "label": "LeBron James plus-minus at SAC (+34)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "phi_final",
+   "value": 128,
+   "label": "Philadelphia final score at SAC",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "sac_final",
+   "value": 85,
+   "label": "Sacramento final score vs PHI",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "phi_half",
+   "value": 62,
+   "label": "Philadelphia first-half points (linescores 33 + 29)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "sac_half",
+   "value": 32,
+   "label": "Sacramento first-half points (linescores 11 + 21)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "max_lead",
+   "value": 51,
+   "label": "derived: Philadelphia's largest lead, max of awayScore - homeScore across the game's plays",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "age_years",
+   "value": 41,
+   "label": "derived: LeBron James's age in whole years on 2026-12-29 and on 2026-11-25 (dateOfBirth 1984-12-30)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966"
+  },
+  {
+   "key": "age_days",
+   "value": 364,
+   "label": "derived: days past his 41st birthday on 2026-12-29 (2025-12-30 to 2026-12-29)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966"
+  },
+  {
+   "key": "age_next",
+   "value": 42,
+   "label": "derived: the birthday he reaches on 2026-12-30 (dateOfBirth 1984-12-30)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966"
+  },
+  {
+   "key": "prev_age_days",
+   "value": 330,
+   "label": "derived: days past his 41st birthday on 2026-11-25, the previous record triple-double (2025-12-30 to 2026-11-25)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966"
+  },
+  {
+   "key": "prev_pts",
+   "value": 25,
+   "label": "LeBron James points vs MIA, 2026-11-25 (previous record triple-double)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909317"
+  },
+  {
+   "key": "prev_reb",
+   "value": 10,
+   "label": "LeBron James rebounds vs MIA, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909317"
+  },
+  {
+   "key": "prev_ast",
+   "value": 12,
+   "label": "LeBron James assists vs MIA, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909317"
+  },
+  {
+   "key": "prev_min",
+   "value": 35,
+   "label": "LeBron James minutes vs MIA, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  },
+  {
+   "key": "td_count",
+   "value": 2,
+   "label": "derived: LeBron James triple-doubles in 2026-27 regular-season games (10+ in 3 of points, rebounds, assists, steals, blocks): 2026-11-25 and 2026-12-29",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  },
+  {
+   "key": "games",
+   "value": 25,
+   "label": "LeBron James 2026-27 regular-season games played through 2026-12-29",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  },
+  {
+   "key": "next_min",
+   "value": 27,
+   "label": "derived: LeBron James's next-fewest minutes in a 2026-27 regular-season game (at IND, 2026-11-28)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  },
+  {
+   "key": "avg_min",
+   "value": 32.8,
+   "label": "derived: LeBron James minutes per game in his other 24 regular-season games (788 / 24 = 32.83)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  },
+  {
+   "key": "phi_w",
+   "value": 22,
+   "label": "Philadelphia wins after the game (22-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "phi_l",
+   "value": 11,
+   "label": "Philadelphia losses after the game (22-11)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910218"
+  },
+  {
+   "key": "prev_phi",
+   "value": 111,
+   "label": "Philadelphia final score vs MIA, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909317"
+  },
+  {
+   "key": "prev_mia",
+   "value": 104,
+   "label": "Miami final score at PHI, 2026-11-25",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401909317"
+  },
+  {
+   "key": "other_games",
+   "value": 24,
+   "label": "derived: LeBron James 2026-27 regular-season games other than 2026-12-29 (25 - 1)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  },
+  {
+   "key": "days_between",
+   "value": 34,
+   "label": "derived: days from the 2026-11-25 triple-double to the 2026-12-29 one (364 - 330)",
+   "source": "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba/athletes/1966"
+  },
+  {
+   "key": "min_diff",
+   "value": 12,
+   "label": "derived: minutes fewer on 2026-12-29 than on 2026-11-25 (35 - 23)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/1966/gamelog?season=2027"
+  }
+ ]
+}

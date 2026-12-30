@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2026-12-30-lebron-james-triple-double-at-41-years-364-days-nba-age-record",
+      "title": "LeBron James had a triple-double at 41 years, 364 days, an NBA age record",
+      "dek": "He needed 23 minutes, his fewest in any of his 25 games this season, for 16 points, 10 rebounds and 11 assists in a 128-85 win at Sacramento.",
+      "date": "2026-12-30",
+      "season": 2027,
+      "teams": [
+        "PHI",
+        "SAC"
+      ],
+      "players": [
+        "1966"
+      ],
+      "hero_stat": "41 years, 364 days: the oldest triple-double in NBA history",
+      "url": "/nba/stories/2026-12-30-lebron-james-triple-double-at-41-years-364-days-nba-age-record",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-29-brandon-williams-34-points-in-22-minutes-warriors-minus-27-without-him",
       "title": "Brandon Williams: career-high 34 in 22 minutes, Warriors -27 when he sat",
       "dek": "Golden State lost 110-107 to Phoenix while outscoring the Suns by 24 with Williams on the floor; his previous career high was 31.",
