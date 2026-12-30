@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T14:30:57.280Z",
+  "ranAt": "2026-12-30T15:21:01.812Z",
   "dryRun": false,
-  "itemCount": 651,
+  "itemCount": 646,
   "watching": 65,
   "health": [
     {
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|remarks|2026-12-30",
-      "firedAt": "2026-12-30T14:30:57.280Z",
+      "id": "green-bay-packers|injury|2026-12-30",
+      "firedAt": "2026-12-30T15:21:01.812Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Green Bay Packers",
+        "kind": "team",
         "sport": "nfl",
-        "team": "PIT",
+        "team": "GB",
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "heyward reacts steelers culture talk",
+      "event": "injury",
+      "headline": "Ben Johnson 'not happy' with Zaire Franklin's actions that led to Kyle Monangai's injury",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T14:10:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-30T14:53:44.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "heyward reacts steelers culture talk",
-          "url": "https://sports.yahoo.com/nfl/articles/steelers-mike-mccarthy-dances-around-221833748.html",
-          "at": "2026-12-30T14:10:00.000Z"
+          "family": "google_news",
+          "title": "Packers Coach Questions Preparation of $77 Million Signing - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE1uMmJMdF9kNFJCbXlBamh6SjB1ZEhiX2pJYko1c2pZUkpPaGJ5NFZKQ1d2a19KekFoWnI1LXFOaVVhZ2FTaWt4Q2F1QlN4ejdOY1l3UUxQMFlHcFdlUTdjYWptUXhuZHhjTlJYU1ZXckRBanBuSi1xTw?oc=5",
+          "at": "2026-12-30T14:53:44.000Z"
+        },
+        {
+          "family": "cbs",
+          "title": "Ben Johnson 'not happy' with Zaire Franklin's actions that led to Kyle Monangai's injury",
+          "url": "https://www.cbssports.com/nfl/news/bears-ben-johnson-not-happy-packers-zaire-franklin-kyle-monangai-injury/",
+          "at": "2026-12-30T15:01:47.000Z"
         },
         {
           "family": "google_news",
-          "title": "'What Are We Doing?': Ben Roethlisberger Slams Mike McCarthy’s Offense as Steelers’ Super Bowl Window Shrinks for T.J. Watt-Led Defense - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQRXRIX1RxVXdvQWphVnpTazk5WFFTQjRsWGtuaVIwNVJzQWgyaGZsY1pPQWxObEhiWkVSdmtJQ0FLbkZHSU9xS3JKVjhvLVNEUUFPR0VWdXE1ZE1heXB6TWMzNF82dkpRc0VhUmttVWJuenJ6eHBiemZsa2hjY2pHODg5OUltODNUa0Y3ODF1NzlnY19LT3pBckVaeDAtVVBjMExuQXotQ3FnLVZmcjZDWUhkdUd1SmVaWW5VYS1obG9FYkY5Ml9nT2Z5bXVKaGNxWE9oQmViRkJmLXk0bmV6ZHRFY2hYLUtZbzdjMGJoYzJEN3ZjWUVsZXFockFyX3VfNHptMkNPd1J4TkVEY3RIcmlZdw?oc=5",
-          "at": "2026-12-30T14:20:06.000Z"
+          "title": "NFC Team Could ‘Swing Big’ in Trade for Packers’ Matt LaFleur - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQeXlicGZ0WnNiU3A3SzBEcDNhTkRleE5xRWdON0Q1NWRYNzluVUJEd1UtZmw0aERyVnJVQUZoaEdWVUVnM0ZrTGpfY3FjWVMtVXdaSlNKTklrRW80UmQzUmx6R21kQmpzVExqYk8yS2liMWNpR0JsWkh4UXYzZkI3ay14azFEZ2tfd3pORFNzdnF1eE8t?oc=5",
+          "at": "2026-12-30T15:04:20.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy remarks",
-        "Mike McCarthy locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers injury",
+        "Green Bay Packers locker room"
       ]
     }
   ]
