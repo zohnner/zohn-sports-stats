@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T19:40:57.032Z",
+  "ranAt": "2026-12-30T20:10:58.311Z",
   "dryRun": false,
-  "itemCount": 627,
+  "itemCount": 684,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,61 @@
   ],
   "candidates": [
     {
-      "id": "todd-monken|fired|2026-12-30",
-      "firedAt": "2026-12-30T19:40:57.032Z",
+      "id": "lane-kiffin|retire|2026-12-30",
+      "firedAt": "2026-12-30T20:10:58.311Z",
       "update": false,
       "entity": {
-        "name": "Todd Monken",
+        "name": "Lane Kiffin",
         "kind": "coach",
-        "sport": "nfl",
-        "team": "CLE",
-        "teamId": null
+        "sport": "ncaaf",
+        "team": "LSU",
+        "teamId": 99
       },
-      "event": "fired",
-      "headline": "Cleveland Browns HC Todd Monken: ‘We’re not playing down to anybody’",
+      "event": "retire",
+      "headline": "Ohio State’s Ryan Day just lost a key coach to retirement",
+      "sourceFamilies": [
+        "trends",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-30T19:50:00.000Z",
+      "score": 30,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "trends",
+          "title": "sam leavitt",
+          "url": "https://www.nola.com/sports/lsu/lsu-football-sam-leavitt-stay-or-transfer/article_f6961a62-821b-42c8-b647-d103aba2fdd7.html",
+          "at": "2026-12-30T19:50:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Ohio State’s Ryan Day just lost a key coach to retirement",
+          "url": "https://sports.yahoo.com/college-football/articles/ohio-state-ryan-day-just-195011268.html",
+          "at": "2026-12-30T19:50:11.000Z"
+        }
+      ],
+      "searchHints": [
+        "Lane Kiffin press conference",
+        "Lane Kiffin retire",
+        "Lane Kiffin locker room"
+      ]
+    },
+    {
+      "id": "ryan-day|retire|2026-12-30",
+      "firedAt": "2026-12-30T20:10:58.311Z",
+      "update": false,
+      "entity": {
+        "name": "Ryan Day",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "OSU",
+        "teamId": 194
+      },
+      "event": "retire",
+      "headline": "Ohio State’s Ryan Day just lost a key coach to retirement",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +237,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T19:26:49.000Z",
+      "firstSeenAt": "2026-12-30T19:50:11.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Todd Monken Fires Back at Reporter's Criticism with Shedeur Sanders, Browns in NFL Playoff Race - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQZzN6QW1yNW1JbEpIWFFuS2VNN1lxUGxrZ3p6RHZqZXp2Rm12UTBjTUZJcmNqNGhhUXJlX2J0Tkx2aEZuM3hYcGg3S0RyWFByQlQ1M2hkTjBHclEzMlVKZ2w4YUhOalhBSjBZenN5WEgwalpMR1FjT3FURXYzWjhXbFdOMTBub3BIN1BrQjl1LWtjS0pOcTZGZXp0NWh0M2RzZC1WZDBrbWMxclFzY3RDYXlENmVLekJJWTVIWDZMNE1BYUZ5N1E?oc=5",
-          "at": "2026-12-30T19:26:49.000Z"
+          "family": "yahoo",
+          "title": "Ohio State’s Ryan Day just lost a key coach to retirement",
+          "url": "https://sports.yahoo.com/college-football/articles/ohio-state-ryan-day-just-195011268.html",
+          "at": "2026-12-30T19:50:11.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Cleveland Browns HC Todd Monken: ‘We’re not playing down to anybody’",
-          "url": "https://sports.yahoo.com/nfl/articles/cleveland-browns-hc-todd-monken-193317860.html",
-          "at": "2026-12-30T19:33:17.000Z"
+          "family": "google_news",
+          "title": "Ohio State’s Ryan Day just lost a key coach to retirement - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQNnlTQkozTGJiYy1IdkYwTUVJRGN6bnVYR2ptTjd0c01KWHZVeDhhLUt0MEhSaTFpUlJ3elJ4b3NTbHhKYnd3YWF2eHZCLWJZbkZPVDdScUZBbUFOQWtUbWFJMGFkNEtzWE1rd2wwVFowZDBHZDlCLTRjMTJabUhMeDZYdThsZmhxYjFNeUtSRjRONXJP?oc=5",
+          "at": "2026-12-30T19:50:11.000Z"
         }
       ],
       "searchHints": [
-        "Todd Monken press conference",
-        "Todd Monken fired",
-        "Todd Monken locker room"
+        "Ryan Day press conference",
+        "Ryan Day retire",
+        "Ryan Day locker room"
       ]
     }
   ]
