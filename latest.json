@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T17:00:59.422Z",
+  "ranAt": "2026-12-30T17:21:21.262Z",
   "dryRun": false,
-  "itemCount": 691,
+  "itemCount": 697,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|injury|2026-12-30",
-      "firedAt": "2026-12-30T17:00:59.422Z",
+      "id": "daniel-jones|benched|2026-12-30",
+      "firedAt": "2026-12-30T17:21:21.262Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Daniel Jones",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Will Steph Curry play vs Rockets tonight? Latest injury news",
+      "event": "benched",
+      "headline": "Falcons move starting QB Daniel Jones from practice squad to active roster - The Falcoholic",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T16:36:59.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-30T16:54:20.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Will Steph Curry play vs Rockets tonight? Latest injury news",
-          "url": "https://sports.yahoo.com/nba/articles/steph-curry-play-vs-rockets-163659302.html",
-          "at": "2026-12-30T16:36:59.000Z"
+          "family": "google_news",
+          "title": "Falcons Signed QB Daniel Jones To Active Roster - NFLTradeRumors.co",
+          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9KaTZTWHlNZ0EyWFJ0ZDBPdUFiN0RlUUV6OWRFangyRGFLMjRzaExyOEVDVFI0M2ZqaFNRWEg5TGRCUmRyNWRFdDF3OUpNUjNPOW9pbHVsN0l0ZERDUTlsYVNYdFA0UldkX0dRU19Tc3RWSkJya01RQ3FrSFFxMVE?oc=5",
+          "at": "2026-12-30T16:54:20.000Z"
         },
         {
           "family": "google_news",
-          "title": "NBA Insider Reports on Steph Curry's Initial Reaction to Warriors Pulling the Plug on Draymond Green in Anthony Davis Trade - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPT0VlWWdDUHhfT29JTEpVNWVlSDNxdndNeUdxcFJLV0czWTlPRi1qdzVrUVhIOGVqZjhHYXV0bktDZG9kaEZWN2JhaFRrV0VKTmNKRW9FVG9MTm5pNkpZeThjUHdxZmNxcS1jYllUSExKMEJ1MlVJbDVlOWd2TDd3X0wwcnVxbmI4ckJIdHEzRUhBOFFFQ19lQVBTdnVMTThpZ2VVZ2h3d0d6Sk5JYWFyb21ScjRreU0zQXA1eEJtZ01VM0ZPeFl0dnJFTlF6Y2RmN01QcF9WYnp5TFBsb2dlYmlKRU1zZw?oc=5",
-          "at": "2026-12-30T16:38:00.000Z"
+          "title": "Falcons move starting QB Daniel Jones from practice squad to active roster - The Falcoholic",
+          "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxQbklqUmxSYkV0d0NLM1pVQTNiREtnX1p1dHNMQkl6WGhwTUNRUFUyMkV5aEFxNFpUZXRENVRpbDZ2ZVlQX1hfY3hkNnUxTG9NYXVPTkFfcnBaLUp5MDl3eUx3TXNoYkZDVXNaVmpmVjlwbHNpOG44N1Q2SmtNSkMwOUtWUGdOMVVlNmlDUjBVdllqbVJlOGJHV0RHN1M5OXJJWmYxODdjc1JQY0g0OWcxcjZpSk00N3A2RUlzR1R3Yzg2UXlXOUhyMURYM0ktRUdmMU1MQg?oc=5",
+          "at": "2026-12-30T17:10:14.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Falcons move starting QB Daniel Jones from practice squad to active roster",
+          "url": "https://sports.yahoo.com/nfl/articles/falcons-move-starting-qb-daniel-171014709.html",
+          "at": "2026-12-30T17:10:14.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Daniel Jones expected to start again for Falcons vs. Saints - Field Level Media",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxONGVRRjJDX2VIQXlSRi1EOWpkblN4aWw3VHQxTjRqNHlLN3JjTUU4QjkzclRPbkpYSmhFTm14RnVSRDRTZFhMYjQzME1kSGcwQVNXTFVrU3BHeU9aUHc0UGxScFQyaV82RjQ1YVpkeWNDLXl0NGNiU19oa0tGS19VZ1IwMGdWZU56c3B2Ulo5VHhaTEFtZnNN?oc=5",
+          "at": "2026-12-30T17:16:01.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry injury",
-        "Stephen Curry locker room"
+        "Daniel Jones press conference",
+        "Daniel Jones benched",
+        "Daniel Jones locker room"
       ]
     }
   ]
