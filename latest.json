@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T14:01:00.598Z",
+  "ranAt": "2026-12-30T14:30:57.280Z",
   "dryRun": false,
-  "itemCount": 627,
+  "itemCount": 651,
   "watching": 65,
   "health": [
     {
@@ -175,64 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|injury|2026-12-30",
-      "firedAt": "2026-12-30T14:01:00.598Z",
+      "id": "mike-mccarthy|remarks|2026-12-30",
+      "firedAt": "2026-12-30T14:30:57.280Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
+        "name": "Mike McCarthy",
+        "kind": "coach",
         "sport": "nfl",
-        "team": null,
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Giants reporter says there's 'a chance' team could sign Aaron Rodgers after J.J. McCarthy injury - Yardbarker",
+      "event": "remarks",
+      "headline": "heyward reacts steelers culture talk",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T13:31:09.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-30T14:10:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Giants reporter says there's 'a chance' team could sign Aaron Rodgers after J.J. McCarthy injury - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQOEk0dlJMQ0xETzVrVW9IMjJNUWFHWk9WZm5ERVpWX0dNenBaZFNpMm9ZQjhtdjJPdjM3SVVZdzlxTXJrQXhyNGIxbndpaGlqdzVzOUFsM09PRmpIb3htNUJsT1RoUy1vbXl5LWRtODBvMnE2NWYzcDBYNS1zM24zWDJaZ21sSDZVWFZBNHJiRUxkNWV6Y3htU2dQV0FVblNaV1ZmM1poaGxiWm44Q0VOOUcxZHR0aWFhRWhpQ3VTdlREajJhUl9FUG0yZC1CS1VFbzYwQXItNi1GcnBZMXlQdTZKcw?oc=5",
-          "at": "2026-12-30T13:31:09.000Z"
+          "family": "trends",
+          "title": "heyward reacts steelers culture talk",
+          "url": "https://sports.yahoo.com/nfl/articles/steelers-mike-mccarthy-dances-around-221833748.html",
+          "at": "2026-12-30T14:10:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "What an NFL ‘source’ has now said about the Giants signing Aaron Rodgers - www.hitc.com",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNZExCM2pmdjR0bnFqSUlPRjhtRlp6OUhsLVZTcGxHdWtYbUVoVFVoTFR5Q1FseFJpU01BNVZIYWYtbHNVV24tSGdSbS1QdzQ3NktVR2tIWk05clU1NTlOYzBkR214VzlYU0E0ZHM0MlJjWGpSQ0FQN0FjVmlwWXdobkFuN2FqTHlVcUIzTmlMcWgtUmZwdnpZ?oc=5",
-          "at": "2026-12-30T13:42:39.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "New Aaron Rodgers Rumors on Giants' Interest After J.J. McCarthy's Injury with Jameis Winston as QB1 - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOVG1JMWFrbThJbENuSFJucHNrRDBjMHlCRE5Yc2VlLTJ5MElJODFVWUp3UUJXamRnVXFuWkF3dWdqZmJQVktPNHl6ODNuaG8tdUhDYVBXcVMzZXpxdk5kaTdyZzlnTkstUmFGT3Y1d0xzdkFQdUV6MG5pdkxTNm93ZU5oUzhaQkdsTlBOcE94b1IwZGhOS09xal9MeWxTcnJ3YldNbU1hdnprTjk3VFM2azRfRlFaSk9YQno4OEdyS3ZYdWxkdU1iODdB?oc=5",
-          "at": "2026-12-30T13:42:57.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Report: Giants ‘Looking Into’ Aaron Rodgers After Latest Quarterback Injury - Steelers Depot",
-          "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPV1NlUDh1MU9CeFlEcEFBQy10aW1VMXVJMHljZ0p0UmFGcUNRRG5zM3M4SkEwQ3k5Q01XZUFMZ01QbUxFR29hNTlJR0Q3RmZGSzh1cDBLM05aSWthMlQxYjlNOE9iZ1BJRUhUWlRSQ01kXzNUOGZBUElGdkdWc3ZuRTZNWmxNOWtEdC1EOVdQZDFHZG84dTZUaGJxWmxwZmJyVk05ekdWeXFfM2M?oc=5",
-          "at": "2026-12-30T13:45:33.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Source: Aaron Rodgers among contingency QBs considered by injury-plagued Giants",
-          "url": "https://www.espn.com/nfl/story/_/id/50919778/source-aaron-rodgers-qbs-considered-giants",
-          "at": "2026-12-30T13:58:38.000Z"
+          "title": "'What Are We Doing?': Ben Roethlisberger Slams Mike McCarthy’s Offense as Steelers’ Super Bowl Window Shrinks for T.J. Watt-Led Defense - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMikwJBVV95cUxQRXRIX1RxVXdvQWphVnpTazk5WFFTQjRsWGtuaVIwNVJzQWgyaGZsY1pPQWxObEhiWkVSdmtJQ0FLbkZHSU9xS3JKVjhvLVNEUUFPR0VWdXE1ZE1heXB6TWMzNF82dkpRc0VhUmttVWJuenJ6eHBiemZsa2hjY2pHODg5OUltODNUa0Y3ODF1NzlnY19LT3pBckVaeDAtVVBjMExuQXotQ3FnLVZmcjZDWUhkdUd1SmVaWW5VYS1obG9FYkY5Ml9nT2Z5bXVKaGNxWE9oQmViRkJmLXk0bmV6ZHRFY2hYLUtZbzdjMGJoYzJEN3ZjWUVsZXFockFyX3VfNHptMkNPd1J4TkVEY3RIcmlZdw?oc=5",
+          "at": "2026-12-30T14:20:06.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers injury",
-        "Aaron Rodgers locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy remarks",
+        "Mike McCarthy locker room"
       ]
     }
   ]
