@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-30T15:51:15.201Z",
+  "ranAt": "2026-12-30T16:11:01.941Z",
   "dryRun": false,
-  "itemCount": 605,
+  "itemCount": 683,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "patrick-mahomes|suspended|2026-12-30",
-      "firedAt": "2026-12-30T15:51:15.201Z",
+      "id": "luka-doncic|remarks|2026-12-30",
+      "firedAt": "2026-12-30T16:11:01.941Z",
       "update": false,
       "entity": {
-        "name": "Patrick Mahomes",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Luka Doncic",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "suspended",
-      "headline": "Patrick Mahomes Sr. back in stands watching son while on probation for felony DWI",
+      "event": "remarks",
+      "headline": "Luka Doncic has cheeky response to Austin Reaves’ viral middle finger - New York Post",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T15:32:18.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-30T15:42:00.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Luka Doncic has cheeky response to Austin Reaves’ viral middle finger - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMG9BelRXRjBwb1JObllndVV1QVBNWmdzNU1CMnBMZG5YeGhiSnFqQ19xT29fRlF6MjBzQ0liYWZNSVYyMk5jNFhVZVpJam9ibjV4UHZndDNyTGRWT0ZfMVZHck9ld2g0M3lmUV9xX0NKLVRka3luWl9vTjhmNlBJUS0zRVpOUzVwWmV3SnhSTlBLQ0VfVU5JX1FlNkFtUUtybUNFYTF0NlRaY01ZQ1pYbzA0Ym03dUxmXzF2OTFyYw?oc=5",
+          "at": "2026-12-30T15:42:00.000Z"
+        },
+        {
           "family": "yahoo",
-          "title": "Patrick Mahomes Sr. back in stands watching son while on probation for felony DWI",
-          "url": "https://sports.yahoo.com/nfl/articles/patrick-mahomes-sr-back-stands-153218809.html",
-          "at": "2026-12-30T15:32:18.000Z"
+          "title": "Luka Doncic has cheeky response to Austin Reaves’ viral middle finger",
+          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-cheeky-response-austin-154225162.html",
+          "at": "2026-12-30T15:42:25.000Z"
         },
         {
           "family": "google_news",
-          "title": "Jason Kelce Says Actions Mattered More Than Patrick Mahomes' Speech in Chiefs' Win Over 49ers - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNcFdBVTlRV0tWbzRyOHVvNzZPTGM3dWVsaDd1a0FvdjZCcjdZODRpYzVnNnRJa2h3a1Z5QVExSHQ4ZmdwYTk3S2hENFVZTk1Pb0NUbnNubERTTjZMbFNRZlVqMzY5SWhOTWptaEtpaXFmNWFYbmtNc0VqRUNSV1VWLW16VlE0WTdDX0lfMmR4cE9zMW9iS2VKanJ2VkVFNTc4SWE0bXBkTFlFNlh1TXRDZEtMMlE5RzU5eVp6eDNfbzRic0dlbjdTbk1EeGwzUVk0UDFfODBLZHV3bERSN2l6TUxvaw?oc=5",
-          "at": "2026-12-30T15:43:46.000Z"
+          "title": "Luka Doncic discusses how quad felt in big night after returning from injury - Lakers Nation",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVmVzemlPc3N3el9QV2x5a1RLX1ByVWoyZHUzWmVxdnl3OVdfaExsVzNMUmNSaF9sMmdLRXUtbnpCRHc3bGh6WloyOVhxUFUyakowSnZZcTNtRFVEeTk4RkRNRHlCYkQzalpWRXJ3Q1FwRHpOb204bUtWYUJJakg4Sm1WTl9vSUNDMEJuQjJiUk9MV1JfczE0?oc=5",
+          "at": "2026-12-30T16:02:53.000Z"
         }
       ],
       "searchHints": [
-        "Patrick Mahomes press conference",
-        "Patrick Mahomes suspended",
-        "Patrick Mahomes locker room"
+        "Luka Doncic press conference",
+        "Luka Doncic remarks",
+        "Luka Doncic locker room"
       ]
     }
   ]
