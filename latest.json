@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T16:11:01.941Z",
+  "ranAt": "2026-12-30T16:50:58.405Z",
   "dryRun": false,
-  "itemCount": 683,
+  "itemCount": 662,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,58 @@
   ],
   "candidates": [
     {
-      "id": "luka-doncic|remarks|2026-12-30",
-      "firedAt": "2026-12-30T16:11:01.941Z",
+      "id": "stephen-curry|trade|2026-12-30",
+      "firedAt": "2026-12-30T16:50:58.405Z",
       "update": false,
       "entity": {
-        "name": "Luka Doncic",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "Luka Doncic has cheeky response to Austin Reaves’ viral middle finger - New York Post",
+      "event": "trade",
+      "headline": "Stephen Curry’s Reaction to Warriors’ Blockbuster Trade Revealed - Heavy.com",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T15:42:00.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-30T16:21:20.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Luka Doncic has cheeky response to Austin Reaves’ viral middle finger - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQMG9BelRXRjBwb1JObllndVV1QVBNWmdzNU1CMnBMZG5YeGhiSnFqQ19xT29fRlF6MjBzQ0liYWZNSVYyMk5jNFhVZVpJam9ibjV4UHZndDNyTGRWT0ZfMVZHck9ld2g0M3lmUV9xX0NKLVRka3luWl9vTjhmNlBJUS0zRVpOUzVwWmV3SnhSTlBLQ0VfVU5JX1FlNkFtUUtybUNFYTF0NlRaY01ZQ1pYbzA0Ym03dUxmXzF2OTFyYw?oc=5",
-          "at": "2026-12-30T15:42:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Luka Doncic has cheeky response to Austin Reaves’ viral middle finger",
-          "url": "https://sports.yahoo.com/nba/articles/luka-doncic-cheeky-response-austin-154225162.html",
-          "at": "2026-12-30T15:42:25.000Z"
+          "title": "Stephen Curry’s Reaction to Warriors’ Blockbuster Trade Revealed - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOY0hpZWZ1cnlFcU0yNGpjR3VLRUFlZl9NRUpWbzdLa09tSzBvMjRlcV8tdF9jLW1yV2Rzdm9aUVFQakc4Nl9EWmtRcWFRTWpURzBZS1FFYjRpSFAzMWZ2T1RHc1UwV2JFWC0tSWNmVlcwajVZTGo4ZWFibkdzU1lBc2E1eFlsZW5seGc1RWFCamV5NURKWjZESm5VczlzLUZTOUhj?oc=5",
+          "at": "2026-12-30T16:21:20.000Z"
         },
         {
           "family": "google_news",
-          "title": "Luka Doncic discusses how quad felt in big night after returning from injury - Lakers Nation",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNVmVzemlPc3N3el9QV2x5a1RLX1ByVWoyZHUzWmVxdnl3OVdfaExsVzNMUmNSaF9sMmdLRXUtbnpCRHc3bGh6WloyOVhxUFUyakowSnZZcTNtRFVEeTk4RkRNRHlCYkQzalpWRXJ3Q1FwRHpOb204bUtWYUJJakg4Sm1WTl9vSUNDMEJuQjJiUk9MV1JfczE0?oc=5",
-          "at": "2026-12-30T16:02:53.000Z"
+          "title": "Insider Reveals Stephen Curry’s ‘Shocked’ Reaction When Warriors Approached Him About Draymond Green Trade - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQR2FRdnVuOW5HUmJTaGlOdDZUNTFiY3V1aG5fRmswQlVZb1hGeDNQd0QtU2NUMGJpeHlYaGtzdlFYZFZlSXpCaDlKZGQ4c2NIMFQ1cjNXR0ZsbWhXTnhDdWMwRkI5WDJ0Y2ZTLXpSQ0t0WENfUEpkd0dWTWxpd3lReVpuc0RETk1UVDRtaDJrcXFyZW5XaFFpYmxHSjA0QjltZWZNWVlZSEg3LUNJNUZlMlhEQVJ5VU1ZRmZsbFRFMi10c2UtbUpGaEg3S1JEb3l4R2o5VjRNR1ZHWE14N1F4SDBaSVU0SjRCRFlJYS1LMl9CR0lWcHpyQw?oc=5",
+          "at": "2026-12-30T16:24:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Will Steph Curry play vs Rockets tonight? Latest injury news",
+          "url": "https://sports.yahoo.com/nba/articles/steph-curry-play-vs-rockets-163659302.html",
+          "at": "2026-12-30T16:36:59.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "NBA Insider Reports on Steph Curry's Initial Reaction to Warriors Pulling the Plug on Draymond Green in Anthony Davis Trade - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPT0VlWWdDUHhfT29JTEpVNWVlSDNxdndNeUdxcFJLV0czWTlPRi1qdzVrUVhIOGVqZjhHYXV0bktDZG9kaEZWN2JhaFRrV0VKTmNKRW9FVG9MTm5pNkpZeThjUHdxZmNxcS1jYllUSExKMEJ1MlVJbDVlOWd2TDd3X0wwcnVxbmI4ckJIdHEzRUhBOFFFQ19lQVBTdnVMTThpZ2VVZ2h3d0d6Sk5JYWFyb21ScjRreU0zQXA1eEJtZ01VM0ZPeFl0dnJFTlF6Y2RmN01QcF9WYnp5TFBsb2dlYmlKRU1zZw?oc=5",
+          "at": "2026-12-30T16:38:00.000Z"
         }
       ],
       "searchHints": [
-        "Luka Doncic press conference",
-        "Luka Doncic remarks",
-        "Luka Doncic locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry trade",
+        "Stephen Curry locker room"
       ]
     }
   ]
