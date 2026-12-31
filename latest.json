@@ -1,20 +1,20 @@
 {
-  "ranAt": "2026-12-31T16:30:55.021Z",
+  "ranAt": "2026-12-31T18:41:19.877Z",
   "dryRun": false,
-  "itemCount": 633,
+  "itemCount": 543,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
@@ -55,20 +55,20 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2026-12-31",
-      "firedAt": "2026-12-31T16:30:55.021Z",
+      "id": "arch-manning|remarks|2026-12-31",
+      "firedAt": "2026-12-31T18:41:19.877Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "GB",
+        "name": "Arch Manning",
+        "kind": "qb",
+        "sport": "ncaaf",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Green Bay Packers: Zaire Franklin Receives NFL Punishment For Injury To Kyle Monangai - Wisconsin Sports Heroics",
+      "event": "remarks",
+      "headline": "Arch Manning sidesteps future talk; says Texas ready for Rose Bowl rain",
       "sourceFamilies": [
         "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T16:14:42.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-31T18:26:04.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "espn",
-          "title": "The BIGGEST threat to the Buffalo Bills is the… 👀",
-          "url": "https://www.espn.com/video/clip/_/id/50929748/the-biggest-threat-buffalo-bills-the",
-          "at": "2026-12-31T16:14:42.000Z"
+          "title": "Arch Manning sidesteps future talk; says Texas ready for Rose Bowl rain",
+          "url": "https://www.espn.com/college-football/story/_/id/50930899/arch-manning-avoids-future-talk-says-texas-ready-rain",
+          "at": "2026-12-31T18:26:04.000Z"
         },
         {
           "family": "google_news",
-          "title": "Green Bay Packers: Zaire Franklin Receives NFL Punishment For Injury To Kyle Monangai - Wisconsin Sports Heroics",
-          "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5VTldvb0I1TTBsVmlueWNmbWJLVmtIaXFBSWo0eWc5TTc4MHFqOWdBQ2hkZEd4Um40Qm1rSmdORmF5UUUxRUQwakcxR2loRlZRQjVUMDVGd0R3Mk1TdXlwQUZ4QWlYLTVWSWl6QnR1YXNCWXE4d3pCUElPQ3JGQQ?oc=5",
-          "at": "2026-12-31T16:20:06.000Z"
+          "title": "What Texas QB Arch Manning said about his NFL future right before Rose Bowl - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOR2pDM3RlNzhRb1VaZmtlektmV1dfNGFVdC1xMUVVTDFGay1RY0h4NEc2bkxoajNHVVQtUEhmbkthTEVzbDh5NkExZlB4NF9LemkyenBENHlQR3lzcTBSUWZTT2JGOUg5cHpKdVVmNGtOWHktZWVMNFVfQ0ZRNDM5YXdLaFlqTTNySHh0Z1ZBdXVKZ0RmZVVr?oc=5",
+          "at": "2026-12-31T18:33:45.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Arch Manning sidesteps future talk; says Texas ready for Rose Bowl rain - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcEkwRDFaOTFBVkF6UUhmTmZJYzc4N1FyMmNQdGM4Zk1kNENVUGJkc2Z2dGhnQ012MDh1Yk5XMkg1RUQzQ2l0QU5rMG9zU3EtUFlzTWVpSFpFcGFNemxZbk1kZEVGZHJoT09IS2hfMm5vbzQ3SXc2QktiaXpheEVRMDNZaFVESDJNZWtTNEdzSEdaXzhQVXNLRHNjeWVOaEd5Nk1xWmt6OG82VXFxSGFCVDR4T24?oc=5",
+          "at": "2026-12-31T18:39:25.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
+        "Arch Manning press conference",
+        "Arch Manning remarks",
+        "Arch Manning locker room"
       ]
     }
   ]
