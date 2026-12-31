@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T20:10:56.030Z",
+  "ranAt": "2026-12-31T20:20:57.688Z",
   "dryRun": false,
-  "itemCount": 639,
+  "itemCount": 644,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "cincinnati-bengals|remarks|2026-12-31",
-      "firedAt": "2026-12-31T20:10:56.030Z",
+      "id": "nikola-jokic|trade|2026-12-31",
+      "firedAt": "2026-12-31T20:20:57.688Z",
       "update": false,
       "entity": {
-        "name": "Cincinnati Bengals",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "CIN",
+        "name": "Nikola Jokic",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "remarks",
-      "headline": "\"Joe Burrow has always been arrogant,\" \"It's their Super Bowl\": NFL fans rip Bengals QB's cigar plans before potential AFC North clincher vs. Ravens - Sportskeeda",
+      "event": "trade",
+      "headline": "Ranking the top 5 Nuggets trades of the Nikola Jokic era - Nugg Love",
       "sourceFamilies": [
         "google_news",
-        "shows"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T19:52:00.000Z",
-      "score": 23,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "What’s More Likely: Rich Eisen Talks Seahawks-Panthers, Jaguars, Bills, Chiefs, Lions -Bears & More",
-          "url": "https://www.youtube.com/watch?v=TteC5BurQiE",
-          "fullShow": false,
-          "namesEntity": false
-        }
-      ],
+      "firstSeenAt": "2026-12-31T20:00:00.000Z",
+      "score": 30,
+      "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "\"Joe Burrow has always been arrogant,\" \"It's their Super Bowl\": NFL fans rip Bengals QB's cigar plans before potential AFC North clincher vs. Ravens - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZEZlS3AweU9DR2lPb3dTc2RfVjkwUE85UEd0UndLTzR4T0NkVmZ6REVjUklCNHBhV2ktQm1oV09TaFdGUGFBY1NEejNpVEtoUmtfLUdPc0NINkZWYXRodGM2blNZVUtZVGJLZWcydGpKVmw0MU9MbEFYRmlKTXFuakkxYnRGdVRpNmprbEZOYWpEdWpYT3dRbzdjeFVSMl9ST08wVk10a3RnUWp5MHNVeW11WU5yNUZ6RWhHcmdjSnZSdG91X3lXS3BlVElEUHRaOThDRzJ6TDk1OHhvc1BrbjBpQ1hLeFNsVFpNdQ?oc=5",
-          "at": "2026-12-31T19:52:00.000Z"
+          "family": "trends",
+          "title": "nuggets vs timberwolves",
+          "url": "https://www.canishoopus.com/timberwolves-game-previews/73517/game-preview-35-minnesota-timberwolves-vs-denver-nuggets-discussion-thread",
+          "at": "2026-12-31T20:00:00.000Z"
         },
         {
-          "family": "shows",
-          "title": "What’s More Likely: Rich Eisen Talks Seahawks-Panthers, Jaguars, Bills, Chiefs, Lions -Bears & More",
-          "url": "https://www.youtube.com/watch?v=TteC5BurQiE",
-          "at": "2026-12-31T20:00:34.000Z"
+          "family": "google_news",
+          "title": "Ranking the top 5 Nuggets trades of the Nikola Jokic era - Nugg Love",
+          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBZNk1ubldlVWltbE1OUTBIZzM4U202Y1NVQUl1VVpkbm81d0F0c3ZUQkJGdWJkOHlwamc1TXFlbU1pdEY2WFgzTDlUNllZTTF1LWNhSnEwb1k2am80WVRGSEJGME5vOUlxblpINHlPVUlzX3VYRDVlYg?oc=5",
+          "at": "2026-12-31T20:00:01.000Z"
         }
       ],
       "searchHints": [
-        "Cincinnati Bengals press conference",
-        "Cincinnati Bengals remarks",
-        "Cincinnati Bengals locker room"
+        "Nikola Jokic press conference",
+        "Nikola Jokic trade",
+        "Nikola Jokic locker room"
       ]
     }
   ]
