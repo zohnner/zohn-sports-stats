@@ -1,20 +1,20 @@
 {
-  "ranAt": "2026-12-31T18:41:19.877Z",
+  "ranAt": "2026-12-31T20:10:56.030Z",
   "dryRun": false,
-  "itemCount": 543,
+  "itemCount": 639,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -55,20 +55,20 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,52 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "arch-manning|remarks|2026-12-31",
-      "firedAt": "2026-12-31T18:41:19.877Z",
+      "id": "cincinnati-bengals|remarks|2026-12-31",
+      "firedAt": "2026-12-31T20:10:56.030Z",
       "update": false,
       "entity": {
-        "name": "Arch Manning",
-        "kind": "qb",
-        "sport": "ncaaf",
-        "team": null,
+        "name": "Cincinnati Bengals",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "CIN",
         "teamId": null
       },
       "event": "remarks",
-      "headline": "Arch Manning sidesteps future talk; says Texas ready for Rose Bowl rain",
+      "headline": "\"Joe Burrow has always been arrogant,\" \"It's their Super Bowl\": NFL fans rip Bengals QB's cigar plans before potential AFC North clincher vs. Ravens - Sportskeeda",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "shows"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T18:26:04.000Z",
+      "firstSeenAt": "2026-12-31T19:52:00.000Z",
       "score": 23,
-      "showUploads": [],
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "What’s More Likely: Rich Eisen Talks Seahawks-Panthers, Jaguars, Bills, Chiefs, Lions -Bears & More",
+          "url": "https://www.youtube.com/watch?v=TteC5BurQiE",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "espn",
-          "title": "Arch Manning sidesteps future talk; says Texas ready for Rose Bowl rain",
-          "url": "https://www.espn.com/college-football/story/_/id/50930899/arch-manning-avoids-future-talk-says-texas-ready-rain",
-          "at": "2026-12-31T18:26:04.000Z"
+          "family": "google_news",
+          "title": "\"Joe Burrow has always been arrogant,\" \"It's their Super Bowl\": NFL fans rip Bengals QB's cigar plans before potential AFC North clincher vs. Ravens - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNZEZlS3AweU9DR2lPb3dTc2RfVjkwUE85UEd0UndLTzR4T0NkVmZ6REVjUklCNHBhV2ktQm1oV09TaFdGUGFBY1NEejNpVEtoUmtfLUdPc0NINkZWYXRodGM2blNZVUtZVGJLZWcydGpKVmw0MU9MbEFYRmlKTXFuakkxYnRGdVRpNmprbEZOYWpEdWpYT3dRbzdjeFVSMl9ST08wVk10a3RnUWp5MHNVeW11WU5yNUZ6RWhHcmdjSnZSdG91X3lXS3BlVElEUHRaOThDRzJ6TDk1OHhvc1BrbjBpQ1hLeFNsVFpNdQ?oc=5",
+          "at": "2026-12-31T19:52:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "What Texas QB Arch Manning said about his NFL future right before Rose Bowl - ClutchPoints",
-          "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOR2pDM3RlNzhRb1VaZmtlektmV1dfNGFVdC1xMUVVTDFGay1RY0h4NEc2bkxoajNHVVQtUEhmbkthTEVzbDh5NkExZlB4NF9LemkyenBENHlQR3lzcTBSUWZTT2JGOUg5cHpKdVVmNGtOWHktZWVMNFVfQ0ZRNDM5YXdLaFlqTTNySHh0Z1ZBdXVKZ0RmZVVr?oc=5",
-          "at": "2026-12-31T18:33:45.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Arch Manning sidesteps future talk; says Texas ready for Rose Bowl rain - ESPN",
-          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOcEkwRDFaOTFBVkF6UUhmTmZJYzc4N1FyMmNQdGM4Zk1kNENVUGJkc2Z2dGhnQ012MDh1Yk5XMkg1RUQzQ2l0QU5rMG9zU3EtUFlzTWVpSFpFcGFNemxZbk1kZEVGZHJoT09IS2hfMm5vbzQ3SXc2QktiaXpheEVRMDNZaFVESDJNZWtTNEdzSEdaXzhQVXNLRHNjeWVOaEd5Nk1xWmt6OG82VXFxSGFCVDR4T24?oc=5",
-          "at": "2026-12-31T18:39:25.000Z"
+          "family": "shows",
+          "title": "What’s More Likely: Rich Eisen Talks Seahawks-Panthers, Jaguars, Bills, Chiefs, Lions -Bears & More",
+          "url": "https://www.youtube.com/watch?v=TteC5BurQiE",
+          "at": "2026-12-31T20:00:34.000Z"
         }
       ],
       "searchHints": [
-        "Arch Manning press conference",
-        "Arch Manning remarks",
-        "Arch Manning locker room"
+        "Cincinnati Bengals press conference",
+        "Cincinnati Bengals remarks",
+        "Cincinnati Bengals locker room"
       ]
     }
   ]
