@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T14:40:58.641Z",
+  "ranAt": "2026-12-31T14:50:53.497Z",
   "dryRun": false,
-  "itemCount": 620,
+  "itemCount": 608,
   "watching": 65,
   "health": [
     {
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -175,46 +175,64 @@
   ],
   "candidates": [
     {
-      "id": "baltimore-ravens|injury|2026-12-31",
-      "firedAt": "2026-12-31T14:40:58.641Z",
+      "id": "dak-prescott|remarks|2026-12-31",
+      "firedAt": "2026-12-31T14:50:53.497Z",
       "update": false,
       "entity": {
-        "name": "Baltimore Ravens",
-        "kind": "team",
+        "name": "Dak Prescott",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "BAL",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Bengals RG Dalton Risner hospitalized after emergency surgery for knee infection",
+      "event": "remarks",
+      "headline": "Dak Prescott gives revealing response about Cowboys future as ‘changes’ loom - New York Post",
       "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T14:15:00.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-31T14:34:00.000Z",
+      "score": 25,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Experts release Bengals vs. Ravens prediction ahead of Thursday Night Football on New Year’s Eve - Syracuse.com",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNM2lGWkNLWWNnaUthQzJ2ZWZxOFk0aTdycFdETlJRaDE2alBJaDE3ZThNbFV4Mk1uaXBaS3RlMV9Zb1A0SDdIbGhaZ3NuZDJRNzMyZ2pXdzJhV2k5NnlfZ1pESmRja08wbjY3TXBWWGtiZkRTU2pSZlpNMWdERnlwNnk0eG53WnFKUmlXX09XOXZKbVAyTHZ4QkRnYTFkNEFDc3lIN0pIY3dwVV9TLXV6a3VNSWprQmUzMm9FaElVUGtPQjgyOUpPODFsb29pZmJZYlVicDYyZw?oc=5",
-          "at": "2026-12-31T14:15:00.000Z"
+          "title": "Dak Prescott gives revealing response about Cowboys future as ‘changes’ loom - New York Post",
+          "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZ2N2dlRiNGFsblJTWEo5bjVnaHR3V2ZaakpKNmlKSXpCTE1IQWpGbF9iMUxGUWJBd2hEV2Q0QlBjbHltc0duOUFkNnlFUXBiNl83OUl2WExUTWJIc0FKSzllUHl6WXJZb2NfN3d3MXpYSjlrNVNVcldNUUhGTEgzVjBObUpVY1diYmdLYXhqX3hVWTZoUU5JeVVISnE?oc=5",
+          "at": "2026-12-31T14:34:00.000Z"
         },
         {
-          "family": "espn",
-          "title": "Bengals RG Dalton Risner hospitalized after emergency surgery for knee infection",
-          "url": "https://www.espn.com/nfl/story/_/id/50929118/bengals-rg-dalton-risner-hospitalized-knee-infection",
-          "at": "2026-12-31T14:32:11.000Z"
+          "family": "google_news",
+          "title": "Dak Prescott gives revealing response about Cowboys future as ‘changes’ loom - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPMzFWSTJjWHAwVEJ3OEswTzk2VWJQNEF6NWJUU1JfOFF5Y2pWNVdWVDBkTkRoU29wRWxzTkZ6ZXh4bFRpNU5zWThHemNnWXVyUVFId3NyZ2ZZYWppaFVtTjdJXzhCWmFET0JyOFZtbjh4OWJETkpDWlBKeVJxRk9pbEZpMGQwM1gxME5OYXVOVkc1NzhP?oc=5",
+          "at": "2026-12-31T14:34:04.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Dak Prescott gives revealing response about Cowboys future as ‘changes’ loom",
+          "url": "https://sports.yahoo.com/nfl/articles/dak-prescott-gives-revealing-response-143404151.html",
+          "at": "2026-12-31T14:34:04.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Dak Prescott Makes Final Decision On Lifting His No-Trade Clause After Another Failed Season - TotalProSports",
+          "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOa0dITHg1NVNDRTl4dHJId0tJRjNmTXMtVmxoeTlpZk9lb3c3U0JyQ2V1eGoxRzJzOExXS0NGaWVzaVJteXBEQ1BFOVhFU2p0cWJSNldLdlF6aXN0R2trZnoyU1JKU0daNnFqRWdlX01TMEZJMFNZRkphLWNXcUU5WEhueGxjZ2ts?oc=5",
+          "at": "2026-12-31T14:40:51.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Dak Prescott Addresses Trade Rumor As Cowboys Hope To ‘Spoil’ Giants’ Playoff Chances - Dallas Express",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOb2N1U0Joa0QwUWlSUlV1UGhQb1luU0hMYnFTbXlLTS11cENBWWhVWG00d01QdHJYM1VpSUYteVNTMGU2QUhwYjJqRTJFQlh1dVFINlBBcnk3NUhVc0U3VDJQMC01SFVZeHVQaU5MYWVKZHY3SkxvS1dKTXR2Z25IMHNKWGh1MDBGaWg0RTFCRFFRYjZueHpaNWpMQW90dElleVNsNk1WTkFleWl1azFMVWMwUGRqUk0?oc=5",
+          "at": "2026-12-31T14:44:06.000Z"
         }
       ],
       "searchHints": [
-        "Baltimore Ravens press conference",
-        "Baltimore Ravens injury",
-        "Baltimore Ravens locker room"
+        "Dak Prescott press conference",
+        "Dak Prescott remarks",
+        "Dak Prescott locker room"
       ]
     }
   ]
