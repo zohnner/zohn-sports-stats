@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T21:20:53.466Z",
+  "ranAt": "2026-12-31T21:30:56.314Z",
   "dryRun": false,
-  "itemCount": 638,
+  "itemCount": 608,
   "watching": 65,
   "health": [
     {
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "dak-prescott|fired|2026-12-31",
-      "firedAt": "2026-12-31T21:20:53.466Z",
+      "id": "denver-broncos|injury|2026-12-31",
+      "firedAt": "2026-12-31T21:30:56.314Z",
       "update": false,
       "entity": {
-        "name": "Dak Prescott",
-        "kind": "qb",
+        "name": "Denver Broncos",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DEN",
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Colin Cowherd Dismisses Dak Prescott-Sean McVay Pairing - Dallas Hoops Journal",
+      "event": "injury",
+      "headline": "Broncos injury report: Jonathon Cooper status update ahead of 'SNF' - Broncos Wire",
       "sourceFamilies": [
         "google_news",
         "shows"
@@ -194,35 +194,35 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T21:00:33.000Z",
-      "score": 28,
+      "firstSeenAt": "2026-12-31T21:07:00.000Z",
+      "score": 23,
       "showUploads": [
         {
-          "show": "The Rich Eisen Show",
-          "title": "Should the Jets Trade a 1st-Rounder for Cowboys QB Dak Prescott? | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=Nyr9gxpH768",
+          "show": "The Herd with Colin Cowherd",
+          "title": "CFP REACTION: Utah CRUSHES Miami, Arch Manning DRAFT STOCK + Joel Klatt DEBATE | HERD CFB",
+          "url": "https://www.youtube.com/watch?v=kzaHawcZR9g",
           "fullShow": false,
-          "namesEntity": true
+          "namesEntity": false
         }
       ],
       "sources": [
         {
-          "family": "shows",
-          "title": "Should the Jets Trade a 1st-Rounder for Cowboys QB Dak Prescott? | The Rich Eisen Show",
-          "url": "https://www.youtube.com/watch?v=Nyr9gxpH768",
-          "at": "2026-12-31T21:00:33.000Z"
+          "family": "google_news",
+          "title": "Broncos injury report: Jonathon Cooper status update ahead of 'SNF' - Broncos Wire",
+          "url": "https://news.google.com/rss/articles/CBMizgFBVV95cUxPcVJjWXBoM1dXZVJCNGdzTEs0YVd0SjFpMV9TYUxlTDVLdTQ1djJXUHJEVXVRd3E4OC14S1NnT1dMQ2JJeXlxOF9kV2hFMFB4RzdfTjQ3clc4WThNVWh3N3l0ZlhPcWFkbVFzUTBqRTZqdXJIT0xUcGxsRGNqQTJuNjd5WE9LNWF1NHJCZWRfMEtiWTQzWjVmc3h4c1daT051WlhGZ295cHlPb1BDY2ZBYUEzcDkydTJVZE9sQm5RN2lxejd1ZmlkaVhFN0d5QQ?oc=5",
+          "at": "2026-12-31T21:07:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Colin Cowherd Dismisses Dak Prescott-Sean McVay Pairing - Dallas Hoops Journal",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNRWx3eXp2Zi1SR1Q3WFBobWhPZmVqbjFmSUZkbHoxUW9qY0E0dEZpWUloOGJCa0UycUw1elNOVWdja1BuMFJKS2hmSklnQ0VMVEZMemVydENzazljd2F2cjhRZTduZndLbW5TdE4yWFNBbDliWWt4VTREdjRJelFxZ0lLblk?oc=5",
-          "at": "2026-12-31T21:09:53.000Z"
+          "family": "shows",
+          "title": "CFP REACTION: Utah CRUSHES Miami, Arch Manning DRAFT STOCK + Joel Klatt DEBATE | HERD CFB",
+          "url": "https://www.youtube.com/watch?v=kzaHawcZR9g",
+          "at": "2026-12-31T21:16:21.000Z"
         }
       ],
       "searchHints": [
-        "Dak Prescott press conference",
-        "Dak Prescott fired",
-        "Dak Prescott locker room"
+        "Denver Broncos press conference",
+        "Denver Broncos injury",
+        "Denver Broncos locker room"
       ]
     }
   ]
