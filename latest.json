@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T12:31:15.956Z",
+  "ranAt": "2026-12-31T13:50:58.600Z",
   "dryRun": false,
-  "itemCount": 563,
+  "itemCount": 625,
   "watching": 65,
   "health": [
     {
@@ -25,8 +25,8 @@
     {
       "id": "google-news-4",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-5",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -175,69 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "daniel-jones|injury|2026-12-31",
-      "firedAt": "2026-12-31T12:31:15.956Z",
-      "update": false,
-      "entity": {
-        "name": "Daniel Jones",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Report: Giants explored reunion with Daniel Jones after J.J. McCarthy injury - Giants Wire",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 5,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T12:06:21.000Z",
-      "score": 25,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Giants Explored Reunion With Former Starting QB Daniel Jones: Report - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPd09KRHRXZ0Z5MmJVZVJia25raTNxYzVYSkJDVlVDMEo5VmFzOWFha05nZjl4MGVZZjlObkZPWE5EQjdEVHNZT2JqN2Nua1ZZdXNmYjZsTWU4NmIyMHFILWV0Qk9Xbl90TUtFOTMzbEJqQ0xLQUh2bW9GOHo4TkttNG9CRHVoSHlJRHhLR2RBSWppOElTaDFyRmxR?oc=5",
-          "at": "2026-12-31T12:06:21.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Report: Giants explored reunion with Daniel Jones after J.J. McCarthy injury - Giants Wire",
-          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQNWlEMzhnMk5WVnpCQXlvWkFuRFp2YUM5alpsVUR5T2YtTXVhU2lGTUNSV2oySVR2bF9FV1VBU0l6RlhGZU9FMHMzUUczSlhBQmNzUU83YlhGMU1UTUNtSTZObHI4MFRiRVBacUFPc1JMVDZZbzBCN0l5Wm5RMDJQSGE1R093U3JaQnRtaXBBREczbDJWdVZISURpQ2laQUNocHp5ekNGMGdsNThUNmNKd3F6NDBvMUY0SVY4czdwVGUtUkF5aGtfcmlnU0k5OC1ySzM0anJLbkI?oc=5",
-          "at": "2026-12-31T12:07:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Giants sought Daniel Jones reunion after J.J. McCarthy injury - New York Post",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNRldJRFJJUmliZ0FtUUt1LTFtSVRqTER1R3lrdE1QaTd4Y1lDVXByY1ZISXJaeDJNVkdldE9ZXzVfb3R1aVRVc0VKd3IzLVE5V3QybXJuWjhXZm1KUkxRVFpXZURYSzJTb3lXZVVmUk5wNGUtU2s5d1M1VjU4QnBEWTNEWkVHY3ZSTGhkNVQtUjZjOFNNUFFJUzBFa0dTUTQ?oc=5",
-          "at": "2026-12-31T12:16:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Giants sought Daniel Jones reunion after J.J. McCarthy injury",
-          "url": "https://sports.yahoo.com/nfl/articles/giants-sought-daniel-jones-reunion-121652590.html",
-          "at": "2026-12-31T12:16:52.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "New NFL Rumors on Daniel Jones, Giants' Pursuit of Reunion After J.J. McCarthy Injury - Bleacher Report",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQN0ljaWtBclc4czIweERsZEJFSFpuTFhocUdsOVhxa2JaR01UeFpzLWdBM1NjMDRhNjJ1NlRLZTlkM082VVlRU0wzNzlIVGpLNzcwZzBEWTI3VUFBcl9lYW8tbXd6Z3V5bG1jamtoLWJJT1liREwwa0ZUMVRYTExsQXJXMWRZVm5waGRRdkdJaHczLTdVYVR0c1lSUG8xVURlTEpUWU9FczVxUC1fMGJtdGtTYWdFMkM0UWRHRA?oc=5",
-          "at": "2026-12-31T12:30:17.000Z"
-        }
-      ],
-      "searchHints": [
-        "Daniel Jones press conference",
-        "Daniel Jones injury",
-        "Daniel Jones locker room"
-      ]
-    },
-    {
-      "id": "baltimore-ravens|trade|2026-12-31",
-      "firedAt": "2026-12-31T12:31:15.956Z",
+      "id": "baltimore-ravens|benched|2026-12-31",
+      "firedAt": "2026-12-31T13:50:58.600Z",
       "update": false,
       "entity": {
         "name": "Baltimore Ravens",
@@ -246,79 +185,36 @@
         "team": "BAL",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Blockbuster Trade Pitch Nets Ravens Dak Prescott, George Pickens for Lamar Jackson - Heavy.com",
+      "event": "benched",
+      "headline": "Browns Week 17 playoff, Rams NFL draft rooting guide: Not so simple this week",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T12:05:04.000Z",
-      "score": 25,
+      "firstSeenAt": "2026-12-31T13:40:54.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Blockbuster Trade Pitch Nets Ravens Dak Prescott, George Pickens for Lamar Jackson - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOclF1Y0d6ZmhOOHNpRTZhSVQtMTZrdldHNTMxd2lmVUNZN205Y1Z5MzdzN284M042dnRoQTBmUXhFU0NrLXhweTBhN0FQWjFUTHdWU2NyNFRKMTlUQjZFNlhhRW56WGUyOFR2WWZUNHJrQTN4aENTdGowUUk3cHhFc0pyQ2pCRXpyTE5zTXdkTk1iNFVKRGM2bEcwUk5XNy1lQnNOMDhHclhTUQ?oc=5",
-          "at": "2026-12-31T12:05:04.000Z"
+          "family": "yahoo",
+          "title": "Browns Week 17 playoff, Rams NFL draft rooting guide: Not so simple this week",
+          "url": "https://sports.yahoo.com/nfl/articles/browns-week-17-playoff-rams-134054183.html",
+          "at": "2026-12-31T13:40:54.000Z"
         },
         {
-          "family": "trends",
-          "title": "bengals vs ravens",
-          "url": "https://www.espn.com/nfl/story/_/id/50922447/bengals-afc-north-clinch-ravens",
-          "at": "2026-12-31T12:10:00.000Z"
+          "family": "google_news",
+          "title": "Rucker signed to Ravens' roster - Hartwell Sun",
+          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBEZm9qZWZIalZ2ZzI2eWxmZlJhbXU4bEhfX01RazBiOVFHUDF5dzEwdG5Ga3BiLWg1U0Z2YkhWXzR0ZEpZNW9RTWNjTHRBLUoyT0dxaXh1dTVsazk3M1JZZEhSN195STFrWEFUN2ViNFJESUx4TXhxYzQ2QQ?oc=5",
+          "at": "2026-12-31T13:44:59.000Z"
         }
       ],
       "searchHints": [
         "Baltimore Ravens press conference",
-        "Baltimore Ravens trade",
+        "Baltimore Ravens benched",
         "Baltimore Ravens locker room"
-      ]
-    },
-    {
-      "id": "cincinnati-bengals|injury|2026-12-31",
-      "firedAt": "2026-12-31T12:31:15.956Z",
-      "update": false,
-      "entity": {
-        "name": "Cincinnati Bengals",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "CIN",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Alarming Stats Reveal Impact of Bengals’ Latest Injury - Heavy.com",
-      "sourceFamilies": [
-        "google_news",
-        "trends"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T12:10:00.000Z",
-      "score": 25,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "trends",
-          "title": "bengals vs ravens",
-          "url": "https://www.espn.com/nfl/story/_/id/50922447/bengals-afc-north-clinch-ravens",
-          "at": "2026-12-31T12:10:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Alarming Stats Reveal Impact of Bengals’ Latest Injury - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE4wZGxLalpjclFYQkNvWlRnVlJsdmJlOWUtMjdVQ0FobFBNRmJlLVhvMUM1VkRucFVDR2hzaEV6a2hCQU9Tbi1zb2pJX3RIQVhqTUM0VUswbnd4TXktOTBoYW1Zd1JqemJ1TU1kdTFmSEVFb0phSTFrZWRnSWtCd2s?oc=5",
-          "at": "2026-12-31T12:16:53.000Z"
-        }
-      ],
-      "searchHints": [
-        "Cincinnati Bengals press conference",
-        "Cincinnati Bengals injury",
-        "Cincinnati Bengals locker room"
       ]
     }
   ]
