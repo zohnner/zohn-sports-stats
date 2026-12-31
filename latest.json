@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T15:21:16.242Z",
+  "ranAt": "2026-12-31T16:20:54.084Z",
   "dryRun": false,
-  "itemCount": 637,
+  "itemCount": 647,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|injury|2026-12-31",
-      "firedAt": "2026-12-31T15:21:16.242Z",
+      "id": "green-bay-packers|released|2026-12-31",
+      "firedAt": "2026-12-31T16:20:54.084Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
+        "name": "Green Bay Packers",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "GB",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "\"Just bring in Aaron Rodgers,\" \"Not a real organization\": NFL fans lash out at Giants for exploring reunion with ex-Colts quarterback amid injury crisis - Sportskeeda",
+      "event": "released",
+      "headline": "Packers Release Video Surprising Xavier McKinney With Pro Bowl News - roundtable.io",
       "sourceFamilies": [
         "espn",
         "google_news"
@@ -194,33 +194,33 @@
       "sourceCount": 2,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T14:58:35.000Z",
-      "score": 23,
+      "firstSeenAt": "2026-12-31T15:51:44.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "“Just Eat the Contract”: Colin Cowherd Urges Steelers to Move on From Mike McCarthy as Pressure Mounts After Aaron Rodgers’ Departure - College Sports Network",
-          "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQZ1V1Qkx2ODM2cExxb1pCeXQxT25DRGRQUWJlY0twaWlKMUxzOUtiR1VReXVYc2FVU1RseVNnaWxaLW0tSEZjNXk1WUR2ZURHdjRsYUJmUWVWdEcwRFZhZUZxYWVBcjZORjNSTGpxN1F0c2RSaWMxVFFQVXNwRmY5UHZMcEV5czR5WE5jd043cFV3VmRMOWs0QUpFQXVsbS0zRUtVTGNJREpTckdNYXJ4by1jTGNGWGZ5ZVBzT1NsNEl4aFlKcG5ES1A2UENISVNNSFEtOHJzWFBzX0JZekl1ZA?oc=5",
-          "at": "2026-12-31T14:58:35.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Will Aaron Rodgers end up a Giant?! Adam Schefter says…",
-          "url": "https://www.espn.com/video/clip/_/id/50929012/will-aaron-rodgers-end-giant-adam-schefter-says",
-          "at": "2026-12-31T14:58:38.000Z"
+          "title": "Packers Release Video Surprising Xavier McKinney With Pro Bowl News - roundtable.io",
+          "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPMHRXRVpudlpSMFV5ZHl4NDZQSWJDRnFxbjVyRTNxajhCR0xwSXdpaDgxZFJMZXNTV3lJTGFzRWE2RjBiM25vX1VpUW56UGFiUWdtTGFVS0stTzhCZVJnbFExaGJNMXA3Q1Jod3RKOFlKYjFIRHVaQXBTVEpRZWxGRUtsRXVxTG03bl9uM3NuSzFHZEtrdWN4dFY1OHlEXzhMeVFhM0pXTWZvUF9ENGF4U29QNA?oc=5",
+          "at": "2026-12-31T15:51:44.000Z"
         },
         {
           "family": "google_news",
-          "title": "\"Just bring in Aaron Rodgers,\" \"Not a real organization\": NFL fans lash out at Giants for exploring reunion with ex-Colts quarterback amid injury crisis - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPX3VwQ1lkSklEOUdiQ0h5QlV2cy1Xcjd2YXNGUkoxbkRxNDRrdnlFRXhIZkktY3gxZFNJZEdsZFJPNXdjcThBX0x5eVI2RHFLWVNvRVdkZlJ4RTd3eWFnUG5OYjBMVWRDQUdMWFJnMnExUGM1bTZBRDZaa1FGWDdDMGxHcnpkZnJfU0liZTVFRVpxUFJvUG5LQmpVSzVTZUtMT0tEYjR2ZHlTUzFCMVducHROd01lU1A1cjU1U3RVYmhReGlRWHl1R3ZXNTFLdmVBUjlZUkNBRWJWdVk?oc=5",
-          "at": "2026-12-31T15:14:00.000Z"
+          "title": "Jordan Love’s Wife Fires Back at NFL Over Packers QB’s Shocking Pro Bowl Snub - EssentiallySports",
+          "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOemcyTXVqVjhBUGZ5T2NTZUpwTTdxUmxKZ2wyWTMwekxjQ2pVcV91WE53TTBGdHZDUDFGTDFTZWFyc1JfbTNGQUpIUEhnbDlfMXNESzlieWl1ek84VHZXeGwta2hyTzRabW9VMmRLQ3Z3Mk9DdnhlbE9nVmJId3NsdE80QzNrdVIwWFBqNGhpLTBKUDExblplUTFkT1ZpWDNwbEFma3dXOElzcHp0U01zTGw4YkEwVkVPdjlSbVRtTTA0bVZvZzZFWHFZcmVOMms?oc=5",
+          "at": "2026-12-31T15:59:00.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "The BIGGEST threat to the Buffalo Bills is the… 👀",
+          "url": "https://www.espn.com/video/clip/_/id/50929748/the-biggest-threat-buffalo-bills-the",
+          "at": "2026-12-31T16:14:42.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers injury",
-        "Aaron Rodgers locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers released",
+        "Green Bay Packers locker room"
       ]
     }
   ]
