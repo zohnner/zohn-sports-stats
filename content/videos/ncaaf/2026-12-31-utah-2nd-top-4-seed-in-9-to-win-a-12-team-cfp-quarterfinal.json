@@ -1,0 +1,19 @@
+{
+  "story": "ncaaf/2026-12-31-utah-2nd-top-4-seed-in-9-to-win-a-12-team-cfp-quarterfinal",
+  "team": "UTAH",
+  "teamName": "Utah Utes",
+  "caption": "The Utah Utes beat Miami 35-18 in the Fiesta Bowl and are 14-0. Top-4 seeds, who get a first-round bye, had won 1 of 8 quarterfinals in the 12-team College Football Playoff before Utah.",
+  "hashtags": ["#UtahUtes", "#MiamiHurricanes", "#CFBPlayoff"],
+  "beats": [
+    { "type": "hook", "text": "The playoff bye kept losing. Utah *finally* made it pay." },
+    { "type": "stat", "kicker": "No. 1-4 seeds, quarterfinals", "value": "1-7", "label": "before Utah" },
+    { "type": "bars", "title": "Quarterfinal margin, top-4 seeds", "rows": [
+      { "label": "2024 Oregon", "value": -20 },
+      { "label": "2025 Indiana", "value": 35 },
+      { "label": "2025 Texas Tech", "value": -23 },
+      { "label": "2026 Utah", "value": 17, "hi": true }
+    ] },
+    { "type": "text", "text": "Utah trailed Miami 10-7 at halftime, then outscored it *28-8*." },
+    { "type": "stat", "kicker": "Wayshawn Parker", "value": "153", "label": "rushing yards, 2 touchdowns" }
+  ]
+}
