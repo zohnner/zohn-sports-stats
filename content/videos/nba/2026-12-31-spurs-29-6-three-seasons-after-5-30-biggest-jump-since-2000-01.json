@@ -1,0 +1,19 @@
+{
+  "story": "nba/2026-12-31-spurs-29-6-three-seasons-after-5-30-biggest-jump-since-2000-01",
+  "team": "SA",
+  "teamName": "San Antonio Spurs",
+  "caption": "The San Antonio Spurs are 29-6 through 35 games, 3 seasons after starting 5-30. No NBA team since the 2000-01 season has gained more wins at that point that fast.",
+  "hashtags": ["#SanAntonioSpurs", "#VictorWembanyama", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "No NBA team has turned its start around *this fast*." },
+    { "type": "stat", "kicker": "Spurs, 35 games in", "value": "29-6", "label": "after 5-30, 3 seasons ago" },
+    { "type": "bars", "title": "Most wins gained through 35 games", "rows": [
+      { "label": "Spurs, now", "value": 24, "hi": true },
+      { "label": "Thunder", "value": 23 },
+      { "label": "Pistons", "value": 23 },
+      { "label": "Suns", "value": 19 }
+    ] },
+    { "type": "text", "text": "Wembanyama played *31* of the first 35 games both seasons." },
+    { "type": "stat", "kicker": "In those games", "value": "26-5", "label": "after 5-26 as a rookie" }
+  ]
+}
