@@ -1,0 +1,310 @@
+{
+ "facts": [
+  {
+   "key": "bal_ht_losses",
+   "value": 6,
+   "label": "Baltimore losses in games it led at halftime, first 15 games of 2026 (NO, CLE, CIN, CAR, HOU, TB). Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "bal_ht_leads",
+   "value": 10,
+   "label": "Baltimore games led at halftime, first 15 games of 2026. Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "bal_ht_lead_wins",
+   "value": 4,
+   "label": "Baltimore wins in games it led at halftime, 2026 (IND, DAL, TEN, CLE)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "bal_games",
+   "value": 15,
+   "label": "Baltimore games played, 2026 regular season",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "history_start",
+   "value": 2001,
+   "label": "First season with quarter linescores on ESPN NFL scoreboards (1999 and 2000 carry none)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2001&seasontype=2&week=1"
+  },
+  {
+   "key": "team_seasons",
+   "value": 831,
+   "label": "Team-seasons 2001-2026 with at least 15 regular-season games, 2026 Baltimore included. Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2001&seasontype=2&week=1"
+  },
+  {
+   "key": "rank",
+   "value": 2,
+   "label": "Baltimore rank among 831 team-seasons in halftime-lead losses through 15 games (tied with 2003 Atlanta, behind 2017 Indianapolis). Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2001&seasontype=2&week=1"
+  },
+  {
+   "key": "ind_2017",
+   "value": 7,
+   "label": "Indianapolis losses in games it led at halftime, first 15 games of the 2017 season. Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2017&seasontype=2&week=1"
+  },
+  {
+   "key": "atl_2003",
+   "value": 6,
+   "label": "Atlanta losses in games it led at halftime, first 15 games of the 2003 season. Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2003&seasontype=2&week=1"
+  },
+  {
+   "key": "phi_2026",
+   "value": 5,
+   "label": "Philadelphia losses in games it led at halftime, first 15 games of 2026, the next-most this season. Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "avg",
+   "value": 1.6,
+   "label": "Average halftime-lead losses through 15 games across the 831 team-seasons (1.59). Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2001&seasontype=2&week=1"
+  },
+  {
+   "key": "teams_6plus",
+   "value": 3,
+   "label": "Team-seasons since 2001 with 6 or more halftime-lead losses through 15 games (2017 IND, 2003 ATL, 2026 BAL). Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2001&seasontype=2&week=1"
+  },
+  {
+   "key": "lead_win_pct",
+   "value": 77,
+   "label": "Percent of games won by the team leading at halftime, 2001-2025 regular seasons (4597 wins of 5971 halftime leads; 1347 losses, 27 ties). Method: ESPN NFL scoreboards, every regular-season week 2001-2026 (dates=YEAR&seasontype=2&week=1..18), quarter linescores; halftime score = Q1+Q2; each team-season sorted by date, first 15 games",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2001&seasontype=2&week=1"
+  },
+  {
+   "key": "bal_lead_win_pct",
+   "value": 40,
+   "label": "Baltimore percent of halftime leads won, 2026 (4 of 10)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "ht_for",
+   "value": 92,
+   "label": "Baltimore halftime points in its 6 halftime-lead losses (14+10+13+26+13+16)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "ht_against",
+   "value": 48,
+   "label": "Opponent halftime points in Baltimore 6 halftime-lead losses (6+0+0+22+6+14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "sh_for",
+   "value": 36,
+   "label": "Baltimore points after halftime, overtime included, in its 6 halftime-lead losses (3+0+0+7+10+16)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "sh_against",
+   "value": 118,
+   "label": "Opponent points after halftime, overtime included, in Baltimore 6 halftime-lead losses (18+13+35+13+20+19)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "close_losses",
+   "value": 4,
+   "label": "Baltimore halftime-lead losses decided by 3 points or fewer (CLE 3, CAR 2, HOU 3 in overtime, TB 1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "close_margin",
+   "value": 3,
+   "label": "Margin threshold for the close losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "tb_margin",
+   "value": 1,
+   "label": "Baltimore losing margin vs Tampa Bay at home, 32-33, Dec 13",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=14"
+  },
+  {
+   "key": "w7_bal_ht",
+   "value": 13,
+   "label": "Baltimore halftime points vs Cincinnati in Baltimore, Week 7 (Oct 25); also its final score",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=7"
+  },
+  {
+   "key": "w7_cin_ht",
+   "value": 0,
+   "label": "Cincinnati halftime points vs Baltimore, Week 7",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=7"
+  },
+  {
+   "key": "w7_cin_final",
+   "value": 35,
+   "label": "Cincinnati final score vs Baltimore, Week 7, all of it after halftime",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=7"
+  },
+  {
+   "key": "bal_w",
+   "value": 5,
+   "label": "BAL wins",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "bal_l",
+   "value": 9,
+   "label": "BAL losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "bal_t",
+   "value": 1,
+   "label": "BAL ties",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "cin_w",
+   "value": 10,
+   "label": "CIN wins",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "cin_l",
+   "value": 5,
+   "label": "CIN losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_w",
+   "value": 8,
+   "label": "PIT wins",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_l",
+   "value": 6,
+   "label": "PIT losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_t",
+   "value": 1,
+   "label": "PIT ties",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "cle_w",
+   "value": 8,
+   "label": "CLE wins",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "cle_l",
+   "value": 7,
+   "label": "CLE losses",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "cin_w_after",
+   "value": 11,
+   "label": "Cincinnati wins with a win Thursday (10+1); 11-6 at worst (.647) tops Pittsburgh best of 10-6-1 (.618) and Cleveland best of 10-7, so a win clinches the AFC North (derived from standings)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "pit_best_w",
+   "value": 10,
+   "label": "Pittsburgh most possible wins (8 + 2 games left)",
+   "source": "https://site.web.api.espn.com/apis/v2/sports/football/nfl/standings?season=2026&seasontype=2"
+  },
+  {
+   "key": "cin_home_w",
+   "value": 5,
+   "label": "CIN home record before the game, wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "cin_home_l",
+   "value": 1,
+   "label": "CIN home record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "bal_road_w",
+   "value": 3,
+   "label": "BAL road record before the game, wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "bal_road_l",
+   "value": 4,
+   "label": "BAL road record before the game, losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "bal_road_t",
+   "value": 1,
+   "label": "BAL road record before the game, ties",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "bal_totalPointsPerGame",
+   "value": 22.2,
+   "label": "BAL points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "bal_totalPointsPerGameAllowed",
+   "value": 25.7,
+   "label": "BAL points allowed, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "cin_totalPointsPerGame",
+   "value": 27.9,
+   "label": "CIN points per game, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "cin_totalPointsPerGameAllowed",
+   "value": 22.6,
+   "label": "CIN points allowed, season average before the game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "cin_espn_projection",
+   "value": 82.5,
+   "label": "CIN win chance, ESPN Matchup Predictor",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "week",
+   "value": 17,
+   "label": "NFL week of Thursday game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873156"
+  },
+  {
+   "key": "y2017",
+   "value": 2017,
+   "label": "Season of the Indianapolis comparison",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2017&seasontype=2&week=1"
+  },
+  {
+   "key": "y2003",
+   "value": 2003,
+   "label": "Season of the Atlanta comparison",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2003&seasontype=2&week=1"
+  },
+  {
+   "key": "y2026",
+   "value": 2026,
+   "label": "Current season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2026&seasontype=2&week=16"
+  },
+  {
+   "key": "y2025",
+   "value": 2025,
+   "label": "Last season in the halftime-lead win rate (2001-2025)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=2025&seasontype=2&week=18"
+  }
+ ]
+}
