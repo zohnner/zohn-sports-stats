@@ -1,0 +1,31 @@
+{
+  "story": "nfl/2026-12-31-ravens-lost-6-games-they-led-at-halftime-tied-2nd-most-since-2001",
+  "team": "BAL",
+  "teamName": "Baltimore Ravens",
+  "caption": "The Baltimore Ravens have lost 6 games they led at halftime, tied for 2nd-most through 15 games since 2001. They led those 6 by 92-48 at the break. Cincinnati, which turned a 13-0 halftime deficit into a 35-13 win in Week 7, hosts them Thursday night.",
+  "hashtags": ["#BaltimoreRavens", "#CincinnatiBengals", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "Baltimore keeps losing the games it *led* at halftime." },
+    { "type": "stat", "kicker": "Ravens, 15 games", "value": "6", "label": "halftime leads lost" },
+    { "type": "bars", "title": "Halftime leads lost through 15 games", "rows": [
+      { "label": "2017 Colts", "value": 7 },
+      { "label": "2026 Ravens", "value": 6, "hi": true },
+      { "label": "2003 Falcons", "value": 6 },
+      { "label": "Average since 2001", "value": 1.6 }
+    ] },
+    { "type": "text", "text": "In those 6 games, opponents outscored them *118-36* after halftime." },
+    {
+      "type": "matchup",
+      "event": "401873156",
+      "away": "BAL",
+      "home": "CIN",
+      "kicker": "Thursday night in Cincinnati",
+      "records": { "away": "5-9-1", "home": "10-5" },
+      "splits": { "away": "3-4-1", "home": "5-1" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "22.2", "home": "27.9" },
+        { "stat": "totalPointsPerGameAllowed", "away": "25.7", "home": "22.6" }
+      ]
+    }
+  ]
+}
