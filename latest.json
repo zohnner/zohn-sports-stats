@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-31T04:50:59.380Z",
+  "ranAt": "2026-12-31T05:00:57.800Z",
   "dryRun": false,
-  "itemCount": 499,
+  "itemCount": 515,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -37,8 +37,8 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-7",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -157,8 +157,8 @@
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
@@ -169,52 +169,107 @@
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "giannis-antetokounmpo|signed|2026-12-30",
-      "firedAt": "2026-12-31T04:50:59.380Z",
+      "id": "anthony-davis|trade|2026-12-31",
+      "firedAt": "2026-12-31T05:00:57.800Z",
       "update": false,
       "entity": {
-        "name": "Giannis Antetokounmpo",
+        "name": "Anthony Davis",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "signed",
-      "headline": "Giannis Antetokounmpo’s Heat Extension Would Replace Key Option - Yardbarker",
+      "event": "trade",
+      "headline": "Warriors Trade Draymond Green for Anthony Davis in Major Deal - www.suaralandak.co.id",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T04:22:15.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-31T04:32:17.000Z",
+      "score": 24,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Giannis Antetokounmpo’s Heat Extension Would Replace Key Option - Yardbarker",
-          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQ3lIZ1lUcmdzQl9GQWRvUlRERUNyeFdPRlQtUU93all0NmJxRGtNU2FxMThmb3NxLS13S2lKaHVfT2s3cmNVN01PRi1qcWhPUTVBVVBXTzZFM3d4QjhCaDdMdm5yZVNIT0hTVk1JQ2lpY3hKLWVjd25SUG5RbU94TXVBUFdVdUFWX0dTUmRscXRHXzJtVVZTdHVFSnV1cTBPV0g2a010SWtYZkwta0Ixam05U2hHbHJtdXZVZg?oc=5",
-          "at": "2026-12-31T04:22:15.000Z"
+          "title": "Warriors Trade Draymond Green for Anthony Davis in Major Deal - www.suaralandak.co.id",
+          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1PUms1bng4VFFtMmhlaGxMR2c1VzZwOURNMXZudzZtY1JzWUlyTUgydjlPM3Q3bHJ6S01XTWd6Nkd5dlhBdVc5SHlpX0dxbzl1WVpFcUpwc0J2Z3pyT29JNkFyVUxEdlUzdW0zMVNPa3BsVzJZQ2c?oc=5",
+          "at": "2026-12-31T04:32:17.000Z"
         },
         {
-          "family": "trends",
-          "title": "devin booker",
-          "url": "https://www.nba.com/news/victor-wembanyama-giannis-antetokounmpo-first-fan-returns-nba-all-star-voting-2027",
-          "at": "2026-12-31T04:30:00.000Z"
+          "family": "google_news",
+          "title": "Alex Sarr joins Victor Wembanyama, Kevin Durant in exclusive club after Wizards trade Anthony Davis - DAZN",
+          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPaXh5ODU1Z0VCT05FX0Uyc3BzUXk4VW9zZ0l4ek42VktmNzF5U3ZlLXQ0YkxGZEZkQUNISjJlR29LWmc3OHZnSWhEb0o3Ukc1b0pYVE8yREp0eEZPRnhUZXZPcC1PMUVQbnI2YUJCYVd4STFoZVQwVmNXNDlpOWkxZDdlMEN0M3NMNDdaeTZWakF0dWhzMjlBVVFzcnl6NGJzWVZaSjlvTEdtaWt3ejBXRVZoNHlQd2NMeDNBN2sxWDN4S095V0pTMlM4bzQyTFJsRXp1dk9kcEdBMEt1ZGN6VV94aw?oc=5",
+          "at": "2026-12-31T04:45:36.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Anthony Davis turns heads with appearance at Chase Center for Warriors-Rockets after trade - HITC",
+          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNmNMMC1MRTZxelVkXzdGenVLczBnRER0eDJUQ3ZSWGNhQmFocGNHcmpOandzWFVrX2hVbmJzWUFzUEdObmVzRUx2N2tfTEFxZFJGTTUzNHRpZjVBN1psRERCZllEUUNPMFJKdl9tQ1hia0RuNEdnaWJzYUJLeDZRb3JOMGRKN05xNWRON25uMXVVSHlpWXRBXzhrSWR0V0I4RUw1dUxrYURGb3NSd2gyWWRR?oc=5",
+          "at": "2026-12-31T04:52:00.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Warriors expect Anthony Davis to practice Friday, make debut Saturday vs. Nets",
+          "url": "https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets",
+          "at": "2026-12-31T04:57:00.000Z"
         }
       ],
       "searchHints": [
-        "Giannis Antetokounmpo press conference",
-        "Giannis Antetokounmpo signed",
-        "Giannis Antetokounmpo locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis trade",
+        "Anthony Davis locker room"
+      ]
+    },
+    {
+      "id": "stephen-curry|injury|2026-12-31",
+      "firedAt": "2026-12-31T05:00:57.800Z",
+      "update": false,
+      "entity": {
+        "name": "Stephen Curry",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Warriors expect Anthony Davis to practice Friday, make debut Saturday vs. Nets",
+      "sourceFamilies": [
+        "espn",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-31T04:50:17.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Stephen Curry Didn't See Draymond Green's Warriors Exit Coming Before Trade Decision - NDTV Sports",
+          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMm5vTzhfNlZMLXA1S1huRHJKUHpCYVpRT3htanMyb05xblFlWXhrUy1FeWNFbk00aldhS3c2N3NwRTVrU1hpSmpKU2FfSFF2LXRQYVdYcDZxQ1ZPY3hnSlZCYUdvWG5ZZDhZeUZMUURUVmdpWlhncS03LVdCa21tNUdMcUVXNXo0SURaUm1OWVNmaUJSajBqazBnTlhqZklzMFJIVnlWQm9NV2RsU3BSME1HYklwVmloWDdWR0lyWQ?oc=5",
+          "at": "2026-12-31T04:50:17.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Warriors expect Anthony Davis to practice Friday, make debut Saturday vs. Nets",
+          "url": "https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets",
+          "at": "2026-12-31T04:57:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
