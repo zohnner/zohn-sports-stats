@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T03:40:55.062Z",
+  "ranAt": "2026-12-31T04:50:59.380Z",
   "dryRun": false,
-  "itemCount": 579,
+  "itemCount": 499,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -37,14 +37,14 @@
     {
       "id": "google-news-6",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -175,89 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "joe-burrow|benched|2026-12-30",
-      "firedAt": "2026-12-31T03:40:55.062Z",
+      "id": "giannis-antetokounmpo|signed|2026-12-30",
+      "firedAt": "2026-12-31T04:50:59.380Z",
       "update": false,
       "entity": {
-        "name": "Joe Burrow",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Giannis Antetokounmpo",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "benched",
-      "headline": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
+      "event": "signed",
+      "headline": "Giannis Antetokounmpo’s Heat Extension Would Replace Key Option - Yardbarker",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T03:20:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2026-12-31T04:22:15.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYU91ODBSTGJjTDZaUW9jM05sc0F4MTUwLTZqX2xvUTZ6dE5fUUJPUGsyMzIwOG1hdktOZVZCSC1UUFZtUGR5b05YLU8xMEVYWnVmVVQ3bDlTV25ldmgyNFRwWmZrZDItaEI1Y1dnSXhXQlhZSFZ1OWhySXByd2VXSlFXNG1EeUVXYUlWVVRLcWViZGNBYmlsSmtaV2FlS2xwdWZqN3F5bjdiUk5vZ3ZzZXI3SG1HWnBtRTkwd3k3VzlqZ2VKaHlEakxaLTJIODViRGdVTThiMkVaMTBSU0hTbXI5X0VSeDVwRGpqcFhjMXAwdV9mWkVKUHdn?oc=5",
-          "at": "2026-12-31T03:20:00.000Z"
+          "title": "Giannis Antetokounmpo’s Heat Extension Would Replace Key Option - Yardbarker",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxPQ3lIZ1lUcmdzQl9GQWRvUlRERUNyeFdPRlQtUU93all0NmJxRGtNU2FxMThmb3NxLS13S2lKaHVfT2s3cmNVN01PRi1qcWhPUTVBVVBXTzZFM3d4QjhCaDdMdm5yZVNIT0hTVk1JQ2lpY3hKLWVjd25SUG5RbU94TXVBUFdVdUFWX0dTUmRscXRHXzJtVVZTdHVFSnV1cTBPV0g2a010SWtYZkwta0Ixam05U2hHbHJtdXZVZg?oc=5",
+          "at": "2026-12-31T04:22:15.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/nfl-pro-bowl-rosters-revealed-caleb-williams-jared-goff-make-nfc-cut-joe-burrow-named-starter-in-afc-032047299.html",
-          "at": "2026-12-31T03:20:47.000Z"
+          "family": "trends",
+          "title": "devin booker",
+          "url": "https://www.nba.com/news/victor-wembanyama-giannis-antetokounmpo-first-fan-returns-nba-all-star-voting-2027",
+          "at": "2026-12-31T04:30:00.000Z"
         }
       ],
       "searchHints": [
-        "Joe Burrow press conference",
-        "Joe Burrow benched",
-        "Joe Burrow locker room"
-      ]
-    },
-    {
-      "id": "caleb-williams|benched|2026-12-30",
-      "firedAt": "2026-12-31T03:40:55.062Z",
-      "update": false,
-      "entity": {
-        "name": "Caleb Williams",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
-      },
-      "event": "benched",
-      "headline": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 2,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T03:20:00.000Z",
-      "score": 22,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYU91ODBSTGJjTDZaUW9jM05sc0F4MTUwLTZqX2xvUTZ6dE5fUUJPUGsyMzIwOG1hdktOZVZCSC1UUFZtUGR5b05YLU8xMEVYWnVmVVQ3bDlTV25ldmgyNFRwWmZrZDItaEI1Y1dnSXhXQlhZSFZ1OWhySXByd2VXSlFXNG1EeUVXYUlWVVRLcWViZGNBYmlsSmtaV2FlS2xwdWZqN3F5bjdiUk5vZ3ZzZXI3SG1HWnBtRTkwd3k3VzlqZ2VKaHlEakxaLTJIODViRGdVTThiMkVaMTBSU0hTbXI5X0VSeDVwRGpqcFhjMXAwdV9mWkVKUHdn?oc=5",
-          "at": "2026-12-31T03:20:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC",
-          "url": "https://sports.yahoo.com/nfl/breaking-news/article/nfl-pro-bowl-rosters-revealed-caleb-williams-jared-goff-make-nfc-cut-joe-burrow-named-starter-in-afc-032047299.html",
-          "at": "2026-12-31T03:20:47.000Z"
-        }
-      ],
-      "searchHints": [
-        "Caleb Williams press conference",
-        "Caleb Williams benched",
-        "Caleb Williams locker room"
+        "Giannis Antetokounmpo press conference",
+        "Giannis Antetokounmpo signed",
+        "Giannis Antetokounmpo locker room"
       ]
     }
   ]
