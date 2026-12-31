@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-31T05:00:57.800Z",
+  "ranAt": "2026-12-31T12:01:02.016Z",
   "dryRun": false,
-  "itemCount": 515,
+  "itemCount": 571,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -151,8 +151,8 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
@@ -163,8 +163,8 @@
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-dan-patrick-show",
@@ -175,101 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2026-12-31",
-      "firedAt": "2026-12-31T05:00:57.800Z",
+      "id": "dak-prescott|released|2026-12-31",
+      "firedAt": "2026-12-31T12:01:02.016Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Dak Prescott",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Warriors Trade Draymond Green for Anthony Davis in Major Deal - www.suaralandak.co.id",
+      "event": "released",
+      "headline": "Dak Prescott won't waive no-trade clause in offseason",
       "sourceFamilies": [
-        "espn",
-        "google_news"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 4,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T04:32:17.000Z",
-      "score": 24,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Warriors Trade Draymond Green for Anthony Davis in Major Deal - www.suaralandak.co.id",
-          "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1PUms1bng4VFFtMmhlaGxMR2c1VzZwOURNMXZudzZtY1JzWUlyTUgydjlPM3Q3bHJ6S01XTWd6Nkd5dlhBdVc5SHlpX0dxbzl1WVpFcUpwc0J2Z3pyT29JNkFyVUxEdlUzdW0zMVNPa3BsVzJZQ2c?oc=5",
-          "at": "2026-12-31T04:32:17.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Alex Sarr joins Victor Wembanyama, Kevin Durant in exclusive club after Wizards trade Anthony Davis - DAZN",
-          "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxPaXh5ODU1Z0VCT05FX0Uyc3BzUXk4VW9zZ0l4ek42VktmNzF5U3ZlLXQ0YkxGZEZkQUNISjJlR29LWmc3OHZnSWhEb0o3Ukc1b0pYVE8yREp0eEZPRnhUZXZPcC1PMUVQbnI2YUJCYVd4STFoZVQwVmNXNDlpOWkxZDdlMEN0M3NMNDdaeTZWakF0dWhzMjlBVVFzcnl6NGJzWVZaSjlvTEdtaWt3ejBXRVZoNHlQd2NMeDNBN2sxWDN4S095V0pTMlM4bzQyTFJsRXp1dk9kcEdBMEt1ZGN6VV94aw?oc=5",
-          "at": "2026-12-31T04:45:36.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Anthony Davis turns heads with appearance at Chase Center for Warriors-Rockets after trade - HITC",
-          "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQNmNMMC1MRTZxelVkXzdGenVLczBnRER0eDJUQ3ZSWGNhQmFocGNHcmpOandzWFVrX2hVbmJzWUFzUEdObmVzRUx2N2tfTEFxZFJGTTUzNHRpZjVBN1psRERCZllEUUNPMFJKdl9tQ1hia0RuNEdnaWJzYUJLeDZRb3JOMGRKN05xNWRON25uMXVVSHlpWXRBXzhrSWR0V0I4RUw1dUxrYURGb3NSd2gyWWRR?oc=5",
-          "at": "2026-12-31T04:52:00.000Z"
-        },
-        {
-          "family": "espn",
-          "title": "Warriors expect Anthony Davis to practice Friday, make debut Saturday vs. Nets",
-          "url": "https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets",
-          "at": "2026-12-31T04:57:00.000Z"
-        }
-      ],
-      "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
-      ]
-    },
-    {
-      "id": "stephen-curry|injury|2026-12-31",
-      "firedAt": "2026-12-31T05:00:57.800Z",
-      "update": false,
-      "entity": {
-        "name": "Stephen Curry",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Warriors expect Anthony Davis to practice Friday, make debut Saturday vs. Nets",
-      "sourceFamilies": [
-        "espn",
-        "google_news"
+        "google_news",
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T04:50:17.000Z",
+      "firstSeenAt": "2026-12-31T11:41:16.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Stephen Curry Didn't See Draymond Green's Warriors Exit Coming Before Trade Decision - NDTV Sports",
-          "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNMm5vTzhfNlZMLXA1S1huRHJKUHpCYVpRT3htanMyb05xblFlWXhrUy1FeWNFbk00aldhS3c2N3NwRTVrU1hpSmpKU2FfSFF2LXRQYVdYcDZxQ1ZPY3hnSlZCYUdvWG5ZZDhZeUZMUURUVmdpWlhncS03LVdCa21tNUdMcUVXNXo0SURaUm1OWVNmaUJSajBqazBnTlhqZklzMFJIVnlWQm9NV2RsU3BSME1HYklwVmloWDdWR0lyWQ?oc=5",
-          "at": "2026-12-31T04:50:17.000Z"
+          "family": "yahoo",
+          "title": "Dak Prescott won't waive no-trade clause in offseason",
+          "url": "https://sports.yahoo.com/nfl/articles/dak-prescott-wont-waive-no-114116337.html",
+          "at": "2026-12-31T11:41:16.000Z"
         },
         {
-          "family": "espn",
-          "title": "Warriors expect Anthony Davis to practice Friday, make debut Saturday vs. Nets",
-          "url": "https://www.espn.com/nba/story/_/id/50927071/warriors-expect-anthony-davis-make-debut-saturday-vs-nets",
-          "at": "2026-12-31T04:57:00.000Z"
+          "family": "google_news",
+          "title": "Dak Prescott won’t waive no-trade clause in offseason - NBC Sports",
+          "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOOXVwb2Z5UzI3dEY5cXNUTVVkY2VuekRkbktZMkhPQkhqUFlPelRKc1A0OG5MUlBKWmFrOVV5RGx2M3JKeXV1c1F1ejZ0TERqbGhTUWtfSFNDTzFMVnNEd1RVTTVRMXRKb3FvbTFFTVRqWDhEanpaQUlQdzdQbG9hbnRJMmg4MHlOeTB3Z0piNldybmxvVTNBT2FjS3NZUW9paDBzd3JTMll6NTFfUDJpUDBXMzc?oc=5",
+          "at": "2026-12-31T11:43:04.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry injury",
-        "Stephen Curry locker room"
+        "Dak Prescott press conference",
+        "Dak Prescott released",
+        "Dak Prescott locker room"
       ]
     }
   ]
