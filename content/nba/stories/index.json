@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-31-spurs-29-6-three-seasons-after-5-30-biggest-jump-since-2000-01",
+      "title": "The Spurs are 29-6, 3 seasons after a 5-30 start, the biggest jump since 2000-01",
+      "dek": "Victor Wembanyama played 31 of the first 35 games both times; San Antonio went 5-26 in those games as a rookie team and is 26-5 in them now.",
+      "date": "2026-12-31",
+      "season": 2027,
+      "series": "First Since",
+      "teams": [
+        "SA",
+        "MEM"
+      ],
+      "players": [
+        "5104157"
+      ],
+      "hero_stat": "+24 wins through 35 games over 3 seasons, the most by any NBA team since the 2000-01 season",
+      "url": "/nba/stories/2026-12-31-spurs-29-6-three-seasons-after-5-30-biggest-jump-since-2000-01",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-30-lebron-james-triple-double-at-41-years-364-days-nba-age-record",
       "title": "LeBron James had a triple-double at 41 years, 364 days, an NBA age record",
       "dek": "He needed 23 minutes, his fewest in any of his 25 games this season, for 16 points, 10 rebounds and 11 assists in a 128-85 win at Sacramento.",

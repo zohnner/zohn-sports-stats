@@ -1,0 +1,190 @@
+{
+ "facts": [
+  {
+   "key": "w27",
+   "value": 29,
+   "label": "San Antonio wins through 35 games, 2026-27 (29-6), NBA Cup final excluded (it does not count in the standings)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "l27",
+   "value": 6,
+   "label": "San Antonio losses through 35 games, 2026-27 (29-6)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "g",
+   "value": 35,
+   "label": "games played by San Antonio, 2026-27, through 2026-12-29 (the checkpoint used for every team-season)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "w24",
+   "value": 5,
+   "label": "San Antonio wins through 35 games, 2023-24 (5-30); also Spurs wins with Wembanyama through 35 games, 2023-24 (5-26), and losses with him through 35 games, 2026-27 (26-5)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2024"
+  },
+  {
+   "key": "l24",
+   "value": 30,
+   "label": "San Antonio losses through 35 games, 2023-24 (5-30)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2024"
+  },
+  {
+   "key": "seasons",
+   "value": 3,
+   "label": "seasons between 2023-24 and 2026-27; also the window used for every gain (a team's wins through 35 games against any of its previous 3 seasons); also Spurs wins without Wembanyama through 35 games, 2026-27 (3-1)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "gain",
+   "value": 24,
+   "label": "derived: Spurs wins through 35 games 2026-27 (29) minus 2023-24 (5), the largest gain within 3 seasons by any NBA team, every team-season from 2000-01 through 2026-27 compared (team schedules from ESPN, seasontype=2, NBA Cup finals excluded)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "y0",
+   "value": 2000,
+   "label": "2000-01 season, the first season in the comparison (ESPN schedules before it carry duplicate and stray games, so they are left out)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/1/schedule?seasontype=2&season=2001"
+  },
+  {
+   "key": "okc",
+   "value": 23,
+   "label": "derived: Oklahoma City wins through 35 games, 2011-12 (28-7) minus 2008-09 (5-30), tied for the next-largest gain; also Detroit 2025-26 (26-9) minus 2023-24 (3-32)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2012"
+  },
+  {
+   "key": "okcw",
+   "value": 28,
+   "label": "Oklahoma City wins through 35 games, 2011-12 (28-7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2012"
+  },
+  {
+   "key": "detw",
+   "value": 26,
+   "label": "Detroit wins through 35 games, 2025-26 (26-9); also Spurs wins with Wembanyama through 35 games, 2026-27 (26-5), and losses with him, 2023-24 (5-26)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/det/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "detw24",
+   "value": 3,
+   "label": "Detroit wins through 35 games, 2023-24 (3-32)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/det/schedule?seasontype=2&season=2024"
+  },
+  {
+   "key": "nxt",
+   "value": 19,
+   "label": "derived: the next gains after 23: Phoenix 2004-05 (31 vs 12 in 2003-04), Philadelphia 2018-19 (22 vs 3 in 2015-16), Golden State 2021-22 (28 vs 9 in 2019-20)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/phx/schedule?seasontype=2&season=2005"
+  },
+  {
+   "key": "wg",
+   "value": 31,
+   "label": "Wembanyama games played among San Antonio's first 35, in both 2023-24 and 2026-27 (NBA Cup final excluded)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+  },
+  {
+   "key": "wg24",
+   "value": 31,
+   "label": "Wembanyama games played among San Antonio's first 35, 2023-24",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2024"
+  },
+  {
+   "key": "wout24",
+   "value": 4,
+   "label": "San Antonio losses without Wembanyama through 35 games, 2023-24 (0-4)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2024"
+  },
+  {
+   "key": "wout24w",
+   "value": 0,
+   "label": "San Antonio wins without Wembanyama through 35 games, 2023-24 (0-4)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2024"
+  },
+  {
+   "key": "wout27l",
+   "value": 1,
+   "label": "San Antonio losses without Wembanyama through 35 games, 2026-27 (3-1)",
+   "source": "https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/athletes/5104157/gamelog?season=2027"
+  },
+  {
+   "key": "f24w",
+   "value": 22,
+   "label": "San Antonio final record 2023-24 (22-60), wins",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2024"
+  },
+  {
+   "key": "f24l",
+   "value": 60,
+   "label": "San Antonio final record 2023-24 (22-60), losses",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2024"
+  },
+  {
+   "key": "m27",
+   "value": 374,
+   "label": "derived: San Antonio point differential through 35 games, 2026-27 (sum of score margins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "m24",
+   "value": 398,
+   "label": "derived: San Antonio was outscored by 398 points through 35 games, 2023-24 (sum of score margins)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2024"
+  },
+  {
+   "key": "sa",
+   "value": 123,
+   "label": "San Antonio points at Memphis, 2026-12-29 ET",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910215"
+  },
+  {
+   "key": "mem",
+   "value": 104,
+   "label": "Memphis points vs San Antonio, 2026-12-29 ET",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=401910215"
+  },
+  {
+   "key": "streak",
+   "value": 6,
+   "label": "San Antonio's current win streak through 2026-12-29 (NO, MIL, BKN, NY, ATL, MEM)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "okcl",
+   "value": 7,
+   "label": "Oklahoma City losses through 35 games, 2011-12 (28-7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/okc/schedule?seasontype=2&season=2012"
+  },
+  {
+   "key": "detl",
+   "value": 9,
+   "label": "Detroit losses through 35 games, 2025-26 (26-9)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/det/schedule?seasontype=2&season=2026"
+  },
+  {
+   "key": "detl24",
+   "value": 32,
+   "label": "Detroit losses through 35 games, 2023-24 (3-32)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/det/schedule?seasontype=2&season=2024"
+  },
+  {
+   "key": "left",
+   "value": 47,
+   "label": "derived: San Antonio regular-season games left after 35 of 82",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2027"
+  },
+  {
+   "key": "nseas",
+   "value": 27,
+   "label": "derived: seasons compared, 2000-01 through 2026-27",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/sa/schedule?seasontype=2&season=2001"
+  },
+  {
+   "key": "twosea",
+   "value": 2,
+   "label": "seasons between Detroit's 2023-24 (3-32) and 2025-26 (26-9) starts",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/basketball/nba/teams/det/schedule?seasontype=2&season=2026"
+  }
+ ]
+}
