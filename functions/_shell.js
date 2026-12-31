@@ -40,6 +40,7 @@ const ENTITY = [
     [/^mlb\/player\/(\d+)$/,                m => 'mlb-player-' + m[1]],
     [/^(wnba|nba)\/player\/(\d+)$/,         m => `${m[1]}-player-${m[2]}`],
     [/^nba\/team\/([a-z]{2,4})$/i,          m => 'nba-team-' + m[1].toUpperCase()],
+    [/^(nba|ncaab|wnba)\/game\/(\d+)$/,     m => `${m[1]}-game-${m[2]}`],
 ];
 
 export function failSafeRoute(pathname) {

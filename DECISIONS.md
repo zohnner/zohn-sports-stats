@@ -4874,3 +4874,13 @@ Tests: `tests/gameKit.test.js`.
 **Cost.** If ESPN lifts the block, a proxy answer slower than 200 ms sends a second request. The contract monitor has no sessionStorage, so it keeps the old one-after-the-other order and still reports `proxyBlocked`.
 
 **Measured** (local, Playoff Path with a game kicked off, median of 7): with a 1.1 s refusal, scoreboards arrived 0.67 s after the first request, down from 1.66 s; with 0.45 s (median of 6), 0.55 s, down from 0.91 s.
+
+---
+
+## D-274 — Basketball game pages get path URLs: /nba, /ncaab and /wnba/game/{id} (2026-12-31)
+
+**Why.** `/nba/game/{id}` and `/ncaab/game/{id}` answered 404 (#473), while NFL, NCAAF and MLB games have path URLs. A shared NBA game link went nowhere, and the in-app viewer's canonical stayed on whatever page the visit began on.
+
+**What.** One template, `functions/_bballGame.js`, serves all three leagues through thin `functions/{nba,ncaab,wnba}/game/[id].js` wrappers, on the NFL/NCAAF pattern: per-game title, description, SportsEvent JSON-LD, share card and a crawlable snapshot from ESPN's `/summary`, with `__SS_ROUTE = {sport}-game-{id}`. Any failure serves the fail-safe shell, which `_shell.js` now routes to the same view, so the viewer still opens. `_loadFromHash` gained the matching branch and `_viewPath` maps the views to their paths. `/nba/*`, `/ncaab/*` and `/wnba/*` were already in `_routes.json`.
+
+**Limits.** While ESPN refuses Cloudflare (D-176) every server read is DOWN, so today these pages, like the NFL and NCAAF game pages, serve the fail-safe head ("NBA Game Center — …"), not the matchup. Game URLs are not added to the sitemap: thousands of pages with the same generic head would cost crawl budget before they earn anything. Found while checking: `tools/gen-sitemap.cjs` asks ESPN for `dates=START-END` ranges, which now return no events for any sport (single days work), so the sitemap has never listed a game. A daily game snapshot (D-262 pattern) would give these pages real matchup heads and is the step before listing them.

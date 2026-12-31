@@ -69,7 +69,7 @@ test('a fail-safe game page previews as a game page, not the site tagline', asyn
 
 test('every team and game template sets a per-page share card', () => {
     const files = [
-        'functions/nfl/game/[id].js', 'functions/ncaaf/game/[id].js', 'functions/mlb/game/[pk].js',
+        'functions/nfl/game/[id].js', 'functions/ncaaf/game/[id].js', 'functions/mlb/game/[pk].js', 'functions/_bballGame.js',
         'functions/nfl/team/[abbr]/[[slug]].js', 'functions/mlb/team/[abbr].js',
         'functions/nba/team/[abbr]/[[slug]].js', 'functions/ncaaf/team/[id]/[[slug]].js',
     ];
