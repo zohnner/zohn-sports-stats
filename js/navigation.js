@@ -1237,6 +1237,11 @@ function _loadFromHash() {
             AppState.currentSport = 'ncaaf';
             if (typeof _applySportUI === 'function') _applySportUI('ncaaf');
             navigateTo(_r); return;
+        } else if ((_m = /^(nba|ncaab|wnba)-game-(\d+)$/.exec(_r))) {
+            // Paired with functions/_bballGame.js (/{nba,ncaab,wnba}/game/{id}).
+            AppState.currentSport = _m[1];
+            if (typeof _applySportUI === 'function') _applySportUI(_m[1]);
+            navigateTo(_r); return;
         } else if (/^(mlb|nfl|nhl|ncaaf|ncaab|wnba|nba)-[a-z]+$/.test(_r) || /^(wnba|nba)-player-\d+$/.test(_r) || /^nba-team-[A-Z]{2,4}$/.test(_r)) {
             // nba was missing here and the player pattern had no branch at all, so
             // every /nba/* and /{wnba,nba}/player/* edge page booted to home (D-180).
@@ -2153,6 +2158,7 @@ function _viewPath(view) {
     if ((m = /^mlb-live-(\d+)$/.exec(v))) return `/mlb/game/${m[1]}`;
     if ((m = /^(mlb|wnba|nba)-player-(\d+)$/.exec(v))) return `/${m[1]}/player/${m[2]}`;
     if ((m = /^nba-team-([A-Z]{2,4})$/i.exec(v))) return `/nba/team/${m[1].toLowerCase()}`;
+    if ((m = /^(nba|ncaab|wnba)-game-(\d+)$/.exec(v))) return `/${m[1]}/game/${m[2]}`;
     if (/^nfl-leaders[-~]/.test(v)) return '/nfl/leaders';
     return null;
 }

@@ -36,6 +36,7 @@ test('fail-safe route matches each template\'s own success route', () => {
         '/nfl/game/401873182': 'nfl-game-401873182', '/ncaaf/team/2/auburn': 'ncaaf-team-2',
         '/mlb/game/776543': 'mlb-live-776543', '/nba/player/1966/lebron-james': 'nba-player-1966',
         '/nba/team/ny': 'nba-team-NY', '/nba/team/utah/utah-jazz': 'nba-team-UTAH',
+        '/nba/game/401810207': 'nba-game-401810207', '/ncaab/game/401820001': 'ncaab-game-401820001', '/wnba/game/401736100': 'wnba-game-401736100',
     };
     for (const [p, want] of Object.entries(cases)) assert.equal(failSafeRoute(p), want, p);
 });
