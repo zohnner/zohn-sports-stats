@@ -41,6 +41,7 @@
  */
 const fs = require('fs');
 const path = require('path');
+const { finishedGames } = require('./espn-snapshots.cjs');
 
 const BASE = 'https://sportstrata.cc';
 const now = new Date();
@@ -85,6 +86,19 @@ async function main() {
     const urls = [];
     const seen = new Set();
     const add = (tag) => { if (!seen.has(tag)) { seen.add(tag); urls.push(tag); } };
+
+    // Game pages (D-275): the finished games in the daily snapshots
+    // tools/espn-snapshots.cjs commits (content/espn/games-<sport>.json), the
+    // same rows the game templates render their head from while ESPN refuses
+    // Cloudflare. A game not in the file would serve the generic fail-safe head,
+    // so it isn't listed. (The ESPN dates=START-END range these sections used to
+    // ask for returns no events, so no game had ever been listed.)
+    const gameUrls = (sport) => {
+        try {
+            const file = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'content', 'espn', `games-${sport}.json`), 'utf8'));
+            for (const [id, day] of finishedGames(file)) add(urlTag(`/${sport}/game/${id}`, 'never', '0.4', day));
+        } catch (e) { console.error(`${sport} games:`, e.message); }
+    };
 
     // 1) static / landings / stubs
     add(urlTag('/', 'daily', '1.0'));
@@ -194,27 +208,8 @@ async function main() {
         } catch (e2) { console.error('NCAAF players:', e.message, '/', e2.message); }
     }
 
-    // 5b) NCAAF games — rolling discovery window (D-132), same rationale as 3b's
-    // MLB and 6b's NFL games sections: functions/ncaaf/game/[id].js (D-132) has
-    // no other lasting discovery path once a game rolls off any weekly scores
-    // view. Same dates=YYYYMMDD-YYYYMMDD range against site.api.espn.com NFL/MLB
-    // already use here — this script runs outside Cloudflare (GitHub Actions),
-    // so it isn't subject to the Cloudflare-egress block (D-062) that made the
-    // Pages Functions switch to site.web.api.espn.com; matching the working
-    // NFL/MLB pattern in this file, not the Functions convention. Live-checked
-    // (via the production /api/ncaaf proxy) that a plain dates= range already
-    // returns the full event set (91 events for a real week) — extra groups=/
-    // limit= params were tried and made no measurable difference, so left out
-    // rather than added speculatively.
-    try {
-        const end = now;
-        const start = new Date(now.getTime() - GAME_WINDOW_DAYS * 86400000);
-        const range = `${isoDate(start).replace(/-/g, '')}-${isoDate(end).replace(/-/g, '')}`;
-        const sb = await jget(`https://site.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?dates=${range}`);
-        for (const ev of (sb.events || [])) {
-            if (ev.id) add(urlTag(`/ncaaf/game/${ev.id}`, 'never', '0.4', String(ev.date || '').slice(0, 10)));
-        }
-    } catch (e) { console.error('NCAAF games:', e.message); }
+    // 5b) NCAAF games (D-275): see gameUrls.
+    gameUrls('ncaaf');
 
     // 6) NFL teams
     try {
@@ -226,21 +221,8 @@ async function main() {
         }
     } catch (e) { console.error('NFL teams:', e.message); }
 
-    // 6b) NFL games — rolling discovery window, same rationale as 3b's MLB
-    // games section: functions/nfl/game/[id].js has no other lasting discovery
-    // path once a game rolls off any weekly scores view. ESPN's NFL scoreboard
-    // accepts a date-range `dates=YYYYMMDD-YYYYMMDD` query the same way MLB's
-    // schedule endpoint does; this section fails open (try/catch, logged) like
-    // every other section if that assumption is ever wrong.
-    try {
-        const end = now;
-        const start = new Date(now.getTime() - GAME_WINDOW_DAYS * 86400000);
-        const range = `${isoDate(start).replace(/-/g, '')}-${isoDate(end).replace(/-/g, '')}`;
-        const sb = await jget(`https://site.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=${range}`);
-        for (const ev of (sb.events || [])) {
-            if (ev.id) add(urlTag(`/nfl/game/${ev.id}`, 'never', '0.4', String(ev.date || '').slice(0, 10)));
-        }
-    } catch (e) { console.error('NFL games:', e.message); }
+    // 6b) NFL games (D-275): see gameUrls.
+    gameUrls('nfl');
 
     // 7) NFL players (top fantasy-relevant by Sleeper search_rank)
     try {
@@ -270,6 +252,9 @@ async function main() {
             }
         }
     } catch (e) { console.error('NBA players:', e.message); }
+
+    // 9b) Basketball games (D-274/D-275): see gameUrls.
+    for (const s of ['nba', 'ncaab', 'wnba']) gameUrls(s);
 
     // 10) NBA teams (parity #87) — ESPN's abbreviations, the key
     // functions/nba/team/[abbr]/[[slug]].js serves under.
