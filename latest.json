@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T13:50:58.600Z",
+  "ranAt": "2026-12-31T14:40:58.641Z",
   "dryRun": false,
-  "itemCount": 625,
+  "itemCount": 620,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "baltimore-ravens|benched|2026-12-31",
-      "firedAt": "2026-12-31T13:50:58.600Z",
+      "id": "baltimore-ravens|injury|2026-12-31",
+      "firedAt": "2026-12-31T14:40:58.641Z",
       "update": false,
       "entity": {
         "name": "Baltimore Ravens",
@@ -185,35 +185,35 @@
         "team": "BAL",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Browns Week 17 playoff, Rams NFL draft rooting guide: Not so simple this week",
+      "event": "injury",
+      "headline": "Bengals RG Dalton Risner hospitalized after emergency surgery for knee infection",
       "sourceFamilies": [
-        "google_news",
-        "yahoo"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T13:40:54.000Z",
+      "firstSeenAt": "2026-12-31T14:15:00.000Z",
       "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Browns Week 17 playoff, Rams NFL draft rooting guide: Not so simple this week",
-          "url": "https://sports.yahoo.com/nfl/articles/browns-week-17-playoff-rams-134054183.html",
-          "at": "2026-12-31T13:40:54.000Z"
+          "family": "google_news",
+          "title": "Experts release Bengals vs. Ravens prediction ahead of Thursday Night Football on New Year’s Eve - Syracuse.com",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNM2lGWkNLWWNnaUthQzJ2ZWZxOFk0aTdycFdETlJRaDE2alBJaDE3ZThNbFV4Mk1uaXBaS3RlMV9Zb1A0SDdIbGhaZ3NuZDJRNzMyZ2pXdzJhV2k5NnlfZ1pESmRja08wbjY3TXBWWGtiZkRTU2pSZlpNMWdERnlwNnk0eG53WnFKUmlXX09XOXZKbVAyTHZ4QkRnYTFkNEFDc3lIN0pIY3dwVV9TLXV6a3VNSWprQmUzMm9FaElVUGtPQjgyOUpPODFsb29pZmJZYlVicDYyZw?oc=5",
+          "at": "2026-12-31T14:15:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Rucker signed to Ravens' roster - Hartwell Sun",
-          "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBEZm9qZWZIalZ2ZzI2eWxmZlJhbXU4bEhfX01RazBiOVFHUDF5dzEwdG5Ga3BiLWg1U0Z2YkhWXzR0ZEpZNW9RTWNjTHRBLUoyT0dxaXh1dTVsazk3M1JZZEhSN195STFrWEFUN2ViNFJESUx4TXhxYzQ2QQ?oc=5",
-          "at": "2026-12-31T13:44:59.000Z"
+          "family": "espn",
+          "title": "Bengals RG Dalton Risner hospitalized after emergency surgery for knee infection",
+          "url": "https://www.espn.com/nfl/story/_/id/50929118/bengals-rg-dalton-risner-hospitalized-knee-infection",
+          "at": "2026-12-31T14:32:11.000Z"
         }
       ],
       "searchHints": [
         "Baltimore Ravens press conference",
-        "Baltimore Ravens benched",
+        "Baltimore Ravens injury",
         "Baltimore Ravens locker room"
       ]
     }
