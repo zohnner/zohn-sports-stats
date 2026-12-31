@@ -1,0 +1,322 @@
+{
+ "facts": [
+  {
+   "key": "utah_pts",
+   "value": 35,
+   "label": "Utah final score vs Miami, CFP quarterfinal (Fiesta Bowl), 2026-12-30",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "mia_pts",
+   "value": 18,
+   "label": "Miami final score vs Utah, CFP quarterfinal",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "utah_seed",
+   "value": 2,
+   "label": "Utah CFP seed 2026 (curatedRank shown for the CFP game; ESPN shows the seed there)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261230"
+  },
+  {
+   "key": "mia_seed",
+   "value": 7,
+   "label": "Miami CFP seed 2026 (curatedRank for the CFP game)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261230"
+  },
+  {
+   "key": "top4",
+   "value": 4,
+   "label": "Seeds with a first-round bye in the 12-team CFP (No. 1 through No. 4); also the quarterfinal games a season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "seasons",
+   "value": 3,
+   "label": "Seasons of the 12-team College Football Playoff: 2024, 2025, 2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "before_w",
+   "value": 1,
+   "label": "derived: quarterfinal wins by No. 1-4 seeds before Utah (2025 Indiana, No. 1, 38-3 over Alabama)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "before_l",
+   "value": 7,
+   "label": "derived: quarterfinal losses by No. 1-4 seeds before Utah (2024 Boise State, Oregon, Arizona State, Georgia; 2025 Ohio State, Georgia, Texas Tech)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "tries",
+   "value": 9,
+   "label": "derived: quarterfinals played by No. 1-4 seeds, Utah included (4 in 2024, 4 in 2025, 1 in 2026)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261230"
+  },
+  {
+   "key": "nth",
+   "value": 2,
+   "label": "derived: Utah is the 2nd No. 1-4 seed to win a 12-team CFP quarterfinal (after 2025 Indiana)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "y2024_w",
+   "value": 0,
+   "label": "derived: quarterfinal wins by No. 1-4 seeds in the 2024 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "avg_loss",
+   "value": 13.7,
+   "label": "derived: average losing margin of the 7 bye-team quarterfinal losses (17+20+8+13+10+5+23 = 96, 96/7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "bois",
+   "value": 14,
+   "label": "Boise State (No. 3) points vs Penn State, 2024 quarterfinal",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20241231"
+  },
+  {
+   "key": "psu",
+   "value": 31,
+   "label": "Penn State points vs Boise State",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20241231"
+  },
+  {
+   "key": "ore",
+   "value": 21,
+   "label": "Oregon (No. 1) points vs Ohio State, 2024 quarterfinal",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "osu24",
+   "value": 41,
+   "label": "Ohio State points vs Oregon",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "ttu",
+   "value": 0,
+   "label": "Texas Tech (No. 4) points vs Oregon, 2025 quarterfinal",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "ore25",
+   "value": 23,
+   "label": "Oregon points vs Texas Tech, 2025 quarterfinal",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "iu",
+   "value": 38,
+   "label": "Indiana (No. 1) points vs Alabama, 2025 quarterfinal",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "ala",
+   "value": 3,
+   "label": "Alabama points vs Indiana",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "utah_w",
+   "value": 14,
+   "label": "Utah wins, 2026 (14-0)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261230"
+  },
+  {
+   "key": "utah_l",
+   "value": 0,
+   "label": "Utah losses, 2026",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261230"
+  },
+  {
+   "key": "ht_utah",
+   "value": 7,
+   "label": "Utah points at halftime vs Miami (0+7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "ht_mia",
+   "value": 10,
+   "label": "Miami points at halftime vs Utah (7+3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "sh_utah",
+   "value": 28,
+   "label": "Utah points in the second half (14+14)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "sh_mia",
+   "value": 8,
+   "label": "Miami points in the second half (0+8)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "parker_car",
+   "value": 16,
+   "label": "Wayshawn Parker carries vs Miami",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "parker_yds",
+   "value": 153,
+   "label": "Wayshawn Parker rushing yards vs Miami",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "parker_td",
+   "value": 2,
+   "label": "Wayshawn Parker rushing touchdowns vs Miami",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "parker_long",
+   "value": 85,
+   "label": "Wayshawn Parker longest run vs Miami (85-yard touchdown, 2nd quarter)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "parker_rest",
+   "value": 68,
+   "label": "derived: Parker rushing yards on his other 15 carries (153-85)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "parker_rest_car",
+   "value": 15,
+   "label": "Parker carries other than the 85-yard run",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "utah_rush",
+   "value": 212,
+   "label": "Utah team rushing yards vs Miami",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "mia_rush",
+   "value": 62,
+   "label": "Miami team rushing yards vs Utah",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "mia_r1",
+   "value": 35,
+   "label": "Miami points vs Texas Tech, 2026 CFP first round",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261219"
+  },
+  {
+   "key": "ttu_r1",
+   "value": 33,
+   "label": "Texas Tech points vs Miami, 2026 CFP first round",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261219"
+  },
+  {
+   "key": "y2025",
+   "value": 2025,
+   "label": "Season of the Indiana quarterfinal win",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "y2024",
+   "value": 2024,
+   "label": "First season of the 12-team format",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "field",
+   "value": 12,
+   "label": "Teams in the College Football Playoff field since the 2024 season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20241221"
+  },
+  {
+   "key": "m_bois",
+   "value": -17,
+   "label": "Boise State margin vs Penn State, 2024 quarterfinal (14-31)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20241231"
+  },
+  {
+   "key": "m_ore",
+   "value": -20,
+   "label": "Oregon margin vs Ohio State, 2024 quarterfinal (21-41)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "m_asu",
+   "value": -8,
+   "label": "Arizona State margin vs Texas, 2024 quarterfinal (31-39)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250101"
+  },
+  {
+   "key": "m_uga24",
+   "value": -13,
+   "label": "Georgia margin vs Notre Dame, 2024 quarterfinal (10-23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250102"
+  },
+  {
+   "key": "m_osu25",
+   "value": -10,
+   "label": "Ohio State margin vs Miami, 2025 quarterfinal (14-24)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20251231"
+  },
+  {
+   "key": "m_iu",
+   "value": 35,
+   "label": "Indiana margin vs Alabama, 2025 quarterfinal (38-3)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "m_uga25",
+   "value": -5,
+   "label": "Georgia margin vs Ole Miss, 2025 quarterfinal (34-39)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "m_ttu",
+   "value": -23,
+   "label": "Texas Tech margin vs Oregon, 2025 quarterfinal (0-23)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20260101"
+  },
+  {
+   "key": "m_utah",
+   "value": 17,
+   "label": "Utah margin vs Miami, 2026 quarterfinal (35-18)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261230"
+  },
+  {
+   "key": "y2026",
+   "value": 2026,
+   "label": "Current season",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20261230"
+  },
+  {
+   "key": "osu_title",
+   "value": 34,
+   "label": "Ohio State points in the 2024-season national championship game, 34-23 over Notre Dame",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250120"
+  },
+  {
+   "key": "nd_title",
+   "value": 23,
+   "label": "Notre Dame points in that title game",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/scoreboard?groups=80&dates=20250120"
+  },
+  {
+   "key": "cut3",
+   "value": 3,
+   "label": "Utah lead after Miami 42-yard touchdown and two-point run early in the 4th quarter (21-18)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  },
+  {
+   "key": "lead10",
+   "value": 10,
+   "label": "Utah lead after Parker 19-yard touchdown, 4th quarter (28-18)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=401874299"
+  }
+ ]
+}

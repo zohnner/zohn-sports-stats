@@ -1,6 +1,24 @@
 {
   "stories": [
     {
+      "slug": "2026-12-31-utah-2nd-top-4-seed-in-9-to-win-a-12-team-cfp-quarterfinal",
+      "title": "Utah is the 2nd top-4 seed in 9 tries to win a 12-team CFP quarterfinal",
+      "dek": "Seeds 1 through 4, who sit out the first round, were 1-7 in quarterfinals and lost by 13.7 points on average before No. 2 Utah beat No. 7 Miami 35-18 in the Fiesta Bowl.",
+      "date": "2026-12-31",
+      "season": 2026,
+      "week": 16,
+      "teams": [
+        "UTAH",
+        "MIA"
+      ],
+      "players": [
+        "5173431"
+      ],
+      "hero_stat": "1-7 for No. 1-4 seeds in quarterfinals before Utah's 35-18 win",
+      "url": "/ncaaf/stories/2026-12-31-utah-2nd-top-4-seed-in-9-to-win-a-12-team-cfp-quarterfinal",
+      "sport": "ncaaf"
+    },
+    {
       "slug": "2026-12-24-new-mexico-school-record-12-wins-4-seasons-after-2-10",
       "title": "New Mexico won 12 games, a school record, 4 seasons after going 2-10",
       "dek": "The Lobos won 11 games across the 3 seasons from 2022 through 2024, and no New Mexico team in the 27 seasons ESPN's schedules cover had won more than 9.",
