@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-30T23:10:58.527Z",
+  "ranAt": "2026-12-31T03:40:55.062Z",
   "dryRun": false,
-  "itemCount": 617,
+  "itemCount": 579,
   "watching": 65,
   "health": [
     {
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -151,42 +151,42 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "denver-broncos|injury|2026-12-30",
-      "firedAt": "2026-12-30T23:10:58.527Z",
+      "id": "joe-burrow|benched|2026-12-30",
+      "firedAt": "2026-12-31T03:40:55.062Z",
       "update": false,
       "entity": {
-        "name": "Denver Broncos",
-        "kind": "team",
+        "name": "Joe Burrow",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "DEN",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Patriots Week 17 Injury Report: Minimal Drake Maye Updates Ahead of Broncos Matchup - Sports Illustrated",
+      "event": "benched",
+      "headline": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,70 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-30T22:52:05.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-31T03:20:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Patriots Week 17 Injury Report: Minimal Drake Maye Updates Ahead of Broncos Matchup - Sports Illustrated",
-          "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQelZGZEw1V3FZd3VIZi10YUZNeS1ZU3BfZ3FWbEMxRXBRN19xY3U3enYwdi1sZWdlUWt4NGYzT1dIbXNNVU9vSGtrYWI1V0MzSFVsMFhBWElmakFUOHd0bWdSU002cWN0V2VBa2J3d3Z0TXBwdFVSOFhiZ19yZkY1T3c5SmNIamR4M18tWUc5UWVsS2NlN3JtaHFOOWhnMThmanRnNG1nbmEycnFTUjhpYXRsYTVoVl82a2lz?oc=5",
-          "at": "2026-12-30T22:52:05.000Z"
+          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYU91ODBSTGJjTDZaUW9jM05sc0F4MTUwLTZqX2xvUTZ6dE5fUUJPUGsyMzIwOG1hdktOZVZCSC1UUFZtUGR5b05YLU8xMEVYWnVmVVQ3bDlTV25ldmgyNFRwWmZrZDItaEI1Y1dnSXhXQlhZSFZ1OWhySXByd2VXSlFXNG1EeUVXYUlWVVRLcWViZGNBYmlsSmtaV2FlS2xwdWZqN3F5bjdiUk5vZ3ZzZXI3SG1HWnBtRTkwd3k3VzlqZ2VKaHlEakxaLTJIODViRGdVTThiMkVaMTBSU0hTbXI5X0VSeDVwRGpqcFhjMXAwdV9mWkVKUHdn?oc=5",
+          "at": "2026-12-31T03:20:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Broncos vs. Patriots practice participation report: Wednesday",
-          "url": "https://sports.yahoo.com/nfl/articles/broncos-vs-patriots-practice-participation-230500690.html",
-          "at": "2026-12-30T23:05:00.000Z"
+          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/nfl-pro-bowl-rosters-revealed-caleb-williams-jared-goff-make-nfc-cut-joe-burrow-named-starter-in-afc-032047299.html",
+          "at": "2026-12-31T03:20:47.000Z"
         }
       ],
       "searchHints": [
-        "Denver Broncos press conference",
-        "Denver Broncos injury",
-        "Denver Broncos locker room"
+        "Joe Burrow press conference",
+        "Joe Burrow benched",
+        "Joe Burrow locker room"
+      ]
+    },
+    {
+      "id": "caleb-williams|benched|2026-12-30",
+      "firedAt": "2026-12-31T03:40:55.062Z",
+      "update": false,
+      "entity": {
+        "name": "Caleb Williams",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
+      },
+      "event": "benched",
+      "headline": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-31T03:20:00.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOYU91ODBSTGJjTDZaUW9jM05sc0F4MTUwLTZqX2xvUTZ6dE5fUUJPUGsyMzIwOG1hdktOZVZCSC1UUFZtUGR5b05YLU8xMEVYWnVmVVQ3bDlTV25ldmgyNFRwWmZrZDItaEI1Y1dnSXhXQlhZSFZ1OWhySXByd2VXSlFXNG1EeUVXYUlWVVRLcWViZGNBYmlsSmtaV2FlS2xwdWZqN3F5bjdiUk5vZ3ZzZXI3SG1HWnBtRTkwd3k3VzlqZ2VKaHlEakxaLTJIODViRGdVTThiMkVaMTBSU0hTbXI5X0VSeDVwRGpqcFhjMXAwdV9mWkVKUHdn?oc=5",
+          "at": "2026-12-31T03:20:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "NFL Pro Bowl rosters revealed: Caleb Williams, Jared Goff make NFC cut, Joe Burrow named starter in AFC",
+          "url": "https://sports.yahoo.com/nfl/breaking-news/article/nfl-pro-bowl-rosters-revealed-caleb-williams-jared-goff-make-nfc-cut-joe-burrow-named-starter-in-afc-032047299.html",
+          "at": "2026-12-31T03:20:47.000Z"
+        }
+      ],
+      "searchHints": [
+        "Caleb Williams press conference",
+        "Caleb Williams benched",
+        "Caleb Williams locker room"
       ]
     }
   ]
