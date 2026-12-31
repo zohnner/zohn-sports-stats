@@ -1,7 +1,7 @@
 {
-  "ranAt": "2026-12-31T20:20:57.688Z",
+  "ranAt": "2026-12-31T20:50:58.992Z",
   "dryRun": false,
-  "itemCount": 644,
+  "itemCount": 587,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -175,46 +175,89 @@
   ],
   "candidates": [
     {
-      "id": "nikola-jokic|trade|2026-12-31",
-      "firedAt": "2026-12-31T20:20:57.688Z",
+      "id": "devin-booker|remarks|2026-12-31",
+      "firedAt": "2026-12-31T20:50:58.992Z",
       "update": false,
       "entity": {
-        "name": "Nikola Jokic",
+        "name": "Devin Booker",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Ranking the top 5 Nuggets trades of the Nikola Jokic era - Nugg Love",
+      "event": "remarks",
+      "headline": "Sixers' Tyrese Maxey defends response to Devin Booker foul - ESPN",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T20:00:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2026-12-31T20:41:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "nuggets vs timberwolves",
-          "url": "https://www.canishoopus.com/timberwolves-game-previews/73517/game-preview-35-minnesota-timberwolves-vs-denver-nuggets-discussion-thread",
-          "at": "2026-12-31T20:00:00.000Z"
+          "family": "google_news",
+          "title": "Sixers' Tyrese Maxey defends response to Devin Booker foul - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMk1iYnhJQUs1cHhzMDZsV1RzZ1hnOHFHekhXbm0yWU4xZE05N045QU9JLWpGTGs1VU0xdjE3V2Vpck94cHBJZS03YlhKNUxjaWFuR0tKal9Yb0o0eXdXLUhzZzJydGV0WVVoN0RFRUxMeWxiMHYxTmRwVG9zYjhCZ0hHZFJCS2diS2tPSmc0dlItZlZRejZTRThyZXhuQnFG?oc=5",
+          "at": "2026-12-31T20:41:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Ranking the top 5 Nuggets trades of the Nikola Jokic era - Nugg Love",
-          "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFBZNk1ubldlVWltbE1OUTBIZzM4U202Y1NVQUl1VVpkbm81d0F0c3ZUQkJGdWJkOHlwamc1TXFlbU1pdEY2WFgzTDlUNllZTTF1LWNhSnEwb1k2am80WVRGSEJGME5vOUlxblpINHlPVUlzX3VYRDVlYg?oc=5",
-          "at": "2026-12-31T20:00:01.000Z"
+          "family": "espn",
+          "title": "Sixers' Tyrese Maxey defends response to Devin Booker foul",
+          "url": "https://www.espn.com/nba/story/_/id/50931878/sixers-tyrese-maxey-defends-response-devin-booker-foul",
+          "at": "2026-12-31T20:45:00.000Z"
         }
       ],
       "searchHints": [
-        "Nikola Jokic press conference",
-        "Nikola Jokic trade",
-        "Nikola Jokic locker room"
+        "Devin Booker press conference",
+        "Devin Booker remarks",
+        "Devin Booker locker room"
+      ]
+    },
+    {
+      "id": "tyrese-maxey|remarks|2026-12-31",
+      "firedAt": "2026-12-31T20:50:58.992Z",
+      "update": false,
+      "entity": {
+        "name": "Tyrese Maxey",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
+      },
+      "event": "remarks",
+      "headline": "Sixers' Tyrese Maxey defends response to Devin Booker foul - ESPN",
+      "sourceFamilies": [
+        "espn",
+        "google_news"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 2,
+      "windowMinutes": 30,
+      "firstSeenAt": "2026-12-31T20:41:00.000Z",
+      "score": 22,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Sixers' Tyrese Maxey defends response to Devin Booker foul - ESPN",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMk1iYnhJQUs1cHhzMDZsV1RzZ1hnOHFHekhXbm0yWU4xZE05N045QU9JLWpGTGs1VU0xdjE3V2Vpck94cHBJZS03YlhKNUxjaWFuR0tKal9Yb0o0eXdXLUhzZzJydGV0WVVoN0RFRUxMeWxiMHYxTmRwVG9zYjhCZ0hHZFJCS2diS2tPSmc0dlItZlZRejZTRThyZXhuQnFG?oc=5",
+          "at": "2026-12-31T20:41:00.000Z"
+        },
+        {
+          "family": "espn",
+          "title": "Sixers' Tyrese Maxey defends response to Devin Booker foul",
+          "url": "https://www.espn.com/nba/story/_/id/50931878/sixers-tyrese-maxey-defends-response-devin-booker-foul",
+          "at": "2026-12-31T20:45:00.000Z"
+        }
+      ],
+      "searchHints": [
+        "Tyrese Maxey press conference",
+        "Tyrese Maxey remarks",
+        "Tyrese Maxey locker room"
       ]
     }
   ]
