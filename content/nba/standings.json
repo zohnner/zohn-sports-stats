@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-29",
-  "gamesCounted": 490,
+  "throughDate": "2026-12-30",
+  "gamesCounted": 496,
   "source": "balldontlie",
   "sections": [
     {
@@ -10,19 +10,19 @@
       "teams": [
         {
           "name": "Boston Celtics",
-          "record": "24-8"
+          "record": "25-8"
         },
         {
           "name": "Philadelphia 76ers",
-          "record": "22-11"
+          "record": "22-12"
         },
         {
           "name": "New York Knicks",
-          "record": "16-16"
+          "record": "17-16"
         },
         {
           "name": "Toronto Raptors",
-          "record": "13-19"
+          "record": "14-19"
         },
         {
           "name": "Brooklyn Nets",
@@ -35,7 +35,7 @@
       "teams": [
         {
           "name": "Detroit Pistons",
-          "record": "19-13"
+          "record": "20-13"
         },
         {
           "name": "Cleveland Cavaliers",
@@ -47,7 +47,7 @@
         },
         {
           "name": "Chicago Bulls",
-          "record": "13-19"
+          "record": "13-20"
         },
         {
           "name": "Milwaukee Bucks",
@@ -76,7 +76,7 @@
         },
         {
           "name": "Washington Wizards",
-          "record": "12-21"
+          "record": "12-22"
         }
       ]
     },
@@ -101,7 +101,7 @@
         },
         {
           "name": "Utah Jazz",
-          "record": "9-24"
+          "record": "9-25"
         }
       ]
     },
@@ -114,11 +114,11 @@
         },
         {
           "name": "Phoenix Suns",
-          "record": "16-16"
+          "record": "17-16"
         },
         {
           "name": "Golden State Warriors",
-          "record": "16-17"
+          "record": "17-17"
         },
         {
           "name": "LA Clippers",
@@ -139,7 +139,7 @@
         },
         {
           "name": "Houston Rockets",
-          "record": "22-10"
+          "record": "22-11"
         },
         {
           "name": "Dallas Mavericks",
@@ -151,7 +151,7 @@
         },
         {
           "name": "New Orleans Pelicans",
-          "record": "8-26"
+          "record": "8-27"
         }
       ]
     }
