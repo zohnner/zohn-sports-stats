@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T03:40:53.288Z",
+  "ranAt": "2027-01-01T05:30:54.705Z",
   "dryRun": false,
-  "itemCount": 520,
+  "itemCount": 560,
   "watching": 65,
   "health": [
     {
@@ -151,8 +151,8 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|trade|2026-12-31",
-      "firedAt": "2027-01-01T03:40:53.288Z",
+      "id": "josh-allen|remarks|2027-01-01",
+      "firedAt": "2027-01-01T05:30:54.705Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Josh Allen",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Stephen Curry, Steve Kerr pay tribute to Draymond Green, whose Warriors jersey will be retired",
+      "event": "remarks",
+      "headline": "“Josh Allen would never do that”: NFL fans react to Tom Brady’s take on Nick Sirianni–Zach Ertz controversy - Sportskeeda",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T03:32:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2027-01-01T05:04:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Stephen Curry, Steve Kerr pay tribute to Draymond Green, whose Warriors jersey will be retired - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOd3BLeEJqLTZyVXBFNkNoQlhOMFUyVWR5OUZiVy1GWkwxb05hTWRJcml2R1paYUdCTGxhWHVuV3huSEZXSzJJYVlMNGh5VXMwQ3N3c29uOTU0cU1fdnJ1N3NEY0hJM0VWMmhsWkd3NVNMQWd3UzFud3lYaXB5X2gtOHhEaWRtRmF1T1o2RlU4S0lGX2xiQlhhVU5IWTRhYzQ1Q0VVaG5HX1RTdWl2UWFxbGF3aDJqWjB3NkFzRkhta05tRDQyXzAxT0NTaXRVVWNweXdxVjJpSmd4c0FvWDNOLTVfeVV4VC1BWERtQWVyZw?oc=5",
-          "at": "2027-01-01T03:32:00.000Z"
+          "title": "“Josh Allen would never do that”: NFL fans react to Tom Brady’s take on Nick Sirianni–Zach Ertz controversy - Sportskeeda",
+          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOYnRSWDFJWmE1ZE5UYnFXX2otakdqdlpJaGktUHVXN096S3gxXzdDY1N1V0tfaUI0LW16eGRTOFVnMlpnQkVfdEhoblZlNFdzSG5fZlVGSEZ0OGw2T2JQaXpDZGxWZl9neFhGQ2h6cWZoUHlneVZkR2MySDhHdzFBMVVKMFhEOXJaZzZZTlhVN0JmQkR0ZGR2bGJPSUR2WUxDN0s0ZTNLcFNUZndHV3JtblBpZExyMnJNX0tUaXZZbTlfdFY1?oc=5",
+          "at": "2027-01-01T05:04:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Stephen Curry, Steve Kerr pay tribute to Draymond Green, whose Warriors jersey will be retired",
-          "url": "https://sports.yahoo.com/nba/breaking-news/article/stephen-curry-steve-kerr-pay-tribute-to-draymond-green-whose-warriors-jersey-will-be-retired-033225071.html",
-          "at": "2027-01-01T03:32:25.000Z"
+          "family": "trends",
+          "title": "mvp race nfl",
+          "url": "https://www.nfl.com/news/week-17-nfl-mvp-tracker-case-for-against-top-five-candidates-to-win-award",
+          "at": "2027-01-01T05:10:00.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry trade",
-        "Stephen Curry locker room"
+        "Josh Allen press conference",
+        "Josh Allen remarks",
+        "Josh Allen locker room"
       ]
     }
   ]
