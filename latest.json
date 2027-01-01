@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T21:30:52.448Z",
+  "ranAt": "2027-01-01T22:10:55.100Z",
   "dryRun": false,
-  "itemCount": 610,
+  "itemCount": 655,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,119 @@
   ],
   "candidates": [
     {
-      "id": "houston-texans|injury|2027-01-01",
-      "firedAt": "2027-01-01T21:30:52.448Z",
+      "id": "denver-broncos|injury|2027-01-01",
+      "firedAt": "2027-01-01T22:10:55.100Z",
       "update": false,
       "entity": {
-        "name": "Houston Texans",
+        "name": "Denver Broncos",
         "kind": "team",
         "sport": "nfl",
-        "team": "HOU",
+        "team": "DEN",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Texans place DT Tommy Togiai, KR Nikko Remigio on IR",
+      "headline": "Broncos injury report: Alex Singleton and Jonathon Cooper statuses for 'SNF' - Broncos Wire",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 5,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T21:00:54.000Z",
-      "score": 17,
+      "firstSeenAt": "2027-01-01T21:46:00.000Z",
+      "score": 20,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Texans place DT Tommy Togiai, KR Nikko Remigio on IR",
-          "url": "https://sports.yahoo.com/nfl/articles/texans-place-dt-tommy-togiai-210054886.html",
-          "at": "2027-01-01T21:00:54.000Z"
+          "family": "google_news",
+          "title": "Broncos injury report: Alex Singleton and Jonathon Cooper statuses for 'SNF' - Broncos Wire",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcS13alJTUUtBaWhVQjJUeTV3U2R1U2FjSk95dnA0RDVNclpvRk1pT1dObWdSc3RwRTJ0LWJDWlJxb052NUluaWc3OU1icW1SUFBBYVk4Slc4aWRhMVFQYlZ3LXgzZjU2aHdVdXlDWXhvb3pFUEI3OEpnVTdOLXRHandmN3JobTlIZHFCc0MzR0VBYlhVaHE3ekZpMXFRd1pBci1hTkg2S1NfU0l4T3BVTFhtQVlyLXMyaEd5eV9ob0NTd2dMVXRSazBPVVlTWWg4VjV2R3ZZTWJYZw?oc=5",
+          "at": "2027-01-01T21:46:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Everything Texans DE Will Anderson Jr. said ahead of Week 17 vs. Packers on MNF - Texans Wire",
-          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNc0FKM3lVTWVZQjBuMlp4WkRWYnBsTFJmdnVUZHRmY1ItM1BmRW9pblBXM3lialBRYjRsZnpNQTktbUtHNXdySnN1QUJPN3R1SzQwX0xBWjZOQ29DQWhDaDZYUGJ2b0JNZm4tVU52RXRTYUdQMzJGNkNpYkhpVk1lSUhxRWlJOWUtVUl0eTIwUVg5ZkVlazZqMl9ld0tGLWU4dWFwNGVtT053Uld2T1JhYTExWFlNaDJJQkFPd1FDT2hTaDdCdGdSa0FaQkFQSXJpdW5kTE83T1A4MVE2cGRqakdQeXg?oc=5",
-          "at": "2027-01-01T21:20:00.000Z"
+          "title": "Patriots injury report: Key defender still in concussion protocol ahead of Broncos game - Boston Herald",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbkk2RGp0aVk5b1hOdUpyMXFjYkNhOXhYVUhoWW9lTkV5QjZMcjRvUnU4d0NXdnlNVzBsOG1IcHcwOXdvRnpzWkI4LUpxRkNTQmhFcW13VDhmenhFY3g3QWdFMmpPTUFsOTd2YjlxTXpBWHdZeFBIVlcwcVlyYTBVQy1nV3g5b3VKUmlOc3FZUFN1YmhvM05QUkt2TnNJZTd0a2RXRmhlU3NJR1FTSXB1MHNWQUVwNzJieGZtZGhtSk9CekJHUmc?oc=5",
+          "at": "2027-01-01T21:54:57.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Broncos vs. Patriots practice participation report: Friday",
+          "url": "https://sports.yahoo.com/nfl/articles/broncos-vs-patriots-practice-participation-220001298.html",
+          "at": "2027-01-01T22:00:01.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable - Pats Pulpit",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNOUZUTTQwMkdYZ2tkN1Rxa3o5RjlVbDZ4WmtDTURfUkdhUW93NzE4RzRZemxIRlFQbjBPQkNqdTBGSllna1BTN0VFZkJvdVdfNFg3SC1ZS05ucWlkRGZpTHZwSU9DR01xS3l2WUpKb0lsaHJ6bGNXeWJ3YXV5d3FJU3FUWU55akotMWt4SGE1RTY0SVZodTVvRzEyNTNrQTNJUWREN3h0V0w3NTJqSURYa0hkbTJKZ1FGMXlpNmxVMkVxRXJWWFpLa0NZOUcxTUtzalN0cDN3VUI2SzZPOGdyVDRQem1OTTNFckFxcDM4SVlyVi1VNFZPVQ?oc=5",
+          "at": "2027-01-01T22:02:29.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable",
+          "url": "https://sports.yahoo.com/nfl/articles/patriots-vs-broncos-friday-injury-220229374.html",
+          "at": "2027-01-01T22:02:29.000Z"
         }
       ],
       "searchHints": [
-        "Houston Texans press conference",
-        "Houston Texans injury",
-        "Houston Texans locker room"
+        "Denver Broncos press conference",
+        "Denver Broncos injury",
+        "Denver Broncos locker room"
+      ]
+    },
+    {
+      "id": "new-england-patriots|injury|2027-01-01",
+      "firedAt": "2027-01-01T22:10:55.100Z",
+      "update": false,
+      "entity": {
+        "name": "New England Patriots",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "NE",
+        "teamId": null
+      },
+      "event": "injury",
+      "headline": "Patriots injury report: Key defender still in concussion protocol ahead of Broncos game - Boston Herald",
+      "sourceFamilies": [
+        "google_news",
+        "yahoo"
+      ],
+      "sourceCount": 2,
+      "mentionCount": 4,
+      "windowMinutes": 30,
+      "firstSeenAt": "2027-01-01T21:54:57.000Z",
+      "score": 19,
+      "showUploads": [],
+      "sources": [
+        {
+          "family": "google_news",
+          "title": "Patriots injury report: Key defender still in concussion protocol ahead of Broncos game - Boston Herald",
+          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbkk2RGp0aVk5b1hOdUpyMXFjYkNhOXhYVUhoWW9lTkV5QjZMcjRvUnU4d0NXdnlNVzBsOG1IcHcwOXdvRnpzWkI4LUpxRkNTQmhFcW13VDhmenhFY3g3QWdFMmpPTUFsOTd2YjlxTXpBWHdZeFBIVlcwcVlyYTBVQy1nV3g5b3VKUmlOc3FZUFN1YmhvM05QUkt2TnNJZTd0a2RXRmhlU3NJR1FTSXB1MHNWQUVwNzJieGZtZGhtSk9CekJHUmc?oc=5",
+          "at": "2027-01-01T21:54:57.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Broncos vs. Patriots practice participation report: Friday",
+          "url": "https://sports.yahoo.com/nfl/articles/broncos-vs-patriots-practice-participation-220001298.html",
+          "at": "2027-01-01T22:00:01.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable - Pats Pulpit",
+          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNOUZUTTQwMkdYZ2tkN1Rxa3o5RjlVbDZ4WmtDTURfUkdhUW93NzE4RzRZemxIRlFQbjBPQkNqdTBGSllna1BTN0VFZkJvdVdfNFg3SC1ZS05ucWlkRGZpTHZwSU9DR01xS3l2WUpKb0lsaHJ6bGNXeWJ3YXV5d3FJU3FUWU55akotMWt4SGE1RTY0SVZodTVvRzEyNTNrQTNJUWREN3h0V0w3NTJqSURYa0hkbTJKZ1FGMXlpNmxVMkVxRXJWWFpLa0NZOUcxTUtzalN0cDN3VUI2SzZPOGdyVDRQem1OTTNFckFxcDM4SVlyVi1VNFZPVQ?oc=5",
+          "at": "2027-01-01T22:02:29.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable",
+          "url": "https://sports.yahoo.com/nfl/articles/patriots-vs-broncos-friday-injury-220229374.html",
+          "at": "2027-01-01T22:02:29.000Z"
+        }
+      ],
+      "searchHints": [
+        "New England Patriots press conference",
+        "New England Patriots injury",
+        "New England Patriots locker room"
       ]
     }
   ]
