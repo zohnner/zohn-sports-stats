@@ -1,0 +1,22 @@
+{
+  "story": "nfl/2027-01-01-gibbs-20-hubbard-18-first-pair-with-18-rushing-tds-through-15-games-since-1999",
+  "team": "DET",
+  "teamName": "Detroit Lions",
+  "name": "Gibbs and Hubbard",
+  "caption": "Jahmyr Gibbs has 20 rushing touchdowns and Chuba Hubbard has 18 through 15 team games. Since 1999, no season had 2 players at 18 by this point. Both have 2 games left.",
+  "hashtags": ["#JahmyrGibbs", "#ChubaHubbard", "#DetroitLions", "#CarolinaPanthers"],
+  "beats": [
+    { "type": "hook", "text": "No NFL season since 1999 had *2* backs scoring like this." },
+    { "type": "stat", "kicker": "Gibbs, through 15 games", "value": "20", "label": "rushing TDs" },
+    { "type": "text", "text": "Carolina's Chuba Hubbard has *18*." },
+    { "type": "bars", "title": "2nd-most rushing TDs through 15 games", "rows": [
+      { "label": "Hubbard, 2026", "value": 18, "hi": true },
+      { "label": "2005", "value": 17 },
+      { "label": "2008", "value": 16 },
+      { "label": "2023", "value": 15 },
+      { "label": "2002", "value": 15 },
+      { "label": "2006", "value": 14 }
+    ] },
+    { "type": "text", "text": "Before this year, the runner-up never got past *17*." }
+  ]
+}
