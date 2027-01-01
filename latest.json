@@ -1,14 +1,14 @@
 {
-  "ranAt": "2026-12-31T23:21:00.121Z",
+  "ranAt": "2027-01-01T00:00:56.345Z",
   "dryRun": false,
-  "itemCount": 566,
+  "itemCount": 625,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -49,14 +49,14 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -67,8 +67,8 @@
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "espn-nfl",
@@ -175,107 +175,59 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|suspended|2026-12-31",
-      "firedAt": "2026-12-31T23:21:00.121Z",
+      "id": "anthony-davis|released|2026-12-31",
+      "firedAt": "2027-01-01T00:00:56.345Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
-      },
-      "event": "suspended",
-      "headline": "What Georgia football coach Kirby Smart said about Rasean Dinkins arrest",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 5,
-      "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T22:55:00.000Z",
-      "score": 25,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Kirby Smart says Rasean Dinkins will play vs. BYU, comments on punishment - Saturday Down South",
-          "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNUFlseHJPbzRRYVgtYjBtdEoxRFNkMGwwSGVSYnpJVGxWTGpyTTVLOUZyN3VEdFh2MXJUQTg1VW1XSnAtYWNtTllvRlc5MG14b3FUdjZldm9na2FFN0E0MFlGQkp0eDFSTHEwb25xdkNBeWU1anVSMXR5VkMtS1hxMFcxY2N2Ukt6Qm9KUUtidDVWUGcxU0Nta3FLY1c4RTQxY1N1RDZVdHpzUHl2VHNmMUNhWldBWEhqVzRmSElWckVhMjFrVUVv?oc=5",
-          "at": "2026-12-31T22:55:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "What Georgia football coach Kirby Smart said about Rasean Dinkins arrest",
-          "url": "https://sports.yahoo.com/college-football/articles/georgia-football-coach-kirby-smart-225941484.html",
-          "at": "2026-12-31T22:59:41.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "What Georgia football coach Kirby Smart said about Rasean Dinkins arrest - Online Athens",
-          "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxOVTR6VW1sV0tybUlJd0NMaWVocGlpRnVsNDRfYk1rODREUmhrUEktS0xZWVlyVmdkSzAtNFdkaGxHbXF1S2ZjVmVfUjcwQTVnZGFuT0NKczZ6RmtKNDBTbWhJWUZ3NlhTQ3N5YUc5bWpIaWVaNDIzRjQ5eGhsTktCYmdjQ3ZpeGVVU3c2eEktNXNRM0hHN0pGbjlFa3lYZVVqUXY3cVNzcDlGMEZCVDg3SGpfQ1F2SXJ2bEF0emtOY2lYZV9QcGtsRUVXRXhSM1kzZDBJeGhyNm01MDJmQllXNDQ1eWQxaVdSUWc?oc=5",
-          "at": "2026-12-31T23:04:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Rasean Dinkins to play for Georgia vs BYU after arrest, Kirby Smart says - Yahoo",
-          "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQTHdDcFM3OHhmX25iYVl0U21OOXJEOEdjSEptRkpzOXJSeExmazJJSURIbUpoa0pfMHF2SFFMVWFwZElldzBLMjB4OWJncmo0NFdLc0hVREVqUG1mLURHWjcydXN4T1MzV2VRcnZYYl9vR3luRFg5T01NanJ4ZlAxdGNYaTY?oc=5",
-          "at": "2026-12-31T23:07:04.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Rasean Dinkins to play for Georgia vs BYU after arrest, Kirby Smart says",
-          "url": "https://sports.yahoo.com/college-football/articles/rasean-dinkins-play-georgia-vs-230704123.html",
-          "at": "2026-12-31T23:07:04.000Z"
-        }
-      ],
-      "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart suspended",
-        "Kirby Smart locker room"
-      ]
-    },
-    {
-      "id": "new-england-patriots|injury|2026-12-31",
-      "firedAt": "2026-12-31T23:21:00.121Z",
-      "update": false,
-      "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NE",
+        "name": "Anthony Davis",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Patriots vs. Broncos Thursday injury report: Rhamondre Stevenson becomes sixth non-participant",
+      "event": "released",
+      "headline": "anthony gill",
       "sourceFamilies": [
         "google_news",
+        "trends",
         "yahoo"
       ],
-      "sourceCount": 2,
-      "mentionCount": 2,
+      "sourceCount": 3,
+      "mentionCount": 4,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T22:59:34.000Z",
-      "score": 17,
+      "firstSeenAt": "2026-12-31T23:40:00.000Z",
+      "score": 42,
       "showUploads": [],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Patriots vs. Broncos Thursday injury report: Rhamondre Stevenson becomes sixth non-participant",
-          "url": "https://sports.yahoo.com/nfl/articles/patriots-vs-broncos-thursday-injury-225934453.html",
-          "at": "2026-12-31T22:59:34.000Z"
+          "family": "trends",
+          "title": "anthony gill",
+          "url": "https://www.hoopsrumors.com/2026/12/southeast-notes-green-wizards-antetokounmpo-flemings.html",
+          "at": "2026-12-31T23:40:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Patriots vs. Broncos Thursday injury report: Rhamondre Stevenson becomes sixth non-participant - Pats Pulpit",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOaV9QdkJSV2ZjUTZhX2Ita1RSaS1EZHZoaTRHWm91cjdLWV9vc2RoekJ5TTdUSEFUYzJHb0owVW9qTmI0MXE2Z3JvX1FCTXZZVXQwQ2hoeTA0dmZWTmFmNlh2a3pKTlh1ZjQ4bjFTcThDOTM2ZWVCaGQyUS1VY0l1TmFfYzJkYzZyV0x6VW5FZG9qUXRMWFhTMFhURUIzWWdBa3VNXy1JYzZvR3NvREhxcWQ5ZW1adXJwdThTa1JaRkZSanBrU1NSNWRjbE1neFE1NXg3YWl3WFpGQQ?oc=5",
-          "at": "2026-12-31T22:59:34.000Z"
+          "title": "Anthony Davis trade official, Warriors send Draymond Green to Wizards - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOOUNDVlZacWU5NlFRS2hYd2lNdXZ6UlNYVi1PeFh4V1J0XzJERWE4a1c1WEd2VGxTd1FhZVpoby1jbmtyQ2xqRlFSX2NBc2t3aXhZN2hjZjFtSFl5VXliU1lxOW1tSkhqV09sQ2tTemxSSDA4NGFocmkxQldvbTRHejZuX19uUWtyQm1ieHJVakN1eEZoWXZZcWlhanpVbnlGa01WZC1tSGp5S3NwOTVuR2h6ZkQyall5VUQ4S21IRlhRLXR6eGthWEtjVnZtek44?oc=5",
+          "at": "2026-12-31T23:42:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Anthony Davis trade official, Warriors send Draymond Green to Wizards",
+          "url": "https://sports.yahoo.com/nba/articles/anthony-davis-trade-official-warriors-234235208.html",
+          "at": "2026-12-31T23:42:35.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Warriors GM Sends Emotional Message to Draymond Green After Anthony Davis Trade - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTzltNXY4cmYyWW5PWS05X2NvR2dUZGFFMUFKUEotVHJERXBoODMtckRBeWtrLUJFRkFNTW82b1F4Q0NiSzlzdEJLZFhYVHpZZnV4TkFrcFRzcHlBSW5aa2pMVElreHBHMTB1TEZDUG1IUEtPbHQ1MlZaOVlNYTBneEM0ajJ5NGl0ZlB1VEZKS0d5SWNJYTVXLU9VNE5udjg?oc=5",
+          "at": "2026-12-31T23:45:37.000Z"
         }
       ],
       "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Anthony Davis press conference",
+        "Anthony Davis released",
+        "Anthony Davis locker room"
       ]
     }
   ]
