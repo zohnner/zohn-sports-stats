@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T02:41:13.564Z",
+  "ranAt": "2027-01-01T03:21:11.256Z",
   "dryRun": false,
-  "itemCount": 582,
+  "itemCount": 572,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-3",
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|remarks|2026-12-31",
-      "firedAt": "2027-01-01T02:41:13.564Z",
+      "id": "devin-booker|injury|2026-12-31",
+      "firedAt": "2027-01-01T03:21:11.256Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
+        "name": "Devin Booker",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
+        "teamId": null
       },
-      "event": "remarks",
-      "headline": "What Kirby Smart said about BYU ahead of the Peach Bowl - Deseret News",
+      "event": "injury",
+      "headline": "NBA Upgrades Devin Booker Foul After VJ Edgecombe Injury - BeritaJejaring.co.id",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T02:30:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2027-01-01T03:00:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "What Kirby Smart said about BYU ahead of the Peach Bowl - Deseret News",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaDRmZzRfVUZEZkRuTnluOXE3eFBRcVNlWmttTHJZR2dKZEFteGp6V0pwYWlKTUFJZE1DOW1YdnhrWnFhallCMVAyeUNkU1JsY19nUkl5MmcyTnpRV1NBbkNrRWJHLVdJTUF6elpqMldsbkdxY2U1OVlCWkNsdkU5QnlDak5wMzIzUVgycWREamF1TEFSbFlXaEM2U3llRF9TZlc0UTFtamNRVUF2?oc=5",
-          "at": "2027-01-01T02:30:00.000Z"
+          "family": "trends",
+          "title": "devin booker",
+          "url": "https://www.espn.com/nba/story/_/id/50931878/sixers-tyrese-maxey-defends-response-devin-booker-foul",
+          "at": "2027-01-01T03:00:00.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "What Kirby Smart said ahead of facing BYU in the Peach Bowl",
-          "url": "https://sports.yahoo.com/college-football/articles/kirby-smart-said-ahead-facing-023022682.html",
-          "at": "2027-01-01T02:30:22.000Z"
+          "family": "google_news",
+          "title": "NBA Upgrades Devin Booker Foul After VJ Edgecombe Injury - BeritaJejaring.co.id",
+          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzSnFBdVc1eEdtaTQ2c0RpYWFzR0U0NHRCY2QteFkwN2NjSnp2bnYtOHJDQW1LT0didWhOcHZJbzU5V2czMUxzZ2lBTzdaQl8xejBnZ2lKR28zVHRlMjB2bmsta2Z3aThpYlcwWWFXeFBzdDA?oc=5",
+          "at": "2027-01-01T03:16:41.000Z"
         }
       ],
       "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart remarks",
-        "Kirby Smart locker room"
+        "Devin Booker press conference",
+        "Devin Booker injury",
+        "Devin Booker locker room"
       ]
     }
   ]
