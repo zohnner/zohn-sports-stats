@@ -1,0 +1,13 @@
+{
+  "story": "nba/2027-01-01-kings-outscored-by-418-through-32-games-3rd-most-since-1998-99",
+  "team": "SAC",
+  "teamName": "Sacramento Kings",
+  "caption": "The Sacramento Kings are 4-28 and have been outscored by 418 points, the 3rd-worst margin through 32 games since the 1998-99 season. 21 of their 28 losses came by 10 or more.",
+  "hashtags": ["#SacramentoKings", "#BrooklynNets", "#NBAStats"],
+  "beats": [
+    { "type": "hook", "text": "The Kings aren't just losing. They're getting *blown out*." },
+    { "type": "stat", "kicker": "Kings, through 32 games", "value": "-418", "label": "point differential" },
+    { "type": "bars", "title": "Worst margins through 32 games", "rows": [{ "label": "CHA 2011-12 season", "value": -458 }, { "label": "PHI 2014-15 season", "value": -435 }, { "label": "SAC 2026-27 season", "value": -418, "hi": true }, { "label": "WSH 2024-25 season", "value": -415 }, { "label": "PHI 2015-16 season", "value": -404 }] },
+    { "type": "text", "text": "21 of their 28 losses came by *10 or more*." }
+  ]
+}

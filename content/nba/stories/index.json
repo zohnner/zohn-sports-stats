@@ -1,6 +1,21 @@
 {
   "stories": [
     {
+      "slug": "2027-01-01-kings-outscored-by-418-through-32-games-3rd-most-since-1998-99",
+      "title": "Kings outscored by 418 points in 32 games, 3rd-most since the 1998-99 season",
+      "dek": "Sacramento is 4-28, and 21 of its 28 losses have come by 10 points or more.",
+      "date": "2027-01-01",
+      "season": 2027,
+      "teams": [
+        "SAC",
+        "BKN"
+      ],
+      "players": [],
+      "hero_stat": "-418 through 32 games; only 2 of 863 team-seasons since the 1998-99 season were worse",
+      "url": "/nba/stories/2027-01-01-kings-outscored-by-418-through-32-games-3rd-most-since-1998-99",
+      "sport": "nba"
+    },
+    {
       "slug": "2026-12-31-spurs-29-6-three-seasons-after-5-30-biggest-jump-since-2000-01",
       "title": "The Spurs are 29-6, 3 seasons after a 5-30 start, the biggest jump since 2000-01",
       "dek": "Victor Wembanyama played 31 of the first 35 games both times; San Antonio went 5-26 in those games as a rookie team and is 26-5 in them now.",
