@@ -1,0 +1,15 @@
+{
+  "story": "nfl/2027-01-01-chase-4-150-yard-games-vs-ravens-most-vs-one-team-since-1999",
+  "team": "CIN",
+  "teamName": "Cincinnati Bengals",
+  "name": "Ja'Marr Chase",
+  "caption": "Ja'Marr Chase had 185 yards and 3 touchdowns as the Bengals beat the Ravens 37-30 in overtime. It's his 4th 150-yard game against Baltimore, and no receiver since 1999 has more than 3 against one team.",
+  "hashtags": ["#JaMarrChase", "#CincinnatiBengals", "#BaltimoreRavens", "#NFLStats"],
+  "beats": [
+    { "type": "hook", "text": "No receiver owns one opponent like Chase owns *Baltimore*." },
+    { "type": "stat", "kicker": "150-yard games vs Ravens", "value": "4", "label": "most vs one team" },
+    { "type": "bars", "title": "Chase's 150-yard games vs Baltimore", "rows": [{ "label": "Week 7, 2021", "value": 201 }, { "label": "Week 5, 2024", "value": 193 }, { "label": "Week 10, 2024", "value": 264 }, { "label": "Week 17, 2026", "value": 185, "hi": true }] },
+    { "type": "text", "text": "Since 1999, no other receiver has more than *3* against one team." },
+    { "type": "bars", "title": "Chase's yards per game", "rows": [{ "label": "vs Baltimore", "value": 118.1, "hi": true }, { "label": "vs everyone else", "value": 84.1 }] }
+  ]
+}

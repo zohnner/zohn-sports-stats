@@ -1,6 +1,26 @@
 {
   "stories": [
     {
+      "slug": "2027-01-01-chase-4-150-yard-games-vs-ravens-most-vs-one-team-since-1999",
+      "title": "Ja'Marr Chase's 4 150-yard games vs Baltimore: most vs one team since 1999",
+      "dek": "His 12 catches for 185 yards and 3 touchdowns in the Bengals' 37-30 overtime win lifted him to 118.1 yards a game against the Ravens, and 84.1 against everyone else.",
+      "date": "2027-01-01",
+      "season": 2026,
+      "week": 17,
+      "series": "First Since",
+      "teams": [
+        "CIN",
+        "BAL"
+      ],
+      "players": [
+        "4362628",
+        "3915511"
+      ],
+      "hero_stat": "4 games of 150+ receiving yards vs the Ravens; no other player has more than 3 vs one opponent since 1999",
+      "url": "/nfl/stories/2027-01-01-chase-4-150-yard-games-vs-ravens-most-vs-one-team-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2026-12-31-ravens-lost-6-games-they-led-at-halftime-tied-2nd-most-since-2001",
       "title": "Ravens lost 6 games they led at halftime in 15, tied for 2nd-most since 2001",
       "dek": "NFL teams ahead at the break won 77.0% of the time from 2001 to 2025, and Baltimore has won 4 of its 10 halftime leads, one of the 6 a 35-13 home loss to Cincinnati, where it plays Thursday night.",
