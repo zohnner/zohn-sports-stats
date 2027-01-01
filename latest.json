@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T17:40:53.225Z",
+  "ranAt": "2027-01-01T21:30:52.448Z",
   "dryRun": false,
-  "itemCount": 598,
+  "itemCount": 610,
   "watching": 65,
   "health": [
     {
@@ -175,53 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|injury|2027-01-01",
-      "firedAt": "2027-01-01T17:40:53.225Z",
+      "id": "houston-texans|injury|2027-01-01",
+      "firedAt": "2027-01-01T21:30:52.448Z",
       "update": false,
       "entity": {
-        "name": "Green Bay Packers",
+        "name": "Houston Texans",
         "kind": "team",
         "sport": "nfl",
-        "team": "GB",
+        "team": "HOU",
         "teamId": null
       },
       "event": "injury",
-      "headline": "Bears put Sam Roush on injured reserve after he played through lacerated kidney vs. Packers",
+      "headline": "Texans place DT Tommy Togiai, KR Nikko Remigio on IR",
       "sourceFamilies": [
         "google_news",
-        "trends",
         "yahoo"
       ],
-      "sourceCount": 3,
-      "mentionCount": 3,
+      "sourceCount": 2,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T17:11:35.000Z",
-      "score": 36,
+      "firstSeenAt": "2027-01-01T21:00:54.000Z",
+      "score": 17,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Packers’ Matt LaFleur Clears the Air on Kaleb Johnson’s Benching - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTmF5Z3g0YldfQ21kZGh4Zi1YT3had3BpXzI1amRlVkljU1FXYUtBLTR1d1J5QUJyMkhwdkgwR2R1Nm5jN24yMEVNdjd0b0p3clB5c0FLZ2FGQTViaVVEbW5sTjBhSUxuSEU5UktHUmJiNkZObUFFUV9NUlpmNmJ0MkE4MHdtWWlNRzlQbUFJeXZYZFpFWXdhc3JoYVp1a0FydUE?oc=5",
-          "at": "2027-01-01T17:11:35.000Z"
-        },
-        {
           "family": "yahoo",
-          "title": "Bears put Sam Roush on injured reserve after he played through lacerated kidney vs. Packers",
-          "url": "https://sports.yahoo.com/nfl/articles/bears-put-sam-roush-injured-171339344.html",
-          "at": "2027-01-01T17:13:39.000Z"
+          "title": "Texans place DT Tommy Togiai, KR Nikko Remigio on IR",
+          "url": "https://sports.yahoo.com/nfl/articles/texans-place-dt-tommy-togiai-210054886.html",
+          "at": "2027-01-01T21:00:54.000Z"
         },
         {
-          "family": "trends",
-          "title": "sam roush",
-          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bears-put-sam-roush-on-injured-reserve-after-he-played-through-lacerated-kidney-vs-packers",
-          "at": "2027-01-01T17:20:00.000Z"
+          "family": "google_news",
+          "title": "Everything Texans DE Will Anderson Jr. said ahead of Week 17 vs. Packers on MNF - Texans Wire",
+          "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxNc0FKM3lVTWVZQjBuMlp4WkRWYnBsTFJmdnVUZHRmY1ItM1BmRW9pblBXM3lialBRYjRsZnpNQTktbUtHNXdySnN1QUJPN3R1SzQwX0xBWjZOQ29DQWhDaDZYUGJ2b0JNZm4tVU52RXRTYUdQMzJGNkNpYkhpVk1lSUhxRWlJOWUtVUl0eTIwUVg5ZkVlazZqMl9ld0tGLWU4dWFwNGVtT053Uld2T1JhYTExWFlNaDJJQkFPd1FDT2hTaDdCdGdSa0FaQkFQSXJpdW5kTE83T1A4MVE2cGRqakdQeXg?oc=5",
+          "at": "2027-01-01T21:20:00.000Z"
         }
       ],
       "searchHints": [
-        "Green Bay Packers press conference",
-        "Green Bay Packers injury",
-        "Green Bay Packers locker room"
+        "Houston Texans press conference",
+        "Houston Texans injury",
+        "Houston Texans locker room"
       ]
     }
   ]
