@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T00:00:56.345Z",
+  "ranAt": "2027-01-01T00:20:53.507Z",
   "dryRun": false,
-  "itemCount": 625,
+  "itemCount": 620,
   "watching": 65,
   "health": [
     {
@@ -175,59 +175,60 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|released|2026-12-31",
-      "firedAt": "2027-01-01T00:00:56.345Z",
+      "id": "aaron-rodgers|remarks|2026-12-31",
+      "firedAt": "2027-01-01T00:20:53.507Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "anthony gill",
+      "event": "remarks",
+      "headline": "Jameis Winston had a blunt 7-word response to Giants-Aaron Rodgers rumors - USA Today",
       "sourceFamilies": [
         "google_news",
-        "trends",
-        "yahoo"
+        "shows"
       ],
-      "sourceCount": 3,
-      "mentionCount": 4,
+      "sourceCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2026-12-31T23:40:00.000Z",
-      "score": 42,
-      "showUploads": [],
+      "firstSeenAt": "2027-01-01T00:00:38.000Z",
+      "score": 29,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "NFL on CBS’ Ross Tucker Talks Giants, Lions, 49ers, Bills & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=BvlTcPwEwVE",
+          "fullShow": false,
+          "namesEntity": false
+        }
+      ],
       "sources": [
         {
-          "family": "trends",
-          "title": "anthony gill",
-          "url": "https://www.hoopsrumors.com/2026/12/southeast-notes-green-wizards-antetokounmpo-flemings.html",
-          "at": "2026-12-31T23:40:00.000Z"
+          "family": "shows",
+          "title": "NFL on CBS’ Ross Tucker Talks Giants, Lions, 49ers, Bills & More with Rich Eisen | Full Interview",
+          "url": "https://www.youtube.com/watch?v=BvlTcPwEwVE",
+          "at": "2027-01-01T00:00:38.000Z"
         },
         {
           "family": "google_news",
-          "title": "Anthony Davis trade official, Warriors send Draymond Green to Wizards - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOOUNDVlZacWU5NlFRS2hYd2lNdXZ6UlNYVi1PeFh4V1J0XzJERWE4a1c1WEd2VGxTd1FhZVpoby1jbmtyQ2xqRlFSX2NBc2t3aXhZN2hjZjFtSFl5VXliU1lxOW1tSkhqV09sQ2tTemxSSDA4NGFocmkxQldvbTRHejZuX19uUWtyQm1ieHJVakN1eEZoWXZZcWlhanpVbnlGa01WZC1tSGp5S3NwOTVuR2h6ZkQyall5VUQ4S21IRlhRLXR6eGthWEtjVnZtek44?oc=5",
-          "at": "2026-12-31T23:42:00.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Anthony Davis trade official, Warriors send Draymond Green to Wizards",
-          "url": "https://sports.yahoo.com/nba/articles/anthony-davis-trade-official-warriors-234235208.html",
-          "at": "2026-12-31T23:42:35.000Z"
+          "title": "Jameis Winston had a blunt 7-word response to Giants-Aaron Rodgers rumors - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPLWtBSWhyZElSYUVlUlRMWUdFdmp6eWh6NXZYRXdwdHpldVdja0EyeGo4dFY0NmVHcVl2STIzaE1YUjZBN2cybXpwVjJuaUhZc0NONFV4cXVYVlNvaEtNZTZFTE5wd3BVWjFPNFBkeU1jU2dNWHU3S3BBc01rbGtBbmxhR3dqUVVPM3h2RklPZEtrcktIR2JYSDk5dkJWRGZ0NXJKWlBOTER0Q3FZNUE0?oc=5",
+          "at": "2027-01-01T00:11:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Warriors GM Sends Emotional Message to Draymond Green After Anthony Davis Trade - Heavy.com",
-          "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPTzltNXY4cmYyWW5PWS05X2NvR2dUZGFFMUFKUEotVHJERXBoODMtckRBeWtrLUJFRkFNTW82b1F4Q0NiSzlzdEJLZFhYVHpZZnV4TkFrcFRzcHlBSW5aa2pMVElreHBHMTB1TEZDUG1IUEtPbHQ1MlZaOVlNYTBneEM0ajJ5NGl0ZlB1VEZKS0d5SWNJYTVXLU9VNE5udjg?oc=5",
-          "at": "2026-12-31T23:45:37.000Z"
+          "title": "Jameis Winston is better for the New York Giants than ‘dink-and-dunk’ Aaron Rodgers, says Chris Simms - www.hitc.com",
+          "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxNNGNmbGJzbDNYUURYTDNhNzNhUk9yQllSNHFDMHkzUjUzWlNId1ZZX0NXQzZEUjU5c2MyaHd5RzRFTGNHcTJtWkktOThIVklkOHlDclIxbVN5VDk4bmprX2lrSlNzUUFwWlF4a1kwODZZcm1CaWZtWVAyeXJUN1ZZaU5aZ2N6dzE5akoydmotX2RKWWg4QUg3eHo4WU1BUWg3M1lpbVF0d19KdUU5cWpiOXNZR3ZLRDlMelpNbg?oc=5",
+          "at": "2027-01-01T00:15:00.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis released",
-        "Anthony Davis locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers remarks",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
