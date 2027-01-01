@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T01:01:04.773Z",
+  "ranAt": "2027-01-01T02:41:13.564Z",
   "dryRun": false,
-  "itemCount": 634,
+  "itemCount": 582,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "lamar-jackson|injury|2026-12-31",
-      "firedAt": "2027-01-01T01:01:04.773Z",
+      "id": "kirby-smart|remarks|2026-12-31",
+      "firedAt": "2027-01-01T02:41:13.564Z",
       "update": false,
       "entity": {
-        "name": "Lamar Jackson",
-        "kind": "qb",
-        "sport": "nfl",
-        "team": null,
-        "teamId": null
+        "name": "Kirby Smart",
+        "kind": "coach",
+        "sport": "ncaaf",
+        "team": "UGA",
+        "teamId": 61
       },
-      "event": "injury",
-      "headline": "lamar jackson",
+      "event": "remarks",
+      "headline": "What Kirby Smart said about BYU ahead of the Peach Bowl - Deseret News",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T00:40:00.000Z",
-      "score": 31,
+      "firstSeenAt": "2027-01-01T02:30:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "lamar jackson",
-          "url": "https://sports.yahoo.com/nfl/articles/happened-lamar-jackson-played-final-002708307.html",
-          "at": "2027-01-01T00:40:00.000Z"
+          "family": "google_news",
+          "title": "What Kirby Smart said about BYU ahead of the Peach Bowl - Deseret News",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNaDRmZzRfVUZEZkRuTnluOXE3eFBRcVNlWmttTHJZR2dKZEFteGp6V0pwYWlKTUFJZE1DOW1YdnhrWnFhallCMVAyeUNkU1JsY19nUkl5MmcyTnpRV1NBbkNrRWJHLVdJTUF6elpqMldsbkdxY2U1OVlCWkNsdkU5QnlDak5wMzIzUVgycWREamF1TEFSbFlXaEM2U3llRF9TZlc0UTFtamNRVUF2?oc=5",
+          "at": "2027-01-01T02:30:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Ravens End Lamar Jackson Season After Injury Setbacks - Peradaban.id",
-          "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9GWFZwWHhUQjEzbEI0b2JyNjVIeEd5eXdSSUJ0TEhzWXNYSVVRanIxZjBNOFltdlJPTzA1UjVBeDl4YW4tQU5NQTBQSGstTW1rVm9ZeUFtUXdqdVZvcFE?oc=5",
-          "at": "2027-01-01T00:54:38.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Ravens End Lamar Jackson Season After Thumb Injury - BeritaJejaring.co.id",
-          "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5CYklmalk1Q1RFN2dod3hlSmtraE1zdm9SM1VyV3NsT0JuQnloTG1hQ2g5TEI5TnlpLURmZEFDeHd0STgzZDVWU21KazlwanpjaDQyZnU2MGk2b3JOa1U0cXVpVzIyV3dz?oc=5",
-          "at": "2027-01-01T00:57:06.000Z"
+          "family": "yahoo",
+          "title": "What Kirby Smart said ahead of facing BYU in the Peach Bowl",
+          "url": "https://sports.yahoo.com/college-football/articles/kirby-smart-said-ahead-facing-023022682.html",
+          "at": "2027-01-01T02:30:22.000Z"
         }
       ],
       "searchHints": [
-        "Lamar Jackson press conference",
-        "Lamar Jackson injury",
-        "Lamar Jackson locker room"
+        "Kirby Smart press conference",
+        "Kirby Smart remarks",
+        "Kirby Smart locker room"
       ]
     }
   ]
