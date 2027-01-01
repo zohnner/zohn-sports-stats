@@ -36,7 +36,68 @@ const SNAPSHOTS = {
     // Read by the page itself (D-271): js/nflPlayoffPath.js, which otherwise
     // needs all 18 weekly scoreboards on a first visit.
     'nfl-playoff-path': { proxy: 'nfl',         kind: 'playoff-path', servedBy: 'js/nflPlayoffPath.js', build: buildPlayoffPath },
+    // Read by every game page (functions/_espnSource.js gameSnapshot, D-275) and
+    // by tools/gen-sitemap.cjs, which lists the finished games in these files.
+    'games-nfl':   { proxy: 'nfl',   kind: 'games', build: () => buildGames('nfl') },
+    'games-ncaaf': { proxy: 'ncaaf', kind: 'games', build: () => buildGames('ncaaf', '&groups=80') },
+    'games-nba':   { proxy: 'nba',   kind: 'games', build: () => buildGames('nba') },
+    'games-ncaab': { proxy: 'ncaab', kind: 'games', build: () => buildGames('ncaab', '&groups=50&limit=500') },
+    'games-wnba':  { proxy: 'wnba',  kind: 'games', build: () => buildGames('wnba') },
 };
+
+// Game snapshots cover the days a game page is most likely to be opened or
+// crawled: two weeks back (the sitemap's window) through tomorrow.
+const GAME_DAYS_BACK = 13, GAME_DAYS_AHEAD = 1;
+
+// ESPN files a scoreboard under the US Eastern date.
+function etDay(ms) {
+    const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+        .formatToParts(new Date(ms)).map(x => [x.type, x.value]));
+    return `${p.year}${p.month}${p.day}`;
+}
+function gameDays(now = Date.now()) {
+    const days = [];
+    for (let d = -GAME_DAYS_BACK; d <= GAME_DAYS_AHEAD; d++) days.push(etDay(now + d * 86400000));
+    return [...new Set(days)];
+}
+
+// Pure: daily scoreboards -> { games: { id: [date, away, home, awayScore, homeScore,
+// state, detail, venue] } }, the fields a game page's head reads. state is ESPN's
+// pre/in/post; scores are null before tip-off.
+function shapeGames(boards) {
+    const games = {};
+    for (const body of boards) {
+        if (!body || !Array.isArray(body.events)) return { error: 'a scoreboard had no events array' };
+        for (const ev of body.events) {
+            const comp = (ev.competitions || [])[0];
+            const side = w => ((comp && comp.competitors) || []).find(c => c.homeAway === w) || {};
+            const type = (comp && comp.status && comp.status.type) || {};
+            const away = side('away'), home = side('home');
+            const aName = away.team && away.team.displayName, hName = home.team && home.team.displayName;
+            if (!ev.id || !comp || !aName || !hName || Number.isNaN(Date.parse(ev.date))) continue;
+            const state = ['pre', 'in', 'post'].includes(type.state) ? type.state : 'pre';
+            const score = c => (state === 'pre' || c.score == null || c.score === '') ? null : Number(c.score);
+            games[String(ev.id)] = [ev.date, aName, hName, score(away), score(home), state,
+                type.shortDetail || type.detail || '', (comp.venue && comp.venue.fullName) || ''];
+        }
+    }
+    return { data: { games } };
+}
+
+// Pure: a games snapshot file -> [[id, YYYY-MM-DD]] for its finished games, the
+// ones whose page has a real head to show (tools/gen-sitemap.cjs lists them).
+function finishedGames(file) {
+    const games = (file && file.data && file.data.games) || {};
+    return Object.entries(games).filter(([, r]) => Array.isArray(r) && r[5] === 'post')
+        .map(([id, r]) => [id, String(r[0]).slice(0, 10)]).sort((a, b) => (a[1] < b[1] ? 1 : a[1] > b[1] ? -1 : 0));
+}
+
+async function buildGames(sport, extra = '', now = Date.now()) {
+    const got = await Promise.all(gameDays(now).map(day => runProxy({ proxy: sport }, `?path=/scoreboard&dates=${day}${extra}`)));
+    const failed = got.find(g => g.error);
+    if (failed) return failed;
+    return shapeGames(got.map(g => g.body));
+}
 
 const NFL_WEEKS = 18, NFL_GAMES = 272;
 
@@ -198,7 +259,7 @@ async function main() {
     if (failed === only.length) process.exitCode = 1;
 }
 
-module.exports = { SNAPSHOTS, trimStandings, countTeams, shape, nextFile, shapePlayoffPath };
+module.exports = { SNAPSHOTS, trimStandings, countTeams, shape, nextFile, shapePlayoffPath, shapeGames, gameDays, etDay, finishedGames };
 
 if (require.main === module) {
     main().catch(e => { console.error(e.message); process.exitCode = 1; });

@@ -157,6 +157,29 @@ export function assetSnapshot(env, base, name) {
     };
 }
 
+// D-275: one game's row from content/espn/games-<sport>.json, rebuilt as the
+// slice of an ESPN /summary body the game templates read. Pass as fileSnapshot.
+export function summaryFromGameRow(row) {
+    const [date, away, home, awayScore, homeScore, state, detail, venue] = row;
+    const side = (homeAway, name, score) => ({ homeAway, score: score == null ? undefined : String(score), team: { displayName: name } });
+    return {
+        header: { competitions: [{
+            date,
+            status: { type: { state, shortDetail: detail, detail, completed: state === 'post' } },
+            competitors: [side('away', away, awayScore), side('home', home, homeScore)],
+        }] },
+        gameInfo: venue ? { venue: { fullName: venue } } : {},
+    };
+}
+
+export function gameSnapshot(env, base, sport, id) {
+    return async () => {
+        const file = await assetSnapshot(env, base, `games-${sport}`)();
+        const row = file && file.data && file.data.games && file.data.games[id];
+        return Array.isArray(row) ? { fetchedAt: file.fetchedAt, data: summaryFromGameRow(row) } : null;
+    };
+}
+
 export function etStamp(ms) {
     return new Date(ms).toLocaleString('en-US', {
         timeZone: 'America/New_York', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',

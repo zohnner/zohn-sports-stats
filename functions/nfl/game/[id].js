@@ -6,7 +6,7 @@
 // Same HTML for humans and bots; any error falls back to the untouched app.
 
 import { shell, rawShell, ogCardUrl, setOgImage } from '../../_shell.js';
-import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from '../../_espnSource.js';
+import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl, gameSnapshot } from '../../_espnSource.js';
 
 function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({
@@ -33,6 +33,7 @@ export async function onRequest(context) {
         if (!id || !env.ASSETS) return shell(env, request.url);
         const src = await readSource(`summary:nfl:${id}`, `https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=${id}`, {
             maxStaleMs: TOLERANCE.game, validate: SHAPES.summary, waitUntil: p => context.waitUntil(p),
+            fileSnapshot: gameSnapshot(env, request.url, 'nfl', id),
             init: { headers: { 'User-Agent': ESPN_UA }, cf: { cacheTtl: 120, cacheEverything: true } },
         });
         if (!src.data) return shell(env, request.url);

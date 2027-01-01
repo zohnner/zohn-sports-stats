@@ -9,7 +9,7 @@
 ## Sport scope
 Live, in scope for feature work: **MLB** (primary), **NFL** (D-012/D-014), **NCAAF** (D-042), **NCAAB** (D-052), **WNBA** (D-092), **NBA** (D-161, an ESPN rebuild, not the old Ball Don't Lie layer). **NHL is preview-only: do not propose NHL work unprompted.**
 
-Known permanent gaps (no free data source, don't retry without a new paid source): NCAAF injuries and depth charts (D-125); Rankings for pro leagues (no poll exists). Gaps that are just unbuilt: NCAAB player detail (#117), NBA Playoff Picture, NCAAB crawlable team URLs, WNBA team page, a game list in the sitemap (D-274). **Docs here have gone stale before** (NCAAF leaders were "deferred" in this file for two months after they shipped): check the code, and the live site, before trusting a claim that something is missing.
+Known permanent gaps (no free data source, don't retry without a new paid source): NCAAF injuries and depth charts (D-125); Rankings for pro leagues (no poll exists). Gaps that are just unbuilt: NCAAB player detail (#117), NBA Playoff Picture, NCAAB crawlable team URLs, WNBA team page. **Docs here have gone stale before** (NCAAF leaders were "deferred" in this file for two months after they shipped): check the code, and the live site, before trusting a claim that something is missing.
 
 ## Response Standards
 **Confidence flagging:** flag any claim you're less than 90% confident in. Say "I'm not sure about this" rather than stating uncertain things as fact.
@@ -105,7 +105,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `tools/contract-check.cjs` + `tools/contracts/` | Nightly upstream contract monitor. **Change a mirrored client fetch → update its contract in the same commit; a story citing a new route needs a matching contract `sources`** |
 | `tools/heat/` + `tools/insiders/` | Read-only story discovery for the clip pipeline (D-220) |
 | `tools/fields/` + `content/nfl/fields/` | NFL home field profiles; `build-index.cjs --check` is the CI gate |
-| `tools/nba-standings.cjs` / `tools/ncaaf-teams.cjs` / `tools/espn-snapshots.cjs` | Daily snapshots for ESPN-blocked edge pages; `espn-snapshots` runs the page's own `/api` proxy in Actions and commits `content/espn/*.json`, read via `readSource`'s `fileSnapshot` (D-262); `/api/nflsos` serves its own `nfl-sos` snapshot (D-266). Tests: `tests/espnSnapshots`, `nflSosSnapshot` |
+| `tools/nba-standings.cjs` / `tools/ncaaf-teams.cjs` / `tools/espn-snapshots.cjs` | Daily snapshots for ESPN-blocked edge pages; `espn-snapshots` runs the page's own `/api` proxy in Actions and commits `content/espn/*.json`, read via `readSource`'s `fileSnapshot` (D-262); `/api/nflsos` serves its own `nfl-sos` snapshot (D-266); `games-<sport>` (15 days of games) is every game page's head while ESPN is DOWN (`gameSnapshot`) and the sitemap's game list (D-275). Tests: `tests/espnSnapshots`, `nflSosSnapshot` |
 | `tools/gen-sitemap.cjs` | Sitemap generator, refreshed daily by workflow |
 | `content/<sport>/stories/` | Committed stories: `.md` + `.facts.json` + `.social.md` + generated `index.json` |
 | `migrations/` | D1 schema |

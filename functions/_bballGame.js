@@ -7,7 +7,7 @@
 // opens the viewer: the reader's browser then fetches ESPN itself.
 
 import { shell, rawShell, ogCardUrl, setOgImage } from './_shell.js';
-import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl } from './_espnSource.js';
+import { readSource, TOLERANCE, SHAPES, staleNote, pageCacheControl, gameSnapshot } from './_espnSource.js';
 
 export const BBALL_GAME = {
     nba:   { path: 'basketball/nba',                    label: 'NBA' },
@@ -76,6 +76,7 @@ export async function bballGamePage(context, sport) {
         if (!id || !env.ASSETS || !BBALL_GAME[sport]) return shell(env, request.url);
         const src = await readSource(`summary:${sport}:${id}`, `https://site.web.api.espn.com/apis/site/v2/sports/${BBALL_GAME[sport].path}/summary?event=${id}`, {
             maxStaleMs: TOLERANCE.game, validate: SHAPES.summary, waitUntil: p => context.waitUntil(p),
+            fileSnapshot: gameSnapshot(env, request.url, sport, id),
             init: { headers: { 'User-Agent': ESPN_UA }, cf: { cacheTtl: 120, cacheEverything: true } },
         });
         const head = src.data && bballGameHead(sport, id, src.data);
