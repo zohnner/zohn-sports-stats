@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T05:30:54.705Z",
+  "ranAt": "2027-01-01T11:21:07.123Z",
   "dryRun": false,
-  "itemCount": 560,
+  "itemCount": 553,
   "watching": 65,
   "health": [
     {
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -61,14 +61,14 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -151,70 +151,76 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": false,
-      "status": 503
+      "ok": true,
+      "status": 200
     }
   ],
   "candidates": [
     {
-      "id": "josh-allen|remarks|2027-01-01",
-      "firedAt": "2027-01-01T05:30:54.705Z",
+      "id": "denver-broncos|remarks|2027-01-01",
+      "firedAt": "2027-01-01T11:21:07.123Z",
       "update": false,
       "entity": {
-        "name": "Josh Allen",
-        "kind": "qb",
+        "name": "Denver Broncos",
+        "kind": "team",
         "sport": "nfl",
-        "team": null,
+        "team": "DEN",
         "teamId": null
       },
       "event": "remarks",
-      "headline": "“Josh Allen would never do that”: NFL fans react to Tom Brady’s take on Nick Sirianni–Zach Ertz controversy - Sportskeeda",
+      "headline": "Denver Broncos know how to respond when adversity strikes - Mile High Report",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T05:04:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2027-01-01T11:00:00.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "“Josh Allen would never do that”: NFL fans react to Tom Brady’s take on Nick Sirianni–Zach Ertz controversy - Sportskeeda",
-          "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOYnRSWDFJWmE1ZE5UYnFXX2otakdqdlpJaGktUHVXN096S3gxXzdDY1N1V0tfaUI0LW16eGRTOFVnMlpnQkVfdEhoblZlNFdzSG5fZlVGSEZ0OGw2T2JQaXpDZGxWZl9neFhGQ2h6cWZoUHlneVZkR2MySDhHdzFBMVVKMFhEOXJaZzZZTlhVN0JmQkR0ZGR2bGJPSUR2WUxDN0s0ZTNLcFNUZndHV3JtblBpZExyMnJNX0tUaXZZbTlfdFY1?oc=5",
-          "at": "2027-01-01T05:04:00.000Z"
+          "title": "Denver Broncos know how to respond when adversity strikes - Mile High Report",
+          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPaElmaTNaY05YNWVpcG1yMFk5cGQyMUNMcnpCVGdyZ0xCY1YxRGJwbE1SdE1zSnFEY3ZUbkR5MlUzeHR6ampzald0aFkya0xUaWV1clctem1fODNyb2pqMTBvSFA4bGRyLTc3QjhzYzA1V09JMnQ0VG5CS0I3MWJuVl9KbmJjd1hMY2E1TVBjcmpEQmFnZzRJM3Zlcnd4YzBvcTlNX1VhYVNBcW1w?oc=5",
+          "at": "2027-01-01T11:00:00.000Z"
         },
         {
-          "family": "trends",
-          "title": "mvp race nfl",
-          "url": "https://www.nfl.com/news/week-17-nfl-mvp-tracker-case-for-against-top-five-candidates-to-win-award",
-          "at": "2027-01-01T05:10:00.000Z"
+          "family": "google_news",
+          "title": "Broncos know how to respond when adversity strikes - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPQ3VNVXpHaTNtdjlqdnlWTkFHY0lfUU5uNVJ5RDVheGZXYjFIRjU2aS1UQmtXNUdKWmJMdHUtLVlEY094clFUTUFIcmd1WUFKZDBSeF9EcmlJdUFQZFFaNVUtTmFWdWpUTk5tT2xxYnY3Rlk5U1dSN0xjTFVpWWl5NVVCbm1qTWlkZnFyTnd2LVZfSG5ZQnc?oc=5",
+          "at": "2027-01-01T11:00:00.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Broncos know how to respond when adversity strikes",
+          "url": "https://sports.yahoo.com/nfl/articles/broncos-know-respond-adversity-strikes-110000565.html",
+          "at": "2027-01-01T11:00:00.000Z"
         }
       ],
       "searchHints": [
-        "Josh Allen press conference",
-        "Josh Allen remarks",
-        "Josh Allen locker room"
+        "Denver Broncos press conference",
+        "Denver Broncos remarks",
+        "Denver Broncos locker room"
       ]
     }
   ]
