@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T17:30:54.173Z",
+  "ranAt": "2027-01-01T17:40:53.225Z",
   "dryRun": false,
-  "itemCount": 605,
+  "itemCount": 598,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "green-bay-packers|benched|2027-01-01",
-      "firedAt": "2027-01-01T17:30:54.173Z",
+      "id": "green-bay-packers|injury|2027-01-01",
+      "firedAt": "2027-01-01T17:40:53.225Z",
       "update": false,
       "entity": {
         "name": "Green Bay Packers",
@@ -185,25 +185,20 @@
         "team": "GB",
         "teamId": null
       },
-      "event": "benched",
-      "headline": "Packers’ Matt LaFleur Clears the Air on Kaleb Johnson’s Benching - Heavy.com",
+      "event": "injury",
+      "headline": "Bears put Sam Roush on injured reserve after he played through lacerated kidney vs. Packers",
       "sourceFamilies": [
         "google_news",
+        "trends",
         "yahoo"
       ],
-      "sourceCount": 2,
+      "sourceCount": 3,
       "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T17:01:23.000Z",
-      "score": 18,
+      "firstSeenAt": "2027-01-01T17:11:35.000Z",
+      "score": 36,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Jeffery Simmons had perfect response to playing every snap vs. Packers - Yahoo Sports",
-          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTJuWHBWNnBWbU1GdEVNR2x1eDZYRGJsbUZWa1JOUVZSb1FtbHZ1R3IwNEl2U2VvdUxDa0xPb3dwTEtEVkxaS0NZU0huc0ZEVG01WEJnYWJSTGw5cGhvalJxUEtuaXJVVURiQl9haHZEU2ZVRjJ3WERCZFJ2bEI3aFBoNWtrWmVURXI1SDUwb3dfdVU?oc=5",
-          "at": "2027-01-01T17:01:23.000Z"
-        },
         {
           "family": "google_news",
           "title": "Packers’ Matt LaFleur Clears the Air on Kaleb Johnson’s Benching - Heavy.com",
@@ -215,11 +210,17 @@
           "title": "Bears put Sam Roush on injured reserve after he played through lacerated kidney vs. Packers",
           "url": "https://sports.yahoo.com/nfl/articles/bears-put-sam-roush-injured-171339344.html",
           "at": "2027-01-01T17:13:39.000Z"
+        },
+        {
+          "family": "trends",
+          "title": "sam roush",
+          "url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/bears-put-sam-roush-on-injured-reserve-after-he-played-through-lacerated-kidney-vs-packers",
+          "at": "2027-01-01T17:20:00.000Z"
         }
       ],
       "searchHints": [
         "Green Bay Packers press conference",
-        "Green Bay Packers benched",
+        "Green Bay Packers injury",
         "Green Bay Packers locker room"
       ]
     }
