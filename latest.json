@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T03:21:11.256Z",
+  "ranAt": "2027-01-01T03:40:53.288Z",
   "dryRun": false,
-  "itemCount": 572,
+  "itemCount": 520,
   "watching": 65,
   "health": [
     {
@@ -13,8 +13,8 @@
     {
       "id": "google-news-2",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-3",
@@ -157,64 +157,64 @@
     {
       "id": "show-the-rich-eisen-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     }
   ],
   "candidates": [
     {
-      "id": "devin-booker|injury|2026-12-31",
-      "firedAt": "2027-01-01T03:21:11.256Z",
+      "id": "stephen-curry|trade|2026-12-31",
+      "firedAt": "2027-01-01T03:40:53.288Z",
       "update": false,
       "entity": {
-        "name": "Devin Booker",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "NBA Upgrades Devin Booker Foul After VJ Edgecombe Injury - BeritaJejaring.co.id",
+      "event": "trade",
+      "headline": "Stephen Curry, Steve Kerr pay tribute to Draymond Green, whose Warriors jersey will be retired",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T03:00:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2027-01-01T03:32:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "devin booker",
-          "url": "https://www.espn.com/nba/story/_/id/50931878/sixers-tyrese-maxey-defends-response-devin-booker-foul",
-          "at": "2027-01-01T03:00:00.000Z"
+          "family": "google_news",
+          "title": "Stephen Curry, Steve Kerr pay tribute to Draymond Green, whose Warriors jersey will be retired - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMi7wFBVV95cUxOd3BLeEJqLTZyVXBFNkNoQlhOMFUyVWR5OUZiVy1GWkwxb05hTWRJcml2R1paYUdCTGxhWHVuV3huSEZXSzJJYVlMNGh5VXMwQ3N3c29uOTU0cU1fdnJ1N3NEY0hJM0VWMmhsWkd3NVNMQWd3UzFud3lYaXB5X2gtOHhEaWRtRmF1T1o2RlU4S0lGX2xiQlhhVU5IWTRhYzQ1Q0VVaG5HX1RTdWl2UWFxbGF3aDJqWjB3NkFzRkhta05tRDQyXzAxT0NTaXRVVWNweXdxVjJpSmd4c0FvWDNOLTVfeVV4VC1BWERtQWVyZw?oc=5",
+          "at": "2027-01-01T03:32:00.000Z"
         },
         {
-          "family": "google_news",
-          "title": "NBA Upgrades Devin Booker Foul After VJ Edgecombe Injury - BeritaJejaring.co.id",
-          "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFAzSnFBdVc1eEdtaTQ2c0RpYWFzR0U0NHRCY2QteFkwN2NjSnp2bnYtOHJDQW1LT0didWhOcHZJbzU5V2czMUxzZ2lBTzdaQl8xejBnZ2lKR28zVHRlMjB2bmsta2Z3aThpYlcwWWFXeFBzdDA?oc=5",
-          "at": "2027-01-01T03:16:41.000Z"
+          "family": "yahoo",
+          "title": "Stephen Curry, Steve Kerr pay tribute to Draymond Green, whose Warriors jersey will be retired",
+          "url": "https://sports.yahoo.com/nba/breaking-news/article/stephen-curry-steve-kerr-pay-tribute-to-draymond-green-whose-warriors-jersey-will-be-retired-033225071.html",
+          "at": "2027-01-01T03:32:25.000Z"
         }
       ],
       "searchHints": [
-        "Devin Booker press conference",
-        "Devin Booker injury",
-        "Devin Booker locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry trade",
+        "Stephen Curry locker room"
       ]
     }
   ]
