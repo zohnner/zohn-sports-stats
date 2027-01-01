@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T16:20:53.456Z",
+  "ranAt": "2027-01-01T17:30:54.173Z",
   "dryRun": false,
-  "itemCount": 618,
+  "itemCount": 605,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2027-01-01",
-      "firedAt": "2027-01-01T16:20:53.456Z",
+      "id": "green-bay-packers|benched|2027-01-01",
+      "firedAt": "2027-01-01T17:30:54.173Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Green Bay Packers",
+        "kind": "team",
+        "sport": "nfl",
+        "team": "GB",
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Jonathan Kuminga trade looks better for Warriors after Anthony Davis move - Blue Man Hoop",
+      "event": "benched",
+      "headline": "Packers’ Matt LaFleur Clears the Air on Kaleb Johnson’s Benching - Heavy.com",
       "sourceFamilies": [
         "google_news",
-        "trends"
+        "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T16:00:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2027-01-01T17:01:23.000Z",
+      "score": 18,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Jonathan Kuminga trade looks better for Warriors after Anthony Davis move - Blue Man Hoop",
-          "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPSHVWS2MxN21hSW5pTDJWOUtQLUxJMzlROUlqcVd1M0NsTVFHN3U4MmEwMlA3bFM3OENGS3F4S1JZRWd2MTI3c3BkakhSOV9vYkR5M3UyVmJ0VkE5TS1rMzNsalJGRHoxbUlWVGRTQVg0ZGxvTEpyQ2NnbFhSRjU5LTB6dVZWQjYzYV9HQWpvOXpyRXowbURDSg?oc=5",
-          "at": "2027-01-01T16:00:00.000Z"
+          "title": "Jeffery Simmons had perfect response to playing every snap vs. Packers - Yahoo Sports",
+          "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNNTJuWHBWNnBWbU1GdEVNR2x1eDZYRGJsbUZWa1JOUVZSb1FtbHZ1R3IwNEl2U2VvdUxDa0xPb3dwTEtEVkxaS0NZU0huc0ZEVG01WEJnYWJSTGw5cGhvalJxUEtuaXJVVURiQl9haHZEU2ZVRjJ3WERCZFJ2bEI3aFBoNWtrWmVURXI1SDUwb3dfdVU?oc=5",
+          "at": "2027-01-01T17:01:23.000Z"
         },
         {
-          "family": "trends",
-          "title": "magic johnson",
-          "url": "https://www.espn.com/nba/story/_/id/50933236/warriors-plan-retire-draymond-green-no-23-jersey",
-          "at": "2027-01-01T16:00:00.000Z"
+          "family": "google_news",
+          "title": "Packers’ Matt LaFleur Clears the Air on Kaleb Johnson’s Benching - Heavy.com",
+          "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOTmF5Z3g0YldfQ21kZGh4Zi1YT3had3BpXzI1amRlVkljU1FXYUtBLTR1d1J5QUJyMkhwdkgwR2R1Nm5jN24yMEVNdjd0b0p3clB5c0FLZ2FGQTViaVVEbW5sTjBhSUxuSEU5UktHUmJiNkZObUFFUV9NUlpmNmJ0MkE4MHdtWWlNRzlQbUFJeXZYZFpFWXdhc3JoYVp1a0FydUE?oc=5",
+          "at": "2027-01-01T17:11:35.000Z"
+        },
+        {
+          "family": "yahoo",
+          "title": "Bears put Sam Roush on injured reserve after he played through lacerated kidney vs. Packers",
+          "url": "https://sports.yahoo.com/nfl/articles/bears-put-sam-roush-injured-171339344.html",
+          "at": "2027-01-01T17:13:39.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Green Bay Packers press conference",
+        "Green Bay Packers benched",
+        "Green Bay Packers locker room"
       ]
     }
   ]
