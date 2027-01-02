@@ -4884,3 +4884,13 @@ Tests: `tests/gameKit.test.js`.
 **What.** One template, `functions/_bballGame.js`, serves all three leagues through thin `functions/{nba,ncaab,wnba}/game/[id].js` wrappers, on the NFL/NCAAF pattern: per-game title, description, SportsEvent JSON-LD, share card and a crawlable snapshot from ESPN's `/summary`, with `__SS_ROUTE = {sport}-game-{id}`. Any failure serves the fail-safe shell, which `_shell.js` now routes to the same view, so the viewer still opens. `_loadFromHash` gained the matching branch and `_viewPath` maps the views to their paths. `/nba/*`, `/ncaab/*` and `/wnba/*` were already in `_routes.json`.
 
 **Limits.** While ESPN refuses Cloudflare (D-176) every server read is DOWN, so today these pages, like the NFL and NCAAF game pages, serve the fail-safe head ("NBA Game Center — …"), not the matchup. Game URLs are not added to the sitemap: thousands of pages with the same generic head would cost crawl budget before they earn anything. Found while checking: `tools/gen-sitemap.cjs` asks ESPN for `dates=START-END` ranges, which now return no events for any sport (single days work), so the sitemap has never listed a game. A daily game snapshot (D-262 pattern) would give these pages real matchup heads and is the step before listing them.
+
+---
+
+## D-NEXT — Video studio: every data video expires, as a tombstone (2027-01-01)
+
+**Why.** Only posted videos ever expired, so every data video nobody posted kept its file for good and filled the 900 MB KV budget. The owner picked the new windows.
+
+**What.** A data video keeps its file 14 days from its date while unposted, 7 if archived and 14 once posted (was 60). Interview clips are unchanged: posted ones 14 days after posting (D-272), unposted ones never. Expiring is a tombstone: the batch call `POST /api/admin/videos {"expire": [ids]}` (10 ids, one index write) deletes the file and poster and stamps `expiredAt`, keeping the meta, because the render job makes a video for any recent story whose id the index lacks. A tombstone is never public, never re-rendered or recaptioned, and sits under Expired in the dashboard; a new file upload clears it. The render job's `--days` cap is now 13, so it never makes a video that expires the next day.
+
+**Report.** Each render run prints bytes by kind, status and age. A dry run dispatched on a branch now checks out that branch (it writes nothing), so a studio change can be tried against the real index before it merges.
