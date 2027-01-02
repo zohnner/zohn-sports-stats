@@ -4,8 +4,9 @@ name: SportStrata Video Render
 # has none yet and uploads it to the KV video studio through the key-gated
 # admin API (tools/videos/render-missing.cjs). Runs after the share-links
 # workflow finishes (by then the story is live), on demand, and once a day as
-# a fallback. Each run also deletes posted videos older than 60 days so the
-# free plan's 1 GB never fills, and re-renders any not-yet-posted video whose
+# a fallback. Each run also expires videos past their retention (tools/videos/
+# video-core.cjs retentionDays: file deleted, meta kept) so the free plan's
+# 1 GB never fills, and re-renders any not-yet-posted video whose
 # script changed after it was made (D-229). Without the ADMIN_KEY secret it
 # does nothing.
 
@@ -152,7 +153,10 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.gate.outputs.ok == 'true'
         with:
-          ref: main
+          # A dry run dispatched on a branch runs that branch's code, to check
+          # a studio change against the real index before it merges; it
+          # writes nothing. Every other run is main's.
+          ref: ${{ inputs.dry_run && github.ref || 'main' }}
           # Full history: a video is re-rendered when its script was committed
           # after the video was uploaded (git log dates, D-229).
           fetch-depth: 0
