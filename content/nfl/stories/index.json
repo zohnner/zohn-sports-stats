@@ -1,6 +1,23 @@
 {
   "stories": [
     {
+      "slug": "2027-01-02-chargers-dolphins-both-0-7-at-home-first-pair-since-1999",
+      "title": "Chargers and Dolphins are both 0-7 at home, a first for any season since 1999",
+      "dek": "Los Angeles hosts Kansas City tonight in its 8th and last home game; of the 10 earlier teams that started 0-7 at home and got an 8th, 6 lost that one too.",
+      "date": "2027-01-02",
+      "season": 2026,
+      "week": 17,
+      "teams": [
+        "LAC",
+        "MIA",
+        "KC"
+      ],
+      "players": [],
+      "hero_stat": "2 teams have lost their first 7 home games this season; from 1999 to 2025, 11 did, never more than one in a season",
+      "url": "/nfl/stories/2027-01-02-chargers-dolphins-both-0-7-at-home-first-pair-since-1999",
+      "sport": "nfl"
+    },
+    {
       "slug": "2027-01-01-chase-4-150-yard-games-vs-ravens-most-vs-one-team-since-1999",
       "title": "Ja'Marr Chase's 4 150-yard games vs Baltimore: most vs one team since 1999",
       "dek": "His 12 catches for 185 yards and 3 touchdowns in the Bengals' 37-30 overtime win lifted him to 118.1 yards a game against the Ravens, and 84.1 against everyone else.",

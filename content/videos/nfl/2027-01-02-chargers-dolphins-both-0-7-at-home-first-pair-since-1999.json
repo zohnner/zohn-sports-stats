@@ -1,0 +1,28 @@
+{
+  "story": "nfl/2027-01-02-chargers-dolphins-both-0-7-at-home-first-pair-since-1999",
+  "team": "LAC",
+  "teamName": "Los Angeles Chargers",
+  "caption": "The Los Angeles Chargers and Miami Dolphins have both lost all 7 of their home games, the first season since 1999 with 2 teams like that. The Chargers get their last home game tonight against the Kansas City Chiefs.",
+  "hashtags": ["#LosAngelesChargers", "#MiamiDolphins", "#KansasCityChiefs", "#NFLStats"],
+  "cta": { "type": "predict", "text": "Predict it: do the Chargers finish 0-8 at home?" },
+  "pinned": "The last team to lose its first 8 home games was the 2024 New York Giants.",
+  "beats": [
+    { "type": "hook", "text": "The Chargers and Dolphins haven't won a *home* game all season." },
+    { "type": "stat", "kicker": "Chargers and Dolphins", "value": "0-7", "label": "at home, each" },
+    { "type": "text", "text": "From 1999 to 2025, 11 teams lost their first 7 home games. Never *2* at once." },
+    { "type": "text", "text": "Of the 10 that got an 8th home game, *6* lost that too." },
+    {
+      "type": "matchup",
+      "event": "401873158",
+      "away": "KC",
+      "home": "LAC",
+      "kicker": "Saturday night in Los Angeles",
+      "records": { "away": "10-5", "home": "3-12" },
+      "splits": { "away": "4-4", "home": "0-7" },
+      "rows": [
+        { "stat": "totalPointsPerGame", "away": "23.9", "home": "18.3" },
+        { "stat": "totalPointsPerGameAllowed", "away": "16.5", "home": "26.0" }
+      ]
+    }
+  ]
+}
