@@ -76,6 +76,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
 <option value="all">All videos</option>
 <option value="posted">Posted</option>
 <option value="archived">Archived</option>
+<option value="expired">Expired (file removed)</option>
 </select>
 <button class="btn" id="selAll" type="button">Select all shown</button>
 <button class="btn btn--primary" id="dlSel" type="button" disabled>Download selected</button>
@@ -120,7 +121,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
     return api('').then(jsonOrThrow).then(function (b) {
       videos = b.videos || []; render(); status(videos.length + ' video' + (videos.length === 1 ? '' : 's'));
       var st = b.storage || {}; var mb = function (n) { return Math.round((n || 0) / 1048576); };
-      $('usage').textContent = 'Storage: ' + mb(st.used) + ' MB of ' + mb(st.limit) + ' MB free-plan budget. Posted clips are removed automatically after ${core.RETAIN_POSTED_CLIP_DAYS} days, data videos after ${core.RETAIN_POSTED_DAYS}.';
+      $('usage').textContent = 'Storage: ' + mb(st.used) + ' MB of ' + mb(st.limit) + ' MB free-plan budget. Data videos keep their file ${core.RETAIN_READY_DAYS} days from their date, ${core.RETAIN_ARCHIVED_DAYS} if archived; posted clips ${core.RETAIN_POSTED_CLIP_DAYS} days from posting; unposted clips always. An expired video keeps its details under Expired.';
     })
       .catch(function (e) { status(e.message, true); });
   }
@@ -128,6 +129,8 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
   function visible() {
     var f = $('filter').value;
     var list = videos.filter(function (v) {
+      if (f === 'expired') return !!v.expiredAt;
+      if (v.expiredAt) return false;
       if (f === 'clips') return v.kind === 'clip' && v.status !== 'archived';
       if (f === 'all') return v.status !== 'archived';
       if (f === 'archived') return v.status === 'archived';
@@ -181,7 +184,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
       tags.appendChild(el('span', 'tag' + (v.status === 'posted' ? ' tag--posted' : ''), v.status));
       if (v.sport) tags.appendChild(el('span', 'tag', v.sport));
       body.appendChild(tags);
-      var bits = [v.date, v.durationSec ? Math.round(v.durationSec) + 's' : '', v.bytes ? (v.bytes / 1048576).toFixed(1) + ' MB' : 'no file: needs uploading again', uploadedText(v)].filter(Boolean);
+      var bits = [v.date, v.durationSec ? Math.round(v.durationSec) + 's' : '', v.bytes ? (v.bytes / 1048576).toFixed(1) + ' MB' : v.expiredAt ? 'expired ' + String(v.expiredAt).slice(0, 10) + ': file removed' : 'no file: needs uploading again', uploadedText(v)].filter(Boolean);
       body.appendChild(el('div', 'meta', bits.join(' · ')));
       var acts = el('div', 'acts');
       function act(label, fn, cls) { var b = el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.addEventListener('click', fn); acts.appendChild(b); return b; }

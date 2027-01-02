@@ -29,10 +29,15 @@ const TEAM_RE = /^[A-Z0-9]{2,5}$/;
 const MAX_BYTES = 24 * 1024 * 1024;          // KV caps one value at 25 MiB
 const MAX_POSTER_BYTES = 2 * 1024 * 1024;
 const STORAGE_LIMIT = 900 * 1024 * 1024;     // headroom under the free 1 GB
-const RETAIN_POSTED_DAYS = 60;
-const RETAIN_POSTED_CLIP_DAYS = 14;          // from the day it was posted (D-272)
+// Days a data video keeps its file, by status, from its date (D-NEXT). Clips:
+// a posted one 14 days after posting (D-272), any other never.
+const RETAIN_READY_DAYS = 14;
+const RETAIN_ARCHIVED_DAYS = 7;
+const RETAIN_POSTED_DAYS = 14;
+const RETAIN_POSTED_CLIP_DAYS = 14;
 
 const INDEX_KEY = 'index';
+const EXPIRE_BATCH = 10;                     // ids per expire call: each costs 2 KV deletes and 2 cache deletes
 const fileKey = id => `video:${id}`;
 const posterKey = id => `poster:${id}`;
 
@@ -75,7 +80,7 @@ function linkCode(id) {
 // sitemap, the post queue). Data videos only: an interview clip never passes,
 // whatever its stored visibility says.
 function isPublic(m) {
-    return !!m && m.kind === 'data' && m.visibility === 'public' && m.status !== 'archived' && validateMeta(m).length === 0;
+    return !!m && m.kind === 'data' && m.visibility === 'public' && m.status !== 'archived' && !isExpired(m) && validateMeta(m).length === 0;
 }
 
 // Fields a client may set. Server-owned fields (sizes, timestamps) are added by the API.
@@ -96,20 +101,54 @@ function storageUsed(videos) {
     return (videos || []).reduce((n, v) => n + (Number(v.bytes) || 0) + (Number(v.posterBytes) || 0), 0);
 }
 
-// Posted videos past the retention window: the render job deletes them so
-// storage stays under the free 1 GB without anyone watching it. A data video
-// counts from its date, a clip from when it was posted. Clips posted before
-// postedAt existed (D-272) count from their last change; one with no time at
-// all is kept.
+// An expired video is a tombstone: its file and poster are gone, its meta
+// stays, so the render job, which makes a video for any recent story without
+// one, doesn't make it again.
+const isExpired = v => !!(v && v.expiredAt);
+
+// The day a video's retention counts from: a data video's date, a posted
+// clip's posting (clips posted before postedAt existed count from their last
+// change, D-272). null when nothing says.
+function retentionStart(v) {
+    if (v.kind === 'clip') return v.status === 'posted' ? String(v.postedAt || v.updatedAt || '').slice(0, 10) || null : null;
+    return String(v.date || v.createdAt || '').slice(0, 10) || null;
+}
+
+// Days a video keeps its file, or null for never (an unposted clip).
+function retentionDays(v) {
+    if (v.kind === 'clip') return v.status === 'posted' ? RETAIN_POSTED_CLIP_DAYS : null;
+    return { ready: RETAIN_READY_DAYS, archived: RETAIN_ARCHIVED_DAYS, posted: RETAIN_POSTED_DAYS }[v.status || 'ready'] ?? null;
+}
+
+// Videos past their retention window and not yet expired: the render job
+// expires them so storage stays under the free 1 GB without anyone watching it.
 function expired(videos, today) {
     const cutoff = days => new Date(Date.parse(today) - days * 86400000).toISOString().slice(0, 10);
-    const dataCut = cutoff(RETAIN_POSTED_DAYS), clipCut = cutoff(RETAIN_POSTED_CLIP_DAYS);
     return (videos || []).filter(v => {
-        if (v.status !== 'posted') return false;
-        if (v.kind !== 'clip') return String(v.date || '') < dataCut;
-        const at = String(v.postedAt || v.updatedAt || '').slice(0, 10);
-        return !!at && at < clipCut;
+        if (isExpired(v)) return false;
+        const days = retentionDays(v), from = retentionStart(v);
+        return days != null && !!from && from < cutoff(days);
     });
+}
+
+// Stored bytes by kind, status and age, for the render job's dry run.
+const AGE_BUCKETS = [[7, '0-7 days'], [14, '8-14 days'], [30, '15-30 days'], [60, '31-60 days'], [Infinity, 'over 60 days']];
+function ageBucket(v, today) {
+    const from = v.kind === 'clip' && v.status !== 'posted' ? String(v.uploadedAt || v.createdAt || v.date || '').slice(0, 10) : retentionStart(v);
+    if (!from) return 'unknown age';
+    const days = Math.floor((Date.parse(today) - Date.parse(from)) / 86400000);
+    return AGE_BUCKETS.find(([max]) => days <= max)[1];
+}
+function storageBreakdown(videos, today) {
+    const rows = new Map();
+    for (const v of videos || []) {
+        const key = [v.kind || 'data', isExpired(v) ? 'expired' : (v.status || 'ready'), isExpired(v) ? '-' : ageBucket(v, today)].join('|');
+        const r = rows.get(key) || { kind: v.kind || 'data', status: key.split('|')[1], age: key.split('|')[2], count: 0, bytes: 0 };
+        r.count++; r.bytes += storageUsed([v]);
+        rows.set(key, r);
+    }
+    const order = (a, b) => a.kind.localeCompare(b.kind) || a.status.localeCompare(b.status) || AGE_BUCKETS.findIndex(x => x[1] === a.age) - AGE_BUCKETS.findIndex(x => x[1] === b.age);
+    return [...rows.values()].sort(order);
 }
 
 function esc(s) {
@@ -117,7 +156,9 @@ function esc(s) {
 }
 
 module.exports = {
-    ID_RE, CLIP_ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT, RETAIN_POSTED_DAYS, RETAIN_POSTED_CLIP_DAYS,
-    INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed, expired,
+    ID_RE, CLIP_ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT,
+    RETAIN_READY_DAYS, RETAIN_ARCHIVED_DAYS, RETAIN_POSTED_DAYS, RETAIN_POSTED_CLIP_DAYS, EXPIRE_BATCH,
+    INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed,
+    isExpired, retentionStart, retentionDays, expired, storageBreakdown,
     esc, LINK_CODE_RE, linkCode,
 };

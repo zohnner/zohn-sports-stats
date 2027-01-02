@@ -82,13 +82,49 @@ test('free-plan budget: storage limit under 1 GB, one file under KV 25 MiB', () 
     assert.equal(core.storageUsed([{ bytes: 10, posterBytes: 2 }, { bytes: 5 }]), 17);
 });
 
-test('expired: posted videos older than 60 days, nothing else', () => {
+test('expired: data videos by status from their date: ready 14 days, archived 7, posted 14', () => {
+    const d = (id, status, date, x) => ({ id, kind: 'data', status, date, ...x });
     const vids = [
-        { id: 'old-posted', status: 'posted', date: '2026-09-01' },
-        { id: 'old-ready', status: 'ready', date: '2026-09-01' },
-        { id: 'new-posted', status: 'posted', date: '2026-11-20' },
+        d('ready-15', 'ready', '2026-11-16'),
+        d('ready-14', 'ready', '2026-11-17'),
+        d('archived-8', 'archived', '2026-11-23'),
+        d('archived-7', 'archived', '2026-11-24'),
+        d('posted-15', 'posted', '2026-11-16'),
+        d('posted-10', 'posted', '2026-11-21'),
+        d('no-status-old', undefined, '2026-11-01'),
+        d('already-expired', 'ready', '2026-09-01', { expiredAt: '2026-10-01T00:00:00Z' }),
+        d('no-date', 'ready', undefined),
+        d('no-date-old-created', 'ready', undefined, { createdAt: '2026-10-01T00:00:00Z' }),
     ];
-    assert.deepEqual(core.expired(vids, '2026-12-01').map(v => v.id), ['old-posted']);
+    assert.deepEqual(core.expired(vids, '2026-12-01').map(v => v.id), ['ready-15', 'archived-8', 'posted-15', 'no-status-old', 'no-date-old-created']);
+});
+
+test('expired: an unposted or archived clip never goes', () => {
+    const vids = [
+        { id: 'clip-2026-09-01-a', kind: 'clip', status: 'ready', date: '2026-09-01', uploadedAt: '2026-09-01T00:00:00Z' },
+        { id: 'clip-2026-09-01-b', kind: 'clip', status: 'archived', date: '2026-09-01', updatedAt: '2026-09-02T00:00:00Z' },
+    ];
+    assert.deepEqual(core.expired(vids, '2026-12-01'), []);
+});
+
+test('isPublic: an expired video (a tombstone) is never public', () => {
+    assert.equal(core.isPublic({ ...DATA, expiredAt: '2026-12-01T00:00:00Z' }), false);
+});
+
+test('storageBreakdown: bytes by kind, status and age; tombstones count with no bytes', () => {
+    const rows = core.storageBreakdown([
+        { id: 'a', kind: 'data', status: 'ready', date: '2026-11-28', bytes: 5, posterBytes: 1 },
+        { id: 'b', kind: 'data', status: 'ready', date: '2026-11-27', bytes: 4 },
+        { id: 'c', kind: 'data', status: 'ready', date: '2026-10-01', bytes: 7 },
+        { id: 'd', kind: 'data', status: 'posted', date: '2026-10-01', expiredAt: 'x' },
+        { id: 'clip-2026-11-30-e', kind: 'clip', status: 'ready', date: '2026-11-30', uploadedAt: '2026-11-30T00:00:00Z', bytes: 9 },
+    ], '2026-12-01');
+    assert.deepEqual(rows.map(r => [r.kind, r.status, r.age, r.count, r.bytes]), [
+        ['clip', 'ready', '0-7 days', 1, 9],
+        ['data', 'expired', '-', 1, 0],
+        ['data', 'ready', '0-7 days', 2, 10],
+        ['data', 'ready', 'over 60 days', 1, 7],
+    ]);
 });
 
 test('expired: a clip goes 14 days after it was posted, never by its packet date (D-272)', () => {
@@ -100,7 +136,7 @@ test('expired: a clip goes 14 days after it was posted, never by its packet date
         clip('before-postedAt-existed', { updatedAt: '2026-11-01T00:00:00Z' }),
         clip('no-time-at-all', {}),
         clip('never-posted', { status: 'ready', updatedAt: '2026-10-01T00:00:00Z' }),
-        { id: 'data-20-days', kind: 'data', status: 'posted', date: '2026-11-11', updatedAt: '2026-11-11T00:00:00Z' },
+        { id: 'data-10-days', kind: 'data', status: 'posted', date: '2026-11-21', updatedAt: '2026-11-21T00:00:00Z' },
     ];
     assert.deepEqual(core.expired(vids, '2026-12-01').map(v => v.id), ['posted-15-days-ago', 'before-postedAt-existed']);
 });
@@ -307,6 +343,55 @@ test('admin API: postedAt is stamped once, survives later edits and clears when 
     assert.equal((await get()).postedAt, at, 'adding the link later keeps the day it was posted');
     await admin(env, `/${DATA.id}`, patchJson({ status: 'ready' }));
     assert.equal((await get()).postedAt, undefined);
+});
+
+test('admin API: expire deletes the file and poster and keeps the meta as a tombstone', async () => {
+    const env = envWith();
+    const post = body => admin(env, '', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    await admin(env, `/${DATA.id}`, putJson(DATA));
+    await admin(env, `/${DATA.id}/file`, putBytes(new Uint8Array(40), 'video/mp4'));
+    await admin(env, `/${DATA.id}/poster`, putBytes(new Uint8Array(5), 'image/jpeg'));
+    assert.equal((await post({ expire: [] })).status, 400);
+    assert.equal((await post({ expire: Array.from({ length: core.EXPIRE_BATCH + 1 }, (_, i) => `id-${i}x`) })).status, 400, 'one batch at most');
+    const writes = env.VIDEOS.ops.put;
+    const res = await (await post({ expire: [DATA.id, 'not-in-the-studio'] })).json();
+    assert.deepEqual([res.expired, res.skipped, res.freed], [[DATA.id], ['not-in-the-studio'], 45]);
+    assert.equal(env.VIDEOS.ops.put - writes, 1, 'one index write for the batch');
+    assert.deepEqual([...env.VIDEOS.store.keys()], ['index'], 'file and poster gone');
+    const get = async () => (await (await admin(env, `/${DATA.id}`)).json()).video;
+    const t = await get();
+    assert.match(t.expiredAt, /^20\d\d-/);
+    assert.equal(t.bytes, undefined);
+    assert.equal(t.title, DATA.title, 'meta kept');
+    assert.equal((await (await admin(env, '')).json()).storage.used, 0);
+    assert.deepEqual((await (await post({ expire: [DATA.id] })).json()).expired, [], 'expiring twice is a no-op');
+
+    await admin(env, `/${DATA.id}`, patchJson({ status: 'archived', expiredAt: null }));
+    assert.equal((await get()).expiredAt, t.expiredAt, 'an edit keeps the tombstone; a client cannot clear it');
+    const { publicVideos } = await fnImport('_videos.js');
+    await admin(env, `/${DATA.id}`, patchJson({ status: 'ready' }));
+    assert.deepEqual(await publicVideos(env), [], 'a tombstone is off every public surface');
+    await admin(env, `/${DATA.id}/file`, putBytes(new Uint8Array(8), 'video/mp4'));
+    assert.equal((await get()).expiredAt, undefined, 'a new upload brings it back');
+});
+
+test('render job: expireDue expires in batches, reports the MB freed, and a dry run changes nothing', async () => {
+    const rm = require('../tools/videos/render-missing.cjs');
+    const mk = (i, x) => ({ id: `nfl-2026-10-${String(i).padStart(2, '0')}-v`, kind: 'data', status: 'ready', date: '2026-10-01', bytes: 1048576, ...x });
+    const all = [...Array.from({ length: 12 }, (_, i) => mk(i + 1)), mk(20, { date: '2026-11-30' }), mk(21, { kind: 'clip', id: 'clip-2026-09-01-keep' })];
+    const calls = [];
+    const api = { expire: async ids => { calls.push(ids); return { expired: ids, freed: ids.length * 1048576 }; } };
+    const lines = [];
+    const dry = await rm.expireDue(api, all, '2026-12-01', { dry: true, log: l => lines.push(l) });
+    assert.equal(calls.length, 0, 'dry run calls nothing');
+    assert.equal(dry.filter(core.isExpired).length, 12);
+    assert.ok(lines.some(l => /would expire 12 videos, freeing 12\.0 MB/.test(l)), lines.join('\n'));
+    assert.ok(lines.some(l => /^Studio storage by kind, status and age/.test(l)));
+    const out = await rm.expireDue(api, all, '2026-12-01', { log: l => lines.push(l) });
+    assert.deepEqual(calls.map(c => c.length), [10, 2]);
+    assert.equal(core.storageUsed(out), 2 * 1048576);
+    assert.ok(lines.some(l => /^expired 12 videos, freed 12\.0 MB/.test(l)));
+    assert.deepEqual(rm.pickMissing([{ id: all[0].id, date: '2026-12-01' }], out.map(v => v.id), { days: 10, max: 6, today: '2026-12-01' }), [], 'a tombstone is never rendered again');
 });
 
 test('planted fault: an unreadable index is a 503, never an empty list written back (D-272)', async () => {
@@ -660,10 +745,10 @@ test('upload-clip: a file the index never lists fails with no receipt', async ()
     assert.equal(receipt(dir), false);
 });
 
-test('the dashboard page is valid script and states both retention windows (D-272)', async () => {
+test('the dashboard page is valid script and states every retention window (D-272)', async () => {
     const { onRequestGet } = await fnImport('admin/videos.js');
     const html = await (await onRequestGet()).text();
     assert.doesNotThrow(() => new Function(html.match(/<script>([\s\S]*)<\/script>/)[1]));
-    assert.match(html, /clips are removed automatically after 14 days, data videos after 60/);
+    assert.match(html, /Data videos keep their file 14 days from their date, 7 if archived; posted clips 14 days from posting; unposted clips always/);
     assert.match(html, /visibilitychange/);
 });

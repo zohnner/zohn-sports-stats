@@ -3,6 +3,8 @@
 // (D-246), which validateMeta keeps private; other footage is never uploaded.
 //
 //   GET    /api/admin/videos                 all videos + storage use
+//   POST   /api/admin/videos                 {"expire": [ids]}: delete their file and
+//                                            poster, keep the meta as a tombstone
 //   GET    /api/admin/videos/:id             one video's meta
 //   PUT    /api/admin/videos/:id             create or replace meta (JSON)
 //   PATCH  /api/admin/videos/:id             change some fields (JSON)
@@ -32,6 +34,7 @@ export async function onRequest(context) {
     catch (_) { return json({ error: 'the video index could not be read; nothing was changed, try again' }, 503); }
 
     if (!id) {
+        if (method === 'POST') return expire(env, videos, request);
         if (method !== 'GET') return json({ error: 'Method not allowed' }, 405);
         return json({ videos, storage: { used: core.storageUsed(videos), limit: core.STORAGE_LIMIT } });
     }
@@ -63,6 +66,7 @@ export async function onRequest(context) {
         await putBytes(env, up.key(id), bytes, up.type);
         const now = new Date().toISOString();
         const next = { ...existing, [up.field]: bytes.length, updatedAt: now, ...(sub === 'file' && { uploadedAt: now }) };
+        if (sub === 'file') delete next.expiredAt;
         await writeIndex(env, videos.map(v => (v.id === id ? next : v)));
         return json({ ok: true, video: next });
     }
@@ -81,7 +85,7 @@ export async function onRequest(context) {
     const fields = core.pickEditable(input);
     const now = new Date().toISOString();
     const server = existing
-        ? { bytes: existing.bytes, posterBytes: existing.posterBytes, uploadedAt: existing.uploadedAt, createdAt: existing.createdAt, postedAt: existing.postedAt }
+        ? { bytes: existing.bytes, posterBytes: existing.posterBytes, uploadedAt: existing.uploadedAt, createdAt: existing.createdAt, postedAt: existing.postedAt, expiredAt: existing.expiredAt }
         : { createdAt: now };
     const base = method === 'PATCH' ? existing : {};
     const next = { ...base, ...fields, ...server, id, updatedAt: now };
@@ -94,4 +98,28 @@ export async function onRequest(context) {
     if (errs.length) return json({ error: 'invalid', problems: errs }, 422);
     await writeIndex(env, existing ? videos.map(v => (v.id === id ? next : v)) : [...videos, next]);
     return json({ ok: true, video: next }, existing ? 200 : 201);
+}
+
+// Expire a batch in one index write (the render job's retention, D-NEXT), so
+// one call's write can't undo the last one's from a stale index read. A
+// tombstone keeps its meta: the render job skips any id the index lists.
+async function expire(env, videos, request) {
+    let input;
+    try { input = await request.json(); } catch (_) { return json({ error: 'body must be JSON' }, 400); }
+    const ids = Array.isArray(input && input.expire) ? [...new Set(input.expire.map(String))] : [];
+    if (!ids.length || ids.length > core.EXPIRE_BATCH || !ids.every(i => core.ID_RE.test(i))) {
+        return json({ error: `expire must list 1 to ${core.EXPIRE_BATCH} video ids` }, 400);
+    }
+    const now = new Date().toISOString();
+    const hit = new Map();
+    for (const v of videos) {
+        if (!ids.includes(v.id) || core.isExpired(v)) continue;
+        await deleteKeys(env, [core.fileKey(v.id), core.posterKey(v.id)]);
+        const next = { ...v, expiredAt: now, updatedAt: now };
+        delete next.bytes; delete next.posterBytes;
+        hit.set(v.id, { next, freed: core.storageUsed([v]) });
+    }
+    if (hit.size) await writeIndex(env, videos.map(v => (hit.has(v.id) ? hit.get(v.id).next : v)));
+    const freed = [...hit.values()].reduce((n, h) => n + h.freed, 0);
+    return json({ ok: true, expired: [...hit.keys()], skipped: ids.filter(i => !hit.has(i)), freed });
 }
