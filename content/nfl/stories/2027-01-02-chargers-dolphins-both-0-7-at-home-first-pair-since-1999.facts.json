@@ -1,0 +1,226 @@
+{
+ "facts": [
+  {
+   "key": "lac_home_w",
+   "value": 0,
+   "label": "LAC home record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "lac_home_l",
+   "value": 7,
+   "label": "LAC home record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "lac_record_w",
+   "value": 3,
+   "label": "LAC record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "lac_record_l",
+   "value": 12,
+   "label": "LAC record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "lac_road_l",
+   "value": 5,
+   "label": "LAC road losses in 2026 (3-5 on the road: at BUF, SEA, KC, LA, TB lost; at BAL, LV, MIA won). Method: nflverse schedules, season 2026, game_type REG, away_team LAC",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "kc_record_w",
+   "value": 10,
+   "label": "KC record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "kc_record_l",
+   "value": 5,
+   "label": "KC record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "kc_road_w",
+   "value": 4,
+   "label": "KC road record before the game, wins",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "kc_road_l",
+   "value": 4,
+   "label": "KC road record before the game, losses",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "kc_totalPointsPerGame",
+   "value": 23.9,
+   "label": "KC points per game, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "kc_totalPointsPerGameAllowed",
+   "value": 16.5,
+   "label": "KC points allowed, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "lac_totalPointsPerGame",
+   "value": 18.3,
+   "label": "LAC points per game, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "lac_totalPointsPerGameAllowed",
+   "value": 26,
+   "label": "LAC points allowed, season average before the game",
+   "source": "https://site.api.espn.com/apis/site/v2/sports/football/nfl/summary?event=401873158"
+  },
+  {
+   "key": "mia_record_w",
+   "value": 1,
+   "label": "MIA record, wins, before Week 17 (its only win: 28-25 at the Jets in Week 7)",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20270103"
+  },
+  {
+   "key": "mia_record_l",
+   "value": 14,
+   "label": "MIA record, losses, before Week 17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20270103"
+  },
+  {
+   "key": "buf_record_w",
+   "value": 13,
+   "label": "BUF record, wins, before Week 17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20270103"
+  },
+  {
+   "key": "buf_record_l",
+   "value": 2,
+   "label": "BUF record, losses, before Week 17",
+   "source": "https://site.web.api.espn.com/apis/site/v2/sports/football/nfl/scoreboard?dates=20270103"
+  },
+  {
+   "key": "teams_2026_0_7_home",
+   "value": 2,
+   "label": "derived: 2026 teams that lost each of their first 7 home games (LAC, MIA). Method: nflverse schedules, game_type REG, location Home (neutral-site games excluded), each team-season's home games sorted by date",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "teams_0_7_home_1999_2025",
+   "value": 11,
+   "label": "derived: team-seasons 1999-2025 that lost each of their first 7 home games (1999 CLE, 2001 CAR, 2002 CIN, 2008 DET, 2009 STL, 2014 TB, 2016 CLE, 2017 CLE, 2020 NYJ, 2024 NYG, 2025 TEN); no season had more than one. Same method",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "span_start",
+   "value": 1999,
+   "label": "first season in the nflverse schedules file",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "span_end",
+   "value": 2025,
+   "label": "last completed season before 2026 in the comparison",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "with_8th_home_game",
+   "value": 10,
+   "label": "derived: of the 11, team-seasons that played an 8th home game (2017 CLE had 7 home games, one other game at a neutral site)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "eighth_home_game",
+   "value": 8,
+   "label": "the 8th home game; also LAC and MIA each have 8 home games on the 2026 schedule (LAC's is Week 17 vs KC, MIA's Week 17 vs BUF)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lost_8th_too",
+   "value": 6,
+   "label": "derived: of the 10, team-seasons that also lost the 8th home game (1999 CLE, 2001 CAR, 2008 DET, 2009 STL, 2014 TB, 2024 NYG)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "last_first_8_lost",
+   "value": 2024,
+   "label": "the last team to lose its first 8 home games: the 2024 New York Giants (1-8 at home, the win in the 9th)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "nyg_2024_win_game",
+   "value": 9,
+   "label": "2024 NYG: its only home win came in its 9th home game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ten_2025_8th",
+   "value": 2025,
+   "label": "the last team to win its 8th home game after losing the first 7: the 2025 Tennessee Titans",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ten_2025_score_ten",
+   "value": 26,
+   "label": "2025 TEN 26, KC 9 in TEN's 8th home game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "ten_2025_score_kc",
+   "value": 9,
+   "label": "2025 KC points in that game",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_home_pf",
+   "value": 122,
+   "label": "derived: LAC points scored in its 7 home games of 2026 (14, 14, 17, 22, 24, 10, 21)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_home_pa",
+   "value": 212,
+   "label": "derived: LAC points allowed in its 7 home games of 2026 (26, 26, 23, 44, 27, 35, 31)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_home_margin",
+   "value": 90,
+   "label": "derived: points LAC was outscored by at home, 212 - 122",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mia_home_pf",
+   "value": 117,
+   "label": "derived: MIA points scored in its 7 home games of 2026 (10, 24, 19, 9, 12, 23, 20)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "mia_home_pa",
+   "value": 172,
+   "label": "derived: MIA points allowed in its 7 home games of 2026 (24, 31, 24, 19, 23, 29, 22)",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_at_mia_lac",
+   "value": 22,
+   "label": "Week 16, 2026-12-27: LAC 22 at MIA 20",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "lac_at_mia_mia",
+   "value": 20,
+   "label": "Week 16: MIA points in the 22-20 loss to LAC",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  },
+  {
+   "key": "cle_2017_home_games",
+   "value": 2017,
+   "label": "the 2017 Cleveland Browns: 7 games with location Home, plus one at a neutral site (London); lost all 7",
+   "source": "https://github.com/nflverse/nflverse-data/releases/download/schedules/games.csv"
+  }
+ ]
+}
