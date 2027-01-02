@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-01T22:10:55.100Z",
+  "ranAt": "2027-01-02T01:30:53.359Z",
   "dryRun": false,
-  "itemCount": 655,
+  "itemCount": 586,
   "watching": 65,
   "health": [
     {
@@ -175,119 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "denver-broncos|injury|2027-01-01",
-      "firedAt": "2027-01-01T22:10:55.100Z",
+      "id": "stephen-curry|trade|2027-01-01",
+      "firedAt": "2027-01-02T01:30:53.359Z",
       "update": false,
       "entity": {
-        "name": "Denver Broncos",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "DEN",
+        "name": "Stephen Curry",
+        "kind": "player",
+        "sport": "nba",
+        "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Broncos injury report: Alex Singleton and Jonathon Cooper statuses for 'SNF' - Broncos Wire",
+      "event": "trade",
+      "headline": "Anthony Davis eager to get going right away with Warriors alongside Stephen Curry after trade - Benzie County Record Patriot",
       "sourceFamilies": [
         "google_news",
         "yahoo"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T21:46:00.000Z",
-      "score": 20,
+      "firstSeenAt": "2027-01-02T01:06:17.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Broncos injury report: Alex Singleton and Jonathon Cooper statuses for 'SNF' - Broncos Wire",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPcS13alJTUUtBaWhVQjJUeTV3U2R1U2FjSk95dnA0RDVNclpvRk1pT1dObWdSc3RwRTJ0LWJDWlJxb052NUluaWc3OU1icW1SUFBBYVk4Slc4aWRhMVFQYlZ3LXgzZjU2aHdVdXlDWXhvb3pFUEI3OEpnVTdOLXRHandmN3JobTlIZHFCc0MzR0VBYlhVaHE3ekZpMXFRd1pBci1hTkg2S1NfU0l4T3BVTFhtQVlyLXMyaEd5eV9ob0NTd2dMVXRSazBPVVlTWWg4VjV2R3ZZTWJYZw?oc=5",
-          "at": "2027-01-01T21:46:00.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots injury report: Key defender still in concussion protocol ahead of Broncos game - Boston Herald",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbkk2RGp0aVk5b1hOdUpyMXFjYkNhOXhYVUhoWW9lTkV5QjZMcjRvUnU4d0NXdnlNVzBsOG1IcHcwOXdvRnpzWkI4LUpxRkNTQmhFcW13VDhmenhFY3g3QWdFMmpPTUFsOTd2YjlxTXpBWHdZeFBIVlcwcVlyYTBVQy1nV3g5b3VKUmlOc3FZUFN1YmhvM05QUkt2TnNJZTd0a2RXRmhlU3NJR1FTSXB1MHNWQUVwNzJieGZtZGhtSk9CekJHUmc?oc=5",
-          "at": "2027-01-01T21:54:57.000Z"
+          "title": "Anthony Davis eager to get going right away with Warriors alongside Stephen Curry after trade - Benzie County Record Patriot",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOV1FiUzVoTzJLNW8yYnl0M3ZIc3ZpTnJCZE9yS1VRNzgxVllxNnZ0RE95a2d4Y2lGR1RGUTV6Wl9IUGFmczZ6SUdOWEdXR004dVgycVVOYXdEWlU5blJjbndxMldxYzAwWEd2bFZZM1U4eFM5bFNONWdZNHJLMzUxbkt3a1JQeDhjakNhX1JLWXdXXzdUSHZHbVl5WFdmdHNrQ3l3eGR0bFpaUQ?oc=5",
+          "at": "2027-01-02T01:06:17.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Broncos vs. Patriots practice participation report: Friday",
-          "url": "https://sports.yahoo.com/nfl/articles/broncos-vs-patriots-practice-participation-220001298.html",
-          "at": "2027-01-01T22:00:01.000Z"
+          "title": "Draymond Green breaks silence on Warriors trade with 2-words for Steph Curry",
+          "url": "https://sports.yahoo.com/nba/articles/draymond-green-breaks-silence-warriors-010729871.html",
+          "at": "2027-01-02T01:07:29.000Z"
         },
         {
           "family": "google_news",
-          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable - Pats Pulpit",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNOUZUTTQwMkdYZ2tkN1Rxa3o5RjlVbDZ4WmtDTURfUkdhUW93NzE4RzRZemxIRlFQbjBPQkNqdTBGSllna1BTN0VFZkJvdVdfNFg3SC1ZS05ucWlkRGZpTHZwSU9DR01xS3l2WUpKb0lsaHJ6bGNXeWJ3YXV5d3FJU3FUWU55akotMWt4SGE1RTY0SVZodTVvRzEyNTNrQTNJUWREN3h0V0w3NTJqSURYa0hkbTJKZ1FGMXlpNmxVMkVxRXJWWFpLa0NZOUcxTUtzalN0cDN3VUI2SzZPOGdyVDRQem1OTTNFckFxcDM4SVlyVi1VNFZPVQ?oc=5",
-          "at": "2027-01-01T22:02:29.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable",
-          "url": "https://sports.yahoo.com/nfl/articles/patriots-vs-broncos-friday-injury-220229374.html",
-          "at": "2027-01-01T22:02:29.000Z"
+          "title": "Stephen Curry Injury: Expected to play Saturday - RotoWire",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQ283TXM0Q3pQdUQtOEhEQVdfWHFCVFU0TkxOWEN0M3RaR2p6X01HNk15enlFWk4wR3NPdU9kMDdFWUtKLTcwRUc4cTJUYjNfUnNINWxIOElhWThaN1ZSYzVzMlFYclZDN3B6aXFMU1hRaEhiZ1c3OGVwczBUQ0dFU2xpeEN1WFFHMFJqMDNYckUxWGRqOHMxTHFHSTRNbXNB?oc=5",
+          "at": "2027-01-02T01:23:42.000Z"
         }
       ],
       "searchHints": [
-        "Denver Broncos press conference",
-        "Denver Broncos injury",
-        "Denver Broncos locker room"
-      ]
-    },
-    {
-      "id": "new-england-patriots|injury|2027-01-01",
-      "firedAt": "2027-01-01T22:10:55.100Z",
-      "update": false,
-      "entity": {
-        "name": "New England Patriots",
-        "kind": "team",
-        "sport": "nfl",
-        "team": "NE",
-        "teamId": null
-      },
-      "event": "injury",
-      "headline": "Patriots injury report: Key defender still in concussion protocol ahead of Broncos game - Boston Herald",
-      "sourceFamilies": [
-        "google_news",
-        "yahoo"
-      ],
-      "sourceCount": 2,
-      "mentionCount": 4,
-      "windowMinutes": 30,
-      "firstSeenAt": "2027-01-01T21:54:57.000Z",
-      "score": 19,
-      "showUploads": [],
-      "sources": [
-        {
-          "family": "google_news",
-          "title": "Patriots injury report: Key defender still in concussion protocol ahead of Broncos game - Boston Herald",
-          "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPbkk2RGp0aVk5b1hOdUpyMXFjYkNhOXhYVUhoWW9lTkV5QjZMcjRvUnU4d0NXdnlNVzBsOG1IcHcwOXdvRnpzWkI4LUpxRkNTQmhFcW13VDhmenhFY3g3QWdFMmpPTUFsOTd2YjlxTXpBWHdZeFBIVlcwcVlyYTBVQy1nV3g5b3VKUmlOc3FZUFN1YmhvM05QUkt2TnNJZTd0a2RXRmhlU3NJR1FTSXB1MHNWQUVwNzJieGZtZGhtSk9CekJHUmc?oc=5",
-          "at": "2027-01-01T21:54:57.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Broncos vs. Patriots practice participation report: Friday",
-          "url": "https://sports.yahoo.com/nfl/articles/broncos-vs-patriots-practice-participation-220001298.html",
-          "at": "2027-01-01T22:00:01.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable - Pats Pulpit",
-          "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxNOUZUTTQwMkdYZ2tkN1Rxa3o5RjlVbDZ4WmtDTURfUkdhUW93NzE4RzRZemxIRlFQbjBPQkNqdTBGSllna1BTN0VFZkJvdVdfNFg3SC1ZS05ucWlkRGZpTHZwSU9DR01xS3l2WUpKb0lsaHJ6bGNXeWJ3YXV5d3FJU3FUWU55akotMWt4SGE1RTY0SVZodTVvRzEyNTNrQTNJUWREN3h0V0w3NTJqSURYa0hkbTJKZ1FGMXlpNmxVMkVxRXJWWFpLa0NZOUcxTUtzalN0cDN3VUI2SzZPOGdyVDRQem1OTTNFckFxcDM4SVlyVi1VNFZPVQ?oc=5",
-          "at": "2027-01-01T22:02:29.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Patriots vs. Broncos Friday injury report: Rhamondre Stevenson, Christian Elliss headline seven questionable",
-          "url": "https://sports.yahoo.com/nfl/articles/patriots-vs-broncos-friday-injury-220229374.html",
-          "at": "2027-01-01T22:02:29.000Z"
-        }
-      ],
-      "searchHints": [
-        "New England Patriots press conference",
-        "New England Patriots injury",
-        "New England Patriots locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry trade",
+        "Stephen Curry locker room"
       ]
     }
   ]
