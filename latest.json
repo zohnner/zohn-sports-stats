@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-02T06:40:55.587Z",
+  "ranAt": "2027-01-02T07:00:55.085Z",
   "dryRun": false,
   "itemCount": 474,
   "watching": 65,
@@ -7,32 +7,32 @@
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-2",
       "family": "google_news",
+      "ok": false,
+      "status": 429
+    },
+    {
+      "id": "google-news-3",
+      "family": "google_news",
       "ok": true,
       "status": 200
     },
     {
-      "id": "google-news-3",
+      "id": "google-news-4",
       "family": "google_news",
       "ok": false,
       "status": 429
     },
     {
-      "id": "google-news-4",
-      "family": "google_news",
-      "ok": true,
-      "status": 200
-    },
-    {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-9",
@@ -61,14 +61,14 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-11",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "espn-nfl",
@@ -175,46 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|trade|2027-01-02",
-      "firedAt": "2027-01-02T06:40:55.587Z",
+      "id": "stephen-curry|trade|2027-01-02",
+      "firedAt": "2027-01-02T07:00:55.085Z",
       "update": false,
       "entity": {
-        "name": "Anthony Davis",
+        "name": "Stephen Curry",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
       "event": "trade",
-      "headline": "Anthony Davis unveiled as Warriors GM opens up about trade, hailing Green and ripping Porzingis - The Straits Times",
+      "headline": "Steph Curry, Steve Kerr not part of Warriors' decision to trade Draymond Green",
       "sourceFamilies": [
         "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T06:30:00.000Z",
-      "score": 22,
+      "firstSeenAt": "2027-01-02T06:35:24.000Z",
+      "score": 23,
       "showUploads": [],
       "sources": [
-        {
-          "family": "google_news",
-          "title": "Anthony Davis unveiled as Warriors GM opens up about trade, hailing Green and ripping Porzingis - The Straits Times",
-          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNVjVaVXd3WkxGWmxsNm5UWWJGZ0pWbXZGWjdpWl9mYVVtNzI1ek5ua09hV0ItWGpuR1BhcTNWVnZWOWlIOFRSM09zcE00b0VCZnhsYXY2aFlyaWhQc1d6bHNaQjlabm1wcE1JS1FOdmRsc3ljN09FNVFqRVRWOWZHdlAwQU1PeUpwUE9RNDlBU2k4aUFINlFLWFhCX1Nnbl9reUNiNG9kWlI2dHdWQ3RoZV84ckZfcWRIZ1RoWGpWSWFtVnZ4QjY2VkJIYWE3STJ0cWFORHh5dw?oc=5",
-          "at": "2027-01-02T06:30:00.000Z"
-        },
         {
           "family": "espn",
           "title": "Steph Curry, Steve Kerr not part of Warriors' decision to trade Draymond Green",
           "url": "https://www.espn.com/nba/story/_/id/50942653/steph-curry-steve-kerr-warriors-trade-draymond-green",
           "at": "2027-01-02T06:35:24.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "‘He Lying,’ ‘Rare Superstar Staying Out of the Way’ – Fans Split After Stephen Curry Says He Wasn’t Consulted on Draymond Green Trade - AOL.com",
+          "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxONDVwNllFMzlFN2xwOThLQ3N2VWtnZG1Ja1kzWW9MM0hvTTlMNnNLc1dvUXlwS3R4Y0RtMl9rcHY1WjRmT3UtT2FlaG15LVhDSHpSby1ONE5MN25YX2ItZHVGRTc5ZF83R0JWN3JHVmFiaDBBdWlwbFZCWHVlNnNUdWVB?oc=5",
+          "at": "2027-01-02T06:37:00.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Draymond Green Calls Steph Curry His ‘Brother’ After Wizards Trade: ‘Love You My Dawg’ - Complex",
+          "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPeEFhTFlVTFVYTnFzRG9GZ3BGWHJJVW9NdzRBamhBbDFBWEtDRzU2eWMyYndiR0E4TWdoUzhTTzNELTNGR2c0azNfSy1sWXRITENvYm05S1Q2MnZiMnp0ZTM0WWZTM3U5Zm51dS13Rlk2ZHdacl9PLWo0dWxRZDVYZy1XN1dhS2pzUXo1Tk05YlhmcE9a?oc=5",
+          "at": "2027-01-02T06:49:22.000Z"
         }
       ],
       "searchHints": [
-        "Anthony Davis press conference",
-        "Anthony Davis trade",
-        "Anthony Davis locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry trade",
+        "Stephen Curry locker room"
       ]
     }
   ]
