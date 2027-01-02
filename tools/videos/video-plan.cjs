@@ -288,7 +288,7 @@ function matchupShapeProblems(b, at, str) {
 // 4: the teams and players by full name, and a topic tag at most. Tags that
 // say nothing about the video (#fyp, #viral) only spend a slot.
 const MAX_TAGS = 5;
-// What a script may set about its post without touching the video (D-NEXT):
+// What a script may set about its post without touching the video (D-NEXT-a):
 // changing any of these recaptions the video in place, never re-renders it.
 const CAPTION_FIELDS = ['caption', 'cta', 'pinned', 'hashtags'];
 
@@ -475,7 +475,7 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     return plan;
 }
 
-// The caption and pinned comment follow the caption standard (captions.cjs, D-NEXT).
+// The caption and pinned comment follow the caption standard (captions.cjs, D-NEXT-a).
 function planMeta(plan) {
     const post = captions.dataCaption(plan);
     return {

@@ -2,9 +2,9 @@
 
 Cadence: daily
 
-Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story), D-240 (MLB in the offseason), D-242 (players first, shelf life, series), D-243 (NBA focus), D-259 (NFL focus through the Super Bowl), D-NEXT (the caption standard).
+Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story), D-240 (MLB in the offseason), D-242 (players first, shelf life, series), D-243 (NBA focus), D-259 (NFL focus through the Super Bowl), D-NEXT-a (the caption standard).
 
-## What changed in D-NEXT (read once)
+## What changed in D-NEXT-a (read once)
 
 **Captions follow one standard, for data videos and interview clips** (owner decision, 2027-01-01): a plain-English hook line, one call to action, a `via` credit, 3-5 tied hashtags, and a pinned-comment line shipped with the video. Search phrases no longer go in the caption; they belong in `keywords.md`. **Every script now sets `cta`**, one of five types, and a different type from the last script you wrote. Details: *Caption, CTA and hashtags*.
 
@@ -322,7 +322,7 @@ How to write one that holds a thumb:
 - **Read it with the sound off.** Every beat has to make sense on its own in about three seconds.
 - **No hype words**, the same house voice as the story.
 
-### Caption, CTA and hashtags (D-236, standard D-NEXT)
+### Caption, CTA and hashtags (D-236, standard D-NEXT-a)
 
 The renderer builds the caption from the script, four lines in this order (`tools/videos/captions.cjs`):
 

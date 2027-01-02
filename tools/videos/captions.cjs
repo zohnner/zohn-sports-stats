@@ -1,5 +1,5 @@
 // The caption standard for every video in the studio, data videos and
-// interview clips alike (D-NEXT). A caption is four lines, in this order:
+// interview clips alike (D-NEXT-a). A caption is four lines, in this order:
 //
 //   1. the hook: what happened, in plain English (never a search phrase:
 //      search phrases go in keywords.md, for TikTok's Manage keywords)

@@ -1,5 +1,5 @@
 // ============================================================
-// The caption standard (D-NEXT, tools/videos/captions.cjs): hook line in
+// The caption standard (D-NEXT-a, tools/videos/captions.cjs): hook line in
 // plain English, one CTA, a `via` credit, 3-5 tied hashtags, and a
 // pinned-comment line, for data videos and interview clips alike. The old
 // clip layout (line 1 a search phrase) is rebuilt on upload. Videos stored

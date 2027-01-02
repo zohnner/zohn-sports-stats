@@ -7,7 +7,7 @@
 // The packet folder (packets/<packet-id>/ in zohnner/sportstrata-clips) holds
 // packet.md, final.mp4, caption.txt and optionally poster.jpg and pinned.txt
 // (the pinned-comment line). The caption is stored on the caption standard
-// (captions.cjs, D-NEXT): one in the old layout, search phrase first, is
+// (captions.cjs, D-NEXT-a): one in the old layout, search phrase first, is
 // rebuilt on the way up, so the search phrase stays in keywords.md only. Nothing uploads
 // until packet.md carries Muse's `QA: PASS` line. The clip is stored private
 // and isPublic refuses it, so it shows in /admin/videos and nowhere on the site.

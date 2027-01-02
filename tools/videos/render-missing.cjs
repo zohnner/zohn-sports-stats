@@ -92,7 +92,7 @@ function pickStale(stories, videos, scriptTime, { max }) {
 // An unposted video whose script's caption fields changed gets the current
 // caption in place: the caption is metadata, so nothing is re-rendered
 // (D-236). Posted videos are never touched, and one about to be re-rendered
-// gets its caption that way. The caption standard (D-NEXT) is for videos made
+// gets its caption that way. The caption standard (D-NEXT-a) is for videos made
 // from now on (owner, 2027-01-01): a video stored before it has no `pinned`
 // line and keeps the caption it was made with.
 // postFor returns { caption, pinned } (or a caption string).
@@ -135,6 +135,49 @@ function num(args, flag, dflt) {
     return Number.isFinite(n) && n > 0 ? n : dflt;
 }
 
+const MB = n => (n / 1048576).toFixed(1);
+
+// The storage report (D-NEXT): every stored byte by kind, status and age.
+function reportLines(videos, today) {
+    const rows = core.storageBreakdown(videos, today);
+    const out = ['Studio storage by kind, status and age:'];
+    for (const r of rows) out.push(`  ${r.kind.padEnd(5)} ${r.status.padEnd(9)} ${r.age.padEnd(13)} ${String(r.count).padStart(4)} videos ${MB(r.bytes).padStart(7)} MB`);
+    out.push(`  total ${videos.length} videos, ${MB(core.storageUsed(videos))} MB of ${MB(core.STORAGE_LIMIT)} MB`);
+    return out;
+}
+
+// Expire every video past its retention (core.expired) in batches, and return
+// the list as it now stands: an expired one is a tombstone, meta kept, file
+// gone, so the render job doesn't make it again. A dry run changes nothing
+// and returns the list as it would stand.
+async function expireDue(api, all, today, { dry = false, log = console.log } = {}) {
+    reportLines(all, today).forEach(l => log(l));
+    const due = core.expired(all, today);
+    const gone = new Set();
+    let freed = 0;
+    for (let i = 0; i < due.length; i += core.EXPIRE_BATCH) {
+        const batch = due.slice(i, i + core.EXPIRE_BATCH);
+        if (dry) {
+            batch.forEach(v => { log(`would expire ${v.id} (${v.kind || 'data'} ${v.status}, from ${core.retentionStart(v)}, ${MB(core.storageUsed([v]))} MB)`); gone.add(v.id); });
+            freed += core.storageUsed(batch);
+            continue;
+        }
+        const res = await api.expire(batch.map(v => v.id));
+        (res.expired || []).forEach(id => gone.add(id));
+        freed += Number(res.freed) || 0;
+    }
+    if (due.length) log(`${dry ? 'would expire' : 'expired'} ${gone.size} video${gone.size === 1 ? '' : 's'}, ${dry ? 'freeing' : 'freed'} ${MB(freed)} MB`);
+    const now = new Date().toISOString();
+    const after = all.map(v => {
+        if (!gone.has(v.id)) return v;
+        const t = { ...v, expiredAt: now };
+        delete t.bytes; delete t.posterBytes;
+        return t;
+    });
+    if (due.length) log(`storage ${dry ? 'would be' : 'is now'} ${MB(core.storageUsed(after))} MB of ${MB(core.STORAGE_LIMIT)} MB`);
+    return after;
+}
+
 async function main() {
     const args = process.argv.slice(2);
     const dry = args.includes('--dry-run');
@@ -142,24 +185,20 @@ async function main() {
     if (!key) { console.error('ADMIN_KEY is not set'); process.exitCode = 2; return; }
     const api = client(siteArg(args), key);
     const today = new Date().toISOString().slice(0, 10);
-    const all = await api.list();
-    // Keep the free 1 GB from filling: see core.expired.
-    for (const v of core.expired(all, today)) {
-        if (dry) { console.log(`would delete ${v.id} (${v.kind}, posted ${v.postedAt || v.date})`); continue; }
-        await api.remove(v.id);
-        console.log(`deleted ${v.id} (${v.kind}, posted ${v.postedAt || v.date}, past ${v.kind === 'clip' ? core.RETAIN_POSTED_CLIP_DAYS : core.RETAIN_POSTED_DAYS} days)`);
-    }
+    const all = await expireDue(api, await api.list(), today, { dry });
     const existing = all.map(v => v.id);
     const max = num(args, '--max', 6);
     const stories = publishedStories();
     const missing = pickMissing(stories, existing, {
-        days: Math.min(num(args, '--days', 10), core.RETAIN_POSTED_DAYS - 1), max, today,
+        days: Math.min(num(args, '--days', 10), core.RETAIN_READY_DAYS - 1), max, today,
     });
-    const stale = pickStale(stories, all, s => scriptCommittedAt(s), { max: Math.max(0, max - missing.length) });
+    // A tombstone's id still blocks a new render above; nothing else touches it.
+    const live = all.filter(v => !core.isExpired(v));
+    const stale = pickStale(stories, live, s => scriptCommittedAt(s), { max: Math.max(0, max - missing.length) });
     const todo = [...missing, ...stale];
     const byId = new Map(all.map(v => [v.id, v]));
     const { planForStory, planMeta } = require('./video-plan.cjs');
-    const recap = pickRecaption(stories, all, s => planMeta(planForStory(s.sport, s.slug)), new Set(todo.map(s => s.id)));
+    const recap = pickRecaption(stories, live, s => planMeta(planForStory(s.sport, s.slug)), new Set(todo.map(s => s.id)));
     if (recap.length) console.log(`${recap.length} caption${recap.length === 1 ? '' : 's'} to update in place`);
     console.log(`${existing.length} videos in the studio; ${missing.length} to render, ${stale.length} to re-render (script changed or a URL to remove)`);
     if (dry) { recap.forEach(r => console.log(recaptionPreview(r))); missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
@@ -238,4 +277,4 @@ function explainIds(ids, found, raw) {
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, recaptionPreview, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds, explainIds };
+module.exports = { expireDue, reportLines, publishedStories, pickMissing, pickStale, pickRecaption, recaptionPreview, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds, explainIds };

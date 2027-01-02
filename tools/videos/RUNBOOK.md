@@ -1,4 +1,4 @@
-# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229, interview clips D-246, caption standard D-NEXT)
+# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229, interview clips D-246, caption standard D-NEXT-a)
 
 | | Data video | Interview clip | Footage clip |
 |---|---|---|---|
@@ -17,7 +17,7 @@ The limits that matter, and what the code does about each:
 
 | Free-plan limit | How the studio stays inside it |
 |---|---|
-| 1 GB stored | Uploads stop at 900 MB (`507 storage is full`). The render job deletes posted data videos 60 days after their date and posted interview clips 14 days after posting (D-272). A data video is ~3-8 MB, so that's 100+ videos at once |
+| 1 GB stored | Uploads stop at 900 MB (`507 storage is full`). The render job expires data videos by their date: unposted after 14 days, archived after 7, posted after 14 (D-NEXT); interview clips 14 days after posting (D-272), or 14 days after upload if not posted (D-NEXT). Expiring deletes the file and poster and keeps the details, so the video is never made again. A data video is ~3-8 MB, so that's 100+ videos at once |
 | 25 MiB per file | Videos are encoded with a 6 Mbit/s ceiling (~17 MB at most for 22s). Uploads over 24 MiB are refused |
 | 100,000 reads a day | Public reads go through Cloudflare's edge cache, so a video is read from KV about once per data center per day, however many times it's played or seeked |
 | 1,000 writes a day | Each new video takes ~5 writes, so about 200 uploads a day would be needed to reach it |
@@ -34,16 +34,16 @@ The limits that matter, and what the code does about each:
 5. **Give GitHub the same key.** GitHub → zohnner/zohn-sports-stats → Settings → Secrets and variables → Actions → New repository secret → name `ADMIN_KEY`, same value.
 6. **Redeploy.** Bindings and secrets take effect on the next deployment: Deployments → latest production deployment → ⋯ → Retry deployment (or merge any PR).
 7. **Check it.** Open `https://sportstrata.cc/admin/videos` and paste the key. "0 videos" and a storage line means it works. "VIDEOS KV namespace not bound" or "ADMIN_KEY not configured" names the missing step.
-8. **First videos.** GitHub → Actions → SportStrata Video Render → Run workflow (days `30` the first time). Each run renders up to 6; run it again for more.
+8. **First videos.** GitHub → Actions → SportStrata Video Render → Run workflow (days up to `13`: older stories would expire the next day). Each run renders up to 6; run it again for more.
 
 ## Daily use
 
 - **Post from the queue (D-234):** every video the render job uploads goes on the week's **🎬 Video post queue** issue (label `video-queue`) as a comment: poster, a **Download the video** link (saves `sportstrata-<id>.mp4` in one tap on a phone, the same file as the dashboard's), the caption and hashtags in a copy block, the pinned comment in a second copy block, and the story. A re-render you haven't posted yet comes back marked **New cut**. Post it, then **Mark posted** below. A new week's queue closes the old one. A **New caption** entry is the same video with a better caption (D-236): use that caption. After posting, post the pinned comment as the first comment and pin it. If a queue comment didn't get filed, run **Video Render** by hand with **queue_all** ticked: it queues every unposted public video from the last 7 days. To add only certain videos (say two you marked posted by mistake and set back to ready), leave queue_all off and put their ids in **queue_ids**, comma-separated; it ignores the 7-day window.
 - **Or download in bulk:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption with its pinned comment; each video also has **Copy pinned comment**. Captions and videos carry no link (D-233): TikTok holds back posts with links. The end card says "Link in bio"; on `/follow` each video's card opens its story through `/v/<code>?from=bio`, so `/api/stats` counts the readers each video brought.
-- **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the video is deleted 60 days after its date (download it first if you want to keep a copy).
+- **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the file is deleted 14 days after its date (download it first if you want to keep a copy). A video you don't post loses its file 14 days after its date too, so post within two weeks.
 - **Sound:** data videos come with their own sound track (D-241: whooshes, count ticks, a hit when a number lands, synthesized by `sound.cjs`, nothing licensed), timed to the motion. Post them as they are. If you add a song from TikTok's library (licensed there), turn the original sound down rather than off in TikTok's volume controls, so the ticks and hits still land under the music.
 - **On the site:** a new video shows on its story page and in the rails within about 5 minutes of upload, with nothing to do. Google finds it through `/videos/sitemap.xml`.
-- **Hide or drop:** **Hide from site** keeps a video in the dashboard but off `/videos`. **Archive** takes it off the to-post list and the site. **Delete** removes it. The render job re-makes a deleted video while its story is under 10 days old, so archive instead if you want it gone.
+- **Hide or drop:** **Hide from site** keeps a video in the dashboard but off `/videos`. **Archive** takes it off the to-post list and the site, and its file goes 7 days after its date. **Delete** removes it. The render job re-makes a deleted video while its story is under 10 days old, so archive instead if you want it gone. An expired video stays under **Expired** in the dashboard with its caption and details; uploading a file again brings it back.
 
 ## Video scripts
 
@@ -86,11 +86,11 @@ ADMIN_KEY=... node tools/videos/upload-clip.cjs <path to packets/<packet-id>> --
 
 uploads it as `clip-<packet-id>` (private) and appends a `STUDIO: uploaded ...` line, which tells Muse the packet can be pruned. The line is written only after the studio index lists the file and poster at their right sizes (D-272); if a record was lost, the tool sends it again, which can take a few minutes. The hourly clips check runs this for every QA-passed packet. Without `QA: PASS` nothing uploads, and a clip you already posted or archived is never replaced.
 
-To post: `/admin/videos` → **Not posted yet** → the clip → **Download** and **Copy caption** (the hook, the call to action, `via @Source`, the hashtags), then **Copy pinned comment** for the first comment. The search phrase is in the packet's `keywords.md`, for TikTok's Manage keywords. Then **Mark posted** with the TikTok link. A posted clip is deleted from the studio 14 days after you mark it posted (D-272); one you haven't posted is never deleted.
+To post: `/admin/videos` → **Not posted yet** → the clip → **Download** and **Copy caption** (the hook, the call to action, `via @Source`, the hashtags), then **Copy pinned comment** for the first comment. The search phrase is in the packet's `keywords.md`, for TikTok's Manage keywords. Then **Mark posted** with the TikTok link. A posted clip's file is deleted from the studio 14 days after you mark it posted (D-272); one you haven't posted loses its file 14 days after upload (D-NEXT), so post clips within two weeks.
 
 Clips never reach the public site: no `/videos` page, no rail, no `/media` file, no video sitemap entry, no post-queue issue (that issue is public). `tests/videos.test.js` plants a clip marked public straight into the index and checks every one of those surfaces still refuses it.
 
-## Captions (D-NEXT)
+## Captions (D-NEXT-a)
 
 Every video in the studio, data video or clip, carries a caption in four lines and a pinned comment. One module builds them, `tools/videos/captions.cjs`, for the renderer, `upload-clip.cjs` and the recaption pass, so they can't drift apart.
 
@@ -133,7 +133,7 @@ Rendering needs ffmpeg and Playwright's Chromium:
 
 ## How the render job runs
 
-`.github/workflows/video-render.yml` is started by the stories auto-merge right after a story or script PR merges (2026-12-02: its old trigger, Share Links finishing, never fired for auto-merged stories, because a workflow another workflow dispatched fires no follow-on run), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run deletes posted videos past their retention (data 60 days, clips 14), then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. On a PR that touches the renderer or a script, a smoke job checks every script and renders what the PR changed: its new or edited scripts, or, when the renderer itself changed, the Titans and Corum scripts plus one unscripted chart story. It checks format and size and attaches them as the `sample-videos` artifact.
+`.github/workflows/video-render.yml` is started by the stories auto-merge right after a story or script PR merges (2026-12-02: its old trigger, Share Links finishing, never fired for auto-merged stories, because a workflow another workflow dispatched fires no follow-on run), on demand, and daily at 15:17 UTC as a fallback (GitHub's schedule runs hours late on this repo, D-222). Each run prints storage by kind, status and age, expires videos past their retention (data: unposted 14 days, archived 7, posted 14; clips 14 from posting, or from upload if unposted), then renders stories from the last 10 days that have no video, at most 6. Without the `ADMIN_KEY` secret it logs a notice and stops. A dry run (the **dry_run** box) changes nothing and lists what would expire and the MB it would free; run from a branch, it runs that branch's code. On a PR that touches the renderer or a script, a smoke job checks every script and renders what the PR changed: its new or edited scripts, or, when the renderer itself changed, the Titans and Corum scripts plus one unscripted chart story. It checks format and size and attaches them as the `sample-videos` artifact.
 
 ## Admin API
 
