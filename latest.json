@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-02T01:30:53.359Z",
+  "ranAt": "2027-01-02T03:00:55.097Z",
   "dryRun": false,
-  "itemCount": 586,
+  "itemCount": 577,
   "watching": 65,
   "health": [
     {
@@ -175,52 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|trade|2027-01-01",
-      "firedAt": "2027-01-02T01:30:53.359Z",
+      "id": "cooper-flagg|injury|2027-01-01",
+      "firedAt": "2027-01-02T03:00:55.097Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
+        "name": "Cooper Flagg",
         "kind": "player",
         "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "Anthony Davis eager to get going right away with Warriors alongside Stephen Curry after trade - Benzie County Record Patriot",
+      "event": "injury",
+      "headline": "Cooper Flagg misses Mavs game against Rocket with arm injury - Centralmaine.com",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "trends"
       ],
       "sourceCount": 2,
-      "mentionCount": 3,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T01:06:17.000Z",
-      "score": 23,
+      "firstSeenAt": "2027-01-02T02:40:00.000Z",
+      "score": 30,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Anthony Davis eager to get going right away with Warriors alongside Stephen Curry after trade - Benzie County Record Patriot",
-          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOV1FiUzVoTzJLNW8yYnl0M3ZIc3ZpTnJCZE9yS1VRNzgxVllxNnZ0RE95a2d4Y2lGR1RGUTV6Wl9IUGFmczZ6SUdOWEdXR004dVgycVVOYXdEWlU5blJjbndxMldxYzAwWEd2bFZZM1U4eFM5bFNONWdZNHJLMzUxbkt3a1JQeDhjakNhX1JLWXdXXzdUSHZHbVl5WFdmdHNrQ3l3eGR0bFpaUQ?oc=5",
-          "at": "2027-01-02T01:06:17.000Z"
-        },
-        {
-          "family": "yahoo",
-          "title": "Draymond Green breaks silence on Warriors trade with 2-words for Steph Curry",
-          "url": "https://sports.yahoo.com/nba/articles/draymond-green-breaks-silence-warriors-010729871.html",
-          "at": "2027-01-02T01:07:29.000Z"
+          "family": "trends",
+          "title": "santi aldama",
+          "url": "https://www.nba.com/mavs/news/aldamas-rise-has-been-brewing-and-bubbled-over-in-past-two-games",
+          "at": "2027-01-02T02:40:00.000Z"
         },
         {
           "family": "google_news",
-          "title": "Stephen Curry Injury: Expected to play Saturday - RotoWire",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNQ283TXM0Q3pQdUQtOEhEQVdfWHFCVFU0TkxOWEN0M3RaR2p6X01HNk15enlFWk4wR3NPdU9kMDdFWUtKLTcwRUc4cTJUYjNfUnNINWxIOElhWThaN1ZSYzVzMlFYclZDN3B6aXFMU1hRaEhiZ1c3OGVwczBUQ0dFU2xpeEN1WFFHMFJqMDNYckUxWGRqOHMxTHFHSTRNbXNB?oc=5",
-          "at": "2027-01-02T01:23:42.000Z"
+          "title": "Cooper Flagg misses Mavs game against Rocket with arm injury - Centralmaine.com",
+          "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOckVHWEZPekFCVHlzSno0cHRIbFBmbUtNRDRLQVNPOWEwN3hoUEkwYUthZ0ZxUVd1OWZPVkI2M2pKbTVWV3E1c3llSGFHU1BNNE13Vjg4M1pfNVBaWHVHU2o4cEZWTXFyQWczaFU4VENjWXJIOGtJUTJDWGpCY1FpUHB4cUhWejlSZ0d1UDJKMDltTTJZZ3RIc1FlMzI5cjZ5TlZN?oc=5",
+          "at": "2027-01-02T02:57:12.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry trade",
-        "Stephen Curry locker room"
+        "Cooper Flagg press conference",
+        "Cooper Flagg injury",
+        "Cooper Flagg locker room"
       ]
     }
   ]
