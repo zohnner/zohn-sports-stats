@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-02T16:50:55.433Z",
+  "ranAt": "2027-01-02T17:11:19.567Z",
   "dryRun": false,
-  "itemCount": 561,
+  "itemCount": 606,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-4",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": false,
-      "status": 429
+      "ok": true,
+      "status": 200
     },
     {
       "id": "google-news-10",
@@ -175,46 +175,54 @@
   ],
   "candidates": [
     {
-      "id": "stephen-curry|injury|2027-01-02",
-      "firedAt": "2027-01-02T16:50:55.433Z",
+      "id": "mike-mccarthy|fired|2027-01-02",
+      "firedAt": "2027-01-02T17:11:19.567Z",
       "update": false,
       "entity": {
-        "name": "Stephen Curry",
-        "kind": "player",
-        "sport": "nba",
-        "team": null,
+        "name": "Mike McCarthy",
+        "kind": "coach",
+        "sport": "nfl",
+        "team": "PIT",
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Will Stephen Curry play against Nets? Warriors icon injury update - USA Today",
+      "event": "fired",
+      "headline": "Steelers linked to 2 NFL head coach options if Mike McCarthy is fired | See link below ⬇️ 📸 Kirby Lee, IMAGN IMAGES via Reuters Connect - Facebook",
       "sourceFamilies": [
         "google_news",
-        "yahoo"
+        "shows"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T16:42:09.000Z",
-      "score": 22,
-      "showUploads": [],
+      "firstSeenAt": "2027-01-02T17:00:01.000Z",
+      "score": 28,
+      "showUploads": [
+        {
+          "show": "The Rich Eisen Show",
+          "title": "Rich Eisen Breaks Down the Ongoing Intrigue and Drama Surrounding Mike McCarthy & the Steelers",
+          "url": "https://www.youtube.com/watch?v=-jckBaJwr1I",
+          "fullShow": false,
+          "namesEntity": true
+        }
+      ],
       "sources": [
         {
-          "family": "yahoo",
-          "title": "Stephen Curry says he's 'a little numb' after Warriors traded Draymond Green in Anthony Davis deal",
-          "url": "https://sports.yahoo.com/nba/article/stephen-curry-says-hes-a-little-numb-after-warriors-traded-draymond-green-in-anthony-davis-deal-164209967.html",
-          "at": "2027-01-02T16:42:09.000Z"
+          "family": "shows",
+          "title": "Rich Eisen Breaks Down the Ongoing Intrigue and Drama Surrounding Mike McCarthy & the Steelers",
+          "url": "https://www.youtube.com/watch?v=-jckBaJwr1I",
+          "at": "2027-01-02T17:00:01.000Z"
         },
         {
           "family": "google_news",
-          "title": "Will Stephen Curry play against Nets? Warriors icon injury update - USA Today",
-          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeEtoUEVVZTlzOXFvVWp0VU1maEE2Q2dkTUNRQ3d2ZmRMYkZZajU1Z21zSmc2UGpkTFk1bjN5WkwxX1Rwa05tbTVNX21sWWFGRU5wU2RfYlZNcnZua1ZIUjJ4UEZlbVgtMllKYnlwaVhGM3ltbWNNUm0tN3RsektmSnhzdU5iTzhNT0JMOWEtblQ2TlZRUHdqTlNIaVY0MlIwc2EwRm4wenNabjNFeGE1OXRURFhCX2M?oc=5",
-          "at": "2027-01-02T16:45:00.000Z"
+          "title": "Steelers linked to 2 NFL head coach options if Mike McCarthy is fired | See link below ⬇️ 📸 Kirby Lee, IMAGN IMAGES via Reuters Connect - Facebook",
+          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMkRlM3JkaC1SR2VzN1QxazRaYW5uSDBmZ1NsYmswRHhLSzlCVzBmdVAzZE43WWxROVJTMnFLU2N1NjFoOVFERWs2aXZlbm14NHlXU0E3ZFRWR2U4WFBwRnB5RXRvRzVfWWFsRnh5NXBSRGYzdGN0UVU4eU5GRi0ybzBoaGNjdlA0RWRKcTFmTkJYa1g4a0g0Y09maHBkaFZzQWZYa1JPQm9qN2ZleExRQjVDbW1FQXgtdy1NVGVVRzhsZlhJTUFSOFBFc3NIMUdOZzQtUnIyQjNNZw?oc=5",
+          "at": "2027-01-02T17:00:13.000Z"
         }
       ],
       "searchHints": [
-        "Stephen Curry press conference",
-        "Stephen Curry injury",
-        "Stephen Curry locker room"
+        "Mike McCarthy press conference",
+        "Mike McCarthy fired",
+        "Mike McCarthy locker room"
       ]
     }
   ]
