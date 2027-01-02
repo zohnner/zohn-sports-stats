@@ -2,8 +2,8 @@
 // The caption standard (D-NEXT, tools/videos/captions.cjs): hook line in
 // plain English, one CTA, a `via` credit, 3-5 tied hashtags, and a
 // pinned-comment line, for data videos and interview clips alike. The old
-// clip layout (line 1 a search phrase) is rebuilt; unposted videos are
-// recaptioned in place, posted ones never.
+// clip layout (line 1 a search phrase) is rebuilt on upload. Videos stored
+// before the standard keep their captions; posted ones are never touched.
 // Run: node --test tests/videoCaptionStandard.test.js
 // ============================================================
 const test = require('node:test');
@@ -77,24 +77,21 @@ test('clip: a packet on the standard keeps its own hook and pinned line', () => 
     assert.equal(C.clipCaption({ title: TITLE, caption: own + '\nPinned comment: Whose diet is next?' }).pinned, 'Whose diet is next?');
 });
 
-test('pickClipRecaption: unposted clips only; posted, archived and data videos untouched', () => {
-    const videos = [
-        { id: 'clip-2026-12-20-a', kind: 'clip', status: 'ready', title: TITLE, caption: LEGACY },
-        { id: 'clip-2026-12-20-b', kind: 'clip', status: 'posted', title: TITLE, caption: LEGACY },
-        { id: 'clip-2026-12-20-c', kind: 'clip', status: 'archived', title: TITLE, caption: LEGACY },
-        { id: 'nba-2026-12-02-x', kind: 'data', status: 'ready', title: 'T', caption: 'old' },
-    ];
-    const out = R.pickClipRecaption(videos, v => C.clipCaption(v));
-    assert.deepEqual(out.map(r => r.video.id), ['clip-2026-12-20-a']);
-    const done = { ...videos[0], caption: out[0].caption, pinned: out[0].pinned };
-    assert.deepEqual(R.pickClipRecaption([done], v => C.clipCaption(v)), [], 'a recaptioned clip is not sent again');
-});
-
 test('pickRecaption: a new pinned line alone is a change; posted videos never', () => {
     const stories = [{ id: 'a' }, { id: 'b' }];
     const videos = [{ id: 'a', status: 'ready', caption: 'C', pinned: 'old' }, { id: 'b', status: 'posted', caption: 'old' }];
     const out = R.pickRecaption(stories, videos, () => ({ caption: 'C', pinned: 'new' }));
     assert.deepEqual(out.map(r => [r.video.id, r.caption, r.pinned]), [['a', 'C', 'new']]);
+});
+
+test('planted fault: a video made before the standard keeps its caption (future videos only, owner 2027-01-01)', () => {
+    const stories = [{ id: 'old' }, { id: 'new' }];
+    const videos = [
+        { id: 'old', status: 'ready', caption: 'The Bucks scored 132.\n\n#NBA #MilwaukeeBucks' },
+        { id: 'new', status: 'ready', caption: 'A.\nSave this stat.\nvia ESPN\n#NBA #MilwaukeeBucks #NBAStats', pinned: 'P' },
+    ];
+    const out = R.pickRecaption(stories, videos, () => ({ caption: 'B.\nSave this stat.\nvia ESPN\n#NBA #MilwaukeeBucks #NBAStats', pinned: 'P' }));
+    assert.deepEqual(out.map(r => r.video.id), ['new'], 'no pinned line = stored before the standard = never recaptioned');
 });
 
 test('the dry run shows each caption before and after', () => {

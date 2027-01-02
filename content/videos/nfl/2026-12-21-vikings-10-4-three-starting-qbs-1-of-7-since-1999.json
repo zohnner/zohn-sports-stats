@@ -4,7 +4,6 @@
   "teamName": "Minnesota Vikings",
   "caption": "The Minnesota Vikings are 10-4 with 3 starting quarterbacks, after a 27-24 loss to the Detroit Lions. Since 1999, only 7 of 182 teams that won 10 of their first 14 games used that many.",
   "hashtags": ["#MinnesotaVikings", "#DetroitLions", "#KirkCousins", "#NFLStats"],
-  "cta": { "type": "rival", "text": "Send this to a Vikings fan." },
   "beats": [
     { "type": "hook", "text": "Minnesota keeps winning with a *quarterback carousel*." },
     { "type": "stat", "kicker": "Vikings, 3 starting QBs", "value": "10-4", "label": "1 of 7 teams since 1999" },

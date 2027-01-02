@@ -105,7 +105,7 @@ via @Broncos                                       <- credit
 - **The credit** on a data video names the facts file's sources ("via ESPN and nflverse"); on a clip it is the packet's `via @Source`.
 - **The pinned comment** is one line, 150 characters at most: a data script's `pinned`, a packet's `pinned.txt`, or by default the sources and "the full story is at the link in bio" (data) or "Full video: @Source." (clips).
 - **Search phrases** go in `keywords.md` (clips) for TikTok's Manage keywords, never in the caption.
-- **Unposted videos are recaptioned in place.** Each render run compares every unposted video's caption and pinned comment with what the standard gives today and PATCHes the ones that differ: data videos from their story and script, clips from their stored title and caption (the packet is pruned by then). Nothing is re-rendered, and posted or archived videos are never touched. At most 30 go per run (each one rewrites the index, D-272), so a big backlog takes a few runs. Recaptions dated in the last 7 days go on the post queue as **New caption**; older ones change quietly. `render-missing.cjs --dry-run` prints each one's caption and pinned comment before and after.
+- **For videos made from now on.** Videos stored before the standard keep the captions they were made with, and nothing recaptions or re-renders them for it (owner, 2027-01-01). A video made under the standard carries a `pinned` line; if its script's caption fields change while it is unposted, the render run updates it in place (D-236), and `render-missing.cjs --dry-run` prints the caption and pinned comment before and after.
 
 ## Footage clips
 

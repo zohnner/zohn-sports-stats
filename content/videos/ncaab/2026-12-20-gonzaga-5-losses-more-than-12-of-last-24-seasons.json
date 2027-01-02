@@ -4,7 +4,6 @@
   "teamName": "Gonzaga Bulldogs",
   "caption": "The Gonzaga Bulldogs are 7-5 after a 76-74 loss to Michigan State, more losses than in 12 of their last 24 regular seasons. Every loss was by 8 or fewer, and they still outscore teams by 13.3 a game.",
   "hashtags": ["#GonzagaBulldogs", "#MichiganStateSpartans", "#CollegeHoops"],
-  "cta": { "type": "rank", "text": "Rank this season's real contenders. Is Gonzaga one?" },
   "beats": [
     { "type": "hook", "text": "Gonzaga keeps losing the *close ones*." },
     { "type": "stat", "kicker": "Gonzaga after 12 games", "value": "7-5", "label": "tied for its worst start in 25 seasons" },

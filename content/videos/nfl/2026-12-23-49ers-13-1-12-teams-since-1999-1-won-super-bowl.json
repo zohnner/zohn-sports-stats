@@ -4,7 +4,6 @@
   "teamName": "San Francisco 49ers",
   "caption": "The San Francisco 49ers are 13-1, the NFL's best record. Since 1999, 12 teams started 13-1 or better through 14 games: 8 reached the Super Bowl and only the 2009 Saints won it. Does a great start mean anything in February?",
   "hashtags": ["#SanFrancisco49ers", "#49ers", "#SuperBowl", "#NFLStats"],
-  "cta": { "type": "predict", "text": "Predict it: do the 49ers win the Super Bowl?" },
   "beats": [
     { "type": "hook", "text": "Starts this good reach the Super Bowl. They rarely *win* it." },
     { "type": "stat", "kicker": "49ers, after 14 games", "value": "13-1", "label": "best record in the NFL" },

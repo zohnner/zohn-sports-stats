@@ -4,7 +4,6 @@
   "teamName": "San Antonio Spurs",
   "caption": "The San Antonio Spurs are 29-6 through 35 games, 3 seasons after starting 5-30. No NBA team since the 2000-01 season has gained more wins at that point that fast.",
   "hashtags": ["#SanAntonioSpurs", "#VictorWembanyama", "#NBAStats"],
-  "cta": { "type": "side", "text": "Real contender or just ahead of schedule? Pick a side." },
   "beats": [
     { "type": "hook", "text": "No NBA team has turned its start around *this fast*." },
     { "type": "stat", "kicker": "Spurs, 35 games in", "value": "29-6", "label": "after 5-30, 3 seasons ago" },

@@ -4,7 +4,6 @@
   "teamName": "Minnesota Vikings",
   "caption": "The Minnesota Vikings are 10-4 with 278 points scored. Since 1999, only 2 of 182 teams with 10 wins through 14 games scored fewer. Washington visits Saturday night.",
   "hashtags": ["#MinnesotaVikings", "#WashingtonCommanders", "#NFLStats"],
-  "cta": { "type": "predict", "text": "Predict it: do the Vikings win a playoff game?" },
   "beats": [
     { "type": "hook", "text": "Minnesota keeps winning without *scoring*." },
     { "type": "stat", "kicker": "Vikings, 14 games", "value": "278", "label": "points, 25th of 32" },

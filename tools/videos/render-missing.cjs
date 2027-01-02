@@ -2,7 +2,7 @@
 // Render and upload a data video for every recent published story that has
 // none yet (D-225). Run by .github/workflows/video-render.yml.
 //
-//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--max-recaptions 30] [--dry-run] [--site URL] [--queue FILE] [--queue-all | --queue-ids a,b]
+//   ADMIN_KEY=... node tools/videos/render-missing.cjs [--days 10] [--max 6] [--dry-run] [--site URL] [--queue FILE] [--queue-all | --queue-ids a,b]
 //
 // --queue FILE writes the metas uploaded this run (with --queue-all, every
 // video from the last 7 days instead; post-queue.cjs keeps only unposted public ones) (a re-render marked
@@ -25,7 +25,6 @@ const Q = require('./post-queue.cjs');
 const storyCore = require('../stories/story-core.cjs');
 const { execFileSync } = require('node:child_process');
 const { client, uploadDir, siteArg } = require('./upload.cjs');
-const captions = require('./captions.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
 
@@ -90,12 +89,15 @@ function pickStale(stories, videos, scriptTime, { max }) {
     }).slice(0, max);
 }
 
-// An unposted video whose caption is out of date (new caption rules, or the
-// script's caption fields changed) gets the current one in place: the
-// caption is metadata, so nothing is re-rendered (D-236). Posted videos are
-// never touched, and one about to be re-rendered gets its caption that way.
-// postFor returns { caption, pinned } (or, as before D-NEXT, a caption string).
+// An unposted video whose script's caption fields changed gets the current
+// caption in place: the caption is metadata, so nothing is re-rendered
+// (D-236). Posted videos are never touched, and one about to be re-rendered
+// gets its caption that way. The caption standard (D-NEXT) is for videos made
+// from now on (owner, 2027-01-01): a video stored before it has no `pinned`
+// line and keeps the caption it was made with.
+// postFor returns { caption, pinned } (or a caption string).
 const asPost = p => (typeof p === 'string' ? { caption: p } : p || {});
+const onStandard = v => typeof v.pinned === 'string';
 const changed = (v, post) => !!post.caption && (post.caption !== v.caption || (post.pinned !== undefined && post.pinned !== v.pinned));
 
 function pickRecaption(stories, videos, postFor, skipIds = new Set()) {
@@ -103,29 +105,13 @@ function pickRecaption(stories, videos, postFor, skipIds = new Set()) {
     const out = [];
     for (const s of stories) {
         const v = byId.get(s.id);
-        if (!v || v.status !== 'ready' || skipIds.has(s.id)) continue;
+        if (!v || v.status !== 'ready' || skipIds.has(s.id) || !onStandard(v)) continue;
         let post;
         try { post = asPost(postFor(s)); } catch (_) { continue; }
         if (changed(v, post)) out.push({ video: v, caption: post.caption, ...(post.pinned !== undefined && { pinned: post.pinned }) });
     }
     return out;
 }
-
-// The same for interview clips (D-NEXT): their packet is pruned after upload,
-// so the new caption is rebuilt from the stored title and caption
-// (captions.clipCaption). Only clips still waiting to be posted.
-function pickClipRecaption(videos, postFor) {
-    const out = [];
-    for (const v of videos) {
-        if (v.kind !== 'clip' || v.status !== 'ready') continue;
-        let post;
-        try { post = asPost(postFor(v)); } catch (_) { continue; }
-        if (changed(v, post)) out.push({ video: v, caption: post.caption, pinned: post.pinned });
-    }
-    return out;
-}
-
-const weekAgo = today => new Date(Date.parse(today) - 7 * 864e5).toISOString().slice(0, 10);
 
 // What --dry-run prints for a recaption: the caption and pinned line before and after.
 function recaptionPreview(r) {
@@ -173,16 +159,10 @@ async function main() {
     const todo = [...missing, ...stale];
     const byId = new Map(all.map(v => [v.id, v]));
     const { planForStory, planMeta } = require('./video-plan.cjs');
-    const recapAll = [
-        ...pickRecaption(stories, all, s => planMeta(planForStory(s.sport, s.slug)), new Set(todo.map(s => s.id))),
-        ...pickClipRecaption(all, v => captions.clipCaption({ ...v, caption: v.caption })),
-    ];
-    // Each PATCH rewrites the whole index, and a KV read can lag a write (D-272),
-    // so a big backlog goes a batch a run; what's left is picked up next run.
-    const recap = recapAll.slice(0, num(args, '--max-recaptions', 30));
-    if (recapAll.length) console.log(`${recapAll.length} caption${recapAll.length === 1 ? '' : 's'} to update in place${recapAll.length > recap.length ? `, ${recap.length} this run` : ''}`);
+    const recap = pickRecaption(stories, all, s => planMeta(planForStory(s.sport, s.slug)), new Set(todo.map(s => s.id)));
+    if (recap.length) console.log(`${recap.length} caption${recap.length === 1 ? '' : 's'} to update in place`);
     console.log(`${existing.length} videos in the studio; ${missing.length} to render, ${stale.length} to re-render (script changed or a URL to remove)`);
-    if (dry) { recapAll.forEach(r => console.log(recaptionPreview(r))); missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
+    if (dry) { recap.forEach(r => console.log(recaptionPreview(r))); missing.forEach(s => console.log(`would render ${s.id}`)); stale.forEach(s => console.log(`would re-render ${s.id}`)); return; }
     const { render } = require('./render-story.cjs');
     const outRoot = path.join(__dirname, 'out');
     let failed = 0;
@@ -192,9 +172,7 @@ async function main() {
         try {
             const fields = { caption: r.caption, ...(r.pinned !== undefined && { pinned: r.pinned }) };
             const res = await api.patchMeta(r.video.id, fields);
-            // Only a recent one goes on the post queue: a one-time backlog
-            // recaption would otherwise fill one comment with every old video.
-            if (String(r.video.date || '') >= weekAgo(today)) uploaded.push({ ...((res && res.video) || { ...r.video, ...fields }), recaption: true });
+            uploaded.push({ ...((res && res.video) || { ...r.video, ...fields }), recaption: true });
             console.log(`recaptioned ${r.video.id}`);
         } catch (e) {
             failed++;
@@ -260,4 +238,4 @@ function explainIds(ids, found, raw) {
 
 if (require.main === module) main().catch(e => { console.error(e.message); process.exitCode = 1; });
 
-module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, pickClipRecaption, recaptionPreview, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds, explainIds };
+module.exports = { publishedStories, pickMissing, pickStale, pickRecaption, recaptionPreview, keepOwnerFields, scriptCommittedAt, queueAll, queueIds, parseIds, explainIds };

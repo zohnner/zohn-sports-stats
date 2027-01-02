@@ -5,7 +5,6 @@
   "name": "Patrick Mahomes",
   "caption": "Patrick Mahomes threw for 109 yards in the Kansas City Chiefs' 23-20 loss to the New England Patriots, his fewest since 2019. Only 1 of his 161 career games came in lower. Tommy DeVito won it with a touchdown pass to Hunter Henry with 8 seconds left.",
   "hashtags": ["#KansasCityChiefs", "#NewEnglandPatriots", "#PatrickMahomes", "#NFLStats"],
-  "cta": { "type": "side", "text": "Off night or a real problem? Pick a side." },
   "beats": [
     { "type": "hook", "text": "Patrick Mahomes just had his *lowest* passing night in years." },
     { "type": "stat", "kicker": "Mahomes vs New England", "value": "109", "label": "passing yards, his fewest since 2019" },

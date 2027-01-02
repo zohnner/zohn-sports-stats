@@ -4,7 +4,6 @@
   "teamName": "Houston Texans",
   "caption": "The Houston Texans are 5-9 but have outscored opponents by 28. Since 1999, only the 2008 Packers had a bigger margin with 5 or fewer wins through 14 games. Houston is 2-8 in one-score games.",
   "hashtags": ["#HoustonTexans", "#JacksonvilleJaguars", "#NFLStats"],
-  "cta": { "type": "side", "text": "Unlucky or just not good enough? Pick a side." },
   "beats": [
     { "type": "hook", "text": "Houston has outscored its opponents and still has a *losing record*." },
     { "type": "stat", "kicker": "Texans, through 14 games", "value": "+28", "label": "with a 5-9 record" },

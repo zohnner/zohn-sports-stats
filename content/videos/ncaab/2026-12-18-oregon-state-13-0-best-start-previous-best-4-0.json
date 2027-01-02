@@ -4,7 +4,6 @@
   "teamName": "Oregon State Beavers",
   "caption": "The Oregon State Beavers are 13-0 after beating Cleveland State 107-76. In the previous 24 seasons, they never started better than 4-0. Can they win on the road?",
   "hashtags": ["#OregonStateBeavers", "#ClevelandStateVikings", "#CollegeHoops"],
-  "cta": { "type": "predict", "text": "Predict it: when does Oregon State lose its first game?" },
   "beats": [
     { "type": "hook", "text": "No Oregon State team in *24 seasons* started like this one." },
     { "type": "stat", "kicker": "Oregon State this season", "value": "13-0", "label": "one of 6 unbeaten teams" },

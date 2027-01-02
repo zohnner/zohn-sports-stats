@@ -64,10 +64,10 @@ test('every committed script: at most 5 tags on the caption, no filler, no link'
 test('pickRecaption: unposted videos with a stale caption, never posted ones or ones being re-rendered', () => {
     const stories = ['a', 'b', 'c', 'd', 'e'].map(id => ({ id }));
     const videos = [
-        { id: 'a', status: 'ready', caption: 'old' },
-        { id: 'b', status: 'ready', caption: 'new b' },
-        { id: 'c', status: 'posted', caption: 'old' },
-        { id: 'd', status: 'ready', caption: 'old' },
+        { id: 'a', status: 'ready', caption: 'old', pinned: 'p' },
+        { id: 'b', status: 'ready', caption: 'new b', pinned: 'p' },
+        { id: 'c', status: 'posted', caption: 'old', pinned: 'p' },
+        { id: 'd', status: 'ready', caption: 'old', pinned: 'p' },
     ];
     const out = R.pickRecaption(stories, videos, s => `new ${s.id}`, new Set(['d']));
     assert.deepEqual(out.map(r => [r.video.id, r.caption]), [['a', 'new a']]);

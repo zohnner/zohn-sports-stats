@@ -5,7 +5,6 @@
   "name": "Jahmyr Gibbs",
   "caption": "Jahmyr Gibbs has 19 touchdowns in 12 games for the Detroit Lions, tied for 4th-most through 12 games since 1999. Only Tomlinson, Holmes and Alexander scored more that fast. How many does he finish with?",
   "hashtags": ["#JahmyrGibbs", "#DetroitLions", "#FantasyFootball"],
-  "cta": { "type": "save", "text": "Save this for your next fantasy trade talk." },
   "beats": [
     { "type": "hook", "text": "Jahmyr Gibbs is scoring at a pace almost nobody has *matched*." },
     { "type": "stat", "kicker": "Touchdowns in 12 games", "value": "19", "label": "17 rushing, 2 receiving" },

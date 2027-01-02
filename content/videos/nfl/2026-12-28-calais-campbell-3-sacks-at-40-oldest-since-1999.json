@@ -5,7 +5,6 @@
   "name": "Calais Campbell",
   "caption": "Calais Campbell of the Baltimore Ravens had 3 sacks against Cleveland at 40 years old. In 554 games with 3+ sacks since 1999, nobody else was older than 37.",
   "hashtags": ["#CalaisCampbell", "#BaltimoreRavens", "#ClevelandBrowns", "#NFLStats"],
-  "cta": { "type": "save", "text": "Save this one for the next age argument." },
   "beats": [
     { "type": "hook", "text": "Nobody this *old* has had a game like this since 1999." },
     { "type": "stat", "kicker": "Calais Campbell, age 40", "value": "3", "label": "sacks vs Cleveland" },

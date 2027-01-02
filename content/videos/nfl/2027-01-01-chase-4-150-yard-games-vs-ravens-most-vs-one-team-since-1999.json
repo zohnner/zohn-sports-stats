@@ -5,7 +5,6 @@
   "name": "Ja'Marr Chase",
   "caption": "Ja'Marr Chase had 185 yards and 3 touchdowns as the Bengals beat the Ravens 37-30 in overtime. It's his 4th 150-yard game against Baltimore, and no receiver since 1999 has more than 3 against one team.",
   "hashtags": ["#JaMarrChase", "#CincinnatiBengals", "#BaltimoreRavens", "#NFLStats"],
-  "cta": { "type": "rival", "text": "Send this to a Ravens fan." },
   "beats": [
     { "type": "hook", "text": "No receiver owns one opponent like Chase owns *Baltimore*." },
     { "type": "stat", "kicker": "150-yard games vs Ravens", "value": "4", "label": "most vs one team" },

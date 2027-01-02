@@ -5,7 +5,6 @@
   "name": "Brandon Williams",
   "caption": "Brandon Williams scored a career-high 34 points in 22 minutes off the Golden State Warriors bench. The Warriors were +24 with him and still lost 110-107 to the Phoenix Suns.",
   "hashtags": ["#GoldenStateWarriors", "#PhoenixSuns", "#BrandonWilliams", "#NBAStats"],
-  "cta": { "type": "side", "text": "Should he be starting for Golden State? Pick a side." },
   "beats": [
     { "type": "hook", "text": "Golden State won the minutes *he* played. It lost anyway." },
     { "type": "stat", "kicker": "Off the bench", "value": "34", "label": "career high" },

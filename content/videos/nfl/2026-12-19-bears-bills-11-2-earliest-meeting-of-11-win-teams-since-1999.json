@@ -5,7 +5,6 @@
   "name": "CHI at BUF",
   "caption": "The 11-2 Chicago Bears visit the 11-2 Buffalo Bills on Saturday night. Since 1999, teams with 11 or more wins had met 16 times, and never before Week 16.",
   "hashtags": ["#ChicagoBears", "#BuffaloBills", "#NFLStats"],
-  "cta": { "type": "predict", "text": "Predict it: Bears or Bills?" },
   "beats": [
     { "type": "hook", "text": "These 11-win teams meet *earlier* than any such pair since 1999." },
     { "type": "stat", "kicker": "11-win teams meeting, since 1999", "value": "16", "label": "games, none before Week 16" },

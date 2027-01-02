@@ -4,7 +4,6 @@
   "teamName": "Buffalo Bills",
   "caption": "The Buffalo Bills came back from 14-0 down to beat the Chicago Bears 34-28 and are 12-2, their best record through 14 games of any season since 1999. With Josh Allen they had topped out at 11-3.",
   "hashtags": ["#BuffaloBills", "#ChicagoBears", "#JoshAllen", "#NFLStats"],
-  "cta": { "type": "rank", "text": "Rank the best Bills teams you've seen." },
   "beats": [
     { "type": "hook", "text": "No Bills team since 1999 had started *this well*." },
     { "type": "stat", "kicker": "Buffalo, after 14 games", "value": "12-2", "label": "best since 1999; old best 11-3" },

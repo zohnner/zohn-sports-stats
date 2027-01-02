@@ -4,7 +4,6 @@
   "teamName": "Iowa Hawkeyes",
   "caption": "The Iowa Hawkeyes are the first No. 11 or 12 seed to win a game in the 12-team College Football Playoff, 25-24 at Tennessee. Those seeds had lost all 5 earlier games by 23.2 points on average.",
   "hashtags": ["#IowaHawkeyes", "#TennesseeVolunteers", "#HankBrown", "#CFBPlayoff"],
-  "cta": { "type": "save", "text": "Save this for the next Cinderella debate." },
   "beats": [
     { "type": "hook", "text": "The bottom of the playoff bracket had never *won a game*." },
     { "type": "stat", "kicker": "No. 11 and 12 seeds", "value": "0-5", "label": "before Saturday" },

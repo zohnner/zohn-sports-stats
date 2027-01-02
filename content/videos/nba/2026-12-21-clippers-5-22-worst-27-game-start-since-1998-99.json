@@ -4,7 +4,6 @@
   "teamName": "LA Clippers",
   "caption": "The LA Clippers lost 132-124 to the Indiana Pacers and are 5-22, their worst start through 27 games since the 1998-99 season. Last season they were 6-21 at this point and went 36-19 after it.",
   "hashtags": ["#LAClippers", "#IndianaPacers", "#NBAStats"],
-  "cta": { "type": "predict", "text": "Predict it: do the Clippers turn it around again?" },
   "beats": [
     { "type": "hook", "text": "The Clippers haven't started this badly in *a generation*." },
     { "type": "stat", "kicker": "Clippers, through 27 games", "value": "5-22", "label": "worst since the 1998-99 season" },

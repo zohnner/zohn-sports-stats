@@ -5,7 +5,6 @@
   "name": "NE at KC",
   "caption": "The 7-6 New England Patriots play at the 9-4 Kansas City Chiefs tonight. Since 2021, 55% of teams at 8-6 made the playoffs and 29% at 7-7.",
   "hashtags": ["#NewEnglandPatriots", "#KansasCityChiefs", "#NFLStats"],
-  "cta": { "type": "predict", "text": "Predict it: do the Patriots or the Chiefs make the playoffs?" },
   "beats": [
     { "type": "hook", "text": "Tonight decides which side of the *playoff line* the Patriots stand on." },
     { "type": "stat", "kicker": "8-6 teams since 2021", "value": "55%", "label": "made the playoffs" },
