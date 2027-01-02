@@ -8,6 +8,7 @@
   "#HoustonTexans",
   "#NFLStats"
  ],
+ "cta": { "type": "rival", "text": "Send this to an Eagles fan." },
  "beats": [
   {
    "type": "hook",

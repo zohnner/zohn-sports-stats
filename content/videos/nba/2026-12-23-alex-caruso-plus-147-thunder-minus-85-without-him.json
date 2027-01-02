@@ -5,6 +5,7 @@
   "name": "Alex Caruso",
   "caption": "Alex Caruso is +147 for the Oklahoma City Thunder this season, the best on the team; next is +79. In every other OKC minute they're -85. The Thunder were 26-3 at this point last season and are 15-14.",
   "hashtags": ["#AlexCaruso", "#OKCThunder", "#ShaiGilgeousAlexander", "#NBAStats"],
+  "cta": { "type": "side", "text": "Is Caruso the Thunder's most important player? Pick a side." },
   "beats": [
     { "type": "hook", "text": "This season OKC wins *Alex Caruso's* minutes and loses the rest." },
     { "type": "stat", "kicker": "OKC, Caruso on the floor", "value": "+147", "label": "in 429 minutes" },

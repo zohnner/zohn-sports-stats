@@ -4,6 +4,7 @@
   "teamName": "Boston Celtics",
   "caption": "The Boston Celtics beat the Miami Heat 131-85 on Christmas, a 46-point margin. No Christmas Day game since 2008 was decided by more.",
   "hashtags": ["#BostonCeltics", "#MiamiHeat", "#NBAStats"],
+  "cta": { "type": "rival", "text": "Send this to a Heat fan." },
   "beats": [
     { "type": "hook", "text": "No Christmas game in the modern slate was *this* lopsided." },
     { "type": "stat", "kicker": "Celtics 131, Heat 85", "value": "46", "label": "point margin" },

@@ -98,7 +98,7 @@ One line each. Detail and history: `docs/claude/reference.md` and `DECISIONS.md`
 | `functions/follow.js` + `functions/_videos.js` + `functions/{videos,media,admin,v}/` | `/follow`, video watch pages, media, admin dashboard, short links |
 | `functions/api/youtube.js` + `youtube-insights.html` | Dead since the channel was terminated (D-137); don't debug |
 | `tools/stories/` | Stories: `story-core.cjs` (validation, topic gate, `STORY_SPORTS`), `build-index.cjs` (`--check` is the CI gate), `check-numbers.cjs`, share queue; run books `PLAYBOOK.md`, `DESK.md` |
-| `tools/videos/` | Video studio (D-225+): render, scripts (`check-scripts.cjs`), captions, post queue, clips upload. Run book `RUNBOOK.md` |
+| `tools/videos/` | Video studio (D-225+): render, scripts (`check-scripts.cjs`), captions, post queue, clips upload. **Every caption and pinned comment comes from `captions.cjs`** (hook, one CTA, via, 3-5 tags; D-NEXT). Run book `RUNBOOK.md`. Tests: `tests/videoCaptionStandard` |
 | `tools/merge/` | Merge steward (D-245): `policy.json`, `tiers.cjs`, `stamp.cjs`. **Agents never write `D-NEXT` numbers or asset versions; a button-merged PR needs a real D-number** |
 | `tools/audit/` / `tools/desk/` / `tools/parity/` / `tools/responder/` | Scheduled-run tooling and run books |
 | `tools/probe/` | Site probe (D-257): every 30 min (after Heat Monitor) counts 1102/5xx on 8 routes; one `site-probe` issue per incident. `pickem-health.cjs` does the same for the pick'em sync (`pickem-sync` issue, hourly). Tests: `tests/siteProbe`, `pickemHealth` |

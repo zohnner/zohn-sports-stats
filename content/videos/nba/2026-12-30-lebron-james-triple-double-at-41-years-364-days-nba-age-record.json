@@ -5,6 +5,7 @@
   "name": "LeBron James",
   "caption": "LeBron James had 16 points, 10 rebounds and 11 assists for the Philadelphia 76ers at 41 years, 364 days old, the oldest triple-double in NBA history per the AP. He broke his own record, and needed just 23 minutes.",
   "hashtags": ["#LeBronJames", "#Philadelphia76ers", "#SacramentoKings", "#NBAStats"],
+  "cta": { "type": "save", "text": "Save this for the next time someone says he's washed." },
   "beats": [
     { "type": "hook", "text": "The oldest triple-double in NBA history just got *older*." },
     { "type": "stat", "kicker": "LeBron James, age", "value": "41", "label": "years, 364 days" },

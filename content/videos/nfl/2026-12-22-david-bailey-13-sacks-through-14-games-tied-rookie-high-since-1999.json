@@ -5,6 +5,7 @@
   "name": "David Bailey",
   "caption": "Jets rookie David Bailey has 13 sacks through 14 games, tied with Aldon Smith in 2011 for the most by a rookie since 1999. Jevon Kearse's 14.5 is the rookie season high. The Jets have 3 games left.",
   "hashtags": ["#DavidBailey", "#NewYorkJets", "#NFLStats"],
+  "cta": { "type": "predict", "text": "Predict it: does Bailey set the rookie record?" },
   "beats": [
     { "type": "hook", "text": "One rookie since 1999 got to the quarterback this often this *early*." },
     { "type": "stat", "kicker": "Through 14 Jets games", "value": "13", "label": "sacks for David Bailey" },

@@ -187,6 +187,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
       function act(label, fn, cls) { var b = el('button', 'btn' + (cls ? ' ' + cls : ''), label); b.type = 'button'; b.addEventListener('click', fn); acts.appendChild(b); return b; }
       act('Download', function () { download([v]); }, 'btn--primary').disabled = !v.bytes;
       act('Copy caption', function () { copy(v.caption || v.title); });
+      if (v.pinned) act('Copy pinned comment', function () { copy(v.pinned, 'Pinned comment copied'); });
       act(v.status === 'posted' ? 'Edit TikTok link' : 'Mark posted', function () { markPosted(v); });
       if (!isClip) act(v.visibility === 'public' ? 'Hide from site' : 'Show on site', function () { patch(v, { visibility: v.visibility === 'public' ? 'private' : 'public' }); });
       if (!isClip && v.visibility === 'public') { var a = el('a', 'btn', 'View page'); a.href = '/videos/' + v.id; a.target = '_blank'; a.rel = 'noopener'; a.style.display = 'inline-flex'; a.style.alignItems = 'center'; acts.appendChild(a); }
@@ -211,8 +212,8 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
     patch(v, url ? { tiktokUrl: url, status: 'posted' } : { status: 'posted' });
   }
 
-  function copy(text) {
-    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { status('Caption copied'); }, function () { prompt('Copy the caption:', text); });
+  function copy(text, done) {
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { status(done || 'Caption copied'); }, function () { prompt('Copy the text:', text); });
   }
 
   function saveBlob(blob, name) {
@@ -249,7 +250,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
   $('filter').addEventListener('change', render);
   $('selAll').addEventListener('click', function () { visible().forEach(function (v) { if (v.bytes) selected.add(v.id); }); render(); });
   $('dlSel').addEventListener('click', function () { download(videos.filter(function (v) { return selected.has(v.id); })); });
-  $('capSel').addEventListener('click', function () { copy(videos.filter(function (v) { return selected.has(v.id); }).map(function (v) { return v.title + '\\n' + (v.caption || ''); }).join('\\n\\n———\\n\\n')); });
+  $('capSel').addEventListener('click', function () { copy(videos.filter(function (v) { return selected.has(v.id); }).map(function (v) { return v.title + '\\n' + (v.caption || '') + (v.pinned ? '\\n\\nPinned comment: ' + v.pinned : ''); }).join('\\n\\n———\\n\\n')); });
   $('pclose').addEventListener('click', function () { var pv = $('pv'); pv.pause(); $('player').close(); });
 
   // Coming back to a tab left open shows what was uploaded meanwhile.

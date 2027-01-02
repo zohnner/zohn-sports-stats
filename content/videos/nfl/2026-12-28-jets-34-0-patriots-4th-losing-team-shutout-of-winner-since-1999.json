@@ -4,6 +4,7 @@
   "teamName": "New York Jets",
   "caption": "The 5-9 New York Jets shut out the 8-6 New England Patriots 34-0. Since 1999, a losing team had blanked a winning one by 34 or more only 3 times, and never this late in a season.",
   "hashtags": ["#NewYorkJets", "#NewEnglandPatriots", "#NFLStats"],
+  "cta": { "type": "rival", "text": "Send this to a Patriots fan." },
   "beats": [
     { "type": "hook", "text": "A losing team just *erased* a winning one." },
     { "type": "stat", "kicker": "Jets over Patriots", "value": "34-0", "label": "in Week 16" },

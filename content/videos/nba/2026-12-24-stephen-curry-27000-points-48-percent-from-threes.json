@@ -5,6 +5,7 @@
   "name": "Stephen Curry",
   "caption": "Stephen Curry is the 15th player to 27,000 career points, and 48.1% of his came from threes. Among the 9 others ESPN's career stats cover, James Harden is next at 34.9%. Will anyone ever get close?",
   "hashtags": ["#StephenCurry", "#GoldenStateWarriors", "#JamesHarden", "#NBAStats"],
+  "cta": { "type": "save", "text": "Save this stat for the next greatest-shooter debate." },
   "beats": [
     { "type": "hook", "text": "Nobody else got to 27,000 points *this way*." },
     { "type": "stat", "kicker": "Stephen Curry, career", "value": "48.1%", "label": "of his points from threes" },

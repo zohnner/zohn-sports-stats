@@ -4,6 +4,7 @@
   "teamName": "Denver Broncos",
   "caption": "The Denver Broncos beat the Las Vegas Raiders 31-30 and are 8-0 in one-score games through 14. Since 1999, only 4 teams got that far without a one-score loss. They trailed or were tied after 3 quarters in 7 of the 8.",
   "hashtags": ["#DenverBroncos", "#LasVegasRaiders", "#NFLStats"],
+  "cta": { "type": "side", "text": "Skill or luck? Pick a side." },
   "beats": [
     { "type": "hook", "text": "Denver has not lost a *close game* all season." },
     { "type": "stat", "kicker": "Broncos, one-score games", "value": "8-0", "label": "1 of 4 teams since 1999" },

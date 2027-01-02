@@ -5,6 +5,7 @@
   "name": "Jalen Suggs",
   "caption": "Orlando Magic guard Jalen Suggs scored 45 at Brooklyn, 13 more than his career high of 32. He came in averaging 10.5 points this season, then scored the Magic's last 6 to win 101-97.",
   "hashtags": ["#JalenSuggs", "#OrlandoMagic", "#BrooklynNets", "#NBAStats"],
+  "cta": { "type": "save", "text": "Save this for the next breakout argument." },
   "beats": [
     { "type": "hook", "text": "Jalen Suggs just topped his career high, and *not by a little*." },
     { "type": "stat", "kicker": "Friday at Brooklyn", "value": "45", "label": "points on 17 of 28" },

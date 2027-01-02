@@ -4,6 +4,7 @@
   "teamName": "Sacramento Kings",
   "caption": "The Sacramento Kings are 4-28 and have been outscored by 418 points, the 3rd-worst margin through 32 games since the 1998-99 season. 21 of their 28 losses came by 10 or more.",
   "hashtags": ["#SacramentoKings", "#BrooklynNets", "#NBAStats"],
+  "cta": { "type": "rank", "text": "Rank the worst teams you've watched this season. Where do the Kings land?" },
   "beats": [
     { "type": "hook", "text": "The Kings aren't just losing. They're getting *blown out*." },
     { "type": "stat", "kicker": "Kings, through 32 games", "value": "-418", "label": "point differential" },

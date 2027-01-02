@@ -4,6 +4,7 @@
   "teamName": "New Mexico Lobos",
   "caption": "The New Mexico Lobos finished 12-2 after a 34-20 Frisco Bowl win over Liberty, a school record for wins. They went 2-10 in the 2022 season.",
   "hashtags": ["#NewMexicoLobos", "#LibertyFlames", "#FriscoBowl", "#CollegeFootball"],
+  "cta": { "type": "rank", "text": "Rank the best turnarounds in college football." },
   "beats": [
     { "type": "hook", "text": "New Mexico just had the *best season* in school history." },
     { "type": "stat", "kicker": "New Mexico, final record", "value": "12-2", "label": "a school record" },

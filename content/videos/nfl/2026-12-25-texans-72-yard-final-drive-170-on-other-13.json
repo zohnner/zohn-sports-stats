@@ -4,6 +4,7 @@
   "teamName": "Houston Texans",
   "caption": "The Houston Texans' first 13 drives gained 170 yards against the Philadelphia Eagles. The last one went 72 and won it 17-13, on C.J. Stroud's touchdown to Marvin Harrison Jr. with 46 seconds left.",
   "hashtags": ["#HoustonTexans", "#PhiladelphiaEagles", "#CJStroud", "#NFLStats"],
+  "cta": { "type": "side", "text": "Clutch or lucky? Pick a side." },
   "beats": [
     { "type": "hook", "text": "Houston's offense showed up for *one* drive. It was enough." },
     { "type": "stat", "kicker": "Houston's last drive", "value": "72", "label": "yards; 170 on the other 13" },

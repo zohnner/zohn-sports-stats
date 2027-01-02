@@ -4,6 +4,7 @@
   "teamName": "Miami Heat",
   "caption": "The Miami Heat lost their first 3 home games, then won 12 straight at home. Of 75 teams in 27 seasons to open that way, no other won more than 9 in a row after.",
   "hashtags": ["#MiamiHeat", "#GiannisAntetokounmpo", "#NBAStats"],
+  "cta": { "type": "rank", "text": "Rank the toughest home courts in the NBA right now." },
   "beats": [
     { "type": "hook", "text": "The Heat lost their first 3 home games. They *haven't lost* there since." },
     { "type": "stat", "kicker": "Heat home wins in a row", "value": "12", "label": "after an 0-3 home start" },

@@ -52,6 +52,8 @@ function validateMeta(m) {
     if (m.status !== undefined && !STATUS.includes(m.status)) errs.push(`status must be ${STATUS.join('/')}`);
     if (typeof m.title !== 'string' || !m.title.trim() || m.title.length > 140) errs.push('title is required (140 chars max)');
     if (m.caption !== undefined && (typeof m.caption !== 'string' || m.caption.length > 2200)) errs.push('caption must be text, 2200 chars max');
+    // The pinned-comment line posted with the video (caption standard, D-NEXT).
+    if (m.pinned !== undefined && m.pinned !== null && (typeof m.pinned !== 'string' || m.pinned.length > 150 || /\n/.test(m.pinned))) errs.push('pinned must be one line, 150 chars max');
     if (m.sport !== undefined && !SPORTS.includes(m.sport)) errs.push(`sport must be one of ${SPORTS.join('/')}`);
     if (m.date !== undefined && !DATE_RE.test(String(m.date))) errs.push('date must be YYYY-MM-DD');
     if (m.story !== undefined && m.story !== null && !STORY_RE.test(m.story)) errs.push('story must be "<sport>/<slug>"');
@@ -79,7 +81,7 @@ function isPublic(m) {
 }
 
 // Fields a client may set. Server-owned fields (sizes, timestamps) are added by the API.
-const EDITABLE = ['id', 'kind', 'visibility', 'status', 'title', 'caption', 'sport', 'date', 'story', 'teams', 'tiktokUrl', 'notes', 'durationSec', 'width', 'height'];
+const EDITABLE = ['id', 'kind', 'visibility', 'status', 'title', 'caption', 'pinned', 'sport', 'date', 'story', 'teams', 'tiktokUrl', 'notes', 'durationSec', 'width', 'height'];
 
 function pickEditable(input) {
     const out = {};

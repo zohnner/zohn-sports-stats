@@ -4,6 +4,7 @@
   "teamName": "Detroit Lions",
   "caption": "The Detroit Lions and Chicago Bears are both 12-3. Since 2002, the only other division with a pair of 12-win teams after 15 games was the 2024 NFC North. They meet in Week 17.",
   "hashtags": ["#DetroitLions", "#ChicagoBears", "#NFCNorth", "#NFLStats"],
+  "cta": { "type": "predict", "text": "Predict it: who wins when the Lions and Bears meet?" },
   "beats": [
     { "type": "hook", "text": "Detroit and Chicago are *tied* atop the NFC North." },
     { "type": "stat", "kicker": "Lions and Bears", "value": "12-3", "label": "after 15 games" },

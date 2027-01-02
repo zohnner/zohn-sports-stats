@@ -5,6 +5,7 @@
   "name": "Jaxon Smith-Njigba",
   "caption": "Jaxon Smith-Njigba has 1,734 receiving yards through 15 games, after 1,793 last season. Since 1999, Tyreek Hill is the only other receiver with back-to-back 1,700-yard seasons.",
   "hashtags": ["#JaxonSmithNjigba", "#SeattleSeahawks", "#TyreekHill", "#FantasyFootball"],
+  "cta": { "type": "rank", "text": "Rank the best receivers in the league right now." },
   "beats": [
     { "type": "hook", "text": "Receivers almost never do *this* in back-to-back years." },
     { "type": "stat", "kicker": "Smith-Njigba, through 15 games", "value": "1,734", "label": "receiving yards" },

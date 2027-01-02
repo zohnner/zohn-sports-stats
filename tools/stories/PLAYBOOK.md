@@ -2,7 +2,11 @@
 
 Cadence: daily
 
-Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story), D-240 (MLB in the offseason), D-242 (players first, shelf life, series), D-243 (NBA focus), D-259 (NFL focus through the Super Bowl).
+Standing instructions for the scheduled drafting agent (Muse). Read this file from `origin/main` at the start of every run. Decisions: D-166 (NFL stories), D-171 (MLB), D-177 (Muse routine), D-187 (daily runs, more sports, news hooks, auto-publish), D-195 (angles, shape, charts), D-197 (the Claude Code bridge), D-229 (a video script with every story), D-240 (MLB in the offseason), D-242 (players first, shelf life, series), D-243 (NBA focus), D-259 (NFL focus through the Super Bowl), D-NEXT (the caption standard).
+
+## What changed in D-NEXT (read once)
+
+**Captions follow one standard, for data videos and interview clips** (owner decision, 2027-01-01): a plain-English hook line, one call to action, a `via` credit, 3-5 tied hashtags, and a pinned-comment line shipped with the video. Search phrases no longer go in the caption; they belong in `keywords.md`. **Every script now sets `cta`**, one of five types, and a different type from the last script you wrote. Details: *Caption, CTA and hashtags*.
 
 ## What changed in D-259 (read once)
 
@@ -291,6 +295,7 @@ One per story, at `content/videos/<sport>/<slug>.json`, same slug as the story. 
   "teamName": "Memphis Grizzlies",
   "caption": "The Memphis Grizzlies were the NBA's last unbeaten team. The Pelicans ended it 135-134.",
   "hashtags": ["#MemphisGrizzlies", "#NewOrleansPelicans", "#NBAStats"],
+  "cta": { "type": "rank", "text": "Rank the best teams in the West right now." },
   "beats": [
     { "type": "hook", "text": "Nobody in the NBA is *unbeaten* anymore." },
     { "type": "stat", "kicker": "Memphis, after 9 games", "value": "7-2", "label": "and still the best record" },
@@ -303,7 +308,7 @@ One per story, at `content/videos/<sport>/<slug>.json`, same slug as the story. 
 
 (The numbers in that example are placeholders; a real script uses only the story's facts.)
 
-- **`story`** must be `<sport>/<slug>` matching the file name. **`team`** is the abbreviation the video takes its colors from (the story's subject team, `teams[0]`). `teamName`, `name`, `caption` and `hashtags` are optional. **`name`** (24 characters max) is who the video is about, shown in a tag on the first frame and the cover. Set it to the player in every player story (`"LeBron James"`, D-242); in a team story leave it out and the team name is used (D-241); without a caption the story title is used, and without hashtags the video gets the league, its team by name and `#SportsStats`. **No links or web addresses anywhere in a script, caption included** (D-233): TikTok holds back posts that carry them, and the checker refuses one. The end card says "Link in bio" on its own.
+- **`story`** must be `<sport>/<slug>` matching the file name. **`team`** is the abbreviation the video takes its colors from (the story's subject team, `teams[0]`). `teamName`, `name`, `caption`, `hashtags` and `pinned` are optional; set `cta` in every new script (*Caption, CTA and hashtags*). **`name`** (24 characters max) is who the video is about, shown in a tag on the first frame and the cover. Set it to the player in every player story (`"LeBron James"`, D-242); in a team story leave it out and the team name is used (D-241); without a caption the story title is used, and without hashtags the video gets the league, its team by name and the league's stats tag (`#NBAStats`). **No links or web addresses anywhere in a script, caption included** (D-233): TikTok holds back posts that carry them, and the checker refuses one. The end card says "Link in bio" on its own.
 - **Beats:** `hook` and `text` (`*word*` underlines a word in team color), `stat` (`value` up to 9 characters like `"58"`, `"41.7%"`, `"7-1"`; optional `kicker` above it and `label` under it), `rank` (`rank` of `of`, 2-40, plus a `label`), `bars` (2-8 rows, `label` 22 characters max, one `hi` row at most), `columns` (3-17 `points`, `label` 6 characters max such as `W10`, optional `hi` index).
 - **Limits** (the checker enforces them): the first beat is a hook; at most 6 beats; hook 14 words, text 16, stat label 9, kicker 7, chart title 9. The whole video runs under 30 seconds. A "Link in bio" line is added over the last data beat, and the video loops back to the hook frame (D-241).
 - **Every number** on screen, chart values and ranks included, must be in the story's `.facts.json`, exactly as in the story. A bars or columns chart can only show numbers the facts file already holds. Add nothing to the facts file for the video that the story doesn't use.
@@ -317,16 +322,33 @@ How to write one that holds a thumb:
 - **Read it with the sound off.** Every beat has to make sense on its own in about three seconds.
 - **No hype words**, the same house voice as the story.
 
-### Caption and hashtags (D-236)
+### Caption, CTA and hashtags (D-236, standard D-NEXT)
 
-The caption is what TikTok search reads and what shows under the video before "more" (roughly the first 70-100 characters on a phone). Hashtags go on a line of their own after it, added for you.
+The renderer builds the caption from the script, four lines in this order (`tools/videos/captions.cjs`):
 
-- **Open with the names and the number.** Full team or player name plus the finding, in the first sentence: "The 4-18 Milwaukee Bucks just scored 132 on the 17-5 Spurs." People search names; "One of the NBA's worst teams" matches nothing. Don't repeat the on-screen hook word for word.
-- **Then the reason it matters**, one more sentence. A real question about the finding is allowed at the end ("Who's the best team in the league now?"), because comments carry a video further; never "Thoughts?" or a question with no answer in the story.
-- **Numbers follow the story rule:** every one is checked against the facts file, so "5 of 6 from 3" fails on the 3; write "5 of 6 threes".
-- **Under 300 characters.** No links, no handles, no emoji runs.
-- **`hashtags`: up to 4**, each `#` and letters/digits only. The league tag (`#NBA`, `#NFL`, `#CollegeBasketball`, …) is added first for you, and TikTok allows 5 a post. Use them for: the subject team and the opponent by full name (`#MilwaukeeBucks`, `#TexasLonghorns`), the player by full name when the story is about one (`#LeBronJames`), and at most one topic tag that matches the angle (`#NBAStats`, `#FantasyFootball` for a running back or receiver story, `#CollegeHoops`). Never `#fyp`, `#foryou`, `#viral` or `#sportstrata`: they say nothing about the video, and the checker refuses them.
-- **A story that already has a video but no script** can still get a caption: a script with only `story`, `caption` and `hashtags` (no `beats`) changes the caption in place without re-rendering anything. Editing only the caption or hashtags of a full script doesn't re-render either.
+```text
+The 4-18 Milwaukee Bucks just scored 132 on the 17-5 San Antonio Spurs.
+Fluke or turning point? Pick a side.
+via ESPN
+#NBA #MilwaukeeBucks #SanAntonioSpurs #NBAStats
+```
+
+plus a pinned-comment line the owner posts as the first comment and pins.
+
+- **`caption` is the hook line:** what happened, in plain English, with the full team or player names and the number in the first sentence. A sentence a person would say, never a string of search terms ("Bucks Spurs 132 points NBA stats" is a search phrase, and search phrases belong in `keywords.md`, not the caption). One or two sentences; don't repeat the on-screen hook word for word. Don't end it with a question: the CTA is the one ask.
+- **`cta`, in every new script: one call to action**, `{ "type": ..., "text": ... }`, one line, 140 characters at most. Five types; **use a different one from the last script you wrote**, so the account's posts don't all ask the same thing:
+  - `side`: pick a side ("Real contender or ahead of schedule? Pick a side.")
+  - `predict`: predict what happens next ("Predict it: does Utah finish unbeaten?")
+  - `rank`: rank a set ("Rank the best receivers in the league right now.")
+  - `rival`: send it to a rival fan, by the team's name ("Send this to a Ravens fan.")
+  - `save`: save the stat for later ("Save this for the next greatest-shooter debate.")
+
+  A follow ask only with a payoff the account will deliver ("Follow for the Week 18 result"); never "Follow for more". The checker refuses a bare follow ask.
+- **`via` is added for you** from the facts file's sources ("via ESPN", "via ESPN and nflverse").
+- **`hashtags`: 2 to 4 of your own**, each `#` and letters/digits only. The league tag (`#NBA`, `#NFL`, `#CollegeBasketball`, …) is added first, and the line always ends up with 3-5 (a short list is padded with the team and the league's stats tag). Use them for: the subject team and the opponent by full name (`#MilwaukeeBucks`, `#TexasLonghorns`), the player by full name when the story is about one (`#LeBronJames`), and at most one topic tag that matches the angle (`#NBAStats`, `#FantasyFootball` for a running back or receiver story, `#CollegeHoops`). Never `#fyp`, `#foryou`, `#viral` or `#sportstrata`: they say nothing about the video, and the checker refuses them.
+- **`pinned`, optional: the pinned comment**, one line, 150 characters at most. Use it for the one extra fact a commenter will ask about, or a question that starts the argument the CTA points to. Without it the pinned line names the sources and says the full story is at the link in bio.
+- **Numbers follow the story rule** in every field: each one is checked against the facts file, so "5 of 6 from 3" fails on the 3; write "5 of 6 threes". No links, handles or emoji runs anywhere.
+- **Changing only `caption`, `cta`, `pinned` or `hashtags` never re-renders.** An unposted video gets the new caption in place. A story that already has a video but no script can still get one: a script with only `story` and those fields (no `beats`) changes the caption without touching the video.
 
 ### Primetime postgame: the win-probability beat (2026-12-03)
 

@@ -13,6 +13,7 @@ const { execFileSync } = require('node:child_process');
 const V = require('../tools/videos/video-plan.cjs');
 const R = require('../tools/videos/render-missing.cjs');
 const Q = require('../tools/videos/post-queue.cjs');
+const C = require('../tools/videos/captions.cjs');
 
 const plan = o => ({ sport: 'nba', teamName: 'Milwaukee Bucks', hashtags: null, ...o });
 
@@ -40,19 +41,21 @@ test('planted fault: filler, malformed, number-only or too many hashtags are ref
 
 test('a caption-only script: caption and hashtags, nothing on screen', () => {
     assert.deepEqual(V.scriptShapeProblems({ story: 'nba/x', caption: 'c', hashtags: ['#DetroitPistons'] }), []);
-    assert.match(V.scriptShapeProblems({ story: 'nba/x', caption: 'c', teamName: 'Detroit Pistons' }).join(), /holds only story, caption and hashtags/);
-    assert.match(V.scriptShapeProblems({ story: 'nba/x' }).join(), /needs a caption or hashtags/);
+    assert.match(V.scriptShapeProblems({ story: 'nba/x', caption: 'c', teamName: 'Detroit Pistons' }).join(), /holds only story, caption, cta, pinned, hashtags/);
+    assert.match(V.scriptShapeProblems({ story: 'nba/x' }).join(), /needs one of caption, cta, pinned, hashtags/);
     const p = V.planForStory('nba', '2026-11-25-pistons-hold-magic-86-fewest-allowed');
     assert.equal(p.scripted, false, 'the beats still come from the story');
-    assert.match(V.planMeta(p).caption, /^The Detroit Pistons held Orlando to 86[\s\S]*\n\n#NBA #DetroitPistons #OrlandoMagic #NBAStats$/);
+    assert.match(V.planMeta(p).caption, /^The Detroit Pistons held Orlando to 86[\s\S]*\nvia [^\n]+\n#NBA #DetroitPistons #OrlandoMagic #NBAStats$/);
 });
 
 test('every committed script: at most 5 tags on the caption, no filler, no link', () => {
     const root = path.join(__dirname, '..', 'content', 'videos');
     for (const sport of fs.readdirSync(root)) for (const f of fs.readdirSync(path.join(root, sport))) {
         const meta = V.planMeta(V.planForStory(sport, f.replace(/\.json$/, '')));
-        const tags = meta.caption.split('\n\n').pop().split(' ');
-        assert.ok(tags.length <= 5, `${f}: ${tags.length} tags`);
+        const tags = meta.caption.split('\n').pop().split(' ');
+        assert.ok(tags.length >= 3 && tags.length <= 5, `${f}: ${tags.length} tags`);
+        assert.deepEqual(C.captionProblems(meta.caption), [], f);
+        assert.ok(meta.pinned && meta.pinned.length <= 150, `${f}: pinned line`);
         assert.ok(tags.every(t => /^#\w+$/.test(t)), f);
         assert.ok(meta.caption.length <= 2200, f);
     }

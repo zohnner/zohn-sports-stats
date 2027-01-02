@@ -4,6 +4,7 @@
   "teamName": "Jacksonville Jaguars",
   "caption": "The Jacksonville Jaguars are 11-4 after going 13-4 last season, their first back-to-back 11-win seasons since at least 1999. Dallas went scoreless on its last 5 drives in a 30-24 loss.",
   "hashtags": ["#JacksonvilleJaguars", "#DallasCowboys", "#JoshHinesAllen", "#NFLStats"],
+  "cta": { "type": "rank", "text": "Rank the AFC's best teams right now. Where are the Jaguars?" },
   "beats": [
     { "type": "hook", "text": "Jacksonville finally won big in *back-to-back* years." },
     { "type": "stat", "kicker": "Jaguars, after 13-4", "value": "11-4", "label": "first repeat since 1999" },

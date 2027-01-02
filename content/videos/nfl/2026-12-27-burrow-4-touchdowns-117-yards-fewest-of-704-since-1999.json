@@ -5,6 +5,7 @@
   "name": "Joe Burrow",
   "caption": "Joe Burrow threw 4 touchdown passes for 117 yards in the Bengals' 41-23 win at Indianapolis, the fewest yards of 704 games with 4+ TD passes since 1999. The Colts turned it over 5 times.",
   "hashtags": ["#JoeBurrow", "#CincinnatiBengals", "#IndianapolisColts", "#NFLStats"],
+  "cta": { "type": "side", "text": "Efficient or lucky? Pick a side." },
   "beats": [
     { "type": "hook", "text": "Nobody since 1999 threw 4 touchdowns on *fewer yards*." },
     { "type": "stat", "kicker": "Joe Burrow at Indianapolis", "value": "117", "label": "passing yards, 4 TDs" },
