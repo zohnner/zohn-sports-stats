@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-02T15:10:53.204Z",
+  "ranAt": "2027-01-02T15:30:54.754Z",
   "dryRun": false,
-  "itemCount": 621,
+  "itemCount": 620,
   "watching": 65,
   "health": [
     {
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|injury|2027-01-02",
-      "firedAt": "2027-01-02T15:10:53.204Z",
+      "id": "aaron-rodgers|released|2027-01-02",
+      "firedAt": "2027-01-02T15:30:54.754Z",
       "update": false,
       "entity": {
-        "name": "Kirby Smart",
-        "kind": "coach",
-        "sport": "ncaaf",
-        "team": "UGA",
-        "teamId": 61
+        "name": "Aaron Rodgers",
+        "kind": "qb",
+        "sport": "nfl",
+        "team": null,
+        "teamId": null
       },
-      "event": "injury",
-      "headline": "Kirby Smart, Georgia Dealt Major Injury Blow Ahead of College Football Playoff Semifinals - Athlon Sports",
+      "event": "released",
+      "headline": "NFLPA files grievance for Aaron Rodgers, accusing Steelers of not paying remainder of 2026-27 salary",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T14:45:00.000Z",
+      "firstSeenAt": "2027-01-02T15:14:05.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "google_news",
-          "title": "Kirby Smart, Georgia Dealt Major Injury Blow Ahead of College Football Playoff Semifinals - Athlon Sports",
-          "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOS3dRT3IzSm5seUlFYzNxV1dqNW9UY3dKWFhtbnpFaDRDbVplRGU4VGNoV3NIdlFNb1lObUFTWEFqUWozeFpOUmEwZkFRMHdoM0lpS3V1V0V2azctd0JNY09JTmZManBuaFNHOGRqZGVHd1pkYlJoRzRBX1lBVFdBR3hMSEh1VTBMRk1WMXg1X1RTbUc4VkNhekV1UmRORDF4clI4cGV5SWJwVFZsa0xGOUs4YXRDV0hE?oc=5",
-          "at": "2027-01-02T14:45:00.000Z"
+          "family": "yahoo",
+          "title": "NFLPA files grievance for Aaron Rodgers, accusing Steelers of not paying remainder of 2026-27 salary",
+          "url": "https://sports.yahoo.com/nfl/article/nflpa-files-grievance-for-aaron-rodgers-accusing-steelers-of-not-paying-remainder-of-2026-27-salary-151405749.html",
+          "at": "2027-01-02T15:14:05.000Z"
         },
         {
-          "family": "yahoo",
-          "title": "Kirby Smart describes BYU in two words after the Peach Bowl",
-          "url": "https://sports.yahoo.com/college-football/articles/kirby-smart-describes-byu-two-150235159.html",
-          "at": "2027-01-02T15:02:35.000Z"
+          "family": "google_news",
+          "title": "NFLPA files grievance on behalf of Aaron Rodgers after it says Steelers failed to pay his remaining salary - Pittsburgh Post-Gazette",
+          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNYkhYc093NXIwQy14UnFJd1JHUEVkWk5UVmtZbjhNc1lQUW9LbUd1d3kwSjNnWFhzVWZKaV9yaXlGSHcxcTdPUUpTRjRQa09xeTJHdHdQcXF2VnJ2ekxFYnJKamUwWVVUMTJ3Wl9pUGREQ2ZmWEI0M2dPS3FoN0cydG01OF9nWjAwSzJ1VWpDeDRUYXhhRGVHZm5qR1lmZEVCU0cxRHlyOFBtdmFSNUE?oc=5",
+          "at": "2027-01-02T15:21:00.000Z"
         }
       ],
       "searchHints": [
-        "Kirby Smart press conference",
-        "Kirby Smart injury",
-        "Kirby Smart locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers released",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
