@@ -1,14 +1,14 @@
 {
-  "ranAt": "2027-01-02T04:00:53.453Z",
+  "ranAt": "2027-01-02T06:40:55.587Z",
   "dryRun": false,
-  "itemCount": 554,
+  "itemCount": 474,
   "watching": 65,
   "health": [
     {
       "id": "google-news-1",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-2",
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -49,8 +49,8 @@
     {
       "id": "google-news-8",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-9",
@@ -61,8 +61,8 @@
     {
       "id": "google-news-10",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-11",
@@ -151,8 +151,8 @@
     {
       "id": "show-the-pat-mcafee-show",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-rich-eisen-show",
@@ -163,8 +163,8 @@
     {
       "id": "show-the-herd-with-colin-cowherd",
       "family": "shows",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 503
     },
     {
       "id": "show-the-dan-patrick-show",
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "anthony-davis|injury|2027-01-01",
-      "firedAt": "2027-01-02T04:00:53.453Z",
+      "id": "anthony-davis|trade|2027-01-02",
+      "firedAt": "2027-01-02T06:40:55.587Z",
       "update": false,
       "entity": {
         "name": "Anthony Davis",
@@ -185,53 +185,35 @@
         "team": null,
         "teamId": null
       },
-      "event": "injury",
-      "headline": "Anthony Davis Refuses To Let Injury Concerns Define His Next Chapter With The Golden State Warriors - NDTV Sports",
+      "event": "trade",
+      "headline": "Anthony Davis unveiled as Warriors GM opens up about trade, hailing Green and ripping Porzingis - The Straits Times",
       "sourceFamilies": [
         "espn",
         "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 5,
+      "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T03:52:16.000Z",
-      "score": 25,
+      "firstSeenAt": "2027-01-02T06:30:00.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
+          "family": "google_news",
+          "title": "Anthony Davis unveiled as Warriors GM opens up about trade, hailing Green and ripping Porzingis - The Straits Times",
+          "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNVjVaVXd3WkxGWmxsNm5UWWJGZ0pWbXZGWjdpWl9mYVVtNzI1ek5ua09hV0ItWGpuR1BhcTNWVnZWOWlIOFRSM09zcE00b0VCZnhsYXY2aFlyaWhQc1d6bHNaQjlabm1wcE1JS1FOdmRsc3ljN09FNVFqRVRWOWZHdlAwQU1PeUpwUE9RNDlBU2k4aUFINlFLWFhCX1Nnbl9reUNiNG9kWlI2dHdWQ3RoZV84ckZfcWRIZ1RoWGpWSWFtVnZ4QjY2VkJIYWE3STJ0cWFORHh5dw?oc=5",
+          "at": "2027-01-02T06:30:00.000Z"
+        },
+        {
           "family": "espn",
-          "title": "Anthony Davis hoping to pull off 'something special' with the Warriors",
-          "url": "https://www.espn.com/nba/story/_/id/50940995/anthony-davis-aiming-do-special-warriors",
-          "at": "2027-01-02T03:52:16.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors Trade Draymond Green for Anthony Davis as Curry Reacts - Limapagi",
-          "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE45dGtmNndGcUp1VkdkODlDNW9BMTFzQ3hzaS1sMGtPUzNpTWZCWnZsQ2FwcFQ3aWNUbjd6RG9QVWUydndDTXZ6T1JpWkFIY3QycW9Da3ZZZkJXTWozaDh4cXg4Rm1WNUxHS0xRN2JB?oc=5",
-          "at": "2027-01-02T03:52:58.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Anthony Davis Refuses To Let Injury Concerns Define His Next Chapter With The Golden State Warriors - NDTV Sports",
-          "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxNNHZvYVZOZEdJeVIzcXZRVTVjMThFTnI2U01GNUhfdmNqTUZWc0tFOUcyNXZPd0RYaTQxc25uS3BwbHpFc25EYnhfNFdyZ1ZxTkpvNWVXSEVYWWxUQjN5UGpoZXpkVkljRlRLcDBtc3AzMWZHcDRGejF1RzhpWlozSDRfVzNzQUlyRkh3S19TcGpablZFUXdTTHVPMU9udkh4SHdobldKWHUzSkdmMmhSalJpenMtczI5MkJ3aEJQZnlfd3lfNHRDZ05tOHFKRFk3MVhQcS1B?oc=5",
-          "at": "2027-01-02T03:53:12.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors introduce Anthony Davis as GM opens up about trade - FASTBREAK.com.ph",
-          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOc21wTW90dnU0MjY1RjBSNjZOWjVxT1VXdmNmX0FBUl9Pd3JEcVhaSW9RTzZnNHBTRVVqV0tiRUxndjRRXzBBWTBQN1B1WWFJQ2Rya05OcFZnMWlKWVc5NWJnU05ZVEJrRVRiT2lNVjVZSDFjOFZmT1Y4ZW5tRk5lVzJ3cW9jSTBEOEwyTWFIcmhtME1ha1haQWJ0M1FvcXBl?oc=5",
-          "at": "2027-01-02T03:53:59.000Z"
-        },
-        {
-          "family": "google_news",
-          "title": "Warriors Introduce Anthony Davis as Podziemski Faces Injury Layoff - bsinews.id",
-          "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9XMHYzaUg4cEZMMDNLVTNPc1ZDQ1lxTnk1OFpnZEwyM1RuS2g4T3Yyc0E1WnZPWVVWX3ZCTmdNYUdYb3ZRT25RMTV1eHhpNWxxaTRyVlFuNlRWV0p6Q0J3LWFMMFhudXYzdjBpWkJBWQ?oc=5",
-          "at": "2027-01-02T03:56:06.000Z"
+          "title": "Steph Curry, Steve Kerr not part of Warriors' decision to trade Draymond Green",
+          "url": "https://www.espn.com/nba/story/_/id/50942653/steph-curry-steve-kerr-warriors-trade-draymond-green",
+          "at": "2027-01-02T06:35:24.000Z"
         }
       ],
       "searchHints": [
         "Anthony Davis press conference",
-        "Anthony Davis injury",
+        "Anthony Davis trade",
         "Anthony Davis locker room"
       ]
     }
