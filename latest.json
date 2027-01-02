@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-02T17:11:19.567Z",
+  "ranAt": "2027-01-02T17:40:54.541Z",
   "dryRun": false,
-  "itemCount": 606,
+  "itemCount": 599,
   "watching": 65,
   "health": [
     {
@@ -175,54 +175,52 @@
   ],
   "candidates": [
     {
-      "id": "mike-mccarthy|fired|2027-01-02",
-      "firedAt": "2027-01-02T17:11:19.567Z",
+      "id": "aaron-rodgers|signed|2027-01-02",
+      "firedAt": "2027-01-02T17:40:54.541Z",
       "update": false,
       "entity": {
-        "name": "Mike McCarthy",
-        "kind": "coach",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
         "sport": "nfl",
-        "team": "PIT",
+        "team": null,
         "teamId": null
       },
-      "event": "fired",
-      "headline": "Steelers linked to 2 NFL head coach options if Mike McCarthy is fired | See link below ⬇️ 📸 Kirby Lee, IMAGN IMAGES via Reuters Connect - Facebook",
+      "event": "signed",
+      "headline": "NFLPA Starts Battle With Steelers Over Aaron Rodgers Contract - Sports Illustrated",
       "sourceFamilies": [
-        "google_news",
-        "shows"
+        "cbs",
+        "google_news"
       ],
       "sourceCount": 2,
-      "mentionCount": 2,
+      "mentionCount": 3,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T17:00:01.000Z",
-      "score": 28,
-      "showUploads": [
-        {
-          "show": "The Rich Eisen Show",
-          "title": "Rich Eisen Breaks Down the Ongoing Intrigue and Drama Surrounding Mike McCarthy & the Steelers",
-          "url": "https://www.youtube.com/watch?v=-jckBaJwr1I",
-          "fullShow": false,
-          "namesEntity": true
-        }
-      ],
+      "firstSeenAt": "2027-01-02T17:11:56.000Z",
+      "score": 23,
+      "showUploads": [],
       "sources": [
         {
-          "family": "shows",
-          "title": "Rich Eisen Breaks Down the Ongoing Intrigue and Drama Surrounding Mike McCarthy & the Steelers",
-          "url": "https://www.youtube.com/watch?v=-jckBaJwr1I",
-          "at": "2027-01-02T17:00:01.000Z"
+          "family": "cbs",
+          "title": "NFLPA files grievance after Steelers refuse to pay Aaron Rodgers money he is owed, per report",
+          "url": "https://www.cbssports.com/nfl/news/nflpa-files-grievance-after-steelers-refuse-to-pay-aaron-rodgers-money-owed/",
+          "at": "2027-01-02T17:11:56.000Z"
         },
         {
           "family": "google_news",
-          "title": "Steelers linked to 2 NFL head coach options if Mike McCarthy is fired | See link below ⬇️ 📸 Kirby Lee, IMAGN IMAGES via Reuters Connect - Facebook",
-          "url": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPMkRlM3JkaC1SR2VzN1QxazRaYW5uSDBmZ1NsYmswRHhLSzlCVzBmdVAzZE43WWxROVJTMnFLU2N1NjFoOVFERWs2aXZlbm14NHlXU0E3ZFRWR2U4WFBwRnB5RXRvRzVfWWFsRnh5NXBSRGYzdGN0UVU4eU5GRi0ybzBoaGNjdlA0RWRKcTFmTkJYa1g4a0g0Y09maHBkaFZzQWZYa1JPQm9qN2ZleExRQjVDbW1FQXgtdy1NVGVVRzhsZlhJTUFSOFBFc3NIMUdOZzQtUnIyQjNNZw?oc=5",
-          "at": "2027-01-02T17:00:13.000Z"
+          "title": "NFLPA Starts Battle With Steelers Over Aaron Rodgers Contract - Sports Illustrated",
+          "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNNXQ4Y3NYMlRqUmpqU0JHekpwUm1lYUJxTlFkWDMzZUl0NlNHTW9xTExpUnk2OHFrVzR3bmlST0dOSVlEY1RNcTBJTUVBVmkwZ2JERGJXQjFJZTc5ZVFnbWF4ODhFYjFjQXZFVk5xLTdBamd1QXRacjJtME5UM2hsRFA4d0plZHM1ajRZTjhkbnJleEM5eTN3d2c3bGY3WUhP?oc=5",
+          "at": "2027-01-02T17:29:54.000Z"
+        },
+        {
+          "family": "google_news",
+          "title": "Giants rumors: NFL insider teases Aaron Rodgers is who NY 'really wants' even after Carson Wentz signing - ClutchPoints",
+          "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOYUdER1FjekIwaE9xMWt2cmF4dkQ3d0ZuRHUtVU1TaTBHbGlZMHNvdkgyZVBMWmM5bEFrLS1vTWpuWnlJaWRvV1cxTTlVSTEySkJobHZQQzlDeGhPQmE2UTdONVRxUFFFMVNIdEZiLU9iUWc3ZC0za2ExZHZnTm9XaGNKelBFRW5DTElyaEdBZUY4UHRZOHcwREZFUFV4X1JjRVZGZ1VhaFUxUGJOQ18tUUZrZm5lTVJ0TXBmUFpaOHh2UWNFV2trSUZ3Vk53aXFPa3oxSlZ5Ulk?oc=5",
+          "at": "2027-01-02T17:37:37.000Z"
         }
       ],
       "searchHints": [
-        "Mike McCarthy press conference",
-        "Mike McCarthy fired",
-        "Mike McCarthy locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers signed",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
