@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-02T03:10:55.922Z",
+  "ranAt": "2027-01-02T03:40:55.644Z",
   "dryRun": false,
-  "itemCount": 517,
+  "itemCount": 535,
   "watching": 65,
   "health": [
     {
@@ -175,8 +175,8 @@
   ],
   "candidates": [
     {
-      "id": "kirby-smart|injury|2027-01-01",
-      "firedAt": "2027-01-02T03:10:55.922Z",
+      "id": "kirby-smart|remarks|2027-01-01",
+      "firedAt": "2027-01-02T03:40:55.644Z",
       "update": false,
       "entity": {
         "name": "Kirby Smart",
@@ -185,8 +185,8 @@
         "team": "UGA",
         "teamId": 61
       },
-      "event": "injury",
-      "headline": "Georgia’s Kirby Smart, Gunner Stockton have no idea where Peach Bowl outburst came from",
+      "event": "remarks",
+      "headline": "What Georgia coach Kirby Smart said after beating BYU in the Peach Bowl - Deseret News",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,26 +194,26 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T02:41:14.000Z",
+      "firstSeenAt": "2027-01-02T03:24:00.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "google_news",
-          "title": "Everything Georgia coach Kirby Smart, Gunner Stockton, Rasean Dinkins said after Peach Bowl victory over BYU - 247Sports",
-          "url": "https://news.google.com/rss/articles/CBMigAJBVV95cUxORURqOFVsdnEwSlpZa2tQelJ5SmplQ2VFYnBtbzdiU1ZkQnJWY1I0dWRyTEJMRXVTUWl5RDJkRXRvcVBzdnVfYlctemdyanl4NUdWRUR3d25kZk1ORUk4M3RfalNIWC1aOUpMV2hYV1R3QkxwYks3cnJMcEhpNmo5WHBfYkVxa0JhRDFveV8zYjd5S2VFdXN2NlJVUzIzZk5iRUQ0NnRZRzlDTnM0bDJwQ0VSQU54OHVZTnNfVUVvdXI1NzhrYnd0THBNVmtrWXJQYWZFSTVfcUNZR3pYUVFxMWhXTWdmSEJxT0VUX1hhcjQ0MHlZTERCMTRyTWE2alJl?oc=5",
-          "at": "2027-01-02T02:41:14.000Z"
+          "title": "What Georgia coach Kirby Smart said after beating BYU in the Peach Bowl - Deseret News",
+          "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPczdOb1JNQVZneGpwQm9tbzlxTEM1SnB1UFU1b3VJVGNHYjZYYlQ5RFo3X1lza1VkaE9USm5rWDdoMmxxSjhJU1A3QnllRFBJWEVBbGZ4M0ctWTFpaGRCMEszcng0R0RuTzViOVdxNy1pNjdkNXd4ZGNiQnFjYVhRem1lVWw2OVVDLVJ1a0VaZ19zUGF0VUhUOUdRRQ?oc=5",
+          "at": "2027-01-02T03:24:00.000Z"
         },
         {
           "family": "yahoo",
-          "title": "Georgia’s Kirby Smart, Gunner Stockton have no idea where Peach Bowl outburst came from",
-          "url": "https://sports.yahoo.com/college-football/articles/georgia-kirby-smart-gunner-stockton-030255253.html",
-          "at": "2027-01-02T03:02:55.000Z"
+          "title": "What Georgia coach Kirby Smart said after beating BYU in the Peach Bowl",
+          "url": "https://sports.yahoo.com/college-football/articles/georgia-coach-kirby-smart-said-032416624.html",
+          "at": "2027-01-02T03:24:16.000Z"
         }
       ],
       "searchHints": [
         "Kirby Smart press conference",
-        "Kirby Smart injury",
+        "Kirby Smart remarks",
         "Kirby Smart locker room"
       ]
     }
