@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-02T15:30:54.754Z",
+  "ranAt": "2027-01-02T16:50:55.433Z",
   "dryRun": false,
-  "itemCount": 620,
+  "itemCount": 561,
   "watching": 65,
   "health": [
     {
@@ -19,8 +19,8 @@
     {
       "id": "google-news-3",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-4",
@@ -31,8 +31,8 @@
     {
       "id": "google-news-5",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-6",
@@ -43,8 +43,8 @@
     {
       "id": "google-news-7",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-8",
@@ -55,8 +55,8 @@
     {
       "id": "google-news-9",
       "family": "google_news",
-      "ok": true,
-      "status": 200
+      "ok": false,
+      "status": 429
     },
     {
       "id": "google-news-10",
@@ -175,18 +175,18 @@
   ],
   "candidates": [
     {
-      "id": "aaron-rodgers|released|2027-01-02",
-      "firedAt": "2027-01-02T15:30:54.754Z",
+      "id": "stephen-curry|injury|2027-01-02",
+      "firedAt": "2027-01-02T16:50:55.433Z",
       "update": false,
       "entity": {
-        "name": "Aaron Rodgers",
-        "kind": "qb",
-        "sport": "nfl",
+        "name": "Stephen Curry",
+        "kind": "player",
+        "sport": "nba",
         "team": null,
         "teamId": null
       },
-      "event": "released",
-      "headline": "NFLPA files grievance for Aaron Rodgers, accusing Steelers of not paying remainder of 2026-27 salary",
+      "event": "injury",
+      "headline": "Will Stephen Curry play against Nets? Warriors icon injury update - USA Today",
       "sourceFamilies": [
         "google_news",
         "yahoo"
@@ -194,27 +194,27 @@
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T15:14:05.000Z",
+      "firstSeenAt": "2027-01-02T16:42:09.000Z",
       "score": 22,
       "showUploads": [],
       "sources": [
         {
           "family": "yahoo",
-          "title": "NFLPA files grievance for Aaron Rodgers, accusing Steelers of not paying remainder of 2026-27 salary",
-          "url": "https://sports.yahoo.com/nfl/article/nflpa-files-grievance-for-aaron-rodgers-accusing-steelers-of-not-paying-remainder-of-2026-27-salary-151405749.html",
-          "at": "2027-01-02T15:14:05.000Z"
+          "title": "Stephen Curry says he's 'a little numb' after Warriors traded Draymond Green in Anthony Davis deal",
+          "url": "https://sports.yahoo.com/nba/article/stephen-curry-says-hes-a-little-numb-after-warriors-traded-draymond-green-in-anthony-davis-deal-164209967.html",
+          "at": "2027-01-02T16:42:09.000Z"
         },
         {
           "family": "google_news",
-          "title": "NFLPA files grievance on behalf of Aaron Rodgers after it says Steelers failed to pay his remaining salary - Pittsburgh Post-Gazette",
-          "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNYkhYc093NXIwQy14UnFJd1JHUEVkWk5UVmtZbjhNc1lQUW9LbUd1d3kwSjNnWFhzVWZKaV9yaXlGSHcxcTdPUUpTRjRQa09xeTJHdHdQcXF2VnJ2ekxFYnJKamUwWVVUMTJ3Wl9pUGREQ2ZmWEI0M2dPS3FoN0cydG01OF9nWjAwSzJ1VWpDeDRUYXhhRGVHZm5qR1lmZEVCU0cxRHlyOFBtdmFSNUE?oc=5",
-          "at": "2027-01-02T15:21:00.000Z"
+          "title": "Will Stephen Curry play against Nets? Warriors icon injury update - USA Today",
+          "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeEtoUEVVZTlzOXFvVWp0VU1maEE2Q2dkTUNRQ3d2ZmRMYkZZajU1Z21zSmc2UGpkTFk1bjN5WkwxX1Rwa05tbTVNX21sWWFGRU5wU2RfYlZNcnZua1ZIUjJ4UEZlbVgtMllKYnlwaVhGM3ltbWNNUm0tN3RsektmSnhzdU5iTzhNT0JMOWEtblQ2TlZRUHdqTlNIaVY0MlIwc2EwRm4wenNabjNFeGE1OXRURFhCX2M?oc=5",
+          "at": "2027-01-02T16:45:00.000Z"
         }
       ],
       "searchHints": [
-        "Aaron Rodgers press conference",
-        "Aaron Rodgers released",
-        "Aaron Rodgers locker room"
+        "Stephen Curry press conference",
+        "Stephen Curry injury",
+        "Stephen Curry locker room"
       ]
     }
   ]
