@@ -1,4 +1,4 @@
-# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229, interview clips D-246)
+# Video studio run book (D-225, storage D-226, scripts D-227, Muse scripts D-229, interview clips D-246, caption standard D-NEXT-a)
 
 | | Data video | Interview clip | Footage clip |
 |---|---|---|---|
@@ -38,8 +38,8 @@ The limits that matter, and what the code does about each:
 
 ## Daily use
 
-- **Post from the queue (D-234):** every video the render job uploads goes on the week's **🎬 Video post queue** issue (label `video-queue`) as a comment: poster, a **Download the video** link (saves `sportstrata-<id>.mp4` in one tap on a phone, the same file as the dashboard's), the caption and hashtags in a copy block, and the story. A re-render you haven't posted yet comes back marked **New cut**. Post it, then **Mark posted** below. A new week's queue closes the old one. A **New caption** entry is the same video with a better caption (D-236): use that caption. If a queue comment didn't get filed, run **Video Render** by hand with **queue_all** ticked: it queues every unposted public video from the last 7 days. To add only certain videos (say two you marked posted by mistake and set back to ready), leave queue_all off and put their ids in **queue_ids**, comma-separated; it ignores the 7-day window.
-- **Or download in bulk:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption. Captions and videos carry no link (D-233): TikTok holds back posts with links. The end card says "Link in bio"; on `/follow` each video's card opens its story through `/v/<code>?from=bio`, so `/api/stats` counts the readers each video brought.
+- **Post from the queue (D-234):** every video the render job uploads goes on the week's **🎬 Video post queue** issue (label `video-queue`) as a comment: poster, a **Download the video** link (saves `sportstrata-<id>.mp4` in one tap on a phone, the same file as the dashboard's), the caption and hashtags in a copy block, the pinned comment in a second copy block, and the story. A re-render you haven't posted yet comes back marked **New cut**. Post it, then **Mark posted** below. A new week's queue closes the old one. A **New caption** entry is the same video with a better caption (D-236): use that caption. After posting, post the pinned comment as the first comment and pin it. If a queue comment didn't get filed, run **Video Render** by hand with **queue_all** ticked: it queues every unposted public video from the last 7 days. To add only certain videos (say two you marked posted by mistake and set back to ready), leave queue_all off and put their ids in **queue_ids**, comma-separated; it ignores the 7-day window.
+- **Or download in bulk:** `/admin/videos`, filter "Not posted yet", tick videos, **Download selected**. Files arrive as `sportstrata-<id>.mp4`: the original encode, no watermark. Chrome asks once to allow multiple downloads. **Copy captions** copies every selected caption with its pinned comment; each video also has **Copy pinned comment**. Captions and videos carry no link (D-233): TikTok holds back posts with links. The end card says "Link in bio"; on `/follow` each video's card opens its story through `/v/<code>?from=bio`, so `/api/stats` counts the readers each video brought.
 - **After posting:** **Mark posted** and paste the TikTok link. The public page then links to the TikTok post, and the file is deleted 14 days after its date (download it first if you want to keep a copy). A video you don't post loses its file 14 days after its date too, so post within two weeks.
 - **Sound:** data videos come with their own sound track (D-241: whooshes, count ticks, a hit when a number lands, synthesized by `sound.cjs`, nothing licensed), timed to the motion. Post them as they are. If you add a song from TikTok's library (licensed there), turn the original sound down rather than off in TikTok's volume controls, so the ticks and hits still land under the music.
 - **On the site:** a new video shows on its story page and in the rails within about 5 minutes of upload, with nothing to do. Google finds it through `/videos/sitemap.xml`.
@@ -47,7 +47,7 @@ The limits that matter, and what the code does about each:
 
 ## Video scripts
 
-Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName`, `name`, `caption` and `hashtags` are optional; `name` is the player or team tag on the first frame):
+Every story gets a video from its own text with no script. A script makes it a better one: a hook written for the first two seconds, and a chart built for the video. Put it at `content/videos/<sport>/<slug>.json`, named after the story. This one is committed (`team`, `teamName`, `name`, `caption`, `cta`, `pinned` and `hashtags` are optional, though new scripts always set `cta`; `name` is the player or team tag on the first frame; the caption fields are under *Captions* below):
 
 ```json
 {
@@ -78,7 +78,7 @@ Every number in a script, chart values and ranks included, must be in the story'
 
 ## Interview clips (D-246)
 
-Muse scouts a moment and puts a packet (`segment.mp4`, word-level transcript, `packet.md` with the verified quote, stat and verdict) in `packets/<packet-id>/` of the private repo `zohnner/sportstrata-clips`. Claude builds `final.mp4`, `caption.txt` and `keywords.md` into the same folder and sets `STATUS: DONE`. Muse QAs the bytes and adds `QA: PASS` to `packet.md`. Then:
+Muse scouts a moment and puts a packet (`segment.mp4`, word-level transcript, `packet.md` with the verified quote, stat and verdict) in `packets/<packet-id>/` of the private repo `zohnner/sportstrata-clips`. Claude builds `final.mp4`, `caption.txt`, `pinned.txt` and `keywords.md` into the same folder and sets `STATUS: DONE`. `caption.txt` follows the caption standard (*Captions* below); the packet's search phrase goes first in `keywords.md` and nowhere in the caption. A `caption.txt` still in the old layout, search phrase first, is rebuilt on upload: line 1 becomes `Speaker: "quote."` from the packet title. Muse QAs the bytes and adds `QA: PASS` to `packet.md`. Then:
 
 ```
 ADMIN_KEY=... node tools/videos/upload-clip.cjs <path to packets/<packet-id>> --mark
@@ -86,9 +86,26 @@ ADMIN_KEY=... node tools/videos/upload-clip.cjs <path to packets/<packet-id>> --
 
 uploads it as `clip-<packet-id>` (private) and appends a `STUDIO: uploaded ...` line, which tells Muse the packet can be pruned. The line is written only after the studio index lists the file and poster at their right sizes (D-272); if a record was lost, the tool sends it again, which can take a few minutes. The hourly clips check runs this for every QA-passed packet. Without `QA: PASS` nothing uploads, and a clip you already posted or archived is never replaced.
 
-To post: `/admin/videos` → **Not posted yet** → the clip → **Download** and **Copy caption** (line 1 is the search phrase, then the question, `via @Source`, 3 hashtags). Use the packet's `keywords.md` in TikTok's Manage keywords. Then **Mark posted** with the TikTok link. A posted clip's file is deleted from the studio 14 days after you mark it posted (D-272); one you haven't posted loses its file 14 days after upload (D-NEXT), so post clips within two weeks.
+To post: `/admin/videos` → **Not posted yet** → the clip → **Download** and **Copy caption** (the hook, the call to action, `via @Source`, the hashtags), then **Copy pinned comment** for the first comment. The search phrase is in the packet's `keywords.md`, for TikTok's Manage keywords. Then **Mark posted** with the TikTok link. A posted clip's file is deleted from the studio 14 days after you mark it posted (D-272); one you haven't posted loses its file 14 days after upload (D-NEXT), so post clips within two weeks.
 
 Clips never reach the public site: no `/videos` page, no rail, no `/media` file, no video sitemap entry, no post-queue issue (that issue is public). `tests/videos.test.js` plants a clip marked public straight into the index and checks every one of those surfaces still refuses it.
+
+## Captions (D-NEXT-a)
+
+Every video in the studio, data video or clip, carries a caption in four lines and a pinned comment. One module builds them, `tools/videos/captions.cjs`, for the renderer, `upload-clip.cjs` and the recaption pass, so they can't drift apart.
+
+```text
+Sean Payton: "We have bison at every meal."        <- hook: plain English, never a search phrase
+Would you eat bison at every meal?                 <- one call to action
+via @Broncos                                       <- credit
+#Broncos #SeanPayton #NFL                          <- 3-5 hashtags tied to the video
+```
+
+- **The call to action** is one of five, rotated so posts don't all ask the same thing: pick a side, predict, rank, send it to a rival fan, save the stat. A follow ask only with a payoff ("Follow for the Week 18 result"); never "Follow for more". Data video scripts set it as `cta: { type, text }`; a clip's is line 2 of `caption.txt`. A data video without a `cta` uses its caption's closing question, or else "Save this stat for the next argument." or "Send this to a <rival> fan.", picked by its id so the caption is the same on every run.
+- **The credit** on a data video names the facts file's sources ("via ESPN and nflverse"); on a clip it is the packet's `via @Source`.
+- **The pinned comment** is one line, 150 characters at most: a data script's `pinned`, a packet's `pinned.txt`, or by default the sources and "the full story is at the link in bio" (data) or "Full video: @Source." (clips).
+- **Search phrases** go in `keywords.md` (clips) for TikTok's Manage keywords, never in the caption.
+- **For videos made from now on.** Videos stored before the standard keep the captions they were made with, and nothing recaptions or re-renders them for it (owner, 2027-01-01). A video made under the standard carries a `pinned` line; if its script's caption fields change while it is unposted, the render run updates it in place (D-236), and `render-missing.cjs --dry-run` prints the caption and pinned comment before and after.
 
 ## Footage clips
 

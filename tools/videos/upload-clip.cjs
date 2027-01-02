@@ -5,7 +5,10 @@
 //   ADMIN_KEY=... node tools/videos/upload-clip.cjs <packet dir> [--mark] [--dry-run] [--site URL]
 //
 // The packet folder (packets/<packet-id>/ in zohnner/sportstrata-clips) holds
-// packet.md, final.mp4, caption.txt and optionally poster.jpg. Nothing uploads
+// packet.md, final.mp4, caption.txt and optionally poster.jpg and pinned.txt
+// (the pinned-comment line). The caption is stored on the caption standard
+// (captions.cjs, D-NEXT-a): one in the old layout, search phrase first, is
+// rebuilt on the way up, so the search phrase stays in keywords.md only. Nothing uploads
 // until packet.md carries Muse's `QA: PASS` line. The clip is stored private
 // and isPublic refuses it, so it shows in /admin/videos and nowhere on the site.
 // --mark appends a `STUDIO:` receipt to packet.md, which tells Muse the clip
@@ -13,6 +16,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const core = require('./video-core.cjs');
+const captions = require('./captions.cjs');
 const { client, siteArg, storeVerified } = require('./upload.cjs');
 
 const PACKET_ID_RE = /^\d{4}-\d{2}-\d{2}-[a-z0-9-]+$/;
@@ -23,7 +27,7 @@ const TITLE_RE = /^#(?!#)\s*(?:Packet:\s*)?(.+?)\s*$/m;
 const SPORT_RE = /^SPORT:\s*([a-z]+)\s*$/m;
 
 // Pure: the studio meta for a packet, or the reasons it can't go up yet.
-function clipMeta({ packetId, packetMd, caption }) {
+function clipMeta({ packetId, packetMd, caption, pinned }) {
     const problems = [];
     if (!PACKET_ID_RE.test(packetId)) problems.push(`packet id "${packetId}" must be YYYY-MM-DD-<slug>`);
     if (!QA_PASS_RE.test(packetMd)) problems.push('packet.md has no `QA: PASS` line yet: clips upload only after Muse\'s QA passes');
@@ -32,13 +36,14 @@ function clipMeta({ packetId, packetMd, caption }) {
     const text = String(caption || '').trim();
     if (!text) problems.push('caption.txt is missing or empty');
     if (problems.length) return { problems };
+    const sport = (packetMd.match(SPORT_RE) || [])[1];
+    const post = captions.clipCaption({ title, caption: text, pinned, sport });
     const meta = {
         id: `clip-${packetId}`.slice(0, 97),
         kind: 'clip', visibility: 'private', status: 'ready',
-        title: title.slice(0, 140), caption: text.slice(0, 2200),
+        title: title.slice(0, 140), caption: post.caption.slice(0, 2200), pinned: post.pinned,
         date: packetId.slice(0, 10), notes: `sportstrata-clips packet ${packetId}`,
     };
-    const sport = (packetMd.match(SPORT_RE) || [])[1];
     if (sport && core.SPORTS.includes(sport)) meta.sport = sport;
     const errs = core.validateMeta(meta);
     return errs.length ? { problems: errs } : { meta, problems: [] };
@@ -60,7 +65,7 @@ async function uploadClip(dir, api, { mark = false, dry = false, log = console.l
     const mdFile = path.join(dir, 'packet.md');
     const read = f => (fs.existsSync(path.join(dir, f)) ? fs.readFileSync(path.join(dir, f), 'utf8') : '');
     const packetMd = read('packet.md');
-    const { meta, problems } = clipMeta({ packetId, packetMd, caption: read('caption.txt') });
+    const { meta, problems } = clipMeta({ packetId, packetMd, caption: read('caption.txt'), pinned: read('pinned.txt') });
     if (problems.length) throw new Error(`${packetId}: ${problems.join('; ')}`);
     const finalFile = path.join(dir, 'final.mp4');
     if (!fs.existsSync(finalFile)) throw new Error(`${packetId}: final.mp4 is missing`);

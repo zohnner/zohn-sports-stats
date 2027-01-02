@@ -26,6 +26,7 @@ const storyCore = require('../stories/story-core.cjs');
 const core = require('./video-core.cjs');
 const winprob = require('./winprob.cjs');
 const matchup = require('./matchup.cjs');
+const captions = require('./captions.cjs');
 
 const ROOT = path.join(__dirname, '..', '..');
 const INK = '#070b16';
@@ -101,13 +102,18 @@ const SOURCE_LABELS = [
     [/nflverse/, 'nflverse'], [/sleeper/, 'Sleeper'], [/basketball-reference/, 'Basketball-Reference'],
     [/pro-football-reference/, 'Pro-Football-Reference'], [/sportstrata\.cc/, 'SportStrata'],
 ];
-function sourceLine(factsDoc) {
+function sourceNames(factsDoc) {
     const names = [];
     for (const f of (factsDoc && factsDoc.facts) || []) {
         const hit = SOURCE_LABELS.find(([re]) => re.test(String(f.source || '')));
         const name = hit ? hit[1] : null;
         if (name && !names.includes(name)) names.push(name);
     }
+    return names;
+}
+
+function sourceLine(factsDoc) {
+    const names = sourceNames(factsDoc);
     return names.length ? `Data: ${names.slice(0, 3).join(', ')} · every number sourced` : 'Every number sourced at sportstrata.cc';
 }
 
@@ -173,14 +179,13 @@ const WHEN_RE = /^(?:Q[1-4]|OT|[2-9]OT) \d{1,2}:\d{2}$/;
 function scriptShapeProblems(script) {
     const p = [];
     if (!script || typeof script !== 'object') return ['script must be an object'];
-    // A caption-only script (D-236): just the caption and hashtags for a video
+    // A caption-only script (D-236): just the caption fields for a video
     // whose beats come from the story itself. Nothing on screen changes.
     if (script.beats === undefined) {
-        const extra = Object.keys(script).filter(k => !['story', 'caption', 'hashtags'].includes(k));
-        if (extra.length) p.push(`a script without beats holds only story, caption and hashtags (found ${extra.join(', ')})`);
-        if (script.caption === undefined && script.hashtags === undefined) p.push('a script without beats needs a caption or hashtags');
-        if (script.caption !== undefined && (typeof script.caption !== 'string' || script.caption.length > 300)) p.push('caption must be text, 300 chars max');
-        if (script.hashtags !== undefined) p.push(...hashtagProblems(script.hashtags));
+        const extra = Object.keys(script).filter(k => !['story', ...CAPTION_FIELDS].includes(k));
+        if (extra.length) p.push(`a script without beats holds only story, ${CAPTION_FIELDS.join(', ')} (found ${extra.join(', ')})`);
+        if (!CAPTION_FIELDS.some(k => script[k] !== undefined)) p.push(`a script without beats needs one of ${CAPTION_FIELDS.join(', ')}`);
+        p.push(...captionFieldProblems(script));
         return p;
     }
     if (!Array.isArray(script.beats) || !script.beats.length) return ['beats must be a non-empty list'];
@@ -189,8 +194,7 @@ function scriptShapeProblems(script) {
     if (script.team !== undefined && !/^[A-Z0-9]{2,5}$/.test(script.team)) p.push('team must be an abbreviation like TEN');
     if (script.teamName !== undefined && (typeof script.teamName !== 'string' || script.teamName.length > 40)) p.push('teamName must be short text');
     if (script.name !== undefined && (typeof script.name !== 'string' || !script.name.trim() || script.name.length > LIMITS.nameChars)) p.push(`name must be text, ${LIMITS.nameChars} chars max (the player or team the video is about)`);
-    if (script.caption !== undefined && (typeof script.caption !== 'string' || script.caption.length > 300)) p.push('caption must be text, 300 chars max');
-    if (script.hashtags !== undefined) p.push(...hashtagProblems(script.hashtags));
+    p.push(...captionFieldProblems(script));
     const str = (v, n) => typeof v === 'string' && v.trim() && words(v) <= n;
     script.beats.forEach((b, i) => {
         const at = `beats[${i}] (${b && b.type})`;
@@ -284,6 +288,18 @@ function matchupShapeProblems(b, at, str) {
 // 4: the teams and players by full name, and a topic tag at most. Tags that
 // say nothing about the video (#fyp, #viral) only spend a slot.
 const MAX_TAGS = 5;
+// What a script may set about its post without touching the video (D-NEXT-a):
+// changing any of these recaptions the video in place, never re-renders it.
+const CAPTION_FIELDS = ['caption', 'cta', 'pinned', 'hashtags'];
+
+function captionFieldProblems(script) {
+    const p = [];
+    if (script.caption !== undefined && (typeof script.caption !== 'string' || script.caption.length > 300)) p.push('caption must be text, 300 chars max');
+    if (script.hashtags !== undefined) p.push(...hashtagProblems(script.hashtags));
+    if (script.cta !== undefined) p.push(...captions.ctaProblems(script.cta));
+    if (script.pinned !== undefined) p.push(...captions.pinnedProblems(script.pinned));
+    return p;
+}
 const TAG_RE = /^#(?=[A-Za-z0-9]*[A-Za-z]{3})[A-Za-z0-9]{3,30}$/;
 const FILLER_TAGS = new Set(['fyp', 'foryou', 'foryoupage', 'fy', 'viral', 'viralvideo', 'trending', 'explore', 'xyzbca', 'tiktok', 'sportstrata']);
 
@@ -317,6 +333,8 @@ function scriptText(script) {
     add(script.teamName);
     add(script.name);
     add(script.caption);
+    if (script.cta && typeof script.cta === 'object') add(script.cta.text);
+    add(script.pinned);
     for (const b of script.beats || []) {
         add(b.text); add(b.value); add(b.label); add(b.kicker); add(b.title);
         if (b.type === 'rank') { add(b.rank); add(b.of); }
@@ -425,6 +443,10 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
     const team = (script && script.team) || teams[0] || null;
     const tc = team ? teamColors(sport, root)[team] : null;
     const teamName = (script && script.teamName) || (tc && tc.name) || '';
+    // The other team, for a "send this to a <rival> fan" CTA.
+    const rival = teams.find(t => t !== team && /^[A-Z0-9]{2,5}$/.test(t));
+    const rc = rival ? teamColors(sport, root)[rival] : null;
+    const rivalName = (rc && rc.name) || '';
     const accent = tc ? readableAccent(tc.primary, tc.secondary) : readableAccent(meta.accent || ICE, null);
     const raw = script && script.beats ? script.beats : autoBeats(meta, body, teamName);
     const beats = withTimes([...raw.map(prepBeat), { type: 'outro' }]);
@@ -445,16 +467,21 @@ function buildPlan({ sport, slug, storyText, factsDoc, script = null, root = ROO
         durationSec: beats[beats.length - 1].end,
         caption: script && script.caption ? script.caption : null,
         hashtags: script && Array.isArray(script.hashtags) ? script.hashtags : null,
+        postCta: script && script.cta ? script.cta : null,
+        pinned: script && script.pinned ? script.pinned : null,
+        sources: sourceNames(factsDoc), rivalName,
     };
     if (plan.durationSec > LIMITS.maxSeconds) throw new Error(`${plan.id}: runs ${plan.durationSec}s, over ${LIMITS.maxSeconds}s; cut a beat`);
     return plan;
 }
 
+// The caption and pinned comment follow the caption standard (captions.cjs, D-NEXT-a).
 function planMeta(plan) {
+    const post = captions.dataCaption(plan);
     return {
         id: plan.id, kind: 'data', visibility: 'public', status: 'ready',
         title: plan.title,
-        caption: `${plan.caption || plan.title}\n\n${captionTags(plan).join(' ')}`,
+        caption: post.caption, pinned: post.pinned,
         sport: plan.sport, date: plan.date, story: plan.story,
         teams: plan.teams.filter(t => /^[A-Z0-9]{2,5}$/.test(t)),
         durationSec: plan.durationSec, width: 1080, height: 1920,
@@ -480,6 +507,6 @@ function planForStory(sport, slug, root = ROOT) {
 
 module.exports = {
     LIMITS, teamColors, readableAccent, onAccent, contrast, sourceLine, displayValue, heroBeat,
-    scriptShapeProblems, scriptText, checkScript, hashtagProblems, captionTags, MAX_TAGS, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
+    scriptShapeProblems, scriptText, checkScript, hashtagProblems, captionTags, MAX_TAGS, CAPTION_FIELDS, sourceNames, autoBeats, buildPlan, planMeta, storyFiles, planForStory, beatLength,
     RECORD_RE, core, teaserFor, OUTRO_SEC, CTA_SEC, matchupColors, labDist,
 };

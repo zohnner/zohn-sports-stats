@@ -44,6 +44,8 @@ function entry(m) {
         'Caption and hashtags (no link: TikTok holds back posts with links):',
         fence(m.caption || m.title),
     ];
+    // The first comment, pinned once it's up (caption standard, D-NEXT-a).
+    if (m.pinned) lines.push('Pinned comment (post it, then pin it):', fence(m.pinned));
     if (sport) lines.push(`Story: ${SITE}/${sport}/stories/${slug}`);
     return lines.join('\n');
 }

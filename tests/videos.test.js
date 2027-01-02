@@ -236,7 +236,7 @@ test('a scripted plan uses the script, its team color and a source line', () => 
     assert.deepEqual(plan.beats.map(b => b.type), ['hook', 'stat', 'bars', 'text', 'rank', 'outro']);
     assert.equal(plan.accent, '#4B92DB');
     assert.match(plan.source, /^Data: ESPN/);
-    assert.equal(videoPlan.planMeta(plan).caption, "The Tennessee Titans have scored 58 points through Week 5, the fewest in the NFL. Their defense? Top 10.\n\n#NFL #TennesseeTitans #NFLStats");
+    assert.equal(videoPlan.planMeta(plan).caption, "The Tennessee Titans have scored 58 points through Week 5, the fewest in the NFL. Their defense? Top 10.\nSave this stat for the next argument.\nvia ESPN\n#NFL #TennesseeTitans #NFLStats");
     assert.doesNotMatch(videoPlan.planMeta(plan).caption, /sportstrata\.cc|https?:/, 'no link in a TikTok caption (D-233)');
     for (let i = 1; i < plan.beats.length; i++) assert.equal(plan.beats[i].start, plan.beats[i - 1].end, 'beats are back to back');
 });
@@ -650,7 +650,9 @@ test('upload-clip: a QA-passed packet becomes a private clip named after the pac
     assert.equal(meta.title, 'Joey McGuire — "Let this hurt"');
     assert.equal(meta.date, '2026-12-05');
     assert.equal(meta.sport, 'ncaaf');
-    assert.match(meta.caption, /^Joey McGuire let this hurt\n/);
+    // Stored on the caption standard (D-NEXT-a): the search phrase line is gone.
+    assert.equal(meta.caption, 'Joey McGuire: "Let this hurt."\nWas this on him?\nvia @TexasTechRedRaiders\n#CollegeFootball #TexasTech #Big12 #CFB');
+    assert.equal(meta.pinned, 'Full video: @TexasTechRedRaiders.');
     assert.equal(core.isPublic(meta), false);
 });
 
