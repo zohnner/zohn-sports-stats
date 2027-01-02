@@ -1,8 +1,8 @@
 {
   "season": 2027,
   "seasonLabel": "2026-27",
-  "throughDate": "2026-12-31",
-  "gamesCounted": 505,
+  "throughDate": "2027-01-01",
+  "gamesCounted": 511,
   "source": "balldontlie",
   "sections": [
     {
@@ -10,11 +10,11 @@
       "teams": [
         {
           "name": "Boston Celtics",
-          "record": "25-8"
+          "record": "26-8"
         },
         {
           "name": "Philadelphia 76ers",
-          "record": "22-12"
+          "record": "23-12"
         },
         {
           "name": "New York Knicks",
@@ -22,7 +22,7 @@
         },
         {
           "name": "Toronto Raptors",
-          "record": "14-19"
+          "record": "15-19"
         },
         {
           "name": "Brooklyn Nets",
@@ -35,7 +35,7 @@
       "teams": [
         {
           "name": "Detroit Pistons",
-          "record": "20-13"
+          "record": "21-13"
         },
         {
           "name": "Cleveland Cavaliers",
@@ -51,7 +51,7 @@
         },
         {
           "name": "Milwaukee Bucks",
-          "record": "5-30"
+          "record": "5-31"
         }
       ]
     },
@@ -68,7 +68,7 @@
         },
         {
           "name": "Orlando Magic",
-          "record": "18-15"
+          "record": "18-16"
         },
         {
           "name": "Charlotte Hornets",
@@ -76,7 +76,7 @@
         },
         {
           "name": "Washington Wizards",
-          "record": "12-22"
+          "record": "12-23"
         }
       ]
     },
@@ -101,7 +101,7 @@
         },
         {
           "name": "Utah Jazz",
-          "record": "9-25"
+          "record": "9-26"
         }
       ]
     },
@@ -122,7 +122,7 @@
         },
         {
           "name": "LA Clippers",
-          "record": "6-27"
+          "record": "6-28"
         },
         {
           "name": "Sacramento Kings",
@@ -135,15 +135,15 @@
       "teams": [
         {
           "name": "San Antonio Spurs",
-          "record": "30-6"
-        },
-        {
-          "name": "Houston Rockets",
-          "record": "22-11"
+          "record": "31-6"
         },
         {
           "name": "Dallas Mavericks",
-          "record": "20-11"
+          "record": "21-11"
+        },
+        {
+          "name": "Houston Rockets",
+          "record": "22-12"
         },
         {
           "name": "Memphis Grizzlies",
