@@ -1,7 +1,7 @@
 {
-  "ranAt": "2027-01-02T19:10:53.731Z",
+  "ranAt": "2027-01-02T20:20:54.778Z",
   "dryRun": false,
-  "itemCount": 625,
+  "itemCount": 630,
   "watching": 65,
   "health": [
     {
@@ -175,46 +175,46 @@
   ],
   "candidates": [
     {
-      "id": "evan-mobley|trade|2027-01-02",
-      "firedAt": "2027-01-02T19:10:53.731Z",
+      "id": "aaron-rodgers|injury|2027-01-02",
+      "firedAt": "2027-01-02T20:20:54.778Z",
       "update": false,
       "entity": {
-        "name": "Evan Mobley",
-        "kind": "player",
-        "sport": "nba",
+        "name": "Aaron Rodgers",
+        "kind": "qb",
+        "sport": "nfl",
         "team": null,
         "teamId": null
       },
-      "event": "trade",
-      "headline": "evan mobley",
+      "event": "injury",
+      "headline": "Giants Eye Aaron Rodgers, Who May Wait for a Playoff Team’s QB Injury Opportunity - SSBCrack",
       "sourceFamilies": [
-        "google_news",
-        "trends"
+        "espn",
+        "google_news"
       ],
       "sourceCount": 2,
       "mentionCount": 2,
       "windowMinutes": 30,
-      "firstSeenAt": "2027-01-02T18:50:00.000Z",
-      "score": 30,
+      "firstSeenAt": "2027-01-02T20:10:12.000Z",
+      "score": 22,
       "showUploads": [],
       "sources": [
         {
-          "family": "trends",
-          "title": "evan mobley",
-          "url": "https://bleacherreport.com/articles/25550516-3-team-nba-trade-idea-swap-evan-mobley-james-harden-paolo-banchero",
-          "at": "2027-01-02T18:50:00.000Z"
+          "family": "google_news",
+          "title": "Giants Eye Aaron Rodgers, Who May Wait for a Playoff Team’s QB Injury Opportunity - SSBCrack",
+          "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdzhNWEtuSHZGSUk3S1VTdThTekFmOW0tT25ScWZQRUYwS1VyUHdud2otaXkxMFVtbEdlUklpVGhucXQyVmJfOWloRnRoRkpKQXBheUFJRk04RGhfOEJYeGpUcE1sU3NVM0otRDBtYWdyU3ZBejZFQ2xyblJwSEMxOExpSFRBNFV4Q0Z4dzM3M3pTYldtYXZfeUpwUk5TeFBXU0FrSXJSdjNWZw?oc=5",
+          "at": "2027-01-02T20:10:12.000Z"
         },
         {
-          "family": "google_news",
-          "title": "Cavaliers Trade Idea Sends Both Evan Mobley, James Harden Out - roundtable.io",
-          "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNa1RJUG9sYVUyMGVjNTNaTkRtSG9meEp2NF8xMmZ1dTNvZUlwV04yaU82YmRfdEw1SlRwMTF0QW8ta3hRSGtnbW1qZFE0bzRyNjZBQlR6R2JlSU0zUG1saThMY19QU1R5V1VOSGItVmpfTktxeGtTNUFzUVlfZkJlc1UxNW8xdEczdGN3bi1uakZ1MXIzdnRXZjdRYlQtbUpFcTBqdzZ5TjlBdkQx?oc=5",
-          "at": "2027-01-02T19:06:07.000Z"
+          "family": "espn",
+          "title": "NFLPA files grievance, wants Steelers to pay Aaron Rodgers' salary",
+          "url": "https://www.espn.com/nfl/story/_/id/50944960/sources-nflpa-files-grievance-unpaid-rodgers-salary",
+          "at": "2027-01-02T20:11:50.000Z"
         }
       ],
       "searchHints": [
-        "Evan Mobley press conference",
-        "Evan Mobley trade",
-        "Evan Mobley locker room"
+        "Aaron Rodgers press conference",
+        "Aaron Rodgers injury",
+        "Aaron Rodgers locker room"
       ]
     }
   ]
