@@ -121,7 +121,7 @@ dialog video{max-height:78vh;max-width:100%;display:block;margin:0 auto;backgrou
     return api('').then(jsonOrThrow).then(function (b) {
       videos = b.videos || []; render(); status(videos.length + ' video' + (videos.length === 1 ? '' : 's'));
       var st = b.storage || {}; var mb = function (n) { return Math.round((n || 0) / 1048576); };
-      $('usage').textContent = 'Storage: ' + mb(st.used) + ' MB of ' + mb(st.limit) + ' MB free-plan budget. Data videos keep their file ${core.RETAIN_READY_DAYS} days from their date, ${core.RETAIN_ARCHIVED_DAYS} if archived; posted clips ${core.RETAIN_POSTED_CLIP_DAYS} days from posting; unposted clips always. An expired video keeps its details under Expired.';
+      $('usage').textContent = 'Storage: ' + mb(st.used) + ' MB of ' + mb(st.limit) + ' MB free-plan budget. Data videos keep their file ${core.RETAIN_READY_DAYS} days from their date, ${core.RETAIN_ARCHIVED_DAYS} if archived; clips ${core.RETAIN_POSTED_CLIP_DAYS} days from posting, or from upload if not posted (${core.RETAIN_UNPOSTED_CLIP_DAYS}). An expired video keeps its details under Expired.';
     })
       .catch(function (e) { status(e.message, true); });
   }

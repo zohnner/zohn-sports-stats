@@ -30,11 +30,13 @@ const MAX_BYTES = 24 * 1024 * 1024;          // KV caps one value at 25 MiB
 const MAX_POSTER_BYTES = 2 * 1024 * 1024;
 const STORAGE_LIMIT = 900 * 1024 * 1024;     // headroom under the free 1 GB
 // Days a data video keeps its file, by status, from its date (D-NEXT). Clips:
-// a posted one 14 days after posting (D-272), any other never.
+// a posted one 14 days after posting (D-272), an unposted one 14 days after
+// upload (D-NEXT).
 const RETAIN_READY_DAYS = 14;
 const RETAIN_ARCHIVED_DAYS = 7;
 const RETAIN_POSTED_DAYS = 14;
 const RETAIN_POSTED_CLIP_DAYS = 14;
+const RETAIN_UNPOSTED_CLIP_DAYS = 14;
 
 const INDEX_KEY = 'index';
 const EXPIRE_BATCH = 10;                     // ids per expire call: each costs 2 KV deletes and 2 cache deletes
@@ -108,15 +110,15 @@ const isExpired = v => !!(v && v.expiredAt);
 
 // The day a video's retention counts from: a data video's date, a posted
 // clip's posting (clips posted before postedAt existed count from their last
-// change, D-272). null when nothing says.
+// change, D-272), any other clip's upload. null when nothing says.
 function retentionStart(v) {
-    if (v.kind === 'clip') return v.status === 'posted' ? String(v.postedAt || v.updatedAt || '').slice(0, 10) || null : null;
+    if (v.kind === 'clip') return String(v.status === 'posted' ? (v.postedAt || v.updatedAt || '') : (v.uploadedAt || v.createdAt || '')).slice(0, 10) || null;
     return String(v.date || v.createdAt || '').slice(0, 10) || null;
 }
 
-// Days a video keeps its file, or null for never (an unposted clip).
+// Days a video keeps its file, or null for never.
 function retentionDays(v) {
-    if (v.kind === 'clip') return v.status === 'posted' ? RETAIN_POSTED_CLIP_DAYS : null;
+    if (v.kind === 'clip') return v.status === 'posted' ? RETAIN_POSTED_CLIP_DAYS : RETAIN_UNPOSTED_CLIP_DAYS;
     return { ready: RETAIN_READY_DAYS, archived: RETAIN_ARCHIVED_DAYS, posted: RETAIN_POSTED_DAYS }[v.status || 'ready'] ?? null;
 }
 
@@ -134,7 +136,7 @@ function expired(videos, today) {
 // Stored bytes by kind, status and age, for the render job's dry run.
 const AGE_BUCKETS = [[7, '0-7 days'], [14, '8-14 days'], [30, '15-30 days'], [60, '31-60 days'], [Infinity, 'over 60 days']];
 function ageBucket(v, today) {
-    const from = v.kind === 'clip' && v.status !== 'posted' ? String(v.uploadedAt || v.createdAt || v.date || '').slice(0, 10) : retentionStart(v);
+    const from = retentionStart(v);
     if (!from) return 'unknown age';
     const days = Math.floor((Date.parse(today) - Date.parse(from)) / 86400000);
     return AGE_BUCKETS.find(([max]) => days <= max)[1];
@@ -157,7 +159,7 @@ function esc(s) {
 
 module.exports = {
     ID_RE, CLIP_ID_RE, KINDS, VISIBILITY, STATUS, SPORTS, MAX_BYTES, MAX_POSTER_BYTES, STORAGE_LIMIT,
-    RETAIN_READY_DAYS, RETAIN_ARCHIVED_DAYS, RETAIN_POSTED_DAYS, RETAIN_POSTED_CLIP_DAYS, EXPIRE_BATCH,
+    RETAIN_READY_DAYS, RETAIN_ARCHIVED_DAYS, RETAIN_POSTED_DAYS, RETAIN_POSTED_CLIP_DAYS, RETAIN_UNPOSTED_CLIP_DAYS, EXPIRE_BATCH,
     INDEX_KEY, fileKey, posterKey, validateMeta, isPublic, pickEditable, downloadName, storageUsed,
     isExpired, retentionStart, retentionDays, expired, storageBreakdown,
     esc, LINK_CODE_RE, linkCode,

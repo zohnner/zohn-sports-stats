@@ -4887,10 +4887,10 @@ Tests: `tests/gameKit.test.js`.
 
 ---
 
-## D-NEXT — Video studio: every data video expires, as a tombstone (2027-01-01)
+## D-NEXT — Video studio: every video expires, as a tombstone (2027-01-01)
 
-**Why.** Only posted videos ever expired, so every data video nobody posted kept its file for good and filled the 900 MB KV budget. The owner picked the new windows.
+**Why.** Only posted videos ever expired, so every video nobody posted kept its file for good and filled the 900 MB KV budget. The owner picked the new windows.
 
-**What.** A data video keeps its file 14 days from its date while unposted, 7 if archived and 14 once posted (was 60). Interview clips are unchanged: posted ones 14 days after posting (D-272), unposted ones never. Expiring is a tombstone: the batch call `POST /api/admin/videos {"expire": [ids]}` (10 ids, one index write) deletes the file and poster and stamps `expiredAt`, keeping the meta, because the render job makes a video for any recent story whose id the index lacks. A tombstone is never public, never re-rendered or recaptioned, and sits under Expired in the dashboard; a new file upload clears it. The render job's `--days` cap is now 13, so it never makes a video that expires the next day.
+**What.** A data video keeps its file 14 days from its date while unposted, 7 if archived and 14 once posted (was 60). Interview clips: posted ones 14 days after posting (D-272, unchanged), and unposted or archived ones now 14 days after upload. The first dry run showed unposted clips, not data videos, held most of the budget (330 of 894 MB) and arrived at about 45 MB a day, so data-video expiry alone would have refilled the studio within about 4 days; the owner added the clip window. Expiring is a tombstone: the batch call `POST /api/admin/videos {"expire": [ids]}` (10 ids, one index write) deletes the file and poster and stamps `expiredAt`, keeping the meta, because the render job makes a video for any recent story whose id the index lacks. A tombstone is never public, never re-rendered or recaptioned, and sits under Expired in the dashboard; a new file upload clears it. The render job's `--days` cap is now 13, so it never makes a video that expires the next day.
 
 **Report.** Each render run prints bytes by kind, status and age. A dry run dispatched on a branch now checks out that branch (it writes nothing), so a studio change can be tried against the real index before it merges.
